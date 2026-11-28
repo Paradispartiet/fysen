@@ -3,7 +3,7 @@ import type { InternationalReviewLocale } from "./international-review-drafts.ts
 import { draftInternationalVisuals } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 
-export const visualMessages = {
+const baseVisualMessages = {
   "nb": {
     "kicker": "Matlyst · Til inspirasjon",
     "title": "Hva frister?",
@@ -137,9 +137,9 @@ export const visualMessages = {
     "photoAlt": "Editorial photo of {name}, not a restaurant photo",
     "aiAlt": "AI illustration of {name}, not a restaurant photo"
   }
-  ,...draftInternationalVisuals
 } as const;
-export type VisualKey = keyof typeof visualMessages.nb;
+export type VisualKey = keyof typeof baseVisualMessages.nb;
+export const visualMessages = { ...baseVisualMessages, ...draftInternationalVisuals } as const;
 const localeOrder = ["nb", "nn", "sv", "da", "fi", "is", "en"] as const;
 export const galleryNames: Readonly<Record<string, readonly string[]>> = {
   "pizza-margherita": [
