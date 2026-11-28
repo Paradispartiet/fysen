@@ -1057,5 +1057,1060 @@ export const draftInternationalArticles6 = {
         "Die Pfanne nicht überfüllen, damit das Fleisch nicht im eigenen Saft kocht."
       ]
     }
+  },
+  "aji-de-gallina": {
+    "en": {
+      "overview": "Shredded chicken is mixed with a sauce of ají amarillo, milk, bread and aromatics.",
+      "history": "The dish belongs to Lima's Creole cuisine, with Peruvian and Spanish culinary traditions.",
+      "flavor": "Mildly spicy, creamy and rich.",
+      "technique": "Use ají amarillo for its distinctive flavour; adjust the amount to its heat.",
+      "essentials": [
+        "600 g chicken breast",
+        "1 onion",
+        "2 garlic cloves"
+      ],
+      "recipe": {
+        "label": "Home version",
+        "yield": "approx. 4 servings",
+        "time": "approx. 60 min",
+        "ingredients": [
+          "600 g chicken breast",
+          "1 onion",
+          "2 garlic cloves",
+          "2–3 tbsp ají amarillo paste",
+          "3 slices of bread",
+          "250 ml milk",
+          "200 ml chicken stock",
+          "4 boiled potatoes",
+          "2 hard-boiled eggs",
+          "olives"
+        ],
+        "steps": [
+          "Poach the chicken in stock to at least 74 °C and shred it.",
+          "Soak the bread in milk and mash until smooth.",
+          "Sauté onion, garlic and chilli paste; gradually add the bread mixture and stock.",
+          "Fold in chicken and simmer until the sauce is rich. Serve with potatoes, eggs and olives."
+        ]
+      },
+      "variants": [
+        "Some versions use walnuts or cheese in the sauce."
+      ],
+      "serving": [
+        "Serve with white rice and boiled potatoes."
+      ],
+      "commonMistakes": [
+        "Do not let the milk-based sauce scorch or boil dry."
+      ]
+    },
+    "fr": {
+      "overview": "Le poulet effiloché est mélangé à une sauce à base d’ají amarillo, de lait, de pain et d’aromates.",
+      "history": "Ce plat appartient à la cuisine créole de Lima, mêlant traditions culinaires péruviennes et espagnoles.",
+      "flavor": "Légèrement piquant, crémeux et généreux.",
+      "technique": "Utiliser de l’ají amarillo pour sa saveur caractéristique ; adapter la quantité à sa force.",
+      "essentials": [
+        "600 g de filets de poulet",
+        "1 oignon",
+        "2 gousses d’ail"
+      ],
+      "recipe": {
+        "label": "Version maison",
+        "yield": "env. 4 portions",
+        "time": "env. 60 min",
+        "ingredients": [
+          "600 g de filets de poulet",
+          "1 oignon",
+          "2 gousses d’ail",
+          "2–3 c. à soupe de pâte d’ají amarillo",
+          "3 tranches de pain",
+          "250 ml de lait",
+          "200 ml de bouillon de poulet",
+          "4 pommes de terre cuites",
+          "2 œufs durs",
+          "olives"
+        ],
+        "steps": [
+          "Pocher le poulet dans le bouillon jusqu’à au moins 74 °C et l’effilocher.",
+          "Faire tremper le pain dans le lait et l’écraser en une pâte homogène.",
+          "Faire revenir oignon, ail et pâte de piment ; ajouter progressivement le pain et le bouillon.",
+          "Incorporer le poulet et laisser mijoter jusqu’à obtenir une sauce onctueuse. Servir avec pommes de terre, œufs et olives."
+        ]
+      },
+      "variants": [
+        "Certaines variantes ajoutent des noix ou du fromage à la sauce."
+      ],
+      "serving": [
+        "Servir avec du riz blanc et des pommes de terre bouillies."
+      ],
+      "commonMistakes": [
+        "Ne pas laisser brûler ni réduire à sec la sauce au lait."
+      ]
+    },
+    "pt": {
+      "overview": "O frango desfiado é misturado com um molho de ají amarillo, leite, pão e aromáticos.",
+      "history": "O prato pertence à cozinha crioula de Lima, com tradições culinárias peruanas e espanholas.",
+      "flavor": "Ligeiramente picante, cremoso e encorpado.",
+      "technique": "Utilizar ají amarillo pelo seu sabor característico; ajustar a quantidade à intensidade.",
+      "essentials": [
+        "600 g de peito de frango",
+        "1 cebola",
+        "2 dentes de alho"
+      ],
+      "recipe": {
+        "label": "Versão caseira",
+        "yield": "cerca de 4 porções",
+        "time": "cerca de 60 min",
+        "ingredients": [
+          "600 g de peito de frango",
+          "1 cebola",
+          "2 dentes de alho",
+          "2–3 colheres de sopa de pasta de ají amarillo",
+          "3 fatias de pão",
+          "250 ml de leite",
+          "200 ml de caldo de galinha",
+          "4 batatas cozidas",
+          "2 ovos cozidos",
+          "azeitonas"
+        ],
+        "steps": [
+          "Cozer suavemente o frango no caldo até atingir pelo menos 74 °C e desfiá-lo.",
+          "Demolhar o pão no leite e esmagar até obter uma pasta homogénea.",
+          "Refogar cebola, alho e pasta de malagueta; juntar gradualmente a mistura de pão e o caldo.",
+          "Envolver o frango e cozinhar em lume brando até o molho ficar encorpado. Servir com batatas, ovos e azeitonas."
+        ]
+      },
+      "variants": [
+        "Algumas variantes usam nozes ou queijo no molho."
+      ],
+      "serving": [
+        "Servir com arroz branco e batatas cozidas."
+      ],
+      "commonMistakes": [
+        "Não deixar queimar nem secar o molho à base de leite."
+      ]
+    },
+    "es": {
+      "overview": "El pollo deshilachado se mezcla con una salsa de ají amarillo, leche, pan y aromáticos.",
+      "history": "El plato pertenece a la cocina criolla de Lima, con tradiciones culinarias peruanas y españolas.",
+      "flavor": "Ligeramente picante, cremoso e intenso.",
+      "technique": "Usar ají amarillo por su sabor característico; ajustar la cantidad según el picor.",
+      "essentials": [
+        "600 g de pechuga de pollo",
+        "1 cebolla",
+        "2 dientes de ajo"
+      ],
+      "recipe": {
+        "label": "Versión casera",
+        "yield": "aprox. 4 raciones",
+        "time": "aprox. 60 min",
+        "ingredients": [
+          "600 g de pechuga de pollo",
+          "1 cebolla",
+          "2 dientes de ajo",
+          "2–3 cucharadas de pasta de ají amarillo",
+          "3 rebanadas de pan",
+          "250 ml de leche",
+          "200 ml de caldo de pollo",
+          "4 patatas cocidas",
+          "2 huevos duros",
+          "aceitunas"
+        ],
+        "steps": [
+          "Cocer suavemente el pollo en el caldo hasta alcanzar al menos 74 °C y deshilacharlo.",
+          "Remojar el pan en leche y aplastarlo hasta obtener una pasta homogénea.",
+          "Sofreír cebolla, ajo y pasta de ají; añadir gradualmente la mezcla de pan y el caldo.",
+          "Incorporar el pollo y cocer a fuego lento hasta que la salsa esté cremosa. Servir con patatas, huevos y aceitunas."
+        ]
+      },
+      "variants": [
+        "Algunas variantes usan nueces o queso en la salsa."
+      ],
+      "serving": [
+        "Servir con arroz blanco y patatas cocidas."
+      ],
+      "commonMistakes": [
+        "No dejar que la base de leche se queme ni se seque."
+      ]
+    },
+    "de": {
+      "overview": "Zerpflücktes Hähnchen wird mit einer Sauce aus Ají amarillo, Milch, Brot und aromatischen Zutaten vermischt.",
+      "history": "Das Gericht gehört zur kreolischen Küche Limas mit peruanischen und spanischen Küchentraditionen.",
+      "flavor": "Leicht scharf, cremig und gehaltvoll.",
+      "technique": "Ají amarillo für den charakteristischen Geschmack verwenden; die Menge an die Schärfe anpassen.",
+      "essentials": [
+        "600 g Hähnchenbrustfilet",
+        "1 Zwiebel",
+        "2 Knoblauchzehen"
+      ],
+      "recipe": {
+        "label": "Hausgemachte Variante",
+        "yield": "ca. 4 Portionen",
+        "time": "ca. 60 Min.",
+        "ingredients": [
+          "600 g Hähnchenbrustfilet",
+          "1 Zwiebel",
+          "2 Knoblauchzehen",
+          "2–3 EL Ají-amarillo-Paste",
+          "3 Scheiben Brot",
+          "250 ml Milch",
+          "200 ml Hühnerbrühe",
+          "4 gekochte Kartoffeln",
+          "2 hart gekochte Eier",
+          "Oliven"
+        ],
+        "steps": [
+          "Hähnchen in Brühe bis mindestens 74 °C gar ziehen lassen und zerpflücken.",
+          "Brot in Milch einweichen und zu einer glatten Masse zerdrücken.",
+          "Zwiebel, Knoblauch und Chilipaste anschwitzen; Brotmasse und Brühe nach und nach zugeben.",
+          "Hähnchen unterheben und köcheln lassen, bis die Sauce sämig ist. Mit Kartoffeln, Eiern und Oliven servieren."
+        ]
+      },
+      "variants": [
+        "Manche Varianten verwenden Walnüsse oder Käse in der Sauce."
+      ],
+      "serving": [
+        "Mit weißem Reis und gekochten Kartoffeln servieren."
+      ],
+      "commonMistakes": [
+        "Die Milchbasis nicht anbrennen oder trocken kochen lassen."
+      ]
+    }
+  },
+  "anticuchos": {
+    "en": {
+      "overview": "Small pieces of meat are marinated in spices and vinegar before grilling.",
+      "history": "Anticuchos are a well-known part of Lima's food culture with Afro-Peruvian influence.",
+      "flavor": "Charred, aromatic and slightly tangy.",
+      "technique": "Trim the meat, cut it into even pieces and grill over controlled heat.",
+      "essentials": [
+        "600 g trimmed beef heart",
+        "2 tbsp ají panca paste",
+        "2 tbsp vinegar"
+      ],
+      "recipe": {
+        "label": "Home version",
+        "yield": "approx. 4 servings",
+        "time": "approx. 35 min + marinating",
+        "ingredients": [
+          "600 g trimmed beef heart",
+          "2 tbsp ají panca paste",
+          "2 tbsp vinegar",
+          "3 garlic cloves",
+          "1 tsp cumin",
+          "oil",
+          "salt",
+          "potatoes"
+        ],
+        "steps": [
+          "Remove tough membranes and cut the meat into even pieces.",
+          "Mix chilli paste, vinegar, garlic, cumin and oil; marinate in the refrigerator.",
+          "Thread the meat onto skewers and grill until cooked through, at least 71 °C for offal.",
+          "Serve with boiled potatoes. Discard raw marinade."
+        ]
+      },
+      "variants": [
+        "Ordinary beef steak can be used in an adapted version."
+      ],
+      "serving": [
+        "Serve with potatoes, corn and chilli sauce."
+      ],
+      "commonMistakes": [
+        "Do not use raw marinade as a finished sauce."
+      ]
+    },
+    "fr": {
+      "overview": "De petits morceaux de viande sont marinés dans des épices et du vinaigre avant d’être grillés.",
+      "history": "Les anticuchos font partie de la cuisine de Lima, marquée par l’influence afro-péruvienne.",
+      "flavor": "Grillé, aromatique et légèrement acidulé.",
+      "technique": "Parer la viande, la couper en morceaux réguliers et griller à chaleur maîtrisée.",
+      "essentials": [
+        "600 g de cœur de bœuf paré",
+        "2 c. à soupe de pâte d’ají panca",
+        "2 c. à soupe de vinaigre"
+      ],
+      "recipe": {
+        "label": "Version maison",
+        "yield": "env. 4 portions",
+        "time": "env. 35 min + marinade",
+        "ingredients": [
+          "600 g de cœur de bœuf paré",
+          "2 c. à soupe de pâte d’ají panca",
+          "2 c. à soupe de vinaigre",
+          "3 gousses d’ail",
+          "1 c. à café de cumin",
+          "huile",
+          "sel",
+          "pommes de terre"
+        ],
+        "steps": [
+          "Retirer les membranes épaisses et couper la viande en morceaux réguliers.",
+          "Mélanger pâte de piment, vinaigre, ail, cumin et huile ; faire mariner au réfrigérateur.",
+          "Enfiler la viande sur des brochettes et griller jusqu’à cuisson complète, au moins 71 °C pour les abats.",
+          "Servir avec des pommes de terre bouillies. Jeter la marinade crue."
+        ]
+      },
+      "variants": [
+        "Du bœuf à griller peut être utilisé dans une version adaptée."
+      ],
+      "serving": [
+        "Servir avec pommes de terre, maïs et sauce pimentée."
+      ],
+      "commonMistakes": [
+        "Ne pas utiliser la marinade crue comme sauce prête à servir."
+      ]
+    },
+    "pt": {
+      "overview": "Pequenos pedaços de carne são marinados com especiarias e vinagre antes de serem grelhados.",
+      "history": "Os anticuchos fazem parte da conhecida cultura gastronómica de Lima, com influência afro-peruana.",
+      "flavor": "Tostado, aromático e ligeiramente ácido.",
+      "technique": "Limpar a carne, cortar em pedaços uniformes e grelhar com calor controlado.",
+      "essentials": [
+        "600 g de coração de vaca limpo",
+        "2 colheres de sopa de pasta de ají panca",
+        "2 colheres de sopa de vinagre"
+      ],
+      "recipe": {
+        "label": "Versão caseira",
+        "yield": "cerca de 4 porções",
+        "time": "cerca de 35 min + marinada",
+        "ingredients": [
+          "600 g de coração de vaca limpo",
+          "2 colheres de sopa de pasta de ají panca",
+          "2 colheres de sopa de vinagre",
+          "3 dentes de alho",
+          "1 colher de chá de cominhos",
+          "óleo",
+          "sal",
+          "batatas"
+        ],
+        "steps": [
+          "Retirar as membranas grossas e cortar a carne em pedaços uniformes.",
+          "Misturar pasta de malagueta, vinagre, alho, cominhos e óleo; marinar no frigorífico.",
+          "Enfiar a carne em espetos e grelhar até estar bem cozinhada, pelo menos 71 °C para miudezas.",
+          "Servir com batatas cozidas. Deitar fora a marinada crua."
+        ]
+      },
+      "variants": [
+        "Pode utilizar-se carne de vaca para bifes numa versão adaptada."
+      ],
+      "serving": [
+        "Servir com batata, milho e molho picante."
+      ],
+      "commonMistakes": [
+        "Não usar a marinada crua como molho pronto a servir."
+      ]
+    },
+    "es": {
+      "overview": "Los trozos pequeños de carne se marinan con especias y vinagre antes de asarlos.",
+      "history": "Los anticuchos son parte destacada de la gastronomía limeña, con influencia afroperuana.",
+      "flavor": "Tostado, aromático y ligeramente ácido.",
+      "technique": "Limpiar la carne, cortarla en trozos uniformes y asar con calor controlado.",
+      "essentials": [
+        "600 g de corazón de res limpio",
+        "2 cucharadas de pasta de ají panca",
+        "2 cucharadas de vinagre"
+      ],
+      "recipe": {
+        "label": "Versión casera",
+        "yield": "aprox. 4 raciones",
+        "time": "aprox. 35 min + marinado",
+        "ingredients": [
+          "600 g de corazón de res limpio",
+          "2 cucharadas de pasta de ají panca",
+          "2 cucharadas de vinagre",
+          "3 dientes de ajo",
+          "1 cucharadita de comino",
+          "aceite",
+          "sal",
+          "patatas"
+        ],
+        "steps": [
+          "Retirar las membranas gruesas y cortar la carne en trozos uniformes.",
+          "Mezclar pasta de ají, vinagre, ajo, comino y aceite; marinar en el frigorífico.",
+          "Ensartar la carne y asar hasta que esté bien hecha, al menos 71 °C para las vísceras.",
+          "Servir con patatas cocidas. Desechar la marinada cruda."
+        ]
+      },
+      "variants": [
+        "Puede usarse carne de res para filetes en una versión adaptada."
+      ],
+      "serving": [
+        "Servir con patata, maíz y salsa de ají."
+      ],
+      "commonMistakes": [
+        "No utilizar la marinada cruda como salsa lista para servir."
+      ]
+    },
+    "de": {
+      "overview": "Kleine Fleischstücke werden vor dem Grillen in Gewürzen und Essig mariniert.",
+      "history": "Anticuchos sind ein bekannter Teil der Esskultur Limas mit afroperuanischem Einfluss.",
+      "flavor": "Geröstet, aromatisch und leicht säuerlich.",
+      "technique": "Fleisch parieren, in gleichmäßige Stücke schneiden und bei kontrollierter Hitze grillen.",
+      "essentials": [
+        "600 g pariertes Rinderherz",
+        "2 EL Ají-panca-Paste",
+        "2 EL Essig"
+      ],
+      "recipe": {
+        "label": "Hausgemachte Variante",
+        "yield": "ca. 4 Portionen",
+        "time": "ca. 35 Min. + Marinierzeit",
+        "ingredients": [
+          "600 g pariertes Rinderherz",
+          "2 EL Ají-panca-Paste",
+          "2 EL Essig",
+          "3 Knoblauchzehen",
+          "1 TL Kreuzkümmel",
+          "Öl",
+          "Salz",
+          "Kartoffeln"
+        ],
+        "steps": [
+          "Grobe Häute entfernen und Fleisch in gleichmäßige Stücke schneiden.",
+          "Chilipaste, Essig, Knoblauch, Kreuzkümmel und Öl mischen; im Kühlschrank marinieren.",
+          "Fleisch auf Spieße stecken und durchgrillen, bei Innereien mindestens 71 °C.",
+          "Mit gekochten Kartoffeln servieren. Rohe Marinade entsorgen."
+        ]
+      },
+      "variants": [
+        "Normales Rindersteak kann in einer angepassten Variante verwendet werden."
+      ],
+      "serving": [
+        "Mit Kartoffeln, Mais und Chilisauce servieren."
+      ],
+      "commonMistakes": [
+        "Rohe Marinade nicht als fertige Sauce verwenden."
+      ]
+    }
+  },
+  "empanadas": {
+    "en": {
+      "overview": "Circles of dough are folded around cooled filling and sealed before baking.",
+      "history": "Empanadas have many Latin American traditions. In Argentina, filling and shape vary by region.",
+      "flavor": "Crisp or tender pastry with juicy, spiced filling.",
+      "technique": "Cool the filling and seal the pastry edges well.",
+      "essentials": [
+        "350 g wheat flour",
+        "80 g butter",
+        "150 ml water, approximately"
+      ],
+      "recipe": {
+        "label": "Home version",
+        "yield": "approx. 12 empanadas",
+        "time": "approx. 75 min",
+        "ingredients": [
+          "350 g wheat flour",
+          "80 g butter",
+          "150 ml water, approximately",
+          "400 g minced meat",
+          "2 onions",
+          "paprika",
+          "cumin",
+          "2 hard-boiled eggs",
+          "1 egg for brushing"
+        ],
+        "steps": [
+          "Mix flour, butter, water and salt into a supple dough and rest in a cool place.",
+          "Cook onion and minced meat until cooked through; season, cool and mix with chopped boiled egg.",
+          "Roll out the dough and cut out circles. Fill and fold the edges together tightly.",
+          "Brush with egg and bake at 200 °C until golden and hot throughout."
+        ]
+      },
+      "variants": [
+        "Versions with cheese, chicken, corn or vegetables exist."
+      ],
+      "serving": [
+        "Serve warm as a snack or meal."
+      ],
+      "commonMistakes": [
+        "Do not use filling that is too wet or hot."
+      ]
+    },
+    "fr": {
+      "overview": "Des disques de pâte sont repliés autour d’une farce refroidie et fermés avant cuisson.",
+      "history": "Les empanadas ont de nombreuses traditions latino-américaines. En Argentine, la farce et la forme varient selon les régions.",
+      "flavor": "Pâte croustillante ou tendre, farce juteuse et épicée.",
+      "technique": "Refroidir la farce et bien souder les bords de pâte.",
+      "essentials": [
+        "350 g de farine de blé",
+        "80 g de beurre",
+        "150 ml d’eau environ"
+      ],
+      "recipe": {
+        "label": "Version maison",
+        "yield": "env. 12 empanadas",
+        "time": "env. 75 min",
+        "ingredients": [
+          "350 g de farine de blé",
+          "80 g de beurre",
+          "150 ml d’eau environ",
+          "400 g de viande hachée",
+          "2 oignons",
+          "paprika",
+          "cumin",
+          "2 œufs durs",
+          "1 œuf pour dorer"
+        ],
+        "steps": [
+          "Mélanger farine, beurre, eau et sel pour obtenir une pâte souple et laisser reposer au frais.",
+          "Cuire oignons et viande hachée jusqu’à cuisson complète ; assaisonner, refroidir et mélanger avec les œufs durs hachés.",
+          "Étaler la pâte et découper des disques. Garnir et souder les bords hermétiquement.",
+          "Dorer à l’œuf et cuire à 200 °C jusqu’à ce que les empanadas soient dorées et chaudes à cœur."
+        ]
+      },
+      "variants": [
+        "Il existe des variantes au fromage, au poulet, au maïs ou aux légumes."
+      ],
+      "serving": [
+        "Servir tiède en en-cas ou en repas."
+      ],
+      "commonMistakes": [
+        "Ne pas utiliser une farce trop humide ou chaude."
+      ]
+    },
+    "pt": {
+      "overview": "Círculos de massa são dobrados sobre recheio arrefecido e fechados antes de ir ao forno.",
+      "history": "As empanadas têm muitas tradições latino-americanas. Na Argentina, o recheio e a forma variam entre regiões.",
+      "flavor": "Massa estaladiça ou tenra, com recheio suculento e temperado.",
+      "technique": "Arrefecer o recheio e fechar bem as bordas da massa.",
+      "essentials": [
+        "350 g de farinha de trigo",
+        "80 g de manteiga",
+        "150 ml de água, aproximadamente"
+      ],
+      "recipe": {
+        "label": "Versão caseira",
+        "yield": "cerca de 12 empanadas",
+        "time": "cerca de 75 min",
+        "ingredients": [
+          "350 g de farinha de trigo",
+          "80 g de manteiga",
+          "150 ml de água, aproximadamente",
+          "400 g de carne picada",
+          "2 cebolas",
+          "paprika",
+          "cominhos",
+          "2 ovos cozidos",
+          "1 ovo para pincelar"
+        ],
+        "steps": [
+          "Misturar farinha, manteiga, água e sal até obter massa maleável e deixar repousar no frio.",
+          "Cozinhar cebola e carne picada até estarem bem cozinhadas; temperar, arrefecer e misturar com ovo cozido picado.",
+          "Estender a massa e cortar círculos. Rechear e fechar bem as bordas.",
+          "Pincelar com ovo e assar a 200 °C até ficarem douradas e quentes por dentro."
+        ]
+      },
+      "variants": [
+        "Existem variantes com queijo, frango, milho ou legumes."
+      ],
+      "serving": [
+        "Servir mornas como petisco ou refeição."
+      ],
+      "commonMistakes": [
+        "Não usar recheio demasiado húmido ou quente."
+      ]
+    },
+    "es": {
+      "overview": "Los discos de masa se doblan sobre el relleno frío y se cierran antes de hornear.",
+      "history": "Las empanadas tienen muchas tradiciones latinoamericanas. En Argentina, el relleno y la forma varían entre regiones.",
+      "flavor": "Masa crujiente o tierna con relleno jugoso y especiado.",
+      "technique": "Enfriar el relleno y sellar bien los bordes de la masa.",
+      "essentials": [
+        "350 g de harina de trigo",
+        "80 g de mantequilla",
+        "150 ml de agua, aproximadamente"
+      ],
+      "recipe": {
+        "label": "Versión casera",
+        "yield": "aprox. 12 empanadas",
+        "time": "aprox. 75 min",
+        "ingredients": [
+          "350 g de harina de trigo",
+          "80 g de mantequilla",
+          "150 ml de agua, aproximadamente",
+          "400 g de carne picada",
+          "2 cebollas",
+          "pimentón",
+          "comino",
+          "2 huevos duros",
+          "1 huevo para pincelar"
+        ],
+        "steps": [
+          "Mezclar harina, mantequilla, agua y sal hasta obtener una masa flexible y dejar reposar en frío.",
+          "Cocinar cebolla y carne picada hasta que estén bien hechas; sazonar, enfriar y mezclar con huevo duro picado.",
+          "Estirar la masa y cortar círculos. Rellenar y cerrar bien los bordes.",
+          "Pincelar con huevo y hornear a 200 °C hasta que estén doradas y calientes por dentro."
+        ]
+      },
+      "variants": [
+        "Existen variantes con queso, pollo, maíz o verduras."
+      ],
+      "serving": [
+        "Servir templadas como aperitivo o comida."
+      ],
+      "commonMistakes": [
+        "No utilizar un relleno demasiado húmedo o caliente."
+      ]
+    },
+    "de": {
+      "overview": "Teigkreise werden um eine abgekühlte Füllung gefaltet und vor dem Backen verschlossen.",
+      "history": "Empanadas haben viele lateinamerikanische Traditionen. In Argentinien unterscheiden sich Füllung und Form regional.",
+      "flavor": "Knuspriger oder zarter Teig mit saftiger, gewürzter Füllung.",
+      "technique": "Füllung abkühlen lassen und Teigränder gut verschließen.",
+      "essentials": [
+        "350 g Weizenmehl",
+        "80 g Butter",
+        "150 ml Wasser, ungefähr"
+      ],
+      "recipe": {
+        "label": "Hausgemachte Variante",
+        "yield": "ca. 12 Empanadas",
+        "time": "ca. 75 Min.",
+        "ingredients": [
+          "350 g Weizenmehl",
+          "80 g Butter",
+          "150 ml Wasser, ungefähr",
+          "400 g Hackfleisch",
+          "2 Zwiebeln",
+          "Paprikapulver",
+          "Kreuzkümmel",
+          "2 hart gekochte Eier",
+          "1 Ei zum Bestreichen"
+        ],
+        "steps": [
+          "Mehl, Butter, Wasser und Salz zu einem geschmeidigen Teig verarbeiten und kühl ruhen lassen.",
+          "Zwiebeln und Hackfleisch durchbraten; würzen, abkühlen lassen und mit gehacktem gekochtem Ei vermischen.",
+          "Teig ausrollen und Kreise ausstechen. Füllen und die Ränder fest zusammendrücken.",
+          "Mit Ei bestreichen und bei 200 °C backen, bis sie goldbraun und durchgehend heiß sind."
+        ]
+      },
+      "variants": [
+        "Es gibt Varianten mit Käse, Hähnchen, Mais oder Gemüse."
+      ],
+      "serving": [
+        "Warm als Snack oder Mahlzeit servieren."
+      ],
+      "commonMistakes": [
+        "Keine zu feuchte oder warme Füllung verwenden."
+      ]
+    }
+  },
+  "asado": {
+    "en": {
+      "overview": "Different cuts of meat are grilled over controlled heat; asado also refers to the social meal.",
+      "history": "In Argentina, asado is closely associated with gaucho culture and communal meals.",
+      "flavor": "Charred, juicy and meat-forward.",
+      "technique": "Use steady embers and adjust time and heat to each cut.",
+      "essentials": [
+        "800 g beef, such as rib-eye",
+        "coarse salt",
+        "parsley"
+      ],
+      "recipe": {
+        "label": "Home version",
+        "yield": "approx. 4 servings",
+        "time": "approx. 45 min",
+        "ingredients": [
+          "800 g beef, such as rib-eye",
+          "coarse salt",
+          "parsley",
+          "2 garlic cloves",
+          "3 tbsp red wine vinegar",
+          "5 tbsp olive oil",
+          "oregano"
+        ],
+        "steps": [
+          "Make chimichurri from chopped parsley, garlic, vinegar, oil and oregano.",
+          "Prepare the grill for direct and indirect heat.",
+          "Salt the meat and grill to the desired safe internal temperature; whole cuts of beef at least 63 °C with three minutes of rest.",
+          "Let the meat rest and serve sliced with chimichurri."
+        ]
+      },
+      "variants": [
+        "Traditional asado can include ribs, sausages and offal; this recipe is a simple home version."
+      ],
+      "serving": [
+        "Serve with bread, salad and chimichurri."
+      ],
+      "commonMistakes": [
+        "Do not let flames burn the meat while the inside remains undercooked."
+      ]
+    },
+    "fr": {
+      "overview": "Différents morceaux de viande sont grillés à chaleur maîtrisée ; l’asado désigne aussi le repas convivial.",
+      "history": "En Argentine, l’asado est étroitement lié à la culture gaucho et aux repas collectifs.",
+      "flavor": "Grillé, juteux et au goût marqué de viande.",
+      "technique": "Utiliser des braises stables et adapter le temps et la chaleur à chaque morceau.",
+      "essentials": [
+        "800 g de bœuf, par exemple de l’entrecôte",
+        "gros sel",
+        "persil"
+      ],
+      "recipe": {
+        "label": "Version maison",
+        "yield": "env. 4 portions",
+        "time": "env. 45 min",
+        "ingredients": [
+          "800 g de bœuf, par exemple de l’entrecôte",
+          "gros sel",
+          "persil",
+          "2 gousses d’ail",
+          "3 c. à soupe de vinaigre de vin rouge",
+          "5 c. à soupe d’huile d’olive",
+          "origan"
+        ],
+        "steps": [
+          "Préparer le chimichurri avec le persil haché, l’ail, le vinaigre, l’huile et l’origan.",
+          "Préparer le gril pour une cuisson directe et indirecte.",
+          "Saler la viande et griller jusqu’à la température à cœur souhaitée et sûre ; pour les morceaux entiers de bœuf, au moins 63 °C avec trois minutes de repos.",
+          "Laisser reposer la viande et servir en tranches avec le chimichurri."
+        ]
+      },
+      "variants": [
+        "L’asado traditionnel peut comprendre côtes, saucisses et abats ; cette recette est une version maison simple."
+      ],
+      "serving": [
+        "Servir avec du pain, de la salade et du chimichurri."
+      ],
+      "commonMistakes": [
+        "Ne pas laisser les flammes brûler la viande alors que l’intérieur reste insuffisamment cuit."
+      ]
+    },
+    "pt": {
+      "overview": "Diferentes cortes de carne são grelhados com calor controlado; asado designa também a refeição de convívio.",
+      "history": "Na Argentina, o asado está intimamente ligado à cultura gaúcha e às refeições em grupo.",
+      "flavor": "Tostado, suculento e com sabor marcado a carne.",
+      "technique": "Utilizar brasas estáveis e adaptar o tempo e o calor a cada corte.",
+      "essentials": [
+        "800 g de carne de vaca, por exemplo entrecôte",
+        "sal grosso",
+        "salsa"
+      ],
+      "recipe": {
+        "label": "Versão caseira",
+        "yield": "cerca de 4 porções",
+        "time": "cerca de 45 min",
+        "ingredients": [
+          "800 g de carne de vaca, por exemplo entrecôte",
+          "sal grosso",
+          "salsa",
+          "2 dentes de alho",
+          "3 colheres de sopa de vinagre de vinho tinto",
+          "5 colheres de sopa de azeite",
+          "orégãos"
+        ],
+        "steps": [
+          "Preparar chimichurri com salsa picada, alho, vinagre, azeite e orégãos.",
+          "Preparar o grelhador com calor direto e indireto.",
+          "Salgar a carne e grelhar até à temperatura interna segura desejada; peças inteiras de carne de vaca devem atingir pelo menos 63 °C com três minutos de repouso.",
+          "Deixar a carne repousar e servir em fatias com chimichurri."
+        ]
+      },
+      "variants": [
+        "O asado tradicional pode incluir costelas, enchidos e miudezas; esta receita é uma versão caseira simples."
+      ],
+      "serving": [
+        "Servir com pão, salada e chimichurri."
+      ],
+      "commonMistakes": [
+        "Não deixar as chamas queimar a carne enquanto o interior permanece mal cozinhado."
+      ]
+    },
+    "es": {
+      "overview": "Distintos cortes de carne se asan con calor controlado; asado también designa la comida compartida.",
+      "history": "En Argentina, el asado está estrechamente ligado a la cultura gaucha y a las comidas colectivas.",
+      "flavor": "Tostado, jugoso y con marcado sabor a carne.",
+      "technique": "Usar brasas estables y adaptar el tiempo y el calor a cada corte.",
+      "essentials": [
+        "800 g de carne de vacuno, por ejemplo entrecot",
+        "sal gruesa",
+        "perejil"
+      ],
+      "recipe": {
+        "label": "Versión casera",
+        "yield": "aprox. 4 raciones",
+        "time": "aprox. 45 min",
+        "ingredients": [
+          "800 g de carne de vacuno, por ejemplo entrecot",
+          "sal gruesa",
+          "perejil",
+          "2 dientes de ajo",
+          "3 cucharadas de vinagre de vino tinto",
+          "5 cucharadas de aceite de oliva",
+          "orégano"
+        ],
+        "steps": [
+          "Preparar chimichurri con perejil picado, ajo, vinagre, aceite y orégano.",
+          "Preparar la parrilla con calor directo e indirecto.",
+          "Salar la carne y asar hasta la temperatura interna segura deseada; los cortes enteros de vacuno deben alcanzar al menos 63 °C con tres minutos de reposo.",
+          "Dejar reposar la carne y servir en lonchas con chimichurri."
+        ]
+      },
+      "variants": [
+        "El asado tradicional puede incluir costillas, embutidos y vísceras; esta receta es una versión casera sencilla."
+      ],
+      "serving": [
+        "Servir con pan, ensalada y chimichurri."
+      ],
+      "commonMistakes": [
+        "No dejar que las llamas quemen la carne mientras el interior queda sin cocinar suficientemente."
+      ]
+    },
+    "de": {
+      "overview": "Verschiedene Fleischstücke werden bei kontrollierter Hitze gegrillt; Asado bezeichnet auch das gesellige Essen.",
+      "history": "In Argentinien ist Asado eng mit der Gaucho-Kultur und gemeinsamen Mahlzeiten verbunden.",
+      "flavor": "Geröstet, saftig und fleischbetont.",
+      "technique": "Gleichmäßige Glut verwenden und Garzeit und Hitze dem jeweiligen Fleischstück anpassen.",
+      "essentials": [
+        "800 g Rindfleisch, etwa Entrecôte",
+        "grobes Salz",
+        "Petersilie"
+      ],
+      "recipe": {
+        "label": "Hausgemachte Variante",
+        "yield": "ca. 4 Portionen",
+        "time": "ca. 45 Min.",
+        "ingredients": [
+          "800 g Rindfleisch, etwa Entrecôte",
+          "grobes Salz",
+          "Petersilie",
+          "2 Knoblauchzehen",
+          "3 EL Rotweinessig",
+          "5 EL Olivenöl",
+          "Oregano"
+        ],
+        "steps": [
+          "Chimichurri aus gehackter Petersilie, Knoblauch, Essig, Öl und Oregano zubereiten.",
+          "Grill für direkte und indirekte Hitze vorbereiten.",
+          "Fleisch salzen und bis zur gewünschten sicheren Kerntemperatur grillen; ganze Rindfleischstücke mindestens 63 °C mit drei Minuten Ruhezeit.",
+          "Fleisch ruhen lassen und in Scheiben mit Chimichurri servieren."
+        ]
+      },
+      "variants": [
+        "Traditionelles Asado kann Rippen, Würste und Innereien umfassen; dieses Rezept ist eine einfache Hausvariante."
+      ],
+      "serving": [
+        "Mit Brot, Salat und Chimichurri servieren."
+      ],
+      "commonMistakes": [
+        "Die Flammen dürfen das Fleisch nicht verbrennen, während es innen noch unzureichend gegart ist."
+      ]
+    }
+  },
+  "pastel-de-choclo": {
+    "en": {
+      "overview": "A filling of meat and onions, often with chicken, eggs and olives, is covered with corn purée and baked.",
+      "history": "Pastel de choclo is a traditional Chilean dish in which corn plays a central role.",
+      "flavor": "Sweetish corn, rich meat and a mildly herbal topping.",
+      "technique": "Cook down the corn mixture before spreading it over the filling.",
+      "essentials": [
+        "700 g corn kernels",
+        "100 ml milk",
+        "basil"
+      ],
+      "recipe": {
+        "label": "Home version",
+        "yield": "approx. 4 servings",
+        "time": "approx. 75 min",
+        "ingredients": [
+          "700 g corn kernels",
+          "100 ml milk",
+          "basil",
+          "400 g minced meat",
+          "2 onions",
+          "200 g cooked chicken",
+          "2 hard-boiled eggs",
+          "black olives",
+          "cumin",
+          "oil"
+        ],
+        "steps": [
+          "Cook onions and minced meat until cooked through, season with cumin.",
+          "Purée corn with milk and basil and cook until thick.",
+          "Arrange meat filling, chicken, eggs and olives in an ovenproof dish. Cover with corn purée.",
+          "Bake at 200 °C until golden and hot throughout, at least 74 °C in the centre."
+        ]
+      },
+      "variants": [
+        "Raisins and a little sugar on top feature in some versions."
+      ],
+      "serving": [
+        "Serve hot, preferably with tomato salad."
+      ],
+      "commonMistakes": [
+        "Do not use corn purée so thin that it runs into the filling."
+      ]
+    },
+    "fr": {
+      "overview": "Une farce de viande et d’oignons, souvent accompagnée de poulet, d’œufs et d’olives, est couverte d’une purée de maïs puis cuite au four.",
+      "history": "Le pastel de choclo est un plat traditionnel chilien dans lequel le maïs joue un rôle central.",
+      "flavor": "Maïs légèrement sucré, viande généreuse et garniture aux notes d’herbes.",
+      "technique": "Faire épaissir le mélange de maïs avant de le répartir sur la farce.",
+      "essentials": [
+        "700 g de grains de maïs",
+        "100 ml de lait",
+        "basilic"
+      ],
+      "recipe": {
+        "label": "Version maison",
+        "yield": "env. 4 portions",
+        "time": "env. 75 min",
+        "ingredients": [
+          "700 g de grains de maïs",
+          "100 ml de lait",
+          "basilic",
+          "400 g de viande hachée",
+          "2 oignons",
+          "200 g de poulet cuit",
+          "2 œufs durs",
+          "olives noires",
+          "cumin",
+          "huile"
+        ],
+        "steps": [
+          "Cuire oignons et viande hachée jusqu’à cuisson complète, assaisonner de cumin.",
+          "Mixer le maïs avec le lait et le basilic et cuire jusqu’à obtenir une purée épaisse.",
+          "Répartir farce de viande, poulet, œufs et olives dans un plat allant au four. Couvrir de purée de maïs.",
+          "Cuire à 200 °C jusqu’à coloration dorée et bien chaud à cœur, au moins 74 °C au centre."
+        ]
+      },
+      "variants": [
+        "Certaines variantes comprennent des raisins secs et un peu de sucre en surface."
+      ],
+      "serving": [
+        "Servir chaud, de préférence avec une salade de tomates."
+      ],
+      "commonMistakes": [
+        "Ne pas utiliser une purée de maïs si liquide qu’elle se mélange à la farce."
+      ]
+    },
+    "pt": {
+      "overview": "Um recheio de carne e cebola, frequentemente com frango, ovos e azeitonas, é coberto com puré de milho e levado ao forno.",
+      "history": "O pastel de choclo é um prato tradicional chileno em que o milho tem um papel central.",
+      "flavor": "Milho adocicado, carne encorpada e cobertura ligeiramente herbácea.",
+      "technique": "Cozinhar a mistura de milho até engrossar antes de a espalhar sobre o recheio.",
+      "essentials": [
+        "700 g de grãos de milho",
+        "100 ml de leite",
+        "manjericão"
+      ],
+      "recipe": {
+        "label": "Versão caseira",
+        "yield": "cerca de 4 porções",
+        "time": "cerca de 75 min",
+        "ingredients": [
+          "700 g de grãos de milho",
+          "100 ml de leite",
+          "manjericão",
+          "400 g de carne picada",
+          "2 cebolas",
+          "200 g de frango cozinhado",
+          "2 ovos cozidos",
+          "azeitonas pretas",
+          "cominhos",
+          "óleo"
+        ],
+        "steps": [
+          "Cozinhar cebola e carne picada até estarem bem cozinhadas e temperar com cominhos.",
+          "Triturar milho com leite e manjericão e cozinhar até obter um puré espesso.",
+          "Distribuir o recheio de carne, frango, ovos e azeitonas num recipiente de forno. Cobrir com puré de milho.",
+          "Assar a 200 °C até dourar e ficar bem quente por dentro, pelo menos 74 °C no centro."
+        ]
+      },
+      "variants": [
+        "Algumas variantes incluem passas e um pouco de açúcar por cima."
+      ],
+      "serving": [
+        "Servir quente, de preferência com salada de tomate."
+      ],
+      "commonMistakes": [
+        "Não usar um puré de milho tão líquido que escorra para o recheio."
+      ]
+    },
+    "es": {
+      "overview": "Un relleno de carne y cebolla, a menudo con pollo, huevos y aceitunas, se cubre con puré de maíz y se hornea.",
+      "history": "El pastel de choclo es un plato tradicional chileno en el que el maíz tiene un papel central.",
+      "flavor": "Maíz ligeramente dulce, carne intensa y cobertura con suaves notas de hierbas.",
+      "technique": "Cocinar la mezcla de maíz hasta espesar antes de repartirla sobre el relleno.",
+      "essentials": [
+        "700 g de granos de maíz",
+        "100 ml de leche",
+        "albahaca"
+      ],
+      "recipe": {
+        "label": "Versión casera",
+        "yield": "aprox. 4 raciones",
+        "time": "aprox. 75 min",
+        "ingredients": [
+          "700 g de granos de maíz",
+          "100 ml de leche",
+          "albahaca",
+          "400 g de carne picada",
+          "2 cebollas",
+          "200 g de pollo cocinado",
+          "2 huevos duros",
+          "aceitunas negras",
+          "comino",
+          "aceite"
+        ],
+        "steps": [
+          "Cocinar cebolla y carne picada hasta que estén bien hechas y sazonar con comino.",
+          "Triturar el maíz con leche y albahaca y cocer hasta obtener un puré espeso.",
+          "Distribuir relleno de carne, pollo, huevos y aceitunas en una fuente para horno. Cubrir con puré de maíz.",
+          "Hornear a 200 °C hasta dorar y calentar por completo, al menos 74 °C en el centro."
+        ]
+      },
+      "variants": [
+        "Algunas variantes incluyen pasas y un poco de azúcar por encima."
+      ],
+      "serving": [
+        "Servir caliente, preferiblemente con ensalada de tomate."
+      ],
+      "commonMistakes": [
+        "No usar un puré de maíz tan líquido que penetre en el relleno."
+      ]
+    },
+    "de": {
+      "overview": "Eine Füllung aus Fleisch und Zwiebeln, oft mit Hähnchen, Eiern und Oliven, wird mit Maispüree bedeckt und gebacken.",
+      "history": "Pastel de Choclo ist ein traditionelles chilenisches Gericht, bei dem Mais im Mittelpunkt steht.",
+      "flavor": "Leicht süßlicher Mais, gehaltvolles Fleisch und eine milde Kräuternote der Haube.",
+      "technique": "Maismischung einkochen, bevor sie auf der Füllung verteilt wird.",
+      "essentials": [
+        "700 g Maiskörner",
+        "100 ml Milch",
+        "Basilikum"
+      ],
+      "recipe": {
+        "label": "Hausgemachte Variante",
+        "yield": "ca. 4 Portionen",
+        "time": "ca. 75 Min.",
+        "ingredients": [
+          "700 g Maiskörner",
+          "100 ml Milch",
+          "Basilikum",
+          "400 g Hackfleisch",
+          "2 Zwiebeln",
+          "200 g gegartes Hähnchen",
+          "2 hart gekochte Eier",
+          "schwarze Oliven",
+          "Kreuzkümmel",
+          "Öl"
+        ],
+        "steps": [
+          "Zwiebeln und Hackfleisch durchbraten, mit Kreuzkümmel würzen.",
+          "Mais mit Milch und Basilikum pürieren und zu einem dicken Püree einkochen.",
+          "Fleischfüllung, Hähnchen, Eier und Oliven in einer ofenfesten Form verteilen. Mit Maispüree bedecken.",
+          "Bei 200 °C backen, bis die Oberfläche goldbraun und alles durchgehend heiß ist, mindestens 74 °C in der Mitte."
+        ]
+      },
+      "variants": [
+        "Rosinen und etwas Zucker auf der Oberfläche gehören zu manchen Varianten."
+      ],
+      "serving": [
+        "Warm servieren, gern mit Tomatensalat."
+      ],
+      "commonMistakes": [
+        "Kein so dünnes Maispüree verwenden, dass es in die Füllung läuft."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalSummaryLocale, ArticleBody>>;
