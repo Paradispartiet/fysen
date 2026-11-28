@@ -374,5 +374,211 @@ export const draftInternationalLegacyArticles1 = {
         "Nudelwasser zu stark salzen, obwohl Pecorino und Guanciale bereits sehr salzig sind."
       ]
     }
+  },
+  "ramen": {
+    "fr": {
+      "overview": "Le ramen est une famille de soupes de nouilles, et non une recette unique. Un bon bol repose sur l’équilibre entre le corps du bouillon, le tare concentré, salé et riche en umami, la texture élastique des nouilles et l’huile aromatique qui réunit parfum et saveur.",
+      "history": "Le ramen s’est développé au Japon sous l’influence manifeste des nouilles de blé chinoises. Au cours du XXe siècle, des styles locaux sont apparus dans tout le pays ; le terme englobe aujourd’hui les soupes claires shoyu et shio ainsi que les riches variantes tonkotsu et miso.",
+      "flavor": "La saveur peut être légère et salée, profonde et fermentée ou très riche. Toutes les variantes ont en commun une nette présence d’umami et le contraste entre soupe chaude, nouilles élastiques et garnitures.",
+      "technique": "Penser en composants : préparer séparément le bouillon, le tare et l’huile aromatique, puis ajuster leur équilibre dans le bol. Cuire les nouilles au dernier moment ; ne pas les laisser tremper dans la soupe avant de servir.",
+      "essentials": [
+        "Bouillon de poulet, de porc, de fruits de mer, de champignons ou de légumes.",
+        "Tare : base d’assaisonnement concentrée à base de sauce soja, de miso ou de sel.",
+        "Nouilles de blé alcalines à la texture élastique caractéristique.",
+        "Huile aromatique et garnitures telles que des œufs, des oignons nouveaux, du nori, des champignons ou de la viande."
+      ],
+      "recipe": {
+        "label": "Version maison inspirée du shoyu",
+        "yield": "4 portions",
+        "time": "env. 60 min",
+        "ingredients": [
+          "1,5 l de bouillon de poulet ou de légumes",
+          "30 g de gingembre en tranches",
+          "4 gousses d’ail légèrement écrasées",
+          "150 g de shiitakés ou autres champignons",
+          "5 c. à soupe de sauce soja",
+          "1 c. à soupe de vinaigre de riz",
+          "1 c. à café d’huile de sésame",
+          "400 g de nouilles ramen ou de nouilles de blé",
+          "4 œufs, facultatifs",
+          "oignons nouveaux, nori et garnitures au choix"
+        ],
+        "steps": [
+          "Faire mijoter doucement le bouillon, le gingembre, l’ail et les champignons pendant 25–30 minutes.",
+          "Mélanger la sauce soja, le vinaigre de riz et l’huile de sésame, puis répartir ce tare simple dans quatre bols.",
+          "Préparer les garnitures et, si l’on utilise des œufs, les faire bouillir 6–7 minutes avant de les refroidir rapidement.",
+          "Cuire les nouilles séparément juste avant de servir et bien les égoutter.",
+          "Verser le bouillon chaud sur le tare, ajouter les nouilles et les garnitures, puis goûter avant de saler davantage si nécessaire."
+        ]
+      },
+      "variants": [
+        "Shoyu : tare à base de sauce soja et souvent un bouillon plus clair.",
+        "Miso : caractère fermenté plus riche et souvent davantage de corps.",
+        "Tonkotsu : bouillon de porc émulsionné, très onctueux en bouche.",
+        "Shio : tare à base de sel, au caractère léger et précis."
+      ],
+      "serving": [
+        "Servir très chaud et manger dès que les nouilles rejoignent la soupe.",
+        "Les garnitures doivent apporter du contraste : par exemple, un œuf mollet, des oignons nouveaux et du nori croustillant."
+      ],
+      "commonMistakes": [
+        "Cuire les nouilles dans le bouillon lui-même, ce qui rend la soupe amidonnée.",
+        "Saler complètement le bouillon avant d’ajouter le tare.",
+        "Surcharger le bol de garnitures au point de déséquilibrer la soupe."
+      ]
+    },
+    "pt": {
+      "overview": "O ramen é uma família de sopas de noodles, não uma receita única. Uma boa taça depende do equilíbrio entre o corpo do caldo, o concentrado tare salgado e rico em umami, a textura elástica dos noodles e um óleo aromático que une aroma e sabor.",
+      "history": "O ramen desenvolveu-se no Japão sob clara influência dos noodles de trigo chineses. Ao longo do século XX surgiram estilos locais em todo o país, e hoje o nome abrange desde sopas claras shoyu e shio até às variantes encorpadas tonkotsu e miso.",
+      "flavor": "O sabor pode ser leve e salgado, profundo e fermentado ou muito encorpado. Todas as variantes têm em comum uma camada distinta de umami e o contraste entre sopa quente, noodles elásticos e guarnições.",
+      "technique": "Pensar em componentes: preparar separadamente o caldo, o tare e o óleo aromático e ajustar o equilíbrio na taça. Cozer os noodles no último momento; não os deixar na sopa antes de servir.",
+      "essentials": [
+        "Caldo de frango, porco, marisco, cogumelos ou legumes.",
+        "Tare – base concentrada de tempero feita com molho de soja, miso ou sal.",
+        "Noodles alcalinos de trigo com uma textura elástica característica.",
+        "Óleo aromático e guarnições como ovos, cebolinha-verde, nori, cogumelos ou carne."
+      ],
+      "recipe": {
+        "label": "Versão caseira inspirada no shoyu",
+        "yield": "4 porções",
+        "time": "cerca de 60 min",
+        "ingredients": [
+          "1,5 l de caldo de galinha ou de legumes",
+          "30 g de gengibre em fatias",
+          "4 dentes de alho ligeiramente esmagados",
+          "150 g de shiitake ou outros cogumelos",
+          "5 colheres de sopa de molho de soja",
+          "1 colher de sopa de vinagre de arroz",
+          "1 colher de chá de óleo de sésamo",
+          "400 g de noodles ramen ou de trigo",
+          "4 ovos, opcionais",
+          "cebolinha-verde, nori e guarnições à escolha"
+        ],
+        "steps": [
+          "Cozinhar suavemente o caldo, o gengibre, o alho e os cogumelos durante 25–30 minutos.",
+          "Misturar o molho de soja, o vinagre de arroz e o óleo de sésamo e dividir este tare simples por quatro taças.",
+          "Preparar as guarnições e, caso se usem ovos, cozê-los durante 6–7 minutos antes de os arrefecer rapidamente.",
+          "Cozer os noodles separadamente imediatamente antes de servir e escorrê-los bem.",
+          "Verter o caldo quente sobre o tare, juntar os noodles e as guarnições e provar antes de acrescentar mais sal, se necessário."
+        ]
+      },
+      "variants": [
+        "Shoyu: tare à base de molho de soja e frequentemente um caldo mais claro.",
+        "Miso: caráter fermentado mais rico e muitas vezes mais corpo.",
+        "Tonkotsu: caldo de porco emulsionado com uma textura muito encorpada na boca.",
+        "Shio: tare à base de sal, de caráter leve e preciso."
+      ],
+      "serving": [
+        "Servir bem quente e comer assim que os noodles entrarem em contacto com a sopa.",
+        "As guarnições devem criar contraste, por exemplo um ovo de gema mole, cebolinha-verde fresca e nori estaladiço."
+      ],
+      "commonMistakes": [
+        "Cozer os noodles no próprio caldo, tornando a sopa demasiado rica em amido.",
+        "Salgar completamente o caldo antes de juntar o tare.",
+        "Sobrecarregar a taça com guarnições, fazendo a sopa perder o equilíbrio."
+      ]
+    },
+    "es": {
+      "overview": "El ramen es una familia de sopas de fideos, no una receta única. Un buen bol depende del equilibrio entre el cuerpo del caldo, el concentrado tare salado y rico en umami, la elasticidad de los fideos y un aceite aromático que une aroma y sabor.",
+      "history": "El ramen se desarrolló en Japón bajo una clara influencia de los fideos de trigo chinos. A lo largo del siglo XX surgieron estilos locales por todo el país, y hoy el nombre abarca desde sopas claras shoyu y shio hasta variantes intensas tonkotsu y miso.",
+      "flavor": "El sabor puede ser ligero y salado, profundo y fermentado o muy intenso. Todas las variantes comparten una marcada presencia de umami y el contraste entre sopa caliente, fideos elásticos y guarniciones.",
+      "technique": "Pensar en componentes: preparar por separado el caldo, el tare y el aceite aromático y ajustar su equilibrio en el bol. Cocer los fideos en el último momento; no dejarlos reposar en la sopa antes de servir.",
+      "essentials": [
+        "Caldo de pollo, cerdo, marisco, setas o verduras.",
+        "Tare: base de condimento concentrada hecha con salsa de soja, miso o sal.",
+        "Fideos alcalinos de trigo con una textura elástica característica.",
+        "Aceite aromático y guarniciones como huevos, cebolleta, nori, setas o carne."
+      ],
+      "recipe": {
+        "label": "Versión casera inspirada en el shoyu",
+        "yield": "4 raciones",
+        "time": "aprox. 60 min",
+        "ingredients": [
+          "1,5 l de caldo de pollo o verduras",
+          "30 g de jengibre en rodajas",
+          "4 dientes de ajo ligeramente aplastados",
+          "150 g de shiitake u otras setas",
+          "5 cucharadas de salsa de soja",
+          "1 cucharada de vinagre de arroz",
+          "1 cucharadita de aceite de sésamo",
+          "400 g de fideos ramen o de trigo",
+          "4 huevos, opcionales",
+          "cebolleta, nori y guarniciones al gusto"
+        ],
+        "steps": [
+          "Cocer suavemente el caldo, el jengibre, el ajo y las setas durante 25–30 minutos.",
+          "Mezclar la salsa de soja, el vinagre de arroz y el aceite de sésamo y repartir este tare sencillo entre cuatro boles.",
+          "Preparar las guarniciones y, si se usan huevos, cocerlos durante 6–7 minutos antes de enfriarlos rápidamente.",
+          "Cocer los fideos por separado justo antes de servir y escurrirlos bien.",
+          "Verter el caldo caliente sobre el tare, añadir fideos y guarniciones, y probar antes de añadir más sal si es necesario."
+        ]
+      },
+      "variants": [
+        "Shoyu: tare a base de salsa de soja y a menudo un caldo más claro.",
+        "Miso: carácter fermentado más intenso y a menudo mayor cuerpo.",
+        "Tonkotsu: caldo de cerdo emulsionado con una sensación muy untuosa en boca.",
+        "Shio: tare a base de sal, con un carácter ligero y preciso."
+      ],
+      "serving": [
+        "Servir muy caliente y comer en cuanto los fideos entren en contacto con la sopa.",
+        "Las guarniciones deben aportar contraste, por ejemplo un huevo de yema blanda, cebolleta fresca y nori crujiente."
+      ],
+      "commonMistakes": [
+        "Cocer los fideos en el propio caldo, lo que vuelve la sopa demasiado almidonada.",
+        "Salar por completo el caldo antes de añadir el tare.",
+        "Sobrecargar el bol de guarniciones hasta que la sopa pierda su equilibrio."
+      ]
+    },
+    "de": {
+      "overview": "Ramen ist eine Familie von Nudelsuppen, kein einzelnes Rezept. Eine gute Schüssel hängt vom Gleichgewicht zwischen dem Körper der Brühe, dem salzigen, umamireichen Tare-Konzentrat, dem Biss der Nudeln und einem Aromaöl ab, das Duft und Geschmack verbindet.",
+      "history": "Ramen entwickelte sich in Japan unter deutlichem Einfluss chinesischer Weizennudeln. Im Laufe des 20. Jahrhunderts entstanden im ganzen Land lokale Stile; heute umfasst der Begriff klare Shoyu- und Shio-Suppen ebenso wie gehaltvolle Tonkotsu- und Miso-Varianten.",
+      "flavor": "Der Geschmack kann leicht und salzig, tief und fermentiert oder sehr gehaltvoll sein. Allen gemeinsam sind eine deutliche Umami-Note und der Kontrast zwischen heißer Suppe, elastischen Nudeln und Einlagen.",
+      "technique": "In Komponenten denken: Brühe, Tare und Aromaöl getrennt zubereiten und in der Schüssel aufeinander abstimmen. Nudeln erst zum Schluss kochen und vor dem Servieren nicht in der Suppe stehen lassen.",
+      "essentials": [
+        "Brühe aus Huhn, Schwein, Meeresfrüchten, Pilzen oder Gemüse.",
+        "Tare – eine konzentrierte Würzbasis aus Sojasauce, Miso oder Salz.",
+        "Alkalische Weizennudeln mit charakteristisch elastischer Textur.",
+        "Aromaöl und Einlagen wie Eier, Frühlingszwiebeln, Nori, Pilze oder Fleisch."
+      ],
+      "recipe": {
+        "label": "Shoyu-inspirierte Hausvariante",
+        "yield": "4 Portionen",
+        "time": "ca. 60 Min.",
+        "ingredients": [
+          "1,5 l Hühner- oder Gemüsebrühe",
+          "30 g Ingwer in Scheiben",
+          "4 Knoblauchzehen, leicht angedrückt",
+          "150 g Shiitake oder andere Pilze",
+          "5 EL Sojasauce",
+          "1 EL Reisessig",
+          "1 TL Sesamöl",
+          "400 g Ramen- oder Weizennudeln",
+          "4 Eier, optional",
+          "Frühlingszwiebeln, Nori und Einlagen nach Wahl"
+        ],
+        "steps": [
+          "Brühe, Ingwer, Knoblauch und Pilze 25–30 Minuten sanft köcheln lassen.",
+          "Sojasauce, Reisessig und Sesamöl vermischen und diese einfache Tare auf vier Schüsseln verteilen.",
+          "Einlagen vorbereiten und gegebenenfalls Eier 6–7 Minuten kochen, danach rasch abkühlen.",
+          "Nudeln unmittelbar vor dem Servieren separat kochen und gut abtropfen lassen.",
+          "Heiße Brühe über die Tare gießen, Nudeln und Einlagen zugeben und abschmecken, bevor bei Bedarf nachgesalzen wird."
+        ]
+      },
+      "variants": [
+        "Shoyu: Tare auf Sojasaucenbasis und oft eine klarere Brühe.",
+        "Miso: gehaltvollerer, fermentierter Charakter und oft mehr Körper.",
+        "Tonkotsu: emulgierte Schweinebrühe mit sehr reichhaltigem Mundgefühl.",
+        "Shio: Tare auf Salzbasis mit leichtem, präzisem Charakter."
+      ],
+      "serving": [
+        "Sehr heiß servieren und essen, sobald die Nudeln in die Suppe kommen.",
+        "Einlagen sollen Kontrast schaffen, etwa ein weich gekochtes Ei, frische Frühlingszwiebeln und knuspriges Nori."
+      ],
+      "commonMistakes": [
+        "Nudeln direkt in der Brühe kochen, wodurch die Suppe stärkehaltig wird.",
+        "Brühe vollständig salzen, bevor die Tare zugegeben wird.",
+        "Die Schüssel mit Einlagen überladen, sodass die Suppe ihr Gleichgewicht verliert."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
