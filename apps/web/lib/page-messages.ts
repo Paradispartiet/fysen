@@ -1,3 +1,4 @@
+import { draftInternationalPages } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 export const pageMessages = {
   "nb": {
@@ -476,6 +477,7 @@ export const pageMessages = {
     "saveRetry": "Try saving again",
     "save": "Save to My food"
   }
+  ,...draftInternationalPages
 } as const;
 export type PageKey = keyof typeof pageMessages.nb;
 export function pageText(locale: PreviewLocale, key: PageKey, values: Record<string, string | number> = {}): string {
