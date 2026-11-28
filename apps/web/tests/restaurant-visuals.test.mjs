@@ -163,3 +163,23 @@ test('all eight Egon illustrations remain withheld after accuracy review', () =>
  assert.equal(p.logo,'/restaurants/egon-byporten/logo.svg');
  }
 });
+
+test('ten additional catalog branches share Peppes logo, never branch photos', () => {
+ for (const [name,address] of [
+ ['Grorud','Bergensveien 2A'], ['Hauketo','Nedre Prinsdals vei 1'],
+ ['Lambertseter','Oberst Rodes vei 42'], ['Løren','Lørenveien 42'],
+ ['Nydalen','Nydalsveien 36A'], ['Oslo S','Jernbanetorget 1'],
+ ['Røa','Griniveien 1'], ['Skøyen','Karenslyst Allé 18'],
+ ['Solli plass','Henrik Ibsens gate 100'], ['Tåsen','Tåsenveien 31A']
+ ]) {
+   const fullName = 'Peppes Pizza ' + name;
+   const p = restaurantVisuals({name:fullName,address:address+', Oslo'});
+   assert.ok(p, fullName);
+   assert.equal(p.logo,'/restaurants/peppes/logo.svg');
+   assert.equal(p.exterior,null);
+   assert.equal(p.interior,null);
+   assert.equal(restaurantVisuals({name:fullName,address:address+'0'}),null);
+   assert.equal(restaurantVisuals({name:fullName,address:'Other street 1'}),null);
+   assert.equal(restaurantVisuals({name:'Unrelated Pizza',address}),null);
+ }
+});
