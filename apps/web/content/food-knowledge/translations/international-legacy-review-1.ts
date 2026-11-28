@@ -3440,5 +3440,417 @@ export const draftInternationalLegacyArticles1 = {
         "Mageres Fleisch verwenden und zu lange garen."
       ]
     }
+  },
+  "chana-masala": {
+    "fr": {
+      "overview": "Le chana masala montre toute la profondeur de saveur que peut offrir une simple légumineuse. Les pois chiches mijotent dans un masala concentré d’oignons, de tomates et d’épices jusqu’à ce que la sauce les enrobe, puis le plat est souvent relevé d’acidité et d’herbes fraîches.",
+      "history": "Ce plat existe sous de nombreuses formes dans le nord de l’Inde et au Pakistan et se rapproche de plats comme le chole. Le mélange d’épices et la consistance, plus sèche ou plus en sauce, varient selon les régions, les foyers et les occasions.",
+      "flavor": "Chaleureusement épicé, terreux et acidulé, avec la douceur des oignons longuement revenus et des tomates. L’amchur ou le citron peuvent apporter la fraîcheur finale caractéristique.",
+      "technique": "Cuire le masala suffisamment longtemps pour faire disparaître le goût cru des oignons et des tomates. Écraser quelques pois chiches contre la paroi de la casserole pour lier la sauce sans beaucoup de matière grasse supplémentaire.",
+      "essentials": [
+        "Pois chiches cuits avec un peu de liquide de cuisson.",
+        "Oignon, tomate, gingembre et ail pour une base de masala concentrée.",
+        "Cumin, coriandre, garam masala et piment.",
+        "Acidité apportée par l’amchur, le citron ou le tamarin selon le style."
+      ],
+      "recipe": {
+        "label": "Chana masala",
+        "yield": "4 portions",
+        "time": "env. 45 min",
+        "ingredients": [
+          "2 boîtes de pois chiches, rincés",
+          "2 oignons finement hachés",
+          "3 tomates ou 1 boîte de tomates concassées",
+          "3 gousses d’ail",
+          "20 g de gingembre",
+          "1 c. à café de graines de cumin",
+          "2 c. à café de coriandre moulue",
+          "1 c. à café de garam masala",
+          "piment et curcuma selon le goût",
+          "1 c. à café d’amchur ou de jus de citron",
+          "coriandre"
+        ],
+        "steps": [
+          "Faire revenir le cumin dans l’huile jusqu’à ce qu’il soit parfumé, ajouter les oignons et les faire bien dorer.",
+          "Ajouter le gingembre, l’ail et les épices sèches, puis faire revenir brièvement.",
+          "Ajouter les tomates et réduire le masala jusqu’à ce qu’il soit épais et brillant.",
+          "Ajouter les pois chiches et un peu d’eau, laisser mijoter 15–20 minutes et écraser quelques pois chiches pour lier la sauce.",
+          "Terminer avec le garam masala, une touche d’acidité et de la coriandre fraîche."
+        ]
+      },
+      "variants": [
+        "Chole dans différents styles du Pendjab.",
+        "Chana plus sec, servi en en-cas ou en garniture.",
+        "Versions plus foncées avec du thé, de l’amla ou d’autres ingrédients donnant une couleur et une saveur profondes."
+      ],
+      "serving": [
+        "Servir avec du riz, du roti, du naan ou du bhatura selon le style.",
+        "Oignon cru, citron et herbes apportent un contraste frais."
+      ],
+      "commonMistakes": [
+        "Arrêter la cuisson du masala avant que les oignons et les tomates soient suffisamment réduits.",
+        "Trop d’eau, transformant le plat en soupe de pois chiches liquide.",
+        "Oublier l’acidité et obtenir un profil d’épices plat et lourd."
+      ]
+    },
+    "pt": {
+      "overview": "O chana masala mostra a profundidade de sabor que se pode obter a partir de uma leguminosa simples. O grão-de-bico é cozinhado em lume brando num masala concentrado de cebola, tomate e especiarias até o molho o envolver, e o prato é frequentemente finalizado com acidez e ervas frescas.",
+      "history": "O prato existe em muitas formas no norte da Índia e no Paquistão e aproxima-se de pratos como o chole. A mistura de especiarias e a consistência, mais seca ou com mais molho, variam entre regiões, famílias e ocasiões.",
+      "flavor": "Com especiarias quentes, terroso e ácido, com doçura da cebola longamente refogada e do tomate. O amchur ou o limão podem dar a frescura final característica.",
+      "technique": "Cozinhar o masala durante tempo suficiente para desaparecerem os sabores crus da cebola e do tomate. Esmagar algum grão-de-bico contra a parede do tacho para ligar o molho sem muita gordura adicional.",
+      "essentials": [
+        "Grão-de-bico cozido com um pouco do líquido da cozedura.",
+        "Cebola, tomate, gengibre e alho para uma base concentrada de masala.",
+        "Cominhos, coentros, garam masala e malagueta.",
+        "Acidez de amchur, limão ou tamarindo, consoante o estilo."
+      ],
+      "recipe": {
+        "label": "Chana masala",
+        "yield": "4 porções",
+        "time": "cerca de 45 min",
+        "ingredients": [
+          "2 latas de grão-de-bico, lavado",
+          "2 cebolas finamente picadas",
+          "3 tomates ou 1 lata de tomate picado",
+          "3 dentes de alho",
+          "20 g de gengibre",
+          "1 colher de chá de sementes de cominhos",
+          "2 colheres de chá de coentros em pó",
+          "1 colher de chá de garam masala",
+          "malagueta e curcuma a gosto",
+          "1 colher de chá de amchur ou sumo de limão",
+          "coentros"
+        ],
+        "steps": [
+          "Fritar os cominhos em óleo até libertarem o aroma, juntar a cebola e deixar alourar bem.",
+          "Juntar gengibre, alho e especiarias secas e saltear brevemente.",
+          "Juntar o tomate e reduzir o masala até ficar espesso e brilhante.",
+          "Juntar o grão-de-bico e um pouco de água, cozinhar em lume brando durante 15–20 minutos e esmagar alguns grãos para ligar o molho.",
+          "Finalizar com garam masala, acidez e coentros frescos."
+        ]
+      },
+      "variants": [
+        "Chole em vários estilos do Panjabe.",
+        "Chana mais seco servido como petisco ou recheio.",
+        "Versões mais escuras com chá, amla ou outros ingredientes que conferem cor e sabor intensos."
+      ],
+      "serving": [
+        "Servir com arroz, roti, naan ou bhatura, consoante o estilo.",
+        "Cebola crua, limão e ervas dão um contraste fresco."
+      ],
+      "commonMistakes": [
+        "Interromper a cozedura do masala antes de a cebola e o tomate reduzirem suficientemente.",
+        "Demasiada água, transformando o prato numa sopa rala de grão-de-bico.",
+        "Esquecer a acidez e obter um perfil de especiarias pesado e sem vivacidade."
+      ]
+    },
+    "es": {
+      "overview": "El chana masala muestra la profundidad de sabor que se puede conseguir con una legumbre sencilla. Los garbanzos se cuecen a fuego lento en un masala concentrado de cebolla, tomate y especias hasta que la salsa los recubre; el plato suele terminarse con acidez y hierbas frescas.",
+      "history": "El plato existe en muchas formas en el norte de la India y Pakistán y se aproxima a platos como el chole. La mezcla de especias y la consistencia, más seca o con más salsa, varían según las regiones, los hogares y las ocasiones.",
+      "flavor": "Con especias cálidas, terroso y ácido, con el dulzor de la cebolla cocinada lentamente y el tomate. El amchur o el limón pueden aportar el toque fresco característico.",
+      "technique": "Cocinar el masala el tiempo suficiente para que desaparezcan los sabores crudos de la cebolla y el tomate. Aplastar algunos garbanzos contra la pared de la cazuela para ligar la salsa sin mucha grasa adicional.",
+      "essentials": [
+        "Garbanzos cocidos con un poco de líquido de cocción.",
+        "Cebolla, tomate, jengibre y ajo para una base concentrada de masala.",
+        "Comino, cilantro, garam masala y chile.",
+        "Acidez de amchur, limón o tamarindo, según el estilo."
+      ],
+      "recipe": {
+        "label": "Chana masala",
+        "yield": "4 raciones",
+        "time": "aprox. 45 min",
+        "ingredients": [
+          "2 latas de garbanzos, enjuagados",
+          "2 cebollas finamente picadas",
+          "3 tomates o 1 lata de tomate troceado",
+          "3 dientes de ajo",
+          "20 g de jengibre",
+          "1 cucharadita de semillas de comino",
+          "2 cucharaditas de cilantro molido",
+          "1 cucharadita de garam masala",
+          "chile y cúrcuma al gusto",
+          "1 cucharadita de amchur o zumo de limón",
+          "cilantro"
+        ],
+        "steps": [
+          "Freír el comino en aceite hasta que desprenda su aroma, añadir la cebolla y dorarla bien.",
+          "Añadir jengibre, ajo y especias secas y sofreír brevemente.",
+          "Añadir el tomate y reducir el masala hasta que esté espeso y brillante.",
+          "Añadir los garbanzos y un poco de agua, cocer a fuego lento durante 15–20 minutos y aplastar algunos garbanzos para ligar la salsa.",
+          "Terminar con garam masala, un toque ácido y cilantro fresco."
+        ]
+      },
+      "variants": [
+        "Chole en distintos estilos del Punyab.",
+        "Chana más seco servido como aperitivo o relleno.",
+        "Versiones más oscuras con té, amla u otros ingredientes que aportan color y sabor intensos."
+      ],
+      "serving": [
+        "Servir con arroz, roti, naan o bhatura según el estilo.",
+        "La cebolla cruda, el limón y las hierbas aportan un contraste fresco."
+      ],
+      "commonMistakes": [
+        "Interrumpir la cocción del masala antes de que la cebolla y el tomate se hayan reducido suficientemente.",
+        "Demasiada agua, convirtiendo el plato en una sopa aguada de garbanzos.",
+        "Olvidar la acidez y obtener un perfil de especias pesado y sin viveza."
+      ]
+    },
+    "de": {
+      "overview": "Chana Masala zeigt, wie viel Geschmackstiefe sich aus einer einfachen Hülsenfrucht entwickeln lässt. Kichererbsen köcheln in einem konzentrierten Masala aus Zwiebeln, Tomaten und Gewürzen, bis die Sauce sie umhüllt. Oft wird das Gericht mit Säure und frischen Kräutern vollendet.",
+      "history": "Das Gericht existiert in vielen Formen in Nordindien und Pakistan und überschneidet sich mit Gerichten wie Chole. Gewürzmischung und Konsistenz, trockener oder sauciger, variieren je nach Region, Haushalt und Anlass.",
+      "flavor": "Warm gewürzt, erdig und säuerlich, mit Süße von lange gebratenen Zwiebeln und Tomaten. Amchur oder Zitrone können die charakteristische frische Abschlussnote liefern.",
+      "technique": "Das Masala lange genug garen, damit der rohe Geschmack von Zwiebeln und Tomaten verschwindet. Einige Kichererbsen am Topfrand zerdrücken, um die Sauce ohne viel zusätzliches Fett zu binden.",
+      "essentials": [
+        "Gekochte Kichererbsen mit etwas Kochflüssigkeit.",
+        "Zwiebeln, Tomaten, Ingwer und Knoblauch für eine konzentrierte Masala-Basis.",
+        "Kreuzkümmel, Koriander, Garam Masala und Chili.",
+        "Säure aus Amchur, Zitrone oder Tamarinde je nach Stil."
+      ],
+      "recipe": {
+        "label": "Chana Masala",
+        "yield": "4 Portionen",
+        "time": "ca. 45 Min.",
+        "ingredients": [
+          "2 Dosen Kichererbsen, abgespült",
+          "2 Zwiebeln, fein gehackt",
+          "3 Tomaten oder 1 Dose gehackte Tomaten",
+          "3 Knoblauchzehen",
+          "20 g Ingwer",
+          "1 TL Kreuzkümmelsamen",
+          "2 TL gemahlener Koriander",
+          "1 TL Garam Masala",
+          "Chili und Kurkuma nach Geschmack",
+          "1 TL Amchur oder Zitronensaft",
+          "Koriander"
+        ],
+        "steps": [
+          "Kreuzkümmel in Öl anrösten, bis er duftet, Zwiebeln zugeben und kräftig goldbraun braten.",
+          "Ingwer, Knoblauch und trockene Gewürze zugeben und kurz anbraten.",
+          "Tomaten zugeben und das Masala einkochen, bis es dick ist und glänzt.",
+          "Kichererbsen und etwas Wasser zugeben, 15–20 Minuten köcheln lassen und einige Kichererbsen zerdrücken, um die Sauce zu binden.",
+          "Mit Garam Masala, Säure und frischem Koriander vollenden."
+        ]
+      },
+      "variants": [
+        "Chole in verschiedenen Punjabi-Stilen.",
+        "Trockeneres Chana als Snack oder Füllung.",
+        "Dunklere Varianten mit Tee, Amla oder anderen Zutaten für intensive Farbe und Geschmack."
+      ],
+      "serving": [
+        "Je nach Stil mit Reis, Roti, Naan oder Bhatura servieren.",
+        "Rohe Zwiebeln, Zitrone und Kräuter bieten einen frischen Kontrast."
+      ],
+      "commonMistakes": [
+        "Das Masala zu früh vom Herd nehmen, bevor Zwiebeln und Tomaten ausreichend eingekocht sind.",
+        "Zu viel Wasser, sodass eine dünne Kichererbsensuppe entsteht.",
+        "Säure vergessen und dadurch ein flaches, schweres Gewürzprofil erhalten."
+      ]
+    }
+  },
+  "dosa": {
+    "fr": {
+      "overview": "Le dosa tire son caractère de la fermentation : le riz et l’urad dal sont broyés en une pâte lisse qui développe de l’acidité, des arômes et la capacité de devenir à la fois croustillante et légère. Il peut être servi nature ou garni, notamment de pommes de terre épicées dans le masala dosa.",
+      "history": "Le dosa a une longue tradition dans le sud de l’Inde et existe sous de nombreuses formes régionales. Les cartes des restaurants modernes vont du paper dosa très fin aux versions plus épaisses, plus souples ou à base d’autres céréales.",
+      "flavor": "Légèrement acidulé, aux notes de noisette et de grillé, avec un croustillant marqué équilibré par le sambar et les chutneys crémeux.",
+      "technique": "La fermentation exige suffisamment de temps et la poêle doit être chaude sans l’être au point que la pâte prenne avant de pouvoir être étalée finement. Ajouter la matière grasse sur les bords après avoir étalé le dosa.",
+      "essentials": [
+        "Riz et urad dal trempés séparément.",
+        "Fermentation pour l’acidité, la légèreté et les propriétés de cuisson.",
+        "Poêle plate bien chaude ou tawa.",
+        "Sambar, chutney de coco et garniture facultative de pommes de terre comme accompagnements classiques."
+      ],
+      "recipe": {
+        "label": "Masala dosa maison",
+        "yield": "8–10 dosas",
+        "time": "env. 45 min + trempage et fermentation",
+        "ingredients": [
+          "300 g de riz",
+          "100 g d’urad dal",
+          "1/2 c. à café de graines de fenugrec, facultatif",
+          "sel",
+          "huile neutre ou ghee",
+          "500 g de pommes de terre cuites",
+          "1 oignon",
+          "1 c. à café de graines de moutarde",
+          "curcuma et piment",
+          "feuilles de curry, facultatives"
+        ],
+        "steps": [
+          "Faire tremper séparément le riz et l’urad dal pendant au moins quatre heures, puis les broyer avec de l’eau en une pâte lisse.",
+          "Mélanger et laisser fermenter dans un endroit chaud jusqu’à ce que la pâte soit nettement aérée et légèrement acidulée.",
+          "Faire revenir l’oignon, les graines de moutarde et les épices, puis incorporer les pommes de terre grossièrement écrasées pour obtenir une garniture sèche.",
+          "Verser la pâte sur une poêle chaude et l’étaler rapidement en cercles fins avant d’ajouter un peu d’huile sur les bords.",
+          "Lorsque le dosa est croustillant et se détache de la poêle, ajouter la garniture de pommes de terre, plier et servir aussitôt."
+        ]
+      },
+      "variants": [
+        "Dosa nature sans garniture.",
+        "Masala dosa aux pommes de terre épicées.",
+        "Paper dosa : très grand et très fin.",
+        "Le neer dosa et d’autres variantes régionales utilisent des pâtes et des techniques différentes."
+      ],
+      "serving": [
+        "Servir directement à la sortie de la poêle, tant que la surface reste croustillante.",
+        "Le sambar et le chutney apportent humidité, acidité et épices au dosa sec et croustillant."
+      ],
+      "commonMistakes": [
+        "Fermentation insuffisante, donnant une saveur fade et une mauvaise texture.",
+        "Pâte trop épaisse pour être étalée finement.",
+        "Empiler les dosas cuits, que la vapeur ramollit."
+      ]
+    },
+    "pt": {
+      "overview": "O dosa ganha o seu caráter através da fermentação: o arroz e o urad dal são triturados numa massa lisa que desenvolve acidez, aroma e a capacidade de ficar simultaneamente estaladiça e leve. Pode ser servido simples ou recheado, sobretudo com batata condimentada no masala dosa.",
+      "history": "O dosa tem uma longa tradição no sul da Índia e existe em muitas formas regionais. As ementas modernas variam entre o paper dosa fino como papel e versões mais espessas, macias ou à base de outros cereais.",
+      "flavor": "Ligeiramente ácido, com notas de frutos secos e tostado, e textura bem estaladiça equilibrada pelo sambar húmido e pelos chutneys cremosos.",
+      "technique": "A fermentação exige tempo suficiente e a frigideira deve estar quente, mas não tanto que a massa solidifique antes de poder ser espalhada finamente. Juntar gordura nas bordas depois de espalhar o dosa.",
+      "essentials": [
+        "Arroz e urad dal demolhados separadamente.",
+        "Fermentação para acidez, leveza e propriedades de cozedura.",
+        "Frigideira plana bem aquecida ou tawa.",
+        "Sambar, chutney de coco e recheio opcional de batata como acompanhamentos clássicos."
+      ],
+      "recipe": {
+        "label": "Masala dosa caseiro",
+        "yield": "8–10 dosas",
+        "time": "cerca de 45 min + demolha e fermentação",
+        "ingredients": [
+          "300 g de arroz",
+          "100 g de urad dal",
+          "1/2 colher de chá de sementes de feno-grego, opcional",
+          "sal",
+          "óleo neutro ou ghee",
+          "500 g de batatas cozidas",
+          "1 cebola",
+          "1 colher de chá de sementes de mostarda",
+          "curcuma e malagueta",
+          "folhas de caril, opcionais"
+        ],
+        "steps": [
+          "Demolhar separadamente o arroz e o urad dal durante pelo menos quatro horas e triturar com água até obter uma massa lisa.",
+          "Misturar e fermentar a massa num local quente até ficar claramente arejada e ligeiramente ácida.",
+          "Fritar cebola, sementes de mostarda e especiarias e envolver as batatas grosseiramente esmagadas para obter um recheio seco.",
+          "Verter a massa numa frigideira quente e espalhá-la rapidamente em círculos finos antes de juntar um pouco de óleo nas bordas.",
+          "Quando o dosa estiver estaladiço e se soltar da frigideira, juntar o recheio de batata, dobrar e servir imediatamente."
+        ]
+      },
+      "variants": [
+        "Dosa simples sem recheio.",
+        "Masala dosa com batata condimentada.",
+        "Paper dosa: muito grande e muito fino.",
+        "O neer dosa e outras versões regionais utilizam massas e técnicas diferentes."
+      ],
+      "serving": [
+        "Servir diretamente da frigideira enquanto a superfície permanece estaladiça.",
+        "O sambar e o chutney dão humidade, acidez e especiarias ao dosa seco e estaladiço."
+      ],
+      "commonMistakes": [
+        "Fermentação insuficiente, resultando em sabor pouco desenvolvido e má textura.",
+        "Massa demasiado espessa para espalhar finamente.",
+        "Empilhar os dosas cozinhados, permitindo que o vapor os amoleça."
+      ]
+    },
+    "es": {
+      "overview": "El dosa obtiene su carácter de la fermentación: el arroz y el urad dal se trituran hasta formar una masa lisa que desarrolla acidez, aroma y la capacidad de quedar crujiente y ligera a la vez. Puede servirse solo o relleno, especialmente con patata especiada en el masala dosa.",
+      "history": "El dosa tiene una larga tradición en el sur de la India y existe en muchas formas regionales. Las cartas de los restaurantes modernos abarcan desde el paper dosa fino como el papel hasta versiones más gruesas, blandas o elaboradas con otros cereales.",
+      "flavor": "Ligeramente ácido, con notas de frutos secos y tostado y una textura claramente crujiente, equilibrada por el sambar húmedo y los chutneys cremosos.",
+      "technique": "La fermentación necesita tiempo suficiente y la sartén debe estar caliente, pero no tanto que la masa cuaje antes de poder extenderla finamente. Añadir grasa alrededor de los bordes después de extender el dosa.",
+      "essentials": [
+        "Arroz y urad dal remojados por separado.",
+        "Fermentación para aportar acidez, ligereza y propiedades de cocción.",
+        "Sartén plana bien caliente o tawa.",
+        "Sambar, chutney de coco y relleno opcional de patata como acompañamientos clásicos."
+      ],
+      "recipe": {
+        "label": "Masala dosa casero",
+        "yield": "8–10 dosas",
+        "time": "aprox. 45 min + remojo y fermentación",
+        "ingredients": [
+          "300 g de arroz",
+          "100 g de urad dal",
+          "1/2 cucharadita de semillas de fenogreco, opcional",
+          "sal",
+          "aceite neutro o ghee",
+          "500 g de patatas cocidas",
+          "1 cebolla",
+          "1 cucharadita de semillas de mostaza",
+          "cúrcuma y chile",
+          "hojas de curry, opcionales"
+        ],
+        "steps": [
+          "Remojar por separado el arroz y el urad dal durante al menos cuatro horas y triturarlos con agua hasta obtener una masa lisa.",
+          "Mezclar y fermentar la masa en un lugar cálido hasta que esté claramente aireada y ligeramente ácida.",
+          "Freír cebolla, semillas de mostaza y especias e incorporar las patatas aplastadas de forma gruesa para obtener un relleno seco.",
+          "Verter la masa en una sartén caliente y extenderla rápidamente en círculos finos antes de añadir un poco de aceite alrededor de los bordes.",
+          "Cuando el dosa esté crujiente y se despegue de la sartén, añadir el relleno de patata, doblar y servir inmediatamente."
+        ]
+      },
+      "variants": [
+        "Dosa sencillo sin relleno.",
+        "Masala dosa con patata especiada.",
+        "Paper dosa: muy grande y muy fino.",
+        "El neer dosa y otras versiones regionales utilizan masas y técnicas diferentes."
+      ],
+      "serving": [
+        "Servir recién hecho, mientras la superficie siga crujiente.",
+        "El sambar y el chutney aportan humedad, acidez y especias al dosa seco y crujiente."
+      ],
+      "commonMistakes": [
+        "Fermentación insuficiente, que produce un sabor plano y mala textura.",
+        "Masa demasiado espesa para extenderla finamente.",
+        "Apilar los dosas cocinados, haciendo que el vapor los ablande."
+      ]
+    },
+    "de": {
+      "overview": "Dosa erhält seinen Charakter durch Fermentation: Reis und Urad Dal werden zu einem glatten Teig gemahlen, der Säure, Aroma und die Fähigkeit entwickelt, zugleich knusprig und leicht zu werden. Dosa kann pur oder gefüllt serviert werden, insbesondere mit gewürzten Kartoffeln als Masala Dosa.",
+      "history": "Dosa hat in Südindien eine lange Tradition und existiert in zahlreichen regionalen Formen. Moderne Restaurantkarten reichen vom hauchdünnen Paper Dosa bis zu dickeren, weicheren oder auf anderen Getreidesorten basierenden Varianten.",
+      "flavor": "Mild säuerlich, nussig und geröstet, mit ausgeprägt knuspriger Textur, die durch saftiges Sambar und cremige Chutneys ausgeglichen wird.",
+      "technique": "Die Fermentation braucht ausreichend Zeit. Die Pfanne muss heiß sein, aber nicht so heiß, dass der Teig stockt, bevor er dünn ausgestrichen werden kann. Nach dem Ausstreichen etwas Fett an den Rändern zugeben.",
+      "essentials": [
+        "Reis und Urad Dal, getrennt eingeweicht.",
+        "Fermentation für Säure, Leichtigkeit und Gareigenschaften.",
+        "Eine flache, gut erhitzte Pfanne oder Tawa.",
+        "Sambar, Kokoschutney und optionale Kartoffelfüllung als klassische Beilagen."
+      ],
+      "recipe": {
+        "label": "Hausgemachtes Masala Dosa",
+        "yield": "8–10 Dosa",
+        "time": "ca. 45 Min. + Einweichen und Fermentation",
+        "ingredients": [
+          "300 g Reis",
+          "100 g Urad Dal",
+          "1/2 TL Bockshornkleesamen, optional",
+          "Salz",
+          "neutrales Öl oder Ghee",
+          "500 g gekochte Kartoffeln",
+          "1 Zwiebel",
+          "1 TL Senfsamen",
+          "Kurkuma und Chili",
+          "Curryblätter, optional"
+        ],
+        "steps": [
+          "Reis und Urad Dal getrennt mindestens vier Stunden einweichen und mit Wasser zu einem glatten Teig mahlen.",
+          "Teig vermischen und an einem warmen Ort fermentieren lassen, bis er deutlich luftig und leicht säuerlich ist.",
+          "Zwiebel, Senfsamen und Gewürze anbraten und grob zerdrückte Kartoffeln unterheben, sodass eine trockene Füllung entsteht.",
+          "Teig in eine heiße Pfanne gießen und schnell in dünnen Kreisen ausstreichen, danach etwas Öl an den Rändern zugeben.",
+          "Wenn das Dosa knusprig ist und sich von der Pfanne löst, Kartoffelfüllung zugeben, zusammenklappen und sofort servieren."
+        ]
+      },
+      "variants": [
+        "Dosa pur ohne Füllung.",
+        "Masala Dosa mit gewürzten Kartoffeln.",
+        "Paper Dosa: besonders groß und sehr dünn.",
+        "Neer Dosa und andere regionale Varianten verwenden andere Teige und Techniken."
+      ],
+      "serving": [
+        "Direkt aus der Pfanne servieren, solange die Oberfläche knusprig bleibt.",
+        "Sambar und Chutney geben dem trockenen, knusprigen Dosa Feuchtigkeit, Säure und Würze."
+      ],
+      "commonMistakes": [
+        "Zu kurze Fermentation, die zu flachem Geschmack und schlechter Textur führt.",
+        "Zu dicker Teig, der sich nicht dünn ausstreichen lässt.",
+        "Gegarte Dosa stapeln, sodass Dampf sie weich macht."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
