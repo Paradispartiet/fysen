@@ -51,12 +51,17 @@ export const fysenMapFrame = `<!doctype html>
     if (!ready) return;
     map.setFilter("fysen-selected", ["==", ["get","slug"], selectedSlug || ""]);
   };
+  const reportViewport = () => {
+    if (!ready || !map) return;
+    const bounds = map.getBounds();
+    send("fysen-map-viewport", {bounds:[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()]});
+  };
   const update = () => { if(ready && data) { map.getSource("fysen").setData(data); syncLogos(); syncSelection(); } };
   window.addEventListener("message", (event) => {
     if(event.source !== parent || !event.data || typeof event.data !== "object") return;
     const message = event.data;
     if(message.type === "fysen-map-highlight") { selectedSlug = typeof message.slug === "string" ? message.slug : null; syncSelection(); return; }
-    if(message.type === "fysen-map-resize") { if(map) requestAnimationFrame(() => map.resize()); return; }
+    if(message.type === "fysen-map-resize") { if(map) requestAnimationFrame(() => { map.resize(); reportViewport(); }); return; }
     if(message.type === "fysen-map-focus" && ready && Array.isArray(message.coordinates)) {
       map.easeTo({center: message.coordinates, zoom: Math.max(map.getZoom(), 16)});
       return;
@@ -97,8 +102,8 @@ export const fysenMapFrame = `<!doctype html>
             map.on("mouseenter",id,()=>map.getCanvas().style.cursor="pointer");
             map.on("mouseleave",id,()=>map.getCanvas().style.cursor="");
           }
-          map.on("moveend",syncLogos);
-          ready=true;status.hidden=true;update();send("fysen-map-loaded");
+          map.on("moveend",() => { syncLogos(); reportViewport(); });
+          ready=true;status.hidden=true;update();reportViewport();send("fysen-map-loaded");
         } catch { fail(); }
       });
       map.on("error",()=>{ /* Individual tile errors must not cancel a still-loading map. */ });

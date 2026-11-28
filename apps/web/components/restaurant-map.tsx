@@ -6,6 +6,8 @@ import { fysenMapFrame } from "../lib/fysen-map-frame";
 import { withPublicBasePath } from "../lib/public-path";
 import type { MapEvidenceBySlug } from "../lib/map-menu-evidence";
 import styles from "./restaurant-map.module.css";
+import { featuresInMapBounds, validMapBounds, type MapBounds } from "../lib/map-explore.mjs";
+import { loadStaticMapIndex, searchStaticMap } from "../lib/static-map-menu";
 import { GlobalHeader } from "./global-header";
 import { restaurantVisuals } from "../lib/restaurant-visuals";
 import { MapRestaurantArtwork } from "./map-restaurant-artwork";
@@ -19,6 +21,25 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const mapPickedSlug = useRef<string | null>(null);
   const [immersive, setImmersive] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
+  const [viewport, setViewport] = useState<MapBounds | null>(null);
+  const [visibleOnly, setVisibleOnly] = useState(false);
+  const [foodFilter, setFoodFilter] = useState("");
+  const [filterIndex, setFilterIndex] = useState<MapEvidenceBySlug | null>(null);
+  const [filterFailed, setFilterFailed] = useState(false);
+  const [filterRetry, setFilterRetry] = useState(0);
+  const inlineFoodFilter = standalone && withPublicBasePath("/") !== "/";
+  useEffect(() => {
+    if (!inlineFoodFilter || !foodFilter) return;
+    let disposed = false;
+    loadStaticMapIndex().then(index => {
+      if (!disposed) setFilterIndex(searchStaticMap(index, foodFilter));
+    }).catch(() => { if (!disposed) setFilterFailed(true); });
+    return () => { disposed = true; };
+  }, [inlineFoodFilter, foodFilter, filterRetry]);
+  function chooseFood(dish: string) {
+    setFoodFilter(value => value === dish ? "" : dish);
+    setFilterIndex(null); setFilterFailed(false); setSelected(null); setLimit(30);
+  }
   const [mapAttempt, setMapAttempt] = useState(0);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
@@ -74,11 +95,13 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   }, [standalone, all]);
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("nb-NO");
-    return { ...all, features: all.features.filter(f => (!favoritesOnly || favorites.includes(f.id)) && (!term || (f.properties.name + " " + f.properties.address).toLocaleLowerCase("nb-NO").includes(term))) };
-  }, [all, query, favorites, favoritesOnly]);
+    return { ...all, features: all.features.filter(f => (!favoritesOnly || favorites.includes(f.id)) && (!foodFilter || filterIndex === null || Object.hasOwn(filterIndex, f.id)) && (!term || (f.properties.name + " " + f.properties.address).toLocaleLowerCase("nb-NO").includes(term))) };
+  }, [all, query, favorites, favoritesOnly, foodFilter, filterIndex]);
+  const panelFeatures = useMemo(() => visibleOnly ? featuresInMapBounds(filtered.features, viewport) : filtered.features, [filtered, viewport, visibleOnly]);
   const nearest = useMemo(() => location ? nearestMapFeatures(filtered.features, location, 4) : [], [filtered, location]);
   const current = filtered.features.find(f => f.id === selected);
-  const currentEvidence = current && Object.hasOwn(evidence, current.id) ? evidence[current.id] ?? [] : [];
+  const effectiveEvidence = foodFilter && filterIndex ? filterIndex : evidence;
+  const currentEvidence = current && Object.hasOwn(effectiveEvidence, current.id) ? effectiveEvidence[current.id] ?? [] : [];
 
   useEffect(() => {
     if (!mapActivated) return;
@@ -94,6 +117,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     function receive(event: MessageEvent) {
       if (event.source !== frame.current?.contentWindow || event.origin !== "null" || !event.data) return;
       if (event.data.type === "fysen-map-ready") setFrameReady(value => value + 1);
+      if (event.data.type === "fysen-map-viewport" && validMapBounds(event.data.bounds)) setViewport(event.data.bounds);
       if (event.data.type === "fysen-map-loaded") setStatus("ready");
       if (event.data.type === "fysen-map-error") setStatus("error");
       if (event.data.type === "fysen-map-select" && typeof event.data.slug === "string") {
@@ -178,6 +202,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   }
 
   function retryMap() {
+    setViewport(null); setVisibleOnly(false);
     mapPickedSlug.current = null;
     setFrameReady(0);
     setBaseStyle(null);
@@ -202,7 +227,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     </div>
     <div className={styles.mapMenus}>
       <nav className={styles.shortcuts} aria-label="Snarveier til rettsøk">
-      {["Pizza", "Sushi", "Ramen", "Burger", "Taco", "Pasta"].map(dish => <a key={dish} href={withPublicBasePath("/search") + "?" + new URLSearchParams({ q: dish, city: "Oslo", view: "map", ...(immersive ? { mode: "map" } : {}) })} aria-current={dishQuery.toLocaleLowerCase("nb-NO") === dish.toLocaleLowerCase("nb-NO") ? "page" : undefined}>{dish}</a>)}
+      {["Pizza", "Sushi", "Ramen", "Burger", "Taco", "Pasta"].map(dish => inlineFoodFilter ? <button key={dish} className={styles.more} type="button" aria-pressed={foodFilter === dish} onClick={() => chooseFood(dish)}>{dish}</button> : <a key={dish} href={withPublicBasePath("/search") + "?" + new URLSearchParams({ q: dish, city: "Oslo", view: "map", ...(immersive ? { mode: "map" } : {}) })} aria-current={dishQuery.toLocaleLowerCase("nb-NO") === dish.toLocaleLowerCase("nb-NO") ? "page" : undefined}>{dish}</a>)}
     </nav>
       <div className={styles.quickActions}>
         <button type="button" className={styles.more} onClick={() => { setSelected(null); setExploreOpen(value => !value); }} aria-expanded={exploreOpen} aria-controls="fysen-map-explore">Utforsk {exploreOpen ? "▴" : "▾"}</button>
@@ -212,6 +237,11 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
         {!standalone && !immersive && <button type="button" className={styles.more} onClick={toggleImmersive} aria-pressed={immersive}>{immersive ? "Avslutt kartmodus" : "Kartmodus"}</button>}
       </div>
     </div>
+    {foodFilter && <div className={styles.filterStatus} role="status">
+      <span>{filterFailed ? "Kunne ikke hente menyarkivet. Kartet viser fortsatt øvrige spisesteder." : !filterIndex ? "Henter registrerte menytreff …" : "Viser registrerte menytreff: " + foodFilter + " · ikke sanntid"}</span>
+      {filterFailed && <button className={styles.more} type="button" onClick={() => { setFilterFailed(false); setFilterRetry(n => n + 1); }}>Prøv igjen</button>}
+      <button className={styles.more} type="button" onClick={() => chooseFood(foodFilter)}>Fjern matfilter</button>
+    </div>}
     <div className={styles.layout} data-mode={mode} data-explore={exploreOpen}>
       <div className={styles.mapColumn}>
         {mapActivated && <iframe key={mapAttempt} ref={frame} title="Fysens restaurantkart" sandbox="allow-scripts" srcDoc={fysenMapFrame} className={styles.map} hidden={mode === "list"} />}
@@ -235,6 +265,11 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
       </div>
       <aside id="fysen-map-explore" className={styles.explore} hidden={!exploreOpen && mode !== "list"} aria-label="Utforsk spisesteder">
         <div className={styles.exploreHeading}><h2>Utforsk</h2>{mode === "map" && <button className={styles.more} type="button" onClick={() => setExploreOpen(false)}>Lukk</button>}</div>
+        <div className={styles.exploreActions}>
+          <button className={styles.more} type="button" aria-pressed={visibleOnly} disabled={!viewport} onClick={() => { setVisibleOnly(value => !value); setLimit(30); }}>I kartutsnittet</button>
+          <button className={styles.more} type="button" aria-pressed={favoritesOnly} onClick={() => { setFavoritesOnly(value => !value); setLimit(30); }}>♡ Favoritter</button>
+          {(query || foodFilter || favoritesOnly || visibleOnly) && <button className={styles.more} type="button" onClick={() => { setQuery(""); setFoodFilter(""); setFilterIndex(null); setFilterFailed(false); setFavoritesOnly(false); setVisibleOnly(false); setSelected(null); setLimit(30); }}>Nullstill</button>}
+        </div>
         <label className={styles.search}>Finn spisested
         <input type="search" value={query} placeholder="Navn eller gate" onChange={event => { setQuery(event.target.value); setSelected(null); setLimit(30); }} />
       </label>
@@ -248,10 +283,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
       {nearest.length ? <ul>{nearest.map(({ feature }) => <li key={feature.id}><button type="button" onClick={() => select(feature)}>{feature.properties.name}</button></li>)}</ul> : <p>Ingen spisesteder i dette søket.</p>}
     </section>}
         <div className={styles.list} aria-label="Spisesteder">
-        <h2>Spisesteder</h2>
-        {filtered.features.length === 0 && <p>Ingen spisesteder passer søket.</p>}
-        <ul>{(location ? nearestMapFeatures(filtered.features, location, limit).map(item => item.feature) : filtered.features.slice(0, limit)).map(f => <li key={f.id}><button type="button" aria-pressed={current?.id === f.id} onClick={() => select(f)}><strong>{f.properties.name}</strong><span>{f.properties.address}</span>{dishQuery && mode === "list" && Object.hasOwn(evidence, f.id) && evidence[f.id]?.slice(0, 2).map((entry, i) => <span key={i}>{entry.name}{entry.price ? " · " + entry.price : ""}</span>)}</button></li>)}</ul>
-        {limit < filtered.features.length && <button className={styles.more} type="button" onClick={() => setLimit(n => n + 30)}>Vis flere</button>}
+        <h2>{visibleOnly ? "Spisesteder i kartutsnittet" : "Spisesteder"}</h2>
+        {panelFeatures.length === 0 && <p>Ingen spisesteder passer søket.</p>}
+        <ul>{(location ? nearestMapFeatures(panelFeatures, location, limit).map(item => item.feature) : panelFeatures.slice(0, limit)).map(f => <li key={f.id}><button type="button" aria-pressed={current?.id === f.id} onClick={() => select(f)}><strong>{f.properties.name}</strong><span>{f.properties.address}</span>{(dishQuery || foodFilter) && Object.hasOwn(effectiveEvidence, f.id) && effectiveEvidence[f.id]?.slice(0, 2).map((entry, i) => <span key={i}>{entry.name}{entry.price ? " · " + entry.price : ""}</span>)}</button></li>)}</ul>
+        {limit < panelFeatures.length && <button className={styles.more} type="button" onClick={() => setLimit(n => n + 30)}>Vis flere</button>}
         </div>
       </aside>
     </div>

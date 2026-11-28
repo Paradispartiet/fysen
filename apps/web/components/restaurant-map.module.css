@@ -93,3 +93,15 @@
   .shortcuts a, .more { padding-inline: 9px; }
   .nearest ul { grid-template-columns: minmax(0,1fr); }
 }
+
+
+/* Explore 2.0: compact filter state, with the map remaining the main surface. */
+.shortcuts button { border-radius: 22px; }
+.exploreActions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.exploreActions .more { font-size: .82rem; padding-inline: 10px; }
+.filterStatus { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 0 8px 6px; color: var(--map-muted); font-size: .78rem; }
+.filterStatus .more { min-height: 36px; font-size: .78rem; }
+@media (max-width: 720px) {
+  .filterStatus { padding-inline: 4px; }
+  .filterStatus span { flex: 1 1 140px; }
+}
