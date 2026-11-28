@@ -173,6 +173,110 @@ const kaffistova = {
  interiorIllustrationSource: "https://www.kaffistova.no/",
 } as const;
 
+const dominos = {
+  logo: "/restaurants/dominos/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://media.dominos.com/assets/files/logos_svg.zip",
+} as const;
+
+const dominosBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "domino s pizza grorud",
+    "bergensveien 2 4"
+  ],
+  [
+    "domino s pizza grünerløkka",
+    "thorvald meyers gate 72"
+  ],
+  [
+    "domino s pizza hauketo",
+    "hauketoveien 8"
+  ],
+  [
+    "domino s pizza helsfyr",
+    "strømsveien 96"
+  ],
+  [
+    "domino s pizza lambertseter",
+    "langbølgen 5"
+  ],
+  [
+    "domino s pizza løren",
+    "lørenveien 50"
+  ],
+  [
+    "domino s pizza majorstuen",
+    "sørkedalsveien 9"
+  ],
+  [
+    "domino s pizza nydalen",
+    "fernanda nissens gate 3a"
+  ],
+  [
+    "domino s pizza pilestredet",
+    "pilestredet 57"
+  ],
+  [
+    "domino s pizza skøyen",
+    "engebrets vei 7"
+  ],
+  [
+    "domino s pizza storgata",
+    "kirkeristen 6"
+  ],
+  [
+    "domino s pizza tveita",
+    "tvetenveien 150"
+  ],
+  [
+    "domino s pizza ullevål",
+    "sognsveien 75a"
+  ]
+];
+
+const espressoHouse = {
+  logo: "/restaurants/espresso-house/logo.png",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://cdn.sanity.io/files/6gp95ld1/productionv3/7930abdfabe2b4e4da4965cdda13156788923de7.zip",
+} as const;
+
+const espressoHouseBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "espresso house aker brygge",
+    "stranden 1"
+  ],
+  [
+    "espresso house valkyriegata",
+    "valkyriegata 9"
+  ],
+  [
+    "espresso house byporten",
+    "jernbanetorget 6"
+  ],
+  [
+    "espresso house glasmagasinet",
+    "stortorvet 9"
+  ],
+  [
+    "espresso house hovedhallen",
+    "jernbanetorget 1"
+  ],
+  [
+    "espresso house linderud senter",
+    "erich mogensøns vei 38"
+  ],
+  [
+    "espresso house pilestredet",
+    "pilestredet 39d"
+  ],
+  [
+    "espresso house solli plass",
+    "henrik ibsens gate 90d"
+  ]
+];
+
 const mammaItaliana = { logo: "/restaurants/mamma-italiana/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Mamma+Pizza+Osteria+Italiana+logo-1920w.png" } as const;
 const mammaMare = { logo: "/restaurants/mamma-mare/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Logo-Osteria-del-Mare-copia-1920w.png" } as const;
 const mammaSole = { logo: "/restaurants/mamma-sole/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Osteria+del+Sole+logo-1920w.png" } as const;
@@ -193,6 +297,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (["mamma pizza nydalen", "mamma pizza osteria del sole"].includes(name) && /^nydalsveien 30 ?a(?: |$)/u.test(address)) return mammaSole;
   if (["lofthus samvirkelag røa", "lofthus samvirkelag"].includes(name) && /^tore hals mejdells vei 5(?: |$)/u.test(address)) return lofthus;
   if (["lofthus samvirkelag torshov", "lofthus samvirkelag"].includes(name) && /^åsengata 42 ?a(?: |$)/u.test(address)) return lofthus;
+  if (dominosBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return dominos;
+  if (espressoHouseBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return espressoHouse;
   if (delicatessenBranches.some(([branchName, street]) =>
     (name === branchName || name === "delicatessen") && street.test(address))) return delicatessen;
   if (oliviaBranches.some(([branch, street]) =>
