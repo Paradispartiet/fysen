@@ -47,6 +47,13 @@ jobs:
           result['delicatessen'] = {'source':'https://delicatessen.no/wp-content/themes/delicatessen/assets/img/logo_fp.svg','sha256':hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None,'status':'unreviewed'}
           Path('logo-review/report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
           PY
+      - name: Retrieve two exact logo candidates
+        shell: bash
+        run: |
+          set -eu
+          curl --fail --silent --show-error --max-time 25 --max-filesize 1048576 --proto '=https' 'https://oliviarestauranter.no/wp-content/uploads/2022/11/logo.svg' -o logo-review/olivia.svg
+          curl --fail --silent --show-error --max-time 25 --max-filesize 1048576 --proto '=https' 'https://cdn.prod.website-files.com/5faa24a9aaffbb0d83d7dcda/647cdafb20dd96af7c16965b_Asset%201.svg' -o logo-review/dognvill.svg
+          sha256sum logo-review/olivia.svg logo-review/dognvill.svg
       - name: Upload review-only files
         uses: actions/upload-artifact@v4
         with:
