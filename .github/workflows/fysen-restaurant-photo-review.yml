@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: fysen-map-3-2-engebret
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           name: fysen-restaurant-photo-candidates
@@ -78,4 +79,6 @@ jobs:
           git add apps/web/public/restaurants/engebret
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Preserve reviewed Engebret facade photograph and uncropped display copy'
+          git fetch origin fysen-map-3-2-engebret
+          git rebase origin/fysen-map-3-2-engebret
           git push origin HEAD:refs/heads/fysen-map-3-2-engebret
