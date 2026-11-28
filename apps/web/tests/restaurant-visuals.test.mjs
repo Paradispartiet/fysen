@@ -200,3 +200,13 @@ test('Delicatessen shares its original logo across the three Oslo addresses', ()
   }
   assert.equal(restaurantVisuals({ name: 'Delicatessen Majorstuen', address: 'Holmens gate 2' }), null);
 });
+
+test('Delicatessen logo belongs to three catalog addresses only', () => {
+ for (const [name,address] of [['Delicatessen Aker Brygge','Holmens gate 2'],['Delicatessen Grünerløkka','Søndre gate 8'],['Delicatessen Majorstuen','Vibes gate 8']]) {
+   const p=restaurantVisuals({name,address:address+', Oslo'});
+   assert.ok(p); assert.equal(p.logo,'/restaurants/delicatessen/logo.svg');
+   assert.equal(p.exterior,null); assert.equal(p.interior,null);
+   assert.equal(restaurantVisuals({name,address:address+'0'}),null);
+   assert.equal(restaurantVisuals({name:'Unrelated restaurant',address}),null);
+ }
+});
