@@ -51,7 +51,7 @@ jobs:
                   for i,u in enumerate(candidates[:20]):
                       # Fetch only HTTPS candidate images from known site/CDN hosts.
                       host=urllib.parse.urlparse(u).hostname or ''
-                      if not any(host==h or host.endswith('.'+h) for h in ('mammapizza.no','lofthussamvirkelag.no','website-files.com','squarespace-cdn.com','squarespace.com')):
+                      if not any(host==h or host.endswith('.'+h) for h in ('mammapizza.no','lofthussamvirkelag.no','cdn-website.com','website-files.com','squarespace-cdn.com','squarespace.com')):
                           continue
                       try:
                           with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=10) as response:
