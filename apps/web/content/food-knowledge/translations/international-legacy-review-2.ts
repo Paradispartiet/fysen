@@ -378,5 +378,405 @@ export const draftInternationalLegacyArticles2 = {
         "Eine zu kühle Backfläche, wodurch die Pizza vor dem Bräunen austrocknet."
       ]
     }
+  },
+  "arancini": {
+    "fr": {
+      "overview": "Les arancini transforment le riz cuit en en-cas de rue : le riz refroidi est façonné autour d’une farce concentrée, pané puis frit. L’intérieur doit être moelleux et se tenir, tandis que la croûte doit être sèche et croustillante.",
+      "history": "Les plats de riz farci et frit ont une longue tradition en Sicile, où les formes et les noms varient selon les régions, notamment arancini et arancine. On les trouve aujourd’hui dans la cuisine de rue classique comme dans les restaurants modernes.",
+      "flavor": "Le riz doux et amidonné équilibre une farce salée, souvent à base de tomate et de viande, le fromage fondu et la panure grillée.",
+      "technique": "Le riz doit être assez collant pour garder sa forme, mais pas humide. La farce doit être concentrée et froide, et les boules réfrigérées avant d’être panées et frites.",
+      "essentials": [
+        "Riz refroidi, de préférence cuit dans du bouillon avec un peu de safran selon le style.",
+        "Farce ferme, par exemple ragù, fromage, petits pois ou champignons.",
+        "Farine ou pâte à frire et chapelure pour une panure bien adhérente.",
+        "Friture à température stable pour une croûte sèche."
+      ],
+      "recipe": {
+        "label": "Arancini à la mozzarella et au ragù de tomate",
+        "yield": "10–12 pièces",
+        "time": "env. 90 min + refroidissement",
+        "ingredients": [
+          "350 g de riz à risotto",
+          "9 dl de bouillon",
+          "1 petite pincée de safran, facultative",
+          "40 g de parmesan",
+          "250 g de ragù épais à la viande ou aux lentilles",
+          "150 g de mozzarella en dés",
+          "80 g de farine de blé",
+          "2 œufs",
+          "150 g de chapelure",
+          "huile neutre pour friture"
+        ],
+        "steps": [
+          "Cuire le riz dans le bouillon jusqu’à ce qu’il soit tendre et assez sec, incorporer le parmesan et laisser refroidir complètement sur une plaque.",
+          "Vérifier que le ragù est épais et froid et la mozzarella bien égouttée.",
+          "Façonner le riz autour d’un peu de ragù et de mozzarella, puis former des boules ou des cônes fermes.",
+          "Passer dans la farine, l’œuf et la chapelure, puis réfrigérer les arancini pendant au moins 20 minutes.",
+          "Faire frire jusqu’à coloration dorée uniforme et égoutter brièvement sur une grille avant de servir."
+        ]
+      },
+      "variants": [
+        "Al ragù : sauce à la viande, petits pois et fromage.",
+        "Al burro : fromage, souvent jambon ou garniture proche de la béchamel.",
+        "Versions végétariennes aux champignons, à l’aubergine ou aux épinards."
+      ],
+      "serving": [
+        "Servir chaud, de préférence après quelques minutes de repos pour stabiliser la farce.",
+        "Convient comme en-cas, antipasto ou plat de rue."
+      ],
+      "commonMistakes": [
+        "Riz trop humide qui se défait pendant la friture.",
+        "Farce chaude ou liquide qui s’échappe.",
+        "Huile trop froide, donnant une panure grasse."
+      ]
+    },
+    "pt": {
+      "overview": "Os arancini transformam arroz cozido em comida de rua que se come à mão: o arroz arrefece, é moldado em torno de um recheio concentrado, panado e frito. O interior deve ser húmido e coeso, enquanto a crosta deve ficar seca e estaladiça.",
+      "history": "Os pratos de arroz recheado e frito têm uma longa tradição na Sicília, com formas e nomes que variam regionalmente, incluindo arancini e arancine. Hoje encontram-se tanto na comida de rua clássica como em interpretações modernas de restaurante.",
+      "flavor": "O arroz suave e rico em amido equilibra o recheio salgado, muitas vezes de tomate e carne, o queijo derretido e o panado tostado.",
+      "technique": "O arroz deve ser suficientemente pegajoso para manter a forma, mas não húmido. O recheio deve ser concentrado e frio, e as bolas devem ser refrigeradas antes de panar e fritar.",
+      "essentials": [
+        "Arroz arrefecido, de preferência cozido em caldo e com um pouco de açafrão, conforme o estilo.",
+        "Recheio firme, como ragù, queijo, ervilhas ou cogumelos.",
+        "Farinha ou polme e pão ralado para um revestimento aderente.",
+        "Fritura a temperatura estável para uma crosta seca."
+      ],
+      "recipe": {
+        "label": "Arancini com mozzarella e ragù de tomate",
+        "yield": "10–12 unidades",
+        "time": "cerca de 90 min + arrefecimento",
+        "ingredients": [
+          "350 g de arroz para risoto",
+          "9 dl de caldo",
+          "1 pitada pequena de açafrão, opcional",
+          "40 g de parmesão",
+          "250 g de ragù espesso de carne ou lentilhas",
+          "150 g de mozzarella em cubos",
+          "80 g de farinha de trigo",
+          "2 ovos",
+          "150 g de pão ralado",
+          "óleo neutro para fritar em imersão"
+        ],
+        "steps": [
+          "Cozer o arroz no caldo até ficar tenro e relativamente seco, incorporar o parmesão e deixar arrefecer completamente num tabuleiro.",
+          "Certificar-se de que o ragù está espesso e frio e a mozzarella bem escorrida.",
+          "Moldar o arroz em torno de um pouco de ragù e mozzarella e pressionar até obter bolas ou cones firmes.",
+          "Passar por farinha, ovo e pão ralado e refrigerar os arancini durante pelo menos 20 minutos.",
+          "Fritar em imersão até dourarem uniformemente e escorrer brevemente numa grelha antes de servir."
+        ]
+      },
+      "variants": [
+        "Al ragù com molho de carne, ervilhas e queijo.",
+        "Al burro com queijo e frequentemente fiambre ou recheio semelhante a bechamel.",
+        "Versões vegetarianas com cogumelos, beringela ou espinafres."
+      ],
+      "serving": [
+        "Servir quentes, de preferência após alguns minutos de repouso para estabilizar o recheio.",
+        "Adequados como petisco, antipasto ou comida de rua."
+      ],
+      "commonMistakes": [
+        "Arroz demasiado húmido que se desfaz durante a fritura.",
+        "Recheio quente ou líquido que sai para fora.",
+        "Óleo demasiado frio, produzindo um panado gorduroso."
+      ]
+    },
+    "es": {
+      "overview": "Los arancini convierten el arroz cocido en comida callejera que se come con la mano: el arroz se enfría, se moldea alrededor de un relleno concentrado, se empana y se fríe. El interior debe ser húmedo y cohesivo y la corteza seca y crujiente.",
+      "history": "Los platos de arroz relleno y frito tienen una larga tradición en Sicilia, con formas y nombres que varían según la región, entre ellos arancini y arancine. Hoy se encuentran tanto en la comida callejera clásica como en interpretaciones modernas de restaurante.",
+      "flavor": "El arroz suave y almidonado equilibra un relleno salado, a menudo de tomate y carne, el queso fundido y el empanado tostado.",
+      "technique": "El arroz debe ser lo bastante pegajoso para conservar la forma, pero no estar húmedo. El relleno debe ser concentrado y frío, y las bolas deben refrigerarse antes de empanar y freír.",
+      "essentials": [
+        "Arroz enfriado, preferiblemente cocido en caldo con un poco de azafrán según el estilo.",
+        "Relleno firme, como ragù, queso, guisantes o setas.",
+        "Harina o masa de rebozado y pan rallado para una cobertura bien adherida.",
+        "Fritura a temperatura estable para una corteza seca."
+      ],
+      "recipe": {
+        "label": "Arancini con mozzarella y ragù de tomate",
+        "yield": "10–12 unidades",
+        "time": "aprox. 90 min + enfriado",
+        "ingredients": [
+          "350 g de arroz para risotto",
+          "9 dl de caldo",
+          "1 pizca pequeña de azafrán, opcional",
+          "40 g de parmesano",
+          "250 g de ragù espeso de carne o lentejas",
+          "150 g de mozzarella en dados",
+          "80 g de harina de trigo",
+          "2 huevos",
+          "150 g de pan rallado",
+          "aceite neutro para freír en abundancia"
+        ],
+        "steps": [
+          "Cocer el arroz en caldo hasta que esté tierno y bastante seco, incorporar el parmesano y dejar enfriar completamente en una bandeja.",
+          "Comprobar que el ragù esté espeso y frío y la mozzarella bien escurrida.",
+          "Moldear el arroz alrededor de un poco de ragù y mozzarella y formar bolas o conos firmes.",
+          "Pasar por harina, huevo y pan rallado y refrigerar los arancini durante al menos 20 minutos.",
+          "Freír en abundante aceite hasta dorarlos uniformemente y escurrir brevemente sobre una rejilla antes de servir."
+        ]
+      },
+      "variants": [
+        "Al ragù con salsa de carne, guisantes y queso.",
+        "Al burro con queso y a menudo jamón o relleno parecido a la bechamel.",
+        "Versiones vegetarianas con setas, berenjena o espinacas."
+      ],
+      "serving": [
+        "Servir calientes, preferiblemente tras unos minutos de reposo para asentar el relleno.",
+        "Adecuados como aperitivo, antipasto o comida callejera."
+      ],
+      "commonMistakes": [
+        "Arroz demasiado húmedo que se deshace al freír.",
+        "Relleno caliente o líquido que se escapa.",
+        "Aceite demasiado frío, que produce un empanado grasiento."
+      ]
+    },
+    "de": {
+      "overview": "Arancini machen aus gekochtem Reis Streetfood für die Hand: Der Reis wird abgekühlt, um eine konzentrierte Füllung geformt, paniert und frittiert. Das Innere soll saftig und zusammenhängend sein, die Kruste trocken und knusprig.",
+      "history": "Gefüllte und frittierte Reisgerichte haben in Sizilien eine lange Tradition. Form und Bezeichnung variieren regional, etwa Arancini und Arancine. Heute gibt es sie als klassisches Streetfood und moderne Restaurantinterpretationen.",
+      "flavor": "Milder, stärkehaltiger Reis gleicht die salzige, oft tomaten- und fleischbasierte Füllung, geschmolzenen Käse und geröstete Panade aus.",
+      "technique": "Der Reis muss klebrig genug sein, um die Form zu halten, darf aber nicht nass sein. Die Füllung muss konzentriert und kalt sein; die Kugeln vor dem Panieren und Frittieren kühlen.",
+      "essentials": [
+        "Abgekühlter Reis, vorzugsweise je nach Stil mit Brühe und etwas Safran gegart.",
+        "Feste Füllung wie Ragù, Käse, Erbsen oder Pilze.",
+        "Mehl oder Ausbackteig und Paniermehl für eine fest anliegende Panade.",
+        "Frittieren bei gleichmäßiger Temperatur für eine trockene Kruste."
+      ],
+      "recipe": {
+        "label": "Arancini mit Mozzarella und Tomatenragù",
+        "yield": "10–12 Stück",
+        "time": "ca. 90 Min. + Abkühlen",
+        "ingredients": [
+          "350 g Risottoreis",
+          "9 dl Brühe",
+          "1 kleine Prise Safran, optional",
+          "40 g Parmesan",
+          "250 g dickes Fleisch- oder Linsenragù",
+          "150 g Mozzarella, gewürfelt",
+          "80 g Weizenmehl",
+          "2 Eier",
+          "150 g Paniermehl",
+          "neutrales Öl zum Frittieren"
+        ],
+        "steps": [
+          "Reis in Brühe garen, bis er weich und recht trocken ist, Parmesan einrühren und auf einem Blech vollständig abkühlen lassen.",
+          "Darauf achten, dass das Ragù dick und kalt und der Mozzarella gut abgetropft ist.",
+          "Reis um etwas Ragù und Mozzarella formen und zu festen Kugeln oder Kegeln drücken.",
+          "In Mehl, Ei und Paniermehl wenden und die Arancini mindestens 20 Minuten kühlen.",
+          "Gleichmäßig goldbraun frittieren und vor dem Servieren kurz auf einem Gitter abtropfen lassen."
+        ]
+      },
+      "variants": [
+        "Al Ragù mit Fleischsauce, Erbsen und Käse.",
+        "Al Burro mit Käse und häufig Schinken oder einer béchamelartigen Füllung.",
+        "Vegetarische Varianten mit Pilzen, Auberginen oder Spinat."
+      ],
+      "serving": [
+        "Warm servieren, möglichst nach einigen Minuten Ruhezeit, damit sich die Füllung setzt.",
+        "Als Snack, Antipasto oder Streetfood geeignet."
+      ],
+      "commonMistakes": [
+        "Zu feuchter Reis, der beim Frittieren auseinanderfällt.",
+        "Warme oder dünnflüssige Füllung, die ausläuft.",
+        "Zu kühles Öl, wodurch die Panade fettig wird."
+      ]
+    }
+  },
+  "pasta-alla-norma": {
+    "fr": {
+      "overview": "Les pasta alla Norma composent un plat à partir de quelques éléments distincts : sauce tomate, aubergines poêlées ou frites, pâtes, basilic frais et ricotta salata. Leur force réside dans le contraste entre tomate douce, aubergine crémeuse et fromage salé.",
+      "history": "Le plat est associé à Catane et son nom est traditionnellement lié à l’opéra Norma de Bellini, bien que les détails de cette appellation existent en plusieurs versions. Il compte aujourd’hui parmi les plats de pâtes les plus connus de Sicile.",
+      "flavor": "La tomate douce et acidulée rencontre l’aubergine tendre, le basilic poivré et la ricotta franchement salée. Le goût doit être concentré sans devenir lourd.",
+      "technique": "L’aubergine doit bien dorer et perdre son goût cru et aqueux. Réduire la sauce tomate jusqu’à ce qu’elle puisse enrober les pâtes et la lier avec un peu d’eau de cuisson avant d’ajouter aubergine et fromage.",
+      "essentials": [
+        "Tomates mûres ou bonnes tomates en conserve.",
+        "Aubergine poêlée ou frite jusqu’à ce qu’elle soit dorée et tendre.",
+        "Ricotta salata, et non ricotta fraîche ordinaire.",
+        "Basilic et pâtes gardant une bonne fermeté."
+      ],
+      "recipe": {
+        "label": "Pasta alla Norma maison",
+        "yield": "4 portions",
+        "time": "env. 50 min",
+        "ingredients": [
+          "400 g de rigatoni, maccheroni ou spaghetti",
+          "2 aubergines",
+          "700 g de tomates concassées ou entières en conserve",
+          "2 gousses d’ail",
+          "huile d’olive",
+          "1 bouquet de basilic",
+          "80–100 g de ricotta salata",
+          "sel et poivre noir"
+        ],
+        "steps": [
+          "Couper les aubergines en tranches ou dés, saler légèrement et éponger l’humidité de surface.",
+          "Faire revenir les aubergines dans l’huile d’olive jusqu’à ce qu’elles soient bien dorées et tendres ; réserver.",
+          "Faire revenir brièvement l’ail, ajouter les tomates et laisser mijoter jusqu’à concentration.",
+          "Cuire les pâtes al dente et réserver une tasse d’eau de cuisson.",
+          "Mélanger les pâtes à la sauce tomate avec un peu d’eau de cuisson, ajouter la majeure partie des aubergines et du basilic.",
+          "Servir avec le reste des aubergines et beaucoup de ricotta salata râpée."
+        ]
+      },
+      "variants": [
+        "Style de Catane avec des maccheroni ou d’autres pâtes courtes.",
+        "Certains foyers utilisent des aubergines cuites au four pour une version plus légère.",
+        "La ricotta salata varie en salinité et en sécheresse selon les producteurs."
+      ],
+      "serving": [
+        "Servir aussitôt, les pâtes encore brillantes de sauce et le fromage bien distinct.",
+        "Un simple accompagnement de légumes verts suffit ; le plat se suffit à lui-même."
+      ],
+      "commonMistakes": [
+        "Utiliser des aubergines crues ou pâles, donnant une texture spongieuse.",
+        "Remplacer directement la ricotta salata par de la ricotta fraîche.",
+        "Trop de sauce, laissant les pâtes baigner dans la tomate."
+      ]
+    },
+    "pt": {
+      "overview": "A pasta alla Norma constrói um prato completo com poucos elementos distintos: molho de tomate, beringela frita ou salteada, massa, manjericão fresco e ricotta salata. A sua força está no contraste entre tomate doce, beringela cremosa e queijo salgado.",
+      "history": "O prato está associado a Catânia e o seu nome é tradicionalmente ligado à ópera Norma de Bellini, embora existam várias versões sobre os pormenores da designação. Hoje é considerado um dos pratos de massa mais conhecidos da Sicília.",
+      "flavor": "Tomate doce e ácido combina com beringela macia, manjericão apimentado e ricotta claramente salgada. O sabor deve ser concentrado sem ficar pesado.",
+      "technique": "A beringela deve alourar bem e perder o sabor cru e aguado. Reduzir o molho de tomate até envolver a massa e usar um pouco de água da cozedura para ligar o molho antes de juntar beringela e queijo.",
+      "essentials": [
+        "Tomates maduros ou bons tomates de conserva.",
+        "Beringela frita ou salteada até dourar e ficar macia.",
+        "Ricotta salata, não ricotta fresca comum.",
+        "Manjericão e massa com boa firmeza."
+      ],
+      "recipe": {
+        "label": "Pasta alla Norma caseira",
+        "yield": "4 porções",
+        "time": "cerca de 50 min",
+        "ingredients": [
+          "400 g de rigatoni, maccheroni ou esparguete",
+          "2 beringelas",
+          "700 g de tomate picado ou inteiro de conserva",
+          "2 dentes de alho",
+          "azeite",
+          "1 molho de manjericão",
+          "80–100 g de ricotta salata",
+          "sal e pimenta-preta"
+        ],
+        "steps": [
+          "Cortar a beringela em fatias ou cubos, salgar ligeiramente e secar a humidade superficial.",
+          "Fritar a beringela em azeite até ficar bem dourada e macia; reservar.",
+          "Saltear brevemente o alho, juntar o tomate e cozinhar em lume brando até concentrar.",
+          "Cozer a massa al dente e reservar uma chávena da água da cozedura.",
+          "Envolver a massa no molho de tomate com um pouco de água da cozedura e juntar a maior parte da beringela e do manjericão.",
+          "Servir com a restante beringela e bastante ricotta salata ralada."
+        ]
+      },
+      "variants": [
+        "Estilo de Catânia com maccheroni ou outra massa curta.",
+        "Algumas famílias usam beringela assada no forno para uma versão mais leve.",
+        "A ricotta salata varia em salinidade e secura entre produtores."
+      ],
+      "serving": [
+        "Servir imediatamente enquanto a massa está brilhante com o molho e o queijo permanece distinto.",
+        "Um acompanhamento simples de legumes verdes basta; o prato é completo por si só."
+      ],
+      "commonMistakes": [
+        "Usar beringela crua ou pouco dourada que produz uma textura esponjosa.",
+        "Substituir diretamente a ricotta salata por ricotta fresca.",
+        "Demasiado molho, deixando a massa a nadar em tomate."
+      ]
+    },
+    "es": {
+      "overview": "La pasta alla Norma construye un plato completo con pocos elementos diferenciados: salsa de tomate, berenjena frita o salteada, pasta, albahaca fresca y ricotta salata. Su fuerza reside en el contraste entre tomate dulce, berenjena cremosa y queso salado.",
+      "history": "El plato se asocia con Catania y su nombre se vincula tradicionalmente con la ópera Norma de Bellini, aunque existen varias versiones sobre los detalles de la denominación. Hoy se considera uno de los platos de pasta más conocidos de Sicilia.",
+      "flavor": "El tomate dulce y ácido se combina con berenjena tierna, albahaca con notas de pimienta y ricotta claramente salada. El sabor debe ser concentrado sin resultar pesado.",
+      "technique": "La berenjena debe dorarse bien y perder su sabor crudo y acuoso. Reducir la salsa de tomate hasta que recubra la pasta y utilizar un poco de agua de cocción para ligarla antes de añadir berenjena y queso.",
+      "essentials": [
+        "Tomates maduros o buenos tomates en conserva.",
+        "Berenjena frita o salteada hasta quedar dorada y tierna.",
+        "Ricotta salata, no ricotta fresca normal.",
+        "Albahaca y pasta con buena firmeza."
+      ],
+      "recipe": {
+        "label": "Pasta alla Norma casera",
+        "yield": "4 raciones",
+        "time": "aprox. 50 min",
+        "ingredients": [
+          "400 g de rigatoni, maccheroni o espaguetis",
+          "2 berenjenas",
+          "700 g de tomates troceados o enteros en conserva",
+          "2 dientes de ajo",
+          "aceite de oliva",
+          "1 manojo de albahaca",
+          "80–100 g de ricotta salata",
+          "sal y pimienta negra"
+        ],
+        "steps": [
+          "Cortar la berenjena en rodajas o dados, salar ligeramente y secar la humedad superficial.",
+          "Freír la berenjena en aceite de oliva hasta que esté bien dorada y tierna; reservar.",
+          "Sofreír brevemente el ajo, añadir el tomate y cocer a fuego lento hasta concentrarlo.",
+          "Cocer la pasta al dente y reservar una taza de agua de cocción.",
+          "Mezclar la pasta con la salsa de tomate y un poco de agua de cocción, añadir la mayor parte de la berenjena y la albahaca.",
+          "Servir con el resto de la berenjena y abundante ricotta salata rallada."
+        ]
+      },
+      "variants": [
+        "Estilo de Catania con maccheroni u otra pasta corta.",
+        "En algunos hogares se utiliza berenjena al horno para una versión más ligera.",
+        "La ricotta salata varía en salinidad y sequedad según el productor."
+      ],
+      "serving": [
+        "Servir inmediatamente mientras la pasta esté brillante por la salsa y el queso siga diferenciado.",
+        "Basta un acompañamiento sencillo de verduras verdes; el plato está pensado para sostenerse por sí solo."
+      ],
+      "commonMistakes": [
+        "Utilizar berenjena cruda o poco dorada, que produce una textura esponjosa.",
+        "Sustituir directamente la ricotta salata por ricotta fresca.",
+        "Demasiada salsa, dejando la pasta sumergida en tomate."
+      ]
+    },
+    "de": {
+      "overview": "Pasta alla Norma vereint wenige eigenständige Komponenten zu einem ganzen Gericht: Tomatensauce, gebratene oder frittierte Auberginen, Pasta, frisches Basilikum und Ricotta Salata. Ihre Stärke liegt im Kontrast zwischen süßen Tomaten, cremigen Auberginen und salzigem Käse.",
+      "history": "Das Gericht wird mit Catania verbunden, sein Name traditionell mit Bellinis Oper Norma, wobei es verschiedene Versionen der Namensgeschichte gibt. Heute zählt es zu den bekanntesten Pastagerichten Siziliens.",
+      "flavor": "Süßsäuerliche Tomaten treffen auf weiche Auberginen, pfeffriges Basilikum und deutlich salzigen Ricotta. Der Geschmack soll konzentriert sein, ohne schwer zu werden.",
+      "technique": "Auberginen müssen richtig bräunen und ihren rohen, wässrigen Geschmack verlieren. Tomatensauce so weit einkochen, dass sie die Pasta umhüllt, und mit etwas Nudelwasser binden, bevor Auberginen und Käse zugegeben werden.",
+      "essentials": [
+        "Reife Tomaten oder gute Dosentomaten.",
+        "Auberginen, goldbraun und weich gebraten oder frittiert.",
+        "Ricotta Salata, kein gewöhnlicher frischer Ricotta.",
+        "Basilikum und Pasta mit gutem Biss."
+      ],
+      "recipe": {
+        "label": "Hausgemachte Pasta alla Norma",
+        "yield": "4 Portionen",
+        "time": "ca. 50 Min.",
+        "ingredients": [
+          "400 g Rigatoni, Maccheroni oder Spaghetti",
+          "2 Auberginen",
+          "700 g gehackte oder ganze Dosentomaten",
+          "2 Knoblauchzehen",
+          "Olivenöl",
+          "1 Bund Basilikum",
+          "80–100 g Ricotta Salata",
+          "Salz und schwarzer Pfeffer"
+        ],
+        "steps": [
+          "Auberginen in Scheiben oder Würfel schneiden, leicht salzen und oberflächliche Feuchtigkeit abtupfen.",
+          "Auberginen in Olivenöl kräftig goldbraun und weich braten; beiseitestellen.",
+          "Knoblauch kurz anbraten, Tomaten zugeben und einköcheln lassen.",
+          "Pasta al dente kochen und eine Tasse Nudelwasser aufbewahren.",
+          "Pasta mit etwas Nudelwasser in der Tomatensauce schwenken und den Großteil der Auberginen und des Basilikums zugeben.",
+          "Mit den restlichen Auberginen und reichlich geriebenem Ricotta Salata servieren."
+        ]
+      },
+      "variants": [
+        "Catania-Stil mit Maccheroni oder anderer kurzer Pasta.",
+        "Manche Haushalte verwenden für eine leichtere Variante im Ofen gebackene Auberginen.",
+        "Ricotta Salata variiert je nach Hersteller in Salzgehalt und Trockenheit."
+      ],
+      "serving": [
+        "Sofort servieren, solange die Pasta von der Sauce glänzt und der Käse eigenständig bleibt.",
+        "Eine einfache grüne Beilage genügt; das Gericht soll für sich stehen."
+      ],
+      "commonMistakes": [
+        "Rohe oder blasse Auberginen verwenden, die eine schwammige Textur ergeben.",
+        "Ricotta Salata direkt durch frischen Ricotta ersetzen.",
+        "Zu viel Sauce, sodass die Pasta in Tomaten schwimmt."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
