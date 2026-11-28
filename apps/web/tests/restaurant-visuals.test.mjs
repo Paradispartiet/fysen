@@ -233,3 +233,21 @@ test('Olivia and Døgnvill use their original logos at the verified Oslo locatio
   assert.equal(restaurantVisuals({ name: 'Døgnvill Burger Bjørvika', address: 'Operagata 6' }).logo,
     '/restaurants/dognvill/logo.svg');
 });
+
+test('Mamma Pizza and Lofthus retain branch-specific original logo identities', () => {
+  for (const [name,address,brand] of [
+    ['Mamma Pizza','Dronningens gate 22','mamma-italiana'],
+    ['Mamma Pizza Osteria Italiana','Dronningens gate 22','mamma-italiana'],
+    ['Mamma Pizza Vika','Ruseløkkveien 26','mamma-mare'],
+    ['Mamma Pizza Nydalen','Nydalsveien 30A','mamma-sole'],
+    ['Lofthus Samvirkelag Røa','Tore Hals Mejdells vei 5','lofthus'],
+    ['Lofthus Samvirkelag Torshov','Åsengata 42A','lofthus'],
+  ]) {
+    const visual=restaurantVisuals({name,address});
+    assert.ok(visual,name);
+    assert.equal(visual.logo,'/restaurants/'+brand+'/logo.png');
+    assert.equal(visual.exterior,null);
+    assert.equal(visual.interior,null);
+    assert.equal(restaurantVisuals({name,address:'Ukjent gate 999'}),null);
+  }
+});
