@@ -1,6 +1,6 @@
 import { draftInternationalPages } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
-export const pageMessages = {
+const basePageMessages = {
   "nb": {
     "myFood": "Min mat",
     "collect": "Samle retter du vil huske. Søkehistorikken din blir ikke lagt her og blir ikke koblet til AHA-identiteten.",
@@ -477,9 +477,9 @@ export const pageMessages = {
     "saveRetry": "Try saving again",
     "save": "Save to My food"
   }
-  ,...draftInternationalPages
 } as const;
-export type PageKey = keyof typeof pageMessages.nb;
+export type PageKey = keyof typeof basePageMessages.nb;
+export const pageMessages = { ...basePageMessages, ...draftInternationalPages } as const;
 export function pageText(locale: PreviewLocale, key: PageKey, values: Record<string, string | number> = {}): string {
  return pageMessages[locale][key].replace(/\{(\w+)\}/gu, (token, name: string) => Object.hasOwn(values, name) ? String(values[name]) : token);
 }
