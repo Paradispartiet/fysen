@@ -234,6 +234,123 @@ test('Olivia and Døgnvill use their original logos at the verified Oslo locatio
     '/restaurants/dognvill/logo.svg');
 });
 
+test("original chain logos match 21 catalog branches without sharing branch photos", () => {
+  for (const [name, address, logo] of [
+  [
+    "Domino's Pizza Grorud",
+    "Bergensveien 2-4",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Grünerløkka",
+    "Thorvald Meyers gate 72",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Hauketo",
+    "Hauketoveien 8",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Helsfyr",
+    "Strømsveien 96",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Lambertseter",
+    "Langbølgen 5",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Løren",
+    "Lørenveien 50",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Majorstuen",
+    "Sørkedalsveien 9",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Nydalen",
+    "Fernanda Nissens gate 3A",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Pilestredet",
+    "Pilestredet 57",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Skøyen",
+    "Engebrets vei 7",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Storgata",
+    "Kirkeristen 6",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Tveita",
+    "Tvetenveien 150",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Ullevål",
+    "Sognsveien 75A",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Espresso House Aker Brygge",
+    "Stranden 1",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Valkyriegata",
+    "Valkyriegata 9",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Byporten",
+    "Jernbanetorget 6",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Glasmagasinet",
+    "Stortorvet 9",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Hovedhallen",
+    "Jernbanetorget 1",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Linderud Senter",
+    "Erich Mogensøns vei 38",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Pilestredet",
+    "Pilestredet 39D",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Solli Plass",
+    "Henrik Ibsens gate 90D",
+    "/restaurants/espresso-house/logo.png"
+  ]
+]) {
+    const visual = restaurantVisuals({name,address:address+", Oslo"});
+    assert.equal(visual?.logo,logo);
+    assert.equal(visual.exterior,null);
+    assert.equal(visual.interior,null);
+    assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+    assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+  }
+});
+
 test('Engebret facade preserves an attributed original and matches Bankplassen only', () => {
   const v=restaurantVisuals({name:'Engebret Café',address:'Bankplassen 1, 0151 Oslo'});
   assert.ok(v);
