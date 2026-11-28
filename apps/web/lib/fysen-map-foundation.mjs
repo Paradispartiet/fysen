@@ -1,12 +1,18 @@
 // Pure map data and style helpers. No provider requests at import time.
 export const FYSEN_MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
-// Fysen uses Liberty's native street-map palette; these colors are only
-// for its own overlays and modest vegetation contrast adjustment.
+// A calm daylight restaurant map on the original Liberty geography.
 export const FYSEN_MAP_COLORS = Object.freeze({
-  background: "#f8f4f0",
-  park: "#c6e2aa",
-  grass: "#c5dfa9",
-  forest: "#a6cf93",
+  background: "#f5f2ec",
+  park: "#cce4b7",
+  grass: "#d7e8c2",
+  forest: "#b7d5a6",
+  water: "#a9d5e8",
+  building: "#dedbd4",
+  street: "#ffffff",
+  casing: "#ded8ce",
+  mainRoad: "#fff3d7",
+  mainCasing: "#e5d3b0",
+  motorway: "#f4dcb0",
   restaurant: "#28734b",
   ink: "#24352c",
 });
@@ -38,25 +44,71 @@ export function fysenBaseStyle(style) {
   const layers = style.layers.flatMap(layer => {
     const source = layer["source-layer"] ?? "";
     const id = layer.id.toLowerCase();
-    // Keep the provider's road hierarchy, casings, natural land use,
-    // water, labels, zoom expressions, symbols and terrain intact.
-    // Fysen supplies its own restaurant markers, not generic POIs.
-    if (source === "poi" || /(^|[-_])poi($|[-_])/.test(id)) return [];
-    if (layer.type !== "fill") return [layer];
-    // Only adjust known vegetation layers from Liberty: no blanket
-    // landcover override, which would turn sand/ice/wetland into grass.
+    // Remove technical overlays rather than geographic features.
+    if (source === "poi" || /(^|[-_])poi($|[-_])/.test(id) ||
+        id === "park_outline" || id === "road_area_pattern" ||
+        id === "building-3d" || id.startsWith("tunnel_") ||
+        id === "waterway_tunnel" || /rail_hatching|one_way_arrow|shield/.test(id) ||
+        id === "airport" || source === "aeroway") return [];
+    const paint = { ...layer.paint };
+    const next = { ...layer, paint };
+    const later = zoom => { next.minzoom = Math.max(layer.minzoom ?? 0, zoom); };
+    if (id === "background") paint["background-color"] = c.background;
     if (source === "park" && id === "park") {
-      return [{ ...layer, paint: { ...layer.paint, "fill-color": c.park, "fill-opacity": 0.9 } }];
+      paint["fill-color"] = c.park;
+      paint["fill-opacity"] = 0.9;
+      paint["fill-outline-color"] = c.park;
+    } else if (source === "landcover" && id === "landcover_grass") {
+      paint["fill-color"] = c.grass;
+      paint["fill-opacity"] = 0.8;
+    } else if (source === "landcover" && id === "landcover_wood") {
+      paint["fill-color"] = c.forest;
+      paint["fill-opacity"] = 0.85;
+    } else if (id === "water") {
+      paint["fill-color"] = c.water;
+    } else if (source === "waterway" && layer.type === "line") {
+      paint["line-color"] = c.water;
+    } else if (id === "landcover_wetland") {
+      // Keep wetland geography, but avoid noisy repeated icons.
+      delete paint["fill-pattern"];
+      paint["fill-color"] = "#d3e2cf";
+      paint["fill-opacity"] = 0.65;
+    } else if (id === "building") {
+      // Liberty normally swaps to 3D at zoom 14. Retain flat, quiet
+      // building footprints only at close zoom instead.
+      later(16);
+      delete next.maxzoom;
+      paint["fill-color"] = c.building;
+      paint["fill-outline-color"] = c.building;
     }
-    if (source === "landcover" && id === "landcover_grass") {
-      return [{ ...layer, paint: { ...layer.paint, "fill-color": c.grass, "fill-opacity": 0.8 } }];
+    if (source === "transportation" && layer.type === "line") {
+      const casing = id.endsWith("_casing");
+      if (/rail/.test(id)) {
+        later(15);
+        paint["line-color"] = "#b8b6b0";
+      } else {
+        const minorDetail = /service_track|path_pedestrian/.test(id);
+        const major = /motorway|trunk|primary|secondary|tertiary|_link/.test(id);
+        if (minorDetail) later(15);
+        paint["line-color"] = casing ? (major ? c.mainCasing : c.casing) :
+          /motorway/.test(id) ? c.motorway : major ? c.mainRoad : c.street;
+        // A small street remains a white street at the default zoom.
+        if (id === "road_minor") paint["line-width"] = ["interpolate",["linear"],["zoom"],12,0.6,13,1,14,2.5,20,18];
+        if (id === "road_minor_casing") paint["line-width"] = ["interpolate",["linear"],["zoom"],12,1,13,1.9,14,4,20,20];
+      }
     }
-    if (source === "landcover" && id === "landcover_wood") {
-      return [{ ...layer, paint: { ...layer.paint, "fill-color": c.forest, "fill-opacity": 0.85 } }];
+    if (id === "highway-name-major" || id === "highway-name-minor" || id === "highway-name-path") {
+      later(id === "highway-name-major" ? 13.8 : id === "highway-name-minor" ? 16 : 17);
+      paint["text-color"] = "#797970";
+      paint["text-halo-color"] = c.background;
+      next.layout = { ...layer.layout, "text-padding": 6, "symbol-spacing": 400 };
     }
-    return [layer];
+    if (id === "label_other") later(14.5);
+    if (id === "waterway_line_label") later(14.5);
+    if (source === "boundary") paint["line-opacity"] = 0.35;
+    return [next];
   });
-  return { ...style, name: "Fysen Oslo – dagskart", layers };
+  return { ...style, name: "Fysen Oslo – rolig dagskart", layers };
 }
 
 export function distanceMeters(a, b) {
