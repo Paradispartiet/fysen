@@ -1,0 +1,433 @@
+{
+  "status": "candidate-only; no active logos or images",
+  "sourceCommit": "e27e2ff02153d799ff5840e6b6eba8c5c62ac09b",
+  "chains": [
+    {
+      "id": "dominos",
+      "name": "Domino’s",
+      "source": "https://media.dominos.com/multimedia/logos/",
+      "download": "https://media.dominos.com/assets/files/logos_svg.zip",
+      "restaurants": [
+        {
+          "slug": "dominos-pizza-grorud-oslo",
+          "name": "Domino's Pizza Grorud",
+          "address": "Bergensveien 2-4, 0580 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-grunerlokka-oslo",
+          "name": "Domino's Pizza Grünerløkka",
+          "address": "Thorvald Meyers gate 72, 0552 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-hauketo-oslo",
+          "name": "Domino's Pizza Hauketo",
+          "address": "Hauketoveien 8, 1266 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-helsfyr-oslo",
+          "name": "Domino's Pizza Helsfyr",
+          "address": "Strømsveien 96, 0663 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-lambertseter-oslo",
+          "name": "Domino's Pizza Lambertseter",
+          "address": "Langbølgen 5, 1155 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-loren-oslo",
+          "name": "Domino's Pizza Løren",
+          "address": "Lørenveien 50, 0580 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-majorstuen-oslo",
+          "name": "Domino's Pizza Majorstuen",
+          "address": "Sørkedalsveien 9, 0369 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-nydalen-oslo",
+          "name": "Domino's Pizza Nydalen",
+          "address": "Fernanda Nissens gate 3A, 0484 OSLO"
+        },
+        {
+          "slug": "dominos-pizza-pilestredet-oslo",
+          "name": "Domino's Pizza Pilestredet",
+          "address": "Pilestredet 57, 0350 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-skoyen-oslo",
+          "name": "Domino's Pizza Skøyen",
+          "address": "Engebrets vei 7, 0275 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-storgata-oslo",
+          "name": "Domino's Pizza Storgata",
+          "address": "Kirkeristen 6, 0155 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-tveita-oslo",
+          "name": "Domino's Pizza Tveita",
+          "address": "Tvetenveien 150, 0671 Oslo"
+        },
+        {
+          "slug": "dominos-pizza-ulleval-oslo",
+          "name": "Domino's Pizza Ullevål",
+          "address": "Sognsveien 75A, 0855 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "burger-king",
+      "name": "Burger King",
+      "source": "https://commons.wikimedia.org/wiki/File:Burger_King_2020.svg",
+      "download": null,
+      "restaurants": [
+        {
+          "slug": "burger-king-hegdehaugsveien-oslo",
+          "name": "Burger King Hegdehaugsveien",
+          "address": "Hegdehaugsveien 32, 0352 Oslo"
+        },
+        {
+          "slug": "burger-king-klingenberg-oslo",
+          "name": "Burger King Klingenberg",
+          "address": "Klingenberggata 5, 0161 Oslo"
+        },
+        {
+          "slug": "burger-king-majorstuen-oslo",
+          "name": "Burger King Majorstuen",
+          "address": "Valkyriegata 11A, 0366 OSLO"
+        },
+        {
+          "slug": "burger-king-manglerud-oslo",
+          "name": "Burger King Manglerud",
+          "address": "Plogveien 6, 0679 Oslo"
+        },
+        {
+          "slug": "burger-king-mortensrud-oslo",
+          "name": "Burger King Mortensrud",
+          "address": "Lofsrudveien 6, 1281 Oslo"
+        },
+        {
+          "slug": "burger-king-saeter-oslo",
+          "name": "Burger King Sæter",
+          "address": "Ekebergveien 235, 1162 Oslo"
+        },
+        {
+          "slug": "burger-king-storgata-oslo",
+          "name": "Burger King Storgata",
+          "address": "Storgata 14-18, 0184 Oslo"
+        },
+        {
+          "slug": "burger-king-stovner-senter-oslo",
+          "name": "Burger King Stovner Senter",
+          "address": "Stovner Senter 3, 0985 Oslo"
+        },
+        {
+          "slug": "burger-king-torggata-oslo",
+          "name": "Burger King Torggata",
+          "address": "Torggata 24, 0183 Oslo"
+        },
+        {
+          "slug": "burger-king-ulleval-oslo",
+          "name": "Burger King Ullevål",
+          "address": "Sognsveien 75A, 0855 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "joe-the-juice",
+      "name": "Joe & The Juice",
+      "source": null,
+      "download": null,
+      "restaurants": [
+        {
+          "slug": "joe-the-juice-aker-brygge-oslo",
+          "name": "Joe & The Juice Aker Brygge",
+          "address": "Stranden 1, 0250 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-akersgata-oslo",
+          "name": "Joe & The Juice Akersgata",
+          "address": "Akersgata 51, 0190 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-cc-vest-oslo",
+          "name": "Joe & The Juice CC Vest",
+          "address": "Lilleakerveien 16, 0283 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-colosseum-oslo",
+          "name": "Joe & The Juice Colosseum",
+          "address": "Essendrops gate 9, 0368 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-frogner-oslo",
+          "name": "Joe & The Juice Frogner",
+          "address": "Skovveien 5, 0257 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-nordstrand-oslo",
+          "name": "Joe & The Juice Nordstrand",
+          "address": "Nordstrandveien 40A, 1162 OSLO"
+        },
+        {
+          "slug": "joe-the-juice-oscars-gate-oslo",
+          "name": "Joe & The Juice Oscars Gate",
+          "address": "Oscars gate 19, 0352 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-skoyen-oslo",
+          "name": "Joe & The Juice Skøyen",
+          "address": "Messepromenaden 2, 0279 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-storo-storsenter-oslo",
+          "name": "Joe & The Juice Storo Storsenter",
+          "address": "Vitaminveien 7-9, 0485 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-torggata-oslo",
+          "name": "Joe & The Juice Torggata",
+          "address": "Torggata 9A, 0181 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "subway",
+      "name": "Subway",
+      "source": null,
+      "download": null,
+      "restaurants": [
+        {
+          "slug": "subway-bogstadveien-oslo",
+          "name": "Subway Bogstadveien",
+          "address": "Bogstadveien 41B, 0366 Oslo"
+        },
+        {
+          "slug": "subway-byporten-oslo",
+          "name": "Subway Byporten",
+          "address": "Jernbanetorget 6, 0154 Oslo"
+        },
+        {
+          "slug": "subway-galleriet-oslo",
+          "name": "Subway Galleriet",
+          "address": "Schweigaards gate 6, 0185 Oslo"
+        },
+        {
+          "slug": "subway-lambertseter-oslo",
+          "name": "Subway Lambertseter",
+          "address": "Cecilie Thoresens vei 17, 1153 Oslo"
+        },
+        {
+          "slug": "subway-lille-grensen-oslo",
+          "name": "Subway Lille Grensen",
+          "address": "Akersgata 43, 0158 Oslo"
+        },
+        {
+          "slug": "subway-linderud-senter-oslo",
+          "name": "Subway Linderud Senter",
+          "address": "Erich Mogensøns vei 38, 0594 Oslo"
+        },
+        {
+          "slug": "subway-pilestredet-oslo",
+          "name": "Subway Pilestredet",
+          "address": "Pilestredet 41C, 0166 Oslo"
+        },
+        {
+          "slug": "subway-skippergata-oslo",
+          "name": "Subway Skippergata",
+          "address": "Skippergata 25A, 0154 Oslo"
+        },
+        {
+          "slug": "subway-stovner-oslo",
+          "name": "Subway Stovner",
+          "address": "Stovner Senter 3, 0985 Oslo"
+        },
+        {
+          "slug": "subway-tveita-senter-oslo",
+          "name": "Subway Tveita Senter",
+          "address": "Tvetenveien 150, 0671 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "mcdonalds",
+      "name": "McDonald’s",
+      "source": "https://corporate.mcdonalds.com/corpmcd/our-stories/media-assets-library/logos.html",
+      "download": null,
+      "restaurants": [
+        {
+          "slug": "mcdonalds-alna-senter-oslo",
+          "name": "McDonald's Alna Senter",
+          "address": "Strømsveien 245, 0668 Oslo"
+        },
+        {
+          "slug": "mcdonalds-bryn-senter-oslo",
+          "name": "McDonald's Bryn Senter",
+          "address": "Østensjøveien 79, 0667 Oslo"
+        },
+        {
+          "slug": "mcdonalds-cc-vest-oslo",
+          "name": "McDonald's CC Vest",
+          "address": "Lilleakerveien 16, 0283 Oslo"
+        },
+        {
+          "slug": "mcdonalds-furuset-oslo",
+          "name": "McDonald's Furuset",
+          "address": "Tevlingveien 17, 1081 Oslo"
+        },
+        {
+          "slug": "mcdonalds-grorud-oslo",
+          "name": "McDonald's Grorud",
+          "address": "Grorudveien 73, 0976 Oslo"
+        },
+        {
+          "slug": "mcdonalds-klingenberggaten-oslo",
+          "name": "McDonald's Klingenberggaten",
+          "address": "Klingenberggata 4, 0161 Oslo"
+        },
+        {
+          "slug": "mcdonalds-majorstuen-oslo",
+          "name": "McDonald's Majorstuen",
+          "address": "Valkyriegata 13A, 0366 OSLO"
+        },
+        {
+          "slug": "mcdonalds-storgata-oslo",
+          "name": "McDonald's Storgata",
+          "address": "Storgata 15, 0155 Oslo"
+        },
+        {
+          "slug": "mcdonalds-thv-meyersgate-oslo",
+          "name": "McDonald's Thv. Meyersgate",
+          "address": "Thorvald Meyers gate 35-41, 0555 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "espresso-house",
+      "name": "Espresso House",
+      "source": "https://espressohouse.com/press",
+      "download": "https://cdn.sanity.io/files/6gp95ld1/productionv3/7930abdfabe2b4e4da4965cdda13156788923de7.zip",
+      "restaurants": [
+        {
+          "slug": "espresso-house-aker-brygge-oslo",
+          "name": "Espresso House Aker Brygge",
+          "address": "Stranden 1, 0250 Oslo"
+        },
+        {
+          "slug": "espresso-house-bogstadveien-oslo",
+          "name": "Espresso House Valkyriegata",
+          "address": "Valkyriegata 9, 0366 Oslo"
+        },
+        {
+          "slug": "espresso-house-byporten-oslo",
+          "name": "Espresso House Byporten",
+          "address": "Jernbanetorget 6, 0154 Oslo"
+        },
+        {
+          "slug": "espresso-house-glasmagasinet-oslo",
+          "name": "Espresso House Glasmagasinet",
+          "address": "Stortorvet 9, 0155 Oslo"
+        },
+        {
+          "slug": "espresso-house-hovedhallen-oslo",
+          "name": "Espresso House Hovedhallen",
+          "address": "Jernbanetorget 1, 0154 Oslo"
+        },
+        {
+          "slug": "espresso-house-linderud-senter-oslo",
+          "name": "Espresso House Linderud Senter",
+          "address": "Erich Mogensøns vei 38, 0594 Oslo"
+        },
+        {
+          "slug": "espresso-house-pilestredet-oslo",
+          "name": "Espresso House Pilestredet",
+          "address": "Pilestredet 39D, 0166 Oslo"
+        },
+        {
+          "slug": "espresso-house-solli-plass-oslo",
+          "name": "Espresso House Solli Plass",
+          "address": "Henrik Ibsens gate 90D, 0255 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "olivia",
+      "name": "Olivia",
+      "source": "https://oliviarestauranter.no/",
+      "download": null,
+      "restaurants": [
+        {
+          "slug": "olivia-aker-brygge-oslo",
+          "name": "Olivia Aker Brygge",
+          "address": "Stranden 3"
+        },
+        {
+          "slug": "olivia-eger-oslo",
+          "name": "Olivia Eger",
+          "address": "Karl Johans gate 23, 0159 Oslo"
+        },
+        {
+          "slug": "olivia-hegdehaugsveien-oslo",
+          "name": "Olivia Hegdehaugsveien",
+          "address": "Hegdehaugsveien 34, 0352 Oslo"
+        },
+        {
+          "slug": "olivia-ostbanehallen-oslo",
+          "name": "Olivia Østbanehallen",
+          "address": "Jernbanetorget 1, 0154 Oslo"
+        },
+        {
+          "slug": "olivia-tjuvholmen-oslo",
+          "name": "Olivia Tjuvholmen",
+          "address": "Bryggegangen 4, 0252 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "sabrura",
+      "name": "Sabrura",
+      "source": null,
+      "download": null,
+      "restaurants": [
+        {
+          "slug": "sabrura-markveien-oslo",
+          "name": "Sabrura Markveien",
+          "address": "Markveien 67A, 0550 Oslo"
+        },
+        {
+          "slug": "sabrura-stortorvet-oslo",
+          "name": "Sabrura Stortorvet",
+          "address": "Grensen 4, 0159 Oslo"
+        },
+        {
+          "slug": "sabrura-valkyrien-oslo",
+          "name": "Sabrura Valkyrien",
+          "address": "Valkyriegata 1, 0366 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "source": null,
+      "download": null,
+      "restaurants": [
+        {
+          "slug": "starbucks-aker-brygge-oslo",
+          "name": "Starbucks Aker Brygge",
+          "address": "Stranden 7, 0250 Oslo"
+        },
+        {
+          "slug": "starbucks-bogstadveien-oslo",
+          "name": "Starbucks Bogstadveien",
+          "address": "Bogstadveien 60A, 0366 Oslo"
+        },
+        {
+          "slug": "starbucks-gronland-oslo",
+          "name": "Starbucks Grønland",
+          "address": "Grønlandsleiret 1, 0190 Oslo"
+        }
+      ]
+    }
+  ]
+}
