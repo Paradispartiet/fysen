@@ -5,12 +5,14 @@ import { dalMakhaniTranslations } from "../content/food-knowledge/translations/d
 import { carbonaraTranslations } from "../content/food-knowledge/translations/carbonara.ts";
 import { biryaniTranslations } from "../content/food-knowledge/translations/biryani.ts";
 import { falafelTranslations } from "../content/food-knowledge/translations/falafel.ts";
+import { tacosAlPastorTranslations } from "../content/food-knowledge/translations/tacos-al-pastor.ts";
+import { padThaiTranslations } from "../content/food-knowledge/translations/pad-thai.ts";
 import { ramenTranslations } from "../content/food-knowledge/translations/ramen.ts";
 import { draftInternationalSummaries } from "../lib/international-summary-drafts.ts";
 import { internationalReviewLocales } from "../lib/international-review-drafts.ts";
 import { draftInternationalArticles } from "../content/food-knowledge/translations/international-review.ts";
 
-const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en };
+const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en };
 const nums = (s) => s.match(/[0-9]+|[½¼¾]/gu) ?? [];
 test("Legacy international drafts preserve original recipe structure and numeric tokens", () => {
   assert.deepEqual(Object.keys(draftInternationalLegacyArticles1).sort(), Object.keys(originals).sort());
