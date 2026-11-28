@@ -1,4 +1,6 @@
 import type { PreviewLocale } from "./locale-messages.ts";
+import { draftInternationalSummaries, type InternationalSummaryLocale } from "./international-summary-drafts.ts";
+type SummaryLocale = PreviewLocale | InternationalSummaryLocale;
 
 // Draft translations of existing editorial summaries, keyed by canonical dish ID.
 const summaries: Readonly<Record<string, readonly [string, string, string, string, string, string]>> = {
@@ -268,8 +270,14 @@ const summaries: Readonly<Record<string, readonly [string, string, string, strin
   ]
 };
 const indexes = { nn: 0, sv: 1, da: 2, fi: 3, is: 4, en: 5 } as const;
+// Original Nordic registry remains available for coverage checks.
 export const translatedSummaryIds = Object.keys(summaries);
-export function localizedSummary(id: string, original: string, locale: PreviewLocale): { text: string; lang: PreviewLocale } {
-  const translated = locale === "nb" || !Object.hasOwn(summaries, id) ? undefined : summaries[id]?.[indexes[locale]];
-  return translated ? { text: translated, lang: locale } : { text: original, lang: "nb" };
+const internationalSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, string>>>> = draftInternationalSummaries;
+export const internationalSummaryIds = Object.keys(internationalSummaries);
+export function localizedSummary<L extends SummaryLocale>(id: string, original: string, locale: L): { text: string; lang: L | "nb" } {
+  if (locale === "nb") return { text: original, lang: "nb" };
+  const translated = Object.hasOwn(indexes, locale) && Object.hasOwn(summaries, id) ? summaries[id]?.[indexes[locale as keyof typeof indexes]] : undefined;
+  const international = Object.hasOwn(internationalSummaries, id) ? internationalSummaries[id]?.[locale] : undefined;
+  const text = translated ?? international;
+  return text ? { text, lang: locale } : { text: original, lang: "nb" };
 }
