@@ -16,6 +16,7 @@ import { restaurantFavoritesKey, parseRestaurantFavorites, toggleRestaurantFavor
 
 export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode = "map", standalone = false }: { rows: readonly CoordinateRow[]; dishQuery?: string; evidence?: MapEvidenceBySlug; initialMode?: "map" | "list"; standalone?: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
+  const mapPickedSlug = useRef<string | null>(null);
   const [immersive, setImmersive] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
   const [mapAttempt, setMapAttempt] = useState(0);
@@ -95,7 +96,11 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
       if (event.data.type === "fysen-map-ready") setFrameReady(value => value + 1);
       if (event.data.type === "fysen-map-loaded") setStatus("ready");
       if (event.data.type === "fysen-map-error") setStatus("error");
-      if (event.data.type === "fysen-map-select" && typeof event.data.slug === "string") { setSelected(event.data.slug); setExploreOpen(false); }
+      if (event.data.type === "fysen-map-select" && typeof event.data.slug === "string") {
+        mapPickedSlug.current = event.data.slug;
+        setSelected(event.data.slug);
+        setExploreOpen(false);
+      }
     }
     window.addEventListener("message", receive);
     return () => window.removeEventListener("message", receive);
@@ -131,7 +136,12 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   }, [mode, frameReady, immersive]);
 
   useEffect(() => {
-    if (status !== "ready" || mode !== "map" || !current) return;
+    if (status !== "ready" || mode !== "map") return;
+    frame.current?.contentWindow?.postMessage({ type: "fysen-map-highlight", slug: current?.id ?? null }, "*");
+    if (!current) { mapPickedSlug.current = null; return; }
+    // A tap already has the correct viewport. Only list selections and
+    // direct restaurant links need the camera to move.
+    if (mapPickedSlug.current === current.id) return;
     frame.current?.contentWindow?.postMessage({ type: "fysen-map-focus", coordinates: current.geometry.coordinates }, "*");
   }, [status, mode, current]);
 
@@ -162,11 +172,13 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   useEffect(() => () => { ++locationRequest.current; }, []);
 
   function select(feature: MapFeature) {
+    mapPickedSlug.current = null;
     setSelected(feature.id);
     if (mode === "map") setExploreOpen(false);
   }
 
   function retryMap() {
+    mapPickedSlug.current = null;
     setFrameReady(0);
     setBaseStyle(null);
     setStatus("loading");
