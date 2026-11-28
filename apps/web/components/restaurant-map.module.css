@@ -208,3 +208,5 @@
 
 /* Original white Delicatessen wordmark needs a dark surface. */
 .selected .restaurantLogo[src$="/restaurants/delicatessen/logo.svg"] { background: #242424; }
+
+.selected .restaurantLogo[src$="/restaurants/olivia/logo.svg"] { background: #242424; }
