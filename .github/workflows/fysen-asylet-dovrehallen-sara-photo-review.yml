@@ -1,4 +1,4 @@
-name: Fysen Asylet Dovrehallen Sara photo review
+name: Fysen Asylet and Dovrehallen photo installation
 on:
   push:
     branches: [fysen-map-3-2-asylet-dovrehallen-sara-review]
@@ -6,48 +6,56 @@ on:
 permissions:
   contents: read
 jobs:
-  collect:
+  install-reviewed:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
     steps:
-      - name: Retrieve original photographs and source metadata
-        run: |
-          mkdir -p photo-review
-          python - <<'PY'
-          import urllib.request, urllib.parse, hashlib, json, time
-          from pathlib import Path
-          files=[
-            ('asylet','kafe-asylet-gronland-oslo','Asylet (Grønland).JPG'),
-            ('dovrehallen','dovrehallen-oslo','Storgata 22 Oslo med Dovrehallen og Dovrestua.jpg'),
-            ('sara','cafe-sara-hausmanns-gate-oslo','Hausmanns gate 29 Oslo.jpg'),
-          ]
-          agent='FysenPhotoReview/1.0 (github.com/Paradispartiet/fysen; source attribution)'
-          result=[]
-          for name,slug,filename in files:
-              entry={'restaurant':name,'catalogSlug':slug,'name':filename}
-              try:
-                  q=urllib.parse.urlencode({'action':'query','titles':'File:'+filename,'prop':'imageinfo','iiprop':'url|size|extmetadata','format':'json'})
-                  req=urllib.request.Request('https://commons.wikimedia.org/w/api.php?'+q,headers={'User-Agent':agent})
-                  with urllib.request.urlopen(req,timeout=20) as response:
-                      data=json.load(response)
-                  info=next(iter(data['query']['pages'].values()))['imageinfo'][0]
-                  assert urllib.parse.urlparse(info['url']).hostname=='upload.wikimedia.org'
-                  time.sleep(3)
-                  with urllib.request.urlopen(urllib.request.Request(info['url'],headers={'User-Agent':agent}),timeout=30) as response:
-                      b=response.read(12000001)
-                  assert len(b)<=12000000 and b.startswith(bytes([255,216,255]))
-                  path=name+'-original.jpg'
-                  Path('photo-review',path).write_bytes(b)
-                  entry.update({'file':path,'source':info['descriptionurl'],'sha256':hashlib.sha256(b).hexdigest(),'width':info['width'],'height':info['height'],'metadata':{k:info.get('extmetadata',{}).get(k,{}).get('value') for k in ['Artist','DateTimeOriginal','LicenseShortName','LicenseUrl','ImageDescription','Credit']}})
-              except Exception as e:
-                  entry['error']=str(e)
-              result.append(entry)
-              time.sleep(5)
-          Path('photo-review/report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-          print(json.dumps(result,ensure_ascii=False,indent=2))
-          PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-map-3-2-asylet-dovrehallen
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
         with:
           name: asylet-dovrehallen-sara-photo-candidates
-          path: photo-review/
-          retention-days: 7
+          run-id: 46203959176
+          github-token: ${{ github.token }}
+          path: reviewed
+      - name: Install two reviewed originals and uncropped display copies
+        run: |
+          set -eu
+          python -m pip install Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import hashlib,json
+          expected={
+            'asylet':('c4bd711a873356ab691f8308be222850759db842554b9367f6ceab73df621358','Ole Anders Flatmo','2013-09-22','https://creativecommons.org/licenses/by-sa/3.0/no/deed.en','Uteservering'),
+            'dovrehallen':('6fe8e39e3bffc2eeb9b925b926cf6b8e5b6595aee87809adf4e5a42d6216d4a5','Helge Høifødt','2022-01-27','https://creativecommons.org/licenses/by-sa/4.0/','Fasade')
+          }
+          report=json.loads(Path('reviewed/report.json').read_text())
+          for name,(digest,credit,date,license,label) in expected.items():
+              entry=next(e for e in report if e['restaurant']==name)
+              b=Path('reviewed',name+'-original.jpg').read_bytes()
+              assert hashlib.sha256(b).hexdigest()==digest
+              dest=Path('apps/web/public/restaurants',name)
+              dest.mkdir(parents=True,exist_ok=True)
+              (dest/'exterior-original.jpg').write_bytes(b)
+              with Image.open(dest/'exterior-original.jpg') as im:
+                  im=ImageOps.exif_transpose(im).convert('RGB')
+                  assert im.size==(entry['width'],entry['height'])
+                  im.thumbnail((1536,1536),Image.Resampling.LANCZOS)
+                  im.save(dest/'exterior.jpg',quality=94,subsampling=0,optimize=True)
+              metadata={'sourceUrl':entry['source'],'photoCredit':credit,'photoDate':date,'licenseUrl':license,'label':label,'sha256':digest,'originalSize':[entry['width'],entry['height']],'displaySize':list(Image.open(dest/'exterior.jpg').size),'changes':'Downscaled without cropping; original bytes preserved.'}
+              (dest/'photo-source.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/asylet apps/web/public/restaurants/dovrehallen
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Install two reviewed restaurant photo originals'
+          git fetch origin fysen-map-3-2-asylet-dovrehallen
+          git rebase origin/fysen-map-3-2-asylet-dovrehallen
+          git push origin HEAD:refs/heads/fysen-map-3-2-asylet-dovrehallen
