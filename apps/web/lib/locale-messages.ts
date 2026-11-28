@@ -4,7 +4,7 @@ import type { Locale } from "./locales.ts";
 // Draft UI copy. Full product translation and linguistic review remain release gates.
 export const previewLocales = ["nb", "nn", "sv", "da", "fi", "is", "en", "fr", "pt", "es", "de"] as const satisfies readonly Locale[];
 export type PreviewLocale = (typeof previewLocales)[number];
-export const messages = {
+const baseMessages = {
   "nb": {
     "hero": "Hva har du lyst på?",
     "proof": "Søk etter en rett og finn restauranter som har den på menyen.",
@@ -145,9 +145,9 @@ export const messages = {
     "language": "Language",
     "previewNotice": "Language preview – parts of Fysen are still in Norwegian."
   }
-  ,...draftInternationalCore
 } as const;
-export type MessageKey = keyof typeof messages.nb;
+export type MessageKey = keyof typeof baseMessages.nb;
+export const messages = { ...baseMessages, ...draftInternationalCore } as const;
 export function isPreviewLocale(value: string): value is PreviewLocale {
   return (previewLocales as readonly string[]).includes(value);
 }
