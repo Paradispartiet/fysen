@@ -1,0 +1,55 @@
+name: Fysen restaurant logo source review
+on:
+  push:
+    branches: [fysen-map-3-1-logo-source-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Collect official logo candidate and source pages
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p logo-review
+          curl --fail --silent --show-error --max-time 25 --max-filesize 1048576 --proto '=https' 'https://delicatessen.no/wp-content/themes/delicatessen/assets/img/logo_fp.svg' -o logo-review/delicatessen.svg || true
+          curl --fail --silent --show-error --max-time 25 --max-filesize 5242880 --proto '=https' 'https://oliviarestauranter.no/' -o logo-review/olivia.html || true
+          curl --fail --silent --show-error --max-time 25 --max-filesize 5242880 --proto '=https' 'https://www.dognvillburger.no/' -o logo-review/dognvill.html || true
+          python - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin
+          import hashlib, json
+          class Candidates(HTMLParser):
+              def __init__(self, base):
+                  super().__init__()
+                  self.base = base
+                  self.urls = set()
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  src = a.get('src') or a.get('href') or ''
+                  if tag in ('img', 'image', 'link') and src and 'logo' in (src + ' ' + (a.get('alt') or '')).lower():
+                      url = urljoin(self.base, src)
+                      if url.startswith('https://'):
+                          self.urls.add(url)
+          result = {}
+          for name, base in [('olivia','https://oliviarestauranter.no/'),('dognvill','https://www.dognvillburger.no/')]:
+              f = Path('logo-review') / (name + '.html')
+              parser = Candidates(base)
+              if f.exists():
+                  parser.feed(f.read_text(errors='replace'))
+              result[name] = {'source':base,'candidates':sorted(parser.urls)}
+              f.unlink(missing_ok=True)
+          f = Path('logo-review/delicatessen.svg')
+          result['delicatessen'] = {'source':'https://delicatessen.no/wp-content/themes/delicatessen/assets/img/logo_fp.svg','sha256':hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None,'status':'unreviewed'}
+          Path('logo-review/report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - name: Upload review-only files
+        uses: actions/upload-artifact@v4
+        with:
+          name: fysen-logo-source-candidates
+          path: logo-review/
+          retention-days: 7
