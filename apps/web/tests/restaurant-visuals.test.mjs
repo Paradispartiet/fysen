@@ -233,3 +233,13 @@ test('Olivia and Døgnvill use their original logos at the verified Oslo locatio
   assert.equal(restaurantVisuals({ name: 'Døgnvill Burger Bjørvika', address: 'Operagata 6' }).logo,
     '/restaurants/dognvill/logo.svg');
 });
+
+test('Engebret facade preserves an attributed original and matches Bankplassen only', () => {
+  const v=restaurantVisuals({name:'Engebret Café',address:'Bankplassen 1, 0151 Oslo'});
+  assert.ok(v);
+  assert.equal(v.exterior,'/restaurants/engebret/exterior.jpg');
+  assert.equal(v.exteriorOriginal,'/restaurants/engebret/exterior-original.jpg');
+  assert.equal(v.photoCredit,'Anne-Sophie Ofrim');
+  assert.equal(v.interior,null);
+  assert.equal(restaurantVisuals({name:'Engebret Café',address:'Bankplassen 10'}),null);
+});
