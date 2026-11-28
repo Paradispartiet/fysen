@@ -2014,5 +2014,611 @@ export const draftInternationalLegacyArticles1 = {
         "Garnelen oder Pilze zu lange garen."
       ]
     }
+  },
+  "pho": {
+    "fr": {
+      "overview": "Le phở est un plat où le bouillon tient le premier rôle. La soupe claire est élaborée à partir d’aromates grillés et d’épices chaudes ; les nouilles de riz et la viande sont préparées de manière à préserver leur fraîcheur et la netteté des saveurs.",
+      "history": "Le phở est particulièrement associé au nord du Vietnam et s’est développé au début du XXe siècle, avant l’apparition de styles régionaux distincts. Les versions du nord ont souvent des garnitures plus sobres, tandis que celles du sud proposent davantage d’herbes et d’accompagnements.",
+      "flavor": "Aromatique, légèrement sucré et riche en umami, avec des parfums de badiane, de cannelle et d’oignon grillé. Herbes fraîches, citron vert et piment s’ajoutent selon le goût.",
+      "technique": "Pour obtenir un bouillon clair, laisser mijoter doucement et écumer. Griller les épices et les aromates avant de les faire infuser et garder les nouilles à part jusqu’au service.",
+      "essentials": [
+        "Bouillon clair de bœuf ou de poulet.",
+        "Oignon et gingembre grillés.",
+        "Badiane, cannelle et autres épices chaudes.",
+        "Nouilles de riz plates, herbes et garnitures fraîches."
+      ],
+      "recipe": {
+        "label": "Phở gà simplifié",
+        "yield": "4 portions",
+        "time": "env. 75 min",
+        "ingredients": [
+          "1,5 l de bon bouillon de poulet",
+          "400 g de cuisses de poulet",
+          "1 oignon coupé en deux",
+          "50 g de gingembre",
+          "2 étoiles de badiane",
+          "1 petit bâton de cannelle",
+          "2 c. à soupe de sauce de poisson",
+          "300 g de nouilles de riz plates",
+          "oignons nouveaux et coriandre",
+          "citron vert et piment"
+        ],
+        "steps": [
+          "Griller l’oignon et le gingembre dans une poêle sèche jusqu’à ce que les surfaces coupées présentent des taches foncées.",
+          "Faire mijoter doucement le bouillon, le poulet, l’oignon, le gingembre et les épices jusqu’à ce que le poulet soit tendre.",
+          "Retirer le poulet, filtrer le bouillon et assaisonner avec la sauce de poisson.",
+          "Préparer les nouilles de riz séparément et les répartir dans des bols chauds avec le poulet tranché.",
+          "Verser le bouillon brûlant et servir avec les herbes, le citron vert et le piment."
+        ]
+      },
+      "variants": [
+        "Phở bò au bœuf.",
+        "Phở gà au poulet.",
+        "Style du nord, aux garnitures plus simples et à la douceur mesurée.",
+        "Style du sud, avec davantage d’herbes et de pousses à table."
+      ],
+      "serving": [
+        "Ajouter progressivement herbes et citron vert en mangeant.",
+        "Le bouillon doit être très chaud lorsqu’il est versé dans le bol."
+      ],
+      "commonMistakes": [
+        "Faire bouillir vigoureusement le bouillon et le troubler.",
+        "Laisser les épices dominer et alourdir la soupe.",
+        "Laisser les nouilles de riz cuites attendre trop longtemps, au point qu’elles collent."
+      ]
+    },
+    "pt": {
+      "overview": "O phở é um prato em que o caldo assume o papel principal. A sopa clara é preparada com aromáticos tostados e especiarias quentes, enquanto os noodles de arroz e a carne são preparados para preservar a frescura e a nitidez dos sabores na taça.",
+      "history": "O phở está especialmente associado ao norte do Vietname e desenvolveu-se no início do século XX, antes do aparecimento de estilos regionais distintos. As versões do norte têm frequentemente guarnições mais sóbrias, enquanto as do sul podem apresentar mais ervas e acompanhamentos.",
+      "flavor": "Aromático, ligeiramente doce e rico em umami, com o perfume de anis-estrelado, canela e cebola tostada. Juntam-se ervas frescas, lima e malagueta a gosto.",
+      "technique": "Um caldo claro exige cozedura em lume brando e remoção da espuma. Tostar as especiarias e os aromáticos antes da infusão e manter os noodles separados até servir.",
+      "essentials": [
+        "Caldo claro de vaca ou galinha.",
+        "Cebola e gengibre tostados.",
+        "Anis-estrelado, canela e outras especiarias quentes.",
+        "Noodles planos de arroz, ervas e guarnições frescas."
+      ],
+      "recipe": {
+        "label": "Phở gà simplificado",
+        "yield": "4 porções",
+        "time": "cerca de 75 min",
+        "ingredients": [
+          "1,5 l de bom caldo de galinha",
+          "400 g de coxas de frango",
+          "1 cebola cortada ao meio",
+          "50 g de gengibre",
+          "2 estrelas de anis",
+          "1 pau pequeno de canela",
+          "2 colheres de sopa de molho de peixe",
+          "300 g de noodles planos de arroz",
+          "cebolinha-verde e coentros",
+          "lima e malagueta"
+        ],
+        "steps": [
+          "Tostar a cebola e o gengibre numa frigideira seca até as superfícies cortadas apresentarem manchas escuras.",
+          "Cozinhar suavemente o caldo, o frango, a cebola, o gengibre e as especiarias até o frango ficar tenro.",
+          "Retirar o frango, coar o caldo e temperar com molho de peixe.",
+          "Preparar os noodles de arroz separadamente e distribuí-los por taças quentes com o frango fatiado.",
+          "Verter o caldo bem quente e servir com ervas, lima e malagueta."
+        ]
+      },
+      "variants": [
+        "Phở bò com carne de vaca.",
+        "Phở gà com frango.",
+        "Estilo do norte com guarnições mais simples e doçura moderada.",
+        "Estilo do sul com mais ervas e rebentos à mesa."
+      ],
+      "serving": [
+        "Juntar ervas e lima em pequenas quantidades à medida que se come.",
+        "O caldo deve estar muito quente quando é vertido na taça."
+      ],
+      "commonMistakes": [
+        "Ferver vigorosamente o caldo, tornando-o turvo.",
+        "Deixar as especiarias dominar e tornar a sopa pesada.",
+        "Deixar os noodles de arroz cozidos demasiado tempo, fazendo-os colar."
+      ]
+    },
+    "es": {
+      "overview": "El phở es un plato en el que el caldo es protagonista. La sopa clara se elabora con aromáticos tostados y especias cálidas, mientras que los fideos de arroz y la carne se preparan para preservar la frescura y la nitidez de los sabores en el bol.",
+      "history": "El phở se asocia especialmente con el norte de Vietnam y se desarrolló a principios del siglo XX, antes de que surgieran estilos regionales diferenciados. Las versiones del norte suelen llevar guarniciones más sobrias, mientras que las del sur pueden incluir más hierbas y acompañamientos.",
+      "flavor": "Aromático, ligeramente dulce y rico en umami, con fragancia de anís estrellado, canela y cebolla tostada. Se añaden hierbas frescas, lima y chile al gusto.",
+      "technique": "Un caldo claro requiere cocción suave y retirar la espuma. Tostar las especias y los aromáticos antes de infusionarlos y mantener los fideos separados hasta servir.",
+      "essentials": [
+        "Caldo claro de ternera o pollo.",
+        "Cebolla y jengibre tostados.",
+        "Anís estrellado, canela y otras especias cálidas.",
+        "Fideos planos de arroz, hierbas y guarniciones frescas."
+      ],
+      "recipe": {
+        "label": "Phở gà simplificado",
+        "yield": "4 raciones",
+        "time": "aprox. 75 min",
+        "ingredients": [
+          "1,5 l de buen caldo de pollo",
+          "400 g de muslos de pollo",
+          "1 cebolla cortada por la mitad",
+          "50 g de jengibre",
+          "2 estrellas de anís",
+          "1 rama pequeña de canela",
+          "2 cucharadas de salsa de pescado",
+          "300 g de fideos planos de arroz",
+          "cebolletas y cilantro",
+          "lima y chile"
+        ],
+        "steps": [
+          "Tostar la cebolla y el jengibre en una sartén seca hasta que las superficies cortadas tengan manchas oscuras.",
+          "Cocer suavemente el caldo, el pollo, la cebolla, el jengibre y las especias hasta que el pollo esté tierno.",
+          "Retirar el pollo, colar el caldo y condimentar con salsa de pescado.",
+          "Preparar los fideos de arroz por separado y repartirlos en boles calientes con el pollo cortado en láminas.",
+          "Verter el caldo muy caliente y servir con hierbas, lima y chile."
+        ]
+      },
+      "variants": [
+        "Phở bò con carne de vacuno.",
+        "Phở gà con pollo.",
+        "Estilo del norte con guarniciones más sencillas y dulzor moderado.",
+        "Estilo del sur con más hierbas y brotes en la mesa."
+      ],
+      "serving": [
+        "Añadir hierbas y lima en pequeñas cantidades mientras se come.",
+        "El caldo debe estar muy caliente al verterlo en el bol."
+      ],
+      "commonMistakes": [
+        "Hervir el caldo enérgicamente y enturbiarlo.",
+        "Dejar que las especias dominen y hagan pesada la sopa.",
+        "Dejar los fideos cocidos demasiado tiempo hasta que se peguen."
+      ]
+    },
+    "de": {
+      "overview": "Bei Phở steht die Brühe im Mittelpunkt. Die klare Suppe wird mit gerösteten Aromazutaten und wärmenden Gewürzen aufgebaut; Reisnudeln und Fleisch werden so zubereitet, dass Frische und klare Aromen in der Schüssel erhalten bleiben.",
+      "history": "Phở wird besonders mit Nordvietnam verbunden und entwickelte sich zu Beginn des 20. Jahrhunderts, bevor verschiedene regionale Stile entstanden. Nordvietnamesische Varianten haben oft zurückhaltendere Garnituren, während im Süden mehr Kräuter und Beilagen angeboten werden können.",
+      "flavor": "Aromatisch, leicht süßlich und umamireich, mit dem Duft von Sternanis, Zimt und gerösteter Zwiebel. Frische Kräuter, Limette und Chili nach Geschmack zugeben.",
+      "technique": "Eine klare Brühe erfordert sanftes Köcheln und Abschäumen. Gewürze und Aromazutaten vor dem Ziehen anrösten und Nudeln bis zum Servieren getrennt halten.",
+      "essentials": [
+        "Klare Rinder- oder Hühnerbrühe.",
+        "Geröstete Zwiebel und Ingwer.",
+        "Sternanis, Zimt und weitere wärmende Gewürze.",
+        "Flache Reisnudeln, Kräuter und frische Garnituren."
+      ],
+      "recipe": {
+        "label": "Vereinfachtes Phở Gà",
+        "yield": "4 Portionen",
+        "time": "ca. 75 Min.",
+        "ingredients": [
+          "1,5 l gute Hühnerbrühe",
+          "400 g Hähnchenschenkel",
+          "1 Zwiebel, halbiert",
+          "50 g Ingwer",
+          "2 Sternanis",
+          "1 kleine Zimtstange",
+          "2 EL Fischsauce",
+          "300 g flache Reisnudeln",
+          "Frühlingszwiebeln und Koriander",
+          "Limette und Chili"
+        ],
+        "steps": [
+          "Zwiebel und Ingwer in einer trockenen Pfanne rösten, bis die Schnittflächen dunkle Stellen bekommen.",
+          "Brühe, Hähnchen, Zwiebel, Ingwer und Gewürze sanft köcheln lassen, bis das Hähnchen zart ist.",
+          "Hähnchen herausnehmen, Brühe abseihen und mit Fischsauce abschmecken.",
+          "Reisnudeln separat zubereiten und mit geschnittenem Hähnchen auf warme Schüsseln verteilen.",
+          "Mit kochend heißer Brühe übergießen und mit Kräutern, Limette und Chili servieren."
+        ]
+      },
+      "variants": [
+        "Phở Bò mit Rindfleisch.",
+        "Phở Gà mit Hähnchen.",
+        "Nordvietnamesischer Stil mit einfacheren Garnituren und zurückhaltender Süße.",
+        "Südvietnamesischer Stil mit mehr Kräutern und Sprossen am Tisch."
+      ],
+      "serving": [
+        "Kräuter und Limette beim Essen in kleinen Mengen zugeben.",
+        "Die Brühe muss beim Eingießen sehr heiß sein."
+      ],
+      "commonMistakes": [
+        "Brühe stark kochen lassen, sodass sie trüb wird.",
+        "Die Gewürze dominieren lassen, sodass die Suppe schwer wirkt.",
+        "Gekochte Reisnudeln zu lange stehen lassen, sodass sie zusammenkleben."
+      ]
+    }
+  },
+  "banh-mi": {
+    "fr": {
+      "overview": "Bánh mì désigne à la fois le pain et les sandwichs préparés avec celui-ci. Sa particularité est le contraste entre un pain léger et croustillant et des garnitures très savoureuses, équilibrées par l’acidité, la coriandre fraîche et le piment.",
+      "history": "Le plat reflète l’histoire coloniale du Vietnam et l’adaptation locale des baguettes et du pâté français aux saveurs et ingrédients vietnamiens. Il existe de nombreuses versions régionales et personnelles.",
+      "flavor": "Croustillant, frais, acidulé, salé et souvent piquant. La mayonnaise ou le pâté apporte de la richesse, équilibrée par les légumes marinés et les herbes.",
+      "technique": "Réchauffer brièvement le pain pour rendre la croûte croustillante sans dessécher l’intérieur. Les légumes marinés doivent être suffisamment acides pour équilibrer les garnitures riches.",
+      "essentials": [
+        "Baguette légère ou pain bánh mì.",
+        "Carotte et daikon ou radis marinés.",
+        "Coriandre, concombre et piment.",
+        "Garnitures telles que porc, poulet, pâté, omelette ou tofu."
+      ],
+      "recipe": {
+        "label": "Bánh mì au tofu à la citronnelle",
+        "yield": "4 sandwichs",
+        "time": "env. 40 min",
+        "ingredients": [
+          "4 petites baguettes",
+          "400 g de tofu ferme",
+          "1 tige de citronnelle finement hachée",
+          "2 c. à soupe de sauce soja",
+          "1 c. à soupe de sucre",
+          "2 carottes",
+          "150 g de daikon ou de radis",
+          "4 c. à soupe de vinaigre de riz",
+          "concombre et coriandre",
+          "mayonnaise et piment"
+        ],
+        "steps": [
+          "Émincer finement la carotte et le daikon et les laisser mariner dans le vinaigre de riz, un peu de sucre et du sel.",
+          "Presser le tofu, le couper en tranches et le faire mariner avec la citronnelle, la sauce soja et un peu de sucre.",
+          "Saisir le tofu à feu vif jusqu’à ce que la surface soit dorée.",
+          "Réchauffer brièvement les baguettes, les ouvrir et les tartiner de mayonnaise.",
+          "Garnir de tofu, de légumes marinés, de concombre, de coriandre et de piment, puis servir aussitôt."
+        ]
+      },
+      "variants": [
+        "Bánh mì thịt avec différents produits à base de porc.",
+        "Version au poulet à la citronnelle ou grillé.",
+        "Version végétarienne au tofu, aux champignons ou à l’omelette."
+      ],
+      "serving": [
+        "Manger dès la préparation, lorsque le pain est encore croustillant.",
+        "Du piment supplémentaire et de la coriandre fraîche apportent la vivacité caractéristique."
+      ],
+      "commonMistakes": [
+        "Baguette lourde et dense qui domine la garniture.",
+        "Légumes marinés trop sucrés, sans acidité nette.",
+        "Garnir le sandwich longtemps avant le service, ce qui ramollit le pain."
+      ]
+    },
+    "pt": {
+      "overview": "Bánh mì é tanto o nome do pão como das sanduíches preparadas com ele. A sua característica é o contraste entre pão leve e estaladiço e recheios de sabor intenso, equilibrados pela acidez, pelos coentros frescos e pela malagueta.",
+      "history": "O prato reflete a história colonial do Vietname e a adaptação local das baguetes e do patê franceses aos sabores e ingredientes vietnamitas. Existe numa grande variedade de versões regionais e pessoais.",
+      "flavor": "Estaladiço, fresco, ácido, salgado e frequentemente picante. A maionese ou o patê acrescenta riqueza, equilibrada pelos legumes em conserva e pelas ervas.",
+      "technique": "Aquecer brevemente o pão para que a crosta fique estaladiça sem secar o interior. Os legumes em conserva devem ter acidez suficiente para equilibrar recheios ricos.",
+      "essentials": [
+        "Baguete leve ou pão bánh mì.",
+        "Cenoura e daikon ou rabanete em conserva.",
+        "Coentros, pepino e malagueta.",
+        "Recheios como porco, frango, patê, omelete ou tofu."
+      ],
+      "recipe": {
+        "label": "Bánh mì com tofu de erva-príncipe",
+        "yield": "4 sanduíches",
+        "time": "cerca de 40 min",
+        "ingredients": [
+          "4 baguetes pequenas",
+          "400 g de tofu firme",
+          "1 talo de erva-príncipe finamente picado",
+          "2 colheres de sopa de molho de soja",
+          "1 colher de sopa de açúcar",
+          "2 cenouras",
+          "150 g de daikon ou rabanete",
+          "4 colheres de sopa de vinagre de arroz",
+          "pepino e coentros",
+          "maionese e malagueta"
+        ],
+        "steps": [
+          "Cortar a cenoura e o daikon em fatias finas e deixar marinar em vinagre de arroz, um pouco de açúcar e sal.",
+          "Prensar o tofu, cortá-lo em fatias e marinar com erva-príncipe, molho de soja e um pouco de açúcar.",
+          "Saltear o tofu em lume forte até a superfície ficar dourada.",
+          "Aquecer brevemente as baguetes, abri-las e barrá-las com maionese.",
+          "Rechear com tofu, legumes em conserva, pepino, coentros e malagueta e servir imediatamente."
+        ]
+      },
+      "variants": [
+        "Bánh mì thịt com vários produtos de carne de porco.",
+        "Versão de frango com erva-príncipe ou frango grelhado.",
+        "Vegetariano com tofu, cogumelos ou omelete."
+      ],
+      "serving": [
+        "Comer acabado de preparar, enquanto o pão ainda está estaladiço.",
+        "Mais malagueta e coentros frescos proporcionam a vivacidade característica."
+      ],
+      "commonMistakes": [
+        "Baguete pesada e densa que se sobrepõe ao recheio.",
+        "Legumes em conserva demasiado doces, sem acidez distinta.",
+        "Rechear a sanduíche muito antes de servir, deixando o pão mole."
+      ]
+    },
+    "es": {
+      "overview": "Bánh mì es tanto el nombre del pan como el de los bocadillos elaborados con él. Su rasgo distintivo es el contraste entre un pan ligero y crujiente y rellenos de sabor intenso, equilibrados por la acidez, el cilantro fresco y el chile.",
+      "history": "El plato refleja la historia colonial de Vietnam y la adaptación local de las baguettes y el paté franceses a los sabores e ingredientes vietnamitas. Existe una gran variedad de versiones regionales y personales.",
+      "flavor": "Crujiente, fresco, ácido, salado y a menudo picante. La mayonesa o el paté aporta untuosidad, equilibrada por los encurtidos y las hierbas.",
+      "technique": "Calentar brevemente el pan para que la corteza quede crujiente sin resecar el interior. Los encurtidos deben tener suficiente acidez para equilibrar los rellenos ricos.",
+      "essentials": [
+        "Baguette ligera o pan bánh mì.",
+        "Zanahoria y daikon o rábano encurtidos.",
+        "Cilantro, pepino y chile.",
+        "Rellenos como cerdo, pollo, paté, tortilla o tofu."
+      ],
+      "recipe": {
+        "label": "Bánh mì con tofu a la hierba limón",
+        "yield": "4 bocadillos",
+        "time": "aprox. 40 min",
+        "ingredients": [
+          "4 baguettes pequeñas",
+          "400 g de tofu firme",
+          "1 tallo de hierba limón finamente picado",
+          "2 cucharadas de salsa de soja",
+          "1 cucharada de azúcar",
+          "2 zanahorias",
+          "150 g de daikon o rábano",
+          "4 cucharadas de vinagre de arroz",
+          "pepino y cilantro",
+          "mayonesa y chile"
+        ],
+        "steps": [
+          "Cortar la zanahoria y el daikon en láminas finas y dejar macerar en vinagre de arroz, un poco de azúcar y sal.",
+          "Prensar el tofu, cortarlo en láminas y marinar con hierba limón, salsa de soja y un poco de azúcar.",
+          "Saltear el tofu a fuego fuerte hasta que la superficie esté dorada.",
+          "Calentar brevemente las baguettes, abrirlas y untarlas con mayonesa.",
+          "Rellenar con tofu, encurtidos, pepino, cilantro y chile y servir inmediatamente."
+        ]
+      },
+      "variants": [
+        "Bánh mì thịt con distintos productos de cerdo.",
+        "Versión con pollo a la hierba limón o pollo a la parrilla.",
+        "Vegetariano con tofu, setas o tortilla."
+      ],
+      "serving": [
+        "Comer recién hecho mientras el pan siga crujiente.",
+        "Más chile y cilantro fresco aportan la vivacidad característica."
+      ],
+      "commonMistakes": [
+        "Baguette pesada y densa que domina el relleno.",
+        "Encurtidos demasiado dulces, sin una acidez clara.",
+        "Rellenar el bocadillo mucho antes de servir, de modo que el pan se ablande."
+      ]
+    },
+    "de": {
+      "overview": "Bánh Mì bezeichnet sowohl das Brot als auch die damit zubereiteten Sandwiches. Kennzeichnend ist der Kontrast zwischen leichtem, knusprigem Brot und kräftig gewürzten Füllungen, ausgeglichen durch Säure, frischen Koriander und Chili.",
+      "history": "Das Gericht spiegelt Vietnams Kolonialgeschichte und die lokale Anpassung französischer Baguettes und Pasteten an vietnamesische Aromen und Zutaten wider. Es gibt zahlreiche regionale und persönliche Varianten.",
+      "flavor": "Knusprig, frisch, säuerlich, salzig und häufig scharf. Mayonnaise oder Pastete sorgt für Reichhaltigkeit, ausgeglichen durch eingelegtes Gemüse und Kräuter.",
+      "technique": "Brot kurz erwärmen, damit die Kruste knusprig wird, ohne das Innere auszutrocknen. Eingelegtes Gemüse sollte genügend Säure haben, um reichhaltige Füllungen auszugleichen.",
+      "essentials": [
+        "Leichtes Baguette oder Bánh-Mì-Brot.",
+        "Eingelegte Karotten und Daikon oder Rettich.",
+        "Koriander, Gurke und Chili.",
+        "Füllungen wie Schweinefleisch, Hähnchen, Pastete, Omelett oder Tofu."
+      ],
+      "recipe": {
+        "label": "Bánh Mì mit Zitronengras-Tofu",
+        "yield": "4 Sandwiches",
+        "time": "ca. 40 Min.",
+        "ingredients": [
+          "4 kleine Baguettes",
+          "400 g fester Tofu",
+          "1 Stängel Zitronengras, fein gehackt",
+          "2 EL Sojasauce",
+          "1 EL Zucker",
+          "2 Karotten",
+          "150 g Daikon oder Rettich",
+          "4 EL Reisessig",
+          "Gurke und Koriander",
+          "Mayonnaise und Chili"
+        ],
+        "steps": [
+          "Karotten und Daikon in dünne Scheiben schneiden und in Reisessig, etwas Zucker und Salz ziehen lassen.",
+          "Tofu pressen, in Scheiben schneiden und mit Zitronengras, Sojasauce und etwas Zucker marinieren.",
+          "Tofu bei hoher Hitze braten, bis die Oberfläche goldbraun ist.",
+          "Baguettes kurz erwärmen, aufschneiden und mit Mayonnaise bestreichen.",
+          "Mit Tofu, eingelegtem Gemüse, Gurke, Koriander und Chili füllen und sofort servieren."
+        ]
+      },
+      "variants": [
+        "Bánh Mì Thịt mit verschiedenen Schweinefleischprodukten.",
+        "Hähnchenvariante mit Zitronengras oder gegrilltem Hähnchen.",
+        "Vegetarisch mit Tofu, Pilzen oder Omelett."
+      ],
+      "serving": [
+        "Frisch zubereitet essen, solange das Brot knusprig ist.",
+        "Zusätzliches Chili und frischer Koriander sorgen für die typische Frische."
+      ],
+      "commonMistakes": [
+        "Schweres, dichtes Baguette, das die Füllung überdeckt.",
+        "Zu süß eingelegtes Gemüse ohne deutliche Säure.",
+        "Sandwich lange vor dem Servieren füllen, sodass das Brot weich wird."
+      ]
+    }
+  },
+  "katsu": {
+    "fr": {
+      "overview": "Le katsu est une idée simple qui occupe une place importante dans la cuisine japonaise quotidienne : de la viande ou un autre ingrédient est enrobé de farine, d’œuf et de panko avant d’être frit ou poêlé. Le tonkatsu de porc et le katsu de poulet sont les versions les plus connues.",
+      "history": "Le katsu est apparu à la rencontre de la cuisine japonaise et du yōshoku d’inspiration occidentale, à la fin du XIXe et au début du XXe siècle. La technique a été adaptée aux ingrédients, aux modes de service et aux sauces japonais.",
+      "flavor": "L’intérieur est doux et juteux, tandis que le panko apporte un croustillant sec et aérien. La sauce tonkatsu ajoute douceur, acidité et épices.",
+      "technique": "Une épaisseur régulière et une bonne température d’huile sont essentielles. Faire adhérer le panko sans le presser fortement pour préserver la légèreté de la croûte.",
+      "essentials": [
+        "Filet ou côte de porc, ou poulet d’épaisseur régulière.",
+        "Farine et œuf pour faire adhérer la panure.",
+        "Panko grossier pour une croûte légère et croustillante.",
+        "Sauce tonkatsu et chou finement émincé comme accompagnements classiques."
+      ],
+      "recipe": {
+        "label": "Katsu de poulet maison",
+        "yield": "4 portions",
+        "time": "env. 35 min",
+        "ingredients": [
+          "4 petits filets de poulet",
+          "sel et poivre",
+          "60 g de farine de blé",
+          "2 œufs",
+          "120 g de panko",
+          "huile neutre pour la friture",
+          "chou finement émincé",
+          "sauce tonkatsu ou sauce brune aigre-douce"
+        ],
+        "steps": [
+          "Aplatir délicatement le poulet pour obtenir une épaisseur régulière, puis assaisonner.",
+          "Enrober d’abord de farine, puis d’œuf et enfin de panko.",
+          "Chauffer une couche d’huile à feu moyen-vif et faire frire les filets jusqu’à ce qu’ils soient dorés des deux côtés.",
+          "Vérifier que le poulet est bien cuit à cœur et le laisser brièvement reposer sur une grille.",
+          "Couper en tranches et servir avec le chou et la sauce."
+        ]
+      },
+      "variants": [
+        "Tonkatsu : côte ou filet de porc.",
+        "Chicken katsu : poulet avec la même technique de panure.",
+        "Katsu curry : katsu avec curry japonais et riz.",
+        "Katsu sando : katsu croustillant dans du pain moelleux."
+      ],
+      "serving": [
+        "Souvent coupé en lanières avant le service.",
+        "Le chou finement émincé apporte de la fraîcheur et contraste avec la croûte frite."
+      ],
+      "commonMistakes": [
+        "Huile trop froide qui rend la panure grasse.",
+        "Épaisseur irrégulière, donnant des bords secs et un centre cru.",
+        "Laisser le katsu cuit à plat, de sorte que la vapeur ramollisse la croûte."
+      ]
+    },
+    "pt": {
+      "overview": "O katsu é uma ideia simples com grande importância na cozinha japonesa quotidiana: carne ou outro ingrediente é envolvido em farinha, ovo e panko antes de ser frito em imersão ou numa frigideira. O tonkatsu de porco e o katsu de frango são as versões mais conhecidas.",
+      "history": "O katsu surgiu no encontro da cozinha japonesa com o yōshoku de inspiração ocidental, no final do século XIX e início do século XX. A técnica foi adaptada aos ingredientes, modos de servir e molhos japoneses.",
+      "flavor": "O interior é suave e suculento, enquanto o panko proporciona uma crosta seca, leve e estaladiça. O molho tonkatsu acrescenta doçura, acidez e especiarias.",
+      "technique": "Uma espessura uniforme e a temperatura correta do óleo são essenciais. Fazer aderir o panko sem o pressionar com força, para preservar a leveza da crosta.",
+      "essentials": [
+        "Lombo ou costeleta de porco, ou frango de espessura uniforme.",
+        "Farinha e ovo para ligar o revestimento.",
+        "Panko grosso para uma crosta leve e estaladiça.",
+        "Molho tonkatsu e couve finamente cortada como acompanhamentos clássicos."
+      ],
+      "recipe": {
+        "label": "Katsu de frango caseiro",
+        "yield": "4 porções",
+        "time": "cerca de 35 min",
+        "ingredients": [
+          "4 filetes pequenos de frango",
+          "sal e pimenta",
+          "60 g de farinha de trigo",
+          "2 ovos",
+          "120 g de panko",
+          "óleo neutro para fritar",
+          "couve finamente cortada",
+          "molho tonkatsu ou molho castanho agridoce"
+        ],
+        "steps": [
+          "Bater suavemente o frango até obter uma espessura uniforme e temperar.",
+          "Passar primeiro por farinha, depois por ovo e finalmente por panko.",
+          "Aquecer uma camada de óleo em lume médio-forte e fritar os filetes até dourarem dos dois lados.",
+          "Verificar se o frango está bem cozinhado e deixar repousar brevemente sobre uma grelha.",
+          "Cortar em fatias e servir com couve e molho."
+        ]
+      },
+      "variants": [
+        "Tonkatsu: costeleta ou lombo de porco.",
+        "Chicken katsu: frango com a mesma técnica de panar.",
+        "Katsu curry: katsu com caril japonês e arroz.",
+        "Katsu sando: katsu estaladiço em pão macio."
+      ],
+      "serving": [
+        "Frequentemente cortado em tiras antes de servir.",
+        "A couve finamente cortada proporciona frescura e contraste com a crosta frita."
+      ],
+      "commonMistakes": [
+        "Óleo demasiado frio, tornando o panado gorduroso.",
+        "Espessura irregular, que deixa as extremidades secas e o centro cru.",
+        "Deixar o katsu cozinhado numa superfície plana, permitindo que o vapor amoleça a crosta."
+      ]
+    },
+    "es": {
+      "overview": "El katsu es una idea sencilla de gran importancia en la cocina japonesa cotidiana: la carne u otro ingrediente se recubre de harina, huevo y panko antes de freírlo en abundante aceite o en sartén. El tonkatsu de cerdo y el katsu de pollo son las versiones más conocidas.",
+      "history": "El katsu surgió del encuentro de la cocina japonesa con el yōshoku de inspiración occidental a finales del siglo XIX y principios del XX. La técnica se adaptó a los ingredientes, formas de servir y salsas japonesas.",
+      "flavor": "El interior es suave y jugoso, mientras que el panko aporta una corteza seca, ligera y crujiente. La salsa tonkatsu añade dulzor, acidez y especias.",
+      "technique": "Son fundamentales un grosor uniforme y una temperatura adecuada del aceite. Adherir el panko sin presionarlo demasiado para conservar la ligereza de la corteza.",
+      "essentials": [
+        "Solomillo o chuleta de cerdo, o pollo de grosor uniforme.",
+        "Harina y huevo para fijar el rebozado.",
+        "Panko grueso para una corteza ligera y crujiente.",
+        "Salsa tonkatsu y col cortada en tiras finas como acompañamientos clásicos."
+      ],
+      "recipe": {
+        "label": "Katsu de pollo casero",
+        "yield": "4 raciones",
+        "time": "aprox. 35 min",
+        "ingredients": [
+          "4 filetes pequeños de pollo",
+          "sal y pimienta",
+          "60 g de harina de trigo",
+          "2 huevos",
+          "120 g de panko",
+          "aceite neutro para freír",
+          "col cortada en tiras finas",
+          "salsa tonkatsu o salsa marrón agridulce"
+        ],
+        "steps": [
+          "Golpear suavemente el pollo hasta obtener un grosor uniforme y condimentar.",
+          "Pasar primero por harina, después por huevo y por último por panko.",
+          "Calentar una capa de aceite a fuego medio-alto y freír los filetes hasta dorarlos por ambos lados.",
+          "Comprobar que el pollo esté bien hecho por dentro y dejar reposar brevemente sobre una rejilla.",
+          "Cortar en láminas y servir con la col y la salsa."
+        ]
+      },
+      "variants": [
+        "Tonkatsu: chuleta o solomillo de cerdo.",
+        "Chicken katsu: pollo con la misma técnica de empanado.",
+        "Katsu curry: katsu con curry japonés y arroz.",
+        "Katsu sando: katsu crujiente en pan tierno."
+      ],
+      "serving": [
+        "Suele cortarse en tiras antes de servir.",
+        "La col cortada en tiras finas aporta frescura y contraste con la corteza frita."
+      ],
+      "commonMistakes": [
+        "Aceite demasiado frío, que deja el empanado grasiento.",
+        "Grosor irregular, que deja los bordes secos y el centro crudo.",
+        "Dejar el katsu cocinado sobre una superficie plana, haciendo que el vapor ablande la corteza."
+      ]
+    },
+    "de": {
+      "overview": "Katsu ist eine einfache Idee von großer Bedeutung in der japanischen Alltagsküche: Fleisch oder eine andere Zutat wird in Mehl, Ei und Panko gewendet und anschließend frittiert oder in der Pfanne gebraten. Tonkatsu aus Schweinefleisch und Chicken Katsu sind die bekanntesten Varianten.",
+      "history": "Katsu entstand aus der Begegnung japanischer Küche mit westlich inspiriertem Yōshoku im späten 19. und frühen 20. Jahrhundert. Die Technik wurde an japanische Zutaten, Servierweisen und Saucen angepasst.",
+      "flavor": "Das Innere ist mild und saftig, während Panko für eine trockene, luftige Knusprigkeit sorgt. Tonkatsu-Sauce bringt Süße, Säure und Gewürze.",
+      "technique": "Gleichmäßige Dicke und die richtige Öltemperatur sind entscheidend. Panko anhaften lassen, ohne es fest anzudrücken, damit die Kruste luftig bleibt.",
+      "essentials": [
+        "Schweinefilet, Kotelett oder Hähnchen von gleichmäßiger Dicke.",
+        "Mehl und Ei zum Binden der Panade.",
+        "Grobes Panko für eine leichte, knusprige Kruste.",
+        "Tonkatsu-Sauce und fein geschnittener Kohl als klassische Beilagen."
+      ],
+      "recipe": {
+        "label": "Hausgemachtes Chicken Katsu",
+        "yield": "4 Portionen",
+        "time": "ca. 35 Min.",
+        "ingredients": [
+          "4 kleine Hähnchenfilets",
+          "Salz und Pfeffer",
+          "60 g Weizenmehl",
+          "2 Eier",
+          "120 g Panko",
+          "neutrales Öl zum Braten",
+          "fein geschnittener Kohl",
+          "Tonkatsu-Sauce oder eine süßsaure braune Sauce"
+        ],
+        "steps": [
+          "Hähnchen vorsichtig gleichmäßig flach klopfen und würzen.",
+          "Zuerst in Mehl, dann in Ei und schließlich in Panko wenden.",
+          "Eine Schicht Öl bei mittelhoher Hitze erhitzen und die Filets von beiden Seiten goldbraun braten.",
+          "Prüfen, dass das Hähnchen durchgegart ist, und kurz auf einem Gitter ruhen lassen.",
+          "In Scheiben schneiden und mit Kohl und Sauce servieren."
+        ]
+      },
+      "variants": [
+        "Tonkatsu: Schweinekotelett oder Schweinefilet.",
+        "Chicken Katsu: Hähnchen mit derselben Paniertechnik.",
+        "Katsu Curry: Katsu mit japanischem Curry und Reis.",
+        "Katsu Sando: knuspriges Katsu in weichem Brot."
+      ],
+      "serving": [
+        "Vor dem Servieren häufig in Streifen geschnitten.",
+        "Fein geschnittener Kohl sorgt für Frische und einen Kontrast zur gebratenen Kruste."
+      ],
+      "commonMistakes": [
+        "Zu kühles Öl, wodurch die Panade fettig wird.",
+        "Ungleichmäßige Dicke, die zu trockenen Rändern und einem rohen Inneren führt.",
+        "Gegartes Katsu flach ablegen, sodass Dampf die Kruste aufweicht."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
