@@ -55,12 +55,12 @@ export function DishEditorialAttribution({ dishId, query }: { dishId?: string | 
   );
 }
 
-export function DishEditorialImage({ dishId, query, className = "", priority = false, showCredit = true }: {
-  dishId?: string | null; query?: string; className?: string; priority?: boolean; showCredit?: boolean;
+export function DishEditorialImage({ dishId, query, className = "", priority = false, showCredit = true, thumbnail = false }: {
+  dishId?: string | null; query?: string; className?: string; priority?: boolean; showCredit?: boolean; thumbnail?: boolean;
 }) {
   const image = findDishImage(dishId, query);
   if (!image) return null;
-  const master = image.largeViewEnabled === true && image.largeSource;
+  const master = !thumbnail && image.largeViewEnabled === true && image.largeSource;
   const file = master || image.atlas;
   return (
     <figure className={`dishEditorialFigure ${className}`}>
