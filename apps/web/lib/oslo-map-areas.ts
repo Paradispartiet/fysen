@@ -12,3 +12,13 @@ export const osloMapAreas = [
   { name: "Bjørvika", center: [10.76211, 59.90746], zoom: 15, anchor: "bob-the-bagel-bjorvika-oslo" },
   { name: "Sagene", center: [10.75247, 59.93701], zoom: 14.8, anchor: "bamboo-sagene-oslo" },
 ] as const;
+
+export const osloFoodAreas = [
+  { name: "Mathallen", center: [10.75175, 59.92225], zoom: 16.5, anchor: "atelier-asian-tapas-mathallen-oslo" },
+  { name: "Vulkan", center: [10.75180, 59.92165], zoom: 15.7, anchor: "dognvill-vulkan-oslo" },
+  { name: "Torggata", center: [10.75148, 59.91611], zoom: 16, anchor: "bastard-burgers-torggata-oslo" },
+  { name: "Barcode", center: [10.75925, 59.90776], zoom: 16, anchor: "dinner-barcode-oslo" },
+  { name: "Sørenga", center: [10.75149, 59.90203], zoom: 15.7, anchor: "coyo-sorenga-oslo" },
+  { name: "Youngstorget", center: [10.74968, 59.91455], zoom: 16, anchor: "fiskeriet-youngstorget-oslo" },
+  { name: "Oslo Street Food", center: [10.75083, 59.91585], zoom: 16.5, anchor: "tunco-oslo-street-food-oslo" },
+] as const;
