@@ -266,7 +266,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
       <aside id="fysen-map-explore" className={styles.explore} hidden={!exploreOpen && mode !== "list"} aria-label="Utforsk spisesteder">
         <div className={styles.exploreHeading}><h2>Utforsk</h2>{mode === "map" && <button className={styles.more} type="button" onClick={() => setExploreOpen(false)}>Lukk</button>}</div>
         <div className={styles.exploreActions}>
-          <button className={styles.more} type="button" aria-pressed={visibleOnly} disabled={!viewport || mode !== "map"} onClick={() => { setVisibleOnly(value => !value); setLimit(30); }}>I kartutsnittet</button>
+          <button className={styles.more} type="button" aria-pressed={visibleOnly} disabled={!viewport} onClick={() => { setVisibleOnly(value => !value); setLimit(30); }}>I kartutsnittet</button>
           <button className={styles.more} type="button" aria-pressed={favoritesOnly} onClick={() => { setFavoritesOnly(value => !value); setLimit(30); }}>♡ Favoritter</button>
           {(query || foodFilter || favoritesOnly || visibleOnly) && <button className={styles.more} type="button" onClick={() => { setQuery(""); setFoodFilter(""); setFilterIndex(null); setFilterFailed(false); setFavoritesOnly(false); setVisibleOnly(false); setSelected(null); setLimit(30); }}>Nullstill</button>}
         </div>
