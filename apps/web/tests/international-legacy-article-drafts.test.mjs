@@ -10,12 +10,15 @@ import { padThaiTranslations } from "../content/food-knowledge/translations/pad-
 import { sushiTranslations } from "../content/food-knowledge/translations/sushi.ts";
 import { gyozaTranslations } from "../content/food-knowledge/translations/gyoza.ts";
 import { tomYumTranslations } from "../content/food-knowledge/translations/tom-yum.ts";
+import { phoTranslations } from "../content/food-knowledge/translations/pho.ts";
+import { banhMiTranslations } from "../content/food-knowledge/translations/banh-mi.ts";
+import { katsuTranslations } from "../content/food-knowledge/translations/katsu.ts";
 import { ramenTranslations } from "../content/food-knowledge/translations/ramen.ts";
 import { draftInternationalSummaries } from "../lib/international-summary-drafts.ts";
 import { internationalReviewLocales } from "../lib/international-review-drafts.ts";
 import { draftInternationalArticles } from "../content/food-knowledge/translations/international-review.ts";
 
-const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en, sushi: sushiTranslations.en, gyoza: gyozaTranslations.en, "tom-yum": tomYumTranslations.en };
+const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en, sushi: sushiTranslations.en, gyoza: gyozaTranslations.en, "tom-yum": tomYumTranslations.en, pho: phoTranslations.en, "banh-mi": banhMiTranslations.en, katsu: katsuTranslations.en };
 const nums = (s) => s.match(/[0-9]+|[½¼¾]/gu) ?? [];
 test("Legacy international drafts preserve original recipe structure and numeric tokens", () => {
   assert.deepEqual(Object.keys(draftInternationalLegacyArticles1).sort(), Object.keys(originals).sort());
