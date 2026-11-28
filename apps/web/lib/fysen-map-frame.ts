@@ -3,13 +3,13 @@
 export const fysenMapFrame = `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
-<style>html,body,#map{height:100%;width:100%;margin:0;background:#f8f4f0}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:38px;height:25px;padding:2px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin[hidden]{display:none}</style>
+<style>html,body,#map{height:100%;width:100%;margin:0;background:#f8f4f0}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin[hidden]{display:none}</style>
 </head><body><div id="map" aria-label="Restaurantkart over Oslo"></div><div id="status" role="status">Laster kart…</div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
 (function(){
   const status = document.getElementById("status");
-  let map, data, ready = false, logos = [];
+  let map, data, ready = false, logos = [], selectedSlug = null;
   const logoMarkers = new Map();
   const send = (type, extra = {}) => parent.postMessage({type, ...extra}, "*");
   const fail = () => { status.hidden = false; status.textContent = "Kartet er ikke tilgjengelig. Bruk restaurantlisten."; send("fysen-map-error"); };
@@ -21,7 +21,7 @@ export const fysenMapFrame = `<!doctype html>
       for (const logo of logos) {
         if (!bounds.contains(logo.coordinates)) continue;
         const pixel = map.project(logo.coordinates);
-        const cell = Math.floor(pixel.x / 55) + ":" + Math.floor(pixel.y / 44);
+        const cell = Math.floor(pixel.x / 65) + ":" + Math.floor(pixel.y / 48);
         if (occupied.has(cell)) continue;
         occupied.add(cell);
         visible.set(logo.slug, logo);
@@ -47,10 +47,15 @@ export const fysenMapFrame = `<!doctype html>
       logoMarkers.set(slug, marker);
     }
   };
-  const update = () => { if(ready && data) { map.getSource("fysen").setData(data); syncLogos(); } };
+  const syncSelection = () => {
+    if (!ready) return;
+    map.setFilter("fysen-selected", ["==", ["get","slug"], selectedSlug || ""]);
+  };
+  const update = () => { if(ready && data) { map.getSource("fysen").setData(data); syncLogos(); syncSelection(); } };
   window.addEventListener("message", (event) => {
     if(event.source !== parent || !event.data || typeof event.data !== "object") return;
     const message = event.data;
+    if(message.type === "fysen-map-highlight") { selectedSlug = typeof message.slug === "string" ? message.slug : null; syncSelection(); return; }
     if(message.type === "fysen-map-resize") { if(map) requestAnimationFrame(() => map.resize()); return; }
     if(message.type === "fysen-map-focus" && ready && Array.isArray(message.coordinates)) {
       map.easeTo({center: message.coordinates, zoom: Math.max(map.getZoom(), 16)});
@@ -68,10 +73,27 @@ export const fysenMapFrame = `<!doctype html>
       map.on("load", () => {
         try {
           map.addSource("fysen",{type:"geojson",data,cluster:false});
-          map.addLayer({id:"fysen-points",type:"circle",source:"fysen",paint:{"circle-color":"#28734b","circle-radius":["interpolate",["linear"],["zoom"],9,2,12,3.5,17,6],"circle-stroke-width":1.2,"circle-stroke-color":"#ffffff"}});
-          map.addLayer({id:"fysen-names",type:"symbol",source:"fysen",minzoom:15.5,layout:{"text-field":["get","name"],"text-size":12,"text-font":font,"text-anchor":"top","text-offset":[0,0.9],"text-max-width":11,"text-optional":true,"text-allow-overlap":false},paint:{"text-color":"#24352c","text-halo-color":"#ffffff","text-halo-width":1.5}});
+          map.addLayer({id:"fysen-points",type:"circle",source:"fysen",paint:{"circle-color":"#28734b","circle-radius":["interpolate",["linear"],["zoom"],9,2,12,4,17,6],"circle-stroke-width":1.2,"circle-stroke-color":"#ffffff"}});
+          map.addLayer({id:"fysen-selected",type:"circle",source:"fysen",filter:["==",["get","slug"],""],paint:{"circle-radius":10,"circle-color":"#28734b","circle-stroke-color":"#ffffff","circle-stroke-width":3}});
+          map.addLayer({id:"fysen-names",type:"symbol",source:"fysen",minzoom:14.5,layout:{"text-field":["get","name"],"text-size":["interpolate",["linear"],["zoom"],14.5,11,17,13],"text-padding":5,"text-font":font,"text-anchor":"top","text-offset":[0,0.9],"text-max-width":11,"text-optional":true,"text-allow-overlap":false},paint:{"text-color":"#24352c","text-halo-color":"#ffffff","text-halo-width":1.5}});
+          // Prefer the exact label or point tapped. Otherwise allow a small
+          // touch target around the dot, choosing the nearest real marker.
+          map.on("click", e => {
+            const exact = map.queryRenderedFeatures(e.point, {layers:["fysen-names","fysen-selected","fysen-points"]});
+            let chosen = exact[0];
+            if (!chosen) {
+              const {x,y} = e.point;
+              const nearby = map.queryRenderedFeatures([[x-12,y-12],[x+12,y+12]], {layers:["fysen-points"]});
+              let best = Infinity;
+              for (const candidate of nearby) {
+                const p = map.project(candidate.geometry.coordinates);
+                const distance = (p.x-x)**2 + (p.y-y)**2;
+                if (distance < best) { best = distance; chosen = candidate; }
+              }
+            }
+            if (chosen && chosen.properties) send("fysen-map-select",{slug:chosen.properties.slug});
+          });
           for(const id of ["fysen-points","fysen-names"]) {
-            map.on("click",id,e=>{const f=e.features&&e.features[0];if(f&&f.properties)send("fysen-map-select",{slug:f.properties.slug});});
             map.on("mouseenter",id,()=>map.getCanvas().style.cursor="pointer");
             map.on("mouseleave",id,()=>map.getCanvas().style.cursor="");
           }
