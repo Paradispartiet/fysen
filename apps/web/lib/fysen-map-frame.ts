@@ -62,6 +62,15 @@ export const fysenMapFrame = `<!doctype html>
     const message = event.data;
     if(message.type === "fysen-map-highlight") { selectedSlug = typeof message.slug === "string" ? message.slug : null; syncSelection(); return; }
     if(message.type === "fysen-map-resize") { if(map) requestAnimationFrame(() => { map.resize(); reportViewport(); }); return; }
+    if(message.type === "fysen-map-area") {
+      const c = message.center, z = message.zoom;
+      if (ready && Array.isArray(c) && c.length === 2 && c.every(Number.isFinite) &&
+          c[0] >= -180 && c[0] <= 180 && c[1] >= -85 && c[1] <= 85 &&
+          Number.isFinite(z) && z >= 9 && z <= 19) {
+        map.easeTo({center:c,zoom:z});
+      }
+      return;
+    }
     if(message.type === "fysen-map-focus" && ready && Array.isArray(message.coordinates)) {
       map.easeTo({center: message.coordinates, zoom: Math.max(map.getZoom(), 16)});
       return;
