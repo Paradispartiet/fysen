@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FYSEN_MAP_STYLE_URL, fysenBaseStyle, restaurantMapFeatures, nearestMapFeatures, type CoordinateRow, type MapFeature } from "../lib/fysen-map-foundation.mjs";
 import { fysenMapFrame } from "../lib/fysen-map-frame";
+import { osloMapAreas } from "../lib/oslo-map-areas";
 import { withPublicBasePath } from "../lib/public-path";
 import type { MapEvidenceBySlug } from "../lib/map-menu-evidence";
 import styles from "./restaurant-map.module.css";
@@ -177,6 +178,13 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     frame.current?.contentWindow?.postMessage({ type: "fysen-map-focus", coordinates: current.geometry.coordinates }, "*");
   }, [status, mode, current]);
 
+  function exploreArea(area: (typeof osloMapAreas)[number]) {
+    if (mode !== "map" || status !== "ready") return;
+    setSelected(null);
+    setExploreOpen(false);
+    frame.current?.contentWindow?.postMessage({ type: "fysen-map-area", center: area.center, zoom: area.zoom }, "*");
+  }
+
   function requestLocation() {
     setExploreOpen(true);
     setSelected(null);
@@ -273,6 +281,12 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
       </div>
       <aside id="fysen-map-explore" className={styles.explore} hidden={!exploreOpen && mode !== "list"} aria-label="Utforsk spisesteder">
         <div className={styles.exploreHeading}><h2>Utforsk</h2>{mode === "map" && <button className={styles.more} type="button" onClick={() => setExploreOpen(false)}>Lukk</button>}</div>
+        {mode === "map" && <section aria-label="Utforsk områder i Oslo">
+          <h3>Bydeler og områder</h3>
+          <div className={styles.exploreActions}>
+            {osloMapAreas.map(area => <button key={area.name} className={styles.more} type="button" disabled={status !== "ready"} onClick={() => exploreArea(area)}>{area.name}</button>)}
+          </div>
+        </section>}
         <div className={styles.exploreActions}>
           <button className={styles.more} type="button" aria-pressed={visibleOnly} disabled={!viewport} onClick={() => { setVisibleOnly(value => !value); setLimit(30); }}>I kartutsnittet</button>
           <button className={styles.more} type="button" aria-pressed={favoritesOnly} onClick={() => { setFavoritesOnly(value => !value); setLimit(30); }}>♡ Favoritter</button>
