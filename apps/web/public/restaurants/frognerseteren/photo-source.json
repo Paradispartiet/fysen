@@ -1,0 +1,18 @@
+{
+  "catalogSlug": "frognerseteren-finstua-oslo",
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frogners%C3%A6teren_restaurant.jpg",
+  "photoCredit": "Bjørn Erik Pedersen",
+  "photoDate": "2009-03-18",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+  "sha256": "f750e5439673a79428e6784615d134c255183357d82229fbca7b3396f6626ff2",
+  "status": "reviewed; original preserved",
+  "originalSize": [
+    3500,
+    2220
+  ],
+  "displaySize": [
+    1536,
+    974
+  ],
+  "changes": "Downscaled without cropping"
+}
