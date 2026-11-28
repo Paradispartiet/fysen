@@ -32,3 +32,50 @@ jobs:
           name: fysen-restaurant-photo-candidates
           path: photo-review/
           retention-days: 7
+
+  install-reviewed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-map-3-2-engebret
+      - uses: actions/download-artifact@v4
+        with:
+          name: fysen-restaurant-photo-candidates
+          run-id: 46201918970
+          github-token: ${{ github.token }}
+          path: reviewed
+      - name: Preserve original photograph and create uncropped display image
+        shell: bash
+        run: |
+          set -eu
+          python -m pip install Pillow
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          from PIL import Image,ImageOps
+          original=Path('reviewed/engebret-exterior-original.jpg')
+          b=original.read_bytes()
+          assert hashlib.sha256(b).hexdigest()=='4f74f25e55bab00b92d6d1a73ae85bfa9b08b2abdbaf0d969e5f6afbba0e3443'
+          dest=Path('apps/web/public/restaurants/engebret')
+          dest.mkdir(parents=True,exist_ok=True)
+          (dest/'exterior-original.jpg').write_bytes(b)
+          with Image.open(original) as im:
+              im=ImageOps.exif_transpose(im).convert('RGB')
+              im.thumbnail((1536,1536),Image.Resampling.LANCZOS)
+              im.save(dest/'exterior.jpg',quality=94,subsampling=0,optimize=True)
+          report=json.loads(Path('reviewed/report.json').read_text())
+          report['status']='visually reviewed; original preserved; display copy downscaled without cropping'
+          report['displaySize']=list(Image.open(dest/'exterior.jpg').size)
+          (dest/'photo-source.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/engebret
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Preserve reviewed Engebret facade photograph and uncropped display copy'
+          git push origin HEAD:refs/heads/fysen-map-3-2-engebret
