@@ -22,7 +22,7 @@ test("map restaurant cards use shared identity checks and show credits", () => {
   assert.match(artwork, /scene\.credit\.photoCredit/);
   assert.match(artwork, /scene\.credit\.licenseUrl/);
   assert.match(artwork, /Illustrasjon/);
-  assert.match(artwork, /href=\{imageUrl\}/);
+  assert.match(artwork, /href=\{scene\.original \? withPublicBasePath\(scene\.original\) : imageUrl\}/);
 });
 
 test("public restaurant links select only a known catalog restaurant", () => {

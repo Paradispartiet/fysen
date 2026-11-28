@@ -369,3 +369,23 @@ test('Mamma Pizza and Lofthus retain branch-specific original logo identities', 
     assert.equal(restaurantVisuals({name,address:'Ukjent gate 999'}),null);
   }
 });
+
+test('Engebret facade preserves an attributed original and matches Bankplassen only', () => {
+  const v=restaurantVisuals({name:'Engebret Café',address:'Bankplassen 1, 0151 Oslo'});
+  assert.ok(v);
+  assert.equal(v.exterior,'/restaurants/engebret/exterior.jpg');
+  assert.equal(v.exteriorOriginal,'/restaurants/engebret/exterior-original.jpg');
+  assert.equal(v.photoCredit,'Anne-Sophie Ofrim');
+  assert.equal(v.interior,null);
+  assert.equal(restaurantVisuals({name:'Engebret Café',address:'Bankplassen 10'}),null);
+});
+
+test('Theatercafeen facade is attributed and matched to Stortingsgata 24 only', () => {
+  const v=restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 24, 0161 Oslo'});
+  assert.ok(v);
+  assert.equal(v.exterior,'/restaurants/theatercafeen/exterior.jpg');
+  assert.equal(v.exteriorOriginal,'/restaurants/theatercafeen/exterior-original.jpg');
+  assert.equal(v.photoCredit,'Larry Lamsa');
+  assert.equal(v.interior,null);
+  assert.equal(restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 240'}),null);
+});

@@ -282,6 +282,28 @@ const mammaMare = { logo: "/restaurants/mamma-mare/logo.png", exterior: null, in
 const mammaSole = { logo: "/restaurants/mamma-sole/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Osteria+del+Sole+logo-1920w.png" } as const;
 const lofthus = { logo: "/restaurants/lofthus/logo.png", exterior: null, interior: null, sourceUrl: "https://images.squarespace-cdn.com/content/v1/63370b3ed561825e9ea2107c/e3ee7280-529d-4442-8ed2-a2f71d5795a3/logo2.png?format=1500w" } as const;
 
+const engebret = {
+  logo: null,
+  exterior: "/restaurants/engebret/exterior.jpg",
+  exteriorOriginal: "/restaurants/engebret/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Engebret_1.jpg",
+  photoCredit: "Anne-Sophie Ofrim",
+  photoDate: "2011-04-20",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+} as const;
+
+const theatercafeen = {
+  logo: null,
+  exterior: "/restaurants/theatercafeen/exterior.jpg",
+  exteriorOriginal: "/restaurants/theatercafeen/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Theatercafeen_01.jpg",
+  photoCredit: "Larry Lamsa",
+  photoDate: "2015-10-18",
+  licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -292,6 +314,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (["theatercaféen", "theatercafeen"].includes(name) && /^stortingsgata 24(?: |$)/u.test(address)) return theatercafeen;
+  if (["engebret café", "engebret cafe"].includes(name) && /^bankplassen 1(?: ?b)?(?: |$)/u.test(address)) return engebret;
   if (["mamma pizza", "mamma pizza osteria italiana"].includes(name) && /^dronningens gate 22(?: |$)/u.test(address)) return mammaItaliana;
   if (["mamma pizza vika", "mamma pizza osteria di mare"].includes(name) && /^ruseløkkveien 26(?: |$)/u.test(address)) return mammaMare;
   if (["mamma pizza nydalen", "mamma pizza osteria del sole"].includes(name) && /^nydalsveien 30 ?a(?: |$)/u.test(address)) return mammaSole;
