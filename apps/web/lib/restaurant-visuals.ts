@@ -173,27 +173,6 @@ const kaffistova = {
  interiorIllustrationSource: "https://www.kaffistova.no/",
 } as const;
 
-const olivia = {
-  logo: "/restaurants/olivia/logo.svg", exterior: null, interior: null,
-  sourceUrl: "https://oliviarestauranter.no/wp-content/uploads/2022/11/logo.svg",
-} as const;
-const dognvill = {
-  logo: "/restaurants/dognvill/logo.svg", exterior: null, interior: null,
-  sourceUrl: "https://cdn.prod.website-files.com/5faa24a9aaffbb0d83d7dcda/647cdafb20dd96af7c16965b_Asset%201.svg",
-} as const;
-const oliviaBranches: ReadonlyArray<readonly [string, RegExp]> = [
-  ["olivia aker brygge", /^stranden 3(?: |$)/u],
-  ["olivia eger", /^karl johans gate 23(?: |$)/u],
-  ["olivia hegdehaugsveien", /^hegdehaugsveien 34(?: |$)/u],
-  ["olivia østbanehallen", /^jernbanetorget 1(?: |$)/u],
-  ["olivia tjuvholmen", /^bryggegangen 4(?: |$)/u],
-];
-const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
-  ["døgnvill bjørvika", /^operagata 6(?: |$)/u],
-  ["døgnvill tjuvholmen", /^lille stranden 10(?: |$)/u],
-  ["døgnvill vulkan", /^vulkan 12(?: |$)/u],
-];
-
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -204,8 +183,6 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
-  if (oliviaBranches.some(([branch, street]) => (name === branch || name === "olivia") && street.test(address))) return olivia;
-  if (dognvillBranches.some(([branch, street]) => (name === branch || name === "døgnvill" || name === "døgnvill burger") && street.test(address))) return dognvill;
   if (delicatessenBranches.some(([branchName, street]) =>
     (name === branchName || name === "delicatessen") && street.test(address))) return delicatessen;
   if (oliviaBranches.some(([branch, street]) =>
