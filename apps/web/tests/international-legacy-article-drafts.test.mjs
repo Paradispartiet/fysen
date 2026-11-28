@@ -4,6 +4,8 @@ import { draftInternationalLegacyArticles1 } from "../content/food-knowledge/tra
 import { draftInternationalLegacyArticles2 } from "../content/food-knowledge/translations/international-legacy-review-2.ts";
 import { cacioEPepeTranslations } from "../content/food-knowledge/translations/cacio-e-pepe.ts";
 import { pizzaMargheritaTranslations } from "../content/food-knowledge/translations/pizza-margherita.ts";
+import { aranciniTranslations } from "../content/food-knowledge/translations/arancini.ts";
+import { pastaAllaNormaTranslations } from "../content/food-knowledge/translations/pasta-alla-norma.ts";
 import { dalMakhaniTranslations } from "../content/food-knowledge/translations/dal-makhani.ts";
 import { carbonaraTranslations } from "../content/food-knowledge/translations/carbonara.ts";
 import { biryaniTranslations } from "../content/food-knowledge/translations/biryani.ts";
@@ -27,7 +29,7 @@ import { draftInternationalSummaries } from "../lib/international-summary-drafts
 import { internationalReviewLocales } from "../lib/international-review-drafts.ts";
 import { draftInternationalArticles } from "../content/food-knowledge/translations/international-review.ts";
 
-const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en, sushi: sushiTranslations.en, gyoza: gyozaTranslations.en, "tom-yum": tomYumTranslations.en, pho: phoTranslations.en, "banh-mi": banhMiTranslations.en, katsu: katsuTranslations.en, bao: baoTranslations.en, "mapo-tofu": mapoTofuTranslations.en, "butter-chicken": butterChickenTranslations.en, tandoori: tandooriTranslations.en, "chana-masala": chanaMasalaTranslations.en, dosa: dosaTranslations.en, "cacio-e-pepe": cacioEPepeTranslations.en, "pizza-margherita": pizzaMargheritaTranslations.en };
+const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en, sushi: sushiTranslations.en, gyoza: gyozaTranslations.en, "tom-yum": tomYumTranslations.en, pho: phoTranslations.en, "banh-mi": banhMiTranslations.en, katsu: katsuTranslations.en, bao: baoTranslations.en, "mapo-tofu": mapoTofuTranslations.en, "butter-chicken": butterChickenTranslations.en, tandoori: tandooriTranslations.en, "chana-masala": chanaMasalaTranslations.en, dosa: dosaTranslations.en, "cacio-e-pepe": cacioEPepeTranslations.en, "pizza-margherita": pizzaMargheritaTranslations.en, arancini: aranciniTranslations.en, "pasta-alla-norma": pastaAllaNormaTranslations.en };
 const legacyDrafts = { ...draftInternationalLegacyArticles1, ...draftInternationalLegacyArticles2 };
 const nums = (s) => s.match(/[0-9]+|[½¼¾]/gu) ?? [];
 test("Legacy international drafts preserve original recipe structure and numeric tokens", () => {
