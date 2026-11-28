@@ -55,13 +55,13 @@ export function DishEditorialAttribution({ dishId, query }: { dishId?: string | 
   );
 }
 
-export function DishEditorialImage({ dishId, query, className = "", priority = false, showCredit = true }: {
-  dishId?: string | null; query?: string; className?: string; priority?: boolean; showCredit?: boolean;
+export function DishEditorialImage({ dishId, query, className = "", priority = false, showCredit = true, thumbnail = false }: {
+  dishId?: string | null; query?: string; className?: string; priority?: boolean; showCredit?: boolean; thumbnail?: boolean;
 }) {
   const image = findDishImage(dishId, query);
   if (!image) return null;
   const master = image.largeViewEnabled === true && image.largeSource;
-  const file = master || image.atlas;
+  const file = thumbnail ? image.atlas : master || image.atlas;
   return (
     <figure className={`dishEditorialFigure ${className}`}>
       {/* The approved native-resolution AVIF is displayed in place, not opened in another tab. */}
@@ -71,8 +71,8 @@ export function DishEditorialImage({ dishId, query, className = "", priority = f
         alt={`${image.kind} av ${image.label}, ikke restaurantfoto`}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
-        width={master ? image.largeSourceNativeWidth : undefined}
-        height={master ? image.largeSourceNativeHeight : undefined}
+        width={!thumbnail && master ? image.largeSourceNativeWidth : undefined}
+        height={!thumbnail && master ? image.largeSourceNativeHeight : undefined}
       />
       {showCredit && hasImageCredit(image) ? (
         <figcaption className="dishEditorialCredit"><ImageCredit image={image} /></figcaption>
