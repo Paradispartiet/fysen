@@ -1,3 +1,4 @@
+import { draftInternationalBrowse } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 export const browseMessages = {
   "nb": {
@@ -441,6 +442,7 @@ export const browseMessages = {
     "locationFail": "Could not retrieve location. You can still explore all dishes.",
     "sourceNote": "Restaurant names are based on recorded menus. Distance is available only for matches with known locations. See menu matches for more information."
   }
+  ,...draftInternationalBrowse
 } as const;
 export type BrowseKey = keyof typeof browseMessages.nb;
 export function browseText(locale: PreviewLocale,key: BrowseKey,values: Record<string,string|number> = {}): string {
