@@ -1,6 +1,6 @@
 import { draftInternationalBrowse } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
-export const browseMessages = {
+const baseBrowseMessages = {
   "nb": {
     "allCity": "Alle retter i {city}",
     "liveIntro": "Utforsk rettene fra restauranter i byen. Filtrer på kjøkken eller søk etter en konkret rett.",
@@ -442,9 +442,9 @@ export const browseMessages = {
     "locationFail": "Could not retrieve location. You can still explore all dishes.",
     "sourceNote": "Restaurant names are based on recorded menus. Distance is available only for matches with known locations. See menu matches for more information."
   }
-  ,...draftInternationalBrowse
 } as const;
-export type BrowseKey = keyof typeof browseMessages.nb;
+export type BrowseKey = keyof typeof baseBrowseMessages.nb;
+export const browseMessages = { ...baseBrowseMessages, ...draftInternationalBrowse } as const;
 export function browseText(locale: PreviewLocale,key: BrowseKey,values: Record<string,string|number> = {}): string {
  return browseMessages[locale][key].replace(/\{(\w+)\}/gu,(token,name: string)=>Object.hasOwn(values,name)?String(values[name]):token);
 }
