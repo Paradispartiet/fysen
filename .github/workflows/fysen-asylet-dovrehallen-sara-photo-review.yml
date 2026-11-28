@@ -1,0 +1,53 @@
+name: Fysen Asylet Dovrehallen Sara photo review
+on:
+  push:
+    branches: [fysen-map-3-2-asylet-dovrehallen-sara-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve original photographs and source metadata
+        run: |
+          mkdir -p photo-review
+          python - <<'PY'
+          import urllib.request, urllib.parse, hashlib, json, time
+          from pathlib import Path
+          files=[
+            ('asylet','kafe-asylet-gronland-oslo','Asylet (Grønland).JPG'),
+            ('dovrehallen','dovrehallen-oslo','Storgata 22 Oslo med Dovrehallen og Dovrestua.jpg'),
+            ('sara','cafe-sara-hausmanns-gate-oslo','Hausmanns gate 29 Oslo.jpg'),
+          ]
+          agent='FysenPhotoReview/1.0 (github.com/Paradispartiet/fysen; source attribution)'
+          result=[]
+          for name,slug,filename in files:
+              entry={'restaurant':name,'catalogSlug':slug,'name':filename}
+              try:
+                  q=urllib.parse.urlencode({'action':'query','titles':'File:'+filename,'prop':'imageinfo','iiprop':'url|size|extmetadata','format':'json'})
+                  req=urllib.request.Request('https://commons.wikimedia.org/w/api.php?'+q,headers={'User-Agent':agent})
+                  with urllib.request.urlopen(req,timeout=20) as response:
+                      data=json.load(response)
+                  info=next(iter(data['query']['pages'].values()))['imageinfo'][0]
+                  assert urllib.parse.urlparse(info['url']).hostname=='upload.wikimedia.org'
+                  time.sleep(3)
+                  with urllib.request.urlopen(urllib.request.Request(info['url'],headers={'User-Agent':agent}),timeout=30) as response:
+                      b=response.read(12000001)
+                  assert len(b)<=12000000 and b.startswith(bytes([255,216,255]))
+                  path=name+'-original.jpg'
+                  Path('photo-review',path).write_bytes(b)
+                  entry.update({'file':path,'source':info['descriptionurl'],'sha256':hashlib.sha256(b).hexdigest(),'width':info['width'],'height':info['height'],'metadata':{k:info.get('extmetadata',{}).get(k,{}).get('value') for k in ['Artist','DateTimeOriginal','LicenseShortName','LicenseUrl','ImageDescription','Credit']}})
+              except Exception as e:
+                  entry['error']=str(e)
+              result.append(entry)
+              time.sleep(5)
+          Path('photo-review/report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asylet-dovrehallen-sara-photo-candidates
+          path: photo-review/
+          retention-days: 7
