@@ -1,0 +1,40 @@
+name: Review original chain logo packs
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download official candidate packs
+        run: |
+          mkdir -p logo-review
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 35 --max-filesize 25000000 'https://media.dominos.com/assets/files/logos_svg.zip' -o logo-review/dominos.zip || rm -f logo-review/dominos.zip
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 35 --max-filesize 25000000 'https://cdn.sanity.io/files/6gp95ld1/productionv3/7930abdfabe2b4e4da4965cdda13156788923de7.zip' -o logo-review/espresso-house.zip || rm -f logo-review/espresso-house.zip
+      - name: Inventory archives without executing or extracting them
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, zipfile
+          report = {}
+          for brand in ['dominos', 'espresso-house']:
+              path = Path('logo-review') / (brand + '.zip')
+              if not path.exists():
+                  report[brand] = {'status':'unavailable'}
+                  continue
+              try:
+                  with zipfile.ZipFile(path) as z:
+                      report[brand] = {'status':'candidate', 'sha256':hashlib.sha256(path.read_bytes()).hexdigest(), 'entries':[{'name':i.filename,'bytes':i.file_size} for i in z.infolist() if not i.is_dir()]}
+              except zipfile.BadZipFile:
+                  report[brand] = {'status':'invalid archive'}
+          Path('logo-review/report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: original-chain-logo-review
+          path: logo-review/
+          retention-days: 7
