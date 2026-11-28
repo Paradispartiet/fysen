@@ -27,7 +27,7 @@ test("unexamined catalog examples and unavailable coverage cannot become false z
 });
 
 test("every preview language preserves evidence-state distinctions", () => {
- for(const locale of ["nb","nn","sv","da","fi","is","en"]) {
+ for(const locale of ["nb","nn","sv","da","fi","is","en","fr","pt","es","de"]) {
   const labels=["live","archive","unchecked","unavailable"].map(kind=>menuEvidenceLabel(kind,0,locale));
   assert.equal(new Set(labels).size,4);
   assert.match(menuEvidenceLabel("archive",3,locale),/3/u);
