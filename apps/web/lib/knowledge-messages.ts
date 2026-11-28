@@ -1,3 +1,4 @@
+import { draftInternationalKnowledge } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 export const knowledgeMessages = {
   "nb": {
@@ -231,6 +232,7 @@ export const knowledgeMessages = {
     "originalText": "The rest of the article is currently in Norwegian.",
     "recipeInfo": "Recipe information"
   }
+  ,...draftInternationalKnowledge
 } as const;
 export type KnowledgeKey = keyof typeof knowledgeMessages.nb;
 export function knowledgeText(locale: PreviewLocale, key: KnowledgeKey, values: Record<string, string | number> = {}): string {
