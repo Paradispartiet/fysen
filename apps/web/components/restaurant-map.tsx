@@ -255,9 +255,12 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
         {mapActivated && <iframe key={mapAttempt} ref={frame} title="Fysens restaurantkart" sandbox="allow-scripts" srcDoc={fysenMapFrame} className={styles.map} hidden={mode === "list"} />}
         {mode === "map" && status === "error" && <p className={styles.notice} role="status">Bakgrunnskartet er ikke tilgjengelig akkurat nå. Restaurantlisten fungerer fortsatt. <button type="button" className={styles.more} onClick={retryMap}>Prøv kartet igjen</button> <button type="button" className={styles.more} onClick={() => { setImmersive(false); setMode("list"); }}>Vis liste</button></p>}
         {current && <article className={styles.selected} aria-live="polite">
-          <div><h2>{current.properties.name}</h2><p>{current.properties.address}</p></div>
-          <button type="button" onClick={() => setSelected(null)} aria-label="Lukk restaurantkort">Lukk</button>
+          <div className={styles.cardIdentity}><h2>{current.properties.name}</h2><p>{current.properties.address}</p></div>
+          <button className={styles.cardClose} type="button" onClick={() => setSelected(null)} aria-label="Lukk restaurantkort">Lukk</button>
+          <div className={styles.cardActions}>
           <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Fjern favoritt" : "♡ Lagre restaurant"}</button>
+          <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
+          </div>
           <MapRestaurantArtwork key={current.id} restaurant={current.properties} />
           <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />
           {currentEvidence.length > 0 && <ul className={styles.evidence}>
@@ -268,7 +271,6 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
               {ahaMinMatPilotEnabled && withPublicBasePath("/") === "/" && entry.origin === "live" && entry.menuItemId ? <SaveMinMatButton key={entry.menuItemId} menuItemId={entry.menuItemId} /> : null}
             </li>)}
           </ul>}
-          <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
         </article>}
       </div>
       <aside id="fysen-map-explore" className={styles.explore} hidden={!exploreOpen && mode !== "list"} aria-label="Utforsk spisesteder">
