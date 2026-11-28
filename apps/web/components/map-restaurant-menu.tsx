@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import { safeMapMenuUrl } from "../lib/map-menu-evidence";
 import { withPublicBasePath } from "../lib/public-path";
 import styles from "./restaurant-map.module.css";
+import visualStyles from "./map-restaurant-menu.module.css";
+import { DishEditorialImage, findDishImage } from "./dish-editorial-image";
 import { loadStaticMapIndex, staticRestaurantMenu } from "../lib/static-map-menu";
 
 type Item = { name: string; price: string; sourceUrl: string; date: string };
@@ -48,7 +50,17 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
       {failed ? <p role="status">Kunne ikke hente menyen. Bruk menykilden eller <button type="button" onClick={() => { setFailed(false); setItems(null); setAttempt(n => n + 1); }}>prøv igjen</button>.</p> : items === null ? <p role="status">Henter meny…</p> : items.length === 0 ? <p>Ingen registrerte retter for dette spisestedet. Se menykilden hvis tilgjengelig.</p> : <>
         <p>{items.length} registrerte retter. Kontroller aktuell meny hos restauranten.</p>
         <label className={styles.search}>Finn i menyen<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Søk etter rett" /></label>
-        <ul>{filtered?.map((item, index) => <li key={item.sourceUrl + item.name + index}><strong>{item.name}</strong><span>{item.price}</span><small><time dateTime={item.date}>{item.date.slice(0, 10)}</time> · <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Menykilde ↗</a></small></li>)}</ul>
+        <ul className={visualStyles.menu}>{filtered?.map((item, index) => {
+          const image = findDishImage(null, item.name);
+          return <li key={item.sourceUrl + item.name + index} className={visualStyles.item}>
+            {image && <div className={visualStyles.visual}>
+              <DishEditorialImage query={item.name} thumbnail />
+              <span className={visualStyles.disclaimer}>Eksempelbilde · ikke restaurantfoto</span>
+            </div>}
+            <div className={visualStyles.identity}><strong>{item.name}</strong><span>{item.price}</span></div>
+            <small><time dateTime={item.date}>{item.date.slice(0, 10)}</time> · <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Menykilde ↗</a></small>
+          </li>;
+        })}</ul>
         {filtered?.length === 0 && <p>Ingen retter passer søket.</p>}
       </>}
     </>}
