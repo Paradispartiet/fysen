@@ -6,28 +6,50 @@ on:
 permissions:
   contents: read
 jobs:
-  collect:
+  install-reviewed:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
     steps:
-      - name: Preserve original photograph for review
-        run: |
-          mkdir -p photo-review
-          python - <<'PY'
-          import urllib.request, urllib.parse, hashlib, json
-          from pathlib import Path
-          name='Frognersæteren_restaurant.jpg'
-          h=hashlib.md5(name.encode()).hexdigest()
-          url='https://upload.wikimedia.org/wikipedia/commons/'+h[0]+'/'+h[:2]+'/'+urllib.parse.quote(name)
-          req=urllib.request.Request(url,headers={'User-Agent':'FysenPhotoReview/1.0 (github.com/Paradispartiet/fysen)'})
-          with urllib.request.urlopen(req,timeout=30) as r:
-              b=r.read(10000001)
-          assert len(b)<10000001 and b.startswith(bytes([255,216,255]))
-          Path('photo-review/frognerseteren-original.jpg').write_bytes(b)
-          Path('photo-review/report.json').write_text(json.dumps({'catalogSlug':'frognerseteren-finstua-oslo','sourceUrl':'https://commons.wikimedia.org/wiki/File:Frogners%C3%A6teren_restaurant.jpg','photoCredit':'Bjørn Erik Pedersen','photoDate':'2009-03-18','licenseUrl':'https://creativecommons.org/licenses/by/2.5/','sha256':hashlib.sha256(b).hexdigest(),'status':'candidate; verify exact building before installation'},ensure_ascii=False,indent=2))
-          PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-map-3-2-frognerseteren
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
         with:
           name: frognerseteren-photo-candidate
-          path: photo-review/
-          retention-days: 7
+          run-id: 46202952885
+          github-token: ${{ github.token }}
+          path: reviewed
+      - name: Preserve approved original and uncropped display copy
+        run: |
+          set -eu
+          python -m pip install Pillow
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import hashlib,json
+          b=Path('reviewed/frognerseteren-original.jpg').read_bytes()
+          assert hashlib.sha256(b).hexdigest()=='f750e5439673a79428e6784615d134c255183357d82229fbca7b3396f6626ff2'
+          dest=Path('apps/web/public/restaurants/frognerseteren')
+          dest.mkdir(parents=True,exist_ok=True)
+          (dest/'exterior-original.jpg').write_bytes(b)
+          with Image.open(dest/'exterior-original.jpg') as im:
+              im=ImageOps.exif_transpose(im).convert('RGB')
+              assert im.size==(3500,2220)
+              im.thumbnail((1536,1536),Image.Resampling.LANCZOS)
+              im.save(dest/'exterior.jpg',quality=94,subsampling=0,optimize=True)
+          report=json.loads(Path('reviewed/report.json').read_text())
+          report.update({'status':'reviewed; original preserved','originalSize':[3500,2220],'displaySize':list(Image.open(dest/'exterior.jpg').size),'changes':'Downscaled without cropping'})
+          (dest/'photo-source.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/frognerseteren
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Install reviewed Frognerseteren exterior and original'
+          git fetch origin fysen-map-3-2-frognerseteren
+          git rebase origin/fysen-map-3-2-frognerseteren
+          git push origin HEAD:refs/heads/fysen-map-3-2-frognerseteren
