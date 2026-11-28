@@ -1,6 +1,6 @@
 import { draftInternationalKnowledge } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
-export const knowledgeMessages = {
+const baseKnowledgeMessages = {
   "nb": {
     "lexicon": "Fysen matleksikon",
     "aboutDish": "Om retten",
@@ -232,9 +232,9 @@ export const knowledgeMessages = {
     "originalText": "The rest of the article is currently in Norwegian.",
     "recipeInfo": "Recipe information"
   }
-  ,...draftInternationalKnowledge
 } as const;
-export type KnowledgeKey = keyof typeof knowledgeMessages.nb;
+export type KnowledgeKey = keyof typeof baseKnowledgeMessages.nb;
+export const knowledgeMessages = { ...baseKnowledgeMessages, ...draftInternationalKnowledge } as const;
 export function knowledgeText(locale: PreviewLocale, key: KnowledgeKey, values: Record<string, string | number> = {}): string {
   return knowledgeMessages[locale][key].replace(/\{(\w+)\}/g, (match, name: string) => Object.hasOwn(values, name) ? String(values[name]) : match);
 }
