@@ -304,6 +304,56 @@ const theatercafeen = {
   licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
 } as const;
 
+const subway = {
+  logo: "/restaurants/subway/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Subway_2016_logo.svg",
+} as const;
+
+const subwayBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "subway bogstadveien",
+    "bogstadveien 41b"
+  ],
+  [
+    "subway byporten",
+    "jernbanetorget 6"
+  ],
+  [
+    "subway galleriet",
+    "schweigaards gate 6"
+  ],
+  [
+    "subway lambertseter",
+    "cecilie thoresens vei 17"
+  ],
+  [
+    "subway lille grensen",
+    "akersgata 43"
+  ],
+  [
+    "subway linderud senter",
+    "erich mogensøns vei 38"
+  ],
+  [
+    "subway pilestredet",
+    "pilestredet 41c"
+  ],
+  [
+    "subway skippergata",
+    "skippergata 25a"
+  ],
+  [
+    "subway stovner",
+    "stovner senter 3"
+  ],
+  [
+    "subway tveita senter",
+    "tvetenveien 150"
+  ]
+];
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -314,6 +364,7 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (subwayBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return subway;
   if (["theatercaféen", "theatercafeen"].includes(name) && /^stortingsgata 24(?: |$)/u.test(address)) return theatercafeen;
   if (["engebret café", "engebret cafe"].includes(name) && /^bankplassen 1(?: ?b)?(?: |$)/u.test(address)) return engebret;
   if (["mamma pizza", "mamma pizza osteria italiana"].includes(name) && /^dronningens gate 22(?: |$)/u.test(address)) return mammaItaliana;
