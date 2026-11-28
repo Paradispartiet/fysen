@@ -3,7 +3,7 @@
 export const fysenMapFrame = `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
-<style>html,body,#map{height:100%;width:100%;margin:0;background:#f5f2ec}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin[hidden]{display:none}</style>
+<style>html,body,#map{height:100%;width:100%;margin:0;background:#f5f2ec}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin[hidden]{display:none}.fysen-logo-pin:focus-visible{outline:3px solid #28734b;outline-offset:2px}.fysen-home-control button{width:32px;height:32px;font:22px system-ui;color:#24352c;background:#fff}.fysen-home-control button:focus-visible{outline:2px solid #28734b;outline-offset:-3px}</style>
 </head><body><div id="map" aria-label="Restaurantkart over Oslo"></div><div id="status" role="status">Laster kart…</div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
@@ -11,19 +11,23 @@ export const fysenMapFrame = `<!doctype html>
   const status = document.getElementById("status");
   let map, data, ready = false, logos = [], selectedSlug = null;
   const logoMarkers = new Map();
+  const failedLogoUrls = new Set();
   const send = (type, extra = {}) => parent.postMessage({type, ...extra}, "*");
   const fail = () => { status.hidden = false; status.textContent = "Kartet er ikke tilgjengelig. Bruk restaurantlisten."; send("fysen-map-error"); };
   const syncLogos = () => {
     if (!ready || !map) return;
-    const visible = new Map(), occupied = new Set();
+    const visible = new Map(), occupied = [];
     if (map.getZoom() >= 15.5) {
       const bounds = map.getBounds();
-      for (const logo of logos) {
-        if (!bounds.contains(logo.coordinates)) continue;
+      // Prioritize the selected restaurant and use real screen spacing,
+      // not grid cells that can overlap across a cell boundary.
+      const selected = logos.find(logo => logo.slug === selectedSlug);
+      const ordered = selected ? [selected, ...logos.filter(logo => logo.slug !== selectedSlug)] : logos;
+      for (const logo of ordered) {
+        if (failedLogoUrls.has(logo.url) || !bounds.contains(logo.coordinates)) continue;
         const pixel = map.project(logo.coordinates);
-        const cell = Math.floor(pixel.x / 65) + ":" + Math.floor(pixel.y / 48);
-        if (occupied.has(cell)) continue;
-        occupied.add(cell);
+        if (occupied.some(point => Math.abs(point.x - pixel.x) < 54 && Math.abs(point.y - pixel.y) < 38)) continue;
+        occupied.push(pixel);
         visible.set(logo.slug, logo);
         if (visible.size >= 50) break;
       }
@@ -39,7 +43,7 @@ export const fysenMapFrame = `<!doctype html>
       const image = document.createElement("img");
       image.alt = ""; image.referrerPolicy = "no-referrer";
       image.onload = () => { button.hidden = false; };
-      image.onerror = () => { button.hidden = true; };
+      image.onerror = () => { button.hidden = true; failedLogoUrls.add(logo.url); syncLogos(); };
       button.append(image);
       button.addEventListener("click", event => { event.stopPropagation(); send("fysen-map-select", {slug}); });
       image.src = logo.url;
@@ -50,13 +54,14 @@ export const fysenMapFrame = `<!doctype html>
   const syncSelection = () => {
     if (!ready) return;
     map.setFilter("fysen-selected", ["==", ["get","slug"], selectedSlug || ""]);
+    syncLogos();
   };
   const reportViewport = () => {
     if (!ready || !map) return;
     const bounds = map.getBounds();
     send("fysen-map-viewport", {bounds:[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()]});
   };
-  const update = () => { if(ready && data) { map.getSource("fysen").setData(data); syncLogos(); syncSelection(); } };
+  const update = () => { if(ready && data) { map.getSource("fysen").setData(data); syncSelection(); } };
   window.addEventListener("message", (event) => {
     if(event.source !== parent || !event.data || typeof event.data !== "object") return;
     const message = event.data;
@@ -75,6 +80,22 @@ export const fysenMapFrame = `<!doctype html>
       const font = message.style.layers.map(layer => layer.layout && layer.layout["text-font"]).find(stack => Array.isArray(stack) && stack.length > 0 && stack.every(name => typeof name === "string") && stack.some(name => /Regular/.test(name))) || ["Noto Sans Regular"];
       map = new maplibregl.Map({container:"map",style:message.style,center:[10.752,59.921],zoom:13.1,minZoom:9,maxZoom:19,renderWorldCopies:false,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
       map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+      const homeControl = {
+        onAdd(currentMap) {
+          this.container = document.createElement("div");
+          this.container.className = "maplibregl-ctrl maplibregl-ctrl-group fysen-home-control";
+          const button = document.createElement("button");
+          button.type = "button";
+          button.textContent = "⌂";
+          button.title = "Vis hele Oslo";
+          button.setAttribute("aria-label", "Vis hele Oslo");
+          button.addEventListener("click", () => currentMap.easeTo({center:[10.752,59.921],zoom:13.1}));
+          this.container.append(button);
+          return this.container;
+        },
+        onRemove() { this.container?.remove(); }
+      };
+      map.addControl(homeControl,"top-right");
       map.on("load", () => {
         try {
           map.addSource("fysen",{type:"geojson",data,cluster:false});
@@ -103,6 +124,7 @@ export const fysenMapFrame = `<!doctype html>
             map.on("mouseleave",id,()=>map.getCanvas().style.cursor="");
           }
           map.on("moveend",() => { syncLogos(); reportViewport(); });
+          map.on("resize",() => { syncLogos(); reportViewport(); });
           ready=true;status.hidden=true;update();reportViewport();send("fysen-map-loaded");
         } catch { fail(); }
       });
