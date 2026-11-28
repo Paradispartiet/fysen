@@ -1,6 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { draftInternationalLegacyArticles1 } from "../content/food-knowledge/translations/international-legacy-review-1.ts";
+import { draftInternationalLegacyArticles2 } from "../content/food-knowledge/translations/international-legacy-review-2.ts";
+import { cacioEPepeTranslations } from "../content/food-knowledge/translations/cacio-e-pepe.ts";
+import { pizzaMargheritaTranslations } from "../content/food-knowledge/translations/pizza-margherita.ts";
 import { dalMakhaniTranslations } from "../content/food-knowledge/translations/dal-makhani.ts";
 import { carbonaraTranslations } from "../content/food-knowledge/translations/carbonara.ts";
 import { biryaniTranslations } from "../content/food-knowledge/translations/biryani.ts";
@@ -24,11 +27,12 @@ import { draftInternationalSummaries } from "../lib/international-summary-drafts
 import { internationalReviewLocales } from "../lib/international-review-drafts.ts";
 import { draftInternationalArticles } from "../content/food-knowledge/translations/international-review.ts";
 
-const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en, sushi: sushiTranslations.en, gyoza: gyozaTranslations.en, "tom-yum": tomYumTranslations.en, pho: phoTranslations.en, "banh-mi": banhMiTranslations.en, katsu: katsuTranslations.en, bao: baoTranslations.en, "mapo-tofu": mapoTofuTranslations.en, "butter-chicken": butterChickenTranslations.en, tandoori: tandooriTranslations.en, "chana-masala": chanaMasalaTranslations.en, dosa: dosaTranslations.en };
+const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en, sushi: sushiTranslations.en, gyoza: gyozaTranslations.en, "tom-yum": tomYumTranslations.en, pho: phoTranslations.en, "banh-mi": banhMiTranslations.en, katsu: katsuTranslations.en, bao: baoTranslations.en, "mapo-tofu": mapoTofuTranslations.en, "butter-chicken": butterChickenTranslations.en, tandoori: tandooriTranslations.en, "chana-masala": chanaMasalaTranslations.en, dosa: dosaTranslations.en, "cacio-e-pepe": cacioEPepeTranslations.en, "pizza-margherita": pizzaMargheritaTranslations.en };
+const legacyDrafts = { ...draftInternationalLegacyArticles1, ...draftInternationalLegacyArticles2 };
 const nums = (s) => s.match(/[0-9]+|[½¼¾]/gu) ?? [];
 test("Legacy international drafts preserve original recipe structure and numeric tokens", () => {
-  assert.deepEqual(Object.keys(draftInternationalLegacyArticles1).sort(), Object.keys(originals).sort());
-  for (const [id, translations] of Object.entries(draftInternationalLegacyArticles1)) {
+  assert.deepEqual(Object.keys(legacyDrafts).sort(), Object.keys(originals).sort());
+  for (const [id, translations] of Object.entries(legacyDrafts)) {
     assert.equal(Object.hasOwn(draftInternationalArticles, id), false);
     assert.deepEqual(Object.keys(translations).sort(), [...internationalReviewLocales].sort());
     const original = originals[id];
