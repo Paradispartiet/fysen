@@ -1376,5 +1376,413 @@ export const draftInternationalLegacyArticles2 = {
         "Zu niedrige Ofentemperatur, die das Backen verlängert und die Kruste austrocknet."
       ]
     }
+  },
+  "koshari": {
+    "fr": {
+      "overview": "Le koshari est un plat en couches où des aliments de base économiques gagnent en contraste grâce aux sauces et garnitures. Riz, lentilles et pâtes sont doux et nourrissants ; sauce tomate épicée, vinaigre à l’ail et oignons foncés croustillants donnent du caractère.",
+      "history": "Le koshari est considéré comme l’un des plats nationaux égyptiens les plus connus, associé à la cuisine de rue abordable et aux établissements spécialisés. Il reflète aussi l’association du riz, des lentilles et des pâtes dans la cuisine urbaine égyptienne moderne.",
+      "flavor": "Une base nourrissante et terreuse, relevée par l’acidité fraîche de la tomate, l’ail, le piment et les oignons croustillants, doux et presque noisettés.",
+      "technique": "Cuire les composants séparément pour préserver leurs textures. Frire les oignons jusqu’à ce qu’ils soient vraiment croustillants et concentrer suffisamment la sauce pour assaisonner tout le bol.",
+      "essentials": [
+        "Riz, lentilles brunes et petites pâtes.",
+        "Pois chiches pour davantage de texture et de protéines.",
+        "Sauce tomate épicée.",
+        "Vinaigre à l’ail et oignons frits croustillants, garnitures essentielles."
+      ],
+      "recipe": {
+        "label": "Koshari maison",
+        "yield": "6 portions",
+        "time": "env. 70 min",
+        "ingredients": [
+          "250 g de riz",
+          "200 g de lentilles brunes",
+          "200 g de petites pâtes ou macaronis",
+          "1 boîte de pois chiches",
+          "4 gros oignons finement émincés",
+          "1 boîte de tomates concassées",
+          "4 gousses d’ail",
+          "2 c. à soupe de vinaigre",
+          "cumin et piment",
+          "huile neutre"
+        ],
+        "steps": [
+          "Cuire les lentilles jusqu’à ce qu’elles soient presque tendres et cuire le riz séparément ou avec elles selon la méthode préférée.",
+          "Cuire les pâtes al dente et réchauffer les pois chiches.",
+          "Frire les oignons par fournées jusqu’à ce qu’ils soient bien dorés et croustillants, puis égoutter sur une grille.",
+          "Cuire les tomates avec ail, cumin et piment pour obtenir une sauce concentrée ; mélanger un peu d’ail et de vinaigre pour une sauce acidulée.",
+          "Disposer dans les bols des couches de riz, lentilles, pâtes et pois chiches, puis sauce tomate, vinaigre et beaucoup d’oignons croustillants."
+        ]
+      },
+      "variants": [
+        "Les proportions de riz, lentilles et pâtes varient selon les établissements.",
+        "La sauce pimentée peut être servie à part pour ajuster le piquant.",
+        "Certaines versions associent des vermicelles au riz."
+      ],
+      "serving": [
+        "Servir chaud en couches pour préserver le croustillant des oignons.",
+        "Du vinaigre et de la sauce pimentée supplémentaires sont souvent proposés à table."
+      ],
+      "commonMistakes": [
+        "Cuire tous les féculents ensemble et obtenir des textures irrégulières.",
+        "Des oignons seulement mous et bruns, plutôt que croustillants.",
+        "Une sauce tomate trop douce pour se distinguer de la quantité de riz et de pâtes."
+      ]
+    },
+    "pt": {
+      "overview": "O koshari é uma refeição em camadas na qual alimentos básicos económicos ganham contraste com molhos e coberturas. Arroz, lentilhas e massa são suaves e saciantes; molho de tomate condimentado, vinagre de alho e cebola escura e estaladiça dão caráter.",
+      "history": "O koshari é considerado um dos pratos nacionais mais conhecidos do Egito, associado à comida de rua económica e a estabelecimentos especializados. Reflete também a combinação de arroz, lentilhas e massa na cozinha urbana egípcia moderna.",
+      "flavor": "Base saciante e terrosa com acidez fresca do tomate, alho, malagueta e cebola estaladiça, doce e quase com sabor a frutos secos.",
+      "technique": "Cozer os componentes separadamente para manter as texturas próprias. Fritar as cebolas até ficarem realmente estaladiças e concentrar o molho o suficiente para temperar toda a taça.",
+      "essentials": [
+        "Arroz, lentilhas castanhas e massa pequena.",
+        "Grão-de-bico para textura e proteína adicionais.",
+        "Molho de tomate condimentado.",
+        "Vinagre de alho e cebola frita estaladiça como coberturas essenciais."
+      ],
+      "recipe": {
+        "label": "Koshari caseiro",
+        "yield": "6 porções",
+        "time": "cerca de 70 min",
+        "ingredients": [
+          "250 g de arroz",
+          "200 g de lentilhas castanhas",
+          "200 g de massa pequena ou macarrão",
+          "1 lata de grão-de-bico",
+          "4 cebolas grandes em fatias finas",
+          "1 lata de tomate picado",
+          "4 dentes de alho",
+          "2 colheres de sopa de vinagre",
+          "cominhos e malagueta",
+          "óleo neutro"
+        ],
+        "steps": [
+          "Cozer as lentilhas até estarem quase tenras e cozer o arroz separadamente ou com elas, segundo o método preferido.",
+          "Cozer a massa al dente e aquecer o grão-de-bico.",
+          "Fritar a cebola em porções até ficar bem dourada e estaladiça e escorrer numa grelha.",
+          "Cozinhar tomate com alho, cominhos e malagueta até obter um molho concentrado; misturar um pouco de alho e vinagre para um tempero ácido.",
+          "Dispor em camadas arroz, lentilhas, massa e grão-de-bico nas taças, seguidos de molho de tomate, vinagre e bastante cebola estaladiça."
+        ]
+      },
+      "variants": [
+        "A proporção de arroz, lentilhas e massa varia entre estabelecimentos.",
+        "O molho de malagueta pode ser servido à parte para ajustar o picante.",
+        "Algumas versões usam aletria com o arroz."
+      ],
+      "serving": [
+        "Servir quente em camadas para preservar a textura estaladiça da cebola.",
+        "Vinagre e molho de malagueta adicionais estão frequentemente disponíveis à mesa."
+      ],
+      "commonMistakes": [
+        "Cozer todos os alimentos ricos em amido juntos, produzindo texturas irregulares.",
+        "Cebola apenas mole e castanha, em vez de estaladiça.",
+        "Molho de tomate demasiado suave para se destacar perante a quantidade de arroz e massa."
+      ]
+    },
+    "es": {
+      "overview": "El koshari es una comida en capas en la que alimentos básicos económicos ganan contraste mediante salsas y coberturas. Arroz, lentejas y pasta son suaves y saciantes; la salsa de tomate especiada, el vinagre con ajo y la cebolla oscura y crujiente aportan carácter.",
+      "history": "El koshari se considera uno de los platos nacionales más conocidos de Egipto, asociado con la comida callejera asequible y locales especializados. También refleja la combinación de arroz, lentejas y pasta en la cocina urbana egipcia moderna.",
+      "flavor": "Base saciante y terrosa con acidez fresca del tomate, ajo, chile y cebolla crujiente, dulce y casi con notas de frutos secos.",
+      "technique": "Cocer los componentes por separado para conservar sus texturas. Freír la cebolla hasta que esté realmente crujiente y concentrar la salsa lo suficiente para condimentar todo el bol.",
+      "essentials": [
+        "Arroz, lentejas pardas y pasta pequeña.",
+        "Garbanzos para aportar textura y proteínas adicionales.",
+        "Salsa de tomate especiada.",
+        "Vinagre con ajo y cebolla frita crujiente como coberturas esenciales."
+      ],
+      "recipe": {
+        "label": "Koshari casero",
+        "yield": "6 raciones",
+        "time": "aprox. 70 min",
+        "ingredients": [
+          "250 g de arroz",
+          "200 g de lentejas pardas",
+          "200 g de pasta pequeña o macarrones",
+          "1 lata de garbanzos",
+          "4 cebollas grandes en rodajas finas",
+          "1 lata de tomates troceados",
+          "4 dientes de ajo",
+          "2 cucharadas de vinagre",
+          "comino y chile",
+          "aceite neutro"
+        ],
+        "steps": [
+          "Cocer las lentejas hasta que estén casi tiernas y cocer el arroz por separado o junto a ellas según el método preferido.",
+          "Cocer la pasta al dente y calentar los garbanzos.",
+          "Freír la cebolla en tandas hasta que esté bien dorada y crujiente y escurrir sobre una rejilla.",
+          "Cocinar el tomate con ajo, comino y chile hasta obtener una salsa concentrada; mezclar un poco de ajo y vinagre para un aliño ácido.",
+          "Disponer capas de arroz, lentejas, pasta y garbanzos en los boles, seguidas de salsa de tomate, vinagre y abundante cebolla crujiente."
+        ]
+      },
+      "variants": [
+        "La proporción de arroz, lentejas y pasta varía entre locales.",
+        "La salsa de chile puede servirse aparte para ajustar el picante.",
+        "Algunas versiones utilizan fideos finos con el arroz."
+      ],
+      "serving": [
+        "Servir caliente en capas para conservar la textura crujiente de la cebolla.",
+        "Suele haber vinagre y salsa de chile adicionales en la mesa."
+      ],
+      "commonMistakes": [
+        "Cocer todos los alimentos ricos en almidón juntos y obtener texturas desiguales.",
+        "Cebolla simplemente blanda y dorada, en vez de crujiente.",
+        "Salsa de tomate demasiado suave para destacar frente a la cantidad de arroz y pasta."
+      ]
+    },
+    "de": {
+      "overview": "Koshari ist ein geschichtetes Gericht, bei dem preiswerte Grundzutaten durch Saucen und Garnituren Kontrast erhalten. Reis, Linsen und Nudeln sind mild und sättigend; gewürzte Tomatensauce, säuerlicher Knoblauchessig und dunkle knusprige Zwiebeln geben Charakter.",
+      "history": "Koshari gilt als eines der bekanntesten ägyptischen Nationalgerichte und ist eng mit erschwinglichem Streetfood und spezialisierten Lokalen verbunden. Es spiegelt auch die Verbindung von Reis, Linsen und Nudeln in der modernen ägyptischen Stadtküche wider.",
+      "flavor": "Sättigende, erdige Grundlage mit frischer Tomatensäure, Knoblauch, Chili und süßlichen, fast nussigen Röstzwiebeln.",
+      "technique": "Komponenten getrennt garen, damit ihre jeweilige Textur erhalten bleibt. Zwiebeln wirklich knusprig braten und die Sauce ausreichend konzentrieren, um die ganze Schüssel zu würzen.",
+      "essentials": [
+        "Reis, braune Linsen und kleine Nudelformen.",
+        "Kichererbsen für zusätzliche Textur und Eiweiß.",
+        "Gewürzte Tomatensauce.",
+        "Knoblauchessig und knusprige Röstzwiebeln als wesentliche Garnituren."
+      ],
+      "recipe": {
+        "label": "Hausgemachtes Koshari",
+        "yield": "6 Portionen",
+        "time": "ca. 70 Min.",
+        "ingredients": [
+          "250 g Reis",
+          "200 g braune Linsen",
+          "200 g kleine Nudeln oder Makkaroni",
+          "1 Dose Kichererbsen",
+          "4 große Zwiebeln, dünn geschnitten",
+          "1 Dose gehackte Tomaten",
+          "4 Knoblauchzehen",
+          "2 EL Essig",
+          "Kreuzkümmel und Chili",
+          "neutrales Öl"
+        ],
+        "steps": [
+          "Linsen fast weich garen und den Reis je nach bevorzugter Methode separat oder gemeinsam mit ihnen kochen.",
+          "Nudeln al dente kochen und Kichererbsen erwärmen.",
+          "Zwiebeln portionsweise kräftig goldbraun und knusprig braten und auf einem Gitter abtropfen lassen.",
+          "Tomaten mit Knoblauch, Kreuzkümmel und Chili zu einer konzentrierten Sauce einkochen; etwas Knoblauch und Essig zu einer säuerlichen Würzsauce mischen.",
+          "Reis, Linsen, Nudeln und Kichererbsen in Schüsseln schichten, dann Tomatensauce, Essig und reichlich knusprige Zwiebeln daraufgeben."
+        ]
+      },
+      "variants": [
+        "Das Verhältnis von Reis, Linsen und Nudeln variiert je nach Lokal.",
+        "Chilisauce kann separat für individuell dosierte Schärfe serviert werden.",
+        "Manche Varianten verwenden Fadennudeln zum Reis."
+      ],
+      "serving": [
+        "Warm in Schichten servieren, damit die Zwiebeln knusprig bleiben.",
+        "Zusätzlicher Essig und Chilisauce stehen häufig auf dem Tisch."
+      ],
+      "commonMistakes": [
+        "Alle stärkehaltigen Zutaten zusammen garen und ungleichmäßige Texturen erhalten.",
+        "Zwiebeln, die nur weich und braun statt knusprig sind.",
+        "Zu milde Tomatensauce, die sich gegen die Menge an Reis und Nudeln nicht durchsetzt."
+      ]
+    }
+  },
+  "pide": {
+    "fr": {
+      "overview": "Le pide associe une pâte levée souple et légèrement élastique à des garnitures cuites avec elle. Les bords se replient autour de la garniture en forme de bateau, retenant les jus et le fromage fondu sans former une tourte fermée.",
+      "history": "Le pide existe sous de nombreuses formes régionales en Turquie et occupe une place importante dans les boulangeries et restaurants. Le nom peut aussi désigner le pain plus généralement, mais à l’étranger il désigne souvent les versions allongées et garnies.",
+      "flavor": "La pâte grillée et les bords dorés rencontrent le fromage salé, la viande épicée ou les légumes. Le beurre et l’œuf enrichissent certaines versions.",
+      "technique": "La pâte doit s’étirer finement au centre tout en conservant des bords plus épais. Une surface de cuisson très chaude dore rapidement la base avant que la garniture ne sèche.",
+      "essentials": [
+        "Pâte levée extensible.",
+        "Forme allongée ou en bateau.",
+        "Garnitures de fromage, viande, légumes ou combinaisons.",
+        "Four très chaud et surface de cuisson chaude."
+      ],
+      "recipe": {
+        "label": "Pide au fromage et aux herbes",
+        "yield": "4 pides",
+        "time": "env. 90 min",
+        "ingredients": [
+          "500 g de farine de blé",
+          "7 g de levure boulangère sèche",
+          "3 dl d’eau tiède",
+          "1 c. à café de sucre",
+          "1,5 c. à café de sel",
+          "2 c. à soupe d’huile d’olive",
+          "300 g de mozzarella râpée ou de fromage blanc doux",
+          "150 g de feta",
+          "persil",
+          "1 œuf pour badigeonner, facultatif"
+        ],
+        "steps": [
+          "Pétrir la pâte jusqu’à ce qu’elle soit lisse et souple, puis laisser lever jusqu’à ce qu’elle ait presque doublé de volume.",
+          "Diviser en quatre portions et étirer chacune en un long ovale.",
+          "Répartir le fromage et les herbes au centre, en laissant un bord de 2–3 cm.",
+          "Replier les bords et pincer les extrémités ensemble pour former un bateau.",
+          "Cuire sur une pierre ou une plaque très chaude jusqu’à ce que la base dore et que le fromage bouillonne ; badigeonner légèrement le bord après cuisson si souhaité."
+        ]
+      },
+      "variants": [
+        "Kaşarlı pide au fromage.",
+        "Kıymalı pide à la viande hachée épicée.",
+        "Kuşbaşılı pide aux petits morceaux de viande.",
+        "On peut casser un œuf sur certaines versions vers la fin de la cuisson."
+      ],
+      "serving": [
+        "Souvent coupé transversalement et servi chaud.",
+        "Salade fraîche, citron ou ayran conviennent aux versions riches en viande et fromage."
+      ],
+      "commonMistakes": [
+        "Trop de garniture, qui détrempe la base.",
+        "Température de cuisson trop basse, qui dessèche la pâte avant qu’elle dore.",
+        "Bord trop épais, lourd et semblable à du pain."
+      ]
+    },
+    "pt": {
+      "overview": "O pide combina massa levedada macia e ligeiramente elástica com coberturas que são assadas em conjunto. As bordas dobram-se sobre o recheio em forma de barco, mantendo os sucos e o queijo derretido no interior sem fechar a massa como uma empada.",
+      "history": "O pide existe em muitas formas regionais turcas e é importante nas padarias e restaurantes. O nome pode também designar pão de forma mais abrangente, mas internacionalmente refere-se frequentemente às versões alongadas com cobertura.",
+      "flavor": "Massa tostada e bordas douradas combinam com queijo salgado, carne condimentada ou legumes. Manteiga e ovo dão riqueza a algumas versões.",
+      "technique": "A massa deve esticar finamente no centro, mantendo as bordas mais grossas. Uma superfície de cozedura muito quente aloura rapidamente a base antes de a cobertura secar.",
+      "essentials": [
+        "Massa levedada elástica.",
+        "Forma alongada ou de barco.",
+        "Coberturas de queijo, carne, legumes ou combinações.",
+        "Forno a temperatura elevada e superfície de cozedura quente."
+      ],
+      "recipe": {
+        "label": "Pide com queijo e ervas",
+        "yield": "4 pides",
+        "time": "cerca de 90 min",
+        "ingredients": [
+          "500 g de farinha de trigo",
+          "7 g de fermento de padeiro seco",
+          "3 dl de água morna",
+          "1 colher de chá de açúcar",
+          "1,5 colheres de chá de sal",
+          "2 colheres de sopa de azeite",
+          "300 g de mozzarella ralada ou queijo branco suave",
+          "150 g de feta",
+          "salsa",
+          "1 ovo para pincelar, opcional"
+        ],
+        "steps": [
+          "Amassar até obter uma massa lisa e maleável e deixar levedar até quase duplicar de volume.",
+          "Dividir em quatro porções e estender cada uma num oval comprido.",
+          "Distribuir queijo e ervas no centro, deixando uma borda de 2–3 cm.",
+          "Dobrar as bordas para dentro e unir as extremidades para formar um barco.",
+          "Assar numa pedra ou tabuleiro muito quente até a base alourar e o queijo borbulhar; pincelar ligeiramente a borda depois de assar, se desejado."
+        ]
+      },
+      "variants": [
+        "Kaşarlı pide com queijo.",
+        "Kıymalı pide com carne picada condimentada.",
+        "Kuşbaşılı pide com pequenos pedaços de carne.",
+        "Pode partir-se um ovo sobre algumas versões perto do final da cozedura."
+      ],
+      "serving": [
+        "Frequentemente cortado transversalmente e servido quente.",
+        "Salada fresca, limão ou ayran combinam com as versões ricas em carne e queijo."
+      ],
+      "commonMistakes": [
+        "Demasiada cobertura, deixando a base húmida.",
+        "Temperatura demasiado baixa, secando a massa antes de alourar.",
+        "Borda demasiado grossa, pesada e semelhante a pão."
+      ]
+    },
+    "es": {
+      "overview": "El pide combina masa fermentada suave y ligeramente elástica con coberturas que se hornean juntas. Los bordes se doblan sobre el relleno en forma de barco, reteniendo los jugos y el queso fundido sin formar una empanada cerrada.",
+      "history": "El pide existe en muchas formas regionales turcas y es importante en panaderías y restaurantes. El nombre también puede referirse al pan en sentido más amplio, pero internacionalmente suele designar las versiones alargadas con cobertura.",
+      "flavor": "Masa tostada y bordes dorados se combinan con queso salado, carne especiada o verduras. La mantequilla y el huevo aportan riqueza en algunas versiones.",
+      "technique": "La masa debe estirarse fina en el centro y mantener bordes más gruesos. Una superficie de horneado muy caliente dora rápidamente la base antes de que la cobertura se seque.",
+      "essentials": [
+        "Masa fermentada elástica.",
+        "Forma alargada o de barco.",
+        "Coberturas de queso, carne, verduras o combinaciones.",
+        "Temperatura de horno elevada y superficie de horneado caliente."
+      ],
+      "recipe": {
+        "label": "Pide con queso y hierbas",
+        "yield": "4 pides",
+        "time": "aprox. 90 min",
+        "ingredients": [
+          "500 g de harina de trigo",
+          "7 g de levadura seca de panadería",
+          "3 dl de agua tibia",
+          "1 cucharadita de azúcar",
+          "1,5 cucharaditas de sal",
+          "2 cucharadas de aceite de oliva",
+          "300 g de mozzarella rallada o queso blanco suave",
+          "150 g de feta",
+          "perejil",
+          "1 huevo para pincelar, opcional"
+        ],
+        "steps": [
+          "Amasar hasta obtener una masa lisa y flexible y dejar levar hasta que casi duplique su volumen.",
+          "Dividir en cuatro porciones y estirar cada una en un óvalo largo.",
+          "Distribuir el queso y las hierbas en el centro, dejando un borde de 2–3 cm.",
+          "Doblar los bordes hacia dentro y unir los extremos para formar un barco.",
+          "Hornear sobre una piedra o bandeja muy caliente hasta que la base se dore y el queso burbujee; pincelar ligeramente el borde después de hornear si se desea."
+        ]
+      },
+      "variants": [
+        "Kaşarlı pide con queso.",
+        "Kıymalı pide con carne picada especiada.",
+        "Kuşbaşılı pide con pequeños trozos de carne.",
+        "En algunas versiones puede cascarse un huevo hacia el final del horneado."
+      ],
+      "serving": [
+        "Suele cortarse transversalmente y servirse caliente.",
+        "Ensalada fresca, limón o ayran acompañan bien las versiones ricas en carne y queso."
+      ],
+      "commonMistakes": [
+        "Demasiada cobertura, que humedece la base.",
+        "Temperatura demasiado baja, que seca la masa antes de dorarla.",
+        "Borde excesivamente grueso, pesado y parecido al pan."
+      ]
+    },
+    "de": {
+      "overview": "Pide verbindet weichen, leicht elastischen Hefeteig mit gemeinsam gebackenen Belägen. Die Ränder werden in Bootsform über die Füllung geklappt und halten Saft und geschmolzenen Käse fest, ohne eine geschlossene Teigtasche zu bilden.",
+      "history": "Pide existiert in vielen regionalen türkischen Formen und ist in Bäckereien und Restaurants wichtig. Der Name kann auch allgemeiner Brot bezeichnen, international sind damit aber häufig längliche belegte Varianten gemeint.",
+      "flavor": "Gerösteter Teig und gebräunte Ränder treffen auf salzigen Käse, gewürztes Fleisch oder Gemüse. Butter und Ei machen manche Varianten reichhaltiger.",
+      "technique": "Der Teig muss sich in der Mitte dünn ausziehen lassen und dickere Ränder behalten. Eine sehr heiße Backfläche bräunt den Boden schnell, bevor der Belag austrocknet.",
+      "essentials": [
+        "Dehnbarer Hefeteig.",
+        "Längliche oder bootsförmige Form.",
+        "Beläge aus Käse, Fleisch, Gemüse oder Kombinationen.",
+        "Hohe Ofentemperatur und heiße Backfläche."
+      ],
+      "recipe": {
+        "label": "Pide mit Käse und Kräutern",
+        "yield": "4 Pide",
+        "time": "ca. 90 Min.",
+        "ingredients": [
+          "500 g Weizenmehl",
+          "7 g Trockenhefe",
+          "3 dl lauwarmes Wasser",
+          "1 TL Zucker",
+          "1,5 TL Salz",
+          "2 EL Olivenöl",
+          "300 g geriebener Mozzarella oder milder Weißkäse",
+          "150 g Feta",
+          "Petersilie",
+          "1 Ei zum Bestreichen, optional"
+        ],
+        "steps": [
+          "Teig glatt und geschmeidig kneten und gehen lassen, bis er sich fast verdoppelt hat.",
+          "In vier Portionen teilen und jede zu einem langen Oval ziehen.",
+          "Käse und Kräuter in der Mitte verteilen und einen Rand von 2–3 cm frei lassen.",
+          "Ränder einklappen und Enden zu einer Bootsform zusammendrücken.",
+          "Auf einem sehr heißen Stein oder Blech backen, bis der Boden gebräunt ist und der Käse Blasen wirft; den Rand nach dem Backen nach Wunsch leicht bestreichen."
+        ]
+      },
+      "variants": [
+        "Kaşarlı Pide mit Käse.",
+        "Kıymalı Pide mit gewürztem Hackfleisch.",
+        "Kuşbaşılı Pide mit kleinen Fleischstücken.",
+        "Bei manchen Varianten kann gegen Ende des Backens ein Ei daraufgeschlagen werden."
+      ],
+      "serving": [
+        "Häufig quer in Stücke geschnitten und heiß serviert.",
+        "Frischer Salat, Zitrone oder Ayran passen zu reichhaltigen Fleisch- und Käsevarianten."
+      ],
+      "commonMistakes": [
+        "Zu viel Belag, wodurch der Boden nass wird.",
+        "Zu niedrige Backtemperatur, die den Teig vor dem Bräunen austrocknet.",
+        "Ein zu dicker Rand, der schwer und brotartig wird."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
