@@ -2620,5 +2620,409 @@ export const draftInternationalLegacyArticles1 = {
         "Gegartes Katsu flach ablegen, sodass Dampf die Kruste aufweicht."
       ]
     }
+  },
+  "bao": {
+    "fr": {
+      "overview": "Le terme bao est utilisé à l’international pour désigner plusieurs sortes de petits pains cuits à la vapeur. Les baozi renferment généralement une farce, tandis que la version ouverte et pliée appelée bao dans de nombreux restaurants ressemble souvent au gua bao.",
+      "history": "Les petits pains de blé cuits à la vapeur ont une longue tradition en Chine et existent sous de nombreuses formes régionales. Les cartes des restaurants modernes hors de Chine emploient souvent le mot bao dans un sens plus large que l’usage local.",
+      "flavor": "La pâte est douce, légèrement sucrée et aérienne, offrant un contraste moelleux avec les garnitures salées, épicées ou acidulées.",
+      "technique": "La pâte nécessite une bonne levée et une cuisson douce à la vapeur. La condensation qui tombe sur les pains peut laisser des zones humides ; on peut donc envelopper le couvercle d’un torchon propre.",
+      "essentials": [
+        "Pâte de blé à la levure, souvent avec un peu de sucre.",
+        "Cuisson à la vapeur plutôt qu’au four.",
+        "Garnitures au goût salé, acidulé ou épicé bien marqué.",
+        "Éléments frais tels que concombre, herbes ou légumes marinés."
+      ],
+      "recipe": {
+        "label": "Bao pliés simples",
+        "yield": "10–12 pièces",
+        "time": "env. 2 heures",
+        "ingredients": [
+          "350 g de farine de blé",
+          "7 g de levure boulangère sèche",
+          "2 c. à soupe de sucre",
+          "2 dl d’eau tiède",
+          "1 c. à soupe d’huile neutre",
+          "1/2 c. à café de sel",
+          "huile de sésame pour badigeonner",
+          "garniture de tofu, de porc ou de champignons au choix",
+          "concombre et oignons nouveaux",
+          "sauce hoisin ou sauce pimentée"
+        ],
+        "steps": [
+          "Pétrir farine, levure, sucre, eau, huile et sel pour obtenir une pâte lisse et laisser lever jusqu’à ce qu’elle ait presque doublé de volume.",
+          "Diviser la pâte en portions, les étaler en ovales et les badigeonner légèrement d’huile avant de les plier.",
+          "Laisser lever encore 20–30 minutes sur de petits morceaux de papier cuisson.",
+          "Cuire les pains à la vapeur par fournées jusqu’à ce qu’ils soient gonflés et bien cuits.",
+          "Garnir juste avant de servir pour que la pâte reste moelleuse et légère."
+        ]
+      },
+      "variants": [
+        "Baozi : petit pain fermé contenant une farce.",
+        "Petits pains ouverts de type gua bao, garnis après cuisson à la vapeur.",
+        "Bao sucrés à la pâte de haricots ou à d’autres garnitures de dessert."
+      ],
+      "serving": [
+        "Servir chauds, directement du panier vapeur.",
+        "Les légumes marinés et les herbes fraîches équilibrent les garnitures riches."
+      ],
+      "commonMistakes": [
+        "Trop remplir le panier vapeur, de sorte que les pains se collent entre eux.",
+        "Temps de levée insuffisant, donnant une pâte dense.",
+        "Ouvrir plusieurs fois le couvercle pendant la cuisson et perdre la chaleur uniforme."
+      ]
+    },
+    "pt": {
+      "overview": "O termo bao é utilizado internacionalmente para designar vários pãezinhos cozidos a vapor. Os baozi são geralmente fechados em torno de um recheio, enquanto a versão aberta e dobrada a que muitos restaurantes chamam bao se assemelha frequentemente ao gua bao.",
+      "history": "Os pães de trigo cozidos a vapor têm uma longa tradição na China e existem em muitas formas regionais. As ementas de restaurantes modernos fora da China utilizam frequentemente a palavra bao num sentido mais abrangente do que o uso local.",
+      "flavor": "A massa é suave, ligeiramente doce e fofa, proporcionando um contraste macio com recheios salgados, picantes ou ácidos.",
+      "technique": "A massa precisa de levedar bem e de uma cozedura suave a vapor. A condensação que cai sobre os pães pode deixar zonas húmidas, pelo que se pode envolver a tampa num pano de cozinha limpo.",
+      "essentials": [
+        "Massa de trigo com fermento e frequentemente um pouco de açúcar.",
+        "Cozedura a vapor em vez de no forno.",
+        "Recheios com sabor salgado, ácido ou condimentado bem marcado.",
+        "Elementos frescos como pepino, ervas ou legumes em conserva."
+      ],
+      "recipe": {
+        "label": "Bao dobrados simples",
+        "yield": "10–12 unidades",
+        "time": "cerca de 2 horas",
+        "ingredients": [
+          "350 g de farinha de trigo",
+          "7 g de fermento de padeiro seco",
+          "2 colheres de sopa de açúcar",
+          "2 dl de água morna",
+          "1 colher de sopa de óleo neutro",
+          "1/2 colher de chá de sal",
+          "óleo de sésamo para pincelar",
+          "recheio de tofu, porco ou cogumelos a gosto",
+          "pepino e cebolinha-verde",
+          "molho hoisin ou molho de malagueta"
+        ],
+        "steps": [
+          "Amassar a farinha, o fermento, o açúcar, a água, o óleo e o sal até obter uma massa lisa e deixar levedar até quase duplicar de volume.",
+          "Dividir a massa em porções, estendê-las em ovais e pincelar ligeiramente com óleo antes de dobrar.",
+          "Deixar levedar mais 20–30 minutos sobre pequenos pedaços de papel vegetal.",
+          "Cozer os pãezinhos a vapor em várias porções até ficarem inchados e bem cozidos.",
+          "Rechear imediatamente antes de servir para que a massa permaneça macia e leve."
+        ]
+      },
+      "variants": [
+        "Baozi: pão fechado com recheio no interior.",
+        "Pães abertos semelhantes ao gua bao, recheados após a cozedura a vapor.",
+        "Bao doces com pasta de feijão ou outros recheios de sobremesa."
+      ],
+      "serving": [
+        "Servir quentes, diretamente do cesto de vapor.",
+        "Legumes em conserva e ervas frescas equilibram recheios ricos."
+      ],
+      "commonMistakes": [
+        "Encher demasiado o cesto de vapor, fazendo com que os pães se colem uns aos outros.",
+        "Tempo de levedação insuficiente, resultando numa massa densa.",
+        "Abrir repetidamente a tampa durante a cozedura e perder a uniformidade do calor."
+      ]
+    },
+    "es": {
+      "overview": "El término bao se utiliza internacionalmente para designar varios tipos de panecillos cocidos al vapor. Los baozi suelen estar cerrados alrededor de un relleno, mientras que la versión abierta y doblada que muchos restaurantes llaman bao suele parecerse al gua bao.",
+      "history": "Los panecillos de trigo cocidos al vapor tienen una larga tradición en China y existen en numerosas formas regionales. Las cartas de los restaurantes modernos fuera de China suelen emplear la palabra bao en un sentido más amplio que el uso local.",
+      "flavor": "La masa es suave, ligeramente dulce y esponjosa, ofreciendo un contraste tierno con rellenos salados, picantes o ácidos.",
+      "technique": "La masa necesita una buena fermentación y una cocción suave al vapor. La condensación que gotea sobre los panecillos puede dejar zonas húmedas, por lo que se puede envolver la tapa con un paño de cocina limpio.",
+      "essentials": [
+        "Masa de trigo con levadura y a menudo un poco de azúcar.",
+        "Cocción al vapor en lugar de al horno.",
+        "Rellenos con salinidad, acidez o condimentos bien marcados.",
+        "Elementos frescos como pepino, hierbas o verduras encurtidas."
+      ],
+      "recipe": {
+        "label": "Bao doblados sencillos",
+        "yield": "10–12 unidades",
+        "time": "aprox. 2 horas",
+        "ingredients": [
+          "350 g de harina de trigo",
+          "7 g de levadura seca de panadería",
+          "2 cucharadas de azúcar",
+          "2 dl de agua tibia",
+          "1 cucharada de aceite neutro",
+          "1/2 cucharadita de sal",
+          "aceite de sésamo para pincelar",
+          "relleno de tofu, cerdo o setas al gusto",
+          "pepino y cebolletas",
+          "salsa hoisin o salsa de chile"
+        ],
+        "steps": [
+          "Amasar la harina, la levadura, el azúcar, el agua, el aceite y la sal hasta obtener una masa lisa y dejar levar hasta que casi duplique su volumen.",
+          "Dividir la masa en porciones, estirarlas en óvalos y pincelar ligeramente con aceite antes de doblarlas.",
+          "Dejar fermentar otros 20–30 minutos sobre pequeños trozos de papel de horno.",
+          "Cocer los panecillos al vapor en tandas hasta que estén hinchados y bien hechos.",
+          "Rellenar justo antes de servir para que la masa conserve su suavidad y ligereza."
+        ]
+      },
+      "variants": [
+        "Baozi: panecillo cerrado con relleno en su interior.",
+        "Panecillos abiertos de tipo gua bao, rellenos después de la cocción al vapor.",
+        "Bao dulces con pasta de judías u otros rellenos de postre."
+      ],
+      "serving": [
+        "Servir calientes directamente de la cesta de vapor.",
+        "Las verduras encurtidas y las hierbas frescas equilibran los rellenos ricos."
+      ],
+      "commonMistakes": [
+        "Llenar demasiado la cesta de vapor, haciendo que los panecillos se peguen entre sí.",
+        "Tiempo de fermentación insuficiente, que produce una masa densa.",
+        "Abrir repetidamente la tapa durante la cocción y perder la uniformidad del calor."
+      ]
+    },
+    "de": {
+      "overview": "Bao wird international als Sammelbegriff für verschiedene gedämpfte Brötchen verwendet. Baozi umschließen typischerweise eine Füllung, während die offene, gefaltete Variante, die viele Restaurants Bao nennen, oft Gua Bao ähnelt.",
+      "history": "Gedämpfte Weizenbrötchen haben in China eine lange Tradition und existieren in vielen regionalen Formen. Moderne Restaurantkarten außerhalb Chinas verwenden das Wort Bao häufig in einem weiteren Sinn als der lokale Sprachgebrauch.",
+      "flavor": "Der Teig ist mild, leicht süßlich und luftig und bildet einen weichen Kontrast zu salzigen, scharfen oder säuerlichen Füllungen.",
+      "technique": "Der Teig muss gut aufgehen und sanft gedämpft werden. Herabtropfendes Kondenswasser kann feuchte Stellen hinterlassen; deshalb kann der Deckel mit einem sauberen Küchentuch umwickelt werden.",
+      "essentials": [
+        "Weizenteig mit Hefe und oft etwas Zucker.",
+        "Dämpfen statt Backen.",
+        "Füllungen mit ausgeprägter Salzigkeit, Säure oder Würze.",
+        "Frische Zutaten wie Gurke, Kräuter oder eingelegtes Gemüse."
+      ],
+      "recipe": {
+        "label": "Einfache gefaltete Bao",
+        "yield": "10–12 Stück",
+        "time": "ca. 2 Stunden",
+        "ingredients": [
+          "350 g Weizenmehl",
+          "7 g Trockenhefe",
+          "2 EL Zucker",
+          "2 dl lauwarmes Wasser",
+          "1 EL neutrales Öl",
+          "1/2 TL Salz",
+          "Sesamöl zum Bestreichen",
+          "Füllung aus Tofu, Schweinefleisch oder Pilzen nach Wunsch",
+          "Gurke und Frühlingszwiebeln",
+          "Hoisin- oder Chilisauce"
+        ],
+        "steps": [
+          "Mehl, Hefe, Zucker, Wasser, Öl und Salz zu einem glatten Teig kneten und gehen lassen, bis er sich fast verdoppelt hat.",
+          "Teig in Portionen teilen, zu Ovalen ausrollen und vor dem Falten leicht mit Öl bestreichen.",
+          "Weitere 20–30 Minuten auf kleinen Stücken Backpapier gehen lassen.",
+          "Brötchen portionsweise dämpfen, bis sie aufgegangen und durchgegart sind.",
+          "Erst unmittelbar vor dem Servieren füllen, damit der Teig weich und luftig bleibt."
+        ]
+      },
+      "variants": [
+        "Baozi: geschlossenes Brötchen mit einer Füllung im Inneren.",
+        "Offene Brötchen nach Gua-Bao-Art, die nach dem Dämpfen gefüllt werden.",
+        "Süße Bao mit Bohnenpaste oder anderen Dessertfüllungen."
+      ],
+      "serving": [
+        "Warm direkt aus dem Dämpfkorb servieren.",
+        "Eingelegtes Gemüse und frische Kräuter gleichen reichhaltige Füllungen aus."
+      ],
+      "commonMistakes": [
+        "Den Dämpfkorb zu voll machen, sodass die Brötchen zusammenkleben.",
+        "Zu kurze Gehzeit, die zu dichtem Teig führt.",
+        "Während des Dämpfens wiederholt den Deckel öffnen und die gleichmäßige Hitze verlieren."
+      ]
+    }
+  },
+  "mapo-tofu": {
+    "fr": {
+      "overview": "Le mapo tofu repose sur le contraste entre le tofu tendre et une sauce intense, au piquant du piment et à la sensation d’engourdissement citronnée du poivre du Sichuan. La viande hachée est souvent utilisée, mais les versions végétariennes peuvent employer des champignons.",
+      "history": "Le plat est associé à Chengdu, dans le Sichuan, et compte parmi les spécialités de la région les plus connues à l’étranger. De nombreuses versions hors de Chine atténuent à la fois le goût des haricots fermentés et celui du poivre du Sichuan.",
+      "flavor": "Piquant, salé, fermenté et riche en umami, avec le caractère ma-la associant le piquant du piment et l’effet engourdissant du poivre du Sichuan.",
+      "technique": "Manipuler délicatement le tofu et préparer la sauce avant de l’y incorporer. Utiliser le poivre du Sichuan dans la sauce et, de préférence, fraîchement moulu en finition.",
+      "essentials": [
+        "Tofu ferme ou soyeux supportant une cuisson douce.",
+        "Doubanjiang : pâte fermentée de piments et de fèves.",
+        "Poivre du Sichuan pour le caractère ma-la.",
+        "Bouillon, sauce soja, aromates et un peu de fécule pour donner du corps à la sauce."
+      ],
+      "recipe": {
+        "label": "Mapo tofu maison",
+        "yield": "4 portions",
+        "time": "env. 30 min",
+        "ingredients": [
+          "500 g de tofu coupé en dés",
+          "200 g de porc haché ou de champignons finement hachés",
+          "2 c. à soupe de doubanjiang",
+          "1 c. à café de poivre du Sichuan concassé",
+          "2 gousses d’ail",
+          "1 c. à soupe de gingembre finement haché",
+          "3 dl de bouillon de poulet ou de légumes",
+          "1 c. à soupe de sauce soja",
+          "1 c. à café de fécule de maïs mélangée à de l’eau",
+          "oignons nouveaux"
+        ],
+        "steps": [
+          "Bien faire revenir la viande ou les champignons dans une poêle chaude.",
+          "Ajouter le doubanjiang, l’ail, le gingembre et la moitié du poivre du Sichuan, puis faire revenir brièvement jusqu’à ce que les arômes se dégagent.",
+          "Verser le bouillon et la sauce soja, puis déposer délicatement le tofu dans la sauce.",
+          "Laisser mijoter quelques minutes et épaissir doucement avec le mélange de fécule de maïs.",
+          "Terminer avec les oignons nouveaux et le reste du poivre du Sichuan juste avant de servir."
+        ]
+      },
+      "variants": [
+        "Version classique à la viande hachée, souvent de porc ou de bœuf.",
+        "Version végétarienne aux champignons, éventuellement avec des haricots noirs fermentés.",
+        "Versions de restaurant plus douces, avec moins de piment et de poivre du Sichuan."
+      ],
+      "serving": [
+        "Servir avec du riz vapeur pour absorber la sauce intense.",
+        "Un simple légume vert en accompagnement apporte du contraste."
+      ],
+      "commonMistakes": [
+        "Remplacer le doubanjiang uniquement par une sauce pimentée ordinaire.",
+        "Remuer vigoureusement et briser le tofu.",
+        "Cuire trop longtemps le poivre du Sichuan jusqu’à ce que son arôme s’affadisse."
+      ]
+    },
+    "pt": {
+      "overview": "O mapo tofu assenta no contraste entre o tofu macio e um molho intenso com o picante da malagueta e a sensação cítrica e entorpecedora da pimenta-de-sichuan. Utiliza-se frequentemente carne picada, mas as versões vegetarianas podem usar cogumelos.",
+      "history": "O prato está associado a Chengdu, em Sichuan, e é um dos mais conhecidos internacionalmente da região. Muitas versões fora da China atenuam tanto o sabor dos feijões fermentados como o da pimenta-de-sichuan.",
+      "flavor": "Picante, salgado, fermentado e rico em umami, com a combinação ma-la característica do picante da malagueta e do efeito entorpecedor da pimenta-de-sichuan.",
+      "technique": "Manusear o tofu delicadamente e preparar o molho antes de o envolver. Utilizar pimenta-de-sichuan no molho e, de preferência, recém-moída no acabamento.",
+      "essentials": [
+        "Tofu firme ou sedoso que suporte uma cozedura suave.",
+        "Doubanjiang – pasta fermentada de malaguetas e favas.",
+        "Pimenta-de-sichuan para o caráter ma-la.",
+        "Caldo, molho de soja, aromáticos e um pouco de amido para dar corpo ao molho."
+      ],
+      "recipe": {
+        "label": "Mapo tofu caseiro",
+        "yield": "4 porções",
+        "time": "cerca de 30 min",
+        "ingredients": [
+          "500 g de tofu em cubos",
+          "200 g de carne de porco picada ou cogumelos finamente picados",
+          "2 colheres de sopa de doubanjiang",
+          "1 colher de chá de pimenta-de-sichuan esmagada",
+          "2 dentes de alho",
+          "1 colher de sopa de gengibre finamente picado",
+          "3 dl de caldo de galinha ou de legumes",
+          "1 colher de sopa de molho de soja",
+          "1 colher de chá de amido de milho misturado com água",
+          "cebolinha-verde"
+        ],
+        "steps": [
+          "Saltear bem a carne ou os cogumelos numa frigideira quente.",
+          "Juntar doubanjiang, alho, gengibre e metade da pimenta-de-sichuan e saltear brevemente até libertarem o aroma.",
+          "Verter o caldo e o molho de soja e colocar cuidadosamente o tofu no molho.",
+          "Cozinhar em lume brando durante alguns minutos e engrossar suavemente com a mistura de amido de milho.",
+          "Finalizar com cebolinha-verde e a restante pimenta-de-sichuan imediatamente antes de servir."
+        ]
+      },
+      "variants": [
+        "Versão clássica com carne picada, frequentemente de porco ou vaca.",
+        "Vegetariano com cogumelos e, opcionalmente, feijão-preto fermentado.",
+        "Versões de restaurante mais suaves, com menos malagueta e pimenta-de-sichuan."
+      ],
+      "serving": [
+        "Servir com arroz cozido a vapor para absorver o molho intenso.",
+        "Um legume verde simples como acompanhamento proporciona contraste."
+      ],
+      "commonMistakes": [
+        "Substituir o doubanjiang apenas por molho de malagueta comum.",
+        "Mexer vigorosamente e desfazer o tofu.",
+        "Cozinhar a pimenta-de-sichuan demasiado tempo, até perder o aroma."
+      ]
+    },
+    "es": {
+      "overview": "El mapo tofu se basa en el contraste entre el tofu suave y una salsa intensa con el picante del chile y la sensación cítrica y adormecedora de la pimienta de Sichuan. A menudo se utiliza carne picada, pero las versiones vegetarianas pueden llevar setas.",
+      "history": "El plato se asocia con Chengdu, en Sichuan, y es uno de los más conocidos internacionalmente de la región. Muchas versiones fuera de China suavizan tanto el sabor de las habas fermentadas como el de la pimienta de Sichuan.",
+      "flavor": "Picante, salado, fermentado y rico en umami, con la combinación ma-la característica del picante del chile y el efecto adormecedor de la pimienta de Sichuan.",
+      "technique": "Manipular el tofu con cuidado y preparar la salsa antes de incorporarlo. Utilizar pimienta de Sichuan en la salsa y, preferiblemente, recién molida al terminar.",
+      "essentials": [
+        "Tofu firme o sedoso que resista una cocción suave.",
+        "Doubanjiang: pasta fermentada de chiles y habas.",
+        "Pimienta de Sichuan para el carácter ma-la.",
+        "Caldo, salsa de soja, aromáticos y un poco de almidón para dar cuerpo a la salsa."
+      ],
+      "recipe": {
+        "label": "Mapo tofu casero",
+        "yield": "4 raciones",
+        "time": "aprox. 30 min",
+        "ingredients": [
+          "500 g de tofu en dados",
+          "200 g de carne picada de cerdo o setas finamente picadas",
+          "2 cucharadas de doubanjiang",
+          "1 cucharadita de pimienta de Sichuan machacada",
+          "2 dientes de ajo",
+          "1 cucharada de jengibre finamente picado",
+          "3 dl de caldo de pollo o verduras",
+          "1 cucharada de salsa de soja",
+          "1 cucharadita de almidón de maíz mezclado con agua",
+          "cebolletas"
+        ],
+        "steps": [
+          "Saltear bien la carne o las setas en una sartén caliente.",
+          "Añadir doubanjiang, ajo, jengibre y la mitad de la pimienta de Sichuan y saltear brevemente hasta que desprendan su aroma.",
+          "Verter el caldo y la salsa de soja y colocar cuidadosamente el tofu en la salsa.",
+          "Cocer a fuego lento unos minutos y espesar suavemente con la mezcla de almidón de maíz.",
+          "Terminar con cebolletas y el resto de la pimienta de Sichuan justo antes de servir."
+        ]
+      },
+      "variants": [
+        "Versión clásica con carne picada, a menudo de cerdo o vacuno.",
+        "Vegetariano con setas y, opcionalmente, judías negras fermentadas.",
+        "Versiones de restaurante más suaves, con menos chile y pimienta de Sichuan."
+      ],
+      "serving": [
+        "Servir con arroz al vapor para absorber la salsa intensa.",
+        "Una verdura verde sencilla como acompañamiento aporta contraste."
+      ],
+      "commonMistakes": [
+        "Sustituir el doubanjiang únicamente por una salsa de chile común.",
+        "Remover enérgicamente y romper el tofu.",
+        "Cocinar demasiado tiempo la pimienta de Sichuan hasta que pierda su aroma."
+      ]
+    },
+    "de": {
+      "overview": "Mapo Tofu lebt vom Kontrast zwischen weichem Tofu und einer intensiven Sauce mit Chilischärfe und dem zitrusartigen, betäubenden Gefühl von Sichuanpfeffer. Häufig wird Hackfleisch verwendet, vegetarische Varianten können jedoch Pilze enthalten.",
+      "history": "Das Gericht wird mit Chengdu in Sichuan verbunden und zählt international zu den bekanntesten Gerichten der Region. Viele Varianten außerhalb Chinas mildern sowohl den Geschmack fermentierter Bohnen als auch den Sichuanpfeffer ab.",
+      "flavor": "Scharf, salzig, fermentiert und umamireich, mit der charakteristischen Ma-La-Kombination aus Chilischärfe und betäubendem Sichuanpfeffer.",
+      "technique": "Tofu vorsichtig behandeln und die Sauce zubereiten, bevor er untergehoben wird. Sichuanpfeffer in der Sauce und möglichst frisch gemahlen zum Abschluss verwenden.",
+      "essentials": [
+        "Fester oder seidiger Tofu, der sanftes Köcheln verträgt.",
+        "Doubanjiang – fermentierte Chili-Bohnen-Paste.",
+        "Sichuanpfeffer für den Ma-La-Charakter.",
+        "Brühe, Sojasauce, Aromazutaten und etwas Stärke für die Bindung der Sauce."
+      ],
+      "recipe": {
+        "label": "Mapo Tofu für die heimische Küche",
+        "yield": "4 Portionen",
+        "time": "ca. 30 Min.",
+        "ingredients": [
+          "500 g Tofu, gewürfelt",
+          "200 g Schweinehackfleisch oder fein gehackte Pilze",
+          "2 EL Doubanjiang",
+          "1 TL zerstoßener Sichuanpfeffer",
+          "2 Knoblauchzehen",
+          "1 EL fein gehackter Ingwer",
+          "3 dl Hühner- oder Gemüsebrühe",
+          "1 EL Sojasauce",
+          "1 TL mit Wasser verrührte Maisstärke",
+          "Frühlingszwiebeln"
+        ],
+        "steps": [
+          "Fleisch oder Pilze in einer heißen Pfanne kräftig anbraten.",
+          "Doubanjiang, Knoblauch, Ingwer und die Hälfte des Sichuanpfeffers zugeben und kurz anbraten, bis es duftet.",
+          "Brühe und Sojasauce angießen und den Tofu vorsichtig in die Sauce legen.",
+          "Einige Minuten köcheln lassen und vorsichtig mit der Maisstärkemischung binden.",
+          "Unmittelbar vor dem Servieren mit Frühlingszwiebeln und dem restlichen Sichuanpfeffer abschließen."
+        ]
+      },
+      "variants": [
+        "Klassische Variante mit Hackfleisch, häufig Schwein oder Rind.",
+        "Vegetarisch mit Pilzen und optional fermentierten schwarzen Bohnen.",
+        "Mildere Restaurantvarianten mit weniger Chili und Sichuanpfeffer."
+      ],
+      "serving": [
+        "Mit gedämpftem Reis servieren, der die intensive Sauce aufnimmt.",
+        "Ein einfaches grünes Gemüse als Beilage sorgt für Kontrast."
+      ],
+      "commonMistakes": [
+        "Doubanjiang ausschließlich durch gewöhnliche Chilisauce ersetzen.",
+        "Kräftig umrühren und den Tofu zerbrechen.",
+        "Sichuanpfeffer zu lange garen, bis sein Aroma nachlässt."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
