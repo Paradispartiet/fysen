@@ -109,3 +109,72 @@
 .priceFilters { min-width: 0; border: 0; border-bottom: 1px solid var(--map-border); margin: 8px 0 12px; padding: 0 0 8px; }
 .priceFilters legend { font-weight: 650; font-size: .9rem; margin-bottom: 6px; }
 .priceFilters p { font-size: .75rem; color: var(--map-muted); margin: 0; }
+
+/* Kart 2.0: quiet chrome, generous map, full-size touch targets. */
+.workspace {
+  --map-border: #303730;
+  --map-muted: #b0b8ae;
+  --map-accent: #c1e0a7;
+}
+.shell { padding-top: 4px; }
+.heading { margin-bottom: 4px; gap: 4px 16px; }
+.heading h1 { font-weight: 600; font-size: clamp(17px, 1.7vw, 21px); }
+.heading .search { gap: 4px; }
+.search input { border-radius: 22px; padding-inline: 14px; background: #101210; }
+.mapMenus { gap: 2px 8px; padding-bottom: 4px; }
+.shortcuts, .quickActions { gap: 3px; }
+.shortcuts a, .shortcuts button, .quickActions .more {
+  min-height: 44px;
+  padding-inline: 10px;
+  font-size: .81rem;
+  border-color: transparent;
+  background: transparent;
+  border-radius: 22px;
+}
+.shortcuts a[aria-current="page"], .shortcuts button[aria-pressed="true"],
+.quickActions .more[aria-pressed="true"], .quickActions .more[aria-expanded="true"] {
+  background: #263726;
+  border-color: #57724b;
+  color: #d5edbf;
+}
+.quickActions .more[aria-controls="fysen-map-explore"] {
+  border-color: #465345;
+  background: #1b231b;
+}
+.quickActions .more[aria-expanded="true"] { background: #263726; }
+.layout[data-mode="map"] { gap: 0; }
+.layout[data-mode="map"] .map {
+  height: clamp(350px, 81dvh, 1200px);
+  border-color: #272e27;
+  border-radius: 6px;
+}
+.layout[data-mode="map"] .explore, .layout[data-mode="map"] .selected {
+  background: #111411;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 6px 24px #0006;
+}
+.layout[data-mode="map"] .explore { width: min(350px, calc(100% - 20px)); }
+.shell[data-immersive="true"] { padding-top: 0; }
+.shell[data-immersive="true"] .layout[data-mode="map"] .map {
+  height: 100%; border: 0; border-radius: 0;
+}
+@media (min-width: 721px) {
+  .mapMenus { flex-wrap: nowrap; }
+  .shortcuts { flex: 1 1 auto; }
+  .quickActions { flex: 0 1 auto; }
+}
+@media (max-width: 720px) {
+  .heading .search { flex-wrap: wrap; }
+  .heading .search input { flex: 1 1 120px; width: auto; }
+  .heading .search button { flex: 0 0 auto; }
+  .mapMenus { flex-direction: column; align-items: stretch; }
+  .quickActions { order: -1; }
+  .shortcuts, .quickActions { width: 100%; }
+  .layout[data-mode="map"] .map { height: clamp(350px, 76dvh, 1000px); }
+  .layout[data-mode="map"] .explore, .layout[data-mode="map"] .selected {
+    width: auto; left: 6px; right: 6px;
+    max-height: min(48dvh, 500px);
+  }
+  .shell[data-immersive="true"] .layout[data-mode="map"] .map { height: 100%; }
+}
