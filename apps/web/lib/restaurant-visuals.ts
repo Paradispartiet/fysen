@@ -304,6 +304,23 @@ const theatercafeen = {
   licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
 } as const;
 
+const asylet = {
+  logo: null, exterior: "/restaurants/asylet/exterior.jpg",
+  exteriorOriginal: "/restaurants/asylet/exterior-original.jpg",
+  exteriorLabel: "Uteservering", interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Asylet_(Gr%C3%B8nland).JPG",
+  photoCredit: "Ole Anders Flatmo", photoDate: "2013-09-22",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en",
+} as const;
+const dovrehallen = {
+  logo: null, exterior: "/restaurants/dovrehallen/exterior.jpg",
+  exteriorOriginal: "/restaurants/dovrehallen/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Storgata_22_Oslo_med_Dovrehallen_og_Dovrestua.jpg",
+  photoCredit: "Helge Høifødt", photoDate: "2022-01-27",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -314,6 +331,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (["kafe asylet", "kafé asylet", "asylet"].includes(name) && /^grønland 28(?: |$)/u.test(address)) return asylet;
+  if (name === "dovrehallen" && /^storgata 22(?: |$)/u.test(address)) return dovrehallen;
   if (["theatercaféen", "theatercafeen"].includes(name) && /^stortingsgata 24(?: |$)/u.test(address)) return theatercafeen;
   if (["engebret café", "engebret cafe"].includes(name) && /^bankplassen 1(?: ?b)?(?: |$)/u.test(address)) return engebret;
   if (["mamma pizza", "mamma pizza osteria italiana"].includes(name) && /^dronningens gate 22(?: |$)/u.test(address)) return mammaItaliana;
