@@ -32,7 +32,15 @@ test("daylight map uses Liberty and preserves provider cartography, attribution 
   ]};
   const original = JSON.stringify(style);
   const mapped = fysenBaseStyle(style);
-  assert.deepEqual(mapped.layers, style.layers.slice(0,-1));
+  assert.deepEqual(mapped.layers.map(l=>l.id), style.layers.slice(0,-1).map(l=>l.id));
+  const byId = id => mapped.layers.find(l=>l.id===id);
+  assert.equal(byId("background").paint["background-color"],FYSEN_MAP_COLORS.background);
+  assert.equal(byId("water").paint["fill-color"],FYSEN_MAP_COLORS.water);
+  assert.equal(byId("road_minor").paint["line-color"],FYSEN_MAP_COLORS.street);
+  assert.equal(byId("building").minzoom,16);
+  assert.deepEqual(byId("landcover_sand"),style.layers[3]);
+  assert.equal(byId("landcover_wetland").paint["fill-pattern"],undefined);
+  assert.equal(byId("road_trunk_primary").paint["line-color"],FYSEN_MAP_COLORS.mainRoad);
   assert.equal(mapped.sources.base.attribution,"OSM");
   assert.equal(mapped.glyphs,style.glyphs);
   assert.equal(mapped.sprite,style.sprite);
@@ -40,7 +48,7 @@ test("daylight map uses Liberty and preserves provider cartography, attribution 
   assert.throws(() => fysenBaseStyle({version:7}), TypeError);
 });
 
-test("only known Liberty grass, park and woodland layers receive stronger natural greens", () => {
+test("Liberty grass, park and woodland retain distinct natural greens", () => {
   const filter = ["==",["get","class"],"grass"];
   const style = {version:8,sources:{base:{type:"vector"}},layers:[
     {id:"park",type:"fill","source-layer":"park",paint:{"fill-color":"#ddd"}},
@@ -55,6 +63,32 @@ test("only known Liberty grass, park and woodland layers receive stronger natura
   assert.equal(mapped.layers[2].paint["fill-color"],FYSEN_MAP_COLORS.forest);
   assert.deepEqual(mapped.layers[1].filter,filter);
   assert.equal(mapped.layers[1].paint["fill-opacity"],0.8);
-  assert.deepEqual(mapped.layers.slice(3),style.layers.slice(3));
+  assert.deepEqual(mapped.layers[3],style.layers[3]);
+  assert.equal(mapped.layers[4].paint["line-color"],FYSEN_MAP_COLORS.street);
   assert.equal(style.layers[1].paint["fill-opacity"],0.3);
+});
+
+
+test("quiet daylight cartography removes technical decoration and reveals detail only on zoom", () => {
+  const line = (id,source="transportation") => ({id,type:"line","source-layer":source,paint:{"line-width":3}});
+  const label = id => ({id,type:"symbol","source-layer":"transportation_name",minzoom:12,layout:{"text-field":["get","name"]}});
+  const style = {version:8,sources:{},layers:[
+    line("tunnel_minor"),line("road_major_rail_hatching"),line("road_minor"),line("road_minor_casing"),
+    line("road_service_track"),line("bridge_trunk_primary"),line("road_major_rail"),
+    label("highway-shield-non-us"),label("highway-name-major"),label("highway-name-minor"),
+    {id:"building",type:"fill",minzoom:13,maxzoom:14},{id:"building-3d",type:"fill-extrusion"},
+    {id:"park_outline",type:"line","source-layer":"park"}
+  ]};
+  const mapped = fysenBaseStyle(style);
+  const byId = id=>mapped.layers.find(l=>l.id===id);
+  for (const id of ["tunnel_minor","road_major_rail_hatching","highway-shield-non-us","building-3d","park_outline"]) assert.equal(byId(id),undefined);
+  assert.equal(byId("road_minor").paint["line-color"],FYSEN_MAP_COLORS.street);
+  assert.equal(byId("road_minor_casing").paint["line-color"],FYSEN_MAP_COLORS.casing);
+  assert.equal(byId("bridge_trunk_primary").paint["line-width"],3);
+  assert.equal(byId("road_service_track").minzoom,15);
+  assert.equal(byId("road_major_rail").minzoom,15);
+  assert.equal(byId("highway-name-major").minzoom,13.8);
+  assert.equal(byId("highway-name-minor").minzoom,16);
+  assert.equal(byId("building").minzoom,16);
+  assert.equal(byId("building").maxzoom,undefined);
 });
