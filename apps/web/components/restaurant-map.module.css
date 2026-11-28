@@ -205,3 +205,6 @@
 @media (max-width: 720px) {
   .layout[data-mode="map"] .selected { width: auto; max-height: min(58dvh, 540px); }
 }
+
+/* Original white Delicatessen wordmark needs a dark surface. */
+.selected .restaurantLogo[src$="/restaurants/delicatessen/logo.svg"] { background: #242424; }
