@@ -1,3 +1,4 @@
+import { draftInternationalResults } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 
 // Draft localized UI strings; original menu evidence is not translated here.
@@ -338,6 +339,7 @@ export const resultMessages = {
     "menuMatches": "View menu matches",
     "searchDish": "Search for the dish"
   }
+  ,...draftInternationalResults
 } as const;
 export type ResultMessageKey = keyof typeof resultMessages.nb;
 export function resultText(locale: PreviewLocale, key: ResultMessageKey, values: Record<string, string | number> = {}): string {
