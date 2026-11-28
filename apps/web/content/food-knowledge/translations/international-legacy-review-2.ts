@@ -1784,5 +1784,421 @@ export const draftInternationalLegacyArticles2 = {
         "Ein zu dicker Rand, der schwer und brotartig wird."
       ]
     }
+  },
+  "birria": {
+    "fr": {
+      "overview": "La birria repose sur une cuisson lente et une sauce ou un bouillon à base de piments séchés, d’épices et de la gélatine de la viande. La quesabirria moderne, populaire à l’étranger, est une manière de la servir, non sa définition entière.",
+      "history": "La birria est particulièrement associée au Jalisco et traditionnellement préparée avec de la chèvre, bien que le bœuf et d’autres viandes soient courants. Elle se sert lors de fêtes, dans les restaurants spécialisés et les stands de rue.",
+      "flavor": "Saveur profonde et chaleureuse dominée par les piments, avec de l’acidité, des notes de fruits secs et l’umami de la viande mijotée et du bouillon.",
+      "technique": "Griller et faire tremper les piments secs avant de les mixer en marinade. Cuire lentement la viande jusqu’à ce qu’elle s’effiloche, puis dégraisser et ajuster séparément le bouillon pour qu’il soit intense sans lourdeur.",
+      "essentials": [
+        "Viande adaptée à la cuisson longue, comme l’épaule, le paleron ou la chèvre.",
+        "Piments mexicains séchés comme le guajillo et l’ancho.",
+        "Épices, vinaigre et aromates dans la marinade.",
+        "Consomé ou bouillon de cuisson servi avec la viande."
+      ],
+      "recipe": {
+        "label": "Ragoût de bœuf inspiré de la birria",
+        "yield": "6 portions",
+        "time": "env. 4 heures",
+        "ingredients": [
+          "1,5 kg de paleron ou d’épaule de bœuf",
+          "4 piments guajillo",
+          "2 piments ancho",
+          "3 gousses d’ail",
+          "1 oignon",
+          "2 c. à soupe de vinaigre",
+          "1 c. à café de cumin",
+          "1/2 c. à café de cannelle",
+          "1 c. à café d’origan",
+          "1 l de bouillon de bœuf",
+          "citron vert, oignon et coriandre"
+        ],
+        "steps": [
+          "Griller brièvement les piments secs, retirer les graines et faire tremper dans l’eau chaude.",
+          "Mixer piments, ail, oignon, vinaigre et épices en une marinade lisse.",
+          "Faire dorer la viande, couvrir de marinade et de bouillon et braiser très doucement jusqu’à ce qu’elle se défasse.",
+          "Retirer la viande, filtrer ou ajuster le bouillon et retirer l’excès de graisse selon le goût.",
+          "Effilocher la viande et servir dans le bouillon ou des tortillas chaudes avec oignon, coriandre et citron vert."
+        ]
+      },
+      "variants": [
+        "Versions traditionnelles à la chèvre.",
+        "Birria de bœuf, très courante aujourd’hui.",
+        "Tacos quesabirria au fromage, frits dans la graisse du bouillon.",
+        "Birria servie en soupe ou ragoût avec consomé."
+      ],
+      "serving": [
+        "Citron vert, oignon haché et coriandre apportent de la fraîcheur.",
+        "Le consomé peut être servi dans une tasse à part pour y tremper les tacos."
+      ],
+      "commonMistakes": [
+        "Cuisson trop courte, donnant une viande dure.",
+        "Sauce amère à cause de piments secs brûlés.",
+        "Trop de graisse dans le consomé sans équilibre suffisant d’acidité et d’épices."
+      ]
+    },
+    "pt": {
+      "overview": "A birria assenta na cozedura lenta e num molho ou caldo de malaguetas secas, especiarias e gelatina da própria carne. A quesabirria moderna, popular internacionalmente, é uma forma de servir, não a definição completa.",
+      "history": "A birria está especialmente associada a Jalisco e é tradicionalmente preparada com carne de cabra, embora a carne de vaca e outras carnes sejam comuns. É servida em festas, restaurantes especializados e bancas de rua.",
+      "flavor": "Sabor profundo e quente, dominado por malaguetas, com acidez, notas de frutos secos das malaguetas e umami da carne cozinhada lentamente e do caldo.",
+      "technique": "Tostar e demolhar as malaguetas secas antes de triturar para a marinada. Cozinhar lentamente a carne até se desfiar e depois retirar a gordura e ajustar o caldo separadamente para ficar intenso sem ser pesado.",
+      "essentials": [
+        "Carne adequada a cozedura prolongada, como pá de vaca ou carne de cabra.",
+        "Malaguetas mexicanas secas como guajillo e ancho.",
+        "Especiarias, vinagre e aromáticos na marinada.",
+        "Consomé ou caldo de cozedura servido com a carne."
+      ],
+      "recipe": {
+        "label": "Guisado de vaca inspirado na birria",
+        "yield": "6 porções",
+        "time": "cerca de 4 horas",
+        "ingredients": [
+          "1,5 kg de pá ou acém de vaca",
+          "4 malaguetas guajillo",
+          "2 malaguetas ancho",
+          "3 dentes de alho",
+          "1 cebola",
+          "2 colheres de sopa de vinagre",
+          "1 colher de chá de cominhos",
+          "1/2 colher de chá de canela",
+          "1 colher de chá de orégãos",
+          "1 l de caldo de carne",
+          "lima, cebola e coentros"
+        ],
+        "steps": [
+          "Tostar brevemente as malaguetas secas, retirar as sementes e demolhar em água quente.",
+          "Triturar malaguetas, alho, cebola, vinagre e especiarias até obter uma marinada lisa.",
+          "Alourar a carne, cobrir com marinada e caldo e estufar muito suavemente até se desfazer.",
+          "Retirar a carne, coar ou ajustar o caldo e retirar o excesso de gordura a gosto.",
+          "Desfiar a carne e servir no caldo ou em tortilhas quentes com cebola, coentros e lima."
+        ]
+      },
+      "variants": [
+        "Versões tradicionais de carne de cabra.",
+        "Birria de vaca, muito comum nas versões modernas.",
+        "Tacos quesabirria com queijo, fritos na gordura do caldo.",
+        "Birria servida como sopa ou guisado com consomé."
+      ],
+      "serving": [
+        "Lima, cebola picada e coentros dão frescura.",
+        "O consomé pode ser servido numa taça separada para mergulhar os tacos."
+      ],
+      "commonMistakes": [
+        "Tempo de cozedura insuficiente, deixando a carne dura.",
+        "Molho amargo por queimar demasiado as malaguetas secas.",
+        "Demasiada gordura no consomé sem equilíbrio suficiente de acidez e especiarias."
+      ]
+    },
+    "es": {
+      "overview": "La birria se basa en la cocción lenta y una salsa o caldo de chiles secos, especias y gelatina de la propia carne. La quesabirria moderna, popular internacionalmente, es una forma de servirla, no su definición completa.",
+      "history": "La birria se asocia especialmente con Jalisco y tradicionalmente suele elaborarse con chivo, aunque la carne de vacuno y otras carnes están muy extendidas. Se sirve en celebraciones, restaurantes especializados y puestos callejeros.",
+      "flavor": "Sabor profundo y cálido dominado por los chiles, con acidez, notas de fruta seca de los chiles y abundante umami de la carne cocida lentamente y del caldo.",
+      "technique": "Tostar y remojar los chiles secos antes de triturarlos para el adobo. Cocinar la carne lentamente hasta que se deshaga; desgrasar y ajustar el caldo por separado para que sea intenso sin resultar pesado.",
+      "essentials": [
+        "Carne adecuada para cocción prolongada, como espaldilla, aguja o chivo.",
+        "Chiles mexicanos secos como guajillo y ancho.",
+        "Especias, vinagre y aromáticos en el adobo.",
+        "Consomé o caldo de cocción servido con la carne."
+      ],
+      "recipe": {
+        "label": "Guiso de res inspirado en la birria",
+        "yield": "6 raciones",
+        "time": "aprox. 4 horas",
+        "ingredients": [
+          "1,5 kg de aguja o espaldilla de res",
+          "4 chiles guajillo",
+          "2 chiles ancho",
+          "3 dientes de ajo",
+          "1 cebolla",
+          "2 cucharadas de vinagre",
+          "1 cucharadita de comino",
+          "1/2 cucharadita de canela",
+          "1 cucharadita de orégano",
+          "1 l de caldo de res",
+          "lima, cebolla y cilantro"
+        ],
+        "steps": [
+          "Tostar brevemente los chiles secos, retirar las semillas y remojarlos en agua caliente.",
+          "Triturar chiles, ajo, cebolla, vinagre y especias hasta obtener un adobo homogéneo.",
+          "Dorar la carne, cubrirla con el adobo y caldo y guisar a fuego muy bajo hasta que se deshaga.",
+          "Retirar la carne, colar o ajustar el caldo y retirar el exceso de grasa al gusto.",
+          "Deshebrar la carne y servir en el caldo o en tortillas calientes con cebolla, cilantro y lima."
+        ]
+      },
+      "variants": [
+        "Versiones tradicionales de chivo.",
+        "Birria de res, muy común en las versiones modernas.",
+        "Tacos de quesabirria con queso, fritos en grasa del caldo.",
+        "Birria servida como sopa o guiso con consomé."
+      ],
+      "serving": [
+        "Lima, cebolla picada y cilantro aportan frescura.",
+        "El consomé puede servirse en una taza aparte para mojar los tacos."
+      ],
+      "commonMistakes": [
+        "Tiempo de cocción insuficiente, que deja la carne dura.",
+        "Salsa amarga por quemar demasiado los chiles secos.",
+        "Demasiada grasa en el consomé sin suficiente equilibrio de acidez y especias."
+      ]
+    },
+    "de": {
+      "overview": "Birria lebt vom langsamen Garen und einer Sauce oder Brühe aus getrockneten Chilis, Gewürzen und der Gelatine des Fleisches. Die international beliebte moderne Quesabirria ist eine Servierform, nicht die gesamte Definition.",
+      "history": "Birria wird besonders mit Jalisco verbunden und traditionell oft mit Ziegenfleisch zubereitet, obwohl Rind und andere Fleischsorten verbreitet sind. Sie wird bei Festen, in spezialisierten Restaurants und an Streetfood-Ständen serviert.",
+      "flavor": "Tief, wärmend und von Chilis geprägt, mit Säure, Trockenfruchtnoten der Chilis und reichlich Umami aus langsam gegartem Fleisch und Brühe.",
+      "technique": "Getrocknete Chilis rösten und einweichen, bevor sie zur Marinade püriert werden. Fleisch langsam garen, bis es zerfällt; Brühe separat entfetten und abschmecken, damit sie intensiv bleibt, ohne schwer zu wirken.",
+      "essentials": [
+        "Fleisch zum langen Garen, etwa Schulter, Rindernacken oder Ziege.",
+        "Getrocknete mexikanische Chilis wie Guajillo und Ancho.",
+        "Gewürze, Essig und Aromazutaten in der Marinade.",
+        "Consomé oder Garbrühe zum Fleisch."
+      ],
+      "recipe": {
+        "label": "Birria-inspirierter Rindereintopf",
+        "yield": "6 Portionen",
+        "time": "ca. 4 Stunden",
+        "ingredients": [
+          "1,5 kg Rindernacken oder -schulter",
+          "4 Guajillo-Chilis",
+          "2 Ancho-Chilis",
+          "3 Knoblauchzehen",
+          "1 Zwiebel",
+          "2 EL Essig",
+          "1 TL Kreuzkümmel",
+          "1/2 TL Zimt",
+          "1 TL Oregano",
+          "1 l Rinderbrühe",
+          "Limette, Zwiebel und Koriander"
+        ],
+        "steps": [
+          "Getrocknete Chilis kurz rösten, entkernen und in heißem Wasser einweichen.",
+          "Chilis, Knoblauch, Zwiebel, Essig und Gewürze zu einer glatten Marinade pürieren.",
+          "Fleisch anbräunen, mit Marinade und Brühe bedecken und sehr sanft schmoren, bis es zerfällt.",
+          "Fleisch herausnehmen, Brühe abseihen oder abschmecken und überschüssiges Fett nach Geschmack entfernen.",
+          "Fleisch zerpflücken und in der Brühe oder warmen Tortillas mit Zwiebel, Koriander und Limette servieren."
+        ]
+      },
+      "variants": [
+        "Traditionelle Varianten mit Ziegenfleisch.",
+        "Rindfleisch-Birria, heute sehr verbreitet.",
+        "Quesabirria-Tacos mit Käse, im Fett der Brühe gebraten.",
+        "Birria als Suppe oder Eintopf mit Consomé."
+      ],
+      "serving": [
+        "Limette, gehackte Zwiebel und Koriander sorgen für Frische.",
+        "Consomé kann separat in einer Tasse zum Eintunken der Tacos serviert werden."
+      ],
+      "commonMistakes": [
+        "Zu kurze Garzeit, wodurch das Fleisch zäh bleibt.",
+        "Bittere Chilisauce durch stark verbrannte getrocknete Chilis.",
+        "Zu viel Fett im Consomé ohne ausreichenden Ausgleich durch Säure und Gewürze."
+      ]
+    }
+  },
+  "cochinita-pibil": {
+    "fr": {
+      "overview": "La cochinita pibil doit sa couleur rouge au roucou de l’achiote et sa fraîcheur aux agrumes acidulés. La viande cuit lentement en milieu humide jusqu’à pouvoir être effilochée, avec des oignons rouges marinés et du piment fort pour le contraste.",
+      "history": "Le plat est étroitement associé au Yucatán et aux techniques pibil, dans lesquelles les aliments enveloppés cuisent dans un four de terre. Les versions modernes utilisent souvent un four classique tout en conservant l’achiote, les agrumes et la cuisson lente.",
+      "flavor": "L’achiote terreux et poivré, les agrumes, l’ail et les épices chaudes entourent le porc riche, équilibré par l’oignon rouge très acidulé.",
+      "technique": "Laisser la marinade pénétrer et cuire la viande bien enveloppée ou couverte pour qu’elle braise dans son propre jus. Une brève chaleur intense en fin de cuisson peut dorer les bords.",
+      "essentials": [
+        "Épaule ou échine de porc avec assez de graisse et de tissu conjonctif.",
+        "Pâte d’achiote ou recado rojo à base de roucou.",
+        "Agrumes acidulés et ail.",
+        "Oignon rouge mariné et piment fort en garniture fraîche."
+      ],
+      "recipe": {
+        "label": "Cochinita pibil au four",
+        "yield": "6 portions",
+        "time": "env. 4 heures + marinade",
+        "ingredients": [
+          "1,5 kg d’épaule de porc",
+          "100 g de pâte d’achiote",
+          "1,5 dl de jus d’orange",
+          "0,75 dl de jus de citron vert",
+          "4 gousses d’ail",
+          "1 c. à café d’origan",
+          "1/2 c. à café de cumin",
+          "2 oignons rouges",
+          "1 dl de vinaigre",
+          "tortillas de maïs",
+          "habanero selon le goût"
+        ],
+        "steps": [
+          "Mélanger achiote, agrumes, ail et épices et bien frotter le porc avec la marinade.",
+          "Laisser mariner au moins quatre heures, idéalement toute la nuit.",
+          "Placer la viande dans une cocotte bien couverte ou l’envelopper de papier cuisson et d’aluminium et cuire lentement jusqu’à ce qu’elle s’effiloche facilement.",
+          "Émincer finement l’oignon rouge et le faire mariner rapidement dans le vinaigre, le citron vert, le sel et éventuellement le habanero.",
+          "Effilocher la viande dans son jus de cuisson et servir dans des tortillas de maïs chaudes avec l’oignon mariné."
+        ]
+      },
+      "variants": [
+        "Cuisson pibil traditionnelle dans un four de terre.",
+        "Version maison en cocotte bien couverte ou au four.",
+        "Tacos, tortas et assiettes utilisant la même base de viande."
+      ],
+      "serving": [
+        "L’oignon rouge mariné n’est pas décoratif : son acidité équilibre la richesse de la viande.",
+        "Les tortillas de maïs et la salsa piquante sont des accompagnements naturels."
+      ],
+      "commonMistakes": [
+        "Viande trop maigre qui sèche pendant la cuisson longue.",
+        "Acidité insuffisante de la marinade, donnant un goût lourd et terreux.",
+        "Jeter le jus de cuisson plutôt que de le réincorporer à la viande."
+      ]
+    },
+    "pt": {
+      "overview": "A cochinita pibil recebe a cor vermelha do urucum presente no achiote e a frescura dos citrinos ácidos. A carne cozinha lentamente em ambiente húmido até se poder desfiar, com cebola roxa em conserva e malagueta picante a proporcionar contraste.",
+      "history": "O prato está intimamente associado ao Iucatão e às técnicas pibil, nas quais os alimentos embrulhados cozinham num forno de terra. As versões modernas usam frequentemente um forno convencional, mantendo o achiote, os citrinos e a cozedura lenta.",
+      "flavor": "Achiote terroso e apimentado, citrinos, alho e especiarias quentes envolvem a carne de porco rica, equilibrada pela cebola roxa muito ácida.",
+      "technique": "Deixar a marinada penetrar e cozinhar a carne bem embrulhada ou tapada para estufar nos próprios sucos. Calor intenso durante pouco tempo no final pode alourar as extremidades.",
+      "essentials": [
+        "Pá ou cachaço de porco com gordura e tecido conjuntivo suficientes.",
+        "Pasta de achiote ou recado rojo à base de urucum.",
+        "Citrinos ácidos e alho.",
+        "Cebola roxa em conserva e malagueta picante como coberturas frescas."
+      ],
+      "recipe": {
+        "label": "Cochinita pibil no forno",
+        "yield": "6 porções",
+        "time": "cerca de 4 horas + marinada",
+        "ingredients": [
+          "1,5 kg de pá de porco",
+          "100 g de pasta de achiote",
+          "1,5 dl de sumo de laranja",
+          "0,75 dl de sumo de lima",
+          "4 dentes de alho",
+          "1 colher de chá de orégãos",
+          "1/2 colher de chá de cominhos",
+          "2 cebolas roxas",
+          "1 dl de vinagre",
+          "tortilhas de milho",
+          "habanero a gosto"
+        ],
+        "steps": [
+          "Misturar achiote, citrinos, alho e especiarias e esfregar bem a marinada na carne de porco.",
+          "Marinar durante pelo menos quatro horas, de preferência durante a noite.",
+          "Colocar a carne num tacho bem tapado ou embrulhá-la em papel vegetal e folha de alumínio e cozinhar lentamente até se desfiar facilmente.",
+          "Cortar a cebola roxa em fatias finas e marinar rapidamente em vinagre, lima, sal e habanero opcional.",
+          "Desfiar a carne nos sucos da cozedura e servir em tortilhas de milho quentes com cebola em conserva."
+        ]
+      },
+      "variants": [
+        "Cozedura pibil tradicional em forno de terra.",
+        "Versão caseira em tacho bem tapado ou forno.",
+        "Tacos, tortas e versões no prato com a mesma base de carne."
+      ],
+      "serving": [
+        "A cebola roxa em conserva é mais do que decoração: a acidez equilibra a riqueza da carne.",
+        "Tortilhas de milho e salsa picante são acompanhamentos naturais."
+      ],
+      "commonMistakes": [
+        "Carne demasiado magra, que seca durante a cozedura prolongada.",
+        "Acidez insuficiente na marinada, resultando num sabor pesado e terroso.",
+        "Descartar os sucos da cozedura em vez de os envolver novamente na carne."
+      ]
+    },
+    "es": {
+      "overview": "La cochinita pibil obtiene su color rojo del achiote y su frescura de los cítricos ácidos. La carne se cocina lentamente en condiciones húmedas hasta poder deshebrarla, con cebolla morada encurtida y chile picante como contraste.",
+      "history": "El plato está estrechamente asociado con Yucatán y las técnicas pibil, en las que los alimentos envueltos se cocinan en un horno de tierra. Las versiones modernas suelen usar un horno convencional conservando el achiote, los cítricos y la cocción lenta.",
+      "flavor": "El achiote terroso y apimentado, los cítricos, el ajo y las especias cálidas envuelven la carne de cerdo, equilibrada por la cebolla morada muy ácida.",
+      "technique": "Dejar que penetre el adobo y cocinar la carne bien envuelta o tapada para que se guise en sus propios jugos. Un breve golpe de calor fuerte al final puede dorar los bordes.",
+      "essentials": [
+        "Espaldilla o cuello de cerdo con suficiente grasa y tejido conjuntivo.",
+        "Pasta de achiote o recado rojo a base de achiote.",
+        "Cítricos ácidos y ajo.",
+        "Cebolla morada encurtida y chile picante como guarniciones frescas."
+      ],
+      "recipe": {
+        "label": "Cochinita pibil al horno",
+        "yield": "6 raciones",
+        "time": "aprox. 4 horas + marinado",
+        "ingredients": [
+          "1,5 kg de espaldilla de cerdo",
+          "100 g de pasta de achiote",
+          "1,5 dl de zumo de naranja",
+          "0,75 dl de zumo de lima",
+          "4 dientes de ajo",
+          "1 cucharadita de orégano",
+          "1/2 cucharadita de comino",
+          "2 cebollas moradas",
+          "1 dl de vinagre",
+          "tortillas de maíz",
+          "habanero al gusto"
+        ],
+        "steps": [
+          "Mezclar achiote, cítricos, ajo y especias y frotar bien el adobo sobre el cerdo.",
+          "Marinar durante al menos cuatro horas, preferiblemente toda la noche.",
+          "Colocar la carne en una olla bien tapada o envolverla en papel de horno y aluminio y cocinar lentamente hasta que se deshebre fácilmente.",
+          "Cortar la cebolla morada en láminas finas y encurtir rápidamente con vinagre, lima, sal y habanero opcional.",
+          "Deshebrar la carne en sus jugos de cocción y servir en tortillas de maíz calientes con cebolla encurtida."
+        ]
+      },
+      "variants": [
+        "Cocción pibil tradicional en horno de tierra.",
+        "Versión casera en olla bien tapada o en horno.",
+        "Tacos, tortas y platos con la misma base de carne."
+      ],
+      "serving": [
+        "La cebolla morada encurtida es más que decoración: su acidez equilibra la riqueza de la carne.",
+        "Las tortillas de maíz y la salsa picante son acompañamientos naturales."
+      ],
+      "commonMistakes": [
+        "Carne demasiado magra que se reseca durante la cocción larga.",
+        "Acidez insuficiente en el adobo, que produce un sabor pesado y terroso.",
+        "Desechar los jugos de cocción en vez de reincorporarlos a la carne."
+      ]
+    },
+    "de": {
+      "overview": "Cochinita Pibil erhält die rote Farbe vom Annatto im Achiote und ihre Frische von säuerlichen Zitrusfrüchten. Das Fleisch wird langsam unter feuchten Bedingungen gegart, bis es sich zerpflücken lässt; eingelegte rote Zwiebeln und scharfe Chilis sorgen für Kontrast.",
+      "history": "Das Gericht ist eng mit Yucatán und der Pibil-Technik verbunden, bei der eingewickelte Speisen in einem Erdofen garen. Moderne Varianten nutzen häufig einen gewöhnlichen Ofen, behalten aber Achiote, Zitrusfrüchte und langsames Garen bei.",
+      "flavor": "Erdiges, pfeffriges Achiote, Zitrusfrüchte, Knoblauch und wärmende Gewürze umgeben reichhaltiges Schweinefleisch, ausgeglichen durch sehr säuerliche rote Zwiebeln.",
+      "technique": "Marinade einziehen lassen und das Fleisch fest eingewickelt oder zugedeckt im eigenen Saft schmoren. Kurze starke Hitze am Ende kann die Ränder bräunen.",
+      "essentials": [
+        "Schweineschulter oder -nacken mit genügend Fett und Bindegewebe.",
+        "Achiote-Paste oder Recado Rojo auf Annatto-Basis.",
+        "Säuerliche Zitrusfrüchte und Knoblauch.",
+        "Eingelegte rote Zwiebeln und scharfe Chilis als frische Garnituren."
+      ],
+      "recipe": {
+        "label": "Cochinita Pibil aus dem Ofen",
+        "yield": "6 Portionen",
+        "time": "ca. 4 Stunden + Marinierzeit",
+        "ingredients": [
+          "1,5 kg Schweineschulter",
+          "100 g Achiote-Paste",
+          "1,5 dl Orangensaft",
+          "0,75 dl Limettensaft",
+          "4 Knoblauchzehen",
+          "1 TL Oregano",
+          "1/2 TL Kreuzkümmel",
+          "2 rote Zwiebeln",
+          "1 dl Essig",
+          "Maistortillas",
+          "Habanero nach Geschmack"
+        ],
+        "steps": [
+          "Achiote, Zitrussaft, Knoblauch und Gewürze mischen und das Schweinefleisch gründlich mit der Marinade einreiben.",
+          "Mindestens vier Stunden, vorzugsweise über Nacht, marinieren.",
+          "Fleisch in einen fest zugedeckten Topf geben oder in Backpapier und Folie wickeln und langsam garen, bis es sich leicht zerpflücken lässt.",
+          "Rote Zwiebeln dünn schneiden und kurz in Essig, Limette, Salz und optional Habanero einlegen.",
+          "Fleisch im eigenen Garsaft zerpflücken und in warmen Maistortillas mit eingelegten Zwiebeln servieren."
+        ]
+      },
+      "variants": [
+        "Traditionelles Pibil-Garen im Erdofen.",
+        "Hausvariante im fest zugedeckten Topf oder Ofen.",
+        "Tacos, Tortas und Tellergerichte mit derselben Fleischbasis."
+      ],
+      "serving": [
+        "Eingelegte rote Zwiebeln sind mehr als Dekoration: Ihre Säure gleicht das reichhaltige Fleisch aus.",
+        "Maistortillas und scharfe Salsa sind passende Beilagen."
+      ],
+      "commonMistakes": [
+        "Zu mageres Fleisch, das beim langen Garen austrocknet.",
+        "Zu wenig Säure in der Marinade, wodurch ein schwerer, erdiger Geschmack entsteht.",
+        "Garsaft wegschütten, statt ihn wieder unter das Fleisch zu mischen."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
