@@ -1,3 +1,6 @@
+import { draftInternationalGalleryNames } from "./international-food-drafts.ts";
+import type { InternationalReviewLocale } from "./international-review-drafts.ts";
+import { draftInternationalVisuals } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 
 export const visualMessages = {
@@ -134,6 +137,7 @@ export const visualMessages = {
     "photoAlt": "Editorial photo of {name}, not a restaurant photo",
     "aiAlt": "AI illustration of {name}, not a restaurant photo"
   }
+  ,...draftInternationalVisuals
 } as const;
 export type VisualKey = keyof typeof visualMessages.nb;
 const localeOrder = ["nb", "nn", "sv", "da", "fi", "is", "en"] as const;
@@ -540,6 +544,11 @@ export function visualText(locale: PreviewLocale, key: VisualKey, values: Record
 }
 // Only the gallery's exact variant label can be translated by this registry.
 export function galleryName(id: string, original: string, locale: PreviewLocale): string {
+  if (Object.hasOwn(draftInternationalGalleryNames, locale)) {
+    const entries: Readonly<Record<string, { readonly original: string; readonly text: string }>> = draftInternationalGalleryNames[locale as InternationalReviewLocale];
+    const entry = Object.hasOwn(entries, id) ? entries[id] : undefined;
+    return entry?.original === original ? entry.text : original;
+  }
   const row = Object.hasOwn(galleryNames, id) ? galleryNames[id] : undefined;
-  return row?.[0] === original ? row[localeOrder.indexOf(locale)] ?? original : original;
+  return row?.[0] === original ? row[(localeOrder as readonly string[]).indexOf(locale)] ?? original : original;
 }
