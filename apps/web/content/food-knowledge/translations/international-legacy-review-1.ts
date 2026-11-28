@@ -3024,5 +3024,421 @@ export const draftInternationalLegacyArticles1 = {
         "Sichuanpfeffer zu lange garen, bis sein Aroma nachlässt."
       ]
     }
+  },
+  "butter-chicken": {
+    "fr": {
+      "overview": "Le butter chicken associe du poulet mariné, grillé ou vivement saisi, à une sauce lisse de tomates, de beurre et souvent de crème. Une bonne version n’est pas simplement douce et crémeuse : l’acidité de la tomate, les notes fumées du poulet et les épices doivent rester distinctes.",
+      "history": "Le plat est associé à Delhi et à la culture des restaurants qui s’est développée après la partition de l’Inde. Il est étroitement lié au poulet cuit au tandoor et à l’idée d’incorporer des restes ou de la viande grillée dans une riche sauce makhani.",
+      "flavor": "Riche, doucement épicé, frais grâce à la tomate et beurré, souvent avec une note caractéristique de fenugrec.",
+      "technique": "La marinade assaisonne et attendrit le poulet, tandis qu’une chaleur intense saisit sa surface avant son incorporation à la sauce. Faire réduire la sauce avant d’ajuster sa texture avec le beurre et la crème en fin de cuisson.",
+      "essentials": [
+        "Poulet mariné au yaourt, au gingembre, à l’ail et aux épices.",
+        "Base de tomates réduite jusqu’à disparition de l’acidité crue.",
+        "Beurre et crème facultative pour la rondeur, sans masquer les épices.",
+        "Kasuri methi ou autres épices aromatiques en finition."
+      ],
+      "recipe": {
+        "label": "Butter chicken maison",
+        "yield": "4 portions",
+        "time": "env. 75 min + marinade",
+        "ingredients": [
+          "700 g de cuisses de poulet coupées en morceaux",
+          "150 g de yaourt",
+          "2 c. à soupe de gingembre et d’ail râpés",
+          "1 c. à café de garam masala",
+          "1 c. à café de cumin moulu",
+          "1 c. à café de piment en poudre selon le goût",
+          "500 g de tomates concassées",
+          "50 g de beurre",
+          "1 dl de crème liquide entière",
+          "1 c. à café de kasuri methi, facultatif",
+          "sel et citron"
+        ],
+        "steps": [
+          "Faire mariner le poulet avec le yaourt, la moitié du gingembre et de l’ail et les épices pendant au moins 30 minutes.",
+          "Saisir ou griller le poulet à feu vif par fournées jusqu’à ce qu’il soit bien doré.",
+          "Cuire les tomates avec le reste des aromates et des épices jusqu’à ce que la sauce soit concentrée et brillante.",
+          "Incorporer le beurre et la crème, remettre le poulet et laisser mijoter jusqu’à cuisson complète dans la sauce.",
+          "Assaisonner de sel, de citron et de kasuri methi émietté juste avant de servir."
+        ]
+      },
+      "variants": [
+        "Version restaurant avec une sauce très lisse, passée au tamis.",
+        "Version plus légère avec moins de crème et davantage de tomates.",
+        "Le paneer ou le tofu peuvent utiliser la même base de sauce dans une interprétation végétarienne."
+      ],
+      "serving": [
+        "Servir avec du riz basmati, du naan ou du roti.",
+        "Une salade fraîche ou un condiment mariné acidulé équilibre la richesse de la sauce."
+      ],
+      "commonMistakes": [
+        "Cuire le poulet cru directement dans la sauce sans le saisir.",
+        "Trop de sucre, donnant au plat un goût de dessert.",
+        "Laisser la crème dominer au point de masquer les tomates et les épices."
+      ]
+    },
+    "pt": {
+      "overview": "O butter chicken combina frango marinado, grelhado ou selado em lume forte, com um molho liso de tomate, manteiga e frequentemente natas. Uma boa versão não é apenas doce e cremosa: a acidez do tomate, as notas fumadas do frango e as especiarias aromáticas devem continuar distintas.",
+      "history": "O prato está associado a Deli e à cultura de restaurantes que surgiu após a partição da Índia. Está estreitamente ligado ao frango cozinhado no tandoor e à ideia de envolver sobras ou carne grelhada num molho makhani rico.",
+      "flavor": "Encorpado, suavemente condimentado, fresco pelo tomate e amanteigado, frequentemente com uma nota aromática característica de feno-grego.",
+      "technique": "A marinada tempera e amacia o frango, enquanto o calor forte sela a superfície antes de a carne entrar no molho. Reduzir o molho antes de ajustar a textura com manteiga e natas perto do fim.",
+      "essentials": [
+        "Frango marinado com iogurte, gengibre, alho e especiarias.",
+        "Base de tomate reduzida até desaparecer a acidez do tomate cru.",
+        "Manteiga e natas opcionais para arredondar o sabor, sem esconder as especiarias.",
+        "Kasuri methi ou outras especiarias aromáticas no acabamento."
+      ],
+      "recipe": {
+        "label": "Butter chicken caseiro",
+        "yield": "4 porções",
+        "time": "cerca de 75 min + marinada",
+        "ingredients": [
+          "700 g de coxas de frango cortadas em pedaços",
+          "150 g de iogurte",
+          "2 colheres de sopa de gengibre e alho ralados",
+          "1 colher de chá de garam masala",
+          "1 colher de chá de cominhos em pó",
+          "1 colher de chá de malagueta em pó a gosto",
+          "500 g de tomate triturado",
+          "50 g de manteiga",
+          "1 dl de natas para bater",
+          "1 colher de chá de kasuri methi, opcional",
+          "sal e limão"
+        ],
+        "steps": [
+          "Marinar o frango com iogurte, metade do gengibre e do alho e especiarias durante pelo menos 30 minutos.",
+          "Selar ou grelhar o frango em lume forte, em pequenas porções, até ficar bem dourado.",
+          "Cozinhar o tomate com os restantes aromáticos e especiarias até o molho ficar concentrado e brilhante.",
+          "Incorporar a manteiga e as natas, voltar a juntar o frango e cozinhar em lume brando até estar completamente cozinhado no molho.",
+          "Temperar com sal, limão e kasuri methi esmagado imediatamente antes de servir."
+        ]
+      },
+      "variants": [
+        "Estilo de restaurante com molho muito liso e coado.",
+        "Versão mais leve com menos natas e mais tomate.",
+        "O paneer ou o tofu podem usar a mesma base de molho numa interpretação vegetariana."
+      ],
+      "serving": [
+        "Servir com arroz basmati, naan ou roti.",
+        "Uma salada fresca ou um pickle ácido equilibra o molho rico."
+      ],
+      "commonMistakes": [
+        "Cozinhar frango cru diretamente no molho sem o selar.",
+        "Demasiado açúcar, dando ao prato um sabor a sobremesa.",
+        "Deixar as natas dominar até desaparecerem o tomate e as especiarias."
+      ]
+    },
+    "es": {
+      "overview": "El butter chicken combina pollo marinado, asado o sellado a fuego fuerte, con una salsa lisa de tomate, mantequilla y a menudo nata. Una buena versión no es solo dulce y cremosa: la acidez del tomate, las notas ahumadas del pollo y las especias aromáticas deben seguir diferenciándose.",
+      "history": "El plato se asocia con Delhi y la cultura de restaurantes que surgió tras la partición de la India. Está estrechamente ligado al pollo cocinado en tandoor y a la idea de incorporar sobras o carne asada a una rica salsa makhani.",
+      "flavor": "Intenso, suavemente especiado, fresco por el tomate y mantecoso, a menudo con una nota aromática característica de fenogreco.",
+      "technique": "El marinado sazona y ablanda el pollo, mientras que el calor intenso sella su superficie antes de incorporarlo a la salsa. Reducir la salsa antes de ajustar su textura con mantequilla y nata al final.",
+      "essentials": [
+        "Pollo marinado con yogur, jengibre, ajo y especias.",
+        "Base de tomate reducida hasta que desaparezca la acidez del tomate crudo.",
+        "Mantequilla y nata opcional para redondear el sabor, sin ocultar las especias.",
+        "Kasuri methi u otras especias aromáticas para terminar."
+      ],
+      "recipe": {
+        "label": "Butter chicken casero",
+        "yield": "4 raciones",
+        "time": "aprox. 75 min + marinado",
+        "ingredients": [
+          "700 g de muslos de pollo cortados en trozos",
+          "150 g de yogur",
+          "2 cucharadas de jengibre y ajo rallados",
+          "1 cucharadita de garam masala",
+          "1 cucharadita de comino molido",
+          "1 cucharadita de chile en polvo al gusto",
+          "500 g de tomate triturado",
+          "50 g de mantequilla",
+          "1 dl de nata para montar",
+          "1 cucharadita de kasuri methi, opcional",
+          "sal y limón"
+        ],
+        "steps": [
+          "Marinar el pollo con yogur, la mitad del jengibre y el ajo y las especias durante al menos 30 minutos.",
+          "Sellar o asar el pollo a fuego fuerte en tandas hasta que esté bien dorado.",
+          "Cocinar el tomate con el resto de los aromáticos y especias hasta que la salsa esté concentrada y brillante.",
+          "Incorporar la mantequilla y la nata, devolver el pollo y cocer a fuego lento hasta que esté bien hecho en la salsa.",
+          "Condimentar con sal, limón y kasuri methi desmenuzado justo antes de servir."
+        ]
+      },
+      "variants": [
+        "Estilo de restaurante con salsa muy lisa y colada.",
+        "Versión más ligera con menos nata y más tomate.",
+        "El paneer o el tofu pueden usar la misma base de salsa en una interpretación vegetariana."
+      ],
+      "serving": [
+        "Servir con arroz basmati, naan o roti.",
+        "Una ensalada fresca o un encurtido ácido equilibran la salsa rica."
+      ],
+      "commonMistakes": [
+        "Cocinar el pollo crudo directamente en la salsa sin sellarlo.",
+        "Demasiado azúcar, dando al plato sabor a postre.",
+        "Dejar que la nata domine hasta ocultar el tomate y las especias."
+      ]
+    },
+    "de": {
+      "overview": "Butter Chicken verbindet gegrilltes oder scharf angebratenes mariniertes Hähnchen mit einer glatten Sauce aus Tomaten, Butter und häufig Sahne. Eine gute Variante ist nicht einfach süß und cremig: Tomatensäure, Rauchnoten des Hähnchens und aromatische Gewürze müssen erkennbar bleiben.",
+      "history": "Das Gericht wird mit Delhi und der Restaurantkultur verbunden, die nach der Teilung Indiens entstand. Es steht in enger Verbindung mit im Tandoor gegartem Hähnchen und der Idee, Reste oder gegrilltes Fleisch in eine reichhaltige Makhani-Sauce zu geben.",
+      "flavor": "Gehaltvoll, mild gewürzt, frisch durch die Tomaten und buttrig, häufig mit Bockshornklee als charakteristischer Aromakomponente.",
+      "technique": "Die Marinade würzt und macht das Hähnchen zart, während starke Hitze die Oberfläche anröstet, bevor das Fleisch in die Sauce kommt. Die Sauce einkochen, bevor Butter und Sahne gegen Ende ihre Konsistenz abrunden.",
+      "essentials": [
+        "Mit Joghurt, Ingwer, Knoblauch und Gewürzen mariniertes Hähnchen.",
+        "Tomatenbasis, eingekocht, bis die rohe Säure verschwunden ist.",
+        "Butter und optional Sahne für einen runden Geschmack, ohne die Gewürze zu verdecken.",
+        "Kasuri Methi oder andere aromatische Gewürze zum Abschluss."
+      ],
+      "recipe": {
+        "label": "Butter Chicken für die heimische Küche",
+        "yield": "4 Portionen",
+        "time": "ca. 75 Min. + Marinierzeit",
+        "ingredients": [
+          "700 g Hähnchenschenkel, in Stücke geschnitten",
+          "150 g Joghurt",
+          "2 EL geriebener Ingwer und Knoblauch",
+          "1 TL Garam Masala",
+          "1 TL gemahlener Kreuzkümmel",
+          "1 TL Chilipulver nach Geschmack",
+          "500 g zerkleinerte Tomaten",
+          "50 g Butter",
+          "1 dl Schlagsahne",
+          "1 TL Kasuri Methi, optional",
+          "Salz und Zitrone"
+        ],
+        "steps": [
+          "Hähnchen mit Joghurt, der Hälfte von Ingwer und Knoblauch sowie Gewürzen mindestens 30 Minuten marinieren.",
+          "Hähnchen portionsweise bei hoher Hitze scharf anbraten oder grillen, bis es gut gebräunt ist.",
+          "Tomaten mit den restlichen Aromazutaten und Gewürzen kochen, bis die Sauce konzentriert ist und glänzt.",
+          "Butter und Sahne einrühren, Hähnchen wieder zugeben und in der Sauce köcheln lassen, bis es durchgegart ist.",
+          "Kurz vor dem Servieren mit Salz, Zitrone und zerbröseltem Kasuri Methi abschmecken."
+        ]
+      },
+      "variants": [
+        "Restaurantstil mit besonders glatter, passierter Sauce.",
+        "Leichtere Variante mit weniger Sahne und mehr Tomaten.",
+        "Paneer oder Tofu können in einer vegetarischen Interpretation dieselbe Saucenbasis nutzen."
+      ],
+      "serving": [
+        "Mit Basmatireis, Naan oder Roti servieren.",
+        "Frischer Salat oder säuerlich eingelegtes Gemüse gleicht die gehaltvolle Sauce aus."
+      ],
+      "commonMistakes": [
+        "Rohes Hähnchen ohne Anbraten direkt in der Sauce garen.",
+        "Zu viel Zucker, sodass das Gericht wie ein Dessert schmeckt.",
+        "Sahne dominieren lassen, bis Tomaten und Gewürze nicht mehr wahrnehmbar sind."
+      ]
+    }
+  },
+  "tandoori": {
+    "fr": {
+      "overview": "Tandoori désigne avant tout une technique. Les ingrédients sont souvent marinés avec du yaourt, de l’acidité et des épices avant d’être exposés à la chaleur intense d’un tandoor, ce qui produit une cuisson rapide, des bords grillés et un intérieur juteux.",
+      "history": "Les fours tandoor ont une longue tradition en Asie du Sud et en Asie centrale. Le poulet tandoori est particulièrement associé aux restaurants du nord de l’Inde et du Pendjab et a pris une place importante dans la cuisine indienne moderne au XXe siècle.",
+      "flavor": "Le yaourt acidulé, les épices aromatiques, la fumée et les bords grillés donnent une saveur intense, pas nécessairement très piquante. Citron, oignon et chutney apportent un contraste frais.",
+      "technique": "La marinade doit avoir le temps d’agir, mais la surface ne doit pas être humide au contact d’une chaleur intense. À la maison, un four très chaud, un gril ou la fonction gril donnent les meilleurs résultats si les ingrédients sont espacés et dorent rapidement.",
+      "essentials": [
+        "Yaourt pour porter les épices et contribuer à attendrir.",
+        "Gingembre, ail et épices comme le cumin, la coriandre et le garam masala.",
+        "Acidité du citron ou du citron vert.",
+        "Chaleur directe et intense pour griller les bords sans dessécher l’intérieur."
+      ],
+      "recipe": {
+        "label": "Poulet maison inspiré du tandoori",
+        "yield": "4 portions",
+        "time": "45 min + marinade",
+        "ingredients": [
+          "700 g de cuisses de poulet désossées",
+          "150 g de yaourt nature",
+          "2 c. à soupe de jus de citron",
+          "3 gousses d’ail râpées",
+          "20 g de gingembre râpé",
+          "1 c. à café de cumin",
+          "1 c. à café de coriandre moulue",
+          "1 c. à café de garam masala",
+          "1 c. à café de paprika ou de piment du Cachemire",
+          "sel",
+          "1 c. à soupe d’huile neutre"
+        ],
+        "steps": [
+          "Mélanger yaourt, citron, gingembre, ail, épices et sel.",
+          "Enrober le poulet de marinade et laisser reposer au moins 2 heures, idéalement toute la nuit.",
+          "Préchauffer le four à sa température maximale, idéalement avec la fonction gril ou une pierre de cuisson ou plaque d’acier chaude.",
+          "Espacer le poulet sur une grille ou une plaque et cuire jusqu’à ce que les bords soient foncés et la viande bien cuite.",
+          "Laisser reposer brièvement et servir avec citron, oignon, coriandre et chutney."
+        ]
+      },
+      "variants": [
+        "Poulet tandoori : version classique de restaurant au poulet.",
+        "Paneer tikka : paneer et légumes cuits avec une marinade similaire à chaleur intense.",
+        "Fish tikka : poisson ferme mariné moins longtemps et cuit rapidement.",
+        "Légumes tandoori : chou-fleur, champignons ou poivrons conviennent bien à cette technique."
+      ],
+      "serving": [
+        "Servir avec du naan ou du riz, de l’oignon cru, du citron et du chutney vert.",
+        "Le tandoori peut constituer un plat principal ou faire partie d’un assortiment de plats."
+      ],
+      "commonMistakes": [
+        "Chaleur insuffisante, faisant mijoter les ingrédients dans la marinade au lieu de les griller.",
+        "Trop de marinade humide à la surface.",
+        "Utiliser une viande maigre et la cuire trop longtemps."
+      ]
+    },
+    "pt": {
+      "overview": "Tandoori descreve principalmente uma técnica. Os ingredientes são frequentemente marinados com iogurte, acidez e especiarias antes de serem expostos ao calor intenso de um tandoor, o que produz uma cozedura rápida, extremidades tostadas e interior suculento.",
+      "history": "Os fornos tandoor têm uma longa tradição no Sul e no Centro da Ásia. O frango tandoori está especialmente associado à comida de restaurante do norte da Índia e do Panjabe e tornou-se importante na cultura culinária indiana moderna durante o século XX.",
+      "flavor": "Iogurte ácido, especiarias aromáticas, fumo e extremidades tostadas conferem um sabor intenso, mas não necessariamente muito picante. Limão, cebola e chutney dão um contraste fresco.",
+      "technique": "A marinada precisa de tempo para atuar, mas a superfície não deve estar húmida quando exposta a calor intenso. Em casa, um forno muito quente, grelhador ou função grill funcionam melhor quando os ingredientes estão espaçados e alouram rapidamente.",
+      "essentials": [
+        "Iogurte para transportar as especiarias e ajudar a amaciar.",
+        "Gengibre, alho e especiarias como cominhos, coentros e garam masala.",
+        "Acidez de limão ou lima.",
+        "Calor intenso e direto para tostar as extremidades sem secar o interior."
+      ],
+      "recipe": {
+        "label": "Frango caseiro inspirado no tandoori",
+        "yield": "4 porções",
+        "time": "45 min + marinada",
+        "ingredients": [
+          "700 g de coxas de frango desossadas",
+          "150 g de iogurte natural",
+          "2 colheres de sopa de sumo de limão",
+          "3 dentes de alho ralados",
+          "20 g de gengibre ralado",
+          "1 colher de chá de cominhos",
+          "1 colher de chá de coentros em pó",
+          "1 colher de chá de garam masala",
+          "1 colher de chá de paprika ou malagueta de Caxemira",
+          "sal",
+          "1 colher de sopa de óleo neutro"
+        ],
+        "steps": [
+          "Misturar iogurte, limão, gengibre, alho, especiarias e sal.",
+          "Envolver o frango na marinada e deixar repousar pelo menos 2 horas, de preferência durante a noite.",
+          "Aquecer o forno à temperatura máxima, idealmente com a função grill ou uma pedra de cozedura ou placa de aço quente.",
+          "Espaçar o frango numa grelha ou tabuleiro e cozinhar até apresentar extremidades escuras e estar bem cozinhado.",
+          "Deixar a carne repousar brevemente e servir com limão, cebola, coentros e chutney."
+        ]
+      },
+      "variants": [
+        "Frango tandoori: versão clássica de restaurante com frango.",
+        "Paneer tikka: paneer e legumes cozinhados com marinada semelhante e calor intenso.",
+        "Fish tikka: peixe mais firme marinado durante menos tempo e cozinhado rapidamente.",
+        "Legumes tandoori: couve-flor, cogumelos ou pimentos adequam-se bem à técnica."
+      ],
+      "serving": [
+        "Servir com naan ou arroz, cebola crua, limão e chutney verde.",
+        "O tandoori pode ser prato principal ou parte de uma seleção de pratos."
+      ],
+      "commonMistakes": [
+        "Calor insuficiente, fazendo com que os ingredientes cozam na marinada em vez de tostarem.",
+        "Demasiada marinada húmida na superfície.",
+        "Usar carne magra e cozinhá-la demasiado tempo."
+      ]
+    },
+    "es": {
+      "overview": "Tandoori describe principalmente una técnica. Los ingredientes suelen marinarse con yogur, acidez y especias antes de exponerse al intenso calor de un tandoor, lo que produce una cocción rápida, bordes tostados y un interior jugoso.",
+      "history": "Los hornos tandoor tienen una larga tradición en Asia meridional y central. El pollo tandoori se asocia especialmente con los restaurantes del norte de la India y el Punyab y adquirió protagonismo en la cultura culinaria india moderna durante el siglo XX.",
+      "flavor": "El yogur ácido, las especias aromáticas, el humo y los bordes tostados aportan un sabor intenso, no necesariamente muy picante. El limón, la cebolla y el chutney ofrecen un contraste fresco.",
+      "technique": "El marinado necesita tiempo para actuar, pero la superficie no debe estar húmeda al exponerse al calor fuerte. En casa, un horno muy caliente, una parrilla o el gratinador funcionan mejor si los ingredientes están separados y se doran rápidamente.",
+      "essentials": [
+        "Yogur para vehicular las especias y ayudar a ablandar.",
+        "Jengibre, ajo y especias como comino, cilantro y garam masala.",
+        "Acidez de limón o lima.",
+        "Calor fuerte y directo para tostar los bordes sin resecar el interior."
+      ],
+      "recipe": {
+        "label": "Pollo casero inspirado en el tandoori",
+        "yield": "4 raciones",
+        "time": "45 min + marinado",
+        "ingredients": [
+          "700 g de muslos de pollo deshuesados",
+          "150 g de yogur natural",
+          "2 cucharadas de zumo de limón",
+          "3 dientes de ajo rallados",
+          "20 g de jengibre rallado",
+          "1 cucharadita de comino",
+          "1 cucharadita de cilantro molido",
+          "1 cucharadita de garam masala",
+          "1 cucharadita de pimentón o chile de Cachemira",
+          "sal",
+          "1 cucharada de aceite neutro"
+        ],
+        "steps": [
+          "Mezclar yogur, limón, jengibre, ajo, especias y sal.",
+          "Cubrir el pollo con el marinado y dejar reposar al menos 2 horas, preferiblemente toda la noche.",
+          "Calentar el horno al máximo, idealmente con el gratinador o una piedra de hornear o placa de acero caliente.",
+          "Separar las piezas de pollo en una rejilla o bandeja y cocinar hasta que tengan bordes oscuros y estén bien hechas.",
+          "Dejar reposar brevemente y servir con limón, cebolla, cilantro y chutney."
+        ]
+      },
+      "variants": [
+        "Pollo tandoori: versión clásica de restaurante con pollo.",
+        "Paneer tikka: paneer y verduras con un marinado similar y calor intenso.",
+        "Fish tikka: pescado firme marinado durante menos tiempo y cocinado rápidamente.",
+        "Verduras tandoori: coliflor, setas o pimientos se adaptan bien a la técnica."
+      ],
+      "serving": [
+        "Servir con naan o arroz, cebolla cruda, limón y chutney verde.",
+        "El tandoori puede ser un plato principal o formar parte de una selección de platos."
+      ],
+      "commonMistakes": [
+        "Calor insuficiente, que hace que los ingredientes se cuezan en el marinado en lugar de asarse.",
+        "Demasiado marinado húmedo en la superficie.",
+        "Utilizar carne magra y cocinarla demasiado tiempo."
+      ]
+    },
+    "de": {
+      "overview": "Tandoori bezeichnet in erster Linie eine Technik. Zutaten werden häufig mit Joghurt, Säure und Gewürzen mariniert und anschließend der intensiven Hitze eines Tandoors ausgesetzt. So entstehen kurze Garzeiten, geröstete Ränder und ein saftiges Inneres.",
+      "history": "Tandoor-Öfen haben in Süd- und Zentralasien eine lange Tradition. Tandoori-Hähnchen wird besonders mit der nordindischen und punjabischen Restaurantküche verbunden und wurde im 20. Jahrhundert zu einem wichtigen Bestandteil der modernen indischen Esskultur.",
+      "flavor": "Säuerlicher Joghurt, aromatische Gewürze, Rauch und geröstete Ränder ergeben einen intensiven, aber nicht unbedingt sehr scharfen Geschmack. Zitrone, Zwiebel und Chutney bieten einen frischen Kontrast.",
+      "technique": "Die Marinade muss Zeit zum Einwirken haben, doch die Oberfläche sollte bei starker Hitze nicht nass sein. Zu Hause funktionieren ein sehr heißer Ofen, Grill oder die Grillfunktion am besten, wenn die Zutaten mit Abstand liegen und schnell bräunen.",
+      "essentials": [
+        "Joghurt als Träger der Gewürze und zum Zartmachen.",
+        "Ingwer, Knoblauch und Gewürze wie Kreuzkümmel, Koriander und Garam Masala.",
+        "Säure aus Zitrone oder Limette.",
+        "Starke direkte Hitze, um die Ränder zu rösten, ohne das Innere auszutrocknen."
+      ],
+      "recipe": {
+        "label": "Hausgemachtes Tandoori-inspiriertes Hähnchen",
+        "yield": "4 Portionen",
+        "time": "45 Min. + Marinierzeit",
+        "ingredients": [
+          "700 g entbeinte Hähnchenschenkel",
+          "150 g Naturjoghurt",
+          "2 EL Zitronensaft",
+          "3 Knoblauchzehen, gerieben",
+          "20 g Ingwer, gerieben",
+          "1 TL Kreuzkümmel",
+          "1 TL gemahlener Koriander",
+          "1 TL Garam Masala",
+          "1 TL Paprikapulver oder Kashmir-Chili",
+          "Salz",
+          "1 EL neutrales Öl"
+        ],
+        "steps": [
+          "Joghurt, Zitrone, Ingwer, Knoblauch, Gewürze und Salz vermischen.",
+          "Hähnchen mit der Marinade überziehen und mindestens 2 Stunden, vorzugsweise über Nacht, ziehen lassen.",
+          "Ofen auf höchste Temperatur vorheizen, idealerweise mit Grillfunktion oder heißem Backstein beziehungsweise Backstahl.",
+          "Hähnchen mit Abstand auf einem Rost oder Blech verteilen und garen, bis es dunkle Ränder hat und durchgegart ist.",
+          "Fleisch kurz ruhen lassen und mit Zitrone, Zwiebel, Koriander und Chutney servieren."
+        ]
+      },
+      "variants": [
+        "Tandoori-Hähnchen: klassische Restaurantvariante mit Hähnchen.",
+        "Paneer Tikka: Paneer und Gemüse mit ähnlicher Marinade und starker Hitze gegart.",
+        "Fish Tikka: fester Fisch, kürzer mariniert und schnell gegart.",
+        "Tandoori-Gemüse: Blumenkohl, Pilze oder Paprika eignen sich gut für die Technik."
+      ],
+      "serving": [
+        "Mit Naan oder Reis, roher Zwiebel, Zitrone und grünem Chutney servieren.",
+        "Tandoori kann ein Hauptgericht oder Teil einer größeren Auswahl an Speisen sein."
+      ],
+      "commonMistakes": [
+        "Zu geringe Hitze, sodass die Zutaten in der Marinade köcheln statt rösten.",
+        "Zu viel feuchte Marinade auf der Oberfläche.",
+        "Mageres Fleisch verwenden und zu lange garen."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
