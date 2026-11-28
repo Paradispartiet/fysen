@@ -90,6 +90,34 @@ const delicatessenBranches: ReadonlyArray<readonly [string, RegExp]> = [
   ["delicatessen majorstuen", /^vibes gate 8(?: |$)/u],
 ];
 
+const olivia = {
+  logo: "/restaurants/olivia/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://oliviarestauranter.no/wp-content/uploads/2022/11/logo.svg",
+} as const;
+
+const oliviaBranches: ReadonlyArray<readonly [string, RegExp]> = [
+  ["aker brygge", /^stranden 3(?: |$)/u],
+  ["tjuvholmen", /^bryggegangen 4(?: |$)/u],
+  ["hegdehaugsveien", /^hegdehaugsveien 34(?: |$)/u],
+  ["østbanehallen", /^jernbanetorget 1(?: |$)/u],
+  ["eger", /^karl johans gate 23(?: |$)/u],
+];
+
+const dognvill = {
+  logo: "/restaurants/dognvill/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://cdn.prod.website-files.com/5faa24a9aaffbb0d83d7dcda/647cdafb20dd96af7c16965b_Asset%201.svg",
+} as const;
+
+const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
+  ["vulkan", /^vulkan 12(?: |$)/u],
+  ["tjuvholmen", /^lille stranden 10(?: |$)/u],
+  ["bjørvika", /^operagata 6(?: |$)/u],
+];
+
 const lorry = {
  logo: "/restaurants/lorry/logo.png",
  exterior: "/restaurants/lorry/exterior.jpg",
@@ -157,6 +185,11 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const name = normalized(restaurant.name);
   if (delicatessenBranches.some(([branchName, street]) =>
     (name === branchName || name === "delicatessen") && street.test(address))) return delicatessen;
+  if (oliviaBranches.some(([branch, street]) =>
+    (name === "olivia" || name === `olivia ${branch}`) && street.test(address))) return olivia;
+  if (dognvillBranches.some(([branch, street]) =>
+    ["døgnvill", "døgnvill burger", `døgnvill ${branch}`, `døgnvill burger ${branch}`].includes(name) &&
+    street.test(address))) return dognvill;
   if (name === "restaurant schrøder" && /^waldemar thranes gate 8(?: |$)/u.test(address)) return schroder;
   if (["palmyra café", "palmyra cafe"].includes(name) && /^norbygata 15 ?a(?: |$)/u.test(address)) return palmyra;
   if (["d s louise", "d s louise restaurant bar", "louise restaurant bar"].includes(name) && /^stranden 3(?: |$)/u.test(address)) return louise;
