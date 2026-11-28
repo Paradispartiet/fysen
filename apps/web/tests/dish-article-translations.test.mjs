@@ -35,8 +35,9 @@ import { article as fishTaco } from "../content/food-knowledge/articles/fish-tac
 import { article as smashburger } from "../content/food-knowledge/articles/smashburger.ts";
 import { foodKnowledgeDishIds } from "../content/food-knowledge/manifest.ts";
 import { additionalDishes } from "../content/food-knowledge/articles/additional-dishes.ts";
+import { internationalSummaryLocales } from "../lib/international-summary-drafts.ts";
 import { previewLocales } from "../lib/locale-messages.ts";
-import { localizedArticleBody, translatedArticleIds } from "../lib/dish-article-translations.ts";
+import { localizedArticleBody, translatedArticleIds, internationalArticleIds } from "../lib/dish-article-translations.ts";
 
 const numericTokens = (value) => value.match(/[0-9]+|[½¼¾]/gu) ?? [];
 
@@ -72,14 +73,23 @@ test("original article remains the exact fallback for missing translations", () 
   assert.equal(result.body, unregistered);
 });
 
-test("translated articles cover the original 33 canonical IDs; expanded articles retain exact Bokmål fallback", () => {
+test("international articles cover the entire catalog; other Nordic locales retain exact fallback", () => {
   const addedIds = new Set(additionalDishes.map((dish) => dish.dishId));
   const originalIds = foodKnowledgeDishIds.filter((id) => !addedIds.has(id));
   assert.equal(originalIds.length, 33);
   assert.deepEqual([...translatedArticleIds].sort(), [...originalIds].sort());
   assert.equal(addedIds.size + originalIds.length, foodKnowledgeDishIds.length);
+  assert.deepEqual([...internationalArticleIds].sort(), [...foodKnowledgeDishIds].sort());
+  for (const original of [article, ramen, biryani, falafel, carbonara, tacosAlPastor, padThai, sushi, gyoza, tomYum, pho, banhMi, katsu, bao, mapoTofu, butterChicken, tandoori, chanaMasala, dosa, cacioEPepe, pizzaMargherita, arancini, pastaAllaNorma, hummus, shawarma, manakish, koshari, pide, birria, cochinitaPibil, pozole, fishTaco, smashburger, ...additionalDishes]) {
+    for (const locale of internationalSummaryLocales) {
+      const result = localizedArticleBody(original, locale);
+      assert.equal(result.lang, locale, original.dishId);
+      assert.ok(result.body.overview.trim());
+      assert.ok(result.body.recipe.ingredients.every((value) => value.trim()));
+    }
+  }
   for (const original of additionalDishes) {
-    for (const locale of previewLocales) {
+    for (const locale of previewLocales.filter((locale) => !internationalSummaryLocales.includes(locale))) {
       const result = localizedArticleBody(original, locale);
       assert.equal(result.lang, "nb", original.dishId);
       assert.equal(result.body, original, original.dishId);
