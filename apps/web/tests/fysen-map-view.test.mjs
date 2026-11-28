@@ -32,3 +32,18 @@ test("Oslo map uses existing catalog rows, individual markers and a menu entry",
   assert.match(header, /withPublicBasePath\("\/kart"\)/);
   assert.match(view, /Restaurantlisten fungerer fortsatt/);
 });
+
+
+test("restaurant labels appear earlier and touch selection preserves the map viewport", () => {
+  assert.match(frame, /id:"fysen-names".*minzoom:14\.5/);
+  assert.match(frame, /queryRenderedFeatures\(e\.point/);
+  assert.match(frame, /\[\[x-12,y-12\],\[x\+12,y\+12\]\]/);
+  assert.match(frame, /distance < best/);
+  assert.match(frame, /id:"fysen-selected"/);
+  assert.match(frame, /setFilter\("fysen-selected"/);
+  assert.match(view, /type: "fysen-map-highlight", slug: current\?\.id \?\? null/);
+  assert.match(view, /if \(mapPickedSlug\.current === current\.id\) return;/);
+  assert.match(view, /type: "fysen-map-focus", coordinates: current\.geometry\.coordinates/);
+  assert.match(frame, /width:46px;height:30px/);
+  assert.doesNotMatch(frame, /point_count|fysen-clusters/);
+});
