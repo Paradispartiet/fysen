@@ -389,3 +389,16 @@ test('Theatercafeen facade is attributed and matched to Stortingsgata 24 only', 
   assert.equal(v.interior,null);
   assert.equal(restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 240'}),null);
 });
+
+test('Asylet courtyard and Dovrehallen facade match only the actual venues', () => {
+ const a=restaurantVisuals({name:'Kafe Asylet',address:'Grønland 28, Oslo'});
+ assert.equal(a?.exteriorLabel,'Uteservering');
+ assert.equal(a?.exteriorOriginal,'/restaurants/asylet/exterior-original.jpg');
+ assert.equal(a?.photoCredit,'Ole Anders Flatmo');
+ const d=restaurantVisuals({name:'Dovrehallen',address:'Storgata 22, Oslo'});
+ assert.equal(d?.exteriorOriginal,'/restaurants/dovrehallen/exterior-original.jpg');
+ assert.equal(d?.photoCredit,'Helge Høifødt');
+ assert.equal(d?.interior,null);
+ assert.equal(restaurantVisuals({name:'Dovrehallen',address:'Storgata 220'}),null);
+ assert.equal(restaurantVisuals({name:'Kafe Asylet',address:'Grønland 280'}),null);
+});
