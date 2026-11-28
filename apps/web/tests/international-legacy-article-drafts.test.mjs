@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import { draftInternationalLegacyArticles1 } from "../content/food-knowledge/translations/international-legacy-review-1.ts";
 import { dalMakhaniTranslations } from "../content/food-knowledge/translations/dal-makhani.ts";
 import { carbonaraTranslations } from "../content/food-knowledge/translations/carbonara.ts";
+import { biryaniTranslations } from "../content/food-knowledge/translations/biryani.ts";
+import { falafelTranslations } from "../content/food-knowledge/translations/falafel.ts";
 import { ramenTranslations } from "../content/food-knowledge/translations/ramen.ts";
 import { draftInternationalSummaries } from "../lib/international-summary-drafts.ts";
 import { internationalReviewLocales } from "../lib/international-review-drafts.ts";
 import { draftInternationalArticles } from "../content/food-knowledge/translations/international-review.ts";
 
-const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en };
+const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en };
 const nums = (s) => s.match(/[0-9]+|[½¼¾]/gu) ?? [];
 test("Legacy international drafts preserve original recipe structure and numeric tokens", () => {
   assert.deepEqual(Object.keys(draftInternationalLegacyArticles1).sort(), Object.keys(originals).sort());
