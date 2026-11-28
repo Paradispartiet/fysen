@@ -31,9 +31,9 @@ test("map startup retries its ready handshake, without sharing user location", (
   assert.doesNotMatch(map, /postMessage\([^)]*location/);
 });
 
-test("daylight map preserves native road and label styling within black workspace", () => {
+test("calm daylight map preserves street geometry and labels within black workspace", () => {
   const style = {version:8,sources:{base:{attribution:"OSM"}},layers:[
-    {id:"road",type:"line","source-layer":"transportation",paint:{"line-color":"#fff"}},
+    {id:"road",type:"line","source-layer":"transportation",paint:{"line-color":"#ffffff"}},
     {id:"street-label",type:"symbol",layout:{"text-field":["get","name"]},paint:{"text-color":"#333"}},
     {id:"land",type:"fill","source-layer":"landcover",paint:{"fill-color":"#eee"}}
   ]};
