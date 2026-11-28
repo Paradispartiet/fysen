@@ -1,3 +1,4 @@
+import { priceWithinCeiling } from "./map-explore-price.mjs";
 import { archivedMenuPriceLabel } from "./archived-menu-price";
 import { safeMapMenuUrl, type MapEvidenceBySlug, type MapMenuEvidence } from "./map-menu-evidence";
 import { withPublicBasePath } from "./public-path";
@@ -49,13 +50,13 @@ function evidence(group: Group, row: Row): MapMenuEvidence {
   return { name: row[0], sourceUrl: group.source, date: group.date, origin: "archive",
     price: archivedMenuPriceLabel(row[2], row[4], row[3], "NOK") };
 }
-export function searchStaticMap(index: Index, query: string): MapEvidenceBySlug {
+export function searchStaticMap(index: Index, query: string, maxMinor: number | null = null): MapEvidenceBySlug {
   const term = normalizeStaticMapQuery(query);
   const groups = new Map<string, MapMenuEvidence[]>();
-  if (term.length < 2) return {};
+  if (term.length < 2 && (term.length > 0 || maxMinor === null)) return {};
   for (const group of index.groups) {
     for (const row of group.items) {
-      if (!row[1].includes(term)) continue;
+      if (!row[1].includes(term) || !priceWithinCeiling(row, maxMinor)) continue;
       const entries = groups.get(group.slug) ?? [];
       if (!entries.some(entry => entry.name === row[0] && entry.sourceUrl === group.source)) entries.push(evidence(group, row));
       groups.set(group.slug, entries);
