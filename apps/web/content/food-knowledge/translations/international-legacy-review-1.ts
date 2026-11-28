@@ -1404,5 +1404,615 @@ export const draftInternationalLegacyArticles1 = {
         "Eine zu kleine oder kalte Pfanne, in der die Zutaten dünsten statt braten."
       ]
     }
+  },
+  "sushi": {
+    "fr": {
+      "overview": "Le sushi repose avant tout sur le riz. Le riz à sushi assaisonné constitue la base des nigiris, makis, chirashis et de nombreuses autres formes, tandis que le poisson cru n’est qu’une garniture possible parmi d’autres.",
+      "history": "Le sushi trouve ses racines dans la conservation du poisson avec du riz fermenté, mais le sushi Edomae moderne s’est développé à Edo, aujourd’hui Tokyo, comme moyen rapide de servir des ingrédients plus frais. Le sushi actuel englobe des styles très traditionnels comme modernes.",
+      "flavor": "Un bon sushi équilibre la légère acidité et la douceur du riz avec le sel, l’umami et le caractère des ingrédients. La température et la texture comptent autant que le goût.",
+      "technique": "Rincer le riz, le cuire avec précision et incorporer le mélange vinaigré sans l’écraser. Façonner les nigiris délicatement : ils doivent se tenir sans être compacts.",
+      "essentials": [
+        "Riz japonais à grains courts, suffisamment collant.",
+        "Vinaigre de riz, sucre et sel incorporés au riz encore chaud.",
+        "Poisson, fruits de mer, œufs ou légumes selon le style.",
+        "Nori, wasabi, sauce soja et garnitures utilisés avec parcimonie."
+      ],
+      "recipe": {
+        "label": "Makis maison simples",
+        "yield": "4 rouleaux",
+        "time": "env. 50 min",
+        "ingredients": [
+          "300 g de riz à sushi",
+          "3,5 dl d’eau",
+          "4 c. à soupe de vinaigre de riz",
+          "2 c. à soupe de sucre",
+          "1 c. à café de sel",
+          "4 feuilles de nori",
+          "avocat et concombre coupés en bâtonnets",
+          "200 g de saumon cuit ou autre garniture sans risque",
+          "sauce soja et gingembre mariné"
+        ],
+        "steps": [
+          "Rincer le riz jusqu’à ce que l’eau soit presque claire et l’égoutter avant cuisson.",
+          "Cuire le riz selon les instructions du paquet et le laisser reposer à couvert.",
+          "Dissoudre le sucre et le sel dans le vinaigre de riz et incorporer délicatement au riz chaud.",
+          "Étaler une fine couche de riz sur le nori, aligner la garniture et rouler fermement à l’aide d’une natte en bambou ou de papier cuisson.",
+          "Laisser les rouleaux reposer quelques minutes et les couper avec un couteau bien aiguisé et humide."
+        ]
+      },
+      "variants": [
+        "Nigiri : riz façonné à la main avec une garniture.",
+        "Maki : riz et garniture roulés dans du nori.",
+        "Chirashi : riz à sushi servi dans un bol avec des garnitures réparties dessus.",
+        "Temaki : nori roulé à la main en forme de cône."
+      ],
+      "serving": [
+        "Le sushi est meilleur lorsque le riz n’est pas froid comme au réfrigérateur.",
+        "La sauce soja sert d’assaisonnement, pas de bain ; les pièces délicates en nécessitent peu."
+      ],
+      "commonMistakes": [
+        "Riz trop humide qui devient pâteux.",
+        "Trop de riz dans le rouleau de maki.",
+        "Comprimer le riz au point de lui faire perdre sa texture."
+      ]
+    },
+    "pt": {
+      "overview": "O sushi é, antes de mais, uma questão de arroz. O arroz de sushi temperado constitui a base do nigiri, maki, chirashi e muitas outras formas, enquanto o peixe cru é apenas uma de várias coberturas e recheios possíveis.",
+      "history": "O sushi tem raízes históricas na conservação de peixe com arroz fermentado, mas o sushi Edomae moderno desenvolveu-se em Edo, atual Tóquio, como uma forma rápida de servir ingredientes mais frescos. Hoje, o sushi abrange estilos muito tradicionais e modernos.",
+      "flavor": "Um bom sushi equilibra a acidez suave e a doçura do arroz com o sal, o umami e o caráter dos ingredientes. A temperatura e a textura são tão importantes como o sabor.",
+      "technique": "Lavar o arroz, cozê-lo com precisão e envolver a mistura de vinagre sem o esmagar. Moldar o nigiri delicadamente: deve manter a forma sem ficar compacto.",
+      "essentials": [
+        "Arroz japonês de grão curto com a aderência adequada.",
+        "Vinagre de arroz, açúcar e sal envolvidos enquanto o arroz está quente.",
+        "Peixe, marisco, ovos ou legumes escolhidos segundo o estilo.",
+        "Nori, wasabi, molho de soja e guarnições usados com moderação."
+      ],
+      "recipe": {
+        "label": "Maki caseiro simples",
+        "yield": "4 rolos",
+        "time": "cerca de 50 min",
+        "ingredients": [
+          "300 g de arroz para sushi",
+          "3,5 dl de água",
+          "4 colheres de sopa de vinagre de arroz",
+          "2 colheres de sopa de açúcar",
+          "1 colher de chá de sal",
+          "4 folhas de nori",
+          "abacate e pepino cortados em palitos",
+          "200 g de salmão cozinhado ou outra cobertura segura",
+          "molho de soja e gengibre em conserva"
+        ],
+        "steps": [
+          "Lavar o arroz até a água ficar quase transparente e escorrer antes de cozer.",
+          "Cozer o arroz segundo as instruções da embalagem e deixar repousar com a tampa colocada.",
+          "Dissolver o açúcar e o sal no vinagre de arroz e envolver delicadamente a mistura no arroz quente.",
+          "Espalhar uma camada fina de arroz sobre o nori, dispor o recheio em linha e enrolar firmemente com uma esteira de bambu ou papel vegetal.",
+          "Deixar os rolos repousar alguns minutos e cortar com uma faca afiada e húmida."
+        ]
+      },
+      "variants": [
+        "Nigiri: arroz moldado à mão com uma cobertura.",
+        "Maki: arroz e recheio enrolados em nori.",
+        "Chirashi: arroz de sushi servido numa taça com coberturas distribuídas por cima.",
+        "Temaki: nori enrolado à mão em forma de cone."
+      ],
+      "serving": [
+        "O sushi é melhor quando o arroz não está frio de frigorífico.",
+        "O molho de soja serve de tempero, não para mergulhar completamente as peças; as mais delicadas precisam de pouco."
+      ],
+      "commonMistakes": [
+        "Arroz demasiado húmido que fica empapado.",
+        "Demasiado arroz no rolo de maki.",
+        "Comprimir demasiado o arroz, perdendo a sua textura."
+      ]
+    },
+    "es": {
+      "overview": "El sushi gira principalmente en torno al arroz. El arroz de sushi sazonado constituye la base del nigiri, maki, chirashi y muchas otras formas, mientras que el pescado crudo es solo una de varias coberturas y rellenos posibles.",
+      "history": "El sushi tiene raíces históricas en la conservación del pescado con arroz fermentado, pero el sushi Edomae moderno se desarrolló en Edo, la actual Tokio, como una forma rápida de servir ingredientes más frescos. Hoy el sushi abarca estilos muy tradicionales y modernos.",
+      "flavor": "Un buen sushi equilibra la suave acidez y el dulzor del arroz con la sal, el umami y el carácter de los ingredientes. La temperatura y la textura son tan importantes como el sabor.",
+      "technique": "Lavar el arroz, cocerlo con precisión e incorporar la mezcla de vinagre sin aplastarlo. Moldear el nigiri con suavidad: debe mantener su forma sin quedar compacto.",
+      "essentials": [
+        "Arroz japonés de grano corto con la adherencia adecuada.",
+        "Vinagre de arroz, azúcar y sal incorporados mientras el arroz está caliente.",
+        "Pescado, marisco, huevos o verduras según el estilo.",
+        "Nori, wasabi, salsa de soja y guarniciones utilizados con moderación."
+      ],
+      "recipe": {
+        "label": "Maki casero sencillo",
+        "yield": "4 rollos",
+        "time": "aprox. 50 min",
+        "ingredients": [
+          "300 g de arroz para sushi",
+          "3,5 dl de agua",
+          "4 cucharadas de vinagre de arroz",
+          "2 cucharadas de azúcar",
+          "1 cucharadita de sal",
+          "4 hojas de nori",
+          "aguacate y pepino cortados en bastones",
+          "200 g de salmón cocinado u otra cobertura segura",
+          "salsa de soja y jengibre encurtido"
+        ],
+        "steps": [
+          "Lavar el arroz hasta que el agua salga casi transparente y escurrir antes de cocer.",
+          "Cocer el arroz según las instrucciones del paquete y dejar reposar con la tapa puesta.",
+          "Disolver el azúcar y la sal en el vinagre de arroz e incorporar suavemente la mezcla al arroz caliente.",
+          "Extender una capa fina de arroz sobre el nori, colocar el relleno en línea y enrollar firmemente con una esterilla de bambú o papel de horno.",
+          "Dejar reposar los rollos unos minutos y cortar con un cuchillo afilado y húmedo."
+        ]
+      },
+      "variants": [
+        "Nigiri: arroz moldeado a mano con una cobertura.",
+        "Maki: arroz y relleno enrollados en nori.",
+        "Chirashi: arroz de sushi servido en un bol con coberturas repartidas por encima.",
+        "Temaki: nori enrollado a mano en forma de cono."
+      ],
+      "serving": [
+        "El sushi está mejor cuando el arroz no está frío de la nevera.",
+        "La salsa de soja se utiliza como condimento, no como baño; las piezas delicadas necesitan poca."
+      ],
+      "commonMistakes": [
+        "Arroz demasiado húmedo que queda pastoso.",
+        "Demasiado arroz en el rollo de maki.",
+        "Comprimir demasiado el arroz hasta perder su textura."
+      ]
+    },
+    "de": {
+      "overview": "Bei Sushi geht es in erster Linie um den Reis. Gewürzter Sushireis bildet die Grundlage von Nigiri, Maki, Chirashi und vielen weiteren Formen; roher Fisch ist nur einer von mehreren möglichen Belägen und Füllungen.",
+      "history": "Sushi hat historische Wurzeln in der Konservierung von Fisch mit fermentiertem Reis. Modernes Edomae-Sushi entwickelte sich jedoch in Edo, dem heutigen Tokio, als schnelle Art, frischere Zutaten zu servieren. Heute umfasst Sushi sowohl sehr traditionelle als auch moderne Stile.",
+      "flavor": "Gutes Sushi verbindet die milde Säure und Süße des Reises mit Salz, Umami und dem Charakter der Zutaten. Temperatur und Textur sind ebenso wichtig wie der Geschmack.",
+      "technique": "Reis waschen, präzise garen und die Essigmischung unterheben, ohne ihn zu zerdrücken. Nigiri vorsichtig formen: Es soll zusammenhalten, ohne kompakt zu sein.",
+      "essentials": [
+        "Japanischer Rundkornreis mit der richtigen Klebrigkeit.",
+        "Reisessig, Zucker und Salz, unter den noch warmen Reis gehoben.",
+        "Fisch, Meeresfrüchte, Eier oder Gemüse je nach Stil.",
+        "Nori, Wasabi, Sojasauce und Garnituren sparsam eingesetzt."
+      ],
+      "recipe": {
+        "label": "Einfache hausgemachte Maki",
+        "yield": "4 Rollen",
+        "time": "ca. 50 Min.",
+        "ingredients": [
+          "300 g Sushireis",
+          "3,5 dl Wasser",
+          "4 EL Reisessig",
+          "2 EL Zucker",
+          "1 TL Salz",
+          "4 Noriblätter",
+          "Avocado und Gurke in Stifte geschnitten",
+          "200 g gegarter Lachs oder ein anderer sicherer Belag",
+          "Sojasauce und eingelegter Ingwer"
+        ],
+        "steps": [
+          "Reis waschen, bis das Wasser fast klar ist, und vor dem Garen abtropfen lassen.",
+          "Reis nach Packungsanweisung kochen und zugedeckt ruhen lassen.",
+          "Zucker und Salz im Reisessig auflösen und vorsichtig unter den warmen Reis heben.",
+          "Eine dünne Reisschicht auf dem Nori verteilen, die Füllung in einer Linie anordnen und mithilfe einer Bambusmatte oder Backpapier fest aufrollen.",
+          "Rollen einige Minuten ruhen lassen und mit einem feuchten, scharfen Messer aufschneiden."
+        ]
+      },
+      "variants": [
+        "Nigiri: von Hand geformter Reis mit einem Belag.",
+        "Maki: Reis und Füllung in Nori gerollt.",
+        "Chirashi: Sushireis in einer Schüssel mit darüber verteilten Belägen.",
+        "Temaki: von Hand zu einer Tüte gerolltes Nori."
+      ],
+      "serving": [
+        "Sushi schmeckt am besten, wenn der Reis nicht kühlschrankkalt ist.",
+        "Sojasauce dient zum Würzen, nicht zum Baden; empfindliche Stücke benötigen wenig."
+      ],
+      "commonMistakes": [
+        "Zu feuchter Reis, der matschig wird.",
+        "Zu viel Reis in der Maki-Rolle.",
+        "Den Reis so fest zusammendrücken, dass seine Textur verloren geht."
+      ]
+    }
+  },
+  "gyoza": {
+    "fr": {
+      "overview": "Les gyozas se reconnaissent au contraste entre une base dorée et croustillante et une pâte souple cuite à la vapeur. La farce est souvent composée de porc et de chou, mais les versions aux légumes, au poulet et aux fruits de mer sont courantes.",
+      "history": "Les gyozas japonais sont étroitement apparentés aux jiaozi chinois. Le plat s’est répandu au Japon au XXe siècle et a développé son propre style, souvent avec une pâte plus fine et un goût d’ail plus marqué.",
+      "flavor": "Une farce juteuse, salée et aromatique rencontre une pâte douce et une croûte bien grillée. Une simple sauce soja et vinaigre apporte acidité et équilibre.",
+      "technique": "La méthode classique à la poêle associe cuisson à l’huile et à la vapeur : dorer d’abord dans l’huile, ajouter un peu d’eau sous un couvercle, puis faire revenir sans eau pour retrouver le croustillant.",
+      "essentials": [
+        "Fines feuilles de pâte pour gyozas ou raviolis.",
+        "Chou finement haché et aromates tels que gingembre, ail et oignons nouveaux.",
+        "Farce au porc, au poulet, aux champignons ou aux légumes.",
+        "Sauce soja, huile de sésame et vinaigre de riz pour assaisonner et tremper."
+      ],
+      "recipe": {
+        "label": "Gyozas à la poêle",
+        "yield": "env. 28 pièces",
+        "time": "env. 55 min",
+        "ingredients": [
+          "28 feuilles de pâte à gyozas",
+          "300 g de porc haché",
+          "200 g de chou blanc finement émincé",
+          "2 oignons nouveaux",
+          "1 c. à soupe de gingembre râpé",
+          "1 gousse d’ail",
+          "1,5 c. à soupe de sauce soja",
+          "1 c. à café d’huile de sésame",
+          "huile neutre",
+          "1 dl d’eau"
+        ],
+        "steps": [
+          "Saler légèrement le chou, laisser reposer dix minutes et presser pour éliminer l’excès de liquide.",
+          "Mélanger chou, viande, oignons nouveaux, gingembre, ail, sauce soja et huile de sésame.",
+          "Déposer une petite cuillerée de farce sur chaque feuille, humidifier le bord et replier pour bien fermer.",
+          "Faire dorer la base des gyozas dans l’huile, ajouter l’eau et couvrir.",
+          "Cuire à la vapeur jusqu’à cuisson complète de la farce, retirer le couvercle et laisser la base redevenir croustillante."
+        ]
+      },
+      "variants": [
+        "Yaki gyoza : poêlés et cuits à la vapeur.",
+        "Sui gyoza : cuits à l’eau ou au bouillon.",
+        "Age gyoza : frits et entièrement croustillants."
+      ],
+      "serving": [
+        "Servir directement à la sortie de la poêle avec de la sauce soja et du vinaigre de riz.",
+        "On peut ajouter de l’huile pimentée à la sauce pour davantage de piquant."
+      ],
+      "commonMistakes": [
+        "Trop de farce, empêchant de fermer le ravioli.",
+        "Farce au chou trop humide, qui fait éclater la pâte pendant la cuisson.",
+        "Omettre la dernière cuisson sans eau et perdre le croustillant de la base."
+      ]
+    },
+    "pt": {
+      "overview": "Os gyoza reconhecem-se pelo contraste entre uma base dourada e estaladiça e uma massa macia cozida a vapor. O recheio é frequentemente de porco e couve, mas também são comuns versões de legumes, frango e marisco.",
+      "history": "Os gyoza japoneses estão estreitamente relacionados com os jiaozi chineses. O prato difundiu-se no Japão durante o século XX e desenvolveu um estilo próprio, frequentemente com massa mais fina e sabor a alho mais intenso.",
+      "flavor": "Um recheio suculento, salgado e aromático contrasta com a massa suave e uma crosta tostada. Um simples molho de soja e vinagre proporciona acidez e equilíbrio.",
+      "technique": "O método clássico na frigideira combina fritura e vapor: primeiro alourar em óleo, depois acrescentar um pouco de água e tapar, e por fim fritar sem água para recuperar a textura estaladiça.",
+      "essentials": [
+        "Folhas finas de massa para gyoza ou dumplings.",
+        "Couve finamente picada e aromáticos como gengibre, alho e cebolinha-verde.",
+        "Recheio de porco, frango, cogumelos ou legumes.",
+        "Molho de soja, óleo de sésamo e vinagre de arroz para temperar e acompanhar."
+      ],
+      "recipe": {
+        "label": "Gyoza na frigideira",
+        "yield": "cerca de 28 unidades",
+        "time": "cerca de 55 min",
+        "ingredients": [
+          "28 folhas de massa para gyoza",
+          "300 g de carne de porco picada",
+          "200 g de couve branca finamente cortada",
+          "2 cebolinhas-verdes",
+          "1 colher de sopa de gengibre ralado",
+          "1 dente de alho",
+          "1,5 colheres de sopa de molho de soja",
+          "1 colher de chá de óleo de sésamo",
+          "óleo neutro",
+          "1 dl de água"
+        ],
+        "steps": [
+          "Salgar ligeiramente a couve, deixar repousar dez minutos e espremer o excesso de líquido.",
+          "Misturar a couve, a carne, a cebolinha-verde, o gengibre, o alho, o molho de soja e o óleo de sésamo.",
+          "Colocar uma pequena colher de recheio em cada folha, humedecer a borda e dobrar para fechar bem.",
+          "Fritar os gyoza em óleo até dourarem por baixo, juntar água e tapar.",
+          "Cozer a vapor até o recheio estar completamente cozinhado, destapar e deixar a base voltar a ficar estaladiça."
+        ]
+      },
+      "variants": [
+        "Yaki gyoza: fritos na frigideira e cozidos a vapor.",
+        "Sui gyoza: cozidos em água ou caldo.",
+        "Age gyoza: fritos em imersão e estaladiços em toda a superfície."
+      ],
+      "serving": [
+        "Servir diretamente da frigideira com molho de soja e vinagre de arroz.",
+        "Pode juntar-se óleo de malagueta ao molho para aumentar o picante."
+      ],
+      "commonMistakes": [
+        "Demasiado recheio, impedindo que a massa feche.",
+        "Recheio de couve demasiado húmido que rompe a massa durante a cozedura.",
+        "Omitir a etapa final de fritura sem água e perder a base estaladiça."
+      ]
+    },
+    "es": {
+      "overview": "Las gyozas se reconocen por el contraste entre una base dorada y crujiente y una masa suave cocida al vapor. El relleno suele ser de cerdo y col, pero son habituales las versiones de verduras, pollo y marisco.",
+      "history": "Las gyozas japonesas están estrechamente relacionadas con los jiaozi chinos. El plato se extendió por Japón durante el siglo XX y desarrolló un estilo propio, a menudo con masa más fina y sabor a ajo más intenso.",
+      "flavor": "Un relleno jugoso, salado y aromático contrasta con una masa suave y una corteza tostada. Una sencilla salsa de soja y vinagre aporta acidez y equilibrio.",
+      "technique": "El método clásico en sartén combina fritura y vapor: primero dorar en aceite, después añadir un poco de agua y tapar, y por último freír sin agua para recuperar la textura crujiente.",
+      "essentials": [
+        "Obleas finas de gyoza o empanadilla.",
+        "Col finamente picada y aromáticos como jengibre, ajo y cebolleta.",
+        "Relleno de cerdo, pollo, setas o verduras.",
+        "Salsa de soja, aceite de sésamo y vinagre de arroz para condimentar y mojar."
+      ],
+      "recipe": {
+        "label": "Gyozas a la sartén",
+        "yield": "aprox. 28 unidades",
+        "time": "aprox. 55 min",
+        "ingredients": [
+          "28 obleas de gyoza",
+          "300 g de carne picada de cerdo",
+          "200 g de col blanca cortada en tiras finas",
+          "2 cebolletas",
+          "1 cucharada de jengibre rallado",
+          "1 diente de ajo",
+          "1,5 cucharadas de salsa de soja",
+          "1 cucharadita de aceite de sésamo",
+          "aceite neutro",
+          "1 dl de agua"
+        ],
+        "steps": [
+          "Salar ligeramente la col, dejar reposar diez minutos y escurrir el exceso de líquido apretándola.",
+          "Mezclar la col, la carne, las cebolletas, el jengibre, el ajo, la salsa de soja y el aceite de sésamo.",
+          "Colocar una cucharada pequeña de relleno en cada oblea, humedecer el borde y doblar para sellar bien.",
+          "Freír las gyozas en aceite hasta dorar la base, añadir agua y tapar.",
+          "Cocer al vapor hasta que el relleno esté completamente hecho, destapar y dejar que la base vuelva a quedar crujiente."
+        ]
+      },
+      "variants": [
+        "Yaki gyoza: fritas en sartén y cocidas al vapor.",
+        "Sui gyoza: hervidas en agua o caldo.",
+        "Age gyoza: fritas en abundante aceite y crujientes por completo."
+      ],
+      "serving": [
+        "Servir recién hechas con salsa de soja y vinagre de arroz.",
+        "Se puede añadir aceite de chile a la salsa para aumentar el picante."
+      ],
+      "commonMistakes": [
+        "Demasiado relleno, que impide cerrar la empanadilla.",
+        "Relleno de col demasiado húmedo que rompe la masa durante la cocción.",
+        "Omitir la última fritura sin agua y perder la base crujiente."
+      ]
+    },
+    "de": {
+      "overview": "Gyoza erkennt man am Kontrast zwischen goldbrauner, knuspriger Unterseite und weichem, gedämpftem Teig. Die Füllung besteht oft aus Schweinefleisch und Kohl, doch Gemüse-, Hähnchen- und Meeresfrüchtevarianten sind verbreitet.",
+      "history": "Japanische Gyoza sind eng mit chinesischen Jiaozi verwandt. Das Gericht verbreitete sich im 20. Jahrhundert in Japan und entwickelte einen eigenen Stil, oft mit dünneren Teighüllen und kräftigerem Knoblauchgeschmack.",
+      "flavor": "Eine saftige, salzige und aromatische Füllung trifft auf milden Teig und eine ausgeprägte Bratkruste. Ein einfacher Dip aus Sojasauce und Essig sorgt für Säure und Ausgewogenheit.",
+      "technique": "Die klassische Pfannenmethode kombiniert Braten und Dämpfen: zuerst in Öl anbraten, dann etwas Wasser zugeben und zugedeckt dämpfen, schließlich ohne Wasser weiterbraten, damit die Unterseite wieder knusprig wird.",
+      "essentials": [
+        "Dünne Gyoza- oder Teigtaschenblätter.",
+        "Fein gehackter Kohl und aromatische Zutaten wie Ingwer, Knoblauch und Frühlingszwiebeln.",
+        "Füllung aus Schweinefleisch, Hähnchen, Pilzen oder Gemüse.",
+        "Sojasauce, Sesamöl und Reisessig zum Würzen und Dippen."
+      ],
+      "recipe": {
+        "label": "Gyoza aus der Pfanne",
+        "yield": "ca. 28 Stück",
+        "time": "ca. 55 Min.",
+        "ingredients": [
+          "28 Gyoza-Teigblätter",
+          "300 g Schweinehackfleisch",
+          "200 g fein geschnittener Weißkohl",
+          "2 Frühlingszwiebeln",
+          "1 EL geriebener Ingwer",
+          "1 Knoblauchzehe",
+          "1,5 EL Sojasauce",
+          "1 TL Sesamöl",
+          "neutrales Öl",
+          "1 dl Wasser"
+        ],
+        "steps": [
+          "Kohl leicht salzen, zehn Minuten stehen lassen und überschüssige Flüssigkeit ausdrücken.",
+          "Kohl, Fleisch, Frühlingszwiebeln, Ingwer, Knoblauch, Sojasauce und Sesamöl mischen.",
+          "Auf jedes Teigblatt einen kleinen Löffel Füllung geben, Rand befeuchten und zum festen Verschließen zusammenfalten.",
+          "Gyoza in Öl braten, bis die Unterseite goldbraun ist, Wasser zugeben und Deckel auflegen.",
+          "Dämpfen, bis die Füllung durchgegart ist, Deckel abnehmen und die Unterseite wieder knusprig werden lassen."
+        ]
+      },
+      "variants": [
+        "Yaki Gyoza: in der Pfanne gebraten und gedämpft.",
+        "Sui Gyoza: in Wasser oder Brühe gekocht.",
+        "Age Gyoza: frittiert und rundum knusprig."
+      ],
+      "serving": [
+        "Direkt aus der Pfanne mit Sojasauce und Reisessig servieren.",
+        "Für mehr Schärfe kann Chiliöl in den Dip gegeben werden."
+      ],
+      "commonMistakes": [
+        "Zu viel Füllung, wodurch sich die Teigtasche nicht verschließen lässt.",
+        "Zu feuchte Kohlfüllung, die die Teighülle beim Garen aufreißen lässt.",
+        "Die abschließende Bratphase ohne Wasser auslassen und die knusprige Unterseite verlieren."
+      ]
+    }
+  },
+  "tom-yum": {
+    "fr": {
+      "overview": "Le tom yum est une soupe aromatique dont le bouillon porte un parfum intense d’herbes et d’agrumes. Il doit rester vif et frais plutôt que lourd, même lorsque de la pâte de piment ou du lait est ajouté à une version crémeuse.",
+      "history": "Le tom yum est étroitement associé à la cuisine du centre de la Thaïlande et se décline en de nombreuses variantes. Le tom yum goong aux crevettes est le plus connu à l’étranger.",
+      "flavor": "Acide, piquant, salé et parfumé aux agrumes, avec une douceur provenant des ingrédients plutôt que d’un excès de sucre.",
+      "technique": "Les aromates sont légèrement écrasés et infusés dans le bouillon, mais ne se mangent généralement pas. Ajouter le jus de citron vert vers la fin pour préserver sa fraîcheur.",
+      "essentials": [
+        "Citronnelle, galanga et feuilles de combava.",
+        "Piment et sauce de poisson.",
+        "Jus de citron vert pour une acidité fraîche.",
+        "Crevettes, champignons ou autres ingrédients à cuisson rapide."
+      ],
+      "recipe": {
+        "label": "Soupe inspirée du tom yum goong",
+        "yield": "4 portions",
+        "time": "env. 30 min",
+        "ingredients": [
+          "1,2 l de bouillon de poulet ou de fruits de mer",
+          "2 tiges de citronnelle",
+          "30 g de galanga ou de gingembre",
+          "4 feuilles de combava",
+          "2–4 piments thaïlandais",
+          "250 g de champignons",
+          "300 g de crevettes crues",
+          "2 c. à soupe de sauce de poisson",
+          "3 c. à soupe de jus de citron vert",
+          "coriandre"
+        ],
+        "steps": [
+          "Écraser légèrement la citronnelle et le galanga et les faire infuser avec les feuilles de combava et le piment dans le bouillon pendant 10 minutes.",
+          "Ajouter les champignons et cuire jusqu’à ce qu’ils soient tendres.",
+          "Ajouter les crevettes et laisser mijoter juste le temps qu’elles soient bien cuites.",
+          "Retirer la casserole du feu et assaisonner avec la sauce de poisson et le jus de citron vert.",
+          "Servir immédiatement avec de la coriandre ; les aromates peuvent être filtrés ou laissés pour leur parfum."
+        ]
+      },
+      "variants": [
+        "Tom yum goong aux crevettes.",
+        "Tom yum gai au poulet.",
+        "Nam khon : version crémeuse avec pâte de piment.",
+        "Nam sai clair, sans ingrédients crémeux."
+      ],
+      "serving": [
+        "Servir très chaud, en soupe ou dans un repas plus complet.",
+        "Du riz en accompagnement atténue le piquant et l’acidité."
+      ],
+      "commonMistakes": [
+        "Faire bouillir trop longtemps le jus de citron vert et perdre son arôme frais.",
+        "Utiliser beaucoup de sucre pour adoucir l’acidité.",
+        "Trop cuire les crevettes ou les champignons."
+      ]
+    },
+    "pt": {
+      "overview": "O tom yum é uma sopa aromática cujo caldo transporta um intenso perfume de ervas e citrinos. Deve ser vivo e fresco, não pesado, mesmo quando se acrescenta pasta de malagueta ou leite a uma versão cremosa.",
+      "history": "O tom yum está intimamente associado à cozinha do centro da Tailândia e tem muitas variantes. O tom yum goong com camarão é o mais conhecido internacionalmente.",
+      "flavor": "Ácido, picante, salgado e perfumado com citrinos, com doçura proveniente dos ingredientes e não de excesso de açúcar.",
+      "technique": "Os aromáticos são ligeiramente esmagados e deixados em infusão no caldo, mas normalmente não são comidos. Juntar o sumo de lima perto do fim para evitar que perca a frescura durante a cozedura.",
+      "essentials": [
+        "Erva-príncipe, galanga e folhas de lima makrut.",
+        "Malagueta e molho de peixe.",
+        "Sumo de lima para uma acidez fresca.",
+        "Camarão, cogumelos ou outros ingredientes de cozedura rápida."
+      ],
+      "recipe": {
+        "label": "Sopa inspirada no tom yum goong",
+        "yield": "4 porções",
+        "time": "cerca de 30 min",
+        "ingredients": [
+          "1,2 l de caldo de galinha ou de marisco",
+          "2 talos de erva-príncipe",
+          "30 g de galanga ou gengibre",
+          "4 folhas de lima makrut",
+          "2–4 malaguetas tailandesas",
+          "250 g de cogumelos",
+          "300 g de camarão cru",
+          "2 colheres de sopa de molho de peixe",
+          "3 colheres de sopa de sumo de lima",
+          "coentros"
+        ],
+        "steps": [
+          "Esmagar ligeiramente a erva-príncipe e a galanga e deixá-las em infusão no caldo com as folhas de lima e a malagueta durante 10 minutos.",
+          "Juntar os cogumelos e cozer até ficarem tenros.",
+          "Juntar o camarão e cozinhar em lume brando apenas até estar bem cozinhado.",
+          "Retirar o tacho do lume e temperar com molho de peixe e sumo de lima.",
+          "Servir de imediato com coentros; os aromáticos podem ser coados ou deixados pelo seu aroma."
+        ]
+      },
+      "variants": [
+        "Tom yum goong com camarão.",
+        "Tom yum gai com frango.",
+        "Nam khon: versão cremosa com pasta de malagueta.",
+        "Nam sai claro, sem elementos cremosos."
+      ],
+      "serving": [
+        "Servir bem quente como sopa ou parte de uma refeição maior.",
+        "Arroz a acompanhar modera o picante e a acidez."
+      ],
+      "commonMistakes": [
+        "Ferver o sumo de lima demasiado tempo e perder o aroma fresco.",
+        "Usar grandes quantidades de açúcar para suavizar a acidez.",
+        "Cozer demasiado o camarão ou os cogumelos."
+      ]
+    },
+    "es": {
+      "overview": "El tom yum es una sopa aromática cuyo caldo lleva una intensa fragancia de hierbas y cítricos. Debe ser vivo y fresco, no pesado, incluso cuando se añade pasta de chile o leche a una versión cremosa.",
+      "history": "El tom yum está estrechamente asociado a la cocina del centro de Tailandia y tiene muchas variantes. El tom yum goong con gambas es el más conocido internacionalmente.",
+      "flavor": "Ácido, picante, salado y fragante a cítricos, con dulzor procedente de los ingredientes en lugar de un exceso de azúcar.",
+      "technique": "Los aromáticos se machacan ligeramente y se infusionan en el caldo, pero normalmente no se comen. El zumo de lima se añade hacia el final para preservar su frescura.",
+      "essentials": [
+        "Hierba limón, galanga y hojas de lima makrut.",
+        "Chile y salsa de pescado.",
+        "Zumo de lima para aportar acidez fresca.",
+        "Gambas, setas u otros ingredientes de cocción rápida."
+      ],
+      "recipe": {
+        "label": "Sopa inspirada en el tom yum goong",
+        "yield": "4 raciones",
+        "time": "aprox. 30 min",
+        "ingredients": [
+          "1,2 l de caldo de pollo o marisco",
+          "2 tallos de hierba limón",
+          "30 g de galanga o jengibre",
+          "4 hojas de lima makrut",
+          "2–4 chiles tailandeses",
+          "250 g de setas",
+          "300 g de gambas crudas",
+          "2 cucharadas de salsa de pescado",
+          "3 cucharadas de zumo de lima",
+          "cilantro"
+        ],
+        "steps": [
+          "Machacar ligeramente la hierba limón y la galanga e infusionarlas con las hojas de lima y el chile en el caldo durante 10 minutos.",
+          "Añadir las setas y cocer hasta que estén tiernas.",
+          "Añadir las gambas y cocer suavemente solo hasta que estén bien hechas.",
+          "Retirar la olla del fuego y condimentar con salsa de pescado y zumo de lima.",
+          "Servir inmediatamente con cilantro; los aromáticos pueden colarse o dejarse para aportar fragancia."
+        ]
+      },
+      "variants": [
+        "Tom yum goong con gambas.",
+        "Tom yum gai con pollo.",
+        "Nam khon: versión cremosa con pasta de chile.",
+        "Nam sai claro, sin ingredientes cremosos."
+      ],
+      "serving": [
+        "Servir muy caliente como sopa o parte de una comida más amplia.",
+        "El arroz como acompañamiento modera el picante y la acidez."
+      ],
+      "commonMistakes": [
+        "Hervir el zumo de lima demasiado tiempo y perder su aroma fresco.",
+        "Usar grandes cantidades de azúcar para suavizar la acidez.",
+        "Cocer demasiado las gambas o las setas."
+      ]
+    },
+    "de": {
+      "overview": "Tom Yum ist eine aromatische Suppe, deren Brühe intensiv nach Kräutern und Zitrusfrüchten duftet. Sie soll frisch und lebendig statt schwer schmecken, auch wenn einer cremigen Variante Chilipaste oder Milch zugegeben wird.",
+      "history": "Tom Yum ist eng mit der zentralthailändischen Küche verbunden und kommt in vielen Varianten vor. Tom Yum Goong mit Garnelen ist international am bekanntesten.",
+      "flavor": "Sauer, scharf, salzig und zitrusfrisch duftend, mit Süße aus den Zutaten statt einem ausgeprägten Zuckergeschmack.",
+      "technique": "Die aromatischen Zutaten werden leicht angedrückt und in der Brühe ziehen gelassen, aber normalerweise nicht mitgegessen. Limettensaft erst gegen Ende zugeben, damit seine Frische nicht verkocht.",
+      "essentials": [
+        "Zitronengras, Galgant und Makrut-Limettenblätter.",
+        "Chili und Fischsauce.",
+        "Limettensaft für frische Säure.",
+        "Garnelen, Pilze oder andere schnell garende Zutaten."
+      ],
+      "recipe": {
+        "label": "Tom-Yum-Goong-inspirierte Suppe",
+        "yield": "4 Portionen",
+        "time": "ca. 30 Min.",
+        "ingredients": [
+          "1,2 l Hühner- oder Meeresfrüchtebrühe",
+          "2 Stängel Zitronengras",
+          "30 g Galgant oder Ingwer",
+          "4 Makrut-Limettenblätter",
+          "2–4 Thai-Chilis",
+          "250 g Pilze",
+          "300 g rohe Garnelen",
+          "2 EL Fischsauce",
+          "3 EL Limettensaft",
+          "Koriander"
+        ],
+        "steps": [
+          "Zitronengras und Galgant leicht andrücken und mit Limettenblättern und Chili 10 Minuten in der Brühe ziehen lassen.",
+          "Pilze zugeben und weich garen.",
+          "Garnelen zugeben und nur so lange köcheln lassen, bis sie durchgegart sind.",
+          "Topf vom Herd nehmen und mit Fischsauce und Limettensaft abschmecken.",
+          "Sofort mit Koriander servieren; die aromatischen Zutaten können abgeseiht oder für ihren Duft in der Suppe belassen werden."
+        ]
+      },
+      "variants": [
+        "Tom Yum Goong mit Garnelen.",
+        "Tom Yum Gai mit Hähnchen.",
+        "Nam Khon: cremige Variante mit Chilipaste.",
+        "Klares Nam Sai ohne cremige Zutaten."
+      ],
+      "serving": [
+        "Sehr heiß als Suppe oder Teil einer größeren Mahlzeit servieren.",
+        "Reis als Beilage mildert Schärfe und Säure."
+      ],
+      "commonMistakes": [
+        "Limettensaft zu lange kochen und sein frisches Aroma verlieren.",
+        "Viel Zucker verwenden, um die Säure abzumildern.",
+        "Garnelen oder Pilze zu lange garen."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
