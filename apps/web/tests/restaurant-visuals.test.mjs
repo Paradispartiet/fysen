@@ -234,6 +234,7 @@ test('Olivia and Døgnvill use their original logos at the verified Oslo locatio
     '/restaurants/dognvill/logo.svg');
 });
 
+// Original assets are now installed from the reviewed artifact; exercise their catalog bindings.
 test('Mamma Pizza and Lofthus retain branch-specific original logo identities', () => {
   for (const [name,address,brand] of [
     ['Mamma Pizza','Dronningens gate 22','mamma-italiana'],
