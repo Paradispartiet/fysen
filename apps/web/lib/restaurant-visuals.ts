@@ -304,6 +304,17 @@ const theatercafeen = {
   licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
 } as const;
 
+const frognerseteren = {
+  logo: null,
+  exterior: "/restaurants/frognerseteren/exterior.jpg",
+  exteriorOriginal: "/restaurants/frognerseteren/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Frogners%C3%A6teren_restaurant.jpg",
+  photoCredit: "Bjørn Erik Pedersen",
+  photoDate: "2009-03-18",
+  licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -314,6 +325,7 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (["frognerseteren finstua", "frognerseteren"].includes(name) && /^holmenkollveien 200(?: |$)/u.test(address)) return frognerseteren;
   if (["theatercaféen", "theatercafeen"].includes(name) && /^stortingsgata 24(?: |$)/u.test(address)) return theatercafeen;
   if (["engebret café", "engebret cafe"].includes(name) && /^bankplassen 1(?: ?b)?(?: |$)/u.test(address)) return engebret;
   if (["mamma pizza", "mamma pizza osteria italiana"].includes(name) && /^dronningens gate 22(?: |$)/u.test(address)) return mammaItaliana;

@@ -389,3 +389,13 @@ test('Theatercafeen facade is attributed and matched to Stortingsgata 24 only', 
   assert.equal(v.interior,null);
   assert.equal(restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 240'}),null);
 });
+
+// Reviewed original and display assets are installed.
+test('Frognerseteren Finstua shows the attributed building exterior and full original', () => {
+ const v=restaurantVisuals({name:'Frognerseteren Finstua',address:'Holmenkollveien 200, 0791 Oslo'});
+ assert.equal(v?.exterior,'/restaurants/frognerseteren/exterior.jpg');
+ assert.equal(v?.exteriorOriginal,'/restaurants/frognerseteren/exterior-original.jpg');
+ assert.equal(v?.photoCredit,'Bjørn Erik Pedersen');
+ assert.equal(v?.interior,null);
+ assert.equal(restaurantVisuals({name:'Frognerseteren Finstua',address:'Holmenkollveien 2000'}),null);
+});
