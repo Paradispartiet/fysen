@@ -2200,5 +2200,607 @@ export const draftInternationalLegacyArticles2 = {
         "Garsaft wegschütten, statt ihn wieder unter das Fleisch zu mischen."
       ]
     }
+  },
+  "pozole": {
+    "fr": {
+      "overview": "Le pozole repose autant sur le maïs que sur le bouillon. Les gros grains de maïs nixtamalisé ont un arôme caractéristique, presque floral, et une texture ferme ; le ragoût chaud est équilibré à table par le chou, le radis, l’oignon, le citron vert, le piment et l’origan.",
+      "history": "Le pozole plonge ses racines dans les traditions précolombiennes du maïs et existe sous de nombreuses formes régionales au Mexique. Les pozoles rouge, vert et blanc illustrent les variations d’une même idée selon les piments, les herbes et les techniques locales.",
+      "flavor": "Bouillon profond et chaleureux au goût marqué de maïs, relevé au service par une acidité fraîche et la texture des légumes crus.",
+      "technique": "Le maïs nixtamalisé doit être parfaitement tendre sans se défaire, et la viande doit mijoter doucement pour préserver la limpidité du bouillon. Ajouter les garnitures à table, pas pendant la cuisson.",
+      "essentials": [
+        "Maïs nixtamalisé ou maïs à pozole.",
+        "Bouillon et souvent porc ou poulet.",
+        "Base de piments ou d’herbes selon le style régional.",
+        "Nombreuses garnitures fraîches : chou, radis, oignon, citron vert et origan."
+      ],
+      "recipe": {
+        "label": "Ragoût inspiré du pozole rojo",
+        "yield": "6 portions",
+        "time": "env. 2,5 heures",
+        "ingredients": [
+          "1,2 kg d’épaule de porc en gros morceaux",
+          "2 grandes boîtes de maïs nixtamalisé, rincé",
+          "4 piments guajillo",
+          "2 piments ancho",
+          "1 oignon",
+          "4 gousses d’ail",
+          "2 l d’eau ou de bouillon",
+          "origan",
+          "chou et radis",
+          "citron vert et tostadas pour servir"
+        ],
+        "steps": [
+          "Faire mijoter doucement le porc, un demi-oignon et l’ail dans le bouillon jusqu’à ce que la viande soit tendre.",
+          "Griller et faire tremper les piments puis les mixer avec un peu de bouillon en une sauce lisse.",
+          "Filtrer la sauce pimentée dans la marmite et ajouter le maïs nixtamalisé.",
+          "Laisser mijoter jusqu’à ce que le maïs soit tendre et les saveurs du bouillon bien mêlées, puis effilocher ou partager la viande.",
+          "Servir avec des bols de chou finement émincé, radis, oignon, origan, citron vert et tostadas croustillantes."
+        ]
+      },
+      "variants": [
+        "Pozole blanco sans couleur dominante de piments ou d’herbes.",
+        "Pozole rojo aux piments rouges séchés.",
+        "Pozole verde aux piments verts, herbes et ingrédients régionaux."
+      ],
+      "serving": [
+        "Chaque convive compose son propre équilibre de piquant, d’acidité et de croquant à table.",
+        "Les tostadas ou d’autres produits de maïs croustillants apportent de la texture."
+      ],
+      "commonMistakes": [
+        "Utiliser du maïs ordinaire à la place du maïs nixtamalisé et perdre l’essence du plat.",
+        "Cuire les garnitures dans le ragoût et perdre leur fraîcheur.",
+        "Faire bouillir trop vivement, desséchant la viande et troublant le bouillon."
+      ]
+    },
+    "pt": {
+      "overview": "O pozole depende tanto do milho como do caldo. Os grandes grãos de milho nixtamalizado têm um aroma característico, quase floral, e uma textura firme; o guisado quente é equilibrado à mesa com couve, rabanete, cebola, lima, malagueta e orégãos.",
+      "history": "O pozole tem raízes profundas nas tradições pré-colombianas do milho e existe em muitas formas regionais no México. Os pozoles vermelho, verde e branco mostram como a mesma ideia varia com as malaguetas, ervas e técnicas locais.",
+      "flavor": "Caldo profundo e reconfortante com sabor marcado a milho, realçado ao servir pela acidez fresca e pela textura dos legumes crus.",
+      "technique": "O milho nixtamalizado deve ficar completamente tenro sem se desfazer, e a carne deve cozinhar suavemente para manter o caldo límpido. Juntar as guarnições à mesa, não durante a cozedura.",
+      "essentials": [
+        "Milho nixtamalizado ou milho para pozole.",
+        "Caldo e frequentemente carne de porco ou frango.",
+        "Base de malaguetas ou ervas conforme o estilo regional.",
+        "Muitas guarnições frescas: couve, rabanete, cebola, lima e orégãos."
+      ],
+      "recipe": {
+        "label": "Guisado inspirado no pozole rojo",
+        "yield": "6 porções",
+        "time": "cerca de 2,5 horas",
+        "ingredients": [
+          "1,2 kg de pá de porco em pedaços grandes",
+          "2 latas grandes de milho nixtamalizado, lavado",
+          "4 malaguetas guajillo",
+          "2 malaguetas ancho",
+          "1 cebola",
+          "4 dentes de alho",
+          "2 l de água ou caldo",
+          "orégãos",
+          "couve e rabanete",
+          "lima e tostadas para servir"
+        ],
+        "steps": [
+          "Cozinhar suavemente o porco, meia cebola e o alho no caldo até a carne ficar tenra.",
+          "Tostar e demolhar as malaguetas e triturar com um pouco de caldo até obter um molho liso.",
+          "Coar o molho de malagueta para o tacho e juntar o milho nixtamalizado.",
+          "Cozinhar em lume brando até o milho ficar tenro e os sabores do caldo se fundirem, depois desfiar ou dividir a carne.",
+          "Servir com taças de couve finamente cortada, rabanete, cebola, orégãos, lima e tostadas estaladiças."
+        ]
+      },
+      "variants": [
+        "Pozole blanco sem cor dominante de malaguetas ou ervas.",
+        "Pozole rojo com malaguetas vermelhas secas.",
+        "Pozole verde com malaguetas verdes, ervas e ingredientes regionais."
+      ],
+      "serving": [
+        "Cada pessoa cria à mesa o seu próprio equilíbrio de picante, acidez e textura estaladiça.",
+        "Tostadas ou outros produtos de milho estaladiços acrescentam textura."
+      ],
+      "commonMistakes": [
+        "Usar milho comum em vez de milho nixtamalizado e perder a essência do prato.",
+        "Cozinhar as guarnições no guisado e perder a frescura.",
+        "Ferver demasiado vigorosamente, secando a carne e tornando o caldo turvo."
+      ]
+    },
+    "es": {
+      "overview": "El pozole depende tanto del maíz como del caldo. Los grandes granos de maíz nixtamalizado tienen un aroma característico, casi floral, y una textura firme; el guiso caliente se equilibra en la mesa con col, rábano, cebolla, lima, chile y orégano.",
+      "history": "El pozole tiene raíces profundas en las tradiciones precolombinas del maíz y existe en muchas formas regionales de México. Los pozoles rojo, verde y blanco muestran cómo la misma idea cambia con los chiles, las hierbas y las técnicas locales.",
+      "flavor": "Caldo profundo y reconfortante con marcado sabor a maíz, realzado al servir por la acidez fresca y la textura de las verduras crudas.",
+      "technique": "El maíz nixtamalizado debe quedar completamente tierno sin deshacerse, y la carne debe cocerse suavemente para mantener el caldo claro. Añadir las guarniciones en la mesa, no durante la cocción.",
+      "essentials": [
+        "Maíz nixtamalizado o maíz pozolero.",
+        "Caldo y a menudo cerdo o pollo.",
+        "Base de chiles o hierbas según el estilo regional.",
+        "Abundantes guarniciones frescas: col, rábano, cebolla, lima y orégano."
+      ],
+      "recipe": {
+        "label": "Guiso inspirado en el pozole rojo",
+        "yield": "6 raciones",
+        "time": "aprox. 2,5 horas",
+        "ingredients": [
+          "1,2 kg de espaldilla de cerdo en trozos grandes",
+          "2 latas grandes de maíz pozolero, enjuagado",
+          "4 chiles guajillo",
+          "2 chiles ancho",
+          "1 cebolla",
+          "4 dientes de ajo",
+          "2 l de agua o caldo",
+          "orégano",
+          "col y rábano",
+          "lima y tostadas para servir"
+        ],
+        "steps": [
+          "Cocer suavemente el cerdo, media cebolla y el ajo en el caldo hasta que la carne esté tierna.",
+          "Tostar y remojar los chiles y triturarlos con un poco de caldo hasta obtener una salsa lisa.",
+          "Colar la salsa de chile en la olla y añadir el maíz pozolero.",
+          "Cocer a fuego lento hasta que el maíz esté tierno y los sabores del caldo se integren; después deshebrar o repartir la carne.",
+          "Servir con boles de col finamente cortada, rábano, cebolla, orégano, lima y tostadas crujientes."
+        ]
+      },
+      "variants": [
+        "Pozole blanco sin color dominante de chiles o hierbas.",
+        "Pozole rojo con chiles rojos secos.",
+        "Pozole verde con chiles verdes, hierbas e ingredientes regionales."
+      ],
+      "serving": [
+        "Cada comensal crea su propio equilibrio de picante, acidez y textura crujiente en la mesa.",
+        "Las tostadas u otros productos crujientes de maíz aportan textura adicional."
+      ],
+      "commonMistakes": [
+        "Usar maíz común en lugar de maíz pozolero y perder la esencia del plato.",
+        "Cocer las guarniciones en el guiso y perder su frescura.",
+        "Hervir demasiado enérgicamente, resecando la carne y enturbiando el caldo."
+      ]
+    },
+    "de": {
+      "overview": "Bei Pozole ist der Mais ebenso wichtig wie die Brühe. Große nixtamalisierte Maiskörner haben ein charakteristisches, fast blumiges Maisaroma und eine feste Textur; der heiße Eintopf wird am Tisch mit Kohl, Radieschen, Zwiebeln, Limette, Chili und Oregano ergänzt.",
+      "history": "Pozole hat tiefe Wurzeln in präkolumbischen Maistraditionen und existiert in vielen regionalen Formen Mexikos. Rote, grüne und weiße Pozole zeigen, wie sich dieselbe Grundidee mit örtlichen Chilis, Kräutern und Garmethoden verändert.",
+      "flavor": "Tiefe, wärmende Brühe mit ausgeprägtem Maisgeschmack, beim Servieren belebt durch frische Säure und die Textur rohen Gemüses.",
+      "technique": "Nixtamalisierter Mais muss ganz weich sein, ohne zu zerfallen. Fleisch sanft köcheln lassen, damit die Brühe klar bleibt. Garnituren am Tisch zugeben, nicht während des Garens.",
+      "essentials": [
+        "Nixtamalisierter Mais oder Pozole-Mais.",
+        "Brühe und häufig Schweinefleisch oder Hähnchen.",
+        "Chili- oder Kräuterbasis je nach regionalem Stil.",
+        "Reichlich frische Garnituren: Kohl, Radieschen, Zwiebeln, Limette und Oregano."
+      ],
+      "recipe": {
+        "label": "Pozole-Rojo-inspirierter Eintopf",
+        "yield": "6 Portionen",
+        "time": "ca. 2,5 Stunden",
+        "ingredients": [
+          "1,2 kg Schweineschulter in großen Stücken",
+          "2 große Dosen nixtamalisierter Mais, abgespült",
+          "4 Guajillo-Chilis",
+          "2 Ancho-Chilis",
+          "1 Zwiebel",
+          "4 Knoblauchzehen",
+          "2 l Wasser oder Brühe",
+          "Oregano",
+          "Kohl und Radieschen",
+          "Limette und Tostadas zum Servieren"
+        ],
+        "steps": [
+          "Schweinefleisch, eine halbe Zwiebel und Knoblauch in Brühe sanft köcheln lassen, bis das Fleisch zart ist.",
+          "Chilis rösten und einweichen, dann mit etwas Brühe zu einer glatten Sauce pürieren.",
+          "Chilisauce in den Topf abseihen und nixtamalisierten Mais zugeben.",
+          "Köcheln lassen, bis der Mais weich ist und die Brühenaromen sich verbunden haben, dann das Fleisch zerpflücken oder portionieren.",
+          "Mit Schalen fein geschnittenen Kohls, Radieschen, Zwiebeln, Oregano, Limette und knusprigen Tostadas servieren."
+        ]
+      },
+      "variants": [
+        "Pozole Blanco ohne dominierende Chili- oder Kräuterfarbe.",
+        "Pozole Rojo mit getrockneten roten Chilis.",
+        "Pozole Verde mit grünen Chilis, Kräutern und regionalen Zutaten."
+      ],
+      "serving": [
+        "Jeder Gast stimmt Schärfe, Säure und Knusprigkeit am Tisch selbst ab.",
+        "Tostadas oder andere knusprige Maisprodukte sorgen für zusätzliche Textur."
+      ],
+      "commonMistakes": [
+        "Gewöhnlichen statt nixtamalisierten Mais verwenden und den Charakter des Gerichts verlieren.",
+        "Garnituren im Eintopf mitgaren und ihre Frische verlieren.",
+        "Zu stark kochen, wodurch das Fleisch trocken und die Brühe trüb wird."
+      ]
+    }
+  },
+  "fish-taco": {
+    "fr": {
+      "overview": "Les tacos de poisson jouent sur le contraste : poisson chaud, tortilla souple, chou croquant, citron vert acidulé et sauce qui lie l’ensemble. Le poisson frit est bien connu dans les styles de Baja, mais les versions aux fruits de mer grillés sont également courantes.",
+      "history": "Les tacos de poisson sont particulièrement associés à la Basse-Californie et à l’accès de ses villes côtières aux produits de la mer frais. Ils sont devenus l’une des formes de cuisine de rue du nord-ouest mexicain les plus visibles à l’étranger.",
+      "flavor": "Frais, salé et acidulé, avec du poisson grillé ou frit, du chou croquant, du piment et une sauce crémeuse. Le goût de maïs de la tortilla doit rester distinct.",
+      "technique": "Le poisson nécessite une cuisson brève. Pour la friture, la pâte doit être froide et l’huile assez chaude pour former une croûte fine et croustillante ; pour le gril, bien sécher le poisson et le cuire rapidement.",
+      "essentials": [
+        "Poisson blanc ferme ou autres produits de la mer.",
+        "Petites tortillas de maïs.",
+        "Chou finement émincé et salsa fraîche.",
+        "Citron vert et sauce crémeuse acidulée."
+      ],
+      "recipe": {
+        "label": "Tacos de poisson inspirés de Baja",
+        "yield": "12 tacos",
+        "time": "env. 40 min",
+        "ingredients": [
+          "700 g de cabillaud, lieu noir ou autre poisson blanc ferme",
+          "150 g de farine de blé",
+          "1 c. à café de levure chimique",
+          "2 dl d’eau gazeuse glacée ou de bière",
+          "sel et piment",
+          "huile neutre pour friture",
+          "12 tortillas de maïs",
+          "300 g de chou finement émincé",
+          "1 dl de yaourt ou mayonnaise",
+          "citron vert, coriandre et salsa"
+        ],
+        "steps": [
+          "Couper le poisson en morceaux allongés et bien les sécher.",
+          "Mélanger rapidement farine, levure chimique, assaisonnements et liquide glacé en une pâte légère.",
+          "Tremper le poisson dans la pâte et frire dans l’huile chaude jusqu’à ce que la croûte soit dorée et le poisson juste cuit.",
+          "Mélanger une sauce simple de yaourt ou mayonnaise, citron vert et sel, et réchauffer les tortillas.",
+          "Garnir les tacos de poisson, chou, sauce, salsa, coriandre et beaucoup de citron vert."
+        ]
+      },
+      "variants": [
+        "Style Baja frit et croustillant.",
+        "Poisson grillé avec salsa plus légère et chou.",
+        "Les tacos de crevettes suivent la même structure avec des crevettes.",
+        "Tostadas de fruits de mer aux garnitures similaires."
+      ],
+      "serving": [
+        "Servir le poisson immédiatement pour éviter que la croûte ramollisse.",
+        "Le chou et le citron vert doivent être froids et frais face au poisson chaud."
+      ],
+      "commonMistakes": [
+        "Poisson humide, qui rend la pâte liquide et provoque des projections.",
+        "Huile trop froide, donnant une croûte grasse.",
+        "Trop de sauce, masquant le poisson et détrempant la tortilla."
+      ]
+    },
+    "pt": {
+      "overview": "Os tacos de peixe assentam no contraste: peixe quente, tortilha macia, couve estaladiça, lima ácida e um molho que liga tudo. O peixe frito é conhecido nos estilos da Baja, mas também são comuns versões com produtos do mar grelhados.",
+      "history": "Os tacos de peixe estão especialmente associados à Baixa Califórnia e ao acesso das suas cidades costeiras a produtos do mar frescos. Tornaram-se uma das formas de comida de rua do noroeste mexicano mais conhecidas internacionalmente.",
+      "flavor": "Fresco, salgado e ácido, com peixe tostado ou frito, couve estaladiça, malagueta e molho cremoso. O sabor a milho da tortilha deve manter-se distinto.",
+      "technique": "O peixe precisa de cozedura breve. Para fritar, o polme deve estar frio e o óleo suficientemente quente para formar uma crosta fina e estaladiça; para grelhar, secar bem o peixe e cozinhar rapidamente.",
+      "essentials": [
+        "Peixe branco firme ou outros produtos do mar.",
+        "Pequenas tortilhas de milho.",
+        "Couve finamente cortada e salsa fresca.",
+        "Lima e molho cremoso e ácido."
+      ],
+      "recipe": {
+        "label": "Tacos de peixe inspirados na Baja",
+        "yield": "12 tacos",
+        "time": "cerca de 40 min",
+        "ingredients": [
+          "700 g de bacalhau fresco, escamudo ou outro peixe branco firme",
+          "150 g de farinha de trigo",
+          "1 colher de chá de fermento em pó",
+          "2 dl de água com gás gelada ou cerveja",
+          "sal e malagueta",
+          "óleo neutro para fritar em imersão",
+          "12 tortilhas de milho",
+          "300 g de couve finamente cortada",
+          "1 dl de iogurte ou maionese",
+          "lima, coentros e salsa"
+        ],
+        "steps": [
+          "Cortar o peixe em pedaços alongados e secar bem.",
+          "Misturar rapidamente farinha, fermento, temperos e líquido gelado até obter um polme leve.",
+          "Mergulhar o peixe no polme e fritar em óleo quente até a crosta ficar dourada e o peixe estar cozinhado.",
+          "Misturar um molho simples de iogurte ou maionese, lima e sal, e aquecer as tortilhas.",
+          "Montar os tacos com peixe, couve, molho, salsa, coentros e bastante lima."
+        ]
+      },
+      "variants": [
+        "Estilo Baja frito e estaladiço.",
+        "Peixe grelhado com salsa mais leve e couve.",
+        "Os tacos de camarão seguem a mesma estrutura utilizando camarão.",
+        "Tostadas de produtos do mar com guarnições semelhantes."
+      ],
+      "serving": [
+        "Servir o peixe imediatamente para a crosta não amolecer.",
+        "A couve e a lima devem estar frias e frescas em contraste com o peixe quente."
+      ],
+      "commonMistakes": [
+        "Peixe húmido, que torna o polme pouco consistente e causa salpicos.",
+        "Óleo demasiado frio, produzindo uma crosta gordurosa.",
+        "Demasiado molho, ocultando o peixe e encharcando a tortilha."
+      ]
+    },
+    "es": {
+      "overview": "Los tacos de pescado se basan en el contraste: pescado caliente, tortilla suave, col crujiente, lima ácida y una salsa que une todo. El pescado frito es muy conocido en los estilos de Baja, pero también son habituales las versiones de productos del mar a la parrilla.",
+      "history": "Los tacos de pescado se asocian especialmente con Baja California y el acceso de sus ciudades costeras a productos del mar frescos. Se han convertido en una de las formas de comida callejera del noroeste mexicano más visibles internacionalmente.",
+      "flavor": "Fresco, salado y ácido, con pescado asado o frito, col crujiente, chile y salsa cremosa. El sabor a maíz de la tortilla debe seguir siendo reconocible.",
+      "technique": "El pescado requiere una cocción breve. Para freír, el rebozado debe estar frío y el aceite lo bastante caliente para formar una corteza fina y crujiente; para asar, secar bien el pescado y cocinarlo rápidamente.",
+      "essentials": [
+        "Pescado blanco firme u otros productos del mar.",
+        "Tortillas pequeñas de maíz.",
+        "Col finamente cortada y salsa fresca.",
+        "Lima y una salsa cremosa y ácida."
+      ],
+      "recipe": {
+        "label": "Tacos de pescado inspirados en Baja",
+        "yield": "12 tacos",
+        "time": "aprox. 40 min",
+        "ingredients": [
+          "700 g de bacalao fresco, carbonero u otro pescado blanco firme",
+          "150 g de harina de trigo",
+          "1 cucharadita de levadura química",
+          "2 dl de agua con gas helada o cerveza",
+          "sal y chile",
+          "aceite neutro para freír en abundancia",
+          "12 tortillas de maíz",
+          "300 g de col finamente cortada",
+          "1 dl de yogur o mayonesa",
+          "lima, cilantro y salsa"
+        ],
+        "steps": [
+          "Cortar el pescado en piezas alargadas y secarlas bien.",
+          "Mezclar rápidamente la harina, la levadura química, los condimentos y el líquido helado hasta obtener un rebozado ligero.",
+          "Sumergir el pescado en el rebozado y freír en aceite caliente hasta que la corteza esté dorada y el pescado esté hecho.",
+          "Mezclar una salsa sencilla de yogur o mayonesa, lima y sal, y calentar las tortillas.",
+          "Montar los tacos con pescado, col, salsa cremosa, salsa fresca, cilantro y abundante lima."
+        ]
+      },
+      "variants": [
+        "Estilo Baja frito y crujiente.",
+        "Pescado a la parrilla con salsa más ligera y col.",
+        "Los tacos de camarón siguen la misma estructura usando camarones.",
+        "Tostadas de productos del mar con guarniciones similares."
+      ],
+      "serving": [
+        "Servir el pescado inmediatamente para que la corteza no se ablande.",
+        "La col y la lima deben estar frías y frescas frente al pescado caliente."
+      ],
+      "commonMistakes": [
+        "Pescado húmedo que vuelve el rebozado poco consistente y provoca salpicaduras.",
+        "Aceite demasiado frío, que produce una corteza grasienta.",
+        "Demasiada salsa, que oculta el pescado y empapa la tortilla."
+      ]
+    },
+    "de": {
+      "overview": "Fischtacos leben vom Kontrast: heißer Fisch, weiche Tortilla, knackiger Kohl, säuerliche Limette und eine verbindende Sauce. Frittierter Fisch ist aus Baja-Varianten bekannt, doch gegrillte Meeresfrüchte sind ebenfalls verbreitet.",
+      "history": "Fischtacos werden besonders mit Baja California und dem Zugang seiner Küstenstädte zu frischen Meeresprodukten verbunden. Sie zählen zu den international bekanntesten Streetfood-Formen Nordwestmexikos.",
+      "flavor": "Frisch, salzig und säuerlich, mit geröstetem oder frittiertem Fisch, knackigem Kohl, Chili und cremiger Sauce. Der Maisgeschmack der Tortilla soll erkennbar bleiben.",
+      "technique": "Fisch braucht kurze Garzeiten. Beim Frittieren muss der Teig kalt und das Öl heiß genug für eine dünne knusprige Kruste sein; beim Grillen Fisch gut trocknen und rasch garen.",
+      "essentials": [
+        "Fester weißer Fisch oder andere Meeresfrüchte.",
+        "Kleine Maistortillas.",
+        "Fein geschnittener Kohl und frische Salsa.",
+        "Limette und eine cremige, säuerliche Sauce."
+      ],
+      "recipe": {
+        "label": "Baja-inspirierte Fischtacos",
+        "yield": "12 Tacos",
+        "time": "ca. 40 Min.",
+        "ingredients": [
+          "700 g Kabeljau, Seelachs oder anderer fester weißer Fisch",
+          "150 g Weizenmehl",
+          "1 TL Backpulver",
+          "2 dl eiskaltes Sprudelwasser oder Bier",
+          "Salz und Chili",
+          "neutrales Öl zum Frittieren",
+          "12 Maistortillas",
+          "300 g fein geschnittener Kohl",
+          "1 dl Joghurt oder Mayonnaise",
+          "Limette, Koriander und Salsa"
+        ],
+        "steps": [
+          "Fisch in längliche Stücke schneiden und gut trocknen.",
+          "Mehl, Backpulver, Gewürze und eiskalte Flüssigkeit rasch zu einem leichten Ausbackteig verrühren.",
+          "Fisch eintauchen und in heißem Öl frittieren, bis die Kruste goldbraun und der Fisch gerade durchgegart ist.",
+          "Eine einfache Sauce aus Joghurt oder Mayonnaise, Limette und Salz mischen und die Tortillas erwärmen.",
+          "Tacos mit Fisch, Kohl, Sauce, Salsa, Koriander und reichlich Limette füllen."
+        ]
+      },
+      "variants": [
+        "Knusprig frittierter Baja-Stil.",
+        "Gegrillter Fisch mit leichterer Salsa und Kohl.",
+        "Garnelen-Tacos folgen demselben Aufbau mit Garnelen.",
+        "Meeresfrüchte-Tostadas mit ähnlichen Garnituren."
+      ],
+      "serving": [
+        "Fisch sofort servieren, damit die Kruste nicht weich wird.",
+        "Kohl und Limette sollen kalt und frisch zum heißen Fisch sein."
+      ],
+      "commonMistakes": [
+        "Nasser Fisch, der den Ausbackteig verdünnt und Spritzer verursacht.",
+        "Zu niedrige Öltemperatur, wodurch die Kruste fettig wird.",
+        "Zu viel Sauce, die den Fisch überdeckt und die Tortilla aufweicht."
+      ]
+    }
+  },
+  "smashburger": {
+    "fr": {
+      "overview": "Le smashburger est avant tout une technique de cuisson. Au lieu de former un burger épais à l’avance, on presse fermement la viande une seule fois sur une plaque chaude, créant une grande surface de contact et un brunissement intense par réaction de Maillard.",
+      "history": "Les burgers fins des diners et des plaques de cuisson ont une longue tradition américaine, tandis que le terme smashburger est devenu visible grâce aux chaînes modernes et restaurants indépendants. La technique repose sur une chaleur forte, une cuisson rapide et une croûte généreuse.",
+      "flavor": "Goût intense de viande saisie, sel, fromage fondu et pain moelleux, souvent équilibrés par les cornichons, l’oignon et une sauce burger acidulée.",
+      "technique": "Utiliser de la viande froide suffisamment grasse, former des boules peu tassées et les presser aussitôt sur une surface en acier ou en fonte presque fumante. Ne pas presser à nouveau après formation de la croûte, car cela ne ferait qu’expulser les jus.",
+      "essentials": [
+        "Bœuf haché assez gras pour rester juteux.",
+        "Surface de cuisson lourde et très chaude.",
+        "Une seule pression ferme au tout début de la cuisson.",
+        "Pain burger moelleux, fromage et quelques garnitures distinctes."
+      ],
+      "recipe": {
+        "label": "Double smashburger",
+        "yield": "4 burgers",
+        "time": "env. 25 min",
+        "ingredients": [
+          "600 g de bœuf haché à env. 20 % de matière grasse",
+          "8 tranches de fromage pour burger",
+          "4 pains burger moelleux",
+          "sel et poivre",
+          "1 oignon très finement émincé",
+          "cornichons",
+          "mayonnaise, moutarde et ketchup selon le goût",
+          "un peu de beurre pour les pains"
+        ],
+        "steps": [
+          "Diviser la viande en huit boules peu tassées, sans les comprimer.",
+          "Griller les faces coupées des pains dans un peu de beurre et réserver.",
+          "Déposer les boules sur une surface en acier ou en fonte très chaude et les aplatir fermement dans les premières secondes.",
+          "Saler, laisser former une croûte foncée, décoller à la spatule, retourner une fois et ajouter le fromage.",
+          "Empiler deux steaks par burger et servir immédiatement avec oignon, cornichons et sauce."
+        ]
+      },
+      "variants": [
+        "Double smash avec deux steaks très fins.",
+        "Oklahoma onion burger avec de l’oignon très fin pressé dans la viande.",
+        "Single smash pour un burger plus léger."
+      ],
+      "serving": [
+        "Servir directement de la plaque ; les steaks fins refroidissent vite.",
+        "Cornichons et oignon cru ou frit apportent acidité et texture face à la viande et au fromage."
+      ],
+      "commonMistakes": [
+        "Utiliser une poêle antiadhésive qui ne supporte ou ne conserve pas assez de chaleur.",
+        "Former le steak à l’avance et perdre l’effet smash.",
+        "Presser plusieurs fois pendant la cuisson, expulsant les jus après formation de la croûte."
+      ]
+    },
+    "pt": {
+      "overview": "O smashburger é sobretudo uma técnica de confeção. Em vez de moldar previamente um hambúrguer grosso, a carne é pressionada firmemente uma única vez contra uma chapa quente, criando uma grande superfície de contacto e um intenso alouramento pela reação de Maillard.",
+      "history": "Os hambúrgueres finos de diners e chapas têm uma longa tradição americana, enquanto o termo smashburger ganhou destaque através de cadeias modernas e restaurantes independentes. A técnica depende de calor intenso, cozedura rápida e muita crosta.",
+      "flavor": "Sabor intenso de carne tostada, sal, queijo derretido e pão macio, frequentemente equilibrados por pickles, cebola e molho de hambúrguer ácido.",
+      "technique": "Usar carne fria com gordura suficiente, formar bolas pouco compactadas e pressioná-las imediatamente contra uma superfície de aço ou ferro fundido quase a fumegar. Não voltar a pressionar após a formação da crosta, pois isso apenas expulsa os sucos.",
+      "essentials": [
+        "Carne de vaca picada com gordura suficiente para ficar suculenta.",
+        "Superfície de confeção pesada e muito quente.",
+        "Uma única pressão firme no início da cozedura.",
+        "Pão de hambúrguer macio, queijo e algumas guarnições distintas."
+      ],
+      "recipe": {
+        "label": "Smashburger duplo",
+        "yield": "4 hambúrgueres",
+        "time": "cerca de 25 min",
+        "ingredients": [
+          "600 g de carne de vaca picada com cerca de 20 % de gordura",
+          "8 fatias de queijo para hambúrguer",
+          "4 pães de hambúrguer macios",
+          "sal e pimenta",
+          "1 cebola em fatias muito finas",
+          "pickles",
+          "maionese, mostarda e ketchup a gosto",
+          "um pouco de manteiga para os pães"
+        ],
+        "steps": [
+          "Dividir a carne em oito bolas soltas, sem as compactar.",
+          "Tostar as faces cortadas dos pães num pouco de manteiga e reservar.",
+          "Colocar as bolas de carne numa superfície muito quente de aço ou ferro fundido e achatá-las firmemente nos primeiros segundos.",
+          "Temperar com sal, deixar formar uma crosta escura, soltar a carne com uma espátula, virar uma vez e juntar queijo.",
+          "Sobrepor dois discos de carne por hambúrguer e servir imediatamente com cebola, pickles e molho."
+        ]
+      },
+      "variants": [
+        "Double smash com dois discos de carne muito finos.",
+        "Oklahoma onion burger com cebola muito fina pressionada na carne.",
+        "Single smash para um hambúrguer mais leve."
+      ],
+      "serving": [
+        "Servir diretamente da chapa; os discos finos arrefecem rapidamente.",
+        "Pickles e cebola crua ou frita proporcionam acidez e textura em contraste com carne e queijo."
+      ],
+      "commonMistakes": [
+        "Usar uma frigideira antiaderente que não suporta ou retém calor suficiente.",
+        "Moldar previamente o disco de carne e perder o efeito smash.",
+        "Pressionar repetidamente durante a cozedura, expulsando os sucos depois de a crosta se formar."
+      ]
+    },
+    "es": {
+      "overview": "El smashburger es principalmente una técnica de cocción. En lugar de formar una hamburguesa gruesa de antemano, se presiona la carne firmemente una sola vez contra una plancha caliente, creando una gran superficie de contacto y un intenso dorado por la reacción de Maillard.",
+      "history": "Las hamburguesas finas de los diners y planchas tienen una larga tradición estadounidense, mientras que el término smashburger ha ganado protagonismo gracias a las cadenas modernas y los restaurantes independientes. La técnica se basa en calor intenso, cocción rápida y abundante corteza.",
+      "flavor": "Sabor intenso a carne sellada, sal, queso fundido y pan tierno, a menudo equilibrados por encurtidos, cebolla y salsa de hamburguesa ácida.",
+      "technique": "Usar carne fría con suficiente grasa, formar bolas poco compactadas y presionarlas inmediatamente sobre acero o hierro fundido casi humeante. No volver a presionar tras formarse la corteza, pues solo se expulsarían los jugos.",
+      "essentials": [
+        "Carne picada de vacuno con grasa suficiente para quedar jugosa.",
+        "Superficie de cocción pesada y muy caliente.",
+        "Una sola presión firme al comienzo de la cocción.",
+        "Pan de hamburguesa tierno, queso y algunas guarniciones diferenciadas."
+      ],
+      "recipe": {
+        "label": "Smashburger doble",
+        "yield": "4 hamburguesas",
+        "time": "aprox. 25 min",
+        "ingredients": [
+          "600 g de carne picada de vacuno con aprox. 20 % de grasa",
+          "8 lonchas de queso para hamburguesa",
+          "4 panes de hamburguesa tiernos",
+          "sal y pimienta",
+          "1 cebolla cortada muy fina",
+          "pepinillos encurtidos",
+          "mayonesa, mostaza y kétchup al gusto",
+          "un poco de mantequilla para los panes"
+        ],
+        "steps": [
+          "Dividir la carne en ocho bolas sueltas sin compactarlas.",
+          "Tostar las caras cortadas de los panes con un poco de mantequilla y reservar.",
+          "Colocar las bolas de carne sobre una superficie de acero o hierro fundido muy caliente y aplastarlas firmemente en los primeros segundos.",
+          "Salar, dejar formar una corteza oscura, despegar la carne con una espátula, dar la vuelta una vez y añadir queso.",
+          "Apilar dos discos de carne por hamburguesa y servir inmediatamente con cebolla, encurtidos y salsa."
+        ]
+      },
+      "variants": [
+        "Double smash con dos discos de carne muy finos.",
+        "Oklahoma onion burger con cebolla muy fina prensada en la carne.",
+        "Single smash para una hamburguesa más ligera."
+      ],
+      "serving": [
+        "Servir directamente de la plancha; los discos finos se enfrían rápidamente.",
+        "Los encurtidos y la cebolla cruda o frita aportan acidez y textura frente a la carne y el queso."
+      ],
+      "commonMistakes": [
+        "Usar una sartén antiadherente que no soporta ni retiene suficiente calor.",
+        "Formar previamente el disco de carne y perder el efecto smash.",
+        "Presionar repetidamente durante la cocción, expulsando los jugos tras formarse la corteza."
+      ]
+    },
+    "de": {
+      "overview": "Ein Smashburger ist in erster Linie eine Gartechnik. Statt vorab einen dicken Burger zu formen, wird das Fleisch einmal fest auf eine heiße Grillplatte gedrückt. So entstehen eine große Kontaktfläche und intensive Maillard-Bräunung.",
+      "history": "Dünne Diner- und Grillplattenburger haben eine lange amerikanische Tradition, während der Begriff Smashburger durch moderne Burgerketten und unabhängige Restaurants bekannt wurde. Die Technik beruht auf hoher Hitze, kurzer Garzeit und reichlich Kruste.",
+      "flavor": "Intensiver Bratgeschmack des Fleisches, Salz, geschmolzener Käse und weiches Brot, häufig ausgeglichen durch Gewürzgurken, Zwiebeln und säuerliche Burgersauce.",
+      "technique": "Kaltes Fleisch mit ausreichend Fett verwenden, lockere Kugeln formen und sofort auf eine fast rauchend heiße Stahl- oder Gusseisenfläche drücken. Nach Bildung der Kruste nicht erneut drücken, da sonst nur Fleischsaft austritt.",
+      "essentials": [
+        "Rinderhackfleisch mit genug Fett für Saftigkeit.",
+        "Sehr heiße, schwere Bratfläche.",
+        "Einmal kräftig direkt zu Beginn des Garens drücken.",
+        "Weiches Burgerbrötchen, Käse und wenige klar erkennbare Garnituren."
+      ],
+      "recipe": {
+        "label": "Double Smashburger",
+        "yield": "4 Burger",
+        "time": "ca. 25 Min.",
+        "ingredients": [
+          "600 g Rinderhackfleisch mit ca. 20 % Fett",
+          "8 Scheiben Burgerkäse",
+          "4 weiche Burgerbrötchen",
+          "Salz und Pfeffer",
+          "1 Zwiebel, sehr dünn geschnitten",
+          "Gewürzgurken",
+          "Mayonnaise, Senf und Ketchup nach Geschmack",
+          "etwas Butter für die Brötchen"
+        ],
+        "steps": [
+          "Fleisch locker in acht Kugeln teilen, ohne es zu verdichten.",
+          "Schnittflächen der Brötchen in etwas Butter rösten und beiseitestellen.",
+          "Fleischkugeln auf eine sehr heiße Stahl- oder Gusseisenfläche legen und in den ersten Sekunden fest flach drücken.",
+          "Salzen, dunkle Kruste entstehen lassen, Patty mit einem Wender lösen, einmal wenden und Käse auflegen.",
+          "Je zwei Patties pro Burger stapeln und sofort mit Zwiebeln, Gewürzgurken und Sauce servieren."
+        ]
+      },
+      "variants": [
+        "Double Smash mit zwei sehr dünnen Patties.",
+        "Oklahoma Onion Burger mit sehr dünnen, ins Fleisch gedrückten Zwiebeln.",
+        "Single Smash für einen leichteren Burger."
+      ],
+      "serving": [
+        "Direkt von der Grillplatte servieren; dünne Patties kühlen schnell aus.",
+        "Gewürzgurken und rohe oder gebratene Zwiebeln bringen Säure und Textur im Kontrast zu Fleisch und Käse."
+      ],
+      "commonMistakes": [
+        "Eine beschichtete Pfanne verwenden, die nicht genug Hitze verträgt oder speichert.",
+        "Patty vorformen und den Smash-Effekt verlieren.",
+        "Burger während des Garens wiederholt drücken und nach Bildung der Kruste Fleischsaft herauspressen."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
