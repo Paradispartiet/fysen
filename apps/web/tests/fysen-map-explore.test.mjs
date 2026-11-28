@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { URL } from "node:url";
+import { priceWithinCeiling } from "../lib/map-explore-price.mjs";
 import { validMapBounds, featuresInMapBounds } from "../lib/map-explore.mjs";
 import { restaurantMapFeatures } from "../lib/fysen-map-foundation.mjs";
 
@@ -28,11 +29,34 @@ test("Explore uses map camera only and verified archived menu evidence", () => {
   assert.match(view,/validMapBounds\(event\.data\.bounds\)/);
   assert.match(view,/featuresInMapBounds\(filtered\.features, viewport\)/);
   assert.match(view,/loadStaticMapIndex\(\)/);
-  assert.match(view,/searchStaticMap\(index, foodFilter\)/);
+  assert.match(view,/searchStaticMap\(index, foodFilter, maxPrice\)/);
   assert.match(view,/Object\.hasOwn\(filterIndex, f\.id\)/);
   assert.match(view,/ikke sanntid/);
   assert.match(view,/Fjern matfilter/);
   assert.match(view,/Nullstill/);
   assert.doesNotMatch(view,/postMessage\([^)]*location/);
   assert.doesNotMatch(frame,/point_count|fysen-clusters/);
+});
+
+test("price ceiling matches only complete positive documented prices", () => {
+  const row = (min, kind, max = null) => ["Pizza","pizza",min,kind,max];
+  assert.equal(priceWithinCeiling(row(15000,"exact"),15000),true);
+  assert.equal(priceWithinCeiling(row(15001,"exact"),15000),false);
+  assert.equal(priceWithinCeiling(row(12000,"multiple",15000),15000),true);
+  assert.equal(priceWithinCeiling(row(12000,"multiple",16000),15000),false);
+  assert.equal(priceWithinCeiling(row(12000,"multiple"),15000),false);
+  assert.equal(priceWithinCeiling(row(12000,"from"),15000),false);
+  assert.equal(priceWithinCeiling(row(null,"exact"),15000),false);
+  assert.equal(priceWithinCeiling(row(0,"exact"),15000),false);
+  assert.equal(priceWithinCeiling(row(12000,"unknown"),15000),false);
+  assert.equal(priceWithinCeiling(row(null,"unknown"),null),true);
+});
+test("price and food are applied to the same menu entry, not separate dishes", () => {
+  const read = path => readFileSync(new URL(path,import.meta.url),"utf8");
+  const index = read("../lib/static-map-menu.ts");
+  const view = read("../components/restaurant-map.tsx");
+  assert.match(index,/!row\[1\]\.includes\(term\) \|\| !priceWithinCeiling\(row, maxMinor\)/);
+  assert.match(view,/searchStaticMap\(index, foodFilter, maxPrice\)/);
+  assert.match(view,/Pris per menyrett/);
+  assert.match(view,/Ufullstendige priser er utelatt/);
 });
