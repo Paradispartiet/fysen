@@ -31,7 +31,11 @@ const labels = {
   "en": [
     "The menu archive also searches equivalent dish names in other languages.",
     "Also search for"
-  ]
+  ],
+  fr: ["Les archives des menus recherchent aussi les noms équivalents des plats dans d’autres langues.", "Rechercher aussi"],
+  pt: ["O arquivo de ementas também pesquisa nomes equivalentes de pratos noutras línguas.", "Pesquisar também por"],
+  es: ["El archivo de menús también busca nombres equivalentes de platos en otros idiomas.", "Buscar también"],
+  de: ["Das Speisekartenarchiv sucht auch nach gleichbedeutenden Gerichtsnamen in anderen Sprachen.", "Auch suchen nach"]
 } as const;
 
 export function NordicSearchNotice({ canonicalQuery, query, alternatives, href, hasArchive }: {
