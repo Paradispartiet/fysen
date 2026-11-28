@@ -184,6 +184,17 @@ const engebret = {
   licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
 } as const;
 
+const theatercafeen = {
+  logo: null,
+  exterior: "/restaurants/theatercafeen/exterior.jpg",
+  exteriorOriginal: "/restaurants/theatercafeen/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Theatercafeen_01.jpg",
+  photoCredit: "Larry Lamsa",
+  photoDate: "2015-10-18",
+  licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -194,6 +205,7 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (["theatercaféen", "theatercafeen"].includes(name) && /^stortingsgata 24(?: |$)/u.test(address)) return theatercafeen;
   if (["engebret café", "engebret cafe"].includes(name) && /^bankplassen 1(?: ?b)?(?: |$)/u.test(address)) return engebret;
   if (delicatessenBranches.some(([branchName, street]) =>
     (name === branchName || name === "delicatessen") && street.test(address))) return delicatessen;
