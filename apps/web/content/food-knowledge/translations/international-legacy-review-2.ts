@@ -778,5 +778,603 @@ export const draftInternationalLegacyArticles2 = {
         "Zu viel Sauce, sodass die Pasta in Tomaten schwimmt."
       ]
     }
+  },
+  "hummus": {
+    "fr": {
+      "overview": "Le houmous paraît simple, mais sa texture dépend de la cuisson et du mixage des pois chiches. Le tahini apporte des notes de noisette, de l’amertume et du corps, tandis que le citron et le sel équilibrent la douceur des pois chiches.",
+      "history": "L’association des pois chiches et du sésame est ancienne dans la région, et le houmous occupe une place centrale dans les cultures culinaires de plusieurs pays du Levant et du Moyen-Orient. Sa paternité et ses origines étant souvent débattues, il est plus juste de le considérer comme un plat régional que de lui attribuer une seule origine nationale.",
+      "flavor": "Crémeux, aux notes de fruits secs et de citron frais, avec une légère touche d’ail, de l’huile d’olive et des épices aromatiques en finition.",
+      "technique": "Des pois chiches très tendres et un bon tahini sont essentiels. Fouetter le tahini avec du citron et de l’eau glacée avant d’ajouter les pois chiches peut donner une texture plus légère et plus lisse.",
+      "essentials": [
+        "Pois chiches bien cuits.",
+        "Tahini à base de graines de sésame.",
+        "Citron, ail et sel.",
+        "Huile d’olive et garnitures telles que paprika, cumin ou pois chiches entiers."
+      ],
+      "recipe": {
+        "label": "Houmous extra-crémeux",
+        "yield": "1 grand bol",
+        "time": "env. 20 min",
+        "ingredients": [
+          "500 g de pois chiches cuits très tendres",
+          "120 g de tahini",
+          "1 gros citron",
+          "1–2 gousses d’ail",
+          "1 c. à café de sel",
+          "0,5–1 dl d’eau glacée",
+          "2 c. à soupe d’huile d’olive",
+          "paprika ou cumin en finition"
+        ],
+        "steps": [
+          "Mixer le tahini, le citron, l’ail et le sel quelques secondes jusqu’à épaississement.",
+          "Ajouter progressivement l’eau glacée jusqu’à ce que le tahini devienne pâle et aérien.",
+          "Ajouter les pois chiches très tendres, tièdes ou à température ambiante, et mixer soigneusement jusqu’à obtenir une texture parfaitement lisse.",
+          "Ajuster avec de l’eau, du citron et du sel jusqu’à obtenir une texture souple et un goût équilibré.",
+          "Étaler dans un bol peu profond et terminer avec de l’huile d’olive et les épices choisies."
+        ]
+      },
+      "variants": [
+        "Houmous avec davantage de tahini et une texture très lisse.",
+        "Garnitures de viande épicée, de champignons ou de pois chiches entiers.",
+        "Le houmous fatteh associe des éléments proches du houmous à du pain et à d’autres couches."
+      ],
+      "serving": [
+        "Servir au petit-déjeuner, en mezzé, en accompagnement ou comme composant d’un repas.",
+        "Le pain chaud, les crudités et les légumes marinés apportent du contraste."
+      ],
+      "commonMistakes": [
+        "Pois chiches insuffisamment cuits donnant une texture granuleuse.",
+        "Trop peu de tahini ou d’acidité, donnant un goût fade.",
+        "Servir le houmous glacé directement du réfrigérateur, lorsque ses arômes sont atténués."
+      ]
+    },
+    "pt": {
+      "overview": "O húmus parece simples, mas a textura depende da forma como o grão-de-bico é cozido e triturado. O tahini confere notas de frutos secos, amargor e corpo, enquanto o limão e o sal equilibram o sabor suave do grão.",
+      "history": "A combinação de grão-de-bico e sésamo tem raízes antigas na região, e o húmus ocupa um lugar central nas culturas gastronómicas de vários países do Levante e do Médio Oriente. A autoria e as origens são frequentemente debatidas, pelo que é mais rigoroso considerá-lo regional do que atribuir-lhe uma única origem nacional.",
+      "flavor": "Cremoso, com notas de frutos secos e frescura cítrica, um ligeiro sabor a alho e acabamento de azeite e especiarias aromáticas.",
+      "technique": "O mais importante é utilizar grão-de-bico muito tenro e bom tahini. Bater o tahini com limão e água gelada antes de juntar o grão pode produzir uma textura mais leve e lisa.",
+      "essentials": [
+        "Grão-de-bico bem cozido.",
+        "Tahini de sementes de sésamo.",
+        "Limão, alho e sal.",
+        "Azeite e guarnições como paprika, cominhos ou grão-de-bico inteiro."
+      ],
+      "recipe": {
+        "label": "Húmus extra-cremoso",
+        "yield": "1 taça grande",
+        "time": "cerca de 20 min",
+        "ingredients": [
+          "500 g de grão-de-bico cozido muito tenro",
+          "120 g de tahini",
+          "1 limão grande",
+          "1–2 dentes de alho",
+          "1 colher de chá de sal",
+          "0,5–1 dl de água gelada",
+          "2 colheres de sopa de azeite",
+          "paprika ou cominhos para finalizar"
+        ],
+        "steps": [
+          "Triturar o tahini, o limão, o alho e o sal durante alguns segundos até engrossar.",
+          "Adicionar água gelada aos poucos até o tahini ficar claro e arejado.",
+          "Juntar o grão-de-bico muito tenro, morno ou à temperatura ambiente, e triturar bem até ficar completamente liso.",
+          "Ajustar com água, limão e sal até obter uma textura macia e sabor equilibrado.",
+          "Espalhar numa taça pouco funda e finalizar com azeite e a especiaria escolhida."
+        ]
+      },
+      "variants": [
+        "Húmus com mais tahini e textura muito lisa.",
+        "Coberturas de carne condimentada, cogumelos ou grão-de-bico inteiro.",
+        "O húmus fatteh combina elementos semelhantes ao húmus com pão e outras camadas."
+      ],
+      "serving": [
+        "Servir ao pequeno-almoço, como mezze, acompanhamento ou parte de uma refeição.",
+        "Pão quente, legumes crus e pickles proporcionam contraste."
+      ],
+      "commonMistakes": [
+        "Grão-de-bico mal cozido, dando uma textura granulosa.",
+        "Pouco tahini ou pouca acidez, resultando num sabor pouco expressivo.",
+        "Servir o húmus gelado diretamente do frigorífico, quando o seu aroma está atenuado."
+      ]
+    },
+    "es": {
+      "overview": "El hummus parece sencillo, pero su textura depende de cómo se cuecen y trituran los garbanzos. El tahini aporta notas de frutos secos, amargor y cuerpo, mientras que el limón y la sal equilibran el sabor suave de los garbanzos.",
+      "history": "La combinación de garbanzos y sésamo tiene raíces antiguas en la región, y el hummus ocupa un lugar central en las culturas culinarias de varios países del Levante y Oriente Medio. Su autoría y sus orígenes suelen debatirse, por lo que es más preciso considerarlo regional que atribuirle un único origen nacional.",
+      "flavor": "Cremoso, con notas de frutos secos y frescura cítrica, un toque suave de ajo y un acabado de aceite de oliva y especias aromáticas.",
+      "technique": "Lo más importante son unos garbanzos muy tiernos y un buen tahini. Batir el tahini con limón y agua helada antes de añadir los garbanzos puede producir una textura más ligera y lisa.",
+      "essentials": [
+        "Garbanzos bien cocidos.",
+        "Tahini de semillas de sésamo.",
+        "Limón, ajo y sal.",
+        "Aceite de oliva y guarniciones como pimentón, comino o garbanzos enteros."
+      ],
+      "recipe": {
+        "label": "Hummus extra cremoso",
+        "yield": "1 bol grande",
+        "time": "aprox. 20 min",
+        "ingredients": [
+          "500 g de garbanzos cocidos muy tiernos",
+          "120 g de tahini",
+          "1 limón grande",
+          "1–2 dientes de ajo",
+          "1 cucharadita de sal",
+          "0,5–1 dl de agua helada",
+          "2 cucharadas de aceite de oliva",
+          "pimentón o comino para terminar"
+        ],
+        "steps": [
+          "Triturar el tahini, el limón, el ajo y la sal durante unos segundos hasta que la mezcla espese.",
+          "Añadir agua helada poco a poco hasta que el tahini se vuelva pálido y aireado.",
+          "Añadir los garbanzos muy tiernos, templados o a temperatura ambiente, y triturar bien hasta obtener una textura completamente lisa.",
+          "Ajustar con agua, limón y sal hasta conseguir una textura suave y un sabor equilibrado.",
+          "Extender en un bol poco profundo y terminar con aceite de oliva y las especias elegidas."
+        ]
+      },
+      "variants": [
+        "Hummus con más tahini y una textura muy lisa.",
+        "Coberturas de carne especiada, setas o garbanzos enteros.",
+        "El hummus fatteh combina elementos relacionados con el hummus, pan y otras capas."
+      ],
+      "serving": [
+        "Servir como desayuno, mezze, acompañamiento o parte de una comida.",
+        "El pan caliente, las verduras crudas y los encurtidos aportan contraste."
+      ],
+      "commonMistakes": [
+        "Garbanzos poco cocidos que producen una textura granulosa.",
+        "Demasiado poco tahini o acidez, dando un sabor plano.",
+        "Servir el hummus helado recién sacado de la nevera, cuando su aroma está atenuado."
+      ]
+    },
+    "de": {
+      "overview": "Hummus wirkt einfach, doch seine Konsistenz hängt davon ab, wie die Kichererbsen gegart und verarbeitet werden. Tahini sorgt für nussige Noten, Bitterkeit und Körper, während Zitrone und Salz die milden Kichererbsen ausgleichen.",
+      "history": "Die Kombination aus Kichererbsen und Sesam hat in der Region lange Wurzeln, und Hummus ist ein zentraler Bestandteil der Esskulturen mehrerer Länder der Levante und des Nahen Ostens. Herkunft und Urheberschaft sind oft umstritten, weshalb die Einordnung als regionales Gericht genauer ist als die Zuordnung zu einer einzigen Nation.",
+      "flavor": "Cremig, nussig und zitrusfrisch mit milden Knoblauchnoten, abgerundet durch Olivenöl und aromatische Gewürze.",
+      "technique": "Sehr weiche Kichererbsen und gutes Tahini sind besonders wichtig. Tahini vor der Zugabe der Kichererbsen mit Zitrone und eiskaltem Wasser aufzuschlagen, kann eine leichtere, glattere Konsistenz ergeben.",
+      "essentials": [
+        "Gut gegarte Kichererbsen.",
+        "Tahini aus Sesamsamen.",
+        "Zitrone, Knoblauch und Salz.",
+        "Olivenöl und Garnituren wie Paprikapulver, Kreuzkümmel oder ganze Kichererbsen."
+      ],
+      "recipe": {
+        "label": "Extra-cremiger Hummus",
+        "yield": "1 große Schüssel",
+        "time": "ca. 20 Min.",
+        "ingredients": [
+          "500 g sehr weich gekochte Kichererbsen",
+          "120 g Tahini",
+          "1 große Zitrone",
+          "1–2 Knoblauchzehen",
+          "1 TL Salz",
+          "0,5–1 dl eiskaltes Wasser",
+          "2 EL Olivenöl",
+          "Paprikapulver oder Kreuzkümmel zum Garnieren"
+        ],
+        "steps": [
+          "Tahini, Zitrone, Knoblauch und Salz einige Sekunden pürieren, bis die Mischung eindickt.",
+          "Eiskaltes Wasser nach und nach zugeben, bis das Tahini hell und luftig wird.",
+          "Warme oder zimmerwarme, sehr weiche Kichererbsen zugeben und gründlich glatt pürieren.",
+          "Mit Wasser, Zitrone und Salz abstimmen, bis die Konsistenz weich und der Geschmack ausgewogen ist.",
+          "In einer flachen Schüssel verstreichen und mit Olivenöl und Gewürzen nach Wahl abschließen."
+        ]
+      },
+      "variants": [
+        "Hummus mit zusätzlichem Tahini und besonders glatter Konsistenz.",
+        "Garnituren aus gewürztem Fleisch, Pilzen oder ganzen Kichererbsen.",
+        "Hummus Fatteh verbindet Hummus-verwandte Bestandteile mit Brot und weiteren Schichten."
+      ],
+      "serving": [
+        "Zum Frühstück, als Mezze, Beilage oder Bestandteil einer Mahlzeit servieren.",
+        "Warmes Brot, rohes Gemüse und eingelegtes Gemüse bieten Kontrast."
+      ],
+      "commonMistakes": [
+        "Nicht ausreichend gegarte Kichererbsen, die eine körnige Konsistenz ergeben.",
+        "Zu wenig Tahini oder Säure, wodurch der Geschmack flach bleibt.",
+        "Hummus eiskalt direkt aus dem Kühlschrank servieren, wenn sein Aroma abgeschwächt ist."
+      ]
+    }
+  },
+  "shawarma": {
+    "fr": {
+      "overview": "Le shawarma repose à la fois sur la marinade et la saisie. Sur une broche verticale, la couche extérieure dore continuellement tandis que la viande intérieure reste juteuse ; de fines tranches sont découpées au fur et à mesure de la cuisson.",
+      "history": "La cuisson de viande sur une broche verticale tournante s’est développée dans la région ottomane et a pris des formes locales telles que le shawarma, le döner et, plus tard, le gyro. Le shawarma est particulièrement répandu dans les cultures culinaires levantines et arabes.",
+      "flavor": "Chaleureusement épicé, grillé et juteux, souvent équilibré par une sauce à l’ail, du tahini, des légumes marinés acidulés et des légumes frais.",
+      "technique": "À la maison, faire mariner la viande finement tranchée, la saisir par fournées et la réunir rapidement au four ou à la poêle sans la laisser mijoter dans son propre jus.",
+      "essentials": [
+        "Poulet, agneau ou bœuf tranché ou empilé pour offrir une grande surface de saisie.",
+        "Marinade aux épices chaudes, à l’acidité et aux aromates.",
+        "Pain plat ou pita.",
+        "Sauce et garnitures acidulées telles que toum, tahini et légumes marinés."
+      ],
+      "recipe": {
+        "label": "Shawarma de poulet à la poêle",
+        "yield": "4 portions",
+        "time": "env. 45 min + marinade",
+        "ingredients": [
+          "700 g de cuisses de poulet en fines lanières",
+          "2 c. à soupe de yaourt",
+          "2 c. à soupe de jus de citron",
+          "2 c. à soupe d’huile d’olive",
+          "3 gousses d’ail",
+          "1 c. à café de cumin",
+          "1 c. à café de paprika",
+          "1/2 c. à café de curcuma",
+          "1/2 c. à café de cannelle ou de piment de la Jamaïque",
+          "pita, salade et légumes marinés",
+          "toum ou sauce tahini"
+        ],
+        "steps": [
+          "Mélanger le poulet avec le yaourt, le citron, l’huile, l’ail et les épices, puis laisser mariner au moins une heure.",
+          "Essuyer légèrement l’excédent de marinade pour permettre à la viande de dorer.",
+          "Saisir dans une poêle très chaude par petites fournées jusqu’à ce que les bords soient foncés et la viande bien cuite.",
+          "Laisser reposer brièvement et, si souhaité, trancher encore plus finement avant une dernière saisie rapide.",
+          "Servir dans du pain chaud avec sauce, salade et légumes marinés acidulés."
+        ]
+      },
+      "variants": [
+        "Shawarma de poulet avec toum à l’ail.",
+        "Shawarma d’agneau ou de bœuf avec sauce tahini.",
+        "Version à l’assiette avec riz, salade et pain à part."
+      ],
+      "serving": [
+        "Servir le pain et la viande chauds, avec des légumes marinés et une salade frais et froids.",
+        "L’acidité et la sauce à l’ail équilibrent la richesse de la viande."
+      ],
+      "commonMistakes": [
+        "Surcharger la poêle, de sorte que la viande cuise à la vapeur au lieu de dorer.",
+        "Sauce trop épaisse et garniture acidulée insuffisante.",
+        "Utiliser une viande maigre et la cuire trop longtemps."
+      ]
+    },
+    "pt": {
+      "overview": "O shawarma depende tanto da marinada como da tostagem. Num espeto vertical, a camada exterior aloura continuamente enquanto a carne no interior permanece suculenta; cortam-se fatias finas à medida que ficam cozinhadas.",
+      "history": "A confeção de carne num espeto vertical rotativo desenvolveu-se na região otomana e adquiriu formas locais, incluindo shawarma, döner e, mais tarde, gyro. O shawarma é especialmente difundido nas culturas gastronómicas levantinas e árabes.",
+      "flavor": "Com especiarias quentes, tostado e suculento, frequentemente equilibrado por molho de alho, tahini, pickles ácidos e legumes frescos.",
+      "technique": "Em casa, marinar carne cortada finamente, selá-la em pequenas porções e reuni-la rapidamente no forno ou na frigideira sem a deixar cozer nos próprios sucos.",
+      "essentials": [
+        "Frango, borrego ou vaca em fatias ou camadas para oferecer ampla superfície de tostagem.",
+        "Marinada com especiarias quentes, acidez e aromáticos.",
+        "Pão achatado ou pita.",
+        "Molho e guarnições ácidas como toum, tahini e pickles."
+      ],
+      "recipe": {
+        "label": "Shawarma de frango na frigideira",
+        "yield": "4 porções",
+        "time": "cerca de 45 min + marinada",
+        "ingredients": [
+          "700 g de coxas de frango em tiras finas",
+          "2 colheres de sopa de iogurte",
+          "2 colheres de sopa de sumo de limão",
+          "2 colheres de sopa de azeite",
+          "3 dentes de alho",
+          "1 colher de chá de cominhos",
+          "1 colher de chá de paprika",
+          "1/2 colher de chá de curcuma",
+          "1/2 colher de chá de canela ou pimenta-da-jamaica",
+          "pita, salada e pickles",
+          "toum ou molho de tahini"
+        ],
+        "steps": [
+          "Misturar o frango com iogurte, limão, azeite, alho e especiarias e marinar durante pelo menos uma hora.",
+          "Retirar ligeiramente o excesso de marinada para a carne poder alourar.",
+          "Saltear numa frigideira muito quente, em pequenas porções, até a carne apresentar extremidades escuras e estar bem cozinhada.",
+          "Deixar repousar brevemente e, se desejado, cortar ainda mais fino antes de uma última tostagem rápida.",
+          "Servir em pão quente com molho, salada e pickles ácidos."
+        ]
+      },
+      "variants": [
+        "Shawarma de frango com toum de alho.",
+        "Shawarma de borrego ou vaca com molho de tahini.",
+        "Versão no prato com arroz, salada e pão à parte."
+      ],
+      "serving": [
+        "Servir o pão e a carne quentes, enquanto os pickles e a salada estão frescos e frios.",
+        "A acidez e o molho de alho equilibram a riqueza da carne."
+      ],
+      "commonMistakes": [
+        "Encher demasiado a frigideira, fazendo com que a carne coza a vapor em vez de alourar.",
+        "Molho demasiado espesso e guarnição ácida insuficiente.",
+        "Utilizar carne magra e cozinhá-la demasiado tempo."
+      ]
+    },
+    "es": {
+      "overview": "El shawarma depende tanto del marinado como del sellado. En un espetón vertical, la capa exterior se dora continuamente mientras la carne interior permanece jugosa; se cortan láminas finas a medida que se cocinan.",
+      "history": "La carne en espetón vertical giratorio se desarrolló en la región otomana y adquirió formas locales como shawarma, döner y, posteriormente, gyro. El shawarma está especialmente extendido en las culturas culinarias levantinas y árabes.",
+      "flavor": "Con especias cálidas, tostado y jugoso, a menudo equilibrado por salsa de ajo, tahini, encurtidos ácidos y verduras frescas.",
+      "technique": "En casa, marinar carne cortada en láminas finas, sellarla en tandas y reunirla rápidamente en el horno o la sartén sin dejar que se cueza en sus propios jugos.",
+      "essentials": [
+        "Pollo, cordero o vacuno cortado en láminas o apilado para ofrecer una amplia superficie de dorado.",
+        "Marinado con especias cálidas, acidez y aromáticos.",
+        "Pan plano o pita.",
+        "Salsa y guarniciones ácidas como toum, tahini y encurtidos."
+      ],
+      "recipe": {
+        "label": "Shawarma de pollo a la sartén",
+        "yield": "4 raciones",
+        "time": "aprox. 45 min + marinado",
+        "ingredients": [
+          "700 g de muslos de pollo en tiras finas",
+          "2 cucharadas de yogur",
+          "2 cucharadas de zumo de limón",
+          "2 cucharadas de aceite de oliva",
+          "3 dientes de ajo",
+          "1 cucharadita de comino",
+          "1 cucharadita de pimentón",
+          "1/2 cucharadita de cúrcuma",
+          "1/2 cucharadita de canela o pimienta de Jamaica",
+          "pita, ensalada y encurtidos",
+          "toum o salsa de tahini"
+        ],
+        "steps": [
+          "Mezclar el pollo con yogur, limón, aceite, ajo y especias y marinar durante al menos una hora.",
+          "Retirar ligeramente el exceso de marinado para que la carne pueda dorarse.",
+          "Saltear en una sartén muy caliente en tandas pequeñas hasta que la carne tenga bordes oscuros y esté bien hecha.",
+          "Dejar reposar brevemente y, si se desea, cortar aún más fino antes de un último sellado rápido.",
+          "Servir en pan caliente con salsa, ensalada y encurtidos ácidos."
+        ]
+      },
+      "variants": [
+        "Shawarma de pollo con toum de ajo.",
+        "Shawarma de cordero o vacuno con salsa de tahini.",
+        "Versión en plato con arroz, ensalada y pan aparte."
+      ],
+      "serving": [
+        "Servir el pan y la carne calientes, mientras los encurtidos y la ensalada están frescos y fríos.",
+        "La acidez y la salsa de ajo equilibran la riqueza de la carne."
+      ],
+      "commonMistakes": [
+        "Llenar demasiado la sartén, haciendo que la carne se cueza al vapor en lugar de dorarse.",
+        "Salsa demasiado espesa y guarnición ácida insuficiente.",
+        "Utilizar carne magra y cocinarla demasiado tiempo."
+      ]
+    },
+    "de": {
+      "overview": "Bei Shawarma geht es um Marinieren und scharfes Anbraten. Am vertikalen Spieß bräunt die äußere Schicht kontinuierlich, während das Fleisch innen saftig bleibt; dünne Scheiben werden abgeschnitten, sobald sie gar sind.",
+      "history": "Fleisch am vertikalen Drehspieß entwickelte sich im osmanischen Raum und nahm lokale Formen wie Shawarma, Döner und später Gyros an. Shawarma ist besonders in levantinischen und arabischen Esskulturen verbreitet.",
+      "flavor": "Warm gewürzt, geröstet und saftig, häufig ausgeglichen durch Knoblauchsauce, Tahini, säuerlich eingelegtes Gemüse und frisches Gemüse.",
+      "technique": "Zu Hause dünn geschnittenes Fleisch marinieren, portionsweise scharf anbraten und im Ofen oder in der Pfanne kurz zusammenführen, ohne es im eigenen Saft köcheln zu lassen.",
+      "essentials": [
+        "Hähnchen, Lamm oder Rind, geschnitten oder geschichtet für reichlich Bratfläche.",
+        "Marinade mit wärmenden Gewürzen, Säure und Aromazutaten.",
+        "Fladenbrot oder Pita.",
+        "Sauce und säuerliche Garnituren wie Toum, Tahini und eingelegtes Gemüse."
+      ],
+      "recipe": {
+        "label": "Hähnchen-Shawarma aus der Pfanne",
+        "yield": "4 Portionen",
+        "time": "ca. 45 Min. + Marinierzeit",
+        "ingredients": [
+          "700 g Hähnchenschenkel in dünnen Streifen",
+          "2 EL Joghurt",
+          "2 EL Zitronensaft",
+          "2 EL Olivenöl",
+          "3 Knoblauchzehen",
+          "1 TL Kreuzkümmel",
+          "1 TL Paprikapulver",
+          "1/2 TL Kurkuma",
+          "1/2 TL Zimt oder Piment",
+          "Pita, Salat und eingelegtes Gemüse",
+          "Toum oder Tahinisauce"
+        ],
+        "steps": [
+          "Hähnchen mit Joghurt, Zitrone, Öl, Knoblauch und Gewürzen mischen und mindestens eine Stunde marinieren.",
+          "Überschüssige Marinade leicht abstreifen, damit das Fleisch bräunen kann.",
+          "In einer sehr heißen Pfanne portionsweise braten, bis das Fleisch dunkle Ränder hat und durchgegart ist.",
+          "Kurz ruhen lassen und optional vor einem letzten kurzen Anbraten noch dünner schneiden.",
+          "In warmem Brot mit Sauce, Salat und säuerlich eingelegtem Gemüse servieren."
+        ]
+      },
+      "variants": [
+        "Hähnchen-Shawarma mit knoblauchbetontem Toum.",
+        "Lamm- oder Rindfleisch-Shawarma mit Tahinisauce.",
+        "Tellervariante mit Reis, Salat und Brot als Beilage."
+      ],
+      "serving": [
+        "Brot und Fleisch warm servieren, eingelegtes Gemüse und Salat dagegen frisch und kalt.",
+        "Säure und Knoblauchsauce gleichen das reichhaltige Fleisch aus."
+      ],
+      "commonMistakes": [
+        "Die Pfanne zu voll machen, sodass das Fleisch dämpft statt bräunt.",
+        "Zu dicke Sauce und zu wenig säuerliche Garnitur.",
+        "Mageres Fleisch verwenden und zu lange garen."
+      ]
+    }
+  },
+  "manakish": {
+    "fr": {
+      "overview": "Le manakish se situe entre le pain et le plat complet : une pâte souple, légèrement élastique, est aplatie et garnie avant cuisson. Le za’atar aux herbes, au sésame et au sumac est l’une des versions les plus caractéristiques.",
+      "history": "Les pains plats garnis ont une longue tradition au Levant. Le manakish ou manoushe est étroitement associé aux boulangeries et aux petits-déjeuners quotidiens du Liban et des pays voisins. La garniture et la pâte varient localement.",
+      "flavor": "Pain grillé, za’atar herbacé, sésame aux notes de noisette et acidité fraîche du sumac. Les versions au fromage sont plus salées et plus riches.",
+      "technique": "La pâte doit fermenter suffisamment pour devenir souple et aérée, mais elle est façonnée plus finement qu’une pizza épaisse. Mélanger le za’atar à l’huile d’olive pour obtenir une pâte à tartiner qui ne détrempe pas la pâte à pain.",
+      "essentials": [
+        "Pâte de blé souple à la levure.",
+        "Za’atar et huile d’olive comme garniture classique.",
+        "Température de cuisson élevée pour une levée rapide et une base dorée.",
+        "Légumes frais, labneh ou légumes marinés en accompagnement."
+      ],
+      "recipe": {
+        "label": "Manakish au za’atar",
+        "yield": "6 petits pains plats",
+        "time": "env. 90 min",
+        "ingredients": [
+          "500 g de farine de blé",
+          "7 g de levure boulangère sèche",
+          "3 dl d’eau tiède",
+          "1 c. à café de sucre",
+          "1,5 c. à café de sel",
+          "2 c. à soupe d’huile d’olive",
+          "5 c. à soupe de za’atar",
+          "5 c. à soupe d’huile d’olive pour la garniture"
+        ],
+        "steps": [
+          "Pétrir farine, levure, eau, sucre, sel et huile pour obtenir une pâte souple, puis laisser lever jusqu’à ce qu’elle ait presque doublé de volume.",
+          "Mélanger le za’atar et l’huile d’olive en une garniture épaisse et facile à étaler.",
+          "Diviser la pâte en six portions et les étaler ou les aplatir en pains plats.",
+          "Étaler finement le mélange de za’atar en laissant un petit bord.",
+          "Cuire sur une surface bien préchauffée à température élevée jusqu’à ce que la base soit dorée et le bord aéré."
+        ]
+      },
+      "variants": [
+        "Manakish au za’atar.",
+        "Manakish au fromage salé et fondant.",
+        "Versions garnies de viande apparentées à d’autres pains plats levantins.",
+        "Associations de fromage et de za’atar."
+      ],
+      "serving": [
+        "Servir chaud, de préférence plié autour de tomate, de concombre et d’herbes.",
+        "Le labneh et les olives sont des accompagnements classiques du petit-déjeuner."
+      ],
+      "commonMistakes": [
+        "Trop de garniture, rendant le centre lourd et huileux.",
+        "Pâte trop épaisse, devenant sèche et semblable à du pain avant que la base ne dore.",
+        "Four trop peu chaud, prolongeant la cuisson et desséchant la croûte."
+      ]
+    },
+    "pt": {
+      "overview": "O manakish situa-se entre o pão e um prato completo: uma massa macia e ligeiramente elástica é achatada e coberta antes de ir ao forno. O za’atar com ervas, sésamo e sumagre é uma das versões mais características.",
+      "history": "Os pães achatados com cobertura têm uma longa tradição no Levante. O manakish ou manoushe está intimamente associado às padarias e aos pequenos-almoços quotidianos do Líbano e dos países vizinhos. As coberturas e a massa variam localmente.",
+      "flavor": "Pão tostado, za’atar de sabor herbáceo, sésamo com notas de frutos secos e acidez fresca do sumagre. As versões com queijo são mais salgadas e encorpadas.",
+      "technique": "A massa precisa de fermentação suficiente para ficar maleável e arejada, mas é moldada mais fina do que uma pizza grossa. Misturar za’atar com azeite até obter uma pasta fácil de espalhar que não encharque a massa.",
+      "essentials": [
+        "Massa de trigo macia com fermento.",
+        "Za’atar e azeite como cobertura clássica.",
+        "Temperatura elevada de cozedura para crescimento rápido e base dourada.",
+        "Legumes frescos, labneh ou pickles como acompanhamentos."
+      ],
+      "recipe": {
+        "label": "Manakish com za’atar",
+        "yield": "6 pães achatados pequenos",
+        "time": "cerca de 90 min",
+        "ingredients": [
+          "500 g de farinha de trigo",
+          "7 g de fermento de padeiro seco",
+          "3 dl de água morna",
+          "1 colher de chá de açúcar",
+          "1,5 colheres de chá de sal",
+          "2 colheres de sopa de azeite",
+          "5 colheres de sopa de za’atar",
+          "5 colheres de sopa de azeite para a cobertura"
+        ],
+        "steps": [
+          "Amassar farinha, fermento, água, açúcar, sal e azeite até obter uma massa macia e deixar levedar até quase duplicar de volume.",
+          "Misturar za’atar e azeite numa cobertura espessa e fácil de espalhar.",
+          "Dividir a massa em seis porções e estender ou pressionar para formar pães achatados.",
+          "Espalhar finamente a mistura de za’atar, deixando uma pequena borda.",
+          "Assar numa superfície bem pré-aquecida a temperatura elevada até a base ficar dourada e a borda arejada."
+        ]
+      },
+      "variants": [
+        "Manakish de za’atar.",
+        "Manakish com queijos salgados que derretem bem.",
+        "Versões com cobertura de carne relacionadas com outros pães achatados levantinos.",
+        "Combinações de queijo e za’atar."
+      ],
+      "serving": [
+        "Servir quente, de preferência dobrado em torno de tomate, pepino e ervas.",
+        "Labneh e azeitonas são acompanhamentos clássicos do pequeno-almoço."
+      ],
+      "commonMistakes": [
+        "Demasiada cobertura, tornando o centro pesado e oleoso.",
+        "Massa demasiado espessa, ficando semelhante a pão e seca antes de a base alourar.",
+        "Temperatura do forno demasiado baixa, prolongando a cozedura e secando a crosta."
+      ]
+    },
+    "es": {
+      "overview": "El manakish se sitúa entre el pan y un plato completo: una masa tierna y ligeramente elástica se aplana y se cubre antes de hornear. El za’atar con hierbas, sésamo y zumaque es una de las versiones más características.",
+      "history": "Los panes planos con cobertura tienen una larga tradición en el Levante. El manakish o manoushe está muy asociado a las panaderías y los desayunos cotidianos de Líbano y los países vecinos. Las coberturas y la masa varían localmente.",
+      "flavor": "Pan tostado, za’atar herbáceo, sésamo con notas de frutos secos y acidez fresca del zumaque. Las versiones con queso son más saladas e intensas.",
+      "technique": "La masa necesita suficiente fermentación para quedar flexible y aireada, pero se forma más fina que una pizza gruesa. Mezclar el za’atar con aceite de oliva hasta obtener una pasta fácil de untar que no empape la masa.",
+      "essentials": [
+        "Masa tierna de trigo con levadura.",
+        "Za’atar y aceite de oliva como cobertura clásica.",
+        "Temperatura de horneado alta para un crecimiento rápido y una base dorada.",
+        "Verduras frescas, labneh o encurtidos como acompañamiento."
+      ],
+      "recipe": {
+        "label": "Manakish con za’atar",
+        "yield": "6 panes planos pequeños",
+        "time": "aprox. 90 min",
+        "ingredients": [
+          "500 g de harina de trigo",
+          "7 g de levadura seca de panadería",
+          "3 dl de agua tibia",
+          "1 cucharadita de azúcar",
+          "1,5 cucharaditas de sal",
+          "2 cucharadas de aceite de oliva",
+          "5 cucharadas de za’atar",
+          "5 cucharadas de aceite de oliva para la cobertura"
+        ],
+        "steps": [
+          "Amasar harina, levadura, agua, azúcar, sal y aceite hasta obtener una masa tierna y dejar levar hasta que casi duplique su volumen.",
+          "Mezclar el za’atar y el aceite de oliva hasta obtener una cobertura espesa y fácil de untar.",
+          "Dividir la masa en seis porciones y estirar o presionar para formar panes planos.",
+          "Extender una capa fina de la mezcla de za’atar, dejando un pequeño borde.",
+          "Hornear sobre una superficie bien precalentada a temperatura alta hasta que la base esté dorada y el borde aireado."
+        ]
+      },
+      "variants": [
+        "Manakish de za’atar.",
+        "Manakish de queso con quesos salados que funden bien.",
+        "Versiones cubiertas de carne relacionadas con otros panes planos levantinos.",
+        "Combinaciones de queso y za’atar."
+      ],
+      "serving": [
+        "Servir caliente, preferiblemente doblado alrededor de tomate, pepino y hierbas.",
+        "El labneh y las aceitunas son acompañamientos clásicos del desayuno."
+      ],
+      "commonMistakes": [
+        "Demasiada cobertura, que deja el centro pesado y aceitoso.",
+        "Masa demasiado gruesa, que se vuelve seca y parecida al pan antes de que la base se dore.",
+        "Temperatura del horno demasiado baja, que prolonga el horneado y seca la corteza."
+      ]
+    },
+    "de": {
+      "overview": "Manakish liegt zwischen Brot und vollständigem Gericht: Weicher, leicht elastischer Teig wird flach geformt und vor dem Backen belegt. Za’atar mit Kräutern, Sesam und Sumach ist eine der charakteristischsten Varianten.",
+      "history": "Belegte Fladenbrote haben in der Levante eine lange Tradition. Manakish oder Manoushe ist eng mit Bäckereien und dem alltäglichen Frühstück im Libanon und den Nachbarländern verbunden. Beläge und Teig variieren örtlich.",
+      "flavor": "Geröstetes Brot, kräuterbetontes Za’atar, nussiger Sesam und frische Säure vom Sumach. Käsevarianten sind salziger und gehaltvoller.",
+      "technique": "Der Teig braucht ausreichend Fermentation, um geschmeidig und luftig zu werden, wird aber dünner als eine dicke Pizza geformt. Za’atar mit Olivenöl zu einer streichfähigen Paste vermischen, die den Teig nicht durchtränkt.",
+      "essentials": [
+        "Weicher Weizenhefeteig.",
+        "Za’atar und Olivenöl als klassischer Belag.",
+        "Hohe Backtemperatur für rasches Aufgehen und einen gebräunten Boden.",
+        "Frisches Gemüse, Labneh oder eingelegtes Gemüse als Beilagen."
+      ],
+      "recipe": {
+        "label": "Manakish mit Za’atar",
+        "yield": "6 kleine Fladenbrote",
+        "time": "ca. 90 Min.",
+        "ingredients": [
+          "500 g Weizenmehl",
+          "7 g Trockenhefe",
+          "3 dl lauwarmes Wasser",
+          "1 TL Zucker",
+          "1,5 TL Salz",
+          "2 EL Olivenöl",
+          "5 EL Za’atar",
+          "5 EL Olivenöl für den Belag"
+        ],
+        "steps": [
+          "Mehl, Hefe, Wasser, Zucker, Salz und Öl zu einem weichen Teig kneten und gehen lassen, bis er sich fast verdoppelt hat.",
+          "Za’atar und Olivenöl zu einem dicken, streichfähigen Belag vermischen.",
+          "Teig in sechs Portionen teilen und zu Fladen ausrollen oder flach drücken.",
+          "Za’atar-Mischung dünn verstreichen und einen kleinen Rand frei lassen.",
+          "Auf einer gut vorgeheizten Fläche bei hoher Temperatur backen, bis der Boden goldbraun und der Rand luftig ist."
+        ]
+      },
+      "variants": [
+        "Za’atar-Manakish.",
+        "Käse-Manakish mit salzigem, gut schmelzendem Käse.",
+        "Mit Fleisch belegte Varianten, verwandt mit anderen levantinischen Fladenbroten.",
+        "Kombinationen aus Käse und Za’atar."
+      ],
+      "serving": [
+        "Warm servieren, möglichst um Tomaten, Gurken und Kräuter gefaltet.",
+        "Labneh und Oliven sind klassische Frühstücksbeilagen."
+      ],
+      "commonMistakes": [
+        "Zu viel Belag, wodurch die Mitte schwer und ölig wird.",
+        "Zu dicker Teig, der brotartig und trocken wird, bevor der Boden bräunt.",
+        "Zu niedrige Ofentemperatur, die das Backen verlängert und die Kruste austrocknet."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
