@@ -2,7 +2,7 @@ import { draftInternationalResults } from "./international-review-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 
 // Draft localized UI strings; original menu evidence is not translated here.
-export const resultMessages = {
+const baseResultMessages = {
   "nb": {
     "results": "Søkeresultater og filtre",
     "filters": "Filtrer viste treff",
@@ -339,9 +339,9 @@ export const resultMessages = {
     "menuMatches": "View menu matches",
     "searchDish": "Search for the dish"
   }
-  ,...draftInternationalResults
 } as const;
-export type ResultMessageKey = keyof typeof resultMessages.nb;
+export type ResultMessageKey = keyof typeof baseResultMessages.nb;
+export const resultMessages = { ...baseResultMessages, ...draftInternationalResults } as const;
 export function resultText(locale: PreviewLocale, key: ResultMessageKey, values: Record<string, string | number> = {}): string {
   return resultMessages[locale][key].replace(/\{(\w+)\}/g, (match, name: string) => Object.hasOwn(values, name) ? String(values[name]) : match);
 }
