@@ -580,5 +580,425 @@ export const draftInternationalLegacyArticles1 = {
         "Die Schüssel mit Einlagen überladen, sodass die Suppe ihr Gleichgewicht verliert."
       ]
     }
+  },
+  "biryani": {
+    "fr": {
+      "overview": "Le biryani est une vaste famille de plats présentant d’importantes différences régionales. De nombreuses variantes utilisent du riz basmati précuit, une garniture concentrée en épices et une dernière cuisson dum, pendant laquelle la marmite est fermée hermétiquement pour que le riz et la garniture s’imprègnent mutuellement de leurs arômes.",
+      "history": "Le biryani a une histoire complexe qui associe des traditions culinaires locales d’Asie du Sud et d’inspiration persane. Hyderabad, Lucknow, Kolkata et plusieurs autres villes ont développé des styles distincts ; aucune recette ne peut donc représenter à elle seule l’ensemble du plat.",
+      "flavor": "Parfumé et complexe plutôt que simplement piquant : cardamome, cannelle, herbes, oignons frits et safran peuvent se superposer à une base d’épices plus profonde.",
+      "technique": "Le riz doit être précuit avant le montage des couches, sinon il devient facilement pâteux. Une marmite hermétiquement fermée et un feu doux permettent à la vapeur de terminer la cuisson sans remuer vigoureusement.",
+      "essentials": [
+        "Riz basmati à grains longs, rincé et souvent trempé.",
+        "Garniture épicée à base de viande, de poisson ou de légumes.",
+        "Oignons frits, herbes et épices entières aux notes chaudes.",
+        "Montage en couches et cuisson douce à la vapeur selon la méthode dum, sous un couvercle hermétique."
+      ],
+      "recipe": {
+        "label": "Biryani au poulet, version maison",
+        "yield": "4–5 portions",
+        "time": "env. 90 min",
+        "ingredients": [
+          "350 g de riz basmati",
+          "600 g de cuisses de poulet coupées en morceaux",
+          "150 g de yaourt",
+          "2 gros oignons finement émincés",
+          "4 gousses d’ail",
+          "30 g de gingembre",
+          "1 c. à café de cumin",
+          "1 c. à café de coriandre",
+          "1 c. à café de garam masala",
+          "1 bâton de cannelle et 4 capsules de cardamome",
+          "menthe et coriandre",
+          "eau safranée, facultative"
+        ],
+        "steps": [
+          "Bien rincer le riz et le faire tremper pendant 20–30 minutes.",
+          "Faire mariner le poulet avec le yaourt, le gingembre, l’ail, les épices et le sel.",
+          "Faire frire les oignons jusqu’à ce qu’ils soient bien dorés, en réserver une partie pour la garniture et cuire le poulet avec le reste.",
+          "Cuire le riz dans de l’eau salée jusqu’à environ 70 % de cuisson, puis l’égoutter.",
+          "Disposer le riz, le poulet, les herbes et les oignons frits en couches, fermer hermétiquement la marmite et cuire à la vapeur à feu très doux pendant 20–25 minutes avant de laisser reposer."
+        ]
+      },
+      "variants": [
+        "Hyderabadi : très aromatique et souvent étroitement associé à la cuisson dum.",
+        "Lucknowi/Awadhi : assaisonnement souvent plus mesuré et montage en couches très précis.",
+        "Kolkata : souvent plus doux et connu pour l’utilisation de pommes de terre dans de nombreuses variantes.",
+        "Biryani végétarien aux légumes, au paneer ou aux légumineuses."
+      ],
+      "serving": [
+        "Souvent servi avec du raïta, une salade ou des accompagnements acidulés.",
+        "Aérer délicatement le riz au moment de servir pour préserver les grains longs et les couches."
+      ],
+      "commonMistakes": [
+        "Cuire complètement le riz avant l’étape dum.",
+        "Une garniture trop humide, qui rend le fond pâteux.",
+        "Remuer vigoureusement après la cuisson à la vapeur et casser les grains de riz."
+      ]
+    },
+    "pt": {
+      "overview": "O biryani é uma vasta família de pratos com diferenças regionais consideráveis. Muitas variantes utilizam arroz basmati parcialmente cozido, um recheio de sabor concentrado e condimentado e uma etapa final dum, em que o tacho é bem vedado para que o arroz e o recheio absorvam os aromas um do outro.",
+      "history": "O biryani tem uma história complexa que envolve tradições culinárias locais do Sul da Ásia e de inspiração persa. Hyderabad, Lucknow, Calcutá e vários outros locais desenvolveram estilos próprios, pelo que nenhuma receita representa todo o prato.",
+      "flavor": "Perfumado e complexo, mais do que simplesmente picante: cardamomo, canela, ervas, cebola frita e açafrão podem sobrepor-se a uma base de especiarias mais intensa.",
+      "technique": "O arroz deve ser parcialmente cozido antes da montagem em camadas, caso contrário pode ficar empapado. Um tacho bem vedado e lume brando permitem que o vapor termine a cozedura sem mexer vigorosamente.",
+      "essentials": [
+        "Arroz basmati de grão longo, lavado e frequentemente demolhado.",
+        "Recheio condimentado de carne, peixe ou legumes.",
+        "Cebola frita, ervas e especiarias inteiras de aroma quente.",
+        "Montagem em camadas e cozedura suave a vapor pelo método dum, com tampa bem ajustada."
+      ],
+      "recipe": {
+        "label": "Biryani de frango para preparar em casa",
+        "yield": "4–5 porções",
+        "time": "cerca de 90 min",
+        "ingredients": [
+          "350 g de arroz basmati",
+          "600 g de coxas de frango cortadas em pedaços",
+          "150 g de iogurte",
+          "2 cebolas grandes em fatias finas",
+          "4 dentes de alho",
+          "30 g de gengibre",
+          "1 colher de chá de cominhos",
+          "1 colher de chá de coentros",
+          "1 colher de chá de garam masala",
+          "1 pau de canela e 4 vagens de cardamomo",
+          "hortelã e coentros",
+          "água de açafrão, opcional"
+        ],
+        "steps": [
+          "Lavar bem o arroz e demolhá-lo durante 20–30 minutos.",
+          "Marinar o frango com iogurte, gengibre, alho, especiarias e sal.",
+          "Fritar as cebolas até ficarem bem douradas, reservar uma parte para a cobertura e cozinhar o frango com as restantes.",
+          "Cozer o arroz em água com sal até estar aproximadamente 70 por cento cozido e escorrer.",
+          "Dispor o arroz, o frango, as ervas e as cebolas fritas em camadas, vedar o tacho e cozinhar a vapor em lume muito brando durante 20–25 minutos antes de deixar repousar."
+        ]
+      },
+      "variants": [
+        "Hyderabadi: intensamente aromático e frequentemente associado à cozedura dum.",
+        "Lucknowi/Awadhi: tempero muitas vezes mais moderado e montagem em camadas muito precisa.",
+        "Calcutá: frequentemente mais suave e conhecido pela utilização de batata em muitas versões.",
+        "Biryani vegetariano com legumes, paneer ou leguminosas."
+      ],
+      "serving": [
+        "Frequentemente servido com raita, salada ou acompanhamentos ácidos.",
+        "Soltar delicadamente o arroz ao servir para preservar os grãos longos e as camadas."
+      ],
+      "commonMistakes": [
+        "Cozer completamente o arroz antes da etapa dum.",
+        "Utilizar um recheio demasiado húmido, deixando o fundo empapado.",
+        "Mexer vigorosamente após a cozedura a vapor e partir os grãos de arroz."
+      ]
+    },
+    "es": {
+      "overview": "El biryani es una amplia familia de platos con importantes diferencias regionales. Muchas variantes utilizan arroz basmati parcialmente cocido, un relleno concentrado y especiado y una fase final de cocción dum, en la que se sella la olla para que el arroz y el relleno absorban mutuamente sus aromas.",
+      "history": "El biryani tiene una historia compleja que combina tradiciones culinarias locales del sur de Asia y de inspiración persa. Hyderabad, Lucknow, Calcuta y otros lugares han desarrollado estilos propios, por lo que ninguna receta representa todo el plato.",
+      "flavor": "Fragante y complejo, más que simplemente picante: el cardamomo, la canela, las hierbas, la cebolla frita y el azafrán pueden superponerse a una base de especias más intensa.",
+      "technique": "El arroz debe estar parcialmente cocido antes de formar las capas, ya que de otro modo puede quedar pastoso. Una olla bien sellada y fuego bajo permiten que el vapor termine de cocinarlo sin remover enérgicamente.",
+      "essentials": [
+        "Arroz basmati de grano largo, lavado y a menudo remojado.",
+        "Relleno especiado de carne, pescado o verduras.",
+        "Cebolla frita, hierbas y especias enteras de aroma cálido.",
+        "Montaje en capas y cocción suave al vapor dum bajo una tapa bien ajustada."
+      ],
+      "recipe": {
+        "label": "Biryani de pollo casero",
+        "yield": "4–5 raciones",
+        "time": "aprox. 90 min",
+        "ingredients": [
+          "350 g de arroz basmati",
+          "600 g de muslos de pollo cortados en trozos",
+          "150 g de yogur",
+          "2 cebollas grandes cortadas en rodajas finas",
+          "4 dientes de ajo",
+          "30 g de jengibre",
+          "1 cucharadita de comino",
+          "1 cucharadita de cilantro",
+          "1 cucharadita de garam masala",
+          "1 rama de canela y 4 vainas de cardamomo",
+          "menta y cilantro",
+          "agua de azafrán, opcional"
+        ],
+        "steps": [
+          "Lavar bien el arroz y dejarlo en remojo durante 20–30 minutos.",
+          "Marinar el pollo con yogur, jengibre, ajo, especias y sal.",
+          "Freír las cebollas hasta que estén bien doradas, reservar parte para la cobertura y cocinar el pollo con el resto.",
+          "Cocer el arroz en agua salada hasta que esté aproximadamente al 70 por ciento de cocción y escurrirlo.",
+          "Colocar en capas el arroz, el pollo, las hierbas y las cebollas fritas, sellar la olla y cocinar al vapor a fuego muy bajo durante 20–25 minutos antes de dejar reposar."
+        ]
+      },
+      "variants": [
+        "Hyderabadi: intensamente aromático y a menudo vinculado a la cocción dum.",
+        "Lucknowi/Awadhi: condimentos generalmente más moderados y montaje en capas muy preciso.",
+        "Calcuta: a menudo más suave y conocido por el uso de patata en muchas versiones.",
+        "Biryani vegetariano con verduras, paneer o legumbres."
+      ],
+      "serving": [
+        "Suele servirse con raita, ensalada o acompañamientos ácidos.",
+        "Separar el arroz suavemente al servir para preservar los granos largos y las capas."
+      ],
+      "commonMistakes": [
+        "Cocer por completo el arroz antes de la fase dum.",
+        "Un relleno demasiado húmedo que deja el fondo pastoso.",
+        "Remover enérgicamente después de la cocción al vapor y romper los granos de arroz."
+      ]
+    },
+    "de": {
+      "overview": "Biryani ist eine große Familie von Gerichten mit erheblichen regionalen Unterschieden. Viele Varianten verwenden vorgegarten Basmatireis, eine konzentrierte würzige Füllung und einen abschließenden Dum-Garvorgang, bei dem der Topf dicht verschlossen wird, sodass Reis und Füllung gegenseitig ihre Aromen aufnehmen.",
+      "history": "Biryani hat eine komplexe Geschichte, die sowohl lokale südasiatische als auch persisch geprägte Küchentraditionen umfasst. Hyderabad, Lucknow, Kolkata und weitere Orte haben eigene Stile entwickelt, sodass kein einzelnes Rezept das gesamte Gericht repräsentieren kann.",
+      "flavor": "Duftend und vielschichtig statt einfach nur scharf: Kardamom, Zimt, Kräuter, Röstzwiebeln und Safran können über einer kräftigeren Gewürzbasis liegen.",
+      "technique": "Der Reis sollte vor dem Schichten vorgegart werden, sonst wird er leicht matschig. Ein dicht verschlossener Topf und geringe Hitze lassen den Dampf den Reis ohne kräftiges Umrühren fertig garen.",
+      "essentials": [
+        "Langkörniger Basmatireis, gewaschen und häufig eingeweicht.",
+        "Gewürzte Füllung aus Fleisch, Fisch oder Gemüse.",
+        "Gebratene Zwiebeln, Kräuter und ganze wärmende Gewürze.",
+        "Schichten und sanftes Dum-Dämpfen unter dicht schließendem Deckel."
+      ],
+      "recipe": {
+        "label": "Hähnchen-Biryani für die heimische Küche",
+        "yield": "4–5 Portionen",
+        "time": "ca. 90 Min.",
+        "ingredients": [
+          "350 g Basmatireis",
+          "600 g Hähnchenschenkel, in Stücke geschnitten",
+          "150 g Joghurt",
+          "2 große Zwiebeln, in dünne Scheiben geschnitten",
+          "4 Knoblauchzehen",
+          "30 g Ingwer",
+          "1 TL Kreuzkümmel",
+          "1 TL Koriander",
+          "1 TL Garam Masala",
+          "1 Zimtstange und 4 Kardamomkapseln",
+          "Minze und Koriander",
+          "Safranwasser, optional"
+        ],
+        "steps": [
+          "Reis gründlich waschen und 20–30 Minuten einweichen.",
+          "Hähnchen mit Joghurt, Ingwer, Knoblauch, Gewürzen und Salz marinieren.",
+          "Zwiebeln kräftig goldbraun braten, einen Teil für die Garnitur zurücklegen und das Hähnchen mit dem Rest garen.",
+          "Reis in Salzwasser etwa zu 70 Prozent gar kochen und abgießen.",
+          "Reis, Hähnchen, Kräuter und gebratene Zwiebeln schichten, Topf dicht verschließen und bei sehr geringer Hitze 20–25 Minuten dämpfen, danach ruhen lassen."
+        ]
+      },
+      "variants": [
+        "Hyderabadi: intensiv aromatisch und häufig eng mit der Dum-Garmethode verbunden.",
+        "Lucknowi/Awadhi: oft zurückhaltender gewürzt und sehr präzise geschichtet.",
+        "Kolkata: häufig milder und in vielen Varianten für die Verwendung von Kartoffeln bekannt.",
+        "Gemüse-Biryani mit Gemüse, Paneer oder Hülsenfrüchten."
+      ],
+      "serving": [
+        "Häufig mit Raita, Salat oder säuerlichen Beilagen serviert.",
+        "Reis beim Servieren vorsichtig auflockern, damit die langen Körner und Schichten erhalten bleiben."
+      ],
+      "commonMistakes": [
+        "Reis vor der Dum-Phase vollständig garen.",
+        "Eine zu feuchte Füllung, die den Boden matschig macht.",
+        "Nach dem Dämpfen kräftig umrühren und die Reiskörner zerbrechen."
+      ]
+    }
+  },
+  "falafel": {
+    "fr": {
+      "overview": "Les falafels sont généralement préparés à partir de pois chiches ou de fèves crus, préalablement trempés puis mixés avec des herbes et des aromates. Lorsque le mélange est suffisamment grossier et sec, il gonfle à la friture et donne un cœur moelleux et aéré plutôt que compact.",
+      "history": "Leur origine exacte est débattue, mais les falafels ont des liens historiques forts avec l’Égypte et le Levant. Les ingrédients, l’assaisonnement, la forme et le service varient selon les pays, les villes et les familles.",
+      "flavor": "Saveur de légumineuses aux notes de noisette, cumin, coriandre, ail et herbes fraîches, avec un goût nettement grillé dû à la friture.",
+      "technique": "Les légumineuses sèches sont trempées mais normalement pas cuites avant d’être mixées. Le mélange doit ressembler à des miettes grossières et humides et reposer avant le façonnage ; une purée trop fine produit des falafels denses.",
+      "essentials": [
+        "Pois chiches ou fèves secs, longuement trempés.",
+        "Persil, coriandre, oignon et ail.",
+        "Cumin et autres épices régionales.",
+        "Une température de friture suffisante pour que la croûte se forme rapidement."
+      ],
+      "recipe": {
+        "label": "Falafels aux pois chiches",
+        "yield": "18–20 pièces",
+        "time": "env. 35 min + 12–18 h de trempage",
+        "ingredients": [
+          "250 g de pois chiches secs",
+          "1 petit oignon",
+          "3 gousses d’ail",
+          "1 grosse poignée de persil",
+          "1 petite poignée de coriandre",
+          "1 c. à café de cumin",
+          "1 c. à café de coriandre moulue",
+          "1/2 c. à café de levure chimique",
+          "1–1,5 c. à café de sel",
+          "huile neutre pour la friture"
+        ],
+        "steps": [
+          "Faire tremper les pois chiches dans beaucoup d’eau froide pendant 12–18 heures et bien les sécher.",
+          "Mixer par impulsions les pois chiches, l’oignon, l’ail et les herbes jusqu’à obtenir des miettes grossières et humides.",
+          "Incorporer les épices, la levure chimique et le sel, puis laisser reposer au moins 20 minutes.",
+          "Former de petites boules ou galettes plates et en tester une dans l’huile avant de faire frire les autres.",
+          "Faire frire jusqu’à ce qu’ils soient bien dorés, croustillants à l’extérieur et chauds à cœur, puis égoutter sur une grille."
+        ]
+      },
+      "variants": [
+        "Falafels levantins aux pois chiches.",
+        "Ta’ameya égyptienne aux fèves, souvent très riche en herbes vertes.",
+        "Falafels enrobés de sésame.",
+        "Les variantes au four existent mais ont une texture différente de celle des falafels frits."
+      ],
+      "serving": [
+        "Servir dans du pain pita ou en mezzé avec de la sauce tahini, une salade et des légumes marinés.",
+        "Des garnitures fraîches et acidulées contrastent avec la croûte frite."
+      ],
+      "commonMistakes": [
+        "Utiliser des pois chiches cuits, ce qui donne un mélange peu ferme ou pâteux.",
+        "Mixer jusqu’à obtenir la consistance du houmous.",
+        "Utiliser une huile trop froide, ce qui rend les falafels lourds et gras."
+      ]
+    },
+    "pt": {
+      "overview": "O falafel é normalmente preparado com grão-de-bico ou favas crus, demolhados e triturados com ervas e aromáticos. Quando a mistura é suficientemente grossa e seca, expande-se durante a fritura, criando um interior húmido e poroso em vez de compacto.",
+      "history": "A sua origem exata é discutida, mas o falafel tem fortes ligações históricas ao Egito e ao Levante. Os ingredientes, os temperos, a forma e o modo de servir variam entre países, cidades e famílias.",
+      "flavor": "Leguminosas com notas de frutos secos, cominhos, coentros, alho e ervas frescas, com um sabor tostado característico da fritura.",
+      "technique": "As leguminosas secas são demolhadas, mas normalmente não cozidas antes de triturar. A mistura deve assemelhar-se a migalhas grossas e húmidas e repousar antes de ser moldada; um puré demasiado fino produz falafel denso.",
+      "essentials": [
+        "Grão-de-bico ou favas secos, demolhados durante bastante tempo.",
+        "Salsa, coentros, cebola e alho.",
+        "Cominhos e outras especiarias regionais.",
+        "Temperatura de fritura suficientemente elevada para formar rapidamente a crosta."
+      ],
+      "recipe": {
+        "label": "Falafel de grão-de-bico",
+        "yield": "18–20 unidades",
+        "time": "cerca de 35 min + 12–18 h de demolha",
+        "ingredients": [
+          "250 g de grão-de-bico seco",
+          "1 cebola pequena",
+          "3 dentes de alho",
+          "1 mão-cheia grande de salsa",
+          "1 mão-cheia pequena de coentros",
+          "1 colher de chá de cominhos",
+          "1 colher de chá de coentros em pó",
+          "1/2 colher de chá de fermento em pó",
+          "1–1,5 colheres de chá de sal",
+          "óleo neutro para fritar em imersão"
+        ],
+        "steps": [
+          "Demolhar o grão-de-bico em bastante água fria durante 12–18 horas e secá-lo bem.",
+          "Triturar o grão-de-bico, a cebola, o alho e as ervas em impulsos curtos até obter migalhas grossas e húmidas.",
+          "Misturar as especiarias, o fermento e o sal e deixar repousar pelo menos 20 minutos.",
+          "Moldar pequenas bolas ou discos e testar uma unidade no óleo antes de fritar as restantes.",
+          "Fritar em imersão até ficarem bem dourados, estaladiços por fora e quentes por dentro, e escorrer sobre uma grelha."
+        ]
+      },
+      "variants": [
+        "Falafel levantino de grão-de-bico.",
+        "Ta’ameya egípcia de favas, frequentemente com forte presença de ervas verdes.",
+        "Falafel revestido de sementes de sésamo.",
+        "Existem versões assadas no forno, mas têm uma textura diferente do falafel frito."
+      ],
+      "serving": [
+        "Servir em pão pita ou como parte de mezze com molho de tahini, salada e pickles.",
+        "Guarnições frescas e ácidas são importantes para contrastar com a crosta frita."
+      ],
+      "commonMistakes": [
+        "Utilizar grão-de-bico cozido, obtendo uma mistura pouco firme ou pastosa.",
+        "Triturar até atingir a consistência do húmus.",
+        "Óleo demasiado frio, tornando o falafel pesado e gorduroso."
+      ]
+    },
+    "es": {
+      "overview": "El falafel suele elaborarse con garbanzos o habas crudos, previamente remojados y triturados con hierbas y aromáticos. Cuando la mezcla es lo bastante gruesa y seca, se expande durante la fritura y produce un interior húmedo y poroso en lugar de compacto.",
+      "history": "Su origen exacto es objeto de debate, pero el falafel tiene fuertes vínculos históricos con Egipto y el Levante. Los ingredientes, los condimentos, la forma y el modo de servirlo varían entre países, ciudades y familias.",
+      "flavor": "Legumbres con notas de frutos secos, comino, cilantro, ajo y hierbas frescas, con un marcado sabor tostado debido a la fritura.",
+      "technique": "Las legumbres secas se remojan, pero normalmente no se cuecen antes de triturarlas. La mezcla debe parecer migas gruesas y húmedas y reposar antes de darle forma; un puré demasiado fino produce falafel denso.",
+      "essentials": [
+        "Garbanzos o habas secos, remojados durante mucho tiempo.",
+        "Perejil, cilantro, cebolla y ajo.",
+        "Comino y otras especias regionales.",
+        "Una temperatura de fritura suficientemente alta para formar rápidamente la corteza."
+      ],
+      "recipe": {
+        "label": "Falafel de garbanzos",
+        "yield": "18–20 unidades",
+        "time": "aprox. 35 min + 12–18 h de remojo",
+        "ingredients": [
+          "250 g de garbanzos secos",
+          "1 cebolla pequeña",
+          "3 dientes de ajo",
+          "1 puñado grande de perejil",
+          "1 puñado pequeño de cilantro",
+          "1 cucharadita de comino",
+          "1 cucharadita de cilantro molido",
+          "1/2 cucharadita de levadura química",
+          "1–1,5 cucharaditas de sal",
+          "aceite neutro para freír en abundancia"
+        ],
+        "steps": [
+          "Remojar los garbanzos en abundante agua fría durante 12–18 horas y secarlos bien.",
+          "Triturar los garbanzos, la cebolla, el ajo y las hierbas con impulsos cortos hasta obtener migas gruesas y húmedas.",
+          "Mezclar las especias, la levadura química y la sal y dejar reposar al menos 20 minutos.",
+          "Formar bolitas o discos planos y probar uno en el aceite antes de freír el resto.",
+          "Freír en abundante aceite hasta que estén bien dorados, crujientes por fuera y calientes por dentro, y escurrir sobre una rejilla."
+        ]
+      },
+      "variants": [
+        "Falafel levantino de garbanzos.",
+        "Ta’ameya egipcia de habas, a menudo con una marcada presencia de hierbas verdes.",
+        "Falafel recubierto de sésamo.",
+        "Existen versiones al horno, pero su textura difiere de la del falafel frito."
+      ],
+      "serving": [
+        "Servir en pan de pita o como parte de un mezze con salsa de tahini, ensalada y encurtidos.",
+        "Las guarniciones frescas y ácidas son importantes para contrastar con la corteza frita."
+      ],
+      "commonMistakes": [
+        "Utilizar garbanzos cocidos, lo que produce una mezcla poco firme o pastosa.",
+        "Triturar hasta obtener la consistencia del hummus.",
+        "Aceite demasiado frío, que deja el falafel pesado y grasiento."
+      ]
+    },
+    "de": {
+      "overview": "Falafel werden meist aus ungekochten, eingeweichten Kichererbsen oder dicken Bohnen hergestellt, die mit Kräutern und aromatischen Zutaten zerkleinert werden. Ist die Masse ausreichend grob und trocken, dehnt sie sich beim Frittieren aus und erhält einen saftigen, porösen statt kompakten Kern.",
+      "history": "Der genaue Ursprung ist umstritten, doch Falafel haben enge historische Verbindungen zu Ägypten und der Levante. Zutaten, Würzung, Form und Servierweise variieren zwischen Ländern, Städten und Familien.",
+      "flavor": "Nussige Hülsenfrüchte, Kreuzkümmel, Koriander, Knoblauch und frische Kräuter mit einem ausgeprägten Röstaroma vom Frittieren.",
+      "technique": "Getrocknete Hülsenfrüchte werden eingeweicht, aber vor dem Zerkleinern normalerweise nicht gekocht. Die Masse sollte groben, feuchten Krümeln ähneln und vor dem Formen ruhen; zu feines Püree führt zu dichten Falafeln.",
+      "essentials": [
+        "Getrocknete Kichererbsen oder dicke Bohnen, lange eingeweicht.",
+        "Petersilie, Koriander, Zwiebel und Knoblauch.",
+        "Kreuzkümmel und weitere regionale Gewürze.",
+        "Eine ausreichend hohe Frittiertemperatur, damit sich die Kruste schnell bildet."
+      ],
+      "recipe": {
+        "label": "Kichererbsen-Falafel",
+        "yield": "18–20 Stück",
+        "time": "ca. 35 Min. + 12–18 Std. Einweichen",
+        "ingredients": [
+          "250 g getrocknete Kichererbsen",
+          "1 kleine Zwiebel",
+          "3 Knoblauchzehen",
+          "1 große Handvoll Petersilie",
+          "1 kleine Handvoll Koriander",
+          "1 TL Kreuzkümmel",
+          "1 TL gemahlener Koriander",
+          "1/2 TL Backpulver",
+          "1–1,5 TL Salz",
+          "neutrales Öl zum Frittieren"
+        ],
+        "steps": [
+          "Kichererbsen in reichlich kaltem Wasser 12–18 Stunden einweichen und gut trocknen.",
+          "Kichererbsen, Zwiebel, Knoblauch und Kräuter in kurzen Intervallen zerkleinern, bis grobe, feuchte Krümel entstehen.",
+          "Gewürze, Backpulver und Salz untermischen und die Masse mindestens 20 Minuten ruhen lassen.",
+          "Kleine Kugeln oder flache Taler formen und zunächst einen im Öl testen, bevor der Rest frittiert wird.",
+          "Frittieren, bis sie kräftig goldbraun, außen knusprig und durchgehend heiß sind, dann auf einem Gitter abtropfen lassen."
+        ]
+      },
+      "variants": [
+        "Levantinische Kichererbsen-Falafel.",
+        "Ägyptische Ta’ameya aus dicken Bohnen, oft mit ausgeprägt grüner Kräuternote.",
+        "Falafel mit Sesamhülle.",
+        "Ofenvarianten gibt es ebenfalls, sie haben jedoch eine andere Textur als frittierte Falafel."
+      ],
+      "serving": [
+        "In Pita oder als Teil von Mezze mit Tahinisauce, Salat und eingelegtem Gemüse servieren.",
+        "Säuerliche, frische Garnituren bilden einen wichtigen Kontrast zur frittierten Kruste."
+      ],
+      "commonMistakes": [
+        "Gekochte Kichererbsen verwenden, wodurch eine lockere oder breiige Masse entsteht.",
+        "Die Masse bis zur Konsistenz von Hummus zerkleinern.",
+        "Zu kühles Öl, wodurch die Falafel schwer und fettig werden."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
