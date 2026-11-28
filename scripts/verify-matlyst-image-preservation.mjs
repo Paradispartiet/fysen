@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
@@ -19,6 +20,55 @@ const approvedFields = [
   "photoLicense",
   "photoLicenseNotice",
 ];
+
+// PR #1379 approves this exact transition, with the prior photo archived byte for byte.
+const carbonaraBefore = {
+  atlas: "carbonara-thumb-512.avif",
+  kind: "Redaksjonelt rettfoto",
+  largeSource: "pasta-carbonara-master-2600.avif",
+  largeSourceSha256: "4c5a90ad542a6932e337eaca948ad6792458cf8766dd0c5fa622487654e0058e",
+  largeSourceOriginalPath: "assets/fysen-dish-originals/pasta-carbonara.png",
+  largeSourceOriginalSha256: "4618cfa07a28069c4e60938d0a399ee68b748a8221f21bce30e2ed608a9a8241",
+  largeSourceNativeWidth: 2600,
+  largeSourceNativeHeight: 2600,
+  largeSourceMethod: "independent-original",
+  largeSourceReview: "docs/fysen-image-reviews/pasta-carbonara.md",
+  photoCredit: "Froimar Andrea Rodriguez / Pexels",
+  photoSource: "https://www.pexels.com/photo/spaghetti-carbonara-on-plate-12116165/",
+  photoLicense: "https://www.pexels.com/legal-pages/license/"
+};
+const carbonaraAfter = {
+  atlas: "carbonara-thumb-512.avif",
+  kind: "KI-illustrasjon",
+  largeSource: "pasta-carbonara-runway-master-2048.avif",
+  largeSourceSha256: "fa2abe713ba080c57f5a180b527ff518177a8c3893d8c604115ffcc898584165",
+  largeSourceOriginalPath: "assets/fysen-dish-originals/pasta-carbonara.png",
+  largeSourceOriginalSha256: "80d62568d400c03e3042c7f3a5b2d2ce50ab07a150e2152429f415db4b7cb6b0",
+  largeSourceNativeWidth: 2048,
+  largeSourceNativeHeight: 2048,
+  largeSourceMethod: "high-resolution-redraw",
+  largeSourceReview: "docs/fysen-image-reviews/pasta-carbonara.md"
+};
+
+function isCarbonaraReplacement(previous, current) {
+  return previous.id === "pasta-carbonara" && current.generatedFoodPixels === true &&
+    approvedFields.every(field => previous[field] === carbonaraBefore[field] &&
+      current[field] === carbonaraAfter[field]);
+}
+
+function verifyArchivedCarbonara() {
+  const files = [
+    ["pasta-carbonara.png", "4618cfa07a28069c4e60938d0a399ee68b748a8221f21bce30e2ed608a9a8241"],
+    ["pasta-carbonara-master-2600.avif", "4c5a90ad542a6932e337eaca948ad6792458cf8766dd0c5fa622487654e0058e"],
+    ["carbonara-thumb-512.avif", "6cc1d298c35f23f6a96a4d40473d236a43ff2e6d85018733aed74d706cef1813"],
+    ["pasta-carbonara.md", "e313aaf5125aa4c1c397dbfa0c6202428d7adc21b6a7937ef897e77b4c00391c"],
+  ];
+  const archive = new URL("../assets/fysen-image-candidates/carbonara-pexels-2600/", import.meta.url);
+  for (const [file, expected] of files) {
+    const actual = createHash("sha256").update(readFileSync(new URL(file, archive))).digest("hex");
+    if (actual !== expected) throw new Error("Archived Carbonara photo evidence hash mismatch: " + file);
+  }
+}
 
 function verifyShape(manifest, label) {
   if (!manifest || !Array.isArray(manifest.images) || manifest.images.length < originalDishCount) {
@@ -78,6 +128,11 @@ export function verifyPreservedMatlystApprovals(baseline, candidate) {
     if (previous.largeViewEnabled === true) {
       if (current.largeViewEnabled !== true) {
         throw new Error(previous.id + ": already-approved full-size image was disabled");
+      }
+      if (isCarbonaraReplacement(previous, current)) {
+        verifyArchivedCarbonara();
+        preserved += 1;
+        continue;
       }
       for (const field of approvedFields) {
         if (previous[field] !== current[field]) {
