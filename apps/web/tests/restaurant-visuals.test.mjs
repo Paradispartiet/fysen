@@ -183,3 +183,20 @@ test('ten additional catalog branches share Peppes logo, never branch photos', (
    assert.equal(restaurantVisuals({name:'Unrelated Pizza',address}),null);
  }
 });
+
+test('Delicatessen shares its original logo across the three Oslo addresses', () => {
+  for (const [name, address] of [
+    ['Delicatessen Grünerløkka', 'Søndre gate 8'],
+    ['Delicatessen Aker Brygge', 'Holmens gate 2'],
+    ['Delicatessen Majorstuen', 'Vibes gate 8'],
+  ]) {
+    const visuals = restaurantVisuals({ name, address: address + ', Oslo' });
+    assert.equal(visuals.logo, '/restaurants/delicatessen/logo.svg');
+    assert.equal(visuals.exterior, null);
+    assert.equal(visuals.interior, null);
+    assert.equal(restaurantVisuals({ name: 'Delicatessen', address }), visuals);
+    assert.equal(restaurantVisuals({ name, address: address + '0' }), null);
+    assert.equal(restaurantVisuals({ name: 'Unrelated Tapas', address }), null);
+  }
+  assert.equal(restaurantVisuals({ name: 'Delicatessen Majorstuen', address: 'Holmens gate 2' }), null);
+});
