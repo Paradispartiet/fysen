@@ -210,3 +210,26 @@ test('Delicatessen logo belongs to three catalog addresses only', () => {
    assert.equal(restaurantVisuals({name:'Unrelated restaurant',address}),null);
  }
 });
+
+test('Olivia and Døgnvill use their original logos at the verified Oslo locations', () => {
+  for (const [name, address, brand, logo] of [
+    ['Olivia Aker Brygge', 'Stranden 3', 'Olivia', 'olivia'],
+    ['Olivia Tjuvholmen', 'Bryggegangen 4', 'Olivia', 'olivia'],
+    ['Olivia Hegdehaugsveien', 'Hegdehaugsveien 34', 'Olivia', 'olivia'],
+    ['Olivia Østbanehallen', 'Jernbanetorget 1', 'Olivia', 'olivia'],
+    ['Olivia Eger', 'Karl Johans gate 23', 'Olivia', 'olivia'],
+    ['Døgnvill Vulkan', 'Vulkan 12', 'Døgnvill', 'dognvill'],
+    ['Døgnvill Tjuvholmen', 'Lille Stranden 10', 'Døgnvill', 'dognvill'],
+    ['Døgnvill Bjørvika', 'Operagata 6', 'Døgnvill', 'dognvill'],
+  ]) {
+    const visuals = restaurantVisuals({ name, address: address + ', Oslo' });
+    assert.equal(visuals?.logo, `/restaurants/${logo}/logo.svg`);
+    assert.equal(restaurantVisuals({ name: brand, address }), visuals);
+    assert.equal(restaurantVisuals({ name, address: address + '0' }), null);
+    assert.equal(restaurantVisuals({ name: 'Another restaurant', address }), null);
+  }
+  assert.equal(restaurantVisuals({ name: 'Olivia Eger', address: 'Stranden 3' }), null);
+  assert.equal(restaurantVisuals({ name: 'Døgnvill Burger Bjørvika', address: 'Vulkan 12' }), null);
+  assert.equal(restaurantVisuals({ name: 'Døgnvill Burger Bjørvika', address: 'Operagata 6' }).logo,
+    '/restaurants/dognvill/logo.svg');
+});
