@@ -9,7 +9,11 @@ export const nordicDishAliases = [
       "pekingand",
       "pekinganka",
       "pekingin ankka",
-      "pekingönd"
+      "pekingönd",
+      "Canard laqué de Pékin",
+      "Pato à Pequim",
+      "Pato laqueado de Pekín",
+      "Pekingente"
     ]
   ],
   [
@@ -19,7 +23,11 @@ export const nordicDishAliases = [
       "dan dan-nudler",
       "dan dan-nudlar",
       "dan dan -nuudelit",
-      "dan dan-núðlur"
+      "dan dan-núðlur",
+      "Nouilles dan dan",
+      "Noodles dan dan",
+      "Fideos dan dan",
+      "Dan-Dan-Nudeln"
     ]
   ],
   [
@@ -31,7 +39,11 @@ export const nordicDishAliases = [
       "grön curry",
       "grøn karry",
       "vihreä curry",
-      "grænt karrí"
+      "grænt karrí",
+      "Curry vert",
+      "Caril verde",
+      "Curri verde",
+      "Grünes Curry"
     ]
   ],
   [
@@ -45,7 +57,11 @@ export const nordicDishAliases = [
       "vietnamilaiset kevätkääryleet",
       "víetnamskar vorrúllur",
       "gỏi cuốn",
-      "goi cuon"
+      "goi cuon",
+      "Rouleaux de printemps vietnamiens frais",
+      "Rolinhos vietnamitas frescos",
+      "Rollitos vietnamitas frescos",
+      "Vietnamesische Sommerrollen"
     ]
   ],
   [
@@ -56,7 +72,11 @@ export const nordicDishAliases = [
       "kycklingburgare",
       "kyllingeburger",
       "kanahampurilainen",
-      "kjúklingaborgari"
+      "kjúklingaborgari",
+      "Burger au poulet",
+      "Hambúrguer de frango",
+      "Hamburguesa de pollo",
+      "Hähnchenburger"
     ]
   ],
   [
@@ -66,7 +86,10 @@ export const nordicDishAliases = [
       "vegetarburger",
       "vegetarburgare",
       "kasvishampurilainen",
-      "grænmetisborgari"
+      "grænmetisborgari",
+      "Burger végétarien",
+      "Hambúrguer vegetariano",
+      "Hamburguesa vegetariana"
     ]
   ],
   [
@@ -77,7 +100,11 @@ export const nordicDishAliases = [
       "friterad kyckling",
       "friteret kylling",
       "friteerattu kana",
-      "djúpsteiktur kjúklingur"
+      "djúpsteiktur kjúklingur",
+      "Poulet frit",
+      "Frango frito",
+      "Pollo frito",
+      "Frittiertes Hähnchen"
     ]
   ],
   [
@@ -89,7 +116,11 @@ export const nordicDishAliases = [
       "kycklingvingar",
       "kyllingevinger",
       "kanansiivet",
-      "kjúklingavængir"
+      "kjúklingavængir",
+      "Ailes de poulet",
+      "Asas de frango",
+      "Alitas de pollo",
+      "Hähnchenflügel"
     ]
   ],
   [
@@ -103,7 +134,11 @@ export const nordicDishAliases = [
       "fisktacos",
       "kalataco",
       "kalatacot",
-      "fiskitaco"
+      "fiskitaco",
+      "Taco au poisson",
+      "Taco de peixe",
+      "Taco de pescado",
+      "Fisch-Taco"
     ]
   ],
   [
@@ -119,7 +154,11 @@ export const nordicDishAliases = [
       "rejetacos",
       "katkaraputaco",
       "katkaraputacot",
-      "rækjutaco"
+      "rækjutaco",
+      "Taco aux crevettes",
+      "Taco de camarão",
+      "Taco de gambas",
+      "Garnelen-Taco"
     ]
   ],
   [
