@@ -32,10 +32,15 @@ import { cochinitaPibilTranslations } from "../content/food-knowledge/translatio
 import { pozoleTranslations } from "../content/food-knowledge/translations/pozole.ts";
 import { fishTacoTranslations } from "../content/food-knowledge/translations/fish-taco.ts";
 import { smashburgerTranslations } from "../content/food-knowledge/translations/smashburger.ts";
+import { draftInternationalArticles } from "../content/food-knowledge/translations/international-review.ts";
+import { draftInternationalLegacyArticles1 } from "../content/food-knowledge/translations/international-legacy-review-1.ts";
+import { draftInternationalLegacyArticles2 } from "../content/food-knowledge/translations/international-legacy-review-2.ts";
+import type { InternationalSummaryLocale } from "./international-summary-drafts.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 
 export type ArticleBody = Omit<FoodKnowledgeArticle, "dishId" | "summary" | "relatedDishIds" | "sources">;
-const articles: Readonly<Record<string, Partial<Record<Exclude<PreviewLocale, "nb">, ArticleBody>>>> = {
+type ArticleLocale = PreviewLocale | InternationalSummaryLocale;
+const articles: Readonly<Record<string, Partial<Record<Exclude<ArticleLocale, "nb">, ArticleBody>>>> = {
   "dal-makhani": dalMakhaniTranslations,
   ramen: ramenTranslations,
   biryani: biryaniTranslations,
@@ -71,8 +76,19 @@ const articles: Readonly<Record<string, Partial<Record<Exclude<PreviewLocale, "n
   "smashburger": smashburgerTranslations,
 };
 
+// Preserve the original registry coverage for Nordic review tests.
 export const translatedArticleIds = Object.keys(articles);
-export function localizedArticleBody(article: FoodKnowledgeArticle, locale: PreviewLocale): { body: ArticleBody; lang: PreviewLocale } {
-  const translated = locale === "nb" || !Object.hasOwn(articles, article.dishId) ? undefined : articles[article.dishId]?.[locale];
+const internationalArticles: Readonly<Record<string, Partial<Record<Exclude<ArticleLocale, "nb">, ArticleBody>>>> = {
+  ...draftInternationalArticles,
+  ...draftInternationalLegacyArticles1,
+  ...draftInternationalLegacyArticles2,
+};
+export const internationalArticleIds = Object.keys(internationalArticles);
+export function localizedArticleBody<L extends ArticleLocale>(article: FoodKnowledgeArticle, locale: L): { body: ArticleBody; lang: L | "nb" } {
+  if (locale === "nb") return { body: article, lang: "nb" };
+  const key = locale as Exclude<ArticleLocale, "nb">;
+  const originalTranslation = Object.hasOwn(articles, article.dishId) ? articles[article.dishId]?.[key] : undefined;
+  const internationalTranslation = Object.hasOwn(internationalArticles, article.dishId) ? internationalArticles[article.dishId]?.[key] : undefined;
+  const translated = originalTranslation ?? internationalTranslation;
   return translated ? { body: translated, lang: locale } : { body: article, lang: "nb" };
 }
