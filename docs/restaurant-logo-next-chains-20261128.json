@@ -133,13 +133,14 @@
         }
       ],
       "terms": "https://news.bk.com/terms/terms-conditions",
-      "review": "Editorial-only terms; do not activate this press asset without appropriate permission or alternative authorized source."
+      "review": "Official newsroom assets limited to editorial use; other use requires written permission. Do not activate.",
+      "status": "withheld"
     },
     {
       "id": "joe-the-juice",
       "name": "Joe & The Juice",
-      "source": null,
-      "download": null,
+      "source": "https://content.joejuice.com/press-kit",
+      "download": "https://joejuiceassets.s3.eu-west-1.amazonaws.com/joejuice_com_website/02_general_preset.zip",
       "restaurants": [
         {
           "slug": "joe-the-juice-aker-brygge-oslo",
@@ -191,13 +192,15 @@
           "name": "Joe & The Juice Torggata",
           "address": "Torggata 9A, 0181 Oslo"
         }
-      ]
+      ],
+      "status": "candidate-only",
+      "review": "Direct official press kit download; reuse permission not confirmed."
     },
     {
       "id": "subway",
       "name": "Subway",
       "source": "https://emea.newsroom.subway.com/Logos",
-      "download": null,
+      "download": "https://emea.newsroom.subway.com/download/Subway%2BHi-Res%2BLogo.png.png",
       "restaurants": [
         {
           "slug": "subway-bogstadveien-oslo",
@@ -250,7 +253,8 @@
           "address": "Tvetenveien 150, 0671 Oslo"
         }
       ],
-      "review": "Official regional media library; verify exact logo, file and reuse conditions before activation."
+      "review": "Official regional media library; reuse permission not confirmed.",
+      "status": "candidate-only"
     },
     {
       "id": "mcdonalds",
@@ -305,7 +309,8 @@
         }
       ],
       "terms": "https://corporate.mcdonalds.com/corpmcd/en-us/CorpNewsroom/Media/media-assets/terms-and-conditions.html",
-      "review": "Original logo candidate; confirm reuse terms for public directory before activating."
+      "review": "Official media library limited to editorial use. Do not activate.",
+      "status": "withheld"
     },
     {
       "id": "espresso-house",
