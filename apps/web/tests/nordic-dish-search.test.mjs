@@ -49,3 +49,79 @@ test("archive expansion retains all literal and equivalent matches, city, price 
   assert.equal(expanded.find(x => x.name === "Baja fish tacos").priceMinor, 1400);
   assert.equal(searchPublicMenuArchive(archive, "kalataco", "Stockholm", Infinity, true)[0].currency, "SEK");
 });
+
+
+test("international aliases preserve exact canonical dishes and reject broad food terms", () => {
+  const groups = {
+  "peking-duck": [
+    "Canard laqué de Pékin",
+    "Pato à Pequim",
+    "Pato laqueado de Pekín",
+    "Pekingente"
+  ],
+  "dan-dan-noodles": [
+    "Nouilles dan dan",
+    "Noodles dan dan",
+    "Fideos dan dan",
+    "Dan-Dan-Nudeln"
+  ],
+  "green-curry": [
+    "Curry vert",
+    "Caril verde",
+    "Curri verde",
+    "Grünes Curry"
+  ],
+  "vietnamese-spring-rolls": [
+    "Rouleaux de printemps vietnamiens frais",
+    "Rolinhos vietnamitas frescos",
+    "Rollitos vietnamitas frescos",
+    "Vietnamesische Sommerrollen"
+  ],
+  "chicken-burger": [
+    "Burger au poulet",
+    "Hambúrguer de frango",
+    "Hamburguesa de pollo",
+    "Hähnchenburger"
+  ],
+  "veggie-burger": [
+    "Burger végétarien",
+    "Hambúrguer vegetariano",
+    "Hamburguesa vegetariana",
+    "Veggie-Burger"
+  ],
+  "fried-chicken": [
+    "Poulet frit",
+    "Frango frito",
+    "Pollo frito",
+    "Frittiertes Hähnchen"
+  ],
+  "chicken-wings": [
+    "Ailes de poulet",
+    "Asas de frango",
+    "Alitas de pollo",
+    "Hähnchenflügel"
+  ],
+  "fish-taco": [
+    "Taco au poisson",
+    "Taco de peixe",
+    "Taco de pescado",
+    "Fisch-Taco"
+  ],
+  "shrimp-taco": [
+    "Taco aux crevettes",
+    "Taco de camarão",
+    "Taco de gambas",
+    "Garnelen-Taco"
+  ]
+};
+  for (const [id, names] of Object.entries(groups)) {
+    for (const name of names) assert.equal(resolveNordicDishQuery(name)?.id, id, name);
+  }
+  for (const word of ["pollo", "taco", "curry", "poulet", "rollitos", "hamburguesa", "peixe", "poisson", "crevettes", "Fisch"]) {
+    assert.equal(resolveNordicDishQuery(word), null, word);
+  }
+  const alternatives = resolveNordicDishQuery("taco de pescado").alternatives;
+  assert.ok(matchesNordicDishAlternative(normalizeNordicDishQuery("Baja fish tacos"), alternatives));
+  assert.ok(!matchesNordicDishAlternative(normalizeNordicDishQuery("taco de gambas"), alternatives));
+  assert.ok(!matchesNordicDishAlternative("fish tacoish", alternatives));
+});
