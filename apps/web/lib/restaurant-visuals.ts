@@ -55,6 +55,28 @@ const peppesStortingsgata = {
   licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
 } as const;
 
+
+const peppesLogoOnly = {
+  logo: "/restaurants/peppes/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://live.peppes.no/about/restaurants",
+} as const;
+
+// Catalog-verified branch name and address pairs; never share branch photos.
+const peppesLogoBranches: ReadonlyArray<readonly [string, RegExp]> = [
+  ["peppes pizza grorud", /^bergensveien 2 ?a(?: |$)/u],
+  ["peppes pizza hauketo", /^nedre prinsdals vei 1(?: |$)/u],
+  ["peppes pizza lambertseter", /^oberst rodes vei 42(?: |$)/u],
+  ["peppes pizza løren", /^lørenveien 42(?: |$)/u],
+  ["peppes pizza nydalen", /^nydalsveien 36 ?a(?: |$)/u],
+  ["peppes pizza oslo s", /^jernbanetorget 1(?: |$)/u],
+  ["peppes pizza røa", /^griniveien 1(?: |$)/u],
+  ["peppes pizza skøyen", /^karenslyst allé 18(?: |$)/u],
+  ["peppes pizza solli plass", /^henrik ibsens gate 100(?: |$)/u],
+  ["peppes pizza tåsen", /^tåsenveien 31 ?a(?: |$)/u],
+];
+
 const lorry = {
  logo: "/restaurants/lorry/logo.png",
  exterior: "/restaurants/lorry/exterior.jpg",
@@ -129,6 +151,7 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
       /^stortingsgata 4(?: |$)/u.test(address)) return peppesStortingsgata;
   if (normalized(restaurant.name) === "peppes pizza ensjø" &&
       /^rolf hofmos gate 34(?: |$)/u.test(address)) return peppesEnsjo;
+  if (peppesLogoBranches.some(([branchName, street]) => name === branchName && street.test(address))) return peppesLogoOnly;
   if (["egon ullevål", "egon ullevaal"].includes(normalized(restaurant.name)) &&
       /^sognsveien 77 ?c(?: |$)/u.test(address)) return ulleval;
   if (normalized(restaurant.name) === "egon storo" &&
