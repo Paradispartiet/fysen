@@ -53,7 +53,11 @@ const labels = {
     "No matches for this dish. Try another search term.",
     "Menu last recorded",
     "View menu"
-  ]
+  ],
+  fr: ["Résultats des menus", "{count} résultats pour «{query}»", "Aucun résultat pour ce plat. Essaie un autre terme de recherche.", "Menu enregistré pour la dernière fois", "Voir le menu"],
+  pt: ["Resultados nas ementas", "{count} resultados para «{query}»", "Sem resultados para este prato. Experimenta outro termo de pesquisa.", "Último registo da ementa", "Ver ementa"],
+  es: ["Coincidencias en menús", "{count} coincidencias para «{query}»", "No hay coincidencias para este plato. Prueba otro término de búsqueda.", "Último registro del menú", "Ver menú"],
+  de: ["Speisekartentreffer", "{count} Treffer für „{query}“", "Keine Treffer für dieses Gericht. Probiere einen anderen Suchbegriff.", "Speisekarte zuletzt erfasst", "Speisekarte ansehen"]
 } as const;
 
 export function ArchiveResultText({ kind, count = 0, query = "" }: { kind: "count" | "empty" | "recorded" | "menu"; count?: number; query?: string }) {
