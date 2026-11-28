@@ -1000,5 +1000,409 @@ export const draftInternationalLegacyArticles1 = {
         "Zu kühles Öl, wodurch die Falafel schwer und fettig werden."
       ]
     }
+  },
+  "tacos-al-pastor": {
+    "fr": {
+      "overview": "L’al pastor associe les traditions mexicaines du piment et du maïs à une technique de cuisson sur broche verticale introduite par l’immigration de Méditerranée orientale. La viande forme des bords foncés et caramélisés tout en restant juteuse à l’intérieur.",
+      "history": "Le plat s’est développé au Mexique au cours du XXe siècle, à la rencontre des traditions locales du taco et de la cuisson verticale apparentée au shawarma. Il est particulièrement associé à Mexico et au centre du pays.",
+      "flavor": "Porc grillé et juteux, piments secs, achiote, acidité et épices, équilibrés par l’oignon cru, la coriandre et la salsa. L’ananas est fréquent mais pas systématique.",
+      "technique": "À la maison, on peut imiter l’effet du trompo en faisant mariner de fines tranches de porc puis en les saisissant à feu très vif par petites quantités avant de les hacher. Rechercher des bords bien dorés sans dessécher la viande.",
+      "essentials": [
+        "Porc finement tranché.",
+        "Marinade au piment sec, à l’achiote et à l’acidité marquée.",
+        "Petites tortillas de maïs.",
+        "Oignon, coriandre, salsa et citron vert pour la fraîcheur."
+      ],
+      "recipe": {
+        "label": "Tacos al pastor à la poêle",
+        "yield": "12 tacos",
+        "time": "env. 45 min + marinade",
+        "ingredients": [
+          "700 g d’échine de porc en fines tranches",
+          "2 c. à soupe de pâte d’achiote",
+          "2 piments guajillo séchés, réhydratés",
+          "2 c. à soupe de vinaigre",
+          "1 dl de jus d’orange",
+          "2 gousses d’ail",
+          "1 c. à café d’origan",
+          "12 petites tortillas de maïs",
+          "oignon et coriandre",
+          "citron vert, salsa et ananas selon le goût"
+        ],
+        "steps": [
+          "Mixer achiote, piment, vinaigre, orange, ail et épices en une marinade lisse.",
+          "Faire mariner le porc au moins deux heures, idéalement toute la nuit.",
+          "Saisir la viande dans une poêle très chaude par petites quantités pour bien colorer les bords.",
+          "Laisser reposer brièvement puis hacher en petits morceaux ; saisir encore rapidement si souhaité.",
+          "Réchauffer les tortillas et les garnir de viande, oignon, coriandre, salsa, citron vert et éventuellement ananas."
+        ]
+      },
+      "variants": [
+        "Version de taquería cuite sur un trompo.",
+        "Version maison à la poêle ou sous le gril.",
+        "Certains établissements servent de l’ananas placé au sommet du trompo, d’autres non."
+      ],
+      "serving": [
+        "Servir en petits tacos, généralement plusieurs par personne.",
+        "La salsa et le citron vert doivent être suffisamment présents pour équilibrer la viande grasse."
+      ],
+      "commonMistakes": [
+        "Morceaux de viande trop épais, sans bords caramélisés.",
+        "Marinade trop sucrée qui brûle avant que la viande soit cuite.",
+        "Tortillas froides et sèches qui se fissurent autour de la garniture."
+      ]
+    },
+    "pt": {
+      "overview": "O al pastor combina as tradições mexicanas da malagueta e do milho com uma técnica de assar num espeto vertical introduzida pela imigração do Mediterrâneo oriental. A carne ganha extremidades escuras e caramelizadas, mantendo o interior suculento.",
+      "history": "O prato desenvolveu-se no México ao longo do século XX, do encontro das tradições locais de tacos com a confeção em espeto vertical relacionada com o shawarma. Está especialmente associado à Cidade do México e ao centro do país.",
+      "flavor": "Carne de porco tostada e suculenta, com malagueta seca, achiote, acidez e especiarias, equilibrada pela cebola crua, coentros e salsa. O ananás é comum, mas não universal.",
+      "technique": "Em casa, pode imitar-se o efeito do trompo marinando fatias finas de porco e salteando-as em lume muito forte, em pequenas porções, antes de picar. Pretendem-se extremidades bem douradas sem secar a carne.",
+      "essentials": [
+        "Carne de porco cortada em fatias finas.",
+        "Marinada com malagueta seca, achiote e acidez.",
+        "Pequenas tortilhas de milho.",
+        "Cebola, coentros, salsa e lima para um acabamento fresco."
+      ],
+      "recipe": {
+        "label": "Tacos de frigideira inspirados no al pastor",
+        "yield": "12 tacos",
+        "time": "cerca de 45 min + marinada",
+        "ingredients": [
+          "700 g de cachaço de porco em fatias finas",
+          "2 colheres de sopa de pasta de achiote",
+          "2 malaguetas guajillo secas, demolhadas",
+          "2 colheres de sopa de vinagre",
+          "1 dl de sumo de laranja",
+          "2 dentes de alho",
+          "1 colher de chá de orégãos",
+          "12 pequenas tortilhas de milho",
+          "cebola e coentros",
+          "lima, salsa e ananás a gosto"
+        ],
+        "steps": [
+          "Triturar achiote, malagueta, vinagre, laranja, alho e especiarias até obter uma marinada lisa.",
+          "Marinar o porco durante pelo menos duas horas, de preferência durante a noite.",
+          "Fritar a carne numa frigideira muito quente, em pequenas porções, até as extremidades ganharem cor intensa.",
+          "Deixar repousar brevemente e picar em pequenos pedaços; saltear novamente por instantes, se desejado.",
+          "Aquecer as tortilhas e rechear com carne, cebola, coentros, salsa, lima e ananás opcional."
+        ]
+      },
+      "variants": [
+        "Versão de taquería preparada num trompo.",
+        "Versão caseira na frigideira ou sob o grill do forno.",
+        "Alguns estabelecimentos servem ananás do topo do trompo; outros não."
+      ],
+      "serving": [
+        "Servir como tacos pequenos, geralmente vários por pessoa.",
+        "A salsa e a lima devem ter presença suficiente para equilibrar a carne gorda."
+      ],
+      "commonMistakes": [
+        "Pedaços de carne demasiado grossos, sem extremidades caramelizadas.",
+        "Marinada demasiado doce que queima antes de a carne estar cozinhada.",
+        "Tortilhas frias e secas que racham em torno do recheio."
+      ]
+    },
+    "es": {
+      "overview": "El al pastor combina las tradiciones mexicanas del chile y el maíz con la técnica de asado en un espetón vertical introducida por inmigrantes del Mediterráneo oriental. La carne adquiere bordes oscuros y caramelizados mientras permanece jugosa por dentro.",
+      "history": "El plato se desarrolló en México durante el siglo XX, del encuentro entre las tradiciones locales del taco y el asado vertical relacionado con el shawarma. Se asocia especialmente con Ciudad de México y el centro del país.",
+      "flavor": "Cerdo asado y jugoso con chiles secos, achiote, acidez y especias, equilibrado por cebolla cruda, cilantro y salsa. La piña es habitual, pero no universal.",
+      "technique": "En casa se puede imitar el efecto del trompo marinando láminas finas de cerdo y salteándolas a fuego muy fuerte en tandas antes de picarlas. Se buscan bordes bien dorados sin resecar la carne.",
+      "essentials": [
+        "Cerdo cortado en láminas finas.",
+        "Marinado con chile seco, achiote y acidez.",
+        "Tortillas pequeñas de maíz.",
+        "Cebolla, cilantro, salsa y lima para un toque fresco."
+      ],
+      "recipe": {
+        "label": "Tacos de sartén inspirados en el al pastor",
+        "yield": "12 tacos",
+        "time": "aprox. 45 min + marinado",
+        "ingredients": [
+          "700 g de cuello de cerdo en láminas finas",
+          "2 cucharadas de pasta de achiote",
+          "2 chiles guajillo secos, remojados",
+          "2 cucharadas de vinagre",
+          "1 dl de zumo de naranja",
+          "2 dientes de ajo",
+          "1 cucharadita de orégano",
+          "12 tortillas pequeñas de maíz",
+          "cebolla y cilantro",
+          "lima, salsa y piña al gusto"
+        ],
+        "steps": [
+          "Triturar achiote, chile, vinagre, naranja, ajo y especias hasta obtener un marinado homogéneo.",
+          "Marinar el cerdo al menos dos horas, preferiblemente toda la noche.",
+          "Saltear la carne en una sartén muy caliente en tandas pequeñas hasta que los bordes adquieran un color intenso.",
+          "Dejar reposar brevemente y picar en trozos pequeños; dar un último salteado rápido si se desea.",
+          "Calentar las tortillas y rellenarlas con carne, cebolla, cilantro, salsa, lima y piña opcional."
+        ]
+      },
+      "variants": [
+        "Versión de taquería preparada en un trompo.",
+        "Versión casera en sartén o bajo el gratinador.",
+        "Algunos locales sirven piña de la parte superior del trompo; otros no."
+      ],
+      "serving": [
+        "Servir en tacos pequeños, normalmente varios por persona.",
+        "La salsa y la lima deben destacar lo suficiente para equilibrar la carne grasa."
+      ],
+      "commonMistakes": [
+        "Trozos de carne demasiado gruesos, sin bordes caramelizados.",
+        "Marinado demasiado dulce que se quema antes de que la carne esté hecha.",
+        "Tortillas frías y secas que se agrietan alrededor del relleno."
+      ]
+    },
+    "de": {
+      "overview": "Al Pastor verbindet mexikanische Chili- und Maistraditionen mit einer durch Einwanderung aus dem östlichen Mittelmeerraum eingeführten vertikalen Spießgartechnik. Das Fleisch erhält dunkle, karamellisierte Ränder und bleibt innen saftig.",
+      "history": "Das Gericht entwickelte sich im Laufe des 20. Jahrhunderts in Mexiko aus lokalen Taco-Traditionen und der mit Shawarma verwandten vertikalen Spießgartechnik. Es wird besonders mit Mexiko-Stadt und Zentralmexiko verbunden.",
+      "flavor": "Geröstetes, saftiges Schweinefleisch mit getrockneten Chilis, Achiote, Säure und Gewürzen, ausgeglichen durch rohe Zwiebeln, Koriander und Salsa. Ananas ist häufig, aber nicht überall üblich.",
+      "technique": "Zu Hause lässt sich der Trompo-Effekt nachahmen, indem dünne Schweinefleischscheiben mariniert, portionsweise bei sehr hoher Hitze gebraten und anschließend gehackt werden. Ziel sind viele gebräunte Ränder, ohne das Fleisch auszutrocknen.",
+      "essentials": [
+        "Dünn geschnittenes Schweinefleisch.",
+        "Marinade mit getrockneten Chilis, Achiote und Säure.",
+        "Kleine Maistortillas.",
+        "Zwiebeln, Koriander, Salsa und Limette für einen frischen Abschluss."
+      ],
+      "recipe": {
+        "label": "Al-Pastor-inspirierte Tacos aus der Pfanne",
+        "yield": "12 Tacos",
+        "time": "ca. 45 Min. + Marinierzeit",
+        "ingredients": [
+          "700 g Schweinenacken in dünnen Scheiben",
+          "2 EL Achiote-Paste",
+          "2 getrocknete Guajillo-Chilis, eingeweicht",
+          "2 EL Essig",
+          "1 dl Orangensaft",
+          "2 Knoblauchzehen",
+          "1 TL Oregano",
+          "12 kleine Maistortillas",
+          "Zwiebel und Koriander",
+          "Limette, Salsa und Ananas nach Geschmack"
+        ],
+        "steps": [
+          "Achiote, Chili, Essig, Orange, Knoblauch und Gewürze zu einer glatten Marinade pürieren.",
+          "Schweinefleisch mindestens zwei Stunden, vorzugsweise über Nacht, marinieren.",
+          "Fleisch in einer sehr heißen Pfanne portionsweise braten, bis die Ränder kräftig gebräunt sind.",
+          "Kurz ruhen lassen und klein hacken; nach Wunsch nochmals kurz anbraten.",
+          "Tortillas erwärmen und mit Fleisch, Zwiebeln, Koriander, Salsa, Limette und optional Ananas füllen."
+        ]
+      },
+      "variants": [
+        "Taquería-Variante vom Trompo.",
+        "Hausvariante aus der Pfanne oder unter dem Grill.",
+        "Mancherorts wird Ananas von der Spitze des Trompo serviert, andernorts nicht."
+      ],
+      "serving": [
+        "Als kleine Tacos servieren, meist mehrere pro Person.",
+        "Salsa und Limette sollten deutlich genug sein, um das fettreiche Fleisch auszugleichen."
+      ],
+      "commonMistakes": [
+        "Zu dicke Fleischstücke ohne karamellisierte Ränder.",
+        "Eine zu süße Marinade, die verbrennt, bevor das Fleisch gar ist.",
+        "Kalte, trockene Tortillas, die um die Füllung aufbrechen."
+      ]
+    }
+  },
+  "pad-thai": {
+    "fr": {
+      "overview": "Le pad thaï est réussi lorsque les nouilles restent élastiques et que la sauce les enrobe sans détremper le plat. Le tamarin apporte l’acidité principale, tandis que la sauce de poisson et le sucre apportent salinité et douceur.",
+      "history": "Le plat a acquis une place nationale particulière en Thaïlande au XXe siècle et compte aujourd’hui parmi les plats thaïlandais les plus connus à l’étranger. Les versions de restaurant varient beaucoup en douceur et en choix de protéines.",
+      "flavor": "Sucré, acide, salé et riche en umami, avec des notes de fruits secs et de citron vert frais. Le piment est souvent servi à part pour ajuster le piquant.",
+      "technique": "Faire tremper les nouilles de riz plutôt que de les cuire entièrement à l’avance. Le wok doit être chaud et la sauce mélangée avant de commencer la cuisson.",
+      "essentials": [
+        "Nouilles de riz plates.",
+        "Tamarin, sauce de poisson et sucre pour la base de sauce.",
+        "Œufs, tofu, crevettes ou poulet selon la variante.",
+        "Pousses de haricots mungo, cacahuètes, citron vert et de préférence ciboule chinoise à l’ail."
+      ],
+      "recipe": {
+        "label": "Pad thaï au tofu et aux crevettes",
+        "yield": "4 portions",
+        "time": "env. 35 min",
+        "ingredients": [
+          "300 g de nouilles de riz plates",
+          "3 c. à soupe de concentré de tamarin",
+          "3 c. à soupe de sauce de poisson",
+          "2–3 c. à soupe de sucre de palme ou de cassonade",
+          "2 œufs",
+          "200 g de tofu ferme",
+          "200 g de crevettes décortiquées, facultatives",
+          "150 g de pousses de haricots mungo",
+          "60 g de cacahuètes grillées",
+          "citron vert et oignons nouveaux"
+        ],
+        "steps": [
+          "Faire tremper les nouilles jusqu’à ce qu’elles soient souples mais encore fermes.",
+          "Chauffer le tamarin, la sauce de poisson et le sucre ensemble pour obtenir une sauce homogène.",
+          "Saisir rapidement le tofu et les éventuelles crevettes dans un wok chaud et les pousser sur le côté.",
+          "Ajouter les œufs, puis les nouilles et la sauce, et mélanger rapidement jusqu’à ce que les nouilles soient tendres et brillantes.",
+          "Incorporer la majeure partie des pousses et servir avec cacahuètes, citron vert et oignons nouveaux."
+        ]
+      },
+      "variants": [
+        "Aux crevettes, une version courante au restaurant.",
+        "Au poulet ou au tofu.",
+        "Végétarien avec sauce soja à la place de la sauce de poisson et davantage de tofu."
+      ],
+      "serving": [
+        "Servir avec citron vert, cacahuètes et piment pour que chacun puisse ajuster le goût.",
+        "Les pousses doivent garder un croquant marqué."
+      ],
+      "commonMistakes": [
+        "Cuire complètement les nouilles de riz avant de les sauter.",
+        "Trop de sauce, ce qui rend le plat sucré et collant.",
+        "Poêle trop petite ou trop froide, qui cuit à la vapeur au lieu de saisir."
+      ]
+    },
+    "pt": {
+      "overview": "O pad thai resulta bem quando os noodles estão elásticos e o molho os envolve sem deixar o prato aguado. O tamarindo fornece a acidez principal, enquanto o molho de peixe e o açúcar dão salinidade e doçura.",
+      "history": "O prato adquiriu um papel nacional próprio na Tailândia no século XX e está hoje entre os pratos tailandeses mais conhecidos internacionalmente. As versões de restaurante variam muito em doçura e na escolha da proteína.",
+      "flavor": "Doce, ácido, salgado e rico em umami, com notas de frutos secos e lima fresca. A malagueta é frequentemente servida à parte para ajustar o picante.",
+      "technique": "Demolhar os noodles de arroz em vez de os cozer completamente de antemão. O wok deve estar quente e o molho deve ser misturado antes de começar a saltear.",
+      "essentials": [
+        "Noodles planos de arroz.",
+        "Tamarindo, molho de peixe e açúcar na base do molho.",
+        "Ovos, tofu, camarão ou frango, consoante a variante.",
+        "Rebentos de feijão-mungo, amendoins, lima e, de preferência, cebolinho chinês."
+      ],
+      "recipe": {
+        "label": "Pad thai com tofu e camarão",
+        "yield": "4 porções",
+        "time": "cerca de 35 min",
+        "ingredients": [
+          "300 g de noodles planos de arroz",
+          "3 colheres de sopa de concentrado de tamarindo",
+          "3 colheres de sopa de molho de peixe",
+          "2–3 colheres de sopa de açúcar de palma ou mascavado",
+          "2 ovos",
+          "200 g de tofu firme",
+          "200 g de camarão descascado, opcional",
+          "150 g de rebentos de feijão-mungo",
+          "60 g de amendoins torrados",
+          "lima e cebolinha-verde"
+        ],
+        "steps": [
+          "Demolhar os noodles até ficarem maleáveis mas ainda firmes.",
+          "Aquecer o tamarindo, o molho de peixe e o açúcar até obter um molho homogéneo.",
+          "Saltear rapidamente o tofu e o eventual camarão num wok quente e afastá-los para um lado.",
+          "Juntar os ovos, depois os noodles e o molho, e envolver rapidamente até os noodles ficarem tenros e brilhantes.",
+          "Envolver a maior parte dos rebentos e servir com amendoins, lima e cebolinha-verde."
+        ]
+      },
+      "variants": [
+        "Com camarão, uma versão comum nos restaurantes.",
+        "Com frango ou tofu.",
+        "Vegetariano, com molho de soja em vez de molho de peixe e tofu adicional."
+      ],
+      "serving": [
+        "Servir com lima, amendoins e malagueta para que cada pessoa ajuste o sabor.",
+        "Os rebentos devem manter uma textura bem crocante."
+      ],
+      "commonMistakes": [
+        "Cozer completamente os noodles de arroz antes de os saltear.",
+        "Demasiado molho, tornando o prato doce e pegajoso.",
+        "Frigideira demasiado pequena ou fria, que coze a vapor em vez de saltear."
+      ]
+    },
+    "es": {
+      "overview": "El pad thai funciona cuando los fideos quedan elásticos y la salsa los recubre sin dejar el plato aguado. El tamarindo aporta la acidez principal, mientras que la salsa de pescado y el azúcar aportan salinidad y dulzor.",
+      "history": "El plato adquirió un papel nacional propio en Tailandia en el siglo XX y hoy es uno de los platos tailandeses más conocidos internacionalmente. Las versiones de restaurante varían mucho en dulzor y elección de proteína.",
+      "flavor": "Dulce, ácido, salado y rico en umami, con notas de frutos secos y lima fresca. El chile suele servirse aparte para ajustar el picante.",
+      "technique": "Remojar los fideos de arroz en lugar de cocerlos completamente de antemano. El wok debe estar caliente y la salsa debe mezclarse antes de empezar a saltear.",
+      "essentials": [
+        "Fideos planos de arroz.",
+        "Tamarindo, salsa de pescado y azúcar en la base de la salsa.",
+        "Huevos, tofu, gambas o pollo según la variante.",
+        "Brotes de judía mungo, cacahuetes, lima y preferiblemente cebollino chino."
+      ],
+      "recipe": {
+        "label": "Pad thai con tofu y gambas",
+        "yield": "4 raciones",
+        "time": "aprox. 35 min",
+        "ingredients": [
+          "300 g de fideos planos de arroz",
+          "3 cucharadas de concentrado de tamarindo",
+          "3 cucharadas de salsa de pescado",
+          "2–3 cucharadas de azúcar de palma o moreno",
+          "2 huevos",
+          "200 g de tofu firme",
+          "200 g de gambas peladas, opcionales",
+          "150 g de brotes de judía mungo",
+          "60 g de cacahuetes tostados",
+          "lima y cebolletas"
+        ],
+        "steps": [
+          "Remojar los fideos hasta que estén flexibles pero todavía firmes.",
+          "Calentar juntos el tamarindo, la salsa de pescado y el azúcar hasta obtener una salsa homogénea.",
+          "Saltear rápidamente el tofu y las gambas, si se usan, en un wok caliente y apartarlos a un lado.",
+          "Añadir los huevos, luego los fideos y la salsa, y mezclar rápidamente hasta que los fideos estén tiernos y brillantes.",
+          "Incorporar la mayor parte de los brotes y servir con cacahuetes, lima y cebolletas."
+        ]
+      },
+      "variants": [
+        "Con gambas, una versión habitual en restaurantes.",
+        "Con pollo o tofu.",
+        "Vegetariano con salsa de soja en lugar de salsa de pescado y tofu adicional."
+      ],
+      "serving": [
+        "Servir con lima, cacahuetes y chile para que cada comensal ajuste el sabor.",
+        "Los brotes deben conservar una textura claramente crujiente."
+      ],
+      "commonMistakes": [
+        "Cocer completamente los fideos de arroz antes de saltearlos.",
+        "Demasiada salsa, que vuelve el plato dulce y pegajoso.",
+        "Sartén demasiado pequeña o fría, que cuece al vapor en vez de saltear."
+      ]
+    },
+    "de": {
+      "overview": "Pad Thai gelingt, wenn die Nudeln elastisch bleiben und die Sauce sie umhüllt, ohne das Gericht wässrig zu machen. Tamarinde liefert die hauptsächliche Säure, Fischsauce und Zucker sorgen für Salzigkeit und Süße.",
+      "history": "Das Gericht erhielt im 20. Jahrhundert in Thailand eine besondere nationale Bedeutung und zählt heute international zu den bekanntesten thailändischen Gerichten. Restaurantvarianten unterscheiden sich stark in Süße und Wahl der Eiweißquelle.",
+      "flavor": "Süß, sauer, salzig und umamireich, mit nussigen Noten und frischer Limette. Chili wird häufig separat für zusätzliche Schärfe serviert.",
+      "technique": "Reisnudeln einweichen, statt sie vorab vollständig zu kochen. Der Wok muss heiß sein, und die Sauce sollte vor dem Braten gemischt werden.",
+      "essentials": [
+        "Flache Reisnudeln.",
+        "Tamarinde, Fischsauce und Zucker als Saucengrundlage.",
+        "Eier, Tofu, Garnelen oder Hähnchen je nach Variante.",
+        "Mungbohnensprossen, Erdnüsse, Limette und möglichst Knoblauch-Schnittlauch."
+      ],
+      "recipe": {
+        "label": "Pad Thai mit Tofu und Garnelen",
+        "yield": "4 Portionen",
+        "time": "ca. 35 Min.",
+        "ingredients": [
+          "300 g flache Reisnudeln",
+          "3 EL Tamarindenkonzentrat",
+          "3 EL Fischsauce",
+          "2–3 EL Palmzucker oder brauner Zucker",
+          "2 Eier",
+          "200 g fester Tofu",
+          "200 g geschälte Garnelen, optional",
+          "150 g Mungbohnensprossen",
+          "60 g geröstete Erdnüsse",
+          "Limette und Frühlingszwiebeln"
+        ],
+        "steps": [
+          "Nudeln einweichen, bis sie biegsam, aber noch fest sind.",
+          "Tamarinde, Fischsauce und Zucker zusammen zu einer glatten Sauce erhitzen.",
+          "Tofu und gegebenenfalls Garnelen im heißen Wok kurz anbraten und zur Seite schieben.",
+          "Eier, dann Nudeln und Sauce zugeben und rasch durchschwenken, bis die Nudeln weich sind und glänzen.",
+          "Den Großteil der Sprossen unterheben und mit Erdnüssen, Limette und Frühlingszwiebeln servieren."
+        ]
+      },
+      "variants": [
+        "Mit Garnelen, eine gängige Restaurantvariante.",
+        "Mit Hähnchen oder Tofu.",
+        "Vegetarisch mit Sojasauce statt Fischsauce und zusätzlichem Tofu."
+      ],
+      "serving": [
+        "Mit Limette, Erdnüssen und Chili servieren, damit jeder den Geschmack selbst abstimmen kann.",
+        "Die Sprossen sollten deutlich knackig bleiben."
+      ],
+      "commonMistakes": [
+        "Reisnudeln vor dem Braten vollständig garen.",
+        "Zu viel Sauce, wodurch das Gericht süß und klebrig wird.",
+        "Eine zu kleine oder kalte Pfanne, in der die Zutaten dünsten statt braten."
+      ]
+    }
   }
 } as const satisfies Record<string, Record<InternationalReviewLocale, ArticleBody>>;
