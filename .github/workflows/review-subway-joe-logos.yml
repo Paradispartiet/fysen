@@ -1,0 +1,47 @@
+name: Review Subway and Joe original logo candidates
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-subway-joe-logos.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Collect original candidates without publishing
+        run: |
+          mkdir -p logo-review
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 40 --max-filesize 25000000 'https://joejuiceassets.s3.eu-west-1.amazonaws.com/joejuice_com_website/02_general_preset.zip' -o logo-review/joe.zip || rm -f logo-review/joe.zip
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 40 --max-filesize 2000000 'https://emea.newsroom.subway.com/download/Subway%2BHi-Res%2BLogo.png.png' -o logo-review/subway.png || rm -f logo-review/subway.png
+      - name: Inventory and hash candidates
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile,struct
+          report={}
+          for name in ('joe.zip','subway.png'):
+              p=Path('logo-review')/name
+              if not p.exists():
+                  report[name]={'status':'unavailable'}
+                  continue
+              data=p.read_bytes()
+              item={'status':'candidate-only','sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data)}
+              if name.endswith('.zip'):
+                  if zipfile.is_zipfile(p):
+                      with zipfile.ZipFile(p) as z:
+                          item['entries']=[{'name':i.filename,'bytes':i.file_size} for i in z.infolist() if not i.is_dir()][:200]
+                  else: item['status']='invalid archive'
+              elif data[:8]==b'\x89PNG\r\n\x1a\n':
+                  item['dimensions']=struct.unpack('>II',data[16:24])
+              else: item['status']='invalid PNG'
+              report[name]=item
+          Path('logo-review/report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subway-joe-logo-review
+          path: logo-review/
+          retention-days: 7
