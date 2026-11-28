@@ -1,0 +1,43 @@
+name: Stage verified Subway logo
+on:
+  push:
+    branches: [feat/subway-catalog-logo]
+    paths: ['.github/workflows/stage-subway-logo.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/feat/subway-catalog-logo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch unchanged Commons source
+        run: |
+          set -eu
+          mkdir -p apps/web/public/restaurants/subway
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 35 --max-filesize 100000 'https://upload.wikimedia.org/wikipedia/commons/5/5c/Subway_2016_logo.svg' -o apps/web/public/restaurants/subway/logo.svg
+          python - <<'PY'
+          import hashlib,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          p=Path('apps/web/public/restaurants/subway/logo.svg')
+          data=p.read_bytes()
+          assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+          root=ET.fromstring(data)
+          assert root.tag.split('}')[-1]=='svg'
+          for e in root.iter():
+              assert e.tag.split('}')[-1] not in {'script','foreignObject','image','style'}
+              for k,v in e.attrib.items():
+                  assert not k.lower().startswith('on')
+                  if k.split('}')[-1]=='href': assert v.startswith('#')
+          meta={'sourceUrl':'https://commons.wikimedia.org/wiki/File:Subway_2016_logo.svg','downloadUrl':'https://upload.wikimedia.org/wikipedia/commons/5/5c/Subway_2016_logo.svg','author':'Subway','copyrightStatus':'PD-textlogo per Wikimedia Commons','trademark':'Retained; identification only; no affiliation implied','sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'alterations':'none'}
+          p.with_name('logo-source.json').write_text(json.dumps(meta,indent=2)+'\n')
+          print(meta)
+          PY
+      - name: Stage only the verified logo and source record
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/subway/logo.svg apps/web/public/restaurants/subway/logo-source.json
+          git commit -m 'Stage unmodified Subway logo with Commons source'
+          git push origin HEAD:refs/heads/feat/subway-catalog-logo
