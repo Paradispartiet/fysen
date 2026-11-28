@@ -77,6 +77,19 @@ const peppesLogoBranches: ReadonlyArray<readonly [string, RegExp]> = [
   ["peppes pizza tåsen", /^tåsenveien 31 ?a(?: |$)/u],
 ];
 
+const delicatessen = {
+  logo: "/restaurants/delicatessen/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://delicatessen.no/wp-content/themes/delicatessen/assets/img/logo_fp.svg",
+} as const;
+
+const delicatessenBranches: ReadonlyArray<readonly [string, RegExp]> = [
+  ["delicatessen grünerløkka", /^søndre gate 8(?: |$)/u],
+  ["delicatessen aker brygge", /^holmens gate 2(?: |$)/u],
+  ["delicatessen majorstuen", /^vibes gate 8(?: |$)/u],
+];
+
 const lorry = {
  logo: "/restaurants/lorry/logo.png",
  exterior: "/restaurants/lorry/exterior.jpg",
@@ -142,6 +155,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (delicatessenBranches.some(([branchName, street]) =>
+    (name === branchName || name === "delicatessen") && street.test(address))) return delicatessen;
   if (name === "restaurant schrøder" && /^waldemar thranes gate 8(?: |$)/u.test(address)) return schroder;
   if (["palmyra café", "palmyra cafe"].includes(name) && /^norbygata 15 ?a(?: |$)/u.test(address)) return palmyra;
   if (["d s louise", "d s louise restaurant bar", "louise restaurant bar"].includes(name) && /^stranden 3(?: |$)/u.test(address)) return louise;
