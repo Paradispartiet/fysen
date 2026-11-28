@@ -1,0 +1,49 @@
+name: Fysen Theatercafeen photo review
+on:
+  push:
+    branches: [fysen-map-3-2-theatercafeen-review]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download candidates and original source metadata
+        shell: bash
+        run: |
+          mkdir -p photo-review
+          python - <<'PY'
+          import urllib.request, urllib.parse, hashlib, json
+          from pathlib import Path
+          candidates=['Theatercafeen_01.jpg','Oslo_Theatercaffen_1.jpg','Oslo_Theatercaffen_2.jpg','Theatercafeen_i_Oslo,_2013.jpg','Continental_Theatercafeen_AnnenEtage_18jun2005.jpg']
+          agent='FysenRestaurantPhotoReview/1.0 (github.com/Paradispartiet/fysen; Wikimedia photo provenance)'
+          result=[]
+          for i,name in enumerate(candidates):
+              try:
+                  q=urllib.parse.urlencode({'action':'query','titles':'File:'+name,'prop':'imageinfo','iiprop':'url|size|extmetadata','format':'json'})
+                  req=urllib.request.Request('https://commons.wikimedia.org/w/api.php?'+q,headers={'User-Agent':agent})
+                  with urllib.request.urlopen(req,timeout=20) as response:
+                      data=json.load(response)
+                  page=next(iter(data['query']['pages'].values()))
+                  info=page['imageinfo'][0]
+                  meta=info.get('extmetadata',{})
+                  url=info['url']
+                  assert urllib.parse.urlparse(url).hostname=='upload.wikimedia.org'
+                  with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':agent}),timeout=30) as response:
+                      b=response.read(12000001)
+                  assert len(b)<=12000000 and b.startswith(bytes([255,216,255]))
+                  file=f'candidate-{i}.jpg'
+                  Path('photo-review',file).write_bytes(b)
+                  result.append({'file':file,'name':name,'source':info['descriptionurl'],'sha256':hashlib.sha256(b).hexdigest(),'width':info['width'],'height':info['height'],'metadata':{k:meta.get(k,{}).get('value') for k in ['Artist','DateTimeOriginal','LicenseShortName','LicenseUrl','ImageDescription','Credit']}})
+              except Exception as e:
+                  result.append({'name':name,'error':str(e)})
+          Path('photo-review/report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theatercafeen-photo-candidates
+          path: photo-review/
+          retention-days: 7
