@@ -208,6 +208,18 @@ try {
         const file = entry.largeViewEnabled === true && entry.largeSource ? entry.largeSource : entry.atlas;
         assert.ok((await image.getAttribute("src")).endsWith(`/dish-images/${file}`), entry.id);
       }
+      const carbonara = approved.find((image) => image.id === "pasta-carbonara");
+      assert.ok(carbonara);
+      const carbonaraImage = cards.nth(manifest.images.indexOf(carbonara)).locator("img.dishEditorialImage");
+      await carbonaraImage.scrollIntoViewIfNeeded();
+      const carbonaraDimensions = await carbonaraImage.evaluate(async (node) => {
+        await node.decode();
+        return [node.naturalWidth, node.naturalHeight];
+      });
+      assert.deepEqual(carbonaraDimensions, [carbonara.largeSourceNativeWidth, carbonara.largeSourceNativeHeight]);
+      if (output) await carbonaraImage.screenshot({
+        path: path.join(output, `${viewport.name}-carbonara.png`), animations: "disabled",
+      });
       const prosciutto = approved.find((image) => image.id === "pizza-prosciutto");
       assert.ok(prosciutto);
       const card = cards.nth(manifest.images.indexOf(prosciutto));
