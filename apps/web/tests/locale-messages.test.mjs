@@ -13,7 +13,8 @@ test("each preview locale has exactly the Bokmål message keys", () => {
 });
 
 test("planned but unreviewed locales are not selectable in the preview", () => {
-  for (const locale of ["fo", "kl", "se", "fr", "pt", "es", "de", "constructor"]) assert.equal(isPreviewLocale(locale), false);
+  for (const locale of ["fo", "kl", "se", "constructor"]) assert.equal(isPreviewLocale(locale), false);
+  for (const locale of ["fr", "pt", "es", "de"]) assert.equal(isPreviewLocale(locale), true);
 });
 
 test("city substitution preserves the actual city and never changes search identity", () => {
