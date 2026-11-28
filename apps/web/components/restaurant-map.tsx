@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FYSEN_MAP_STYLE_URL, fysenBaseStyle, restaurantMapFeatures, nearestMapFeatures, type CoordinateRow, type MapFeature } from "../lib/fysen-map-foundation.mjs";
 import { fysenMapFrame } from "../lib/fysen-map-frame";
-import { osloMapAreas } from "../lib/oslo-map-areas";
+import { osloMapAreas, osloFoodAreas } from "../lib/oslo-map-areas";
 import { withPublicBasePath } from "../lib/public-path";
 import type { MapEvidenceBySlug } from "../lib/map-menu-evidence";
 import styles from "./restaurant-map.module.css";
@@ -178,7 +178,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     frame.current?.contentWindow?.postMessage({ type: "fysen-map-focus", coordinates: current.geometry.coordinates }, "*");
   }, [status, mode, current]);
 
-  function exploreArea(area: (typeof osloMapAreas)[number]) {
+  function exploreArea(area: (typeof osloMapAreas)[number] | (typeof osloFoodAreas)[number]) {
     if (mode !== "map" || status !== "ready") return;
     setSelected(null);
     setExploreOpen(false);
@@ -285,6 +285,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           <h3>Bydeler og områder</h3>
           <div className={styles.exploreActions}>
             {osloMapAreas.map(area => <button key={area.name} className={styles.more} type="button" disabled={status !== "ready"} onClick={() => exploreArea(area)}>{area.name}</button>)}
+          </div>
+          <h3>Matområder og mathaller</h3>
+          <div className={styles.exploreActions}>
+            {osloFoodAreas.map(area => <button key={area.name} className={styles.more} type="button" disabled={status !== "ready"} onClick={() => exploreArea(area)}>{area.name}</button>)}
           </div>
         </section>}
         <div className={styles.exploreActions}>
