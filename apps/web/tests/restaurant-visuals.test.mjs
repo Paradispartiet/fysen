@@ -351,6 +351,25 @@ test("original chain logos match 21 catalog branches without sharing branch phot
   }
 });
 
+// Original assets are now installed from the reviewed artifact; exercise their catalog bindings.
+test('Mamma Pizza and Lofthus retain branch-specific original logo identities', () => {
+  for (const [name,address,brand] of [
+    ['Mamma Pizza','Dronningens gate 22','mamma-italiana'],
+    ['Mamma Pizza Osteria Italiana','Dronningens gate 22','mamma-italiana'],
+    ['Mamma Pizza Vika','Ruseløkkveien 26','mamma-mare'],
+    ['Mamma Pizza Nydalen','Nydalsveien 30A','mamma-sole'],
+    ['Lofthus Samvirkelag Røa','Tore Hals Mejdells vei 5','lofthus'],
+    ['Lofthus Samvirkelag Torshov','Åsengata 42A','lofthus'],
+  ]) {
+    const visual=restaurantVisuals({name,address});
+    assert.ok(visual,name);
+    assert.equal(visual.logo,'/restaurants/'+brand+'/logo.png');
+    assert.equal(visual.exterior,null);
+    assert.equal(visual.interior,null);
+    assert.equal(restaurantVisuals({name,address:'Ukjent gate 999'}),null);
+  }
+});
+
 test('Engebret facade preserves an attributed original and matches Bankplassen only', () => {
   const v=restaurantVisuals({name:'Engebret Café',address:'Bankplassen 1, 0151 Oslo'});
   assert.ok(v);

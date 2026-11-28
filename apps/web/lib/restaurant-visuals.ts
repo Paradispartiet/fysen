@@ -277,6 +277,11 @@ const espressoHouseBranches: ReadonlyArray<readonly [string, string]> = [
   ]
 ];
 
+const mammaItaliana = { logo: "/restaurants/mamma-italiana/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Mamma+Pizza+Osteria+Italiana+logo-1920w.png" } as const;
+const mammaMare = { logo: "/restaurants/mamma-mare/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Logo-Osteria-del-Mare-copia-1920w.png" } as const;
+const mammaSole = { logo: "/restaurants/mamma-sole/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Osteria+del+Sole+logo-1920w.png" } as const;
+const lofthus = { logo: "/restaurants/lofthus/logo.png", exterior: null, interior: null, sourceUrl: "https://images.squarespace-cdn.com/content/v1/63370b3ed561825e9ea2107c/e3ee7280-529d-4442-8ed2-a2f71d5795a3/logo2.png?format=1500w" } as const;
+
 const engebret = {
   logo: null,
   exterior: "/restaurants/engebret/exterior.jpg",
@@ -311,6 +316,11 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const name = normalized(restaurant.name);
   if (["theatercaféen", "theatercafeen"].includes(name) && /^stortingsgata 24(?: |$)/u.test(address)) return theatercafeen;
   if (["engebret café", "engebret cafe"].includes(name) && /^bankplassen 1(?: ?b)?(?: |$)/u.test(address)) return engebret;
+  if (["mamma pizza", "mamma pizza osteria italiana"].includes(name) && /^dronningens gate 22(?: |$)/u.test(address)) return mammaItaliana;
+  if (["mamma pizza vika", "mamma pizza osteria di mare"].includes(name) && /^ruseløkkveien 26(?: |$)/u.test(address)) return mammaMare;
+  if (["mamma pizza nydalen", "mamma pizza osteria del sole"].includes(name) && /^nydalsveien 30 ?a(?: |$)/u.test(address)) return mammaSole;
+  if (["lofthus samvirkelag røa", "lofthus samvirkelag"].includes(name) && /^tore hals mejdells vei 5(?: |$)/u.test(address)) return lofthus;
+  if (["lofthus samvirkelag torshov", "lofthus samvirkelag"].includes(name) && /^åsengata 42 ?a(?: |$)/u.test(address)) return lofthus;
   if (dominosBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return dominos;
   if (espressoHouseBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return espressoHouse;
   if (delicatessenBranches.some(([branchName, street]) =>
