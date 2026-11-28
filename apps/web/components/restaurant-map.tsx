@@ -24,21 +24,29 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const [viewport, setViewport] = useState<MapBounds | null>(null);
   const [visibleOnly, setVisibleOnly] = useState(false);
   const [foodFilter, setFoodFilter] = useState("");
+  const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [filterIndex, setFilterIndex] = useState<MapEvidenceBySlug | null>(null);
   const [filterFailed, setFilterFailed] = useState(false);
   const [filterRetry, setFilterRetry] = useState(0);
   const inlineFoodFilter = standalone && withPublicBasePath("/") !== "/";
+  const hasMenuFilter = Boolean(foodFilter) || maxPrice !== null;
   useEffect(() => {
-    if (!inlineFoodFilter || !foodFilter) return;
+    if (!inlineFoodFilter || !hasMenuFilter) return;
     let disposed = false;
     loadStaticMapIndex().then(index => {
-      if (!disposed) setFilterIndex(searchStaticMap(index, foodFilter));
+      if (!disposed) setFilterIndex(searchStaticMap(index, foodFilter, maxPrice));
     }).catch(() => { if (!disposed) setFilterFailed(true); });
     return () => { disposed = true; };
-  }, [inlineFoodFilter, foodFilter, filterRetry]);
+  }, [inlineFoodFilter, hasMenuFilter, foodFilter, maxPrice, filterRetry]);
   function chooseFood(dish: string) {
     setFoodFilter(value => value === dish ? "" : dish);
     setFilterIndex(null); setFilterFailed(false); setSelected(null); setLimit(30);
+  }
+  function choosePrice(price: number | null) {
+    setMaxPrice(price); setFilterIndex(null); setFilterFailed(false); setSelected(null); setLimit(30);
+  }
+  function clearMenuFilters() {
+    setFoodFilter(""); setMaxPrice(null); setFilterIndex(null); setFilterFailed(false); setSelected(null); setLimit(30);
   }
   const [mapAttempt, setMapAttempt] = useState(0);
   const [query, setQuery] = useState("");
@@ -95,12 +103,12 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   }, [standalone, all]);
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("nb-NO");
-    return { ...all, features: all.features.filter(f => (!favoritesOnly || favorites.includes(f.id)) && (!foodFilter || filterIndex === null || Object.hasOwn(filterIndex, f.id)) && (!term || (f.properties.name + " " + f.properties.address).toLocaleLowerCase("nb-NO").includes(term))) };
-  }, [all, query, favorites, favoritesOnly, foodFilter, filterIndex]);
+    return { ...all, features: all.features.filter(f => (!favoritesOnly || favorites.includes(f.id)) && (!hasMenuFilter || filterIndex === null || Object.hasOwn(filterIndex, f.id)) && (!term || (f.properties.name + " " + f.properties.address).toLocaleLowerCase("nb-NO").includes(term))) };
+  }, [all, query, favorites, favoritesOnly, hasMenuFilter, filterIndex]);
   const panelFeatures = useMemo(() => visibleOnly ? featuresInMapBounds(filtered.features, viewport) : filtered.features, [filtered, viewport, visibleOnly]);
   const nearest = useMemo(() => location ? nearestMapFeatures(filtered.features, location, 4) : [], [filtered, location]);
   const current = filtered.features.find(f => f.id === selected);
-  const effectiveEvidence = foodFilter && filterIndex ? filterIndex : evidence;
+  const effectiveEvidence = hasMenuFilter && filterIndex ? filterIndex : evidence;
   const currentEvidence = current && Object.hasOwn(effectiveEvidence, current.id) ? effectiveEvidence[current.id] ?? [] : [];
 
   useEffect(() => {
@@ -237,10 +245,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
         {!standalone && !immersive && <button type="button" className={styles.more} onClick={toggleImmersive} aria-pressed={immersive}>{immersive ? "Avslutt kartmodus" : "Kartmodus"}</button>}
       </div>
     </div>
-    {foodFilter && <div className={styles.filterStatus} role="status">
-      <span>{filterFailed ? "Kunne ikke hente menyarkivet. Kartet viser fortsatt øvrige spisesteder." : !filterIndex ? "Henter registrerte menytreff …" : "Viser registrerte menytreff: " + foodFilter + " · ikke sanntid"}</span>
+    {hasMenuFilter && <div className={styles.filterStatus} role="status">
+      <span>{filterFailed ? "Kunne ikke hente menyarkivet. Kartet viser fortsatt øvrige spisesteder." : !filterIndex ? "Henter registrerte menytreff …" : "Registrerte menytreff: " + [foodFilter, maxPrice !== null ? "inntil " + maxPrice / 100 + " kr" : ""].filter(Boolean).join(" · ") + " · ikke sanntid"}</span>
       {filterFailed && <button className={styles.more} type="button" onClick={() => { setFilterFailed(false); setFilterRetry(n => n + 1); }}>Prøv igjen</button>}
-      <button className={styles.more} type="button" onClick={() => chooseFood(foodFilter)}>Fjern matfilter</button>
+      <button className={styles.more} type="button" onClick={clearMenuFilters}>Fjern matfilter</button>
     </div>}
     <div className={styles.layout} data-mode={mode} data-explore={exploreOpen}>
       <div className={styles.mapColumn}>
@@ -268,8 +276,15 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
         <div className={styles.exploreActions}>
           <button className={styles.more} type="button" aria-pressed={visibleOnly} disabled={!viewport} onClick={() => { setVisibleOnly(value => !value); setLimit(30); }}>I kartutsnittet</button>
           <button className={styles.more} type="button" aria-pressed={favoritesOnly} onClick={() => { setFavoritesOnly(value => !value); setLimit(30); }}>♡ Favoritter</button>
-          {(query || foodFilter || favoritesOnly || visibleOnly) && <button className={styles.more} type="button" onClick={() => { setQuery(""); setFoodFilter(""); setFilterIndex(null); setFilterFailed(false); setFavoritesOnly(false); setVisibleOnly(false); setSelected(null); setLimit(30); }}>Nullstill</button>}
+          {(query || hasMenuFilter || favoritesOnly || visibleOnly) && <button className={styles.more} type="button" onClick={() => { setQuery(""); clearMenuFilters(); setFavoritesOnly(false); setVisibleOnly(false); setSelected(null); setLimit(30); }}>Nullstill</button>}
         </div>
+        {inlineFoodFilter && <fieldset className={styles.priceFilters}>
+          <legend>Pris per menyrett</legend>
+          <div className={styles.exploreActions}>
+            {[null, 15000, 20000, 30000].map(price => <button key={price ?? "all"} type="button" className={styles.more} aria-pressed={maxPrice === price} onClick={() => { if (maxPrice !== price) choosePrice(price); }}>{price === null ? "Alle priser" : "Inntil " + price / 100 + " kr"}</button>)}
+          </div>
+          <p>Viser steder med minst én registrert rett innenfor grensen. Ufullstendige priser er utelatt.</p>
+        </fieldset>}
         <label className={styles.search}>Finn spisested
         <input type="search" value={query} placeholder="Navn eller gate" onChange={event => { setQuery(event.target.value); setSelected(null); setLimit(30); }} />
       </label>
@@ -285,7 +300,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
         <div className={styles.list} aria-label="Spisesteder">
         <h2>{visibleOnly ? "Spisesteder i kartutsnittet" : "Spisesteder"}</h2>
         {panelFeatures.length === 0 && <p>Ingen spisesteder passer søket.</p>}
-        <ul>{(location ? nearestMapFeatures(panelFeatures, location, limit).map(item => item.feature) : panelFeatures.slice(0, limit)).map(f => <li key={f.id}><button type="button" aria-pressed={current?.id === f.id} onClick={() => select(f)}><strong>{f.properties.name}</strong><span>{f.properties.address}</span>{(dishQuery || foodFilter) && Object.hasOwn(effectiveEvidence, f.id) && effectiveEvidence[f.id]?.slice(0, 2).map((entry, i) => <span key={i}>{entry.name}{entry.price ? " · " + entry.price : ""}</span>)}</button></li>)}</ul>
+        <ul>{(location ? nearestMapFeatures(panelFeatures, location, limit).map(item => item.feature) : panelFeatures.slice(0, limit)).map(f => <li key={f.id}><button type="button" aria-pressed={current?.id === f.id} onClick={() => select(f)}><strong>{f.properties.name}</strong><span>{f.properties.address}</span>{(dishQuery || hasMenuFilter) && Object.hasOwn(effectiveEvidence, f.id) && effectiveEvidence[f.id]?.slice(0, 2).map((entry, i) => <span key={i}>{entry.name}{entry.price ? " · " + entry.price : ""}</span>)}</button></li>)}</ul>
         {limit < panelFeatures.length && <button className={styles.more} type="button" onClick={() => setLimit(n => n + 30)}>Vis flere</button>}
         </div>
       </aside>
