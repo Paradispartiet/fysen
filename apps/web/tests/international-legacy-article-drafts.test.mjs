@@ -17,12 +17,14 @@ import { baoTranslations } from "../content/food-knowledge/translations/bao.ts";
 import { mapoTofuTranslations } from "../content/food-knowledge/translations/mapo-tofu.ts";
 import { butterChickenTranslations } from "../content/food-knowledge/translations/butter-chicken.ts";
 import { tandooriTranslations } from "../content/food-knowledge/translations/tandoori.ts";
+import { chanaMasalaTranslations } from "../content/food-knowledge/translations/chana-masala.ts";
+import { dosaTranslations } from "../content/food-knowledge/translations/dosa.ts";
 import { ramenTranslations } from "../content/food-knowledge/translations/ramen.ts";
 import { draftInternationalSummaries } from "../lib/international-summary-drafts.ts";
 import { internationalReviewLocales } from "../lib/international-review-drafts.ts";
 import { draftInternationalArticles } from "../content/food-knowledge/translations/international-review.ts";
 
-const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en, sushi: sushiTranslations.en, gyoza: gyozaTranslations.en, "tom-yum": tomYumTranslations.en, pho: phoTranslations.en, "banh-mi": banhMiTranslations.en, katsu: katsuTranslations.en, bao: baoTranslations.en, "mapo-tofu": mapoTofuTranslations.en, "butter-chicken": butterChickenTranslations.en, tandoori: tandooriTranslations.en };
+const originals = { "dal-makhani": dalMakhaniTranslations.en, carbonara: carbonaraTranslations.en, ramen: ramenTranslations.en, biryani: biryaniTranslations.en, falafel: falafelTranslations.en, "tacos-al-pastor": tacosAlPastorTranslations.en, "pad-thai": padThaiTranslations.en, sushi: sushiTranslations.en, gyoza: gyozaTranslations.en, "tom-yum": tomYumTranslations.en, pho: phoTranslations.en, "banh-mi": banhMiTranslations.en, katsu: katsuTranslations.en, bao: baoTranslations.en, "mapo-tofu": mapoTofuTranslations.en, "butter-chicken": butterChickenTranslations.en, tandoori: tandooriTranslations.en, "chana-masala": chanaMasalaTranslations.en, dosa: dosaTranslations.en };
 const nums = (s) => s.match(/[0-9]+|[½¼¾]/gu) ?? [];
 test("Legacy international drafts preserve original recipe structure and numeric tokens", () => {
   assert.deepEqual(Object.keys(draftInternationalLegacyArticles1).sort(), Object.keys(originals).sort());
