@@ -78,7 +78,7 @@
     {
       "id": "burger-king",
       "name": "Burger King",
-      "source": "https://commons.wikimedia.org/wiki/File:Burger_King_2020.svg",
+      "source": "https://news.bk.com/media-assets",
       "download": null,
       "restaurants": [
         {
@@ -131,7 +131,9 @@
           "name": "Burger King Ullevål",
           "address": "Sognsveien 75A, 0855 Oslo"
         }
-      ]
+      ],
+      "terms": "https://news.bk.com/terms/terms-conditions",
+      "review": "Editorial-only terms; do not activate this press asset without appropriate permission or alternative authorized source."
     },
     {
       "id": "joe-the-juice",
@@ -194,7 +196,7 @@
     {
       "id": "subway",
       "name": "Subway",
-      "source": null,
+      "source": "https://emea.newsroom.subway.com/Logos",
       "download": null,
       "restaurants": [
         {
@@ -247,12 +249,13 @@
           "name": "Subway Tveita Senter",
           "address": "Tvetenveien 150, 0671 Oslo"
         }
-      ]
+      ],
+      "review": "Official regional media library; verify exact logo, file and reuse conditions before activation."
     },
     {
       "id": "mcdonalds",
       "name": "McDonald’s",
-      "source": "https://corporate.mcdonalds.com/corpmcd/our-stories/media-assets-library/logos.html",
+      "source": "https://corporate.mcdonalds.com/corpmcd/our-stories/media-assets-library/media-article/golden_arches_logo.html",
       "download": null,
       "restaurants": [
         {
@@ -300,7 +303,9 @@
           "name": "McDonald's Thv. Meyersgate",
           "address": "Thorvald Meyers gate 35-41, 0555 Oslo"
         }
-      ]
+      ],
+      "terms": "https://corporate.mcdonalds.com/corpmcd/en-us/CorpNewsroom/Media/media-assets/terms-and-conditions.html",
+      "review": "Original logo candidate; confirm reuse terms for public directory before activating."
     },
     {
       "id": "espresso-house",
