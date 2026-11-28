@@ -62,7 +62,11 @@ const labels = {
     "Dish suggestion · no matches in retrieved menus",
     "Recorded at {count} restaurant",
     "Recorded at {count} restaurants"
-  ]
+  ],
+  fr: ["Suggestion de plat · couverture des menus indisponible","Suggestion de plat · non vérifiée dans les archives des menus","Suggestion de plat · introuvable dans les archives des menus vérifiées","Suggestion de plat · aucun résultat dans les menus récupérés","Enregistré dans {count} restaurant","Enregistré dans {count} restaurants"],
+  pt: ["Sugestão de prato · cobertura de ementas indisponível","Sugestão de prato · não verificada no arquivo de ementas","Sugestão de prato · não encontrada no arquivo de ementas verificado","Sugestão de prato · sem resultados nas ementas obtidas","Registado em {count} restaurante","Registado em {count} restaurantes"],
+  es: ["Sugerencia de plato · cobertura de menús no disponible","Sugerencia de plato · no comprobada en el archivo de menús","Sugerencia de plato · no encontrada en el archivo de menús comprobado","Sugerencia de plato · sin coincidencias en los menús recuperados","Registrado en {count} restaurante","Registrado en {count} restaurantes"],
+  de: ["Gerichtsvorschlag · Speisekartenabdeckung nicht verfügbar","Gerichtsvorschlag · nicht mit dem Speisekartenarchiv abgeglichen","Gerichtsvorschlag · nicht im geprüften Speisekartenarchiv gefunden","Gerichtsvorschlag · keine Treffer in den abgerufenen Speisekarten","Bei {count} Restaurant erfasst","Bei {count} Restaurants erfasst"],
 } as const;
 export function menuEvidenceLabel(kind: MenuEvidenceKind, restaurantCount: number, locale: PreviewLocale = "nb"): string {
  const row=labels[locale];
