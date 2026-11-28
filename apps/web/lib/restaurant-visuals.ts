@@ -118,6 +118,41 @@ const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
   ["bjørvika", /^operagata 6(?: |$)/u],
 ];
 
+const pizzaRestaurantLogos = [
+  {
+    visuals: { logo: "/restaurants/lofthus/logo.png", exterior: null, interior: null,
+      sourceUrl: "https://images.squarespace-cdn.com/content/v1/63370b3ed561825e9ea2107c/e3ee7280-529d-4442-8ed2-a2f71d5795a3/logo2.png" },
+    branches: [
+      { name: "lofthus samvirkelag røa", address: /^tore hals mejdells vei 5(?: |$)/u },
+      { name: "lofthus samvirkelag torshov", address: /^åsengata 42(?: ?a)?(?: |$)/u },
+    ],
+  },
+  {
+    visuals: { logo: "/restaurants/mamma-italiana/logo.png", exterior: null, interior: null,
+      sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Mamma+Pizza+Osteria+Italiana+logo-1920w.png" },
+    branches: [
+      { name: "mamma pizza", address: /^dronningens (?:gate|gt) 22(?: |$)/u },
+      { name: "mamma pizza osteria italiana", address: /^dronningens (?:gate|gt) 22(?: |$)/u },
+    ],
+  },
+  {
+    visuals: { logo: "/restaurants/mamma-mare/logo.png", exterior: null, interior: null,
+      sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Logo-Osteria-del-Mare-copia-1920w.png" },
+    branches: [
+      { name: "mamma pizza vika", address: /^ruseløkkveien 26(?: |$)/u },
+      { name: "mamma pizza osteria di mare", address: /^ruseløkkveien 26(?: |$)/u },
+    ],
+  },
+  {
+    visuals: { logo: "/restaurants/mamma-sole/logo.png", exterior: null, interior: null,
+      sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Osteria+del+Sole+logo-230w.png" },
+    branches: [
+      { name: "mamma pizza nydalen", address: /^nydalsveien 30 ?a(?: |$)/u },
+      { name: "mamma pizza osteria del sole", address: /^nydalsveien 30 ?a(?: |$)/u },
+    ],
+  },
+] as const;
+
 const lorry = {
  logo: "/restaurants/lorry/logo.png",
  exterior: "/restaurants/lorry/exterior.jpg",
@@ -190,6 +225,9 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (dognvillBranches.some(([branch, street]) =>
     ["døgnvill", "døgnvill burger", `døgnvill ${branch}`, `døgnvill burger ${branch}`].includes(name) &&
     street.test(address))) return dognvill;
+  const pizzaLogo = pizzaRestaurantLogos.find(({ branches }) =>
+    branches.some(branch => branch.name === name && branch.address.test(address)));
+  if (pizzaLogo) return pizzaLogo.visuals;
   if (name === "restaurant schrøder" && /^waldemar thranes gate 8(?: |$)/u.test(address)) return schroder;
   if (["palmyra café", "palmyra cafe"].includes(name) && /^norbygata 15 ?a(?: |$)/u.test(address)) return palmyra;
   if (["d s louise", "d s louise restaurant bar", "louise restaurant bar"].includes(name) && /^stranden 3(?: |$)/u.test(address)) return louise;

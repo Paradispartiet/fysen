@@ -233,3 +233,24 @@ test('Olivia and Døgnvill use their original logos at the verified Oslo locatio
   assert.equal(restaurantVisuals({ name: 'Døgnvill Burger Bjørvika', address: 'Operagata 6' }).logo,
     '/restaurants/dognvill/logo.svg');
 });
+
+test('Lofthus and Mamma Pizza logos follow the mapped name and address', () => {
+  for (const [name, address, logo] of [
+    ['Lofthus Samvirkelag Røa', 'Tore Hals Mejdells vei 5', 'lofthus'],
+    ['Lofthus Samvirkelag Torshov', 'Åsengata 42A', 'lofthus'],
+    ['Lofthus Samvirkelag Torshov', 'Åsengata 42', 'lofthus'],
+    ['Mamma Pizza', 'Dronningens gate 22', 'mamma-italiana'],
+    ['Mamma Pizza Osteria Italiana', 'Dronningens gate 22', 'mamma-italiana'],
+    ['Mamma Pizza Vika', 'Ruseløkkveien 26', 'mamma-mare'],
+    ['Mamma Pizza Nydalen', 'Nydalsveien 30A', 'mamma-sole'],
+  ]) {
+    const visuals = restaurantVisuals({ name, address: address + ', Oslo' });
+    assert.equal(visuals?.logo, `/restaurants/${logo}/logo.png`);
+    assert.equal(visuals.exterior, null);
+    assert.equal(visuals.interior, null);
+    assert.equal(restaurantVisuals({ name, address: address + '0' }), null);
+    assert.equal(restaurantVisuals({ name: 'Another restaurant', address }), null);
+  }
+  assert.equal(restaurantVisuals({ name: 'Mamma Pizza Vika', address: 'Nydalsveien 30A' }), null);
+  assert.equal(restaurantVisuals({ name: 'Lofthus Samvirkelag Torshov', address: 'Åsengata 42B' }), null);
+});
