@@ -37,7 +37,11 @@ export const priceLabels = {
     "Price not listed",
     "from",
     "Multiple prices from"
-  ]
+  ],
+  fr: ["Prix non indiqué","à partir de","Plusieurs prix à partir de"],
+  pt: ["Preço não indicado","desde","Vários preços desde"],
+  es: ["Precio no indicado","desde","Varios precios desde"],
+  de: ["Preis nicht angegeben","ab","Mehrere Preise ab"],
 } as const;
 
 function formatNokAmount(priceMinor: number): string {
