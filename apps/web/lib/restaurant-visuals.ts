@@ -203,7 +203,9 @@ const ulleval = {
 
 const peppesEnsjo = {
   logo: "/restaurants/peppes/logo.svg",
-  exterior: "/restaurants/peppes-ensjo/exterior.jpg",
+  exterior: "/restaurants/peppes-ensjo/exterior-filter-v1.webp",
+  exteriorOriginal: "/restaurants/peppes-ensjo/exterior.jpg",
+  photoTreatment: "filter",
   interior: null,
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Peppes_Pizza_p%C3%A5_Ensj%C3%B8_(oktober_2017).jpg",
   photoCredit: "Kjetil Ree",
@@ -213,7 +215,9 @@ const peppesEnsjo = {
 
 const peppesStortingsgata = {
   logo: "/restaurants/peppes/logo.svg",
-  exterior: "/restaurants/peppes-stortingsgata/exterior.jpg",
+  exterior: "/restaurants/peppes-stortingsgata/exterior-filter-v1.webp",
+  exteriorOriginal: "/restaurants/peppes-stortingsgata/exterior.jpg",
+  photoTreatment: "filter",
   interior: null,
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Peppes_Pizza_Stortingsgata_(2017-01-08).jpg",
   photoCredit: "Kjetil Ree",
