@@ -27,6 +27,7 @@ try {
       isMobile: viewport.isMobile,
       hasTouch: viewport.hasTouch,
       deviceScaleFactor: 1,
+      locale: "nb-NO",
     });
     try {
       const page = await context.newPage();
@@ -34,6 +35,41 @@ try {
       assert.equal(response?.status(), 200, "Home page must respond HTTP 200");
       await page.getByRole("heading", { name: "Hva har du lyst på?" }).waitFor({ state: "visible" });
       await page.getByRole("searchbox", { name: "Retten du vil spise" }).waitFor({ state: "visible" });
+
+      // Exercise the actual opt-in feature on every viewport before the Norwegian regressions.
+      if (process.env.NEXT_PUBLIC_FYSEN_LANGUAGE_PREVIEW === "true") {
+        const localizedHeadings = {
+          nb: "Hva har du lyst på?", nn: "Kva har du lyst på?",
+          sv: "Vad är du sugen på?", da: "Hvad har du lyst til?",
+          fi: "Mitä sinun tekee mieli?", is: "Hvað langar þig í?",
+          en: "What are you craving?", fr: "De quoi avez-vous envie ?",
+          pt: "O que lhe apetece?", es: "¿Qué te apetece?",
+          de: "Worauf hast du Lust?",
+        };
+        const languageMenu = page.locator(".globalHeader details.siteMenu");
+        await languageMenu.locator("summary").tap();
+        const selector = languageMenu.locator(".languagePreview select");
+        await selector.waitFor({ state: "visible" });
+        assert.deepEqual(await selector.locator("option").evaluateAll((options) =>
+          options.map((option) => option.value)), Object.keys(localizedHeadings));
+        for (const [locale, heading] of Object.entries(localizedHeadings)) {
+          await selector.selectOption(locale);
+          await page.getByRole("heading", { name: heading, exact: true }).waitFor({ state: "visible" });
+          assert.equal(await selector.inputValue(), locale);
+          assert.equal(await page.locator(".languagePreview").getAttribute("lang"), locale);
+          assert.ok((await page.locator(".languagePreview small").innerText()).trim());
+          assert.equal(await page.locator(".cityMenu a[aria-current=true]").innerText(), "Oslo");
+          assert.ok(await page.evaluate(() =>
+            document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2));
+        }
+        await page.reload({ waitUntil: "domcontentloaded" });
+        await page.getByRole("heading", { name: localizedHeadings.de, exact: true }).waitFor({ state: "visible" });
+        await languageMenu.locator("summary").tap();
+        await selector.selectOption("nb");
+        await page.getByRole("heading", { name: localizedHeadings.nb, exact: true }).waitFor({ state: "visible" });
+        await languageMenu.locator("summary").tap();
+        process.stdout.write(`PASS ${viewport.name}: 11 language choices, persisted selection, city unchanged and no overflow\n`);
+      }
 
       const header = page.locator(".globalHeader");
       await page.evaluate(() => window.scrollTo(0, 500));
