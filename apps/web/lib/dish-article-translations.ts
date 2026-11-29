@@ -1,3 +1,4 @@
+import { nordicArticleWave1 } from "../content/food-knowledge/translations/nordic-wave-1.ts";
 import type { FoodKnowledgeArticle } from "../content/food-knowledge/types.ts";
 import { dalMakhaniTranslations } from "../content/food-knowledge/translations/dal-makhani.ts";
 import { ramenTranslations } from "../content/food-knowledge/translations/ramen.ts";
@@ -84,11 +85,15 @@ const internationalArticles: Readonly<Record<string, Partial<Record<Exclude<Arti
   ...draftInternationalLegacyArticles2,
 };
 export const internationalArticleIds = Object.keys(internationalArticles);
+type NordicDraft = Readonly<Partial<Record<Exclude<ArticleLocale, "nb">, { readonly body: ArticleBody }>>>;
+const nordicArticles: Readonly<Record<string, NordicDraft>> = nordicArticleWave1;
+export const nordicArticleIds = Object.keys(nordicArticles);
 export function localizedArticleBody<L extends ArticleLocale>(article: FoodKnowledgeArticle, locale: L): { body: ArticleBody; lang: L | "nb" } {
   if (locale === "nb") return { body: article, lang: "nb" };
   const key = locale as Exclude<ArticleLocale, "nb">;
   const originalTranslation = Object.hasOwn(articles, article.dishId) ? articles[article.dishId]?.[key] : undefined;
   const internationalTranslation = Object.hasOwn(internationalArticles, article.dishId) ? internationalArticles[article.dishId]?.[key] : undefined;
-  const translated = originalTranslation ?? internationalTranslation;
+  const nordicTranslation = Object.hasOwn(nordicArticles, article.dishId) ? nordicArticles[article.dishId]?.[key]?.body : undefined;
+  const translated = originalTranslation ?? internationalTranslation ?? nordicTranslation;
   return translated ? { body: translated, lang: locale } : { body: article, lang: "nb" };
 }
