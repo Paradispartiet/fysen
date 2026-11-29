@@ -78,7 +78,7 @@
     {
       "id": "burger-king",
       "name": "Burger King",
-      "source": "https://news.bk.com/media-assets",
+      "source": "https://commons.wikimedia.org/wiki/File:Burger_King_2020.svg",
       "download": null,
       "restaurants": [
         {
@@ -133,8 +133,9 @@
         }
       ],
       "terms": "https://news.bk.com/terms/terms-conditions",
-      "review": "Official newsroom assets limited to editorial use; other use requires written permission. Do not activate.",
-      "status": "withheld"
+      "review": "Unchanged Commons PD-textlogo asset, trademark retained; newsroom-only asset not used.",
+      "status": "published",
+      "pr": 1406
     },
     {
       "id": "joe-the-juice",
@@ -260,7 +261,7 @@
     {
       "id": "mcdonalds",
       "name": "McDonald’s",
-      "source": "https://corporate.mcdonalds.com/corpmcd/our-stories/media-assets-library/media-article/golden_arches_logo.html",
+      "source": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg",
       "download": null,
       "restaurants": [
         {
@@ -310,8 +311,9 @@
         }
       ],
       "terms": "https://corporate.mcdonalds.com/corpmcd/en-us/CorpNewsroom/Media/media-assets/terms-and-conditions.html",
-      "review": "Official media library limited to editorial use. Do not activate.",
-      "status": "withheld"
+      "review": "Unchanged Commons PD-textlogo asset, trademark retained; restricted newsroom asset not used.",
+      "status": "merged",
+      "pr": 1409
     },
     {
       "id": "espresso-house",
