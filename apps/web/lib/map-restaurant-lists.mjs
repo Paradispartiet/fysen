@@ -31,3 +31,30 @@ export function toggleRestaurantInList(lists, name, slug) {
 export function removeRestaurantList(lists, name) {
   return lists.filter(list => list.name !== name);
 }
+
+export const maxSharedListSlugs = 50;
+export function encodeSharedRestaurantList(list) {
+  const clean = parseRestaurantLists(JSON.stringify([list]))[0];
+  if (!clean || !clean.slugs.length || clean.slugs.length > maxSharedListSlugs) return null;
+  const value = encodeURIComponent(JSON.stringify({v:1,...clean}));
+  return value.length <= 7500 ? "#fysen-list=" + value : null;
+}
+export function decodeSharedRestaurantList(hash) {
+  if (typeof hash !== "string" || !hash.startsWith("#fysen-list=") || hash.length > 7512) return null;
+  try {
+    const value = JSON.parse(decodeURIComponent(hash.slice("#fysen-list=".length)));
+    if (value?.v !== 1 || !Array.isArray(value.slugs) || !value.slugs.length || value.slugs.length > maxSharedListSlugs) return null;
+    const list = parseRestaurantLists(JSON.stringify([value]))[0];
+    return list && list.slugs.length ? list : null;
+  } catch { return null; }
+}
+export function importSharedRestaurantList(lists, incoming) {
+  const valid = parseRestaurantLists(JSON.stringify([incoming]))[0];
+  if (!valid || !valid.slugs.length || lists.length >= maxRestaurantLists) return null;
+  let name=valid.name, n=2;
+  while(lists.some(list=>normalizedName(list.name)===normalizedName(name))) {
+    const suffix=" (" + (n++) + ")";
+    name=valid.name.slice(0,40-suffix.length)+suffix;
+  }
+  return {lists:parseRestaurantLists(JSON.stringify([...lists,{name,slugs:valid.slugs}])),name};
+}
