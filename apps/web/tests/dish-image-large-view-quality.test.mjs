@@ -224,6 +224,9 @@ test("Every enabled Matlyst large view requires a source-verified sharp 1600px m
     } else {
       try {
         const review = readFileSync(path.join(repoRoot, expectedReview), "utf8");
+        if (image.generationTaskId && !review.includes(`Runway-oppgave: \`${image.generationTaskId}\``)) {
+          failures.push(`${image.id}: generation task does not match the source review`);
+        }
         if (!review.includes(image.largeSourceOriginalSha256) ||
             !/^Reviewed for full-size display:\s*yes\s*$/imu.test(review) ||
             !/^No collage crop or upscale:\s*yes\s*$/imu.test(review) ||
