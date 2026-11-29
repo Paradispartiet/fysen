@@ -1,0 +1,88 @@
+name: ParadisDB full preview import
+on:
+  workflow_dispatch:
+    inputs:
+      database_id:
+        description: UUID of the empty paradisdb-fysen-full-preview database
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency: paradisdb-full-preview-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: paradisdb-d1-preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: df9cf70347eb846c46f01f8ed9c9e6e95c18bd00
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-free-public-index
+          path: verified-index
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify public archive and generate SQL
+        run: |
+          python3 tools/paradisdb/paradisdb.py init "$RUNNER_TEMP/fysen.sqlite"
+          python3 tools/paradisdb/paradisdb.py import-fysen "$RUNNER_TEMP/fysen.sqlite" verified-index/manifest.json verified-index/index.json.gz
+          python3 tools/paradisdb/worker/export_d1.py "$RUNNER_TEMP/fysen.sqlite" "$RUNNER_TEMP/fysen.sql" > "$RUNNER_TEMP/fysen-export.json"
+      - name: Install pinned Wrangler
+        run: npm install --prefix "$RUNNER_TEMP/fysen-cli" wrangler@4.161.0
+      - name: Check target and import
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ inputs.database_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, urllib.request, uuid
+          account = uuid.UUID(os.environ["CLOUDFLARE_ACCOUNT_ID"])
+          db = uuid.UUID(os.environ["D1_DATABASE_ID"])
+          name = "paradisdb-fysen-full-preview"
+          url = f"https://api.cloudflare.com/client/v4/accounts/{account.hex}/d1/database/{db}"
+          headers = {"Authorization": "Bearer " + os.environ["CLOUDFLARE_API_TOKEN"], "Content-Type": "application/json"}
+
+          def call(endpoint, data=None):
+              req = urllib.request.Request(endpoint, headers=headers, data=data)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  result = json.load(response)
+              if not result.get("success"):
+                  raise SystemExit("Cloudflare rejected target verification")
+              return result["result"]
+
+          result = call(url)
+          if result.get("name") != name or uuid.UUID(result["uuid"]) != db:
+              raise SystemExit("Refusing to write to a different database")
+          result = call(url + "/query", json.dumps({
+              "sql": "SELECT name FROM sqlite_schema WHERE type IN ('table', 'view', 'trigger') AND name NOT LIKE 'sqlite_%' AND name != '_cf_KV' LIMIT 1"
+          }).encode())
+          if len(result) != 1 or not result[0].get("success") or result[0]["results"]:
+              raise SystemExit("Refusing to write to a nonempty or unverified database")
+
+          config = {"name": "paradisdb-full-preview-import", "d1_databases": [
+              {"binding": "DB", "database_name": name, "database_id": str(db)}
+          ]}
+          (pathlib.Path(os.environ["RUNNER_TEMP"]) / "fysen-wrangler.json").write_text(json.dumps(config))
+          PY
+          wrangler="$RUNNER_TEMP/fysen-cli/node_modules/.bin/wrangler"
+          config="$RUNNER_TEMP/fysen-wrangler.json"
+          "$wrangler" d1 execute DB --remote --config "$config" --file "$RUNNER_TEMP/fysen.sql" --yes
+          "$wrangler" d1 execute DB --remote --config "$config" --command "SELECT (SELECT COUNT(*) FROM fysen_public_items) AS items, (SELECT value FROM public_archive_meta WHERE key='public_ready') AS ready, (SELECT value FROM public_archive_meta WHERE key='publicRowsSha256') AS digest" --json > "$RUNNER_TEMP/fysen-d1-check.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          expected = json.loads((tmp / "fysen-export.json").read_text())
+          response = json.loads((tmp / "fysen-d1-check.json").read_text())
+          row = response[0]["results"][0]
+          if (not response[0]["success"] or row["items"] != expected["menuItems"]
+                  or row["ready"] != "true"
+                  or json.loads(row["digest"]) != expected["publicRowsSha256"]):
+              raise SystemExit("D1 import verification failed")
+          print(f'Verified {row["items"]} public menu entries in D1')
+          PY
