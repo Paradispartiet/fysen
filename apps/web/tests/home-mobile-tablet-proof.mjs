@@ -58,7 +58,7 @@ try {
           assert.equal(await selector.inputValue(), locale);
           assert.equal(await page.locator(".languagePreview").getAttribute("lang"), locale);
           assert.ok((await page.locator(".languagePreview small").innerText()).trim());
-          assert.equal(await page.locator(".cityMenu a[aria-current=true]").innerText(), "Oslo");
+          assert.equal((await page.locator(".cityMenu a[aria-current=true]").textContent())?.trim(), "Oslo");
           assert.ok(await page.evaluate(() =>
             document.documentElement.scrollWidth <= document.documentElement.clientWidth + 2));
         }
