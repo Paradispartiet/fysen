@@ -1,3 +1,4 @@
+import { nordicArticleWave1 } from "../content/food-knowledge/translations/nordic-wave-1.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 import { draftInternationalSummaries, type InternationalSummaryLocale } from "./international-summary-drafts.ts";
 type SummaryLocale = PreviewLocale | InternationalSummaryLocale;
@@ -274,10 +275,13 @@ const indexes = { nn: 0, sv: 1, da: 2, fi: 3, is: 4, en: 5 } as const;
 export const translatedSummaryIds = Object.keys(summaries);
 const internationalSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, string>>>> = draftInternationalSummaries;
 export const internationalSummaryIds = Object.keys(internationalSummaries);
+const nordicSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, { readonly summary: string }>>>> = nordicArticleWave1;
+export const nordicSummaryIds = Object.keys(nordicSummaries);
 export function localizedSummary<L extends SummaryLocale>(id: string, original: string, locale: L): { text: string; lang: L | "nb" } {
   if (locale === "nb") return { text: original, lang: "nb" };
   const translated = Object.hasOwn(indexes, locale) && Object.hasOwn(summaries, id) ? summaries[id]?.[indexes[locale as keyof typeof indexes]] : undefined;
   const international = Object.hasOwn(internationalSummaries, id) ? internationalSummaries[id]?.[locale] : undefined;
-  const text = translated ?? international;
+  const nordic = Object.hasOwn(nordicSummaries, id) ? nordicSummaries[id]?.[locale]?.summary : undefined;
+  const text = translated ?? international ?? nordic;
   return text ? { text, lang: locale } : { text: original, lang: "nb" };
 }
