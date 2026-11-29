@@ -223,7 +223,7 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
           <div className="cuisineExploreRestaurantScenes">
             {visuals.exterior ? <figure>
               <img src={withPublicBasePath(visuals.exterior)} alt={photo ? restaurantPhotoText(locale, "exteriorAlt", { name: restaurant.name }) : visualText(locale, "exteriorAlt", { name: restaurant.name })} width={1536} height={1024} loading="lazy" decoding="async" />
-              <figcaption>{photo ? restaurantPhotoText(locale, "exteriorYear", { year: photo.photoDate.slice(0, 4) }) : visualText(locale, "exterior")}</figcaption>
+              <figcaption>{photo ? <>{restaurantPhotoText(locale, "exteriorYear", { year: photo.photoDate.slice(0, 4) })}{"photoTreatment" in photo && photo.photoTreatment === "filter" ? ` · ${restaurantPhotoText(locale, "filtered")}` : null}</> : visualText(locale, "exterior")}</figcaption>
             </figure> : null}
             {visuals.interior ? (
             <figure>
