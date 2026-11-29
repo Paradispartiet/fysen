@@ -15,7 +15,7 @@ export function MapRestaurantArtwork({ restaurant }: { restaurant: { name: strin
   const logo = visuals?.logo;
   const exteriorOriginal = visuals && "exteriorOriginal" in visuals ? visuals.exteriorOriginal : null;
   const scenes = [
-    { path: visuals?.exterior, label: "Fasade", original: exteriorOriginal, credit: photo, source: visuals?.sourceUrl },
+    { path: visuals?.exterior, label: visuals && "exteriorLabel" in visuals ? visuals.exteriorLabel : "Fasade", original: exteriorOriginal, credit: photo, source: visuals?.sourceUrl },
     { path: visuals?.interior, label: "Interiør", original: null, credit: interiorPhoto, source: interiorSource },
   ].filter(scene => scene.path && !failed.includes(scene.path));
 
