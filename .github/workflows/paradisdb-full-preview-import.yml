@@ -31,7 +31,7 @@ jobs:
         run: |
           python3 tools/paradisdb/paradisdb.py init "$RUNNER_TEMP/fysen.sqlite"
           python3 tools/paradisdb/paradisdb.py import-fysen "$RUNNER_TEMP/fysen.sqlite" verified-index/manifest.json verified-index/index.json.gz
-          python3 tools/paradisdb/worker/export_d1.py "$RUNNER_TEMP/fysen.sqlite" "$RUNNER_TEMP/fysen.sql"
+          python3 tools/paradisdb/worker/export_d1.py "$RUNNER_TEMP/fysen.sqlite" "$RUNNER_TEMP/fysen.sql" > "$RUNNER_TEMP/fysen-export.json"
       - name: Install pinned Wrangler
         run: npm install --prefix "$RUNNER_TEMP/fysen-cli" wrangler@4.161.0
       - name: Check target and import
@@ -73,4 +73,16 @@ jobs:
           wrangler="$RUNNER_TEMP/fysen-cli/node_modules/.bin/wrangler"
           config="$RUNNER_TEMP/fysen-wrangler.json"
           "$wrangler" d1 execute DB --remote --config "$config" --file "$RUNNER_TEMP/fysen.sql" --yes
-          "$wrangler" d1 execute DB --remote --config "$config" --command "SELECT key, value FROM public_archive_meta WHERE key IN ('public_ready', 'publicRowsSha256')" --json
+          "$wrangler" d1 execute DB --remote --config "$config" --command "SELECT (SELECT COUNT(*) FROM fysen_public_items) AS items, (SELECT value FROM public_archive_meta WHERE key='public_ready') AS ready, (SELECT value FROM public_archive_meta WHERE key='publicRowsSha256') AS digest" --json > "$RUNNER_TEMP/fysen-d1-check.json"
+          python3 - <<'PY'
+          import json, os, pathlib
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          expected = json.loads((tmp / "fysen-export.json").read_text())
+          response = json.loads((tmp / "fysen-d1-check.json").read_text())
+          row = response[0]["results"][0]
+          if (not response[0]["success"] or row["items"] != expected["menuItems"]
+                  or row["ready"] != "true"
+                  or json.loads(row["digest"]) != expected["publicRowsSha256"]):
+              raise SystemExit("D1 import verification failed")
+          print(f'Verified {row["items"]} public menu entries in D1')
+          PY
