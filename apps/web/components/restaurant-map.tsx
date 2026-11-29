@@ -16,8 +16,9 @@ import { MapRestaurantArtwork } from "./map-restaurant-artwork";
 import { MapRestaurantMenu } from "./map-restaurant-menu";
 import { ahaMinMatPilotEnabled } from "../lib/aha-min-mat-pilot";
 import { SaveMinMatButton } from "./save-min-mat-button";
+import { ShareRestaurantList, ImportRestaurantList } from "./share-restaurant-list";
 import { MapRestaurantLists } from "./map-restaurant-lists";
-import { restaurantListsKey, parseRestaurantLists, removeRestaurantList, type RestaurantList } from "../lib/map-restaurant-lists.mjs";
+import { restaurantListsKey, parseRestaurantLists, removeRestaurantList, importSharedRestaurantList, type RestaurantList } from "../lib/map-restaurant-lists.mjs";
 import { restaurantFavoritesKey, parseRestaurantFavorites, toggleRestaurantFavorite } from "../lib/map-favorites.mjs";
 
 export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode = "map", standalone = false }: { rows: readonly CoordinateRow[]; dishQuery?: string; evidence?: MapEvidenceBySlug; initialMode?: "map" | "list"; standalone?: boolean }) {
@@ -301,6 +302,14 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           </ul>}
         </article>}
       </div>
+      {standalone && <ImportRestaurantList onImport={incoming => {
+        const known = new Set(all.features.map(feature => feature.id));
+        const accepted = {...incoming, slugs: incoming.slugs.filter(slug => known.has(slug))};
+        const result = importSharedRestaurantList(personalLists, accepted);
+        if (!result) return false;
+        saveLists(result.lists); setSelectedList(result.name); setSelected(null); setExploreOpen(true); setLimit(30);
+        return true;
+      }} />}
       <aside id="fysen-map-explore" className={styles.explore} hidden={!exploreOpen && mode !== "list"} aria-label="Utforsk spisesteder">
         <div className={styles.exploreHeading}><h2>Utforsk</h2>{mode === "map" && <button className={styles.more} type="button" onClick={() => setExploreOpen(false)}>Lukk</button>}</div>
         {mode === "map" && <section aria-label="Utforsk områder i Oslo">
@@ -325,6 +334,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
             {personalLists.map(list => <option key={list.name} value={list.name}>{list.name}</option>)}
           </select></label>
           {selectedList && <button className={styles.more} type="button" onClick={() => {if(window.confirm("Slette listen «" + selectedList + "»?")) saveLists(removeRestaurantList(personalLists, selectedList));}}>Slett liste</button>}
+          {selectedList && personalLists.find(list=>list.name===selectedList) && <ShareRestaurantList key={selectedList} list={personalLists.find(list=>list.name===selectedList)!} />}
           <small>Lagres på denne enheten, ikke i AHA.</small>
         </div>}
         {listsNotice && <p role="status">{listsNotice}</p>}
