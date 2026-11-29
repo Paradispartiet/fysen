@@ -179,7 +179,8 @@
           }
         }
       ],
-      "identitySource": "https://lett.family/no/om"
+      "identitySource": "https://lett.family/no/om",
+      "logoNote": "Official HTML did not expose explicit logo asset URLs; inspect inline graphics or brand kit separately."
     },
     {
       "id": "digg",
@@ -263,7 +264,8 @@
         }
       ],
       "officialTorggata": "https://digg.no/torggata",
-      "identitySource": "https://digg.no/"
+      "identitySource": "https://digg.no/",
+      "logoCandidate": "https://images.squarespace-cdn.com/content/v1/5e9d8dc90d780c124198c4a8/4f66f6ea-5abf-40b4-b9a5-b1c7f5385bcb/DIGG+LOGO+GOOGLE.png"
     },
     {
       "id": "pizzabakeren",
@@ -291,7 +293,11 @@
           "address": "Østmarkveien 27, 0687 Oslo"
         }
       ],
-      "contactSource": "https://www.pizzabakeren.no/kontakt"
+      "contactSource": "https://www.pizzabakeren.no/kontakt",
+      "logoCandidates": [
+        "https://static.pizzabakeren.com/resources/img/logo.png",
+        "https://static.pizzabakeren.com/resources/img/logo_bubble.png"
+      ]
     }
   ]
 }
