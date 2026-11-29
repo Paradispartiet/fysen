@@ -6,7 +6,7 @@ import { dishDisplayName } from "../lib/dish-display-names.ts";
 import { internationalSummaryLocales } from "../lib/international-summary-drafts.ts";
 import { previewLocales } from "../lib/locale-messages.ts";
 import { knowledgeMessages, knowledgeText } from "../lib/knowledge-messages.ts";
-import { localizedSummary, translatedSummaryIds, internationalSummaryIds } from "../lib/dish-summary-translations.ts";
+import { localizedSummary, translatedSummaryIds, internationalSummaryIds, nordicSummaryIds } from "../lib/dish-summary-translations.ts";
 
 test("food encyclopedia copy preserves all interpolation placeholders", () => {
   const tokens = (text) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
@@ -20,7 +20,7 @@ test("food encyclopedia copy preserves all interpolation placeholders", () => {
   assert.equal(knowledgeText("sv", "find", { name: "Dal makhani" }), "Hitta Dal makhani");
 });
 
-test("international summaries cover all 200 dishes; Nordic fallback is preserved", () => {
+test("international summaries cover all 200 dishes; Nordic expansion preserves missing fallback", () => {
   const addedIds = new Set(additionalDishes.map((dish) => dish.dishId));
   const originalIds = foodKnowledgeDishIds.filter((id) => !addedIds.has(id));
   assert.equal(translatedSummaryIds.length, 33);
@@ -33,7 +33,13 @@ test("international summaries cover all 200 dishes; Nordic fallback is preserved
   }
   for (const dish of additionalDishes) {
     for (const locale of previewLocales.filter((locale) => !internationalSummaryLocales.includes(locale))) {
-      assert.deepEqual(localizedSummary(dish.dishId, dish.summary, locale), { text: dish.summary, lang: "nb" });
+      const result = localizedSummary(dish.dishId, dish.summary, locale);
+      if (locale !== "nb" && nordicSummaryIds.includes(dish.dishId)) {
+        assert.equal(result.lang, locale);
+        assert.ok(result.text.trim());
+      } else {
+        assert.deepEqual(result, { text: dish.summary, lang: "nb" });
+      }
     }
   }
   for (const id of originalIds) {
