@@ -1198,6 +1198,29 @@
       "generatedFoodPixels": true,
       "generationTaskId": "ad474076-e925-4245-b34c-abc9857083c7",
       "upscaled": false
+    },
+    {
+      "id": "manakish",
+      "label": "Manakish med za’atar",
+      "query": "manakish",
+      "index": 50,
+      "atlas": "manakish-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "manakish",
+      "variantCaution": "Libanesisk flatbrød med za’atar og sesam. Redaksjonell KI-illustrasjon. Ikke restaurantfoto.",
+      "largeSource": "manakish-master-2048.avif",
+      "largeSourceOriginalPath": "assets/fysen-dish-originals/manakish.png",
+      "largeSourceNativeWidth": 2048,
+      "largeSourceNativeHeight": 2048,
+      "largeSourceMethod": "high-resolution-redraw",
+      "largeViewEnabled": true,
+      "largeSourceSha256": "2d7049977663ca1ca346772f5f2e6ea408ab3ef143b540bbb0ae8b4413bcbfba",
+      "largeSourceOriginalSha256": "15ad4d27f2c7a36727d9724c62ad2012d4d8c29d676e35505268081502219e02",
+      "largeSourceReview": "docs/fysen-image-reviews/manakish.md",
+      "generatedFoodPixels": true,
+      "generationTaskId": "1b9bf3a6-a64f-452e-8824-7424924f1f11",
+      "upscaled": false
     }
   ]
 }
