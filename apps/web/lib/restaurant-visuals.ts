@@ -166,6 +166,36 @@ const starbucksBranches: ReadonlyArray<readonly [string, string]> = [
   ]
 ];
 
+const maxBurgers = {
+  logo: "/restaurants/max/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Max_(Restaurant)_logo.svg",
+} as const;
+const maxBurgersBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "max egertorget",
+    "karl johans gate 18c"
+  ],
+  [
+    "max grønland",
+    "tøyengata 2"
+  ]
+];
+
+const tgiFridays = {
+  logo: "/restaurants/tgi-fridays/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Tgi_fridays_logo13.svg",
+} as const;
+const tgiFridaysBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "tgi fridays oslo city",
+    "biskop gunnerus gate 3"
+  ]
+];
+
 const byporten = {
   logo: "/restaurants/egon-byporten/logo.svg",
   exterior: null,
@@ -513,6 +543,8 @@ function normalized(value: string): string {
 /** Match the branch and street address, independent of archive/live IDs. */
 export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const address = normalized(restaurant.address);
+  if (maxBurgersBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return maxBurgers;
+  if (tgiFridaysBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return tgiFridays;
   if (starbucksBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return starbucks;
   if (mcdonaldsBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return mcdonalds;
   if (burgerKingBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return burgerKing;

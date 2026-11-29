@@ -2,6 +2,30 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { restaurantVisuals } from '../lib/restaurant-visuals.ts';
 
+test("max logo matches only exact catalog identities", () => {
+ for (const [name,address] of [["MAX Egertorget","Karl Johans gate 18C"],["MAX Grønland","Tøyengata 2"]]) {
+  const visual=restaurantVisuals({name,address:address+", Oslo"});
+  assert.equal(visual?.logo,"/restaurants/max/logo.svg");
+  assert.equal(visual.exterior,null);
+  assert.equal(visual.interior,null);
+  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+ }
+});
+
+
+test("tgi-fridays logo matches only exact catalog identities", () => {
+ for (const [name,address] of [["TGI Fridays Oslo City","Biskop Gunnerus' gate 3"]]) {
+  const visual=restaurantVisuals({name,address:address+", Oslo"});
+  assert.equal(visual?.logo,"/restaurants/tgi-fridays/logo.svg");
+  assert.equal(visual.exterior,null);
+  assert.equal(visual.interior,null);
+  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+ }
+});
+
+
 test("Starbucks wordmark matches only three catalog identities", () => {
  for (const [name,address] of [["Starbucks Aker Brygge","Stranden 7"],["Starbucks Bogstadveien","Bogstadveien 60A"],["Starbucks Grønland","Grønlandsleiret 1"]]) {
   const visual=restaurantVisuals({name,address:address+", Oslo"});
