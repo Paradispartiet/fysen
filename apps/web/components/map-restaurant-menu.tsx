@@ -20,6 +20,7 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [query, setQuery] = useState("");
+  const [view, setView] = useState<"all" | "photos">("all");
   const [attempt, setAttempt] = useState(0);
   // Pages uses the build-time verified public index rather than a missing server route.
   const staticPreview = withPublicBasePath("/") !== "/";
@@ -43,14 +44,21 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
     }).catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [open, slug, staticPreview, attempt]);
-  const filtered = items?.filter(item => item.name.toLocaleLowerCase("nb-NO").includes(query.trim().toLocaleLowerCase("nb-NO")));
+  const matches = items?.filter(item => item.name.toLocaleLowerCase("nb-NO").includes(query.trim().toLocaleLowerCase("nb-NO")));
+  const photoCount = matches?.filter(item => Boolean(findDishImage(null, item.name))).length ?? 0;
+  const filtered = view === "photos" ? matches?.filter(item => Boolean(findDishImage(null, item.name))) : matches;
   return <section className={styles.fullMenu} aria-label="Registrerte retter">
     <button className={styles.more} type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? "Skjul registrert meny" : "Vis registrert meny"}</button>
     {open && <>
       {failed ? <p role="status">Kunne ikke hente menyen. Bruk menykilden eller <button type="button" onClick={() => { setFailed(false); setItems(null); setAttempt(n => n + 1); }}>prøv igjen</button>.</p> : items === null ? <p role="status">Henter meny…</p> : items.length === 0 ? <p>Ingen registrerte retter for dette spisestedet. Se menykilden hvis tilgjengelig.</p> : <>
         <p>{items.length} registrerte retter. Kontroller aktuell meny hos restauranten.</p>
         <label className={styles.search}>Finn i menyen<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Søk etter rett" /></label>
-        <ul className={visualStyles.menu}>{filtered?.map((item, index) => {
+        <div className={visualStyles.viewControls} role="group" aria-label="Menyvisning">
+          <button type="button" aria-pressed={view === "all"} onClick={() => setView("all")}>Alle retter</button>
+          <button type="button" aria-pressed={view === "photos"} onClick={() => setView("photos")}>Med bilder</button>
+        </div>
+        {view === "photos" && <p className={visualStyles.visualNote}>{photoCount} retter med eksempelbilder i søket. Bildene viser rettstypen, ikke restaurantens egen servering.</p>}
+        <ul className={visualStyles.menu} data-view={view}>{filtered?.map((item, index) => {
           const image = findDishImage(null, item.name);
           return <li key={item.sourceUrl + item.name + index} className={visualStyles.item}>
             {image && <div className={visualStyles.visual}>
@@ -61,7 +69,7 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
             <small><time dateTime={item.date}>{item.date.slice(0, 10)}</time> · <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">Menykilde ↗</a></small>
           </li>;
         })}</ul>
-        {filtered?.length === 0 && <p>Ingen retter passer søket.</p>}
+        {filtered?.length === 0 && <p>{view === "photos" ? "Ingen registrerte retter med eksempelbilder i dette søket." : "Ingen retter passer søket."} {view === "photos" && <button type="button" onClick={() => setView("all")}>Vis alle retter</button>}</p>}
       </>}
     </>}
   </section>;
