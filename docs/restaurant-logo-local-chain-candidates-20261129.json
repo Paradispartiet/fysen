@@ -114,18 +114,6 @@
           "address": "Pilestredet 65A, 0350 OSLO"
         },
         {
-          "name": "Digg Burger by J.D - Grensen",
-          "address": "Grønland 18, 0188 Oslo"
-        },
-        {
-          "name": "Digg Burger by J.D Bislett",
-          "address": "Pilestredet 39, 0166 Oslo"
-        },
-        {
-          "name": "Digg Burger by J.D Grønland",
-          "address": "Grønland 18, 0188 Oslo"
-        },
-        {
           "name": "DIGG Grünerløkka",
           "address": "Thorvald Meyers gate 40A, 0555 Oslo"
         },
@@ -143,7 +131,8 @@
         },
         {
           "name": "Digg Pizza Torggata",
-          "address": "Torggata 18, 0181 Oslo"
+          "address": "Torggata 18, 0181 Oslo",
+          "review": "Potential duplicate at same address; confirm canonical listing before counting physical branches."
         },
         {
           "name": "DIGG Storo",
@@ -151,7 +140,25 @@
         },
         {
           "name": "DIGG Torggata",
-          "address": "Torggata 18, 0181 Oslo"
+          "address": "Torggata 18, 0181 Oslo",
+          "review": "Potential duplicate at same address; confirm canonical listing before counting physical branches."
+        }
+      ],
+      "excluded": [
+        {
+          "name": "Digg Burger by J.D - Grensen",
+          "address": "Grønland 18, 0188 Oslo",
+          "reason": "Distinct burger business, not DIGG Pizza"
+        },
+        {
+          "name": "Digg Burger by J.D Bislett",
+          "address": "Pilestredet 39, 0166 Oslo",
+          "reason": "Distinct burger business, not DIGG Pizza"
+        },
+        {
+          "name": "Digg Burger by J.D Grønland",
+          "address": "Grønland 18, 0188 Oslo",
+          "reason": "Distinct burger business, not DIGG Pizza"
         }
       ]
     },
