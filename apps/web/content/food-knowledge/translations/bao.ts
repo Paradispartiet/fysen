@@ -1,5 +1,4 @@
 import type { FoodKnowledgeArticle } from "../types.ts";
-import type { PreviewLocale } from "../../../lib/locale-messages.ts";
 type ArticleBody = Omit<FoodKnowledgeArticle, "dishId" | "summary" | "relatedDishIds" | "sources">;
 export const baoTranslations = {
   "nn": {
@@ -302,4 +301,4 @@ export const baoTranslations = {
       "Repeatedly opening the lid while steaming and losing even heat."
     ]
   }
-} as const satisfies Record<Exclude<PreviewLocale, "nb">, ArticleBody>;
+} as const satisfies Record<"nn" | "sv" | "da" | "fi" | "is" | "en", ArticleBody>;

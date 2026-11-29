@@ -11,7 +11,9 @@ test("map and list reuse archive prices without inventing unknown values", () =>
   const map = readFileSync(new URL("../app/search/page.tsx", import.meta.url), "utf8");
   const list = readFileSync(new URL("../components/verified-menu-archive-view.tsx", import.meta.url), "utf8");
   assert.match(map, /archivedMenuPriceLabel\(result\.priceMinor, result\.priceMaxMinor, result\.priceKind, result\.currency\)/);
-  assert.match(list, /archivedMenuPriceLabel as priceLabel/);
+  const localized = readFileSync(new URL("../components/localized-archive-result.tsx", import.meta.url), "utf8");
+  assert.match(list, /<ArchivePrice priceMinor=\{result\.priceMinor\} priceMaxMinor=\{result\.priceMaxMinor\} kind=\{result\.priceKind\} currency=\{result\.currency\}/);
+  assert.match(localized, /archivedMenuPriceLabel\(priceMinor, priceMaxMinor, kind, currency\)/);
 });
 
 test("map restaurant cards use shared identity checks and show credits", () => {

@@ -46,7 +46,8 @@ async function compileLocalModule(relativeSourcePath) {
     fileName: normalizedSourcePath,
   }).outputText;
 
-  const importSpecifiers = [...source.matchAll(/(?:from\s+|import\s*)["'](\.\.?\/[^"']+)["']/gu)].map((match) => match[1]);
+  // Type-only imports disappear during transpilation; following them creates false dependency cycles.
+  const importSpecifiers = [...javascript.matchAll(/(?:from\s+|import\s*)["'](\.\.?\/[^"']+)["']/gu)].map((match) => match[1]);
   const sourceOutputPath = outputPath(normalizedSourcePath);
 
   for (const specifier of new Set(importSpecifiers)) {
