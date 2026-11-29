@@ -2,6 +2,18 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { restaurantVisuals } from '../lib/restaurant-visuals.ts';
 
+test("McDonalds logo matches only nine catalog identities", () => {
+ for (const [name,address] of [["McDonald's Alna Senter","Strømsveien 245"],["McDonald's Bryn Senter","Østensjøveien 79"],["McDonald's CC Vest","Lilleakerveien 16"],["McDonald's Furuset","Tevlingveien 17"],["McDonald's Grorud","Grorudveien 73"],["McDonald's Klingenberggaten","Klingenberggata 4"],["McDonald's Majorstuen","Valkyriegata 13A"],["McDonald's Storgata","Storgata 15"],["McDonald's Thv. Meyersgate","Thorvald Meyers gate 35-41"]]) {
+  const visual=restaurantVisuals({name,address:address+", Oslo"});
+  assert.equal(visual?.logo,"/restaurants/mcdonalds/logo.svg");
+  assert.equal(visual.exterior,null);
+  assert.equal(visual.interior,null);
+  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+ }
+});
+
+
 test("Burger King logo matches only ten catalog identities", () => {
  for (const [name,address] of [["Burger King Hegdehaugsveien","Hegdehaugsveien 32"],["Burger King Klingenberg","Klingenberggata 5"],["Burger King Majorstuen","Valkyriegata 11A"],["Burger King Manglerud","Plogveien 6"],["Burger King Mortensrud","Lofsrudveien 6"],["Burger King Sæter","Ekebergveien 235"],["Burger King Storgata","Storgata 14-18"],["Burger King Stovner Senter","Stovner Senter 3"],["Burger King Torggata","Torggata 24"],["Burger King Ullevål","Sognsveien 75A"]]) {
   const visual=restaurantVisuals({name,address:address+", Oslo"});
