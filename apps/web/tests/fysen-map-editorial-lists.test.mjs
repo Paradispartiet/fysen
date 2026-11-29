@@ -22,3 +22,20 @@ test("editorial filter only narrows existing eligible features",()=>{
  assert.deepEqual(filterEditorialRestaurants([a,b,c],""),[a,b,c]);
  assert.deepEqual(filterEditorialRestaurants([a,b],"unknown"),[]);
 });
+
+test("visual guides use existing eligible catalog imagery and do not hide places without photos",()=>{
+ const guide=readFileSync(new URL("../components/editorial-restaurant-guides.tsx",import.meta.url),"utf8");
+ const view=readFileSync(new URL("../components/restaurant-map.tsx",import.meta.url),"utf8");
+ const css=readFileSync(new URL("../components/restaurant-map.module.css",import.meta.url),"utf8");
+ assert.match(guide,/useState\(false\)/);
+ assert.match(guide,/filterEditorialRestaurants\(features,list\.id\)/);
+ assert.match(guide,/restaurantExplorePhoto\(feature\.properties\)/);
+ assert.match(guide,/restaurantVisuals\(feature\.properties\)/);
+ assert.match(guide,/disabled=\{!eligible\.length\}/);
+ assert.match(view,/EditorialRestaurantGuides features=\{baseFiltered\.features\}/);
+ assert.match(view,/\(photosOnly \|\| editorialList\) && <ExploreRestaurantPhoto/);
+ assert.match(view,/photosOnly \? panelFeatures\.filter/);
+ assert.match(view,/<ImportRestaurantList/);
+ assert.match(view,/onClick=\{discover\}/);
+ assert.match(css,/\.guideLogo[^}]*object-fit:contain/);
+});
