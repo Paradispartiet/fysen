@@ -9,49 +9,89 @@
       "restaurants": [
         {
           "name": "Bislett Kebab House Bislett",
-          "address": "Hegdehaugsveien 2, 0167 Oslo"
+          "address": "Hegdehaugsveien 2, 0167 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
         },
         {
           "name": "Bislett Kebab House Carl Berner",
-          "address": "Trondheimsveien 139A, 0570 OSLO"
+          "address": "Trondheimsveien 139A, 0570 OSLO",
+          "identityReview": {
+            "status": "street-number suffix discrepancy",
+            "officialStreet": "Trondheimsveien 139"
+          }
         },
         {
           "name": "Bislett Kebab House Grünerløkka",
-          "address": "Thorvald Meyers gate 83A, 0552 Oslo"
+          "address": "Thorvald Meyers gate 83A, 0552 Oslo",
+          "identityReview": {
+            "status": "street-number suffix discrepancy",
+            "officialStreet": "Thorvald Meyers gate 83"
+          }
         },
         {
           "name": "Bislett Kebab House Kalbakken",
-          "address": "Trondheimsveien 391, 0953 Oslo"
+          "address": "Trondheimsveien 391, 0953 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
         },
         {
           "name": "Bislett Kebab House Linderud",
-          "address": "Trondheimsveien 320, 0593 Oslo"
+          "address": "Trondheimsveien 320, 0593 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
         },
         {
           "name": "Bislett Kebab House Majorstuen",
-          "address": "Bogstadveien 62B, 0366 Oslo"
+          "address": "Bogstadveien 62B, 0366 Oslo",
+          "identityReview": {
+            "status": "street-number suffix discrepancy",
+            "officialStreet": "Bogstadveien 62"
+          }
         },
         {
           "name": "Bislett Kebab House Manglerud",
-          "address": "Plogveien 6, 0679 Oslo"
+          "address": "Plogveien 6, 0679 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
         },
         {
           "name": "Bislett Kebab House Pilestredet",
-          "address": "Pilestredet 55A, 0350 OSLO"
+          "address": "Pilestredet 55A, 0350 OSLO",
+          "identityReview": {
+            "status": "street-number suffix discrepancy",
+            "officialStreet": "Pilestredet 55"
+          }
         },
         {
           "name": "Bislett Kebab House Prinsdal",
-          "address": "Nedre Prinsdals vei 77, 1263 Oslo"
+          "address": "Nedre Prinsdals vei 77, 1263 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
         },
         {
           "name": "Bislett Kebab House Sandaker",
-          "address": "Sandakerveien 72C, 0484 Oslo"
+          "address": "Sandakerveien 72C, 0484 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
         },
         {
           "name": "Bislett Kebab House Tveita",
-          "address": "Tvetenveien 150, 0671 Oslo"
+          "address": "Tvetenveien 150, 0671 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
         }
-      ]
+      ],
+      "identitySource": "https://www.bislettkebabhouse.no/our-stores",
+      "logoCandidate": "https://static.wixstatic.com/media/6b3973_b04a684840ae4c1bb0bd8d70d5406253~mv2.png",
+      "logoNote": "Official branch page links white BKH logo; original asset retrieval and background contrast review pending. Site reserves rights; permission not confirmed."
     },
     {
       "id": "lett",
@@ -60,49 +100,86 @@
       "restaurants": [
         {
           "name": "LETT Aker Brygge",
-          "address": "Grundingen 1, 0250 Oslo"
+          "address": "Grundingen 1, 0250 Oslo",
+          "identityReview": {
+            "status": "address discrepancy; hold for verification",
+            "officialStreet": "Grundingen 3"
+          }
         },
         {
           "name": "LETT Bislett",
-          "address": "Thereses gate 52A, 0168 Oslo"
+          "address": "Thereses gate 52A, 0168 Oslo",
+          "identityReview": {
+            "status": "official branch and street corroborated"
+          }
         },
         {
           "name": "LETT Bogstadveien",
-          "address": "Bogstadveien 39D, 0365 OSLO"
+          "address": "Bogstadveien 39D, 0365 OSLO",
+          "identityReview": {
+            "status": "address discrepancy; hold for verification",
+            "officialStreet": "Bogstadveien 39"
+          }
         },
         {
           "name": "LETT Frogner",
-          "address": "Frognerveien 8, 0257 Oslo"
+          "address": "Frognerveien 8, 0257 Oslo",
+          "identityReview": {
+            "status": "official branch and street corroborated"
+          }
         },
         {
           "name": "LETT Grensen",
-          "address": "Akersgata 45, 0158 Oslo"
+          "address": "Akersgata 45, 0158 Oslo",
+          "identityReview": {
+            "status": "official branch and street corroborated"
+          }
         },
         {
           "name": "LETT Hegdehaugsveien",
-          "address": "Hegdehaugsveien 32, 0352 Oslo"
+          "address": "Hegdehaugsveien 32, 0352 Oslo",
+          "identityReview": {
+            "status": "official branch and street corroborated"
+          }
         },
         {
           "name": "LETT Sjølyst",
-          "address": "Karenslyst allé 9, 0278 Oslo"
+          "address": "Karenslyst allé 9, 0278 Oslo",
+          "identityReview": {
+            "status": "official branch and street corroborated"
+          }
         },
         {
           "name": "LETT Steen & Strøm",
-          "address": "Nedre Slottsgate 8, 0157 Oslo"
+          "address": "Nedre Slottsgate 8, 0157 Oslo",
+          "identityReview": {
+            "status": "official branch and street corroborated"
+          }
         },
         {
           "name": "LETT Storo",
-          "address": "Vitaminveien 7-9, 0485 Oslo"
+          "address": "Vitaminveien 7-9, 0485 Oslo",
+          "identityReview": {
+            "status": "address discrepancy; hold for verification",
+            "officialStreet": "Vitaminveien 11"
+          }
         },
         {
           "name": "LETT Valkyrien",
-          "address": "Valkyriegata 3, 0366 Oslo"
+          "address": "Valkyriegata 3, 0366 Oslo",
+          "identityReview": {
+            "status": "official branch and street corroborated"
+          }
         },
         {
           "name": "LETT Wessels Plass",
-          "address": "Akersgata 18, 0158 Oslo"
+          "address": "Akersgata 18, 0158 Oslo",
+          "identityReview": {
+            "status": "official branch and street corroborated"
+          }
         }
-      ]
+      ],
+      "identitySource": "https://lett.family/no/om"
     },
     {
       "id": "digg",
@@ -111,37 +188,61 @@
       "restaurants": [
         {
           "name": "DIGG Bislett",
-          "address": "Pilestredet 65A, 0350 OSLO"
+          "address": "Pilestredet 65A, 0350 OSLO",
+          "identityReview": {
+            "status": "official branch listed; verify exact address"
+          }
         },
         {
           "name": "DIGG Grünerløkka",
-          "address": "Thorvald Meyers gate 40A, 0555 Oslo"
+          "address": "Thorvald Meyers gate 40A, 0555 Oslo",
+          "identityReview": {
+            "status": "official branch listed; verify exact address"
+          }
         },
         {
           "name": "DIGG Majorstuen",
-          "address": "Bogstadveien 62A, 0366 OSLO"
+          "address": "Bogstadveien 62A, 0366 OSLO",
+          "identityReview": {
+            "status": "official branch listed; verify exact address"
+          }
         },
         {
           "name": "Digg Pizza Grønland",
-          "address": "Grønlandsleiret 1, 0190 Oslo"
+          "address": "Grønlandsleiret 1, 0190 Oslo",
+          "identityReview": {
+            "status": "not on official navigation; separate corroboration required"
+          }
         },
         {
           "name": "DIGG Pizza Manglerud",
-          "address": "Plogveien 6, 0679 Oslo"
+          "address": "Plogveien 6, 0679 Oslo",
+          "identityReview": {
+            "status": "not on official navigation; separate corroboration required"
+          }
         },
         {
           "name": "Digg Pizza Torggata",
           "address": "Torggata 18, 0181 Oslo",
-          "review": "Potential duplicate at same address; confirm canonical listing before counting physical branches."
+          "review": "Potential duplicate at same address; confirm canonical listing before counting physical branches.",
+          "identityReview": {
+            "status": "official branch; duplicate candidate at Torggata 18"
+          }
         },
         {
           "name": "DIGG Storo",
-          "address": "Vitaminveien 7-9, 0485 Oslo"
+          "address": "Vitaminveien 7-9, 0485 Oslo",
+          "identityReview": {
+            "status": "official branch listed; verify exact address"
+          }
         },
         {
           "name": "DIGG Torggata",
           "address": "Torggata 18, 0181 Oslo",
-          "review": "Potential duplicate at same address; confirm canonical listing before counting physical branches."
+          "review": "Potential duplicate at same address; confirm canonical listing before counting physical branches.",
+          "identityReview": {
+            "status": "official branch; duplicate candidate at Torggata 18"
+          }
         }
       ],
       "excluded": [
@@ -161,7 +262,8 @@
           "reason": "Distinct burger business, not DIGG Pizza"
         }
       ],
-      "officialTorggata": "https://digg.no/torggata"
+      "officialTorggata": "https://digg.no/torggata",
+      "identitySource": "https://digg.no/"
     },
     {
       "id": "pizzabakeren",
