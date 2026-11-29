@@ -470,3 +470,18 @@ test('Schrøder filtered facade retains original and historical metadata', () =>
  assert.equal(p.photoCredit,'Helge Høifødt');
  assert.equal(restaurantVisuals({name:'Restaurant Schrøder',address:'Waldemar Thranes gate 80'}),null);
 });
+
+test('Peppes filtered facades preserve branch originals and photo years', () => {
+ for(const [name,address,id,date] of [
+ ['Peppes Pizza - Ensjø','Rolf Hofmos gate 34','peppes-ensjo','2017-10-08'],
+ ['Peppes Pizza Stortingsgata','Stortingsgata 4','peppes-stortingsgata','2017-01-08']
+ ]) {
+ const p=restaurantVisuals({name,address});
+ assert.equal(p.exterior,`/restaurants/${id}/exterior-filter-v1.webp`);
+ assert.equal(p.exteriorOriginal,`/restaurants/${id}/exterior.jpg`);
+ assert.equal(p.photoTreatment,'filter');
+ assert.equal(p.photoDate,date);
+ assert.equal(p.photoCredit,'Kjetil Ree');
+ assert.equal(restaurantVisuals({name,address:address+'0'}),null);
+ }
+});
