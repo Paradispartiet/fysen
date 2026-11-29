@@ -485,3 +485,13 @@ test('Peppes filtered facades preserve branch originals and photo years', () => 
  assert.equal(restaurantVisuals({name,address:address+'0'}),null);
  }
 });
+
+test('Lorry filtered exterior preserves original, year and source rights', () => {
+ const p=restaurantVisuals({name:'Lorry Restaurant',address:'Parkveien 12'});
+ assert.equal(p.exterior,'/restaurants/lorry/exterior-filter-v1.webp');
+ assert.equal(p.exteriorOriginal,'/restaurants/lorry/exterior.jpg');
+ assert.equal(p.photoTreatment,'filter');
+ assert.equal(p.photoDate,'2020-04-22');
+ assert.equal(p.interior,null);
+ assert.equal(p.photoCredit,'Helge Høifødt');
+});

@@ -24,5 +24,12 @@
       "reason": "Added lighting/decor and altered furnishing details differ from the source photograph.",
       "assetPreserved": true
     }
+  },
+  "exteriorTreatment": {
+    "status": "selected-for-display",
+    "file": "exterior-filter-v1.webp",
+    "original": "exterior.jpg",
+    "method": "Deterministic color and edge filter, lossless WebP. No cropping, resampling or geometric changes.",
+    "processedAt": "2026-11-29"
   }
 }
