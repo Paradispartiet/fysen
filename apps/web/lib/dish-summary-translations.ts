@@ -1,3 +1,5 @@
+import { nordicArticleWave2 } from "../content/food-knowledge/translations/nordic-wave-2.ts";
+import { nordicArticleWave3 } from "../content/food-knowledge/translations/nordic-wave-3.ts";
 import { nordicArticleWave1 } from "../content/food-knowledge/translations/nordic-wave-1.ts";
 import type { PreviewLocale } from "./locale-messages.ts";
 import { draftInternationalSummaries, type InternationalSummaryLocale } from "./international-summary-drafts.ts";
@@ -275,7 +277,7 @@ const indexes = { nn: 0, sv: 1, da: 2, fi: 3, is: 4, en: 5 } as const;
 export const translatedSummaryIds = Object.keys(summaries);
 const internationalSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, string>>>> = draftInternationalSummaries;
 export const internationalSummaryIds = Object.keys(internationalSummaries);
-const nordicSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, { readonly summary: string }>>>> = nordicArticleWave1;
+const nordicSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, { readonly summary: string }>>>> = { ...nordicArticleWave1, ...nordicArticleWave2, ...nordicArticleWave3 };
 export const nordicSummaryIds = Object.keys(nordicSummaries);
 export function localizedSummary<L extends SummaryLocale>(id: string, original: string, locale: L): { text: string; lang: L | "nb" } {
   if (locale === "nb") return { text: original, lang: "nb" };
