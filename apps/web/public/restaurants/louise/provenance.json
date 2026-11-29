@@ -6,5 +6,12 @@
   "processing": "Wikimedia 1280px thumbnail, no crop",
   "interior": "pending",
   "logo": "pending",
-  "note": "Historical facade; year displayed."
+  "note": "Historical facade; year displayed.",
+  "exteriorTreatment": {
+    "file": "exterior-filter-v1.webp",
+    "original": "exterior.jpg",
+    "method": "Deterministic color/edge treatment, no crop or geometry changes. Lossless WebP.",
+    "processedAt": "2026-11-29",
+    "historicalAppearance": true
+  }
 }

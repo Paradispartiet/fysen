@@ -331,7 +331,9 @@ const palmyra = {
 
 const louise = {
  logo: "/restaurants/louise/logo.svg",
- exterior: "/restaurants/louise/exterior.jpg",
+ exterior: "/restaurants/louise/exterior-filter-v1.webp",
+ exteriorOriginal: "/restaurants/louise/exterior.jpg",
+ photoTreatment: "filter",
  interior: null,
  sourceUrl: "https://commons.wikimedia.org/wiki/File:DS_Louise_Restaurant%2C_Aker_Brygge_(2327057427).jpg",
  photoCredit: "Andy Mitchell",
