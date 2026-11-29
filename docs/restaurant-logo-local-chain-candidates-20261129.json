@@ -1,0 +1,186 @@
+{
+  "sourceCommit": "de199ba7864a698cdc25dfd17d60a254a5d6441a",
+  "review": "Candidate identities only; check branch and address against official location list, duplicate records, actual logo source, reuse terms, and map legibility before activation.",
+  "chains": [
+    {
+      "id": "bislett-kebab-house",
+      "source": "https://www.bislettkebabhouse.no/our-stores",
+      "status": "candidate-only",
+      "restaurants": [
+        {
+          "name": "Bislett Kebab House Bislett",
+          "address": "Hegdehaugsveien 2, 0167 Oslo"
+        },
+        {
+          "name": "Bislett Kebab House Carl Berner",
+          "address": "Trondheimsveien 139A, 0570 OSLO"
+        },
+        {
+          "name": "Bislett Kebab House Grünerløkka",
+          "address": "Thorvald Meyers gate 83A, 0552 Oslo"
+        },
+        {
+          "name": "Bislett Kebab House Kalbakken",
+          "address": "Trondheimsveien 391, 0953 Oslo"
+        },
+        {
+          "name": "Bislett Kebab House Linderud",
+          "address": "Trondheimsveien 320, 0593 Oslo"
+        },
+        {
+          "name": "Bislett Kebab House Majorstuen",
+          "address": "Bogstadveien 62B, 0366 Oslo"
+        },
+        {
+          "name": "Bislett Kebab House Manglerud",
+          "address": "Plogveien 6, 0679 Oslo"
+        },
+        {
+          "name": "Bislett Kebab House Pilestredet",
+          "address": "Pilestredet 55A, 0350 OSLO"
+        },
+        {
+          "name": "Bislett Kebab House Prinsdal",
+          "address": "Nedre Prinsdals vei 77, 1263 Oslo"
+        },
+        {
+          "name": "Bislett Kebab House Sandaker",
+          "address": "Sandakerveien 72C, 0484 Oslo"
+        },
+        {
+          "name": "Bislett Kebab House Tveita",
+          "address": "Tvetenveien 150, 0671 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "lett",
+      "source": "https://www.lett.no/",
+      "status": "candidate-only",
+      "restaurants": [
+        {
+          "name": "LETT Aker Brygge",
+          "address": "Grundingen 1, 0250 Oslo"
+        },
+        {
+          "name": "LETT Bislett",
+          "address": "Thereses gate 52A, 0168 Oslo"
+        },
+        {
+          "name": "LETT Bogstadveien",
+          "address": "Bogstadveien 39D, 0365 OSLO"
+        },
+        {
+          "name": "LETT Frogner",
+          "address": "Frognerveien 8, 0257 Oslo"
+        },
+        {
+          "name": "LETT Grensen",
+          "address": "Akersgata 45, 0158 Oslo"
+        },
+        {
+          "name": "LETT Hegdehaugsveien",
+          "address": "Hegdehaugsveien 32, 0352 Oslo"
+        },
+        {
+          "name": "LETT Sjølyst",
+          "address": "Karenslyst allé 9, 0278 Oslo"
+        },
+        {
+          "name": "LETT Steen & Strøm",
+          "address": "Nedre Slottsgate 8, 0157 Oslo"
+        },
+        {
+          "name": "LETT Storo",
+          "address": "Vitaminveien 7-9, 0485 Oslo"
+        },
+        {
+          "name": "LETT Valkyrien",
+          "address": "Valkyriegata 3, 0366 Oslo"
+        },
+        {
+          "name": "LETT Wessels Plass",
+          "address": "Akersgata 18, 0158 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "digg",
+      "source": "https://digg.no/",
+      "status": "candidate-only",
+      "restaurants": [
+        {
+          "name": "DIGG Bislett",
+          "address": "Pilestredet 65A, 0350 OSLO"
+        },
+        {
+          "name": "Digg Burger by J.D - Grensen",
+          "address": "Grønland 18, 0188 Oslo"
+        },
+        {
+          "name": "Digg Burger by J.D Bislett",
+          "address": "Pilestredet 39, 0166 Oslo"
+        },
+        {
+          "name": "Digg Burger by J.D Grønland",
+          "address": "Grønland 18, 0188 Oslo"
+        },
+        {
+          "name": "DIGG Grünerløkka",
+          "address": "Thorvald Meyers gate 40A, 0555 Oslo"
+        },
+        {
+          "name": "DIGG Majorstuen",
+          "address": "Bogstadveien 62A, 0366 OSLO"
+        },
+        {
+          "name": "Digg Pizza Grønland",
+          "address": "Grønlandsleiret 1, 0190 Oslo"
+        },
+        {
+          "name": "DIGG Pizza Manglerud",
+          "address": "Plogveien 6, 0679 Oslo"
+        },
+        {
+          "name": "Digg Pizza Torggata",
+          "address": "Torggata 18, 0181 Oslo"
+        },
+        {
+          "name": "DIGG Storo",
+          "address": "Vitaminveien 7-9, 0485 Oslo"
+        },
+        {
+          "name": "DIGG Torggata",
+          "address": "Torggata 18, 0181 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "pizzabakeren",
+      "source": "https://www.pizzabakeren.no/",
+      "status": "candidate-only",
+      "restaurants": [
+        {
+          "name": "Pizzabakeren Ensjø",
+          "address": "Gladengveien 24, 0661 Oslo"
+        },
+        {
+          "name": "Pizzabakeren Lambertseter",
+          "address": "Raschs vei 40, 1153 Oslo"
+        },
+        {
+          "name": "Pizzabakeren Pilestredet",
+          "address": "Tullins gate 6, 0166 Oslo"
+        },
+        {
+          "name": "Pizzabakeren Tåsen",
+          "address": "Tåsenveien 26, 0853 Oslo"
+        },
+        {
+          "name": "Pizzabakeren Ulsrud",
+          "address": "Østmarkveien 27, 0687 Oslo"
+        }
+      ]
+    }
+  ]
+}
