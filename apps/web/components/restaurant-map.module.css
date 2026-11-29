@@ -228,3 +228,19 @@
 .sharedListPrompt { position:absolute; z-index:6; top:12px; left:12px; right:12px; max-width:390px; padding:12px; border:1px solid var(--map-border); border-radius:10px; background:#111611; color:#f5f4ed; overflow-wrap:anywhere; box-shadow:0 8px 28px #0009; }
 .sharedListPrompt p { font-size:.85rem; line-height:1.4; margin:8px 0; }
 .sharedListPrompt .exploreActions { margin:0; }
+
+.editorialLists { display:grid; gap:4px; margin:8px 0; min-width:0; }
+.editorialLists label { display:grid; gap:4px; font-size:.85rem; }
+.editorialLists select { min-height:44px; width:100%; min-width:0; border:1px solid var(--map-border); border-radius:8px; background:#141814; color:#f5f4ed; font:inherit; padding:8px; }
+.editorialLists p { margin:0; color:var(--map-muted); font-size:.78rem; line-height:1.4; }
+
+/* Guide cards are optional; the map overlay size is unchanged. */
+.editorialGuides { display:grid; gap:8px; }
+.editorialGuides > .more { width:100%; }
+.guideGrid { display:grid; gap:8px; }
+.guideCard { display:grid; gap:6px; min-width:0; width:100%; text-align:left; padding:10px; border:1px solid var(--map-border); border-radius:9px; background:#151915; color:#f5f4ed; font:inherit; cursor:pointer; }
+.guideCard[aria-pressed="true"] { border-color:#b9df9a; background:#283a27; }
+.guideCard:disabled { opacity:.6; cursor:default; }
+.guideCard:focus-visible { outline:2px solid var(--map-accent); outline-offset:2px; }
+.guideCard small { color:var(--map-muted); font-size:.78rem; line-height:1.4; }
+.guideLogo { display:block; width:96px; height:48px; object-fit:contain; background:#242424; border-radius:5px; padding:4px; }
