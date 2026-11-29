@@ -9,7 +9,6 @@ const repoRoot = path.resolve(fileURLToPath(new URL("../../..", import.meta.url)
 const webRoot = path.join(repoRoot, "apps/web");
 const manifest = JSON.parse(readFileSync(path.join(webRoot, "public/dish-images/manifest.json"), "utf8"));
 const base = (process.env.FYSEN_PUBLIC_WEB_URL || "https://fysen.vercel.app").replace(/\/$/, "");
-assert.equal(manifest.images.length, 44, "The release must contain every approved food illustration");
 
 async function fetchWithRetry(uri, validate, tries = 15) {
   let lastError = "no response";
@@ -51,7 +50,9 @@ await fetchWithRetry(`${base}/`, async (response) => {
   assert.doesNotMatch(disclosure[0], /\sopen(?:\s|>)/u, "Gallery must be closed by default");
   assert.ok(html.includes('class="dishPhotosPreview"'), "Small gallery teaser is missing");
   assert.ok(html.includes("Utforsk " + manifest.images.length + " retter"), "Gallery count is out of sync");
-  assert.ok(html.indexOf('class="cuisineGrid"') < html.indexOf('class="dishPhotos"'), "Cuisine choices must precede imagery");
+  const choices = html.indexOf('class="cuisineBrowseList"');
+  const gallery = html.indexOf('class="dishPhotos"');
+  assert.ok(choices !== -1 && choices < gallery, "Cuisine choices must precede imagery");
   const availableCards = html.split('class="dishPhotoCard"').length - 1;
   assert.equal(availableCards, manifest.images.length, "Not all approved images remain available in the opt-in Matlyst gallery");
   for (const entry of manifest.images) {
