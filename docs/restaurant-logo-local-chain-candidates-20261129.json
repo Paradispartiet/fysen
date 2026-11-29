@@ -340,7 +340,7 @@
       "id": "big-bite",
       "source": "https://commons.wikimedia.org/wiki/File:Big_Bite_Logo.svg",
       "identitySource": "https://www.bigbite.no/takeaway-meny/",
-      "status": "original-verified-license-metadata-conflict",
+      "status": "older-logo-verified-replaced-branding-review",
       "branch": "feat/big-bite-catalog-logo",
       "files": [
         {
@@ -349,7 +349,7 @@
           "sha256": "225823fe15003ddfcda5b6191b338602f18af38761ac6aeb36b3c5d334140dd0"
         }
       ],
-      "review": "Commons description declares PD-textlogo; structured metadata lists copyrighted and CC BY 4.0. Do not represent either as conclusively verified rights. Current branding and Oslo City address suffix also pending.",
+      "review": "Keep PR draft: 2021 asset predates documented redesign. Current original and rights review pending. Oslo City official address Stenersgata 1, catalog 1E; corroborated by https://www.bigbite.no/finn-oss/sor--og-ost-norge/big-bite-oslo-city/ and https://virksomhet.brreg.no/nb/oppslag/underenheter/924897503.",
       "restaurants": [
         {
           "name": "Big Bite Byporten",
@@ -367,7 +367,36 @@
           "name": "Big Bite Storo",
           "address": "Vitaminveien 7-9, 0485 Oslo"
         }
+      ],
+      "currentSource": "https://www.bitastad.no/vare-selskaper",
+      "currentCandidate": "https://www.bitastad.no/wp-content/uploads/2026/01/Big-Bite-logo-red.svg",
+      "rebrandingSource": "https://no.linkedin.com/posts/bitastad_bigbite-realfoodrealfast-stolt-activity-7387007516221616128-O9Bn",
+      "oldPr": 1418
+    },
+    {
+      "id": "jordbarpikene",
+      "source": "https://www.bitastad.no/vare-selskaper",
+      "logoCandidate": "https://www.bitastad.no/wp-content/uploads/2026/01/jordbarpikene-logo-ren.svg",
+      "status": "candidate-only",
+      "restaurants": [
+        {
+          "name": "Jordbærpikene Lambertseter",
+          "address": "Cecilie Thoresens vei 17-21, 1153 Oslo"
+        },
+        {
+          "name": "Jordbærpikene Storo",
+          "address": "Vitaminveien 7-9, 0485 Oslo"
+        },
+        {
+          "name": "Jordbærpikene Tveita",
+          "address": "Tvetenveien 150, 0671 Oslo"
+        },
+        {
+          "name": "Jordbærpikene Byporten",
+          "address": "Jernbanetorget 6, 0154 Oslo"
+        }
       ]
     }
-  ]
+  ],
+  "alternateSabruraSource": "https://www.bitastad.no/wp-content/uploads/2026/01/Liggende_Sabrura_logo_sort-tekst.png"
 }
