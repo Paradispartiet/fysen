@@ -1,0 +1,413 @@
+{
+  "catalogSourceCommit": "c1aaef8ff6ae73b4b4d3ff2c4a1c3604eb06fc95",
+  "publishedLogoRecords": 89,
+  "verifiedPendingRecords": 45,
+  "duplicateCaveat": "Counts are catalog records, not necessarily unique physical branches. DIGG Torggata has a flagged duplicate.",
+  "verifiedPending": [
+    {
+      "id": "bislett-kebab-house",
+      "restaurants": [
+        {
+          "name": "Bislett Kebab House Bislett",
+          "address": "Hegdehaugsveien 2, 0167 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Carl Berner",
+          "address": "Trondheimsveien 139A, 0570 OSLO",
+          "identityReview": {
+            "status": "street-number suffix discrepancy",
+            "officialStreet": "Trondheimsveien 139"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Grünerløkka",
+          "address": "Thorvald Meyers gate 83A, 0552 Oslo",
+          "identityReview": {
+            "status": "street-number suffix discrepancy",
+            "officialStreet": "Thorvald Meyers gate 83"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Kalbakken",
+          "address": "Trondheimsveien 391, 0953 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Linderud",
+          "address": "Trondheimsveien 320, 0593 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Majorstuen",
+          "address": "Bogstadveien 62B, 0366 Oslo",
+          "identityReview": {
+            "status": "street-number suffix discrepancy",
+            "officialStreet": "Bogstadveien 62"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Manglerud",
+          "address": "Plogveien 6, 0679 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Pilestredet",
+          "address": "Pilestredet 55A, 0350 OSLO",
+          "identityReview": {
+            "status": "street-number suffix discrepancy",
+            "officialStreet": "Pilestredet 55"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Prinsdal",
+          "address": "Nedre Prinsdals vei 77, 1263 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Sandaker",
+          "address": "Sandakerveien 72C, 0484 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
+        },
+        {
+          "name": "Bislett Kebab House Tveita",
+          "address": "Tvetenveien 150, 0671 Oslo",
+          "identityReview": {
+            "status": "official branch and street number corroborated"
+          }
+        }
+      ],
+      "originals": [
+        {
+          "file": "bislett.png",
+          "width": 946,
+          "height": 946,
+          "bytes": 61953,
+          "sha256": "b91fcd75940d31195667b70865c1aed523679b98b7dbfbcc59055739dca7e168"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46247248149/artifacts/15303989790",
+      "source": "https://www.bislettkebabhouse.no/our-stores",
+      "gate": "visual, identity and reuse review"
+    },
+    {
+      "id": "digg",
+      "restaurants": [
+        {
+          "name": "DIGG Bislett",
+          "address": "Pilestredet 65A, 0350 OSLO",
+          "identityReview": {
+            "status": "official branch listed; verify exact address"
+          }
+        },
+        {
+          "name": "DIGG Grünerløkka",
+          "address": "Thorvald Meyers gate 40A, 0555 Oslo",
+          "identityReview": {
+            "status": "official branch listed; verify exact address"
+          }
+        },
+        {
+          "name": "DIGG Majorstuen",
+          "address": "Bogstadveien 62A, 0366 OSLO",
+          "identityReview": {
+            "status": "official branch listed; verify exact address"
+          }
+        },
+        {
+          "name": "Digg Pizza Grønland",
+          "address": "Grønlandsleiret 1, 0190 Oslo",
+          "identityReview": {
+            "status": "not on official navigation; separate corroboration required"
+          }
+        },
+        {
+          "name": "DIGG Pizza Manglerud",
+          "address": "Plogveien 6, 0679 Oslo",
+          "identityReview": {
+            "status": "not on official navigation; separate corroboration required"
+          }
+        },
+        {
+          "name": "Digg Pizza Torggata",
+          "address": "Torggata 18, 0181 Oslo",
+          "review": "Potential duplicate at same address; confirm canonical listing before counting physical branches.",
+          "identityReview": {
+            "status": "official branch; duplicate candidate at Torggata 18"
+          }
+        },
+        {
+          "name": "DIGG Storo",
+          "address": "Vitaminveien 7-9, 0485 Oslo",
+          "identityReview": {
+            "status": "official branch listed; verify exact address"
+          }
+        },
+        {
+          "name": "DIGG Torggata",
+          "address": "Torggata 18, 0181 Oslo",
+          "review": "Potential duplicate at same address; confirm canonical listing before counting physical branches.",
+          "identityReview": {
+            "status": "official branch; duplicate candidate at Torggata 18"
+          }
+        }
+      ],
+      "originals": [
+        {
+          "file": "digg.png",
+          "width": 1970,
+          "height": 2024,
+          "bytes": 130709,
+          "sha256": "49100488c2c4ef614a54a6388681c601b092519e6886e55ccb05a8165a164744"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46247248149/artifacts/15303989790",
+      "source": "https://digg.no/",
+      "gate": "visual, identity and reuse review"
+    },
+    {
+      "id": "pizzabakeren",
+      "restaurants": [
+        {
+          "name": "Pizzabakeren Ensjø",
+          "address": "Gladengveien 24, 0661 Oslo"
+        },
+        {
+          "name": "Pizzabakeren Lambertseter",
+          "address": "Raschs vei 40, 1153 Oslo"
+        },
+        {
+          "name": "Pizzabakeren Pilestredet",
+          "address": "Tullins gate 6, 0166 Oslo"
+        },
+        {
+          "name": "Pizzabakeren Tåsen",
+          "address": "Tåsenveien 26, 0853 Oslo"
+        },
+        {
+          "name": "Pizzabakeren Ulsrud",
+          "address": "Østmarkveien 27, 0687 Oslo"
+        }
+      ],
+      "originals": [
+        {
+          "file": "pizzabakeren.png",
+          "width": 271,
+          "height": 124,
+          "bytes": 3445,
+          "sha256": "ac10505bf7b332c7bdec0f3e588a24b451af1f1b32a41dc54ed7a669e281f475"
+        },
+        {
+          "file": "pizzabakeren-bubble.png",
+          "width": 32,
+          "height": 30,
+          "bytes": 3077,
+          "sha256": "f3975aa50a8d53f8609f41b41a8c94f43835e9701778d23fa5345b9762fd4316"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46247248149/artifacts/15303989790",
+      "source": "https://www.pizzabakeren.no/",
+      "gate": "visual, identity and reuse review"
+    },
+    {
+      "id": "big-bite",
+      "restaurants": [
+        {
+          "name": "Big Bite Byporten",
+          "address": "Jernbanetorget 6, 0154 Oslo"
+        },
+        {
+          "name": "Big Bite Manglerud",
+          "address": "Plogveien 6, 0679 Oslo"
+        },
+        {
+          "name": "Big Bite Oslo City",
+          "address": "Stenersgata 1E, 0050 Oslo"
+        },
+        {
+          "name": "Big Bite Storo",
+          "address": "Vitaminveien 7-9, 0485 Oslo"
+        }
+      ],
+      "originals": [
+        {
+          "id": "big-bite",
+          "file": "big-bite.svg",
+          "bytes": 3426,
+          "sha256": "2c9be8d4043443674976ed1f935487a5365a455b911db07fd93b9efb3b63bab8",
+          "viewBox": "0 0 585.656 184.701"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46260243854/artifacts/15308949171",
+      "source": "https://www.bitastad.no/vare-selskaper",
+      "gate": "visual, identity and reuse review"
+    },
+    {
+      "id": "jordbarpikene",
+      "restaurants": [
+        {
+          "name": "Jordbærpikene Lambertseter",
+          "address": "Cecilie Thoresens vei 17-21, 1153 Oslo"
+        },
+        {
+          "name": "Jordbærpikene Storo",
+          "address": "Vitaminveien 7-9, 0485 Oslo"
+        },
+        {
+          "name": "Jordbærpikene Tveita",
+          "address": "Tvetenveien 150, 0671 Oslo"
+        },
+        {
+          "name": "Jordbærpikene Byporten",
+          "address": "Jernbanetorget 6, 0154 Oslo"
+        }
+      ],
+      "originals": [
+        {
+          "id": "jordbarpikene",
+          "file": "jordbarpikene.svg",
+          "bytes": 8088,
+          "sha256": "5ba1ff93b9b1872dd286f594b6f9fa394df15a4976b71d5079d2d552158cee5d",
+          "viewBox": "0 0 262.516 51.238"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46260243854/artifacts/15308949171",
+      "source": "https://www.bitastad.no/vare-selskaper",
+      "gate": "visual, identity and reuse review"
+    },
+    {
+      "id": "joe-the-juice",
+      "restaurants": [
+        {
+          "slug": "joe-the-juice-aker-brygge-oslo",
+          "name": "Joe & The Juice Aker Brygge",
+          "address": "Stranden 1, 0250 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-akersgata-oslo",
+          "name": "Joe & The Juice Akersgata",
+          "address": "Akersgata 51, 0190 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-cc-vest-oslo",
+          "name": "Joe & The Juice CC Vest",
+          "address": "Lilleakerveien 16, 0283 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-colosseum-oslo",
+          "name": "Joe & The Juice Colosseum",
+          "address": "Essendrops gate 9, 0368 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-frogner-oslo",
+          "name": "Joe & The Juice Frogner",
+          "address": "Skovveien 5, 0257 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-nordstrand-oslo",
+          "name": "Joe & The Juice Nordstrand",
+          "address": "Nordstrandveien 40A, 1162 OSLO"
+        },
+        {
+          "slug": "joe-the-juice-oscars-gate-oslo",
+          "name": "Joe & The Juice Oscars Gate",
+          "address": "Oscars gate 19, 0352 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-skoyen-oslo",
+          "name": "Joe & The Juice Skøyen",
+          "address": "Messepromenaden 2, 0279 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-storo-storsenter-oslo",
+          "name": "Joe & The Juice Storo Storsenter",
+          "address": "Vitaminveien 7-9, 0485 Oslo"
+        },
+        {
+          "slug": "joe-the-juice-torggata-oslo",
+          "name": "Joe & The Juice Torggata",
+          "address": "Torggata 9A, 0181 Oslo"
+        }
+      ],
+      "originals": [
+        {
+          "file": "joe-inverted.png",
+          "bytes": 92886,
+          "sha256": "2a2ceed4edfa565f2f6e05d9223dcd3c7b00d71d09f8aedfee9d18d4ef3e9572"
+        },
+        {
+          "file": "joe-pink.png",
+          "bytes": 325816,
+          "sha256": "40fcc7845dd46c526c40da8942482c5e786658b6c92239f72da7de20d3c93b5c"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46242671896/artifacts/15302850676",
+      "source": "https://content.joejuice.com/press-kit",
+      "gate": "explicit written trademark permission per recorded terms"
+    },
+    {
+      "id": "sabrura",
+      "restaurants": [
+        {
+          "slug": "sabrura-markveien-oslo",
+          "name": "Sabrura Markveien",
+          "address": "Markveien 67A, 0550 Oslo"
+        },
+        {
+          "slug": "sabrura-stortorvet-oslo",
+          "name": "Sabrura Stortorvet",
+          "address": "Grensen 4, 0159 Oslo"
+        },
+        {
+          "slug": "sabrura-valkyrien-oslo",
+          "name": "Sabrura Valkyrien",
+          "address": "Valkyriegata 1, 0366 Oslo"
+        }
+      ],
+      "originals": [
+        {
+          "id": "sabrura",
+          "file": "sabrura.png",
+          "bytes": 538853,
+          "sha256": "692d32b52dbf02e2386b765f752e2cba1203c95049f07d96225fb373b6d7b82f",
+          "width": 1892,
+          "height": 515
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46260243854/artifacts/15308949171",
+      "source": "https://www.bitastad.no/vare-selskaper",
+      "gate": "visual, identity and reuse review"
+    }
+  ],
+  "activeTransferJobs": [
+    {
+      "id": 46269551338,
+      "brand": "MAX",
+      "restaurants": 2
+    },
+    {
+      "id": 46271821719,
+      "brand": "TGI Fridays",
+      "restaurants": 1
+    }
+  ],
+  "nextUnresolved": {
+    "brand": "LETT",
+    "records": 11,
+    "reason": "No explicit logo asset identified"
+  },
+  "publicationRule": "No unapproved candidates in main; distinguish technical verification from visual/rights review; retain exact original checksums; test and publish in one batch where practical.",
+  "artifactRetention": "Artifacts have seven-day retention; source URLs and hashes are recorded in review manifests. Re-fetch only when needed; verify identical bytes."
+}
