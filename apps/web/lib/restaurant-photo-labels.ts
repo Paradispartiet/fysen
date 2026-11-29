@@ -8,7 +8,8 @@ const labels = {
     "interiorSource": "Interiørillustrasjon basert på restaurantens egne bilder",
     "interiorCredit": "Interiørfoto: {credit}",
     "credit": "Foto: {credit}",
-    "scaled": "Nedskalert, uten beskjæring"
+    "scaled": "Nedskalert, uten beskjæring",
+    "filtered": "Filterbehandlet foto"
   },
   "nn": {
     "exteriorAlt": "Foto av fasaden til {name}",
@@ -18,7 +19,8 @@ const labels = {
     "interiorSource": "Interiørillustrasjon basert på restauranten sine eigne bilete",
     "interiorCredit": "Interiørfoto: {credit}",
     "credit": "Foto: {credit}",
-    "scaled": "Nedskalert, utan beskjering"
+    "scaled": "Nedskalert, utan beskjering",
+    "filtered": "Filterbehandla foto"
   },
   "sv": {
     "exteriorAlt": "Foto av fasaden till {name}",
@@ -28,7 +30,8 @@ const labels = {
     "interiorSource": "Interiörillustration baserad på restaurangens egna bilder",
     "interiorCredit": "Interiörfoto: {credit}",
     "credit": "Foto: {credit}",
-    "scaled": "Nedskalad, utan beskärning"
+    "scaled": "Nedskalad, utan beskärning",
+    "filtered": "Filterbehandlat foto"
   },
   "da": {
     "exteriorAlt": "Foto af facaden hos {name}",
@@ -38,7 +41,8 @@ const labels = {
     "interiorSource": "Interiørillustration baseret på restaurantens egne billeder",
     "interiorCredit": "Interiørfoto: {credit}",
     "credit": "Foto: {credit}",
-    "scaled": "Nedskaleret, uden beskæring"
+    "scaled": "Nedskaleret, uden beskæring",
+    "filtered": "Filterbehandlet foto"
   },
   "fi": {
     "exteriorAlt": "Kuva ravintolan {name} julkisivusta",
@@ -48,7 +52,8 @@ const labels = {
     "interiorSource": "Sisätilojen kuvitus perustuu ravintolan omiin kuviin",
     "interiorCredit": "Sisätilojen kuva: {credit}",
     "credit": "Kuva: {credit}",
-    "scaled": "Pienennetty, ei rajattu"
+    "scaled": "Pienennetty, ei rajattu",
+    "filtered": "Suodatettu valokuva"
   },
   "is": {
     "exteriorAlt": "Ljósmynd af framhlið {name}",
@@ -58,7 +63,8 @@ const labels = {
     "interiorSource": "Myndskreyting innréttingar byggð á eigin myndum veitingastaðarins",
     "interiorCredit": "Ljósmynd af innréttingu: {credit}",
     "credit": "Ljósmynd: {credit}",
-    "scaled": "Minnkuð, án skurðar"
+    "scaled": "Minnkuð, án skurðar",
+    "filtered": "Ljósmynd með síu"
   },
   "en": {
     "exteriorAlt": "Photo of the exterior of {name}",
@@ -68,7 +74,8 @@ const labels = {
     "interiorSource": "Interior illustration based on the restaurant’s own images",
     "interiorCredit": "Interior photo: {credit}",
     "credit": "Photo: {credit}",
-    "scaled": "Downscaled, uncropped"
+    "scaled": "Downscaled, uncropped",
+    "filtered": "Filtered photograph"
   },
   "fr": {
     "exteriorAlt": "Photo de la façade de {name}",
@@ -78,7 +85,8 @@ const labels = {
     "interiorSource": "Illustration de l’intérieur d’après les images du restaurant",
     "interiorCredit": "Photo de l’intérieur : {credit}",
     "credit": "Photo : {credit}",
-    "scaled": "Réduite, sans recadrage"
+    "scaled": "Réduite, sans recadrage",
+    "filtered": "Photographie avec filtre"
   },
   "pt": {
     "exteriorAlt": "Fotografia da fachada de {name}",
@@ -88,7 +96,8 @@ const labels = {
     "interiorSource": "Ilustração do interior baseada nas imagens do restaurante",
     "interiorCredit": "Fotografia do interior: {credit}",
     "credit": "Fotografia: {credit}",
-    "scaled": "Redimensionada, sem recorte"
+    "scaled": "Redimensionada, sem recorte",
+    "filtered": "Fotografia com filtro"
   },
   "es": {
     "exteriorAlt": "Foto de la fachada de {name}",
@@ -98,7 +107,8 @@ const labels = {
     "interiorSource": "Ilustración del interior basada en las imágenes del restaurante",
     "interiorCredit": "Foto del interior: {credit}",
     "credit": "Foto: {credit}",
-    "scaled": "Reducida, sin recorte"
+    "scaled": "Reducida, sin recorte",
+    "filtered": "Fotografía con filtro"
   },
   "de": {
     "exteriorAlt": "Foto der Fassade von {name}",
@@ -108,7 +118,8 @@ const labels = {
     "interiorSource": "Innenraumillustration auf Grundlage eigener Restaurantbilder",
     "interiorCredit": "Innenraumfoto: {credit}",
     "credit": "Foto: {credit}",
-    "scaled": "Verkleinert, unbeschnitten"
+    "scaled": "Verkleinert, unbeschnitten",
+    "filtered": "Foto mit Filter"
   }
 } as const;
 type PhotoKey = keyof typeof labels.nb;
