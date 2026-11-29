@@ -1,5 +1,55 @@
 type RestaurantIdentity = { readonly name: string; readonly address: string };
 
+const subway = {
+  logo: "/restaurants/subway/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Subway_2016_logo.svg",
+} as const;
+
+const subwayBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "subway bogstadveien",
+    "bogstadveien 41b"
+  ],
+  [
+    "subway byporten",
+    "jernbanetorget 6"
+  ],
+  [
+    "subway galleriet",
+    "schweigaards gate 6"
+  ],
+  [
+    "subway lambertseter",
+    "cecilie thoresens vei 17"
+  ],
+  [
+    "subway lille grensen",
+    "akersgata 43"
+  ],
+  [
+    "subway linderud senter",
+    "erich mogensøns vei 38"
+  ],
+  [
+    "subway pilestredet",
+    "pilestredet 41c"
+  ],
+  [
+    "subway skippergata",
+    "skippergata 25a"
+  ],
+  [
+    "subway stovner",
+    "stovner senter 3"
+  ],
+  [
+    "subway tveita senter",
+    "tvetenveien 150"
+  ]
+];
+
 const byporten = {
   logo: "/restaurants/egon-byporten/logo.svg",
   exterior: null,
@@ -339,6 +389,7 @@ function normalized(value: string): string {
 /** Match the branch and street address, independent of archive/live IDs. */
 export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const address = normalized(restaurant.address);
+  if (subwayBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return subway;
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);

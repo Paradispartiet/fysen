@@ -9,3 +9,14 @@
 .visual :global(.dishEditorialImage) { width: 100%; height: auto; max-height: 160px; object-fit: contain; background: #080908; border-radius: 6px; }
 .visual :global(.dishEditorialCredit), .disclaimer, .item small { color: #b0b8ae; font-size: .72rem; line-height: 1.4; }
 @media (min-width: 900px) { .visual :global(.dishEditorialImage) { max-height: 190px; } }
+
+/* Visual mode stays inside the existing restaurant card and preserves framing. */
+.viewControls { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.viewControls button { min-height: 44px; padding: 6px 12px; border: 1px solid #424b42; border-radius: 8px; background: #141814; color: #f5f4ed; font: inherit; font-size: .82rem; cursor: pointer; }
+.viewControls button[aria-pressed="true"] { color: #142110; background: #b9df9a; border-color: #b9df9a; }
+.viewControls button:focus-visible { outline: 2px solid #b9df9a; outline-offset: 2px; }
+.visualNote { font-size: .78rem; line-height: 1.4; color: #b0b8ae; }
+.menu[data-view="photos"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); align-items: start; }
+.menu[data-view="photos"] .item { padding: 8px; gap: 6px; }
+.menu[data-view="photos"] .identity { flex-direction: column; gap: 3px; align-items: flex-start; }
+.menu[data-view="photos"] .visual :global(.dishEditorialImage) { max-height: 128px; object-fit: contain; }

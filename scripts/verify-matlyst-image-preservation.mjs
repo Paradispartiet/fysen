@@ -19,6 +19,8 @@ const approvedFields = [
   "photoSource",
   "photoLicense",
   "photoLicenseNotice",
+  "generatedFoodPixels",
+  "generationTaskId",
 ];
 
 // PR #1379 approves this exact transition, with the prior photo archived byte for byte.
@@ -40,6 +42,7 @@ const carbonaraBefore = {
 const carbonaraAfter = {
   atlas: "carbonara-thumb-512.avif",
   kind: "KI-illustrasjon",
+  generatedFoodPixels: true,
   largeSource: "pasta-carbonara-runway-master-2048.avif",
   largeSourceSha256: "fa2abe713ba080c57f5a180b527ff518177a8c3893d8c604115ffcc898584165",
   largeSourceOriginalPath: "assets/fysen-dish-originals/pasta-carbonara.png",
@@ -88,7 +91,7 @@ function requireNewApprovalEvidence(dish) {
   const required = [
     "largeSource", "largeSourceSha256", "largeSourceOriginalPath",
     "largeSourceOriginalSha256", "largeSourceReview", "largeSourceMethod",
-    "photoCredit", "photoSource", "photoLicense",
+    ...(dish.kind === "KI-illustrasjon" ? ["generationTaskId"] : ["photoCredit", "photoSource", "photoLicense"]),
   ];
   for (const field of required) {
     if (typeof dish[field] !== "string" || dish[field].trim().length === 0) {
@@ -105,11 +108,20 @@ function requireNewApprovalEvidence(dish) {
       dish.largeSourceNativeWidth < 1600 || dish.largeSourceNativeHeight < 1600) {
     throw new Error(dish.id + ": unverified native full-size resolution");
   }
-  if (!dish.photoSource.startsWith("https://") ||
-      !dish.photoLicense.startsWith("https://") ||
-      !/^[a-z0-9-]+-master-[0-9]+[.]avif$/u.test(dish.largeSource) ||
+  if (!/^[a-z0-9-]+-master-[0-9]+[.]avif$/u.test(dish.largeSource) ||
       !/^[a-z0-9-]+-thumb-[0-9]+[.]avif$/u.test(dish.atlas)) {
-    throw new Error(dish.id + ": source, license, master or thumbnail is invalid");
+    throw new Error(dish.id + ": master or thumbnail is invalid");
+  }
+  if (dish.kind === "KI-illustrasjon") {
+    if (dish.generatedFoodPixels !== true || dish.largeSourceMethod !== "high-resolution-redraw" ||
+        !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/u.test(dish.generationTaskId) ||
+        dish.largeSourceOriginalPath !== `assets/fysen-dish-originals/${dish.id}.png` ||
+        dish.largeSourceReview !== `docs/fysen-image-reviews/${dish.id}.md` ||
+        ["photoCredit", "photoSource", "photoLicense", "photoLicenseNotice"].some(field => dish[field] !== undefined)) {
+      throw new Error(dish.id + ": invalid generated image provenance");
+    }
+  } else if (!dish.photoSource.startsWith("https://") || !dish.photoLicense.startsWith("https://")) {
+    throw new Error(dish.id + ": photo source or license is invalid");
   }
 }
 

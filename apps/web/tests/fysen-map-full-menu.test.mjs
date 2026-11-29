@@ -1,3 +1,4 @@
+import { URL } from "node:url";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { archivedRestaurantMenu } from "../lib/verified-menu-archive.ts";
@@ -14,4 +15,18 @@ test("restaurant menu uses only the newest eligible exact identity and excludes 
   assert.deepEqual(result.map(row => [row.name,row.priceMinor,row.observedAt]), [["New dish",20000,"2026-11-01"]]);
   assert.deepEqual(archivedRestaurantMenu(archive,"b"),[]);
   assert.deepEqual(archivedRestaurantMenu(archive,"unknown"),[]);
+});
+
+test("visual menu uses exact editorial matches after search and retains menu sources", async () => {
+ const { readFileSync } = await import("node:fs");
+ const view = readFileSync(new URL("../components/map-restaurant-menu.tsx",import.meta.url),"utf8");
+ const css = readFileSync(new URL("../components/map-restaurant-menu.module.css",import.meta.url),"utf8");
+ assert.match(view,/useState<"all" \| "photos">\("all"\)/);
+ assert.match(view,/matches\?\.filter\(item => Boolean\(findDishImage\(null, item\.name\)\)\)/);
+ assert.match(view,/Eksempelbilde · ikke restaurantfoto/);
+ assert.match(view,/item\.sourceUrl/);
+ assert.match(view,/item\.price/);
+ assert.match(view,/setView\("all"\)/);
+ assert.match(css,/grid-template-columns: repeat\(auto-fit/);
+ assert.match(css,/object-fit: contain/);
 });
