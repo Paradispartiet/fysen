@@ -2,6 +2,18 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { restaurantVisuals } from '../lib/restaurant-visuals.ts';
 
+test("McDonalds logo matches only nine catalog identities", () => {
+ for (const [name,address] of [["McDonald's Alna Senter","Strømsveien 245"],["McDonald's Bryn Senter","Østensjøveien 79"],["McDonald's CC Vest","Lilleakerveien 16"],["McDonald's Furuset","Tevlingveien 17"],["McDonald's Grorud","Grorudveien 73"],["McDonald's Klingenberggaten","Klingenberggata 4"],["McDonald's Majorstuen","Valkyriegata 13A"],["McDonald's Storgata","Storgata 15"],["McDonald's Thv. Meyersgate","Thorvald Meyers gate 35-41"]]) {
+  const visual=restaurantVisuals({name,address:address+", Oslo"});
+  assert.equal(visual?.logo,"/restaurants/mcdonalds/logo.svg");
+  assert.equal(visual.exterior,null);
+  assert.equal(visual.interior,null);
+  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+ }
+});
+
+
 test("Subway logo matches exact catalog branches, not unrelated restaurants", () => {
  for (const [name,address] of [["Subway Bogstadveien","Bogstadveien 41B"],["Subway Byporten","Jernbanetorget 6"],["Subway Galleriet","Schweigaards gate 6"],["Subway Lambertseter","Cecilie Thoresens vei 17"],["Subway Lille Grensen","Akersgata 43"],["Subway Linderud Senter","Erich Mogensøns vei 38"],["Subway Pilestredet","Pilestredet 41C"],["Subway Skippergata","Skippergata 25A"],["Subway Stovner","Stovner Senter 3"],["Subway Tveita Senter","Tvetenveien 150"]]) {
   const v=restaurantVisuals({name,address:address+", Oslo"});

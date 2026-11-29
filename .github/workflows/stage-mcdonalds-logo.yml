@@ -1,0 +1,44 @@
+name: Stage verified McDonalds logo
+on:
+  push:
+    branches: [feat/mcdonalds-catalog-logo]
+    paths: ['.github/workflows/stage-mcdonalds-logo.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/feat/mcdonalds-catalog-logo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve unchanged Commons Golden Arches SVG
+        run: |
+          set -eu
+          mkdir -p apps/web/public/restaurants/mcdonalds
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 40 --max-filesize 100000 'https://commons.wikimedia.org/wiki/Special:FilePath/McDonald%27s_Golden_Arches.svg' -o apps/web/public/restaurants/mcdonalds/logo.svg
+          python - <<'PY'
+          import hashlib,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          p=Path('apps/web/public/restaurants/mcdonalds/logo.svg')
+          data=p.read_bytes()
+          assert len(data)==389, 'Source size changed; require review'
+          assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+          root=ET.fromstring(data)
+          assert root.tag.split('}')[-1]=='svg'
+          for e in root.iter():
+              assert e.tag.split('}')[-1] not in {'script','foreignObject','image','style'}
+              for k,v in e.attrib.items():
+                  assert not k.lower().startswith('on')
+                  if k.split('}')[-1]=='href': assert v.startswith('#')
+          meta={'sourceUrl':'https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg','copyrightStatus':'PD-textlogo per Wikimedia Commons','trademark':'Retained; identification only; no affiliation implied','sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'alterations':'none'}
+          p.with_name('logo-source.json').write_text(json.dumps(meta,indent=2)+'\n')
+          print(meta)
+          PY
+      - name: Stage original and source record only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/mcdonalds/logo.svg apps/web/public/restaurants/mcdonalds/logo-source.json
+          git commit -m 'Stage unchanged Golden Arches source'
+          git push origin HEAD:refs/heads/feat/mcdonalds-catalog-logo
