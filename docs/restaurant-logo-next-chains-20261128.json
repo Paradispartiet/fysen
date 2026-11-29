@@ -194,8 +194,22 @@
           "address": "Torggata 9A, 0181 Oslo"
         }
       ],
-      "status": "blocked-download-and-reuse-review",
-      "review": "Official press kit archive exceeds 100 MB download cap; no smaller verified source or directory-use permission confirmed. Press contact press@joejuice.com."
+      "status": "originals-verified-reuse-permission-pending",
+      "review": "Press kit offers logo download, but general site terms expressly require prior written permission for trademarks. No directory-use permission confirmed. Do not activate before clarification.",
+      "terms": "https://www.joejuice.com/policy/terms-of-use",
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46242671896/artifacts/15302850676",
+      "originals": [
+        {
+          "file": "joe-inverted.png",
+          "bytes": 92886,
+          "sha256": "2a2ceed4edfa565f2f6e05d9223dcd3c7b00d71d09f8aedfee9d18d4ef3e9572"
+        },
+        {
+          "file": "joe-pink.png",
+          "bytes": 325816,
+          "sha256": "40fcc7845dd46c526c40da8942482c5e786658b6c92239f72da7de20d3c93b5c"
+        }
+      ]
     },
     {
       "id": "subway",
@@ -312,7 +326,7 @@
       ],
       "terms": "https://corporate.mcdonalds.com/corpmcd/en-us/CorpNewsroom/Media/media-assets/terms-and-conditions.html",
       "review": "Unchanged Commons PD-textlogo asset, trademark retained; restricted newsroom asset not used.",
-      "status": "merged",
+      "status": "published",
       "pr": 1409
     },
     {
@@ -424,7 +438,7 @@
     {
       "id": "starbucks",
       "name": "Starbucks",
-      "source": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Starbucks-wordmark-green.svg",
       "download": null,
       "restaurants": [
         {
@@ -442,7 +456,9 @@
           "name": "Starbucks Grønland",
           "address": "Grønlandsleiret 1, 0190 Oslo"
         }
-      ]
+      ],
+      "status": "pr-open",
+      "pr": 1413
     }
   ]
 }
