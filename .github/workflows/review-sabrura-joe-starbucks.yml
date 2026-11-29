@@ -1,0 +1,64 @@
+name: Review next restaurant logo originals
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-sabrura-joe-starbucks.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Collect bounded original candidates
+        run: |
+          mkdir -p logo-review
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1000000 'https://www.sabrurasushi.no/contentassets/5816a162db614ea0895311119dd93929/liggende_sabrura_logo_hvit-tekst-uten-sticks.svg' -o logo-review/sabrura.svg || rm -f logo-review/sabrura.svg
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 1000000 'https://commons.wikimedia.org/wiki/Special:FilePath/Starbucks-wordmark-green.svg' -o logo-review/starbucks-wordmark.svg || rm -f logo-review/starbucks-wordmark.svg
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 5000000 'https://content.joejuice.com/press-kit' -o "$RUNNER_TEMP/joe.html" || true
+          curl --silent --show-error --location --head --proto '=https' --proto-redir '=https' --max-time 20 'https://joejuiceassets.s3.eu-west-1.amazonaws.com/joejuice_com_website/02_general_preset.zip' | grep -Ei '^(HTTP/|content-length:|accept-ranges:|content-type:)' || true
+      - name: Inventory logo candidates without publishing
+        run: |
+          python - <<'PY'
+          import hashlib,json,os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin
+          report={}
+          for name in ('sabrura','starbucks-wordmark'):
+              p=Path('logo-review')/(name+'.svg')
+              if not p.exists():
+                  report[name]={'status':'unavailable'}
+                  continue
+              data=p.read_bytes()
+              try:
+                  assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+                  root=ET.fromstring(data)
+                  assert root.tag.split('}')[-1]=='svg'
+                  colors=sorted({e.get('fill') for e in root.iter() if e.get('fill')})
+                  report[name]={'status':'candidate-only','bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'viewBox':root.get('viewBox'),'fills':colors}
+              except (ET.ParseError,AssertionError):
+                  report[name]={'status':'invalid SVG'}
+                  p.unlink()
+          class Candidates(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.items=set()
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  src=a.get('src') or a.get('href') or ''
+                  if tag in ('img','image','link') and src and 'logo' in (src+' '+(a.get('alt') or '')).lower():
+                      url=urljoin('https://content.joejuice.com/press-kit',src)
+                      if url.startswith('https://'): self.items.add(url)
+          p=Path(os.environ['RUNNER_TEMP'])/'joe.html'
+          parser=Candidates()
+          if p.exists(): parser.feed(p.read_text(errors='replace'))
+          report['joe']={'status':'source-review-only','candidates':sorted(parser.items)}
+          Path('logo-review/report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: next-three-brand-logo-review
+          path: logo-review/
+          retention-days: 7
