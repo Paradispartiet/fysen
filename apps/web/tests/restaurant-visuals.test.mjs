@@ -14,6 +14,18 @@ test("McDonalds logo matches only nine catalog identities", () => {
 });
 
 
+test("Burger King logo matches only ten catalog identities", () => {
+ for (const [name,address] of [["Burger King Hegdehaugsveien","Hegdehaugsveien 32"],["Burger King Klingenberg","Klingenberggata 5"],["Burger King Majorstuen","Valkyriegata 11A"],["Burger King Manglerud","Plogveien 6"],["Burger King Mortensrud","Lofsrudveien 6"],["Burger King Sæter","Ekebergveien 235"],["Burger King Storgata","Storgata 14-18"],["Burger King Stovner Senter","Stovner Senter 3"],["Burger King Torggata","Torggata 24"],["Burger King Ullevål","Sognsveien 75A"]]) {
+  const visual=restaurantVisuals({name,address:address+", Oslo"});
+  assert.equal(visual?.logo,"/restaurants/burger-king/logo.svg");
+  assert.equal(visual.exterior,null);
+  assert.equal(visual.interior,null);
+  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+ }
+});
+
+
 test("Subway logo matches exact catalog branches, not unrelated restaurants", () => {
  for (const [name,address] of [["Subway Bogstadveien","Bogstadveien 41B"],["Subway Byporten","Jernbanetorget 6"],["Subway Galleriet","Schweigaards gate 6"],["Subway Lambertseter","Cecilie Thoresens vei 17"],["Subway Lille Grensen","Akersgata 43"],["Subway Linderud Senter","Erich Mogensøns vei 38"],["Subway Pilestredet","Pilestredet 41C"],["Subway Skippergata","Skippergata 25A"],["Subway Stovner","Stovner Senter 3"],["Subway Tveita Senter","Tvetenveien 150"]]) {
   const v=restaurantVisuals({name,address:address+", Oslo"});

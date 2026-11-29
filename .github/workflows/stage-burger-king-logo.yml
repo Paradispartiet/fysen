@@ -1,0 +1,46 @@
+name: Stage verified Burger King logo
+on:
+  push:
+    branches: [feat/burger-king-catalog-logo]
+    paths: ['.github/workflows/stage-burger-king-logo.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/feat/burger-king-catalog-logo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch unchanged Commons SVG
+        run: |
+          set -eu
+          mkdir -p apps/web/public/restaurants/burger-king
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 35 --max-filesize 100000 'https://upload.wikimedia.org/wikipedia/commons/c/cc/Burger_King_2020.svg' -o apps/web/public/restaurants/burger-king/logo.svg
+          python - <<'PY'
+          import hashlib,json,xml.etree.ElementTree as ET
+          from pathlib import Path
+          p=Path('apps/web/public/restaurants/burger-king/logo.svg')
+          data=p.read_bytes()
+          assert hashlib.sha1(data).hexdigest()=='32a4b97c8e3b4c16c1ea4be207775672c7a7ab97'
+          assert len(data)==6730
+          assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+          root=ET.fromstring(data)
+          assert root.tag.split('}')[-1]=='svg'
+          for e in root.iter():
+              assert e.tag.split('}')[-1] not in {'script','foreignObject','image'}
+              for k,v in e.attrib.items():
+                  assert not k.lower().startswith('on')
+                  if k.split('}')[-1]=='href': assert v.startswith('#')
+              if e.tag.split('}')[-1]=='style': assert '@import' not in (e.text or '').lower() and 'url(' not in (e.text or '').lower()
+          meta={'sourceUrl':'https://commons.wikimedia.org/wiki/File:Burger_King_2020.svg','author':'Burger King','copyrightStatus':'PD-textlogo per Wikimedia Commons','trademark':'Retained; identification only; no affiliation implied','sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'alterations':'none'}
+          p.with_name('logo-source.json').write_text(json.dumps(meta,indent=2)+'\n')
+          print(meta)
+          PY
+      - name: Stage verified logo only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/burger-king/logo.svg apps/web/public/restaurants/burger-king/logo-source.json
+          git commit -m 'Stage unchanged Burger King Commons logo'
+          git push origin HEAD:refs/heads/feat/burger-king-catalog-logo
