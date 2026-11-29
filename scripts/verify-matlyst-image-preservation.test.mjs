@@ -104,3 +104,32 @@ test("append a verified new dish without altering the original 44 slots", () => 
   incomplete.images[44].largeViewEnabled = false;
   assert.throws(() => verifyPreservedMatlystApprovals(before, incomplete), /approved master/u);
 });
+
+test("new KI illustrations require a generation task, canonical evidence and verified hashes", () => {
+  const before = baseManifest();
+  const after = clone(before);
+  const { photoCredit, photoSource, photoLicense, ...image } = verifiedImage("new-dish", 44);
+  const illustration = {
+    ...image, catalogId: image.id, label: "New dish", query: "new dish", surface: "Matlyst",
+    kind: "KI-illustrasjon", generatedFoodPixels: true, largeSourceMethod: "high-resolution-redraw",
+    generationTaskId: "1b9bf3a6-a64f-452e-8824-7424924f1f11",
+  };
+  after.images.push(illustration);
+  assert.equal(verifyPreservedMatlystApprovals(before, after).added, 1);
+  for (const [field, value, error] of [
+    ["generationTaskId", "missing", /provenance/u],
+    ["generatedFoodPixels", false, /provenance/u],
+    ["largeSourceOriginalPath", "unverified.png", /provenance/u],
+    ["largeSourceOriginalSha256", "invalid", /invalid/u],
+    ["photoCredit", photoCredit, /provenance/u],
+    ["photoSource", photoSource, /provenance/u],
+    ["photoLicense", photoLicense, /provenance/u],
+  ]) {
+    const invalid = clone(after);
+    invalid.images[44][field] = value;
+    assert.throws(() => verifyPreservedMatlystApprovals(before, invalid), error);
+  }
+  const changed = clone(after);
+  changed.images[44].generationTaskId = "ad474076-e925-4245-b34c-abc9857083c7";
+  assert.throws(() => verifyPreservedMatlystApprovals(after, changed), /approved/u);
+});
