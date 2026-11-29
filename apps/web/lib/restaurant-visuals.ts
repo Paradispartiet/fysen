@@ -166,6 +166,31 @@ const starbucksBranches: ReadonlyArray<readonly [string, string]> = [
   ]
 ];
 
+const bigBite = {
+  logo: "/restaurants/big-bite/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Big_Bite_Logo.svg",
+} as const;
+const bigBiteBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "big bite byporten",
+    "jernbanetorget 6"
+  ],
+  [
+    "big bite manglerud",
+    "plogveien 6"
+  ],
+  [
+    "big bite oslo city",
+    "stenersgata 1e"
+  ],
+  [
+    "big bite storo",
+    "vitaminveien 7 9"
+  ]
+];
+
 const byporten = {
   logo: "/restaurants/egon-byporten/logo.svg",
   exterior: null,
@@ -507,6 +532,7 @@ function normalized(value: string): string {
 /** Match the branch and street address, independent of archive/live IDs. */
 export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const address = normalized(restaurant.address);
+  if (bigBiteBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return bigBite;
   if (starbucksBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return starbucks;
   if (mcdonaldsBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return mcdonalds;
   if (burgerKingBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return burgerKing;

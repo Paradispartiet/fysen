@@ -2,6 +2,18 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { restaurantVisuals } from '../lib/restaurant-visuals.ts';
 
+test("Big Bite logo matches only four catalog identities", () => {
+ for (const [name,address] of [["Big Bite Byporten","Jernbanetorget 6"],["Big Bite Manglerud","Plogveien 6"],["Big Bite Oslo City","Stenersgata 1E"],["Big Bite Storo","Vitaminveien 7-9"]]) {
+  const visual=restaurantVisuals({name,address:address+", Oslo"});
+  assert.equal(visual?.logo,"/restaurants/big-bite/logo.svg");
+  assert.equal(visual.exterior,null);
+  assert.equal(visual.interior,null);
+  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+ }
+});
+
+
 test("Starbucks wordmark matches only three catalog identities", () => {
  for (const [name,address] of [["Starbucks Aker Brygge","Stranden 7"],["Starbucks Bogstadveien","Bogstadveien 60A"],["Starbucks Grønland","Grønlandsleiret 1"]]) {
   const visual=restaurantVisuals({name,address:address+", Oslo"});
