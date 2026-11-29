@@ -495,3 +495,13 @@ test('Lorry filtered exterior preserves original, year and source rights', () =>
  assert.equal(p.interior,null);
  assert.equal(p.photoCredit,'Helge Høifødt');
 });
+
+test('Louise filtered facade preserves historical metadata and original', () => {
+ const p=restaurantVisuals({name:'D/S Louise',address:'Stranden 3'});
+ assert.equal(p.exterior,'/restaurants/louise/exterior-filter-v1.webp');
+ assert.equal(p.exteriorOriginal,'/restaurants/louise/exterior.jpg');
+ assert.equal(p.photoTreatment,'filter');
+ assert.equal(p.photoDate,'2008-03-09');
+ assert.equal(p.photoCredit,'Andy Mitchell');
+ assert.equal(restaurantVisuals({name:'D/S Louise',address:'Stranden 30'}),null);
+});
