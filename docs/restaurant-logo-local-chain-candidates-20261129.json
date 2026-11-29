@@ -5,7 +5,7 @@
     {
       "id": "bislett-kebab-house",
       "source": "https://www.bislettkebabhouse.no/our-stores",
-      "status": "candidate-only",
+      "status": "originals-verified-visual-and-rights-review-pending",
       "restaurants": [
         {
           "name": "Bislett Kebab House Bislett",
@@ -91,7 +91,17 @@
       ],
       "identitySource": "https://www.bislettkebabhouse.no/our-stores",
       "logoCandidate": "https://static.wixstatic.com/media/6b3973_b04a684840ae4c1bb0bd8d70d5406253~mv2.png",
-      "logoNote": "Official branch page links white BKH logo; original asset retrieval and background contrast review pending. Site reserves rights; permission not confirmed."
+      "logoNote": "Official branch page links white BKH logo; original asset retrieval and background contrast review pending. Site reserves rights; permission not confirmed.",
+      "files": [
+        {
+          "file": "bislett.png",
+          "width": 946,
+          "height": 946,
+          "bytes": 61953,
+          "sha256": "b91fcd75940d31195667b70865c1aed523679b98b7dbfbcc59055739dca7e168"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46247248149/artifacts/15303989790"
     },
     {
       "id": "lett",
@@ -185,7 +195,7 @@
     {
       "id": "digg",
       "source": "https://digg.no/",
-      "status": "candidate-only",
+      "status": "originals-verified-visual-and-rights-review-pending",
       "restaurants": [
         {
           "name": "DIGG Bislett",
@@ -265,12 +275,22 @@
       ],
       "officialTorggata": "https://digg.no/torggata",
       "identitySource": "https://digg.no/",
-      "logoCandidate": "https://images.squarespace-cdn.com/content/v1/5e9d8dc90d780c124198c4a8/4f66f6ea-5abf-40b4-b9a5-b1c7f5385bcb/DIGG+LOGO+GOOGLE.png"
+      "logoCandidate": "https://images.squarespace-cdn.com/content/v1/5e9d8dc90d780c124198c4a8/4f66f6ea-5abf-40b4-b9a5-b1c7f5385bcb/DIGG+LOGO+GOOGLE.png",
+      "files": [
+        {
+          "file": "digg.png",
+          "width": 1970,
+          "height": 2024,
+          "bytes": 130709,
+          "sha256": "49100488c2c4ef614a54a6388681c601b092519e6886e55ccb05a8165a164744"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46247248149/artifacts/15303989790"
     },
     {
       "id": "pizzabakeren",
       "source": "https://www.pizzabakeren.no/",
-      "status": "candidate-only",
+      "status": "originals-verified-visual-and-rights-review-pending",
       "restaurants": [
         {
           "name": "Pizzabakeren Ensjø",
@@ -297,6 +317,56 @@
       "logoCandidates": [
         "https://static.pizzabakeren.com/resources/img/logo.png",
         "https://static.pizzabakeren.com/resources/img/logo_bubble.png"
+      ],
+      "files": [
+        {
+          "file": "pizzabakeren.png",
+          "width": 271,
+          "height": 124,
+          "bytes": 3445,
+          "sha256": "ac10505bf7b332c7bdec0f3e588a24b451af1f1b32a41dc54ed7a669e281f475"
+        },
+        {
+          "file": "pizzabakeren-bubble.png",
+          "width": 32,
+          "height": 30,
+          "bytes": 3077,
+          "sha256": "f3975aa50a8d53f8609f41b41a8c94f43835e9701778d23fa5345b9762fd4316"
+        }
+      ],
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46247248149/artifacts/15303989790"
+    },
+    {
+      "id": "big-bite",
+      "source": "https://commons.wikimedia.org/wiki/File:Big_Bite_Logo.svg",
+      "identitySource": "https://www.bigbite.no/takeaway-meny/",
+      "status": "original-verified-license-metadata-conflict",
+      "branch": "feat/big-bite-catalog-logo",
+      "files": [
+        {
+          "file": "logo.svg",
+          "bytes": 9292,
+          "sha256": "225823fe15003ddfcda5b6191b338602f18af38761ac6aeb36b3c5d334140dd0"
+        }
+      ],
+      "review": "Commons description declares PD-textlogo; structured metadata lists copyrighted and CC BY 4.0. Do not represent either as conclusively verified rights. Current branding and Oslo City address suffix also pending.",
+      "restaurants": [
+        {
+          "name": "Big Bite Byporten",
+          "address": "Jernbanetorget 6, 0154 Oslo"
+        },
+        {
+          "name": "Big Bite Manglerud",
+          "address": "Plogveien 6, 0679 Oslo"
+        },
+        {
+          "name": "Big Bite Oslo City",
+          "address": "Stenersgata 1E, 0050 Oslo"
+        },
+        {
+          "name": "Big Bite Storo",
+          "address": "Vitaminveien 7-9, 0485 Oslo"
+        }
       ]
     }
   ]
