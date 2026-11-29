@@ -2,41 +2,41 @@ type RestaurantIdentity = { readonly name: string; readonly address: string };
 
 const byporten = {
   logo: "/restaurants/egon-byporten/logo.svg",
-  exterior: "/restaurants/egon-byporten/exterior.webp",
-  interior: "/restaurants/egon-byporten/interior.webp",
+  exterior: null,
+  interior: null,
   sourceUrl: "https://egon.no/restauranter/oslo/egon-byporten",
 } as const;
 
 const karlJohan = {
   logo: byporten.logo,
-  exterior: "/restaurants/egon-karl-johan/exterior.webp",
-  interior: "/restaurants/egon-karl-johan/interior.webp",
+  exterior: null,
+  interior: null,
   sourceUrl: "https://egon.no/restauranter/oslo/egon-karl-johan",
 } as const;
 
 const nordstrand = {
   logo: byporten.logo,
-  exterior: "/restaurants/egon-nordstrand/exterior.webp",
+  exterior: null,
   interior: null,
   sourceUrl: "https://egon.no/restauranter/oslo/egon-nordstrand",
 } as const;
 
 const storo = {
   logo: byporten.logo,
-  exterior: "/restaurants/egon-storo/exterior.webp",
-  interior: "/restaurants/egon-storo/interior.webp",
+  exterior: null,
+  interior: null,
   sourceUrl: "https://egon.no/restauranter/oslo/egon-storo",
 } as const;
 
 const ulleval = {
   logo: byporten.logo,
-  exterior: "/restaurants/egon-ullevaal/exterior.webp",
+  exterior: null,
   interior: null,
   sourceUrl: "https://egon.no/restauranter/oslo/egon-ullevaal",
 } as const;
 
 const peppesEnsjo = {
-  logo: null,
+  logo: "/restaurants/peppes/logo.svg",
   exterior: "/restaurants/peppes-ensjo/exterior.jpg",
   interior: null,
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Peppes_Pizza_p%C3%A5_Ensj%C3%B8_(oktober_2017).jpg",
@@ -46,13 +46,273 @@ const peppesEnsjo = {
 } as const;
 
 const peppesStortingsgata = {
-  logo: null,
+  logo: "/restaurants/peppes/logo.svg",
   exterior: "/restaurants/peppes-stortingsgata/exterior.jpg",
   interior: null,
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Peppes_Pizza_Stortingsgata_(2017-01-08).jpg",
   photoCredit: "Kjetil Ree",
   photoDate: "2017-01-08",
   licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+} as const;
+
+
+const peppesLogoOnly = {
+  logo: "/restaurants/peppes/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://live.peppes.no/about/restaurants",
+} as const;
+
+// Catalog-verified branch name and address pairs; never share branch photos.
+const peppesLogoBranches: ReadonlyArray<readonly [string, RegExp]> = [
+  ["peppes pizza grorud", /^bergensveien 2 ?a(?: |$)/u],
+  ["peppes pizza hauketo", /^nedre prinsdals vei 1(?: |$)/u],
+  ["peppes pizza lambertseter", /^oberst rodes vei 42(?: |$)/u],
+  ["peppes pizza løren", /^lørenveien 42(?: |$)/u],
+  ["peppes pizza nydalen", /^nydalsveien 36 ?a(?: |$)/u],
+  ["peppes pizza oslo s", /^jernbanetorget 1(?: |$)/u],
+  ["peppes pizza røa", /^griniveien 1(?: |$)/u],
+  ["peppes pizza skøyen", /^karenslyst allé 18(?: |$)/u],
+  ["peppes pizza solli plass", /^henrik ibsens gate 100(?: |$)/u],
+  ["peppes pizza tåsen", /^tåsenveien 31 ?a(?: |$)/u],
+];
+
+const delicatessen = {
+  logo: "/restaurants/delicatessen/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://delicatessen.no/wp-content/themes/delicatessen/assets/img/logo_fp.svg",
+} as const;
+
+const delicatessenBranches: ReadonlyArray<readonly [string, RegExp]> = [
+  ["delicatessen grünerløkka", /^søndre gate 8(?: |$)/u],
+  ["delicatessen aker brygge", /^holmens gate 2(?: |$)/u],
+  ["delicatessen majorstuen", /^vibes gate 8(?: |$)/u],
+];
+
+const olivia = {
+  logo: "/restaurants/olivia/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://oliviarestauranter.no/wp-content/uploads/2022/11/logo.svg",
+} as const;
+
+const oliviaBranches: ReadonlyArray<readonly [string, RegExp]> = [
+  ["aker brygge", /^stranden 3(?: |$)/u],
+  ["tjuvholmen", /^bryggegangen 4(?: |$)/u],
+  ["hegdehaugsveien", /^hegdehaugsveien 34(?: |$)/u],
+  ["østbanehallen", /^jernbanetorget 1(?: |$)/u],
+  ["eger", /^karl johans gate 23(?: |$)/u],
+];
+
+const dognvill = {
+  logo: "/restaurants/dognvill/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://cdn.prod.website-files.com/5faa24a9aaffbb0d83d7dcda/647cdafb20dd96af7c16965b_Asset%201.svg",
+} as const;
+
+const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
+  ["vulkan", /^vulkan 12(?: |$)/u],
+  ["tjuvholmen", /^lille stranden 10(?: |$)/u],
+  ["bjørvika", /^operagata 6(?: |$)/u],
+];
+
+const lorry = {
+ logo: "/restaurants/lorry/logo.png",
+ exterior: "/restaurants/lorry/exterior.jpg",
+ interior: null,
+ interiorIllustrationSource: "https://lorry.no/",
+ sourceUrl: "https://commons.wikimedia.org/wiki/File:Parkveien_12_med_restaurant_Lorry.jpg",
+ photoCredit: "Helge Høifødt",
+ photoDate: "2020-04-22",
+ licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+} as const;
+
+const schroder = {
+ logo: null,
+ exterior: "/restaurants/schroder/exterior.jpg",
+ interior: "/restaurants/schroder/interior.jpg",
+ interiorPhoto: {
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Restaurant_Schr%C3%B8der_Oslo_with_painting_of_Youngstorget.jpg",
+  photoCredit: "Helge Høifødt",
+  photoDate: "2016-01-22",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+ },
+ sourceUrl: "https://commons.wikimedia.org/wiki/File:Restaurant_Schroder.JPG",
+ photoCredit: "Helge Høifødt",
+ photoDate: "2007-06-09",
+ licenseUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+} as const;
+
+const palmyra = {
+ logo: null,
+ exterior: "/restaurants/palmyra/exterior.jpg",
+ interior: null,
+ sourceUrl: "https://commons.wikimedia.org/wiki/File:Palmyra_Cafe_-_2017-02-12.jpg",
+ photoCredit: "Kjetil Ree",
+ photoDate: "2017-02-12",
+ licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+} as const;
+
+const louise = {
+ logo: "/restaurants/louise/logo.svg",
+ exterior: "/restaurants/louise/exterior.jpg",
+ interior: null,
+ sourceUrl: "https://commons.wikimedia.org/wiki/File:DS_Louise_Restaurant%2C_Aker_Brygge_(2327057427).jpg",
+ photoCredit: "Andy Mitchell",
+ photoDate: "2008-03-09",
+ licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+} as const;
+
+const kaffistova = {
+ logo: "/restaurants/kaffistova/logo.png",
+ exterior: null,
+ interior: null,
+ sourceUrl: "https://www.kaffistova.no/",
+ interiorIllustrationSource: "https://www.kaffistova.no/",
+} as const;
+
+const dominos = {
+  logo: "/restaurants/dominos/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://media.dominos.com/assets/files/logos_svg.zip",
+} as const;
+
+const dominosBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "domino s pizza grorud",
+    "bergensveien 2 4"
+  ],
+  [
+    "domino s pizza grünerløkka",
+    "thorvald meyers gate 72"
+  ],
+  [
+    "domino s pizza hauketo",
+    "hauketoveien 8"
+  ],
+  [
+    "domino s pizza helsfyr",
+    "strømsveien 96"
+  ],
+  [
+    "domino s pizza lambertseter",
+    "langbølgen 5"
+  ],
+  [
+    "domino s pizza løren",
+    "lørenveien 50"
+  ],
+  [
+    "domino s pizza majorstuen",
+    "sørkedalsveien 9"
+  ],
+  [
+    "domino s pizza nydalen",
+    "fernanda nissens gate 3a"
+  ],
+  [
+    "domino s pizza pilestredet",
+    "pilestredet 57"
+  ],
+  [
+    "domino s pizza skøyen",
+    "engebrets vei 7"
+  ],
+  [
+    "domino s pizza storgata",
+    "kirkeristen 6"
+  ],
+  [
+    "domino s pizza tveita",
+    "tvetenveien 150"
+  ],
+  [
+    "domino s pizza ullevål",
+    "sognsveien 75a"
+  ]
+];
+
+const espressoHouse = {
+  logo: "/restaurants/espresso-house/logo.png",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://cdn.sanity.io/files/6gp95ld1/productionv3/7930abdfabe2b4e4da4965cdda13156788923de7.zip",
+} as const;
+
+const espressoHouseBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "espresso house aker brygge",
+    "stranden 1"
+  ],
+  [
+    "espresso house valkyriegata",
+    "valkyriegata 9"
+  ],
+  [
+    "espresso house byporten",
+    "jernbanetorget 6"
+  ],
+  [
+    "espresso house glasmagasinet",
+    "stortorvet 9"
+  ],
+  [
+    "espresso house hovedhallen",
+    "jernbanetorget 1"
+  ],
+  [
+    "espresso house linderud senter",
+    "erich mogensøns vei 38"
+  ],
+  [
+    "espresso house pilestredet",
+    "pilestredet 39d"
+  ],
+  [
+    "espresso house solli plass",
+    "henrik ibsens gate 90d"
+  ]
+];
+
+const mammaItaliana = { logo: "/restaurants/mamma-italiana/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Mamma+Pizza+Osteria+Italiana+logo-1920w.png" } as const;
+const mammaMare = { logo: "/restaurants/mamma-mare/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Logo-Osteria-del-Mare-copia-1920w.png" } as const;
+const mammaSole = { logo: "/restaurants/mamma-sole/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Osteria+del+Sole+logo-1920w.png" } as const;
+const lofthus = { logo: "/restaurants/lofthus/logo.png", exterior: null, interior: null, sourceUrl: "https://images.squarespace-cdn.com/content/v1/63370b3ed561825e9ea2107c/e3ee7280-529d-4442-8ed2-a2f71d5795a3/logo2.png?format=1500w" } as const;
+
+const engebret = {
+  logo: null,
+  exterior: "/restaurants/engebret/exterior.jpg",
+  exteriorOriginal: "/restaurants/engebret/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Engebret_1.jpg",
+  photoCredit: "Anne-Sophie Ofrim",
+  photoDate: "2011-04-20",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+} as const;
+
+const theatercafeen = {
+  logo: null,
+  exterior: "/restaurants/theatercafeen/exterior.jpg",
+  exteriorOriginal: "/restaurants/theatercafeen/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Theatercafeen_01.jpg",
+  photoCredit: "Larry Lamsa",
+  photoDate: "2015-10-18",
+  licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+} as const;
+
+const frognerseteren = {
+  logo: null,
+  exterior: "/restaurants/frognerseteren/exterior.jpg",
+  exteriorOriginal: "/restaurants/frognerseteren/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Frogners%C3%A6teren_restaurant.jpg",
+  photoCredit: "Bjørn Erik Pedersen",
+  photoDate: "2009-03-18",
+  licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
 } as const;
 
 function normalized(value: string): string {
@@ -62,10 +322,36 @@ function normalized(value: string): string {
 /** Match the branch and street address, independent of archive/live IDs. */
 export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const address = normalized(restaurant.address);
+  if (normalized(restaurant.name) === "kaffistova" &&
+      (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
+  const name = normalized(restaurant.name);
+  if (["frognerseteren finstua", "frognerseteren"].includes(name) && /^holmenkollveien 200(?: |$)/u.test(address)) return frognerseteren;
+  if (["theatercaféen", "theatercafeen"].includes(name) && /^stortingsgata 24(?: |$)/u.test(address)) return theatercafeen;
+  if (["engebret café", "engebret cafe"].includes(name) && /^bankplassen 1(?: ?b)?(?: |$)/u.test(address)) return engebret;
+  if (["mamma pizza", "mamma pizza osteria italiana"].includes(name) && /^dronningens gate 22(?: |$)/u.test(address)) return mammaItaliana;
+  if (["mamma pizza vika", "mamma pizza osteria di mare"].includes(name) && /^ruseløkkveien 26(?: |$)/u.test(address)) return mammaMare;
+  if (["mamma pizza nydalen", "mamma pizza osteria del sole"].includes(name) && /^nydalsveien 30 ?a(?: |$)/u.test(address)) return mammaSole;
+  if (["lofthus samvirkelag røa", "lofthus samvirkelag"].includes(name) && /^tore hals mejdells vei 5(?: |$)/u.test(address)) return lofthus;
+  if (["lofthus samvirkelag torshov", "lofthus samvirkelag"].includes(name) && /^åsengata 42 ?a(?: |$)/u.test(address)) return lofthus;
+  if (dominosBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return dominos;
+  if (espressoHouseBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return espressoHouse;
+  if (delicatessenBranches.some(([branchName, street]) =>
+    (name === branchName || name === "delicatessen") && street.test(address))) return delicatessen;
+  if (oliviaBranches.some(([branch, street]) =>
+    (name === "olivia" || name === `olivia ${branch}`) && street.test(address))) return olivia;
+  if (dognvillBranches.some(([branch, street]) =>
+    ["døgnvill", "døgnvill burger", `døgnvill ${branch}`, `døgnvill burger ${branch}`].includes(name) &&
+    street.test(address))) return dognvill;
+  if (name === "restaurant schrøder" && /^waldemar thranes gate 8(?: |$)/u.test(address)) return schroder;
+  if (["palmyra café", "palmyra cafe"].includes(name) && /^norbygata 15 ?a(?: |$)/u.test(address)) return palmyra;
+  if (["d s louise", "d s louise restaurant bar", "louise restaurant bar"].includes(name) && /^stranden 3(?: |$)/u.test(address)) return louise;
+  if (normalized(restaurant.name) === "lorry restaurant" &&
+      /^parkveien 12(?: |$)/u.test(address)) return lorry;
   if (normalized(restaurant.name) === "peppes pizza stortingsgata" &&
       /^stortingsgata 4(?: |$)/u.test(address)) return peppesStortingsgata;
   if (normalized(restaurant.name) === "peppes pizza ensjø" &&
       /^rolf hofmos gate 34(?: |$)/u.test(address)) return peppesEnsjo;
+  if (peppesLogoBranches.some(([branchName, street]) => name === branchName && street.test(address))) return peppesLogoOnly;
   if (["egon ullevål", "egon ullevaal"].includes(normalized(restaurant.name)) &&
       /^sognsveien 77 ?c(?: |$)/u.test(address)) return ulleval;
   if (normalized(restaurant.name) === "egon storo" &&

@@ -31,13 +31,38 @@ export function findDishImage(dishId?: string | null, query?: string) {
     ?? (query ? entries.find((image) => normalize(image.query) === normalize(query)) : undefined);
 }
 
-export function DishEditorialImage({ dishId, query, className = "", priority = false }: {
-  dishId?: string | null; query?: string; className?: string; priority?: boolean;
+function hasImageCredit(image: DishImageEntry): boolean {
+  return Boolean(image.photoCredit || image.kind.toLowerCase().includes("illustrasjon"));
+}
+
+function ImageCredit({ image }: { image: DishImageEntry }) {
+  if (!image.photoCredit) return <EditorialCreditLabel kind="ai" />;
+  return (
+    <>
+      {image.photoSource ? <a href={image.photoSource} target="_blank" rel="noopener noreferrer">{image.photoCredit}</a> : image.photoCredit}
+      {image.photoLicense ? <> · <a href={image.photoLicense} target="_blank" rel="noopener noreferrer"><EditorialCreditLabel kind="license" /></a></> : null}
+    </>
+  );
+}
+
+export function DishEditorialAttribution({ dishId, query }: { dishId?: string | null; query?: string }) {
+  const image = findDishImage(dishId, query);
+  if (!image || !hasImageCredit(image)) return null;
+  return (
+    <section className="dishKnowledgeSources" aria-label="Bildekreditering">
+      <h3>Bildekreditering</h3>
+      <p className="dishEditorialCredit"><ImageCredit image={image} /></p>
+    </section>
+  );
+}
+
+export function DishEditorialImage({ dishId, query, className = "", priority = false, showCredit = true, thumbnail = false }: {
+  dishId?: string | null; query?: string; className?: string; priority?: boolean; showCredit?: boolean; thumbnail?: boolean;
 }) {
   const image = findDishImage(dishId, query);
   if (!image) return null;
   const master = image.largeViewEnabled === true && image.largeSource;
-  const file = master || image.atlas;
+  const file = thumbnail ? image.atlas : master || image.atlas;
   return (
     <figure className={`dishEditorialFigure ${className}`}>
       {/* The approved native-resolution AVIF is displayed in place, not opened in another tab. */}
@@ -50,15 +75,12 @@ export function DishEditorialImage({ dishId, query, className = "", priority = f
         alt={`${image.kind} av ${image.label}, ikke restaurantfoto`}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
-        width={master ? image.largeSourceNativeWidth : undefined}
-        height={master ? image.largeSourceNativeHeight : undefined}
+        width={!thumbnail && master ? image.largeSourceNativeWidth : undefined}
+        height={!thumbnail && master ? image.largeSourceNativeHeight : undefined}
       />
-      {image.photoCredit ? (
-        <figcaption className="dishEditorialCredit">
-          {image.photoSource ? <a href={image.photoSource} target="_blank" rel="noopener noreferrer">{image.photoCredit}</a> : image.photoCredit}
-          {image.photoLicense ? <> · <a href={image.photoLicense} target="_blank" rel="noopener noreferrer"><EditorialCreditLabel kind="license" /></a></> : null}
-        </figcaption>
-      ) : image.kind.toLowerCase().includes("illustrasjon") ? <figcaption className="dishEditorialCredit"><EditorialCreditLabel kind="ai" /></figcaption> : null}
+      {showCredit && hasImageCredit(image) ? (
+        <figcaption className="dishEditorialCredit"><ImageCredit image={image} /></figcaption>
+      ) : null}
     </figure>
   );
 }

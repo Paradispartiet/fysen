@@ -4,54 +4,32 @@ import type { DishSearchResult } from "@fysen/contracts";
 import { useState } from "react";
 import { usePreviewLocale } from "./language-preview";
 import { resultText, type ResultMessageKey } from "../lib/result-messages";
-import { filterSearchResults, oneResultPerRestaurant } from "../lib/search-result-filters";
+import { MapText } from "./map-text";
+import { filterSearchResults } from "../lib/search-result-filters";
 import { DishResult } from "./dish-result";
-import { TrackedExternalLink } from "./tracked-external-link";
+import { RestaurantMap } from "./restaurant-map";
+import { restaurantCoordinateRows } from "../lib/restaurant-coordinate-data";
+import { formatDishPrice } from "../lib/dish-price";
+import { safeMapMenuUrl, type MapEvidenceBySlug } from "../lib/map-menu-evidence";
 import styles from "./search-results.module.css";
-
-function osmEmbedUrl(latitude: number, longitude: number): string {
-  const deltaLatitude = 0.006;
-  const deltaLongitude = 0.012;
-  const bounds = [
-    longitude - deltaLongitude,
-    latitude - deltaLatitude,
-    longitude + deltaLongitude,
-    latitude + deltaLatitude,
-  ].join(",");
-  const params = new URLSearchParams({
-    bbox: bounds,
-    layer: "mapnik",
-    marker: [latitude, longitude].join(","),
-  });
-  return "https://www.openstreetmap.org/export/embed.html?" + params.toString();
-}
-
-function osmPageUrl(latitude: number, longitude: number): string {
-  const params = new URLSearchParams({ mlat: String(latitude), mlon: String(longitude) });
-  return "https://www.openstreetmap.org/?" + params.toString() +
-    "#map=16/" + latitude + "/" + longitude;
-}
-
-function directionsUrl(latitude: number, longitude: number): string {
-  return "https://www.google.com/maps/dir/?api=1&destination=" +
-    encodeURIComponent(latitude + "," + longitude);
-}
 
 interface SearchResultsProps {
   readonly primaryResults: DishSearchResult[];
   readonly nearResults: DishSearchResult[];
   readonly hasLocation: boolean;
   readonly searchLimitReached: boolean;
+  readonly city?: string;
+  readonly query?: string;
+  readonly mapAlreadyVisible?: boolean;
 }
 
-export function SearchResults({ primaryResults, nearResults, hasLocation, searchLimitReached }: SearchResultsProps) {
+export function SearchResults({ primaryResults, nearResults, hasLocation, searchLimitReached, city = "Oslo", query = "", mapAlreadyVisible = false }: SearchResultsProps) {
   const locale = usePreviewLocale();
   const t = (key: ResultMessageKey, values?: Record<string, string | number>) => resultText(locale, key, values);
   const [openNow, setOpenNow] = useState(false);
   const [priceCap, setPriceCap] = useState("");
   const [distanceCap, setDistanceCap] = useState("");
   const [showMap, setShowMap] = useState(false);
-  const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
 
   const filters = {
     openNow,
@@ -61,8 +39,17 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
   const filteredPrimary = filterSearchResults(primaryResults, filters);
   const filteredNear = filterSearchResults(nearResults, filters);
   const visibleResults = [...filteredPrimary, ...filteredNear];
-  const restaurants = oneResultPerRestaurant(visibleResults);
-  const selected = restaurants.find((result) => result.restaurant.slug === selectedSlug) ?? restaurants[0] ?? null;
+  const showOsloMap = city.toLocaleLowerCase("nb-NO") === "oslo" && !mapAlreadyVisible;
+  const menuEvidence = new Map<string, MapEvidenceBySlug[string]>();
+  for (const result of filteredPrimary) {
+    if (!safeMapMenuUrl(result.menu.sourceUrl)) continue;
+    const entries = menuEvidence.get(result.restaurant.slug) ?? [];
+    entries.push({ name: result.dish.name, sourceUrl: result.menu.sourceUrl, date: result.menu.lastCheckedAt,
+      price: formatDishPrice(result.dish, locale), origin: "live", menuItemId: result.menuItemId });
+    menuEvidence.set(result.restaurant.slug, entries);
+  }
+  const evidence = Object.fromEntries(menuEvidence);
+  const mappedRows = restaurantCoordinateRows.filter(row => menuEvidence.has(row[0]));
   const filterActive = openNow || priceCap !== "" || (hasLocation && distanceCap !== "");
   const total = primaryResults.length + nearResults.length;
 
@@ -108,7 +95,7 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
           <p className={styles.count} role="status" aria-live="polite">
             {t("count", { visible: visibleResults.length, total })}
           </p>
-          <button
+          {showOsloMap ? <button
             className={styles.mapToggle}
             type="button"
             aria-expanded={showMap}
@@ -116,7 +103,7 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
             onClick={() => setShowMap((value) => !value)}
           >
             {showMap ? t("hideMap") : t("showMap")}
-          </button>
+          </button> : null}
         </div>
         <p className={styles.limitNote}>
           {t("filterScope")}
@@ -125,56 +112,11 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
         </p>
       </div>
 
-      {showMap ? (
+      {showMap && showOsloMap ? (
         <section className={styles.mapPanel} id="fysen-search-map" aria-label={t("mapRegion")}>
-          {selected ? (
-            <>
-              <div className={styles.mapChoices} role="group" aria-label={t("chooseRestaurant")}>
-                {restaurants.map((result) => (
-                  <button
-                    type="button"
-                    key={result.restaurant.slug}
-                    className={selected.restaurant.slug === result.restaurant.slug ? styles.selectedRestaurant : styles.restaurantChoice}
-                    aria-pressed={selected.restaurant.slug === result.restaurant.slug}
-                    onClick={() => setSelectedSlug(result.restaurant.slug)}
-                  >
-                    <strong>{result.restaurant.name}</strong>
-                    <span>{result.match.type === "fuzzy" ? t("similar") : t("verified")}</span>
-                  </button>
-                ))}
-              </div>
-              <div className={styles.mapArea}>
-                <iframe
-                  key={selected.restaurant.slug}
-                  title={t("mapTitle", { name: selected.restaurant.name })}
-                  src={osmEmbedUrl(selected.restaurant.latitude, selected.restaurant.longitude)}
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                />
-                <div className={styles.mapFooter}>
-                  <strong>{selected.restaurant.name}</strong>
-                  <span>{selected.restaurant.address}, {selected.restaurant.city}</span>
-                  <div className={styles.mapLinks}>
-                    <a href={osmPageUrl(selected.restaurant.latitude, selected.restaurant.longitude)} target="_blank" rel="noreferrer">
-                      {t("largeMap")} ↗
-                    </a>
-                    <TrackedExternalLink
-                      href={directionsUrl(selected.restaurant.latitude, selected.restaurant.longitude)}
-                      impressionId={selected.impressionId}
-                      eventType="directions_clicked"
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {t("directions")} ↗
-                    </TrackedExternalLink>
-                  </div>
-                </div>
-              </div>
-            </>
-          ) : <p className={styles.empty}>{t("emptyMap")}</p>}
-          <p className={styles.mapNote}>
-            {t("mapNote")}
-          </p>
+          {mappedRows.length ? <RestaurantMap rows={mappedRows} dishQuery={query} evidence={evidence} /> :
+            <p className={styles.empty}><MapText message="noSafeMatches" /></p>}
+          <p className={styles.mapNote}><MapText message="mapNote" /></p>
         </section>
       ) : null}
 

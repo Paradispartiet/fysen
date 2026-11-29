@@ -1,0 +1,65 @@
+name: Stage exact official chain logo files
+on:
+  push:
+    branches: [feat/dominos-espresso-house-original-logos]
+    paths: ['.github/workflows/stage-dominos-espresso-logos.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/feat/dominos-espresso-house-original-logos'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned original packs
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 35 --max-filesize 25000000 'https://media.dominos.com/assets/files/logos_svg.zip' -o "$RUNNER_TEMP/dominos.zip"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 35 --max-filesize 25000000 'https://cdn.sanity.io/files/6gp95ld1/productionv3/7930abdfabe2b4e4da4965cdda13156788923de7.zip' -o "$RUNNER_TEMP/espresso-house.zip"
+          echo "14640d261dede0548cfe98297a1c5bb568b472ae067e1333f60691d3be2beb2c  $RUNNER_TEMP/dominos.zip" | sha256sum -c -
+          echo "7751f626851fc2855f7c80f2049e50a2624c8dd0b2eff9edd9510be300996255  $RUNNER_TEMP/espresso-house.zip" | sha256sum -c -
+      - name: Verify and stage two exact archive members
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, struct, zipfile
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          entries = [
+              ('dominos', 'svg', 'logos_svg/DPZ_2025_Logo_Tile_Blue_RGB.svg', 2001, 'https://media.dominos.com/assets/files/logos_svg.zip'),
+              ('espresso-house', 'png', 'Espresso House Logo/ROUND_LOGO/RGB/ESPRESSOHOUSE_LOGO_RGB-01.png', 221845, 'https://cdn.sanity.io/files/6gp95ld1/productionv3/7930abdfabe2b4e4da4965cdda13156788923de7.zip'),
+          ]
+          for brand, ext, member, size, url in entries:
+              archive = Path(os.environ['RUNNER_TEMP']) / (brand + '.zip')
+              with zipfile.ZipFile(archive) as z:
+                  assert z.getinfo(member).file_size == size
+                  data = z.read(member)
+              if ext == 'svg':
+                  assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+                  root = ET.fromstring(data)
+                  assert root.tag.endswith('}svg') or root.tag == 'svg'
+                  for el in root.iter():
+                      assert el.tag.split('}')[-1] not in {'script','foreignObject','image'}
+                      for k,v in el.attrib.items():
+                          assert not k.lower().startswith('on')
+                          if k.split('}')[-1] == 'href': assert v.startswith('#')
+              else:
+                  assert data[:8] == b'\x89PNG\r\n\x1a\n'
+                  w,h = struct.unpack('>II', data[16:24])
+                  assert 0 < w <= 10000 and 0 < h <= 10000
+                  print(brand, w,h)
+              target = Path('apps/web/public/restaurants') / brand
+              target.mkdir(parents=True, exist_ok=True)
+              (target / ('logo.' + ext)).write_bytes(data)
+              meta = {'sourceUrl':url,'archiveMember':member,'archiveSha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'alterations':'none','type':'official brand asset; trademark retained'}
+              (target / 'logo-source.json').write_text(json.dumps(meta,indent=2)+'\n')
+              print(brand, meta['sha256'])
+          PY
+      - name: Commit only the verified original logo files to this isolated branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/dominos/logo.svg apps/web/public/restaurants/dominos/logo-source.json apps/web/public/restaurants/espresso-house/logo.png apps/web/public/restaurants/espresso-house/logo-source.json
+          git commit -m 'Stage verified original chain logos'
+          git push origin HEAD:refs/heads/feat/dominos-espresso-house-original-logos

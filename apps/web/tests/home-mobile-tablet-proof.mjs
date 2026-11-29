@@ -208,6 +208,18 @@ try {
         const file = entry.largeViewEnabled === true && entry.largeSource ? entry.largeSource : entry.atlas;
         assert.ok((await image.getAttribute("src")).endsWith(`/dish-images/${file}`), entry.id);
       }
+      const carbonara = approved.find((image) => image.id === "pasta-carbonara");
+      assert.ok(carbonara);
+      const carbonaraImage = cards.nth(manifest.images.indexOf(carbonara)).locator("img.dishEditorialImage");
+      await carbonaraImage.scrollIntoViewIfNeeded();
+      const carbonaraDimensions = await carbonaraImage.evaluate(async (node) => {
+        await node.decode();
+        return [node.naturalWidth, node.naturalHeight];
+      });
+      assert.deepEqual(carbonaraDimensions, [carbonara.largeSourceNativeWidth, carbonara.largeSourceNativeHeight]);
+      if (output) await carbonaraImage.screenshot({
+        path: path.join(output, `${viewport.name}-carbonara.png`), animations: "disabled",
+      });
       const prosciutto = approved.find((image) => image.id === "pizza-prosciutto");
       assert.ok(prosciutto);
       const card = cards.nth(manifest.images.indexOf(prosciutto));
@@ -227,6 +239,61 @@ try {
       await page.locator(".dishPhotosPreview").click();
       assert.equal(await details.getAttribute("open"), null, "Gallery should close again");
       assert.equal(await page.locator(".dishPhotosGrid").isVisible(), false);
+
+      // Verify the compact encyclopedia cards independently of the gallery.
+      const learning = page.locator(".dishLearningSection");
+      const ramen = learning.locator("#learn-card-ramen");
+      await ramen.scrollIntoViewIfNeeded();
+      const picture = ramen.locator(".dishLearningCardHeader img.dishEditorialImage");
+      await picture.waitFor({ state: "visible" });
+      const geometry = await ramen.evaluate((card) => {
+        const heading = card.querySelector(".dishLearningCardHeading").getBoundingClientRect();
+        const photo = card.querySelector(".dishEditorialImage").getBoundingClientRect();
+        const title = card.querySelector("h3").getBoundingClientRect();
+        const summary = card.querySelector(":scope > p").getBoundingClientRect();
+        return { headingRight: heading.right, photoLeft: photo.left, photoTop: photo.top,
+          photoBottom: photo.bottom, photoWidth: photo.width, headingTop: heading.top,
+          titleTop: title.top, titleBottom: title.bottom, summaryTop: summary.top };
+      });
+      assert.ok(geometry.photoLeft >= geometry.headingRight - 1, "Image must be beside, not above, the heading");
+      assert.ok(Math.abs(geometry.photoTop - geometry.headingTop) <= 2, "Image and heading start on the same row");
+      assert.ok(geometry.photoWidth > 0 && geometry.photoWidth <= 101, "Image must be compact");
+      assert.ok(geometry.summaryTop >= Math.max(geometry.photoBottom, geometry.titleBottom) - 1);
+      assert.equal(await learning.locator(".dishLearningCard .dishEditorialCredit").count(), 0);
+      assert.ok((await picture.getAttribute("src")).endsWith("/" + (manifest.images.find((entry) => entry.id === "ramen").largeSource || manifest.images.find((entry) => entry.id === "ramen").atlas)));
+      await checkOverflow("Matleksikon");
+      if (output) await ramen.screenshot({ path: path.join(output, `${viewport.name}-matleksikon-card.png`), animations: "disabled" });
+      await ramen.locator(".dishLearningTitleButton").click();
+      const ramenDialog = page.getByRole("dialog", { name: "Ramen", exact: true });
+      await ramenDialog.waitFor({ state: "visible" });
+      async function checkKnowledgePhoto(dialog, entry) {
+        assert.ok(entry?.largeViewEnabled && entry.largeSource, "Expected an approved master image");
+        const photo = dialog.locator(".dishKnowledgeHeroPhoto img.dishEditorialImage");
+        await photo.waitFor({ state: "visible" });
+        assert.ok((await photo.getAttribute("src")).endsWith(`/dish-images/${entry.largeSource}`));
+        const actual = await photo.evaluate(async (node) => {
+          await node.decode();
+          const image = node.getBoundingClientRect();
+          const title = node.closest(".dishKnowledgeDialogHeader").querySelector("h2").getBoundingClientRect();
+          const shell = node.closest(".dishKnowledgeDialogShell");
+          return { width: node.naturalWidth, height: node.naturalHeight,
+            imageLeft: image.left, imageRight: image.right, imageWidth: image.width, titleRight: title.right,
+            clientWidth: shell.clientWidth, scrollWidth: shell.scrollWidth };
+        });
+        assert.deepEqual([actual.width, actual.height], [entry.largeSourceNativeWidth, entry.largeSourceNativeHeight]);
+        assert.ok(actual.imageWidth > 0 && actual.imageLeft >= actual.titleRight - 2,
+          "Detail image must be visible beside the heading");
+        assert.ok(actual.imageRight <= viewport.width + 2 && actual.scrollWidth <= actual.clientWidth + 2,
+          "Detail image must not cause horizontal overflow");
+        assert.equal(await dialog.locator(".dishKnowledgeHeroPhoto figcaption").count(), 0);
+      }
+      await checkKnowledgePhoto(ramenDialog, manifest.images.find((entry) => entry.id === "ramen"));
+      if (output) await ramenDialog.screenshot({ path: path.join(output, `${viewport.name}-matleksikon-detail.png`), animations: "disabled" });
+      const credit = ramenDialog.getByRole("region", { name: "Bildekreditering" });
+      assert.match(await credit.innerText(), /Pexels/u);
+      assert.ok(await credit.getByRole("link", { name: "Lisens" }).count());
+      await ramenDialog.getByRole("button", { name: "Lukk kunnskap om Ramen" }).click();
+      await ramenDialog.waitFor({ state: "hidden" });
 
       const dishSearch = await page.goto(`${base}/search?q=dal+makhani&city=Oslo`, { timeout: 60_000 });
       assert.equal(dishSearch?.status(), 200, "The Dal makhani search page must load");
@@ -252,6 +319,7 @@ try {
       await note.getByRole("button", { name: "Lær om retten" }).click();
       const knowledge = page.getByRole("dialog", { name: "Dal makhani" });
       await knowledge.getByRole("heading", { name: "Slik lager du dal makhani" }).waitFor({ state: "visible" });
+      await checkKnowledgePhoto(knowledge, dal);
       await knowledge.getByRole("button", { name: "Lukk kunnskap om Dal makhani" }).click();
       await knowledge.waitFor({ state: "hidden" });
       process.stdout.write(`PASS ${viewport.name} ${viewport.width}x${viewport.height}: gallery, Dal makhani image and Matleksikon, no overflow\n`);

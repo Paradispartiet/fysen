@@ -5,12 +5,18 @@ import { ArchivedMenuBrowse, ArchivedMenuResults } from "../../components/verifi
 import { archiveHasCity, getPublicMenuArchive, searchPublicMenuArchive, reconcileMenuVersions, type ArchivedMenuMatch, type PublicMenuArchive } from "../../lib/verified-menu-archive";
 import { NordicSearchNotice } from "../../components/nordic-search-notice";
 import { resolveNordicDishQuery } from "../../lib/nordic-dish-search";
+import { PageText } from "../../components/page-text";
+import { MapText } from "../../components/map-text";
 import { DishKnowledgeNote } from "../../components/dish-knowledge-note";
+import { RestaurantMap } from "../../components/restaurant-map";
+import { restaurantCoordinateRows } from "../../lib/restaurant-coordinate-data";
+import { formatDishPrice } from "../../lib/dish-price";
+import { archivedMenuPriceLabel } from "../../lib/archived-menu-price";
+import { safeMapMenuUrl, type MapEvidenceBySlug } from "../../lib/map-menu-evidence";
 import { SearchResults } from "../../components/search-results";
 import { DishSearch } from "../../components/dish-search";
 import { GlobalHeader } from "../../components/global-header";
 import { LocationControls } from "../../components/location-controls";
-import { PageText } from "../../components/page-text";
 import { SearchState } from "../../components/search-state";
 import { browseDishes, searchDishes } from "../../lib/fysen-api";
 import { withPublicBasePath } from "../../lib/public-path";
@@ -129,6 +135,32 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       : <PageText message={nearResults.length > 0 ? "noExact" : "noResults"} />
     : <PageText message="searchPrompt" />;
 
+  const mapView = first(params.view) === "map" && city.toLowerCase() === "oslo" && q.length >= 2;
+  const evidenceEntries = new Map<string, MapEvidenceBySlug[string]>();
+  function addEvidence(slug: string, entry: MapEvidenceBySlug[string][number]) {
+    const entries = evidenceEntries.get(slug) ?? [];
+    entries.push(entry);
+    evidenceEntries.set(slug, entries);
+  }
+  if (mapView) {
+    for (const result of primaryResults) {
+      if (!safeMapMenuUrl(result.menu.sourceUrl)) continue;
+      addEvidence(result.restaurant.slug, {
+        name: result.dish.name, sourceUrl: result.menu.sourceUrl,
+        date: result.menu.lastCheckedAt, origin: "live", price: formatDishPrice(result.dish), menuItemId: result.menuItemId,
+      });
+    }
+    for (const result of archiveMatches) {
+      if (!safeMapMenuUrl(result.sourceUrl)) continue;
+      addEvidence(result.restaurantSlug, {
+        name: result.name, sourceUrl: result.sourceUrl, date: result.observedAt, origin: "archive", price: archivedMenuPriceLabel(result.priceMinor, result.priceMaxMinor, result.priceKind, result.currency),
+      });
+    }
+  }
+  const mapEvidence: MapEvidenceBySlug = Object.fromEntries(evidenceEntries);
+  const mappedRows = mapView ? restaurantCoordinateRows.filter(row => Object.hasOwn(mapEvidence, row[0])) : [];
+  const missingMapCount = mapView ? Object.keys(mapEvidence).length - mappedRows.length : 0;
+
   return (
     <div className="resultsPage">
       <GlobalHeader results city={city} query={q}>
@@ -139,6 +171,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           latitude={hasLocation ? latitude : null}
           longitude={hasLocation ? longitude : null}
           sort={sort}
+          view={mapView ? "map" : undefined}
         />
       </GlobalHeader>
 
@@ -176,6 +209,18 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                 {q.length >= 2 ? <LocationControls hasLocation={hasLocation} sort={sort} /> : null}
               </div>
 
+              {city.toLowerCase() === "oslo" && q.length >= 2 ? (
+                <p><a href={mapView ? searchHref(q, city, latitude, longitude, sort) : searchHref(q, city, latitude, longitude, sort) + "&view=map"}><MapText message={mapView ? "backToList" : "showMatches"} /></a></p>
+              ) : null}
+
+              {mapView ? (
+                <>
+                  {error && !archive ? <p role="status"><MapText message="unavailable" /></p> : null}
+                  {missingMapCount > 0 ? <p><MapText message="missingPosition" values={{ count: missingMapCount }} /></p> : null}
+                  <RestaurantMap key={q} rows={mappedRows} dishQuery={q} evidence={mapEvidence} />
+                </>
+              ) : null}
+
               {nordicQuery ? <NordicSearchNotice canonicalQuery={nordicQuery.canonicalQuery} query={q} alternatives={nordicQuery.alternatives} href={searchHref(nordicQuery.canonicalQuery, city, latitude, longitude, sort)} hasArchive={Boolean(archive)} /> : null}
               <DishKnowledgeNote query={nordicQuery?.canonicalQuery ?? q} />
 
@@ -207,6 +252,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                 <SearchResults
                   primaryResults={primaryResults}
                   nearResults={nearResults}
+                  city={city}
+                  query={q}
+                  mapAlreadyVisible={mapView}
                   hasLocation={hasLocation}
                   searchLimitReached={data.complete !== true && data.results.length >= 20}
                 />

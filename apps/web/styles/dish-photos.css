@@ -184,10 +184,10 @@
 }
 
 /* South Indian lentil-and-vegetable sambar, not a bowl of idli.
-   768px standalone illustration on pure black, not a restaurant photo. */
+   Reviewed native photo with separate 512px thumbnail, not a restaurant photo. */
 .dishPhotoThumb.dishPhotoSambar,
 .dishPhotoSmall.dishPhotoSambar {
-  background: #000 url("/dish-images/sambar-768.avif") center / cover no-repeat;
+  background: #000 url("/dish-images/sambar-thumb-512.avif") center / contain no-repeat;
 }
 
 /* Medu vada: separate sharp 768px illustration on pure black, not restaurant photography. */
@@ -245,7 +245,7 @@
 /* New gallery-only dish-type artwork (never restaurant photography or generic catalog evidence). */
 .dishPhotoThumb.dishPhotoBolognese { background: #000 url("/dish-images/pasta-bolognese-thumb-512.avif") center / contain no-repeat; }
 .dishPhotoThumb.dishPhotoProsciutto { background: #000 url("/dish-images/pizza-prosciutto-thumb-512.avif") center / contain no-repeat; }
-.dishPhotoThumb.dishPhotoKebabPita { background: #000 url("/dish-images/kebab-pita-thumb-512-illustration.avif") center / contain no-repeat; }
+.dishPhotoThumb.dishPhotoKebabPita { background: #000 url("/dish-images/kebab-pita-thumb-512.avif") center / contain no-repeat; }
 
 /* Nye KI-illustrasjoner: fiskeart/bibimbapvariant er ikke bevis for restaurantretter.
    Al pastor kan kun brukes som redaksjonell illustrasjon med nøyaktig samme rett-ID. */
@@ -283,3 +283,11 @@
 .dishPhotoThumb.dishPhotoGreenCurry,
 .dishPhotoSmall.dishPhotoGreenCurry { background: #000 url("/dish-images/green-curry-768.avif") center / cover no-repeat; }
 
+
+/* New canonical images use the shared registry, never a legacy atlas slot. */
+.dishPhotoSmall.dishPhotoRegistered {
+  background-color: #000;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}

@@ -450,3 +450,59 @@ export function reconcileMenuVersions(archive: PublicMenuArchive, live: readonly
     suppressedLiveSlugs,
   };
 }
+
+
+/** All recorded menu rows from the newest eligible archive version for one exact catalog slug.
+ * This is historical source evidence, not a complete live restaurant menu.
+ */
+export function archivedRestaurantMenu(archive: PublicMenuArchive, slug: string): ArchivedMenuMatch[] {
+  if (archive.quarantinedSlugs.has(slug)) return [];
+  const selected = reconcileMenuVersions(archive, []).archive;
+  const items: ArchivedMenuMatch[] = [];
+  const seen = new Set<string>();
+  for (const row of selected.items) {
+    if (selected.quarantinedSourceIndices.has(row[0])) continue;
+    const source = selected.sources[row[0]];
+    const restaurant = source && selected.restaurants[source[0]];
+    if (!restaurant || restaurant[1] !== slug || archiveCity(restaurant[3]) !== "oslo") continue;
+    const currency = itemCurrency(selected.version ?? 1, restaurant[3], row);
+    if (!currency) continue;
+    const key = JSON.stringify([row[1], row[3], row[4], row[5], source[1]]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push({
+      name: row[1], restaurantName: restaurant[0], restaurantSlug: slug, address: restaurant[2],
+      priceMinor: row[3], priceMaxMinor: row[5], priceKind: row[4], currency,
+      sourceUrl: source[1], observedAt: source[2],
+    });
+  }
+  return items;
+}
+
+/** Build-time static map index from the same integrity-checked, quarantined archive.
+ * No location, account data, or inferred menu entries are included.
+ */
+export function archivedOsloMapIndex(archive: PublicMenuArchive, catalogSlugs: ReadonlySet<string>) {
+  const selected = reconcileMenuVersions(archive, []).archive;
+  const bySource = new Map<number, { slug: string; source: string; date: string; items: [string, string, number | null, string, number | null][] }>();
+  const seen = new Set<string>();
+  for (const row of selected.items) {
+    const source = selected.sources[row[0]];
+    const restaurant = source && selected.restaurants[source[0]];
+    if (!restaurant || !source || selected.quarantinedSourceIndices.has(row[0]) ||
+        selected.quarantinedSlugs.has(restaurant[1]) || archiveCity(restaurant[3]) !== "oslo" ||
+        !catalogSlugs.has(restaurant[1]) || itemCurrency(selected.version ?? 1, restaurant[3], row) !== "NOK") continue;
+    const url = new URL(source[1]);
+    if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) continue;
+    const key = JSON.stringify([row[0], row[1], row[3], row[4], row[5]]);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    let group = bySource.get(row[0]);
+    if (!group) {
+      group = { slug: restaurant[1], source: source[1], date: source[2], items: [] };
+      bySource.set(row[0], group);
+    }
+    group.items.push([row[1], normalizeArchiveQuery(row[2]), row[3], row[4], row[5]]);
+  }
+  return { version: 1, source: "verified-menu-archive", realtime: false, archiveDate: selected.archiveDate, groups: [...bySource.values()] };
+}

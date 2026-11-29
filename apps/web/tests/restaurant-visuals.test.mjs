@@ -12,13 +12,15 @@ test('art follows the actual branch and address, independent of archive/live IDs
   assert.equal(restaurantVisuals({ name: 'Chilango Løren', address: 'Lørenveien 40' }), null);
 });
 
-test('Karl Johan gets its own scenes and shares only the official chain logo', () => {
+test('Karl Johan retains its identity and official chain logo with scenes withheld', () => {
   const branch = { name: 'Egon Karl Johan', address: 'Karl Johans gate 37, 0162 Oslo' };
   const visuals = restaurantVisuals(branch);
   const byporten = restaurantVisuals({ name: 'Egon Byporten', address: 'Jernbanetorget 6' });
   assert.ok(visuals && byporten);
-  assert.notEqual(visuals.exterior, byporten.exterior);
-  assert.notEqual(visuals.interior, byporten.interior);
+  assert.equal(visuals.exterior, null);
+  assert.equal(byporten.exterior, null);
+  assert.equal(visuals.interior, null);
+  assert.equal(byporten.interior, null);
   assert.equal(visuals.logo, byporten.logo);
   assert.deepEqual(restaurantVisuals({ ...branch, id: 'live-uuid' }), visuals);
   assert.equal(restaurantVisuals({ ...branch, address: 'Karl Johans gate 370' }), null);
@@ -31,7 +33,7 @@ test('Nordstrand matches both address spellings and never borrows another interi
   assert.ok(visuals);
   assert.deepEqual(make('Ekebergveien 228B, 1162 Oslo'), visuals);
   assert.equal(visuals.interior, null);
-  assert.match(visuals.exterior, /egon-nordstrand/u);
+  assert.equal(visuals.exterior, null);
   assert.equal(make('Ekebergveien 228'), null);
   assert.equal(make('Ekebergveien 228C'), null);
   assert.equal(make('Ekebergveien 2280B'), null);
@@ -42,8 +44,8 @@ test('Storo scenes require the correct branch and street address', () => {
   const make = (address) => restaurantVisuals({ name: 'Egon Storo', address });
   const visuals = make('Vitaminveien 9-11, 0485 Oslo');
   assert.ok(visuals);
-  assert.match(visuals.exterior, /egon-storo/u);
-  assert.match(visuals.interior, /egon-storo/u);
+  assert.equal(visuals.exterior, null);
+  assert.equal(visuals.interior, null);
   assert.deepEqual(make('Vitaminveien 9–11 0485 Oslo'), visuals);
   assert.equal(make('Vitaminveien 9-110'), null);
   assert.equal(make('Jernbanetorget 6'), null);
@@ -53,7 +55,7 @@ test('Ullevål requires its own branch address and leaves interior pending', () 
   const make = (address) => restaurantVisuals({ name: 'Egon Ullevål', address });
   const visuals = make('Sognsveien 77c, 0855 Oslo');
   assert.ok(visuals);
-  assert.match(visuals.exterior, /egon-ullevaal/u);
+  assert.equal(visuals.exterior, null);
   assert.equal(visuals.interior, null);
   assert.deepEqual(make('Sognsveien 77 C, 0855 Oslo'), visuals);
   assert.equal(make('Sognsveien 77'), null);
@@ -79,4 +81,321 @@ test('Stortingsgata photo stays on its own branch with credit', () => {
  assert.match(photo.exterior, /peppes-stortingsgata/u);
  assert.equal(make('Stortingsgata 40'), null);
  assert.equal(make('Rolf Hofmos gate 34'), null);
+});
+
+test('Lorry photo retains its own year and license', () => {
+ const p = restaurantVisuals({name:'Lorry Restaurant', address:'Parkveien 12, 0350 Oslo'});
+ assert.ok(p);
+ assert.equal(p.photoCredit, 'Helge Høifødt');
+ assert.equal(p.photoDate, '2020-04-22');
+ assert.match(p.licenseUrl, /4\.0/u);
+ assert.equal(restaurantVisuals({name:'Lorry Restaurant',address:'Parkveien 120'}),null);
+});
+
+test('batch photos preserve branch boundaries, date and license', () => {
+ for (const [name,address,date,license] of [
+ ["Restaurant Schrøder","Waldemar Thranes gate 8","2007-06-09","publicdomain"],
+ ["Palmyra Café","Norbygata 15A","2017-02-12","3.0"],
+ ["D/S Louise","Stranden 3","2008-03-09","2.0"]
+ ]) {
+ const photo = restaurantVisuals({name,address});
+ assert.ok(photo);
+ assert.equal(photo.photoDate,date);
+ assert.ok(photo.licenseUrl.includes(license));
+ assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+ assert.equal(restaurantVisuals({name,address:"Other street 3"}),null);
+ }
+});
+
+test('Schrøder interior carries separate date, source and license', () => {
+ const p = restaurantVisuals({name:'Restaurant Schrøder',address:'Waldemar Thranes gate 8'});
+ assert.match(p.interior, /schroder\/interior\.jpg/u);
+ assert.equal(p.interiorPhoto.photoDate,'2016-01-22');
+ assert.equal(p.interiorPhoto.photoCredit,'Helge Høifødt');
+ assert.ok(p.interiorPhoto.sourceUrl.includes('Youngstorget'));
+ assert.ok(p.interiorPhoto.licenseUrl.includes('/4.0/'));
+ assert.notEqual(p.interiorPhoto.licenseUrl,p.licenseUrl);
+ assert.equal(p.photoDate,'2007-06-09');
+});
+
+test('official chain logo is shared while branch photos remain distinct', () => {
+ const a=restaurantVisuals({name:'Peppes Pizza - Ensjø',address:'Rolf Hofmos gate 34'});
+ const b=restaurantVisuals({name:'Peppes Pizza Stortingsgata',address:'Stortingsgata 4'});
+ assert.equal(a.logo,'/restaurants/peppes/logo.svg');
+ assert.equal(a.logo,b.logo);
+ assert.notEqual(a.exterior,b.exterior);
+ assert.equal(restaurantVisuals({name:'D/S Louise',address:'Stranden 3'}).logo,'/restaurants/louise/logo.svg');
+});
+
+test('Lorry retains its photo and logo while inaccurate illustration is withheld', () => {
+ const p = restaurantVisuals({name:'Lorry Restaurant',address:'Parkveien 12'});
+ assert.equal(p.interior,null);
+ assert.equal(p.interiorIllustrationSource,'https://lorry.no/');
+ assert.equal('interiorPhoto' in p,false);
+ assert.equal(p.photoDate,'2020-04-22');
+ assert.equal(p.logo,'/restaurants/lorry/logo.png');
+});
+
+test('Kaffistova uses its official identity and verified building or entrance address', () => {
+ const make=address=>restaurantVisuals({name:'Kaffistova',address});
+ const p=make("Rosenkrantz' gate 8, 0159 Oslo");
+ assert.ok(p);
+ assert.equal(p.exterior,null);
+ assert.equal(p.logo,'/restaurants/kaffistova/logo.png');
+ assert.equal(p.interior,null);
+ assert.deepEqual(make('Kristian IVs gate 2'),p);
+ assert.equal(make("Rosenkrantz' gate 80"),null);
+ assert.equal(make('Kristian IVs gate 20'),null);
+});
+
+test('all eight Egon illustrations remain withheld after accuracy review', () => {
+ for (const [name,address] of [
+ ['Egon Byporten','Jernbanetorget 6'],
+ ['Egon Karl Johan','Karl Johans gate 37'],
+ ['Egon Nordstrand','Ekebergveien 228B'],
+ ['Egon Storo','Vitaminveien 9-11'],
+ ['Egon Ullevål','Sognsveien 77c'],
+ ]) {
+ const p=restaurantVisuals({name,address});
+ assert.ok(p);
+ assert.equal(p.exterior,null);
+ assert.equal(p.interior,null);
+ assert.equal(p.logo,'/restaurants/egon-byporten/logo.svg');
+ }
+});
+
+test('ten additional catalog branches share Peppes logo, never branch photos', () => {
+ for (const [name,address] of [
+ ['Grorud','Bergensveien 2A'], ['Hauketo','Nedre Prinsdals vei 1'],
+ ['Lambertseter','Oberst Rodes vei 42'], ['Løren','Lørenveien 42'],
+ ['Nydalen','Nydalsveien 36A'], ['Oslo S','Jernbanetorget 1'],
+ ['Røa','Griniveien 1'], ['Skøyen','Karenslyst Allé 18'],
+ ['Solli plass','Henrik Ibsens gate 100'], ['Tåsen','Tåsenveien 31A']
+ ]) {
+   const fullName = 'Peppes Pizza ' + name;
+   const p = restaurantVisuals({name:fullName,address:address+', Oslo'});
+   assert.ok(p, fullName);
+   assert.equal(p.logo,'/restaurants/peppes/logo.svg');
+   assert.equal(p.exterior,null);
+   assert.equal(p.interior,null);
+   assert.equal(restaurantVisuals({name:fullName,address:address+'0'}),null);
+   assert.equal(restaurantVisuals({name:fullName,address:'Other street 1'}),null);
+   assert.equal(restaurantVisuals({name:'Unrelated Pizza',address}),null);
+ }
+});
+
+test('Delicatessen shares its original logo across the three Oslo addresses', () => {
+  for (const [name, address] of [
+    ['Delicatessen Grünerløkka', 'Søndre gate 8'],
+    ['Delicatessen Aker Brygge', 'Holmens gate 2'],
+    ['Delicatessen Majorstuen', 'Vibes gate 8'],
+  ]) {
+    const visuals = restaurantVisuals({ name, address: address + ', Oslo' });
+    assert.equal(visuals.logo, '/restaurants/delicatessen/logo.svg');
+    assert.equal(visuals.exterior, null);
+    assert.equal(visuals.interior, null);
+    assert.equal(restaurantVisuals({ name: 'Delicatessen', address }), visuals);
+    assert.equal(restaurantVisuals({ name, address: address + '0' }), null);
+    assert.equal(restaurantVisuals({ name: 'Unrelated Tapas', address }), null);
+  }
+  assert.equal(restaurantVisuals({ name: 'Delicatessen Majorstuen', address: 'Holmens gate 2' }), null);
+});
+
+test('Delicatessen logo belongs to three catalog addresses only', () => {
+ for (const [name,address] of [['Delicatessen Aker Brygge','Holmens gate 2'],['Delicatessen Grünerløkka','Søndre gate 8'],['Delicatessen Majorstuen','Vibes gate 8']]) {
+   const p=restaurantVisuals({name,address:address+', Oslo'});
+   assert.ok(p); assert.equal(p.logo,'/restaurants/delicatessen/logo.svg');
+   assert.equal(p.exterior,null); assert.equal(p.interior,null);
+   assert.equal(restaurantVisuals({name,address:address+'0'}),null);
+   assert.equal(restaurantVisuals({name:'Unrelated restaurant',address}),null);
+ }
+});
+
+test('Olivia and Døgnvill use their original logos at the verified Oslo locations', () => {
+  for (const [name, address, brand, logo] of [
+    ['Olivia Aker Brygge', 'Stranden 3', 'Olivia', 'olivia'],
+    ['Olivia Tjuvholmen', 'Bryggegangen 4', 'Olivia', 'olivia'],
+    ['Olivia Hegdehaugsveien', 'Hegdehaugsveien 34', 'Olivia', 'olivia'],
+    ['Olivia Østbanehallen', 'Jernbanetorget 1', 'Olivia', 'olivia'],
+    ['Olivia Eger', 'Karl Johans gate 23', 'Olivia', 'olivia'],
+    ['Døgnvill Vulkan', 'Vulkan 12', 'Døgnvill', 'dognvill'],
+    ['Døgnvill Tjuvholmen', 'Lille Stranden 10', 'Døgnvill', 'dognvill'],
+    ['Døgnvill Bjørvika', 'Operagata 6', 'Døgnvill', 'dognvill'],
+  ]) {
+    const visuals = restaurantVisuals({ name, address: address + ', Oslo' });
+    assert.equal(visuals?.logo, `/restaurants/${logo}/logo.svg`);
+    assert.equal(restaurantVisuals({ name: brand, address }), visuals);
+    assert.equal(restaurantVisuals({ name, address: address + '0' }), null);
+    assert.equal(restaurantVisuals({ name: 'Another restaurant', address }), null);
+  }
+  assert.equal(restaurantVisuals({ name: 'Olivia Eger', address: 'Stranden 3' }), null);
+  assert.equal(restaurantVisuals({ name: 'Døgnvill Burger Bjørvika', address: 'Vulkan 12' }), null);
+  assert.equal(restaurantVisuals({ name: 'Døgnvill Burger Bjørvika', address: 'Operagata 6' }).logo,
+    '/restaurants/dognvill/logo.svg');
+});
+
+test("original chain logos match 21 catalog branches without sharing branch photos", () => {
+  for (const [name, address, logo] of [
+  [
+    "Domino's Pizza Grorud",
+    "Bergensveien 2-4",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Grünerløkka",
+    "Thorvald Meyers gate 72",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Hauketo",
+    "Hauketoveien 8",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Helsfyr",
+    "Strømsveien 96",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Lambertseter",
+    "Langbølgen 5",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Løren",
+    "Lørenveien 50",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Majorstuen",
+    "Sørkedalsveien 9",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Nydalen",
+    "Fernanda Nissens gate 3A",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Pilestredet",
+    "Pilestredet 57",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Skøyen",
+    "Engebrets vei 7",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Storgata",
+    "Kirkeristen 6",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Tveita",
+    "Tvetenveien 150",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Domino's Pizza Ullevål",
+    "Sognsveien 75A",
+    "/restaurants/dominos/logo.svg"
+  ],
+  [
+    "Espresso House Aker Brygge",
+    "Stranden 1",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Valkyriegata",
+    "Valkyriegata 9",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Byporten",
+    "Jernbanetorget 6",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Glasmagasinet",
+    "Stortorvet 9",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Hovedhallen",
+    "Jernbanetorget 1",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Linderud Senter",
+    "Erich Mogensøns vei 38",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Pilestredet",
+    "Pilestredet 39D",
+    "/restaurants/espresso-house/logo.png"
+  ],
+  [
+    "Espresso House Solli Plass",
+    "Henrik Ibsens gate 90D",
+    "/restaurants/espresso-house/logo.png"
+  ]
+]) {
+    const visual = restaurantVisuals({name,address:address+", Oslo"});
+    assert.equal(visual?.logo,logo);
+    assert.equal(visual.exterior,null);
+    assert.equal(visual.interior,null);
+    assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+    assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+  }
+});
+
+// Original assets are now installed from the reviewed artifact; exercise their catalog bindings.
+test('Mamma Pizza and Lofthus retain branch-specific original logo identities', () => {
+  for (const [name,address,brand] of [
+    ['Mamma Pizza','Dronningens gate 22','mamma-italiana'],
+    ['Mamma Pizza Osteria Italiana','Dronningens gate 22','mamma-italiana'],
+    ['Mamma Pizza Vika','Ruseløkkveien 26','mamma-mare'],
+    ['Mamma Pizza Nydalen','Nydalsveien 30A','mamma-sole'],
+    ['Lofthus Samvirkelag Røa','Tore Hals Mejdells vei 5','lofthus'],
+    ['Lofthus Samvirkelag Torshov','Åsengata 42A','lofthus'],
+  ]) {
+    const visual=restaurantVisuals({name,address});
+    assert.ok(visual,name);
+    assert.equal(visual.logo,'/restaurants/'+brand+'/logo.png');
+    assert.equal(visual.exterior,null);
+    assert.equal(visual.interior,null);
+    assert.equal(restaurantVisuals({name,address:'Ukjent gate 999'}),null);
+  }
+});
+
+test('Engebret facade preserves an attributed original and matches Bankplassen only', () => {
+  const v=restaurantVisuals({name:'Engebret Café',address:'Bankplassen 1, 0151 Oslo'});
+  assert.ok(v);
+  assert.equal(v.exterior,'/restaurants/engebret/exterior.jpg');
+  assert.equal(v.exteriorOriginal,'/restaurants/engebret/exterior-original.jpg');
+  assert.equal(v.photoCredit,'Anne-Sophie Ofrim');
+  assert.equal(v.interior,null);
+  assert.equal(restaurantVisuals({name:'Engebret Café',address:'Bankplassen 10'}),null);
+});
+
+test('Theatercafeen facade is attributed and matched to Stortingsgata 24 only', () => {
+  const v=restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 24, 0161 Oslo'});
+  assert.ok(v);
+  assert.equal(v.exterior,'/restaurants/theatercafeen/exterior.jpg');
+  assert.equal(v.exteriorOriginal,'/restaurants/theatercafeen/exterior-original.jpg');
+  assert.equal(v.photoCredit,'Larry Lamsa');
+  assert.equal(v.interior,null);
+  assert.equal(restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 240'}),null);
+});
+
+// Reviewed original and display assets are installed.
+test('Frognerseteren Finstua shows the attributed building exterior and full original', () => {
+ const v=restaurantVisuals({name:'Frognerseteren Finstua',address:'Holmenkollveien 200, 0791 Oslo'});
+ assert.equal(v?.exterior,'/restaurants/frognerseteren/exterior.jpg');
+ assert.equal(v?.exteriorOriginal,'/restaurants/frognerseteren/exterior-original.jpg');
+ assert.equal(v?.photoCredit,'Bjørn Erik Pedersen');
+ assert.equal(v?.interior,null);
+ assert.equal(restaurantVisuals({name:'Frognerseteren Finstua',address:'Holmenkollveien 2000'}),null);
 });

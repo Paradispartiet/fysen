@@ -1,11 +1,12 @@
 "use client";
 
-import { dishSearchHref } from "../lib/public-path";
 import { usePreviewLocale } from "./language-preview";
 import { galleryName, visualText } from "../lib/visual-messages";
+import { dishSearchHref, withPublicBasePath } from "../lib/public-path";
+import manifest from "../public/dish-images/manifest.json";
 import { DishEditorialImage } from "./dish-editorial-image";
 
-const illustratedDishes = [
+const originalIllustratedDishes = [
   { id: "pizza-margherita", label: "Pizza margherita", query: "pizza margherita" },
   { id: "cheeseburger", label: "Cheeseburger med bacon", query: "bacon cheeseburger" },
   { id: "grillet-laks", label: "Grillet laks", query: "grillet laks" },
@@ -48,9 +49,17 @@ const illustratedDishes = [
   { id: "naan", label: "Naan med smør og urter", query: "naan" },
   { id: "dal-makhani", label: "Dal makhani med smør og fløte", query: "dal makhani" },
   { id: "idli", label: "Idli med sambar og chutney", query: "idli" },
-  { id: "sambar", label: "Sambar med linser og grønnsaker", query: "sambar" },
+  { id: "sambar", label: "Tiffin sambar med linser", query: "sambar" },
   { id: "vada", label: "Medu vada med sambar og chutney", query: "vada" },
 ] as const;
+
+// Existing gallery slots retain their original labels and search links.
+// Additional reviewed images are appended directly from the shared register.
+const additionalIllustratedDishes = manifest.images.slice(originalIllustratedDishes.length);
+const illustratedDishes = [...originalIllustratedDishes, ...additionalIllustratedDishes];
+function findAdditionalThumbnail(dishId: string) {
+  return additionalIllustratedDishes.find(image => image.catalogId === dishId && image.id === dishId);
+}
 
 // The first atlas holds 24 illustrations in 6 columns × 4 rows.
 // The second atlas (series 04) holds nine in 3 × 3, at indices 24–32.
@@ -175,15 +184,21 @@ const illustratedVariants: Readonly<Record<string, string>> = {
   naan: "tandoorstekt naanbrød med brunede bobler, smør og friske urter",
   "dal-makhani": "dal makhani av svarte linser i kremet saus med smør og fløte",
   idli: "dampede ris- og linsekaker servert med sambar, kokoschutney og chilichutney",
-  sambar: "sørindisk linse- og grønnsaksgryte med tamarind, karriblader og sennepsfrø",
+  sambar: "tiffin sambar, sørindisk linsegryte med koriander",
   vada: "sprø medu vada av linser servert med sambar, kokoschutney og rød chutney",
 };
 
 export function hasDishPhotoThumbnail(dishId: string): boolean {
-  return Object.hasOwn(editorialPhotoIndex, dishId);
+  return Object.hasOwn(editorialPhotoIndex, dishId) || Boolean(findAdditionalThumbnail(dishId));
 }
 
 export function DishPhotoThumbnail({ dishId, label }: { dishId: string; label: string }) {
+  const additional = findAdditionalThumbnail(dishId);
+  if (additional) return (
+    <span role="img" aria-label={`${additional.kind} av ${additional.label}, ikke restaurantfoto`}
+      className="dishPhotoSmall dishPhotoRegistered"
+      style={{ backgroundImage: `url("${withPublicBasePath(`/dish-images/${additional.atlas}`)}")` }} />
+  );
   const index = editorialPhotoIndex[dishId];
   if (index === undefined) return null;
   const isPizzaMargherita = index === 0;
@@ -230,7 +245,7 @@ export function DishPhotoThumbnail({ dishId, label }: { dishId: string; label: s
   return (
     <span
       role="img"
-      aria-label={isSushi ? "Redaksjonelt foto av sushi assortert, ikke restaurantfoto" : isRamen ? "Redaksjonelt foto av ramen med svin og egg, ikke restaurantfoto" : isCarbonara ? "Redaksjonelt foto av carbonara med bacon og ost, ikke restaurantfoto" : isButterChicken ? "Redaksjonelt foto av butter chicken med kyllinglår i kremet saus, ikke restaurantfoto" : isPizzaMarinara ? "Redaksjonelt foto av pizza marinara uten ost, ikke restaurantfoto" : isCacioEPepe ? "Redaksjonelt foto av cacio e pepe med pecorino og sort pepper, ikke restaurantfoto" : isGyoza ? "Redaksjonelt foto av seks pannestekte gyoza med soyadipp, ikke restaurantfoto" : isChickenKatsu ? "Redaksjonelt foto av panert kyllingkatsu med ris og nori, ikke restaurantfoto" : isYakitori ? "Redaksjonelt foto av to grillede yakitori-kyllingspyd med sitron, ikke restaurantfoto" : isUdonTempura ? "Redaksjonelt foto av udon med reketempura i blåhvit skål, ikke restaurantfoto" : isPho ? "Redaksjonelt foto av phở bò med storfekjøtt, nudler og kraft, ikke restaurantfoto" : isTomYum ? "Redaksjonelt foto av tom yum med reker, sopp og koriander, ikke restaurantfoto" : isYakitori ? "Redaksjonelt foto av yakitori med kyllingspyd, ikke restaurantfoto" : isUdonTempura ? "Redaksjonelt foto av udonnudler med reketempura, ikke restaurantfoto" : `KI-illustrasjon av ${illustratedVariant}, ikke restaurantfoto`}
+      aria-label={isSushi ? "Redaksjonelt foto av sushi assortert, ikke restaurantfoto" : isRamen ? "Redaksjonelt foto av ramen med svin og egg, ikke restaurantfoto" : isCarbonara ? "Redaksjonelt foto av carbonara med bacon og ost, ikke restaurantfoto" : isButterChicken ? "Redaksjonelt foto av butter chicken med kyllinglår i kremet saus, ikke restaurantfoto" : isPizzaMarinara ? "Redaksjonelt foto av pizza marinara uten ost, ikke restaurantfoto" : isCacioEPepe ? "Redaksjonelt foto av cacio e pepe med pecorino og sort pepper, ikke restaurantfoto" : isGyoza ? "Redaksjonelt foto av seks pannestekte gyoza med soyadipp, ikke restaurantfoto" : isChickenKatsu ? "Redaksjonelt foto av panert kyllingkatsu med ris og nori, ikke restaurantfoto" : isYakitori ? "Redaksjonelt foto av to grillede yakitori-kyllingspyd med sitron, ikke restaurantfoto" : isUdonTempura ? "Redaksjonelt foto av udon med reketempura i blåhvit skål, ikke restaurantfoto" : isPho ? "Redaksjonelt foto av phở bò med storfekjøtt, nudler og kraft, ikke restaurantfoto" : isTomYum ? "Redaksjonelt foto av tom yum med reker, sopp og koriander, ikke restaurantfoto" : isSambar ? "Redaksjonelt foto av tiffin sambar med linser, ikke restaurantfoto" : isYakitori ? "Redaksjonelt foto av yakitori med kyllingspyd, ikke restaurantfoto" : isUdonTempura ? "Redaksjonelt foto av udonnudler med reketempura, ikke restaurantfoto" : `KI-illustrasjon av ${illustratedVariant}, ikke restaurantfoto`}
       className={isPizzaMargherita ? "dishPhotoSmall dishPhotoPizzaMargherita" : isSushi ? "dishPhotoSmall dishPhotoSushi" : isRamen ? "dishPhotoSmall dishPhotoRamen" : isCarbonara ? "dishPhotoSmall dishPhotoCarbonara" : isButterChicken ? "dishPhotoSmall dishPhotoButterChicken" : isPizzaMarinara ? "dishPhotoSmall dishPhotoPizzaMarinara" : isFalafel ? "dishPhotoSmall dishPhotoFalafel" : isTacosAlPastor ? "dishPhotoSmall dishPhotoTacosAlPastor" : isCacioEPepe ? "dishPhotoSmall dishPhotoCacioEPepe" : isChanaMasala ? "dishPhotoSmall dishPhotoChanaMasala" : isMasalaDosa ? "dishPhotoSmall dishPhotoMasalaDosa" : isChickenKatsu ? "dishPhotoSmall dishPhotoChickenKatsu" : isYakitori ? "dishPhotoSmall dishPhotoYakitori" : isUdonTempura ? "dishPhotoSmall dishPhotoUdonTempura" : isBao ? "dishPhotoSmall dishPhotoBao" : isDumplings ? "dishPhotoSmall dishPhotoDumplings" : isMapoTofu ? "dishPhotoSmall dishPhotoMapoTofu" : isPekingDuck ? "dishPhotoSmall dishPhotoPekingDuck" : isDanDanNoodles ? "dishPhotoSmall dishPhotoDanDanNoodles" : isGreenCurry ? "dishPhotoSmall dishPhotoGreenCurry" : isPho ? "dishPhotoSmall dishPhotoPho" : isBunCha ? "dishPhotoSmall dishPhotoBunCha" : isGoiCuon ? "dishPhotoSmall dishPhotoGoiCuon" : isTandoori ? "dishPhotoSmall dishPhotoTandoori" : isNaan ? "dishPhotoSmall dishPhotoNaan" : isDalMakhani ? "dishPhotoSmall dishPhotoDalMakhani" : isIdli ? "dishPhotoSmall dishPhotoIdli" : isSambar ? "dishPhotoSmall dishPhotoSambar" : isVada ? "dishPhotoSmall dishPhotoVada" : isBanhMi ? "dishPhotoSmall dishPhotoBanhMi" : isPadKraPao ? "dishPhotoSmall dishPhotoPadKraPao" : isTomYum ? "dishPhotoSmall dishPhotoTomYum" : isSeries04 ? "dishPhotoSmall dishPhotoSeries04" : "dishPhotoSmall"}
       style={{ backgroundPosition: position }}
     />

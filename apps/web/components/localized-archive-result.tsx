@@ -2,6 +2,7 @@
 
 import { usePreviewLocale } from "./language-preview";
 import { locales } from "../lib/locales";
+import { archivedMenuPriceLabel } from "../lib/archived-menu-price";
 import { priceLabels } from "../lib/dish-price";
 
 const labels = {
@@ -66,8 +67,9 @@ export function ArchiveResultText({ kind, count = 0, query = "" }: { kind: "coun
   return <span lang={locale}>{label.replace("{count}", () => String(count)).replace("{query}", () => query)}</span>;
 }
 
-export function ArchivePrice({ priceMinor, priceMaxMinor, kind, currency }: { priceMinor: number | null; priceMaxMinor: number | null; kind: string; currency: string }) {
+export function ArchivePrice({ priceMinor, priceMaxMinor, kind, currency }: { priceMinor: number | null; priceMaxMinor: number | null; kind: string; currency: "NOK" | "DKK" | "SEK" | "EUR" | "ISK" }) {
   const locale = usePreviewLocale();
+  if (locale === "nb") return <strong lang={locale}>{archivedMenuPriceLabel(priceMinor, priceMaxMinor, kind, currency)}</strong>;
   const [missing, from, multiple] = priceLabels[locale];
   const formatter = new Intl.NumberFormat(locales[locale].intl, { style: "currency", currency, maximumFractionDigits: 2 });
   const price = priceMinor === null ? null : formatter.format(priceMinor / 100);

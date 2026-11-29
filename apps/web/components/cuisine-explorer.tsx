@@ -6,6 +6,7 @@ import type {
   DishBrowseRestaurantExample,
 } from "@fysen/contracts/dish-browse";
 import { browseText } from "../lib/browse-messages";
+import { restaurantPhotoText } from "../lib/restaurant-photo-labels";
 import { visualText } from "../lib/visual-messages";
 import { usePreviewLocale } from "./language-preview";
 import { resultText } from "../lib/result-messages";
@@ -192,6 +193,8 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
   const locale = usePreviewLocale();
   const visuals = restaurantVisuals(restaurant);
   const photo = visuals && "photoCredit" in visuals ? visuals : null;
+  const interiorPhoto = visuals && "interiorPhoto" in visuals ? visuals.interiorPhoto : null;
+  const interiorIllustrationSource = visuals && "interiorIllustrationSource" in visuals ? visuals.interiorIllustrationSource : null;
   const [failedLogo, setFailedLogo] = useState<string | null>(null);
   const identity = (
     <>
@@ -215,24 +218,29 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
           {identity}
         </a>
       ) : <div className="cuisineExploreRestaurantName">{identity}</div>}
-      {visuals ? (
+      {visuals && (visuals.exterior || visuals.interior) ? (
         <div className="cuisineExploreRestaurantArtwork">
           <div className="cuisineExploreRestaurantScenes">
-            <figure>
-              <img src={withPublicBasePath(visuals.exterior)} alt={photo ? `Foto av fasaden til ${restaurant.name}` : visualText(locale, "exteriorAlt", { name: restaurant.name })} width={1536} height={1024} loading="lazy" decoding="async" />
-              <figcaption>{photo ? "Fasade · Foto fra 2017" : visualText(locale, "exterior")}</figcaption>
-            </figure>
+            {visuals.exterior ? <figure>
+              <img src={withPublicBasePath(visuals.exterior)} alt={photo ? restaurantPhotoText(locale, "exteriorAlt", { name: restaurant.name }) : visualText(locale, "exteriorAlt", { name: restaurant.name })} width={1536} height={1024} loading="lazy" decoding="async" />
+              <figcaption>{photo ? restaurantPhotoText(locale, "exteriorYear", { year: photo.photoDate.slice(0, 4) }) : visualText(locale, "exterior")}</figcaption>
+            </figure> : null}
             {visuals.interior ? (
             <figure>
-              <img src={withPublicBasePath(visuals.interior)} alt={visualText(locale, "interiorAlt", { name: restaurant.name })} width={1536} height={1024} loading="lazy" decoding="async" />
-              <figcaption>{visualText(locale, "interior")}</figcaption>
+              <img src={withPublicBasePath(visuals.interior)} alt={interiorPhoto ? restaurantPhotoText(locale, "interiorAlt", { name: restaurant.name }) : visualText(locale, "interiorAlt", { name: restaurant.name })} width={1536} height={1024} loading="lazy" decoding="async" />
+              <figcaption>{interiorPhoto ? restaurantPhotoText(locale, "interiorYear", { year: interiorPhoto.photoDate.slice(0, 4) }) : visualText(locale, "interior")}</figcaption>
+              {interiorIllustrationSource ? <a className="cuisineExploreRestaurantArtSource" href={interiorIllustrationSource} target="_blank" rel="noopener noreferrer">{restaurantPhotoText(locale, "interiorSource")}</a> : null}
+              {interiorPhoto ? <>
+                <a className="cuisineExploreRestaurantArtSource" href={interiorPhoto.sourceUrl} target="_blank" rel="noopener noreferrer">{restaurantPhotoText(locale, "interiorCredit", { credit: interiorPhoto.photoCredit })} · Wikimedia Commons</a>
+                <a href={interiorPhoto.licenseUrl} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 · {restaurantPhotoText(locale, "scaled")}</a>
+              </> : null}
             </figure>
             ) : null}
           </div>
           <a className="cuisineExploreRestaurantArtSource" href={visuals.sourceUrl} target="_blank" rel="noopener noreferrer">
-            {photo ? `Foto: ${photo.photoCredit} · Wikimedia Commons` : visualText(locale, "restaurantSource")}
+            {photo ? `${restaurantPhotoText(locale, "credit", { credit: photo.photoCredit })} · Wikimedia Commons` : visualText(locale, "restaurantSource")}
           </a>
-          {photo ? <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">CC BY-SA 3.0 · Nedskalert, uten beskjæring</a> : null}
+          {photo ? <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.licenseUrl.includes("/publicdomain/") ? "Public domain" : `CC BY-SA ${photo.licenseUrl.match(/\/by-sa\/([\d.]+)\//u)?.[1] ?? ""}`} · {restaurantPhotoText(locale, "scaled")}</a> : null}
         </div>
       ) : null}
     </li>

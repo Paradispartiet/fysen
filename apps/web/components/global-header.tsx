@@ -5,6 +5,7 @@ import { LanguagePreviewSelector, usePreviewLocale } from "./language-preview";
 import { translate } from "../lib/locale-messages";
 import { ahaMinMatPilotEnabled } from "../lib/aha-min-mat-pilot";
 import { citySwitchHref, dishBrowseHref, nordicCities, withPublicBasePath } from "../lib/public-path";
+import { MapText } from "./map-text";
 import { FysenLogo } from "./fysen-logo";
 
 export function GlobalHeader({
@@ -13,12 +14,14 @@ export function GlobalHeader({
   city = "Oslo",
   query = "",
   citySelectionPending = false,
+  mapAction,
 }: {
   children?: ReactNode;
   results?: boolean;
   city?: string;
   query?: string;
   citySelectionPending?: boolean;
+  mapAction?: ReactNode;
 }) {
   const locale = usePreviewLocale();
   const t = (key: Parameters<typeof translate>[1]) => translate(locale, key);
@@ -44,6 +47,7 @@ export function GlobalHeader({
                 </nav>
               </details>
               ) : null}
+              {mapAction ?? (city === "Oslo" && !citySelectionPending ? <a className="fysenHeaderMapMode" href={query.trim().length >= 2 ? withPublicBasePath("/search") + "?" + new URLSearchParams({ q: query, city: "Oslo", view: "map", mode: "map" }) : withPublicBasePath("/kart?mode=map")}><MapText message="mapMode" /></a> : null)}
               <details className="siteMenu" name="fysen-header-disclosure" lang={locale}>
                 <summary className="siteMenuButton">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
@@ -54,6 +58,7 @@ export function GlobalHeader({
                 <nav className="siteMenuPanel" aria-label={t("mainMenu")}>
                   <a href={withPublicBasePath("/")}>{t("home")}</a>
                   <a href={dishBrowseHref(city)}>{t("findDishes")}</a>
+                  <a href={withPublicBasePath("/kart")}><MapText message="mapOslo" /></a>
                   {ahaMinMatPilotEnabled ? <a href={withPublicBasePath("/min-mat")}>{t("myFood")}</a> : null}
                   <a href={withPublicBasePath("/om")}>{t("about")}</a>
                   <a href={withPublicBasePath("/om") + "#menydata"}>{t("aboutMenus")}</a>

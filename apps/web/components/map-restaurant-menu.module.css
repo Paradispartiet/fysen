@@ -1,0 +1,11 @@
+/* Map 2.3: editorial dish references, never restaurant-specific photos. */
+.menu { display: grid; gap: 8px; }
+.menu .item { display: grid; grid-template-columns: minmax(0,1fr); gap: 6px; padding: 12px; background: #151915; border: 1px solid #303730; border-radius: 8px; min-width: 0; }
+.identity { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.identity strong { min-width: 0; overflow-wrap: anywhere; font-size: .95rem; }
+.identity span { flex-shrink: 0; color: #d5edbf; font-size: .9rem; }
+.visual { display: grid; gap: 4px; min-width: 0; }
+.visual :global(.dishEditorialFigure) { margin: 0; display: grid; gap: 4px; }
+.visual :global(.dishEditorialImage) { width: 100%; height: auto; max-height: 160px; object-fit: contain; background: #080908; border-radius: 6px; }
+.visual :global(.dishEditorialCredit), .disclaimer, .item small { color: #b0b8ae; font-size: .72rem; line-height: 1.4; }
+@media (min-width: 900px) { .visual :global(.dishEditorialImage) { max-height: 190px; } }

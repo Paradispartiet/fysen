@@ -1,8 +1,9 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
-const dishCount = 44;
+const originalDishCount = 44;
 const approvedFields = [
   "atlas",
   "kind",
@@ -20,9 +21,58 @@ const approvedFields = [
   "photoLicenseNotice",
 ];
 
+// PR #1379 approves this exact transition, with the prior photo archived byte for byte.
+const carbonaraBefore = {
+  atlas: "carbonara-thumb-512.avif",
+  kind: "Redaksjonelt rettfoto",
+  largeSource: "pasta-carbonara-master-2600.avif",
+  largeSourceSha256: "4c5a90ad542a6932e337eaca948ad6792458cf8766dd0c5fa622487654e0058e",
+  largeSourceOriginalPath: "assets/fysen-dish-originals/pasta-carbonara.png",
+  largeSourceOriginalSha256: "4618cfa07a28069c4e60938d0a399ee68b748a8221f21bce30e2ed608a9a8241",
+  largeSourceNativeWidth: 2600,
+  largeSourceNativeHeight: 2600,
+  largeSourceMethod: "independent-original",
+  largeSourceReview: "docs/fysen-image-reviews/pasta-carbonara.md",
+  photoCredit: "Froimar Andrea Rodriguez / Pexels",
+  photoSource: "https://www.pexels.com/photo/spaghetti-carbonara-on-plate-12116165/",
+  photoLicense: "https://www.pexels.com/legal-pages/license/"
+};
+const carbonaraAfter = {
+  atlas: "carbonara-thumb-512.avif",
+  kind: "KI-illustrasjon",
+  largeSource: "pasta-carbonara-runway-master-2048.avif",
+  largeSourceSha256: "fa2abe713ba080c57f5a180b527ff518177a8c3893d8c604115ffcc898584165",
+  largeSourceOriginalPath: "assets/fysen-dish-originals/pasta-carbonara.png",
+  largeSourceOriginalSha256: "80d62568d400c03e3042c7f3a5b2d2ce50ab07a150e2152429f415db4b7cb6b0",
+  largeSourceNativeWidth: 2048,
+  largeSourceNativeHeight: 2048,
+  largeSourceMethod: "high-resolution-redraw",
+  largeSourceReview: "docs/fysen-image-reviews/pasta-carbonara.md"
+};
+
+function isCarbonaraReplacement(previous, current) {
+  return previous.id === "pasta-carbonara" && current.generatedFoodPixels === true &&
+    approvedFields.every(field => previous[field] === carbonaraBefore[field] &&
+      current[field] === carbonaraAfter[field]);
+}
+
+function verifyArchivedCarbonara() {
+  const files = [
+    ["pasta-carbonara.png", "4618cfa07a28069c4e60938d0a399ee68b748a8221f21bce30e2ed608a9a8241"],
+    ["pasta-carbonara-master-2600.avif", "4c5a90ad542a6932e337eaca948ad6792458cf8766dd0c5fa622487654e0058e"],
+    ["carbonara-thumb-512.avif", "6cc1d298c35f23f6a96a4d40473d236a43ff2e6d85018733aed74d706cef1813"],
+    ["pasta-carbonara.md", "e313aaf5125aa4c1c397dbfa0c6202428d7adc21b6a7937ef897e77b4c00391c"],
+  ];
+  const archive = new URL("../assets/fysen-image-candidates/carbonara-pexels-2600/", import.meta.url);
+  for (const [file, expected] of files) {
+    const actual = createHash("sha256").update(readFileSync(new URL(file, archive))).digest("hex");
+    if (actual !== expected) throw new Error("Archived Carbonara photo evidence hash mismatch: " + file);
+  }
+}
+
 function verifyShape(manifest, label) {
-  if (!manifest || !Array.isArray(manifest.images) || manifest.images.length !== dishCount) {
-    throw new Error(label + ": Matlyst must retain exactly " + dishCount + " dishes");
+  if (!manifest || !Array.isArray(manifest.images) || manifest.images.length < originalDishCount) {
+    throw new Error(label + ": Matlyst must retain at least " + originalDishCount + " dishes");
   }
   const seen = new Set();
   for (const [index, dish] of manifest.images.entries()) {
@@ -66,9 +116,10 @@ function requireNewApprovalEvidence(dish) {
 export function verifyPreservedMatlystApprovals(baseline, candidate) {
   verifyShape(baseline, "Base");
   verifyShape(candidate, "Candidate");
+  if (candidate.images.length < baseline.images.length) throw new Error("Matlyst cannot remove existing image slots");
   let preserved = 0;
   let added = 0;
-  for (let i = 0; i < dishCount; i += 1) {
+  for (let i = 0; i < baseline.images.length; i += 1) {
     const previous = baseline.images[i];
     const current = candidate.images[i];
     if (previous.id !== current.id) {
@@ -77,6 +128,11 @@ export function verifyPreservedMatlystApprovals(baseline, candidate) {
     if (previous.largeViewEnabled === true) {
       if (current.largeViewEnabled !== true) {
         throw new Error(previous.id + ": already-approved full-size image was disabled");
+      }
+      if (isCarbonaraReplacement(previous, current)) {
+        verifyArchivedCarbonara();
+        preserved += 1;
+        continue;
       }
       for (const field of approvedFields) {
         if (previous[field] !== current[field]) {
@@ -89,7 +145,17 @@ export function verifyPreservedMatlystApprovals(baseline, candidate) {
       added += 1;
     }
   }
-  return { dishes: dishCount, preserved, added, totalApproved: preserved + added };
+  const mappedIds = new Set(candidate.images.slice(0, baseline.images.length).flatMap(image => [image.id, image.catalogId].filter(Boolean)));
+  for (const image of candidate.images.slice(baseline.images.length)) {
+    if (image.catalogId !== image.id || mappedIds.has(image.id) || !image.label?.trim() || !image.query?.trim() || image.surface !== "Matlyst") {
+      throw new Error(image.id + ": appended image needs unique exact catalog ID, label and query");
+    }
+    if (image.largeViewEnabled !== true) throw new Error(image.id + ": appended image needs an approved master");
+    requireNewApprovalEvidence(image);
+    mappedIds.add(image.id);
+    added += 1;
+  }
+  return { dishes: candidate.images.length, preserved, added, totalApproved: preserved + added };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

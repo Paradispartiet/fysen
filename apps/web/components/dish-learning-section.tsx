@@ -5,7 +5,6 @@ import { knowledgeText, type KnowledgeKey } from "../lib/knowledge-messages";
 import { dishDisplayName } from "../lib/dish-display-names";
 import { localizedSummary } from "../lib/dish-summary-translations";
 import { resultText } from "../lib/result-messages";
-
 import { useEffect, useRef, useState } from "react";
 import { getFoodKnowledgeDish, type FoodKnowledgeDish } from "../content/food-knowledge";
 import { dishSearchHref } from "../lib/public-path";
@@ -88,19 +87,23 @@ export function DishLearningSection() {
       <div className={`dishLearningGrid${showAll ? " dishLearningGridExpanded" : ""}`}>
         {visibleDishes.map((dish) => (
           <article className="dishLearningCard" id={`learn-card-${dish.id}`} key={dish.id}>
-            <DishEditorialImage dishId={dish.id} query={dish.query} />
-            <span className="dishLearningRegion">{dish.region}</span>
-            <h3>
-              <button
-                type="button"
-                className="dishLearningTitleButton"
-                aria-haspopup="dialog"
-                onClick={(event) => openDish(dish, event.currentTarget)}
-              >
-                <span lang={locale}>{dishDisplayName(dish.id, dish.name, locale)}</span>
-                <span className="dishLearningOpenHint">{resultText(locale, "learnDish")} <span aria-hidden="true">↗</span></span>
-              </button>
-            </h3>
+            <div className="dishLearningCardHeader">
+              <div className="dishLearningCardHeading">
+                <span className="dishLearningRegion">{dish.region}</span>
+                <h3>
+                  <button
+                    type="button"
+                    className="dishLearningTitleButton"
+                    aria-haspopup="dialog"
+                    onClick={(event) => openDish(dish, event.currentTarget)}
+                  >
+                    <span lang={locale}>{dishDisplayName(dish.id, dish.name, locale)}</span>
+                    <span className="dishLearningOpenHint">{resultText(locale, "learnDish")} <span aria-hidden="true">↗</span></span>
+                  </button>
+                </h3>
+              </div>
+              <DishEditorialImage dishId={dish.id} query={dish.query} showCredit={false} />
+            </div>
             <p lang={localizedSummary(dish.id, dish.summary, locale).lang}>{localizedSummary(dish.id, dish.summary, locale).text}</p>
             <a href={dishSearchHref(dish.query)} aria-label={`${resultText(locale, "menuMatches")}: ${dishDisplayName(dish.id, dish.name, locale)}`}>{resultText(locale, "menuMatches")} <span aria-hidden="true">→</span></a>
           </article>

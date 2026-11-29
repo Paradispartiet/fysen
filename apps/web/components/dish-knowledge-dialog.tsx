@@ -17,6 +17,7 @@ import { searchDishesClient } from "../lib/client-dish-search";
 import { formatDishPrice } from "../lib/dish-price";
 import { dishSearchHref } from "../lib/public-path";
 import { FoodIllustration } from "./food-illustration";
+import { DishEditorialAttribution, DishEditorialImage, findDishImage } from "./dish-editorial-image";
 import { illustrationForDishName, illustrationForIngredient } from "./food-illustration-match";
 
 function primaryRestaurantResults(results: readonly DishSearchResult[], limit: number): DishSearchResult[] {
@@ -88,6 +89,7 @@ export function DishKnowledgeDialog({
 
   const article = dish ? localizedArticleBody(dish, locale) : null;
   const relatedDishes = dish ? getRelatedFoodDishes(dish) : [];
+  const dishPhoto = dish ? findDishImage(dish.id, dish.query) : undefined;
 
   return (
     <dialog
@@ -111,11 +113,11 @@ export function DishKnowledgeDialog({
             <span aria-hidden="true">×</span>
           </button>
 
-          <header className="dishKnowledgeDialogHeader">
+          <header className={`dishKnowledgeDialogHeader${dishPhoto ? " dishKnowledgeDialogHeaderWithPhoto" : ""}`}>
             <p className="dishKnowledgeDialogEyebrow">{t("lexicon")} · {dish.region}</p>
             <div className="dishKnowledgeTitleWithArtwork">
               <h2 id="dish-knowledge-title">{dishDisplayName(dish.id, dish.name, locale)}</h2>
-              {illustrationForDishName(dish.name) ? (
+              {!dishPhoto && illustrationForDishName(dish.name) ? (
                 <FoodIllustration
                   name={illustrationForDishName(dish.name)!}
                   className="dishKnowledgeTitleArtwork"
@@ -129,6 +131,9 @@ export function DishKnowledgeDialog({
               <span lang={article.lang}>{article.body.recipe.yield}</span>
               <span lang={article.lang}>{article.body.recipe.time}</span>
             </div>
+            {dishPhoto ? (
+              <DishEditorialImage dishId={dish.id} query={dish.query} className="dishKnowledgeHeroPhoto" priority showCredit={false} />
+            ) : null}
           </header>
 
           <div className="dishKnowledgeIntroGrid">
@@ -282,6 +287,8 @@ export function DishKnowledgeDialog({
               </ul>
             </section>
           ) : null}
+
+          <DishEditorialAttribution dishId={dish.id} query={dish.query} />
 
           <footer className="dishKnowledgeDialogFooter">
             <small>
