@@ -9,6 +9,7 @@ import type { MapEvidenceBySlug } from "../lib/map-menu-evidence";
 import styles from "./restaurant-map.module.css";
 import { featuresInMapBounds, validMapBounds, discoverRestaurant, type MapBounds } from "../lib/map-explore.mjs";
 import { loadStaticMapIndex, searchStaticMap } from "../lib/static-map-menu";
+import { editorialRestaurantLists, filterEditorialRestaurants } from "../lib/map-editorial-lists.mjs";
 import { GlobalHeader } from "./global-header";
 import { restaurantVisuals } from "../lib/restaurant-visuals";
 import { ExploreRestaurantPhoto, restaurantExplorePhoto } from "./explore-restaurant-photo";
@@ -26,6 +27,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const [viewport, setViewport] = useState<MapBounds | null>(null);
   const [visibleOnly, setVisibleOnly] = useState(false);
   const [photosOnly, setPhotosOnly] = useState(false);
+  const [editorialList, setEditorialList] = useState("");
   const lastDiscovery = useRef<string | null>(null);
   const [foodFilter, setFoodFilter] = useState("");
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
@@ -105,10 +107,11 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
       setSelected(slug);
     }
   }, [standalone, all]);
-  const filtered = useMemo(() => {
+  const baseFiltered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("nb-NO");
     return { ...all, features: all.features.filter(f => (!favoritesOnly || favorites.includes(f.id)) && (!hasMenuFilter || filterIndex === null || Object.hasOwn(filterIndex, f.id)) && (!term || (f.properties.name + " " + f.properties.address).toLocaleLowerCase("nb-NO").includes(term))) };
   }, [all, query, favorites, favoritesOnly, hasMenuFilter, filterIndex]);
+  const filtered = useMemo(() => ({...baseFiltered, features: filterEditorialRestaurants(baseFiltered.features, editorialList)}), [baseFiltered, editorialList]);
   const panelFeatures = useMemo(() => visibleOnly ? featuresInMapBounds(filtered.features, viewport) : filtered.features, [filtered, viewport, visibleOnly]);
   const exploreFeatures = useMemo(() => photosOnly ? panelFeatures.filter(f => restaurantExplorePhoto(f.properties) !== null) : panelFeatures, [panelFeatures, photosOnly]);
   const nearest = useMemo(() => location ? nearestMapFeatures(filtered.features, location, 4) : [], [filtered, location]);
@@ -310,8 +313,15 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           <button className={styles.more} type="button" aria-pressed={visibleOnly} disabled={!viewport} onClick={() => { setVisibleOnly(value => !value); setLimit(30); }}>I kartutsnittet</button>
           <button className={styles.more} type="button" aria-pressed={favoritesOnly} onClick={() => { setFavoritesOnly(value => !value); setLimit(30); }}>♡ Favoritter</button>
           <button className={styles.more} type="button" aria-pressed={photosOnly} onClick={() => { setPhotosOnly(value => !value); setLimit(30); }}>Med bilder</button>
-          {(query || hasMenuFilter || favoritesOnly || visibleOnly || photosOnly) && <button className={styles.more} type="button" onClick={() => { setQuery(""); clearMenuFilters(); setFavoritesOnly(false); setVisibleOnly(false); setPhotosOnly(false); setSelected(null); setLimit(30); }}>Nullstill</button>}
+          {(query || hasMenuFilter || favoritesOnly || visibleOnly || photosOnly || editorialList) && <button className={styles.more} type="button" onClick={() => { setQuery(""); clearMenuFilters(); setFavoritesOnly(false); setVisibleOnly(false); setPhotosOnly(false); setEditorialList(""); setSelected(null); setLimit(30); }}>Nullstill</button>}
         </div>
+        <section className={styles.editorialLists} aria-label="Fysen-utvalg">
+          <label>Fysen-utvalg<select value={editorialList} onChange={event => {setEditorialList(event.target.value);setSelected(null);setLimit(30);}}>
+            <option value="">Alle spisesteder</option>
+            {editorialRestaurantLists.map(list=><option key={list.id} value={list.id}>{list.name}</option>)}
+          </select></label>
+          {editorialList && <p>{editorialRestaurantLists.find(list=>list.id===editorialList)?.description} Redaksjonelt utvalg, ikke rangering.</p>}
+        </section>
         {inlineFoodFilter && <fieldset className={styles.priceFilters}>
           <legend>Pris per menyrett</legend>
           <div className={styles.exploreActions}>
