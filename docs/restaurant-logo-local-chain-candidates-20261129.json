@@ -55,7 +55,7 @@
     },
     {
       "id": "lett",
-      "source": "https://www.lett.no/",
+      "source": "https://lett.family/no",
       "status": "candidate-only",
       "restaurants": [
         {
@@ -160,7 +160,8 @@
           "address": "Grønland 18, 0188 Oslo",
           "reason": "Distinct burger business, not DIGG Pizza"
         }
-      ]
+      ],
+      "officialTorggata": "https://digg.no/torggata"
     },
     {
       "id": "pizzabakeren",
@@ -187,7 +188,8 @@
           "name": "Pizzabakeren Ulsrud",
           "address": "Østmarkveien 27, 0687 Oslo"
         }
-      ]
+      ],
+      "contactSource": "https://www.pizzabakeren.no/kontakt"
     }
   ]
 }
