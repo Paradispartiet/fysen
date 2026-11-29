@@ -1,50 +1,55 @@
-name: Stage MAX and TGI Fridays logo candidates
+name: Review MAX and TGI Fridays source SVGs and PNG previews
 on:
   push:
     branches: [feat/max-fridays-catalog-logos]
     paths: ['.github/workflows/stage-max-fridays-logos.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
-  stage:
-    if: github.ref == 'refs/heads/feat/max-fridays-catalog-logos'
+  review:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - name: Fetch and validate exact Commons assets
+      - name: Archive exact originals without executing or rendering SVG
         run: |
+          mkdir -p logo-review
           python - <<'PY'
-          import hashlib,json,urllib.request,xml.etree.ElementTree as ET
+          import hashlib,json,urllib.request,struct
           from pathlib import Path
-          specs=json.loads('''[{"id":"max","file":"Max_(Restaurant)_logo.svg","source":"https://commons.wikimedia.org/wiki/File:Max_(Restaurant)_logo.svg","identitySources":["https://www.maxburgers.no/finn-max/finn-max/max-oslo/","https://www.maxburgers.no/finn-max/finn-max/oslo-gronland/"]},{"id":"tgi-fridays","file":"Tgi_fridays_logo13.svg","source":"https://commons.wikimedia.org/wiki/File:Tgi_fridays_logo13.svg","identitySources":["https://fridays.no/oslo-city/"]}]''')
-          for spec in specs:
-              url='https://commons.wikimedia.org/wiki/Special:FilePath/'+spec['file']
-              req=urllib.request.Request(url,headers={'User-Agent':'Fysen logo source review','Accept-Encoding':'identity'})
-              with urllib.request.urlopen(req,timeout=30) as r:
+          specs={
+            'max':('https://upload.wikimedia.org/wikipedia/commons/e/e2/Max_%28Restaurant%29_logo.svg','https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Max_%28Restaurant%29_logo.svg/960px-Max_%28Restaurant%29_logo.svg.png'),
+            'tgi-fridays':('https://upload.wikimedia.org/wikipedia/commons/4/44/Tgi_fridays_logo13.svg','https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Tgi_fridays_logo13.svg/1024px-Tgi_fridays_logo13.svg.png')
+          }
+          def fetch(url,limit):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=25) as r:
                   assert r.geturl().startswith('https://upload.wikimedia.org/')
-                  data=r.read(100001)
-              assert 0<len(data)<=100000
-              assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
-              root=ET.fromstring(data)
-              assert root.tag.split('}')[-1]=='svg'
-              for e in root.iter():
-                  assert e.tag.split('}')[-1] not in {'script','foreignObject','image'}
-                  for k,v in e.attrib.items():
-                      assert not k.lower().startswith('on')
-                      if k.split('}')[-1]=='href': assert v.startswith('#')
-                  if e.tag.split('}')[-1]=='style': assert '@import' not in (e.text or '').lower() and 'url(' not in (e.text or '').lower()
-              p=Path('apps/web/public/restaurants')/spec['id']
-              p.mkdir(parents=True,exist_ok=True)
-              (p/'logo.svg').write_bytes(data)
-              meta={'sourceUrl':spec['source'],'copyrightStatus':'PD-textlogo per Wikimedia Commons','trademark':'Retained; identification only; no affiliation implied','sha256':hashlib.sha256(data).hexdigest(),'bytes':len(data),'alterations':'none','identitySources':spec['identitySources'],'review':'Confirm current logo variant before publication'}
-              (p/'logo-source.json').write_text(json.dumps(meta,indent=2)+'\n')
-              print(spec['id'],meta)
+                  data=r.read(limit+1)
+              assert 0<len(data)<=limit
+              return data
+          report={}
+          for brand,(source,preview) in specs.items():
+              item={}
+              try:
+                  data=fetch(source,100000)
+                  assert b'<svg' in data.lower()
+                  item['original']={'url':source,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'doctype':b'<!DOCTYPE' in data.upper(),'entity':b'<!ENTITY' in data.upper(),'status':'archival bytes only; not served or parsed'}
+                  Path('logo-review',brand+'.svg.txt').write_bytes(data)
+              except Exception as exc: item['original']={'status':'unavailable','reason':str(exc)}
+              try:
+                  data=fetch(preview,4000000)
+                  assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR'
+                  w,h=struct.unpack('>II',data[16:24])
+                  assert 0<w<=4096 and 0<h<=4096
+                  Path('logo-review',brand+'.png').write_bytes(data)
+                  item['preview']={'url':preview,'width':w,'height':h,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'status':'Commons raster preview; review only'}
+              except Exception as exc: item['preview']={'status':'unavailable','reason':str(exc)}
+              report[brand]=item
+          Path('logo-review/report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
           PY
-      - name: Stage only logo candidates
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add apps/web/public/restaurants/max/logo.svg apps/web/public/restaurants/max/logo-source.json apps/web/public/restaurants/tgi-fridays/logo.svg apps/web/public/restaurants/tgi-fridays/logo-source.json
-          git commit -m 'Stage unchanged MAX and TGI Fridays logo candidates'
-          git push origin HEAD:refs/heads/feat/max-fridays-catalog-logos
+      - uses: actions/upload-artifact@v4
+        with:
+          name: max-fridays-source-and-preview-review
+          path: logo-review/
+          retention-days: 7
