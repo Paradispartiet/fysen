@@ -297,7 +297,9 @@ const lorry = {
 
 const schroder = {
  logo: null,
- exterior: "/restaurants/schroder/exterior.jpg",
+ exterior: "/restaurants/schroder/exterior-filter-v1.webp",
+ exteriorOriginal: "/restaurants/schroder/exterior.jpg",
+ photoTreatment: "filter",
  interior: "/restaurants/schroder/interior.jpg",
  interiorPhoto: {
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Restaurant_Schr%C3%B8der_Oslo_with_painting_of_Youngstorget.jpg",

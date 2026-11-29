@@ -460,3 +460,13 @@ test('Asylet courtyard and Dovrehallen facade match only the actual venues', () 
  assert.equal(restaurantVisuals({name:'Dovrehallen',address:'Storgata 220'}),null);
  assert.equal(restaurantVisuals({name:'Kafe Asylet',address:'Grønland 280'}),null);
 });
+
+test('Schrøder filtered facade retains original and historical metadata', () => {
+ const p=restaurantVisuals({name:'Restaurant Schrøder',address:'Waldemar Thranes gate 8'});
+ assert.equal(p.exterior,'/restaurants/schroder/exterior-filter-v1.webp');
+ assert.equal(p.exteriorOriginal,'/restaurants/schroder/exterior.jpg');
+ assert.equal(p.photoTreatment,'filter');
+ assert.equal(p.photoDate,'2007-06-09');
+ assert.equal(p.photoCredit,'Helge Høifødt');
+ assert.equal(restaurantVisuals({name:'Restaurant Schrøder',address:'Waldemar Thranes gate 80'}),null);
+});
