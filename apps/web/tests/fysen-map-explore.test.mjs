@@ -60,3 +60,19 @@ test("price and food are applied to the same menu entry, not separate dishes", (
   assert.match(view,/Pris per menyrett/);
   assert.match(view,/Ufullstendige priser er utelatt/);
 });
+
+test("visual exploration remains optional and respects the existing filtered panel", () => {
+  const view = readFileSync(new URL("../components/restaurant-map.tsx",import.meta.url),"utf8");
+  const photo = readFileSync(new URL("../components/explore-restaurant-photo.tsx",import.meta.url),"utf8");
+  const css = readFileSync(new URL("../components/restaurant-map.module.css",import.meta.url),"utf8");
+  assert.match(view,/\[photosOnly, setPhotosOnly\] = useState\(false\)/);
+  assert.match(view,/photosOnly \? panelFeatures\.filter/);
+  assert.match(view,/nearestMapFeatures\(exploreFeatures, location, limit\)/);
+  assert.match(view,/setPhotosOnly\(false\)/);
+  assert.match(view,/features: filtered, logos/);
+  assert.match(photo,/restaurantVisuals\(restaurant\)/);
+  assert.match(photo,/"photoCredit" in visuals/);
+  assert.match(photo,/loading="lazy"/);
+  assert.match(photo,/photo\.credit/);
+  assert.match(css,/\.explorePhoto img[^}]*object-fit: contain/);
+});
