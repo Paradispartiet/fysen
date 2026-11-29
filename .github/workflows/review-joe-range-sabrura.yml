@@ -1,0 +1,75 @@
+name: Inspect Joe archive index and Sabrura logo
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-joe-range-sabrura.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Review Sabrura source with bounded transfer
+        run: |
+          mkdir -p logo-review
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 30 --max-filesize 8000000 'https://www.sabrurasushi.no/contentassets/5816a162db614ea0895311119dd93929/liggende_sabrura_logo_hvit-tekst-uten-sticks.svg' -o logo-review/sabrura.svg || rm -f logo-review/sabrura.svg
+      - name: Read only ZIP central directory using byte ranges
+        run: |
+          python - <<'PY'
+          import urllib.request,struct,json,hashlib,xml.etree.ElementTree as ET
+          from pathlib import Path
+          url='https://joejuiceassets.s3.eu-west-1.amazonaws.com/joejuice_com_website/02_general_preset.zip'
+          size=565312190
+          def read_range(start,end):
+              length=end-start+1
+              assert 0<=start<=end<size and length<=4000000
+              req=urllib.request.Request(url,headers={'Range':f'bytes={start}-{end}','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=25) as r:
+                  assert r.status==206 and r.headers.get('Content-Range')==f'bytes {start}-{end}/{size}'
+                  data=r.read(length+1)
+                  assert len(data)==length
+                  return data
+          report={}
+          try:
+              tail=read_range(size-65557,size-1)
+              pos=tail.rfind(b'PK\x05\x06')
+              assert pos>=0
+              sig,disk,cd_disk,n1,n,cd_size,cd_off,comment=struct.unpack_from('<4s4H2LH',tail,pos)
+              assert disk==cd_disk==0 and n1==n and n<65535 and 0<cd_size<=4000000
+              assert cd_off+cd_size<=size
+              cd=read_range(cd_off,cd_off+cd_size-1)
+              entries=[]
+              pos=0
+              for _ in range(n):
+                  assert cd[pos:pos+4]==b'PK\x01\x02'
+                  f=struct.unpack_from('<4s6H3L5H2L',cd,pos)
+                  compressed,original=f[8],f[9]
+                  nl,el,cl=f[10:13]
+                  name=cd[pos+46:pos+46+nl].decode('utf-8',errors='replace')
+                  if not name.startswith('__MACOSX/') and ('logo' in name.lower() or name.lower().endswith(('.svg','.png'))):
+                      entries.append({'name':name,'compressed':compressed,'bytes':original})
+                  pos+=46+nl+el+cl
+              report['joe']={'status':'index-only','totalEntries':n,'archiveBytes':size,'candidateEntries':entries[:150]}
+          except Exception as exc:
+              report['joe']={'status':'index unavailable','reason':str(exc)}
+          p=Path('logo-review/sabrura.svg')
+          if p.exists():
+              data=p.read_bytes()
+              try:
+                  assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+                  root=ET.fromstring(data)
+                  assert root.tag.split('}')[-1]=='svg'
+                  report['sabrura']={'status':'candidate-only','bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'viewBox':root.get('viewBox')}
+              except (AssertionError,ET.ParseError):
+                  report['sabrura']={'status':'invalid SVG'}
+                  p.unlink()
+          else: report['sabrura']={'status':'unavailable'}
+          Path('logo-review/report.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joe-index-sabrura-review
+          path: logo-review/
+          retention-days: 7
