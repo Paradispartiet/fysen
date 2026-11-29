@@ -1,5 +1,55 @@
 type RestaurantIdentity = { readonly name: string; readonly address: string };
 
+const subway = {
+  logo: "/restaurants/subway/logo.svg",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Subway_2016_logo.svg",
+} as const;
+
+const subwayBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "subway bogstadveien",
+    "bogstadveien 41b"
+  ],
+  [
+    "subway byporten",
+    "jernbanetorget 6"
+  ],
+  [
+    "subway galleriet",
+    "schweigaards gate 6"
+  ],
+  [
+    "subway lambertseter",
+    "cecilie thoresens vei 17"
+  ],
+  [
+    "subway lille grensen",
+    "akersgata 43"
+  ],
+  [
+    "subway linderud senter",
+    "erich mogensøns vei 38"
+  ],
+  [
+    "subway pilestredet",
+    "pilestredet 41c"
+  ],
+  [
+    "subway skippergata",
+    "skippergata 25a"
+  ],
+  [
+    "subway stovner",
+    "stovner senter 3"
+  ],
+  [
+    "subway tveita senter",
+    "tvetenveien 150"
+  ]
+];
+
 const byporten = {
   logo: "/restaurants/egon-byporten/logo.svg",
   exterior: null,
@@ -315,55 +365,22 @@ const frognerseteren = {
   licenseUrl: "https://creativecommons.org/licenses/by/2.5/",
 } as const;
 
-const subway = {
-  logo: "/restaurants/subway/logo.svg",
-  exterior: null,
-  interior: null,
-  sourceUrl: "https://commons.wikimedia.org/wiki/File:Subway_2016_logo.svg",
+const asylet = {
+  logo: null, exterior: "/restaurants/asylet/exterior.jpg",
+  exteriorOriginal: "/restaurants/asylet/exterior-original.jpg",
+  exteriorLabel: "Uteservering", interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Asylet_(Gr%C3%B8nland).JPG",
+  photoCredit: "Ole Anders Flatmo", photoDate: "2013-09-22",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en",
 } as const;
-
-const subwayBranches: ReadonlyArray<readonly [string, string]> = [
-  [
-    "subway bogstadveien",
-    "bogstadveien 41b"
-  ],
-  [
-    "subway byporten",
-    "jernbanetorget 6"
-  ],
-  [
-    "subway galleriet",
-    "schweigaards gate 6"
-  ],
-  [
-    "subway lambertseter",
-    "cecilie thoresens vei 17"
-  ],
-  [
-    "subway lille grensen",
-    "akersgata 43"
-  ],
-  [
-    "subway linderud senter",
-    "erich mogensøns vei 38"
-  ],
-  [
-    "subway pilestredet",
-    "pilestredet 41c"
-  ],
-  [
-    "subway skippergata",
-    "skippergata 25a"
-  ],
-  [
-    "subway stovner",
-    "stovner senter 3"
-  ],
-  [
-    "subway tveita senter",
-    "tvetenveien 150"
-  ]
-];
+const dovrehallen = {
+  logo: null, exterior: "/restaurants/dovrehallen/exterior.jpg",
+  exteriorOriginal: "/restaurants/dovrehallen/exterior-original.jpg",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Storgata_22_Oslo_med_Dovrehallen_og_Dovrestua.jpg",
+  photoCredit: "Helge Høifødt", photoDate: "2022-01-27",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+} as const;
 
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -372,10 +389,12 @@ function normalized(value: string): string {
 /** Match the branch and street address, independent of archive/live IDs. */
 export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const address = normalized(restaurant.address);
+  if (subwayBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return subway;
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
-  if (subwayBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return subway;
+  if (["kafe asylet", "kafé asylet", "asylet"].includes(name) && /^grønland 28(?: |$)/u.test(address)) return asylet;
+  if (name === "dovrehallen" && /^storgata 22(?: |$)/u.test(address)) return dovrehallen;
   if (["frognerseteren finstua", "frognerseteren"].includes(name) && /^holmenkollveien 200(?: |$)/u.test(address)) return frognerseteren;
   if (["theatercaféen", "theatercafeen"].includes(name) && /^stortingsgata 24(?: |$)/u.test(address)) return theatercafeen;
   if (["engebret café", "engebret cafe"].includes(name) && /^bankplassen 1(?: ?b)?(?: |$)/u.test(address)) return engebret;

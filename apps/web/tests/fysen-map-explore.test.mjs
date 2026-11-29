@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { URL } from "node:url";
 import { priceWithinCeiling } from "../lib/map-explore-price.mjs";
-import { validMapBounds, featuresInMapBounds } from "../lib/map-explore.mjs";
+import { validMapBounds, featuresInMapBounds, discoverRestaurant } from "../lib/map-explore.mjs";
 import { restaurantMapFeatures } from "../lib/fysen-map-foundation.mjs";
 
 test("viewport filters only real catalog coordinates, including the boundary", () => {
@@ -59,4 +59,40 @@ test("price and food are applied to the same menu entry, not separate dishes", (
   assert.match(view,/searchStaticMap\(index, foodFilter, maxPrice\)/);
   assert.match(view,/Pris per menyrett/);
   assert.match(view,/Ufullstendige priser er utelatt/);
+});
+
+test("visual exploration remains optional and respects the existing filtered panel", () => {
+  const view = readFileSync(new URL("../components/restaurant-map.tsx",import.meta.url),"utf8");
+  const photo = readFileSync(new URL("../components/explore-restaurant-photo.tsx",import.meta.url),"utf8");
+  const css = readFileSync(new URL("../components/restaurant-map.module.css",import.meta.url),"utf8");
+  assert.match(view,/\[photosOnly, setPhotosOnly\] = useState\(false\)/);
+  assert.match(view,/photosOnly \? panelFeatures\.filter/);
+  assert.match(view,/nearestMapFeatures\(exploreFeatures, location, limit\)/);
+  assert.match(view,/setPhotosOnly\(false\)/);
+  assert.match(view,/features: filtered, logos/);
+  assert.match(photo,/restaurantVisuals\(restaurant\)/);
+  assert.match(photo,/"photoCredit" in visuals/);
+  assert.match(photo,/loading="lazy"/);
+  assert.match(photo,/photo\.credit/);
+  assert.match(css,/\.explorePhoto img[^}]*object-fit: contain/);
+});
+
+test("discovery stays inside the selected catalog and avoids immediate repetition", () => {
+ const features = restaurantMapFeatures([
+   ["a","A","Gate 1",59.91,10.75],
+   ["b","B","Gate 2",59.95,10.80],
+   ["c","C","Gate 3",59.90,10.70]
+ ]).features;
+ const eligible = features.slice(0,2);
+ assert.equal(discoverRestaurant(eligible,null,()=>0).id,"a");
+ assert.equal(discoverRestaurant(eligible,"a",()=>0).id,"b");
+ assert.equal(discoverRestaurant(eligible,"b",()=>0.99).id,"a");
+ assert.equal(discoverRestaurant(eligible,"c",()=>0.99).id,"b");
+ assert.equal(discoverRestaurant([eligible[0]],"a",()=>0).id,"a");
+ assert.equal(discoverRestaurant([],null,()=>0),null);
+ assert.equal(discoverRestaurant(eligible,null,()=>NaN).id,"a");
+ const view = readFileSync(new URL("../components/restaurant-map.tsx",import.meta.url),"utf8");
+ assert.match(view,/discoverRestaurant\(exploreFeatures, lastDiscovery\.current\)/);
+ assert.match(view,/if \(hasMenuFilter && filterIndex === null\) return/);
+ assert.match(view,/onClick=\{discover\}/);
 });

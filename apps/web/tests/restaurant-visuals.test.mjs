@@ -2,6 +2,18 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { restaurantVisuals } from '../lib/restaurant-visuals.ts';
 
+test("Subway logo matches exact catalog branches, not unrelated restaurants", () => {
+ for (const [name,address] of [["Subway Bogstadveien","Bogstadveien 41B"],["Subway Byporten","Jernbanetorget 6"],["Subway Galleriet","Schweigaards gate 6"],["Subway Lambertseter","Cecilie Thoresens vei 17"],["Subway Lille Grensen","Akersgata 43"],["Subway Linderud Senter","Erich Mogensøns vei 38"],["Subway Pilestredet","Pilestredet 41C"],["Subway Skippergata","Skippergata 25A"],["Subway Stovner","Stovner Senter 3"],["Subway Tveita Senter","Tvetenveien 150"]]) {
+  const v=restaurantVisuals({name,address:address+", Oslo"});
+  assert.equal(v?.logo,"/restaurants/subway/logo.svg");
+  assert.equal(v.exterior,null);
+  assert.equal(v.interior,null);
+  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+ }
+});
+
+
 test('art follows the actual branch and address, independent of archive/live IDs', () => {
   const branch = { name: 'Egon Byporten', address: 'Jernbanetorget 6, 0154 Oslo' };
   assert.ok(restaurantVisuals(branch));
@@ -400,13 +412,15 @@ test('Frognerseteren Finstua shows the attributed building exterior and full ori
  assert.equal(restaurantVisuals({name:'Frognerseteren Finstua',address:'Holmenkollveien 2000'}),null);
 });
 
-test("Subway logo matches exact catalog branches, not unrelated restaurants", () => {
- for (const [name,address] of [["Subway Bogstadveien","Bogstadveien 41B"],["Subway Byporten","Jernbanetorget 6"],["Subway Galleriet","Schweigaards gate 6"],["Subway Lambertseter","Cecilie Thoresens vei 17"],["Subway Lille Grensen","Akersgata 43"],["Subway Linderud Senter","Erich Mogensøns vei 38"],["Subway Pilestredet","Pilestredet 41C"],["Subway Skippergata","Skippergata 25A"],["Subway Stovner","Stovner Senter 3"],["Subway Tveita Senter","Tvetenveien 150"]]) {
-  const v=restaurantVisuals({name,address:address+", Oslo"});
-  assert.equal(v?.logo,"/restaurants/subway/logo.svg");
-  assert.equal(v.exterior,null);
-  assert.equal(v.interior,null);
-  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
-  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
- }
+test('Asylet courtyard and Dovrehallen facade match only the actual venues', () => {
+ const a=restaurantVisuals({name:'Kafe Asylet',address:'Grønland 28, Oslo'});
+ assert.equal(a?.exteriorLabel,'Uteservering');
+ assert.equal(a?.exteriorOriginal,'/restaurants/asylet/exterior-original.jpg');
+ assert.equal(a?.photoCredit,'Ole Anders Flatmo');
+ const d=restaurantVisuals({name:'Dovrehallen',address:'Storgata 22, Oslo'});
+ assert.equal(d?.exteriorOriginal,'/restaurants/dovrehallen/exterior-original.jpg');
+ assert.equal(d?.photoCredit,'Helge Høifødt');
+ assert.equal(d?.interior,null);
+ assert.equal(restaurantVisuals({name:'Dovrehallen',address:'Storgata 220'}),null);
+ assert.equal(restaurantVisuals({name:'Kafe Asylet',address:'Grønland 280'}),null);
 });
