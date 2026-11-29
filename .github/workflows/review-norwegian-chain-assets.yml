@@ -1,0 +1,68 @@
+name: Discover official Norwegian restaurant chain logo assets
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-norwegian-chain-assets.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inventory logo references without publishing
+        run: |
+          mkdir -p logo-review
+          python - <<'PY'
+          import urllib.request, re, json
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin,urlparse
+          from pathlib import Path
+          sources={'bislett':'https://www.bislettkebabhouse.no/','lett':'https://lett.family/no','digg':'https://digg.no/','pizzabakeren':'https://www.pizzabakeren.no/','sabrura':'https://www.sabrurasushi.no/'}
+          class Logos(HTMLParser):
+              def __init__(self,base):
+                  super().__init__()
+                  self.base=base
+                  self.refs=set()
+                  self.inline=[]
+                  self.links=set()
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  label=' '.join(str(a.get(k) or '') for k in ('alt','class','id','aria-label','title')).lower()
+                  for key in ('src','data-src','href','xlink:href','srcset'):
+                      value=a.get(key) or ''
+                      if not value or value.startswith(('data:','#')): continue
+                      for v in ([x.strip().split(' ')[0] for x in value.split(',')] if key=='srcset' else [value]):
+                          if ('logo' in (v+' '+label).lower() and tag in ('img','source','image','use','link')):
+                              u=urljoin(self.base,v)
+                              if u.startswith('https://'): self.refs.add(u)
+                  if tag=='svg' and 'logo' in label: self.inline.append({k:a[k] for k in ('id','class','viewbox','aria-label') if k in a})
+                  if tag=='a' and re.search('terms|vilkår|presse|press|media|personvern',a.get('href') or '',re.I):
+                      u=urljoin(self.base,a['href'])
+                      if u.startswith('https://'): self.links.add(u)
+          report={}
+          for name,url in sources.items():
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept':'text/html'})
+                  with urllib.request.urlopen(req,timeout=15) as r:
+                      assert r.geturl().startswith('https://')
+                      html=r.read(4000001)
+                      assert len(html)<=4000000,'HTML too large'
+                      base=r.geturl()
+                  s=html.decode('utf-8',errors='replace')
+                  p=Logos(base)
+                  p.feed(s)
+                  # Discover explicit logo asset URLs in serialized site data.
+                  for candidate in re.findall(r'["\']([^"\'<>\s]{1,1000}logo[^"\'<>\s]{0,1000}\.(?:svg|png|webp|jpg)(?:\?[^"\'<>\s]*)?)["\']',s,re.I):
+                      u=urljoin(base,candidate)
+                      if u.startswith('https://'): p.refs.add(u)
+                  report[name]={'status':'candidate-only','page':base,'logoUrls':sorted(p.refs)[:30],'inlineLogoHints':p.inline[:10],'termsLinks':sorted(p.links)[:20]}
+              except Exception as exc: report[name]={'status':'unavailable','reason':str(exc)}
+          Path('logo-review/report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False))
+          print(json.dumps(report,indent=2,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: norwegian-restaurant-logo-source-review
+          path: logo-review/
+          retention-days: 7
