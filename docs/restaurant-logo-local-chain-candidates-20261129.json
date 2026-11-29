@@ -340,7 +340,7 @@
       "id": "big-bite",
       "source": "https://commons.wikimedia.org/wiki/File:Big_Bite_Logo.svg",
       "identitySource": "https://www.bigbite.no/takeaway-meny/",
-      "status": "older-logo-verified-replaced-branding-review",
+      "status": "current-original-verified-rights-and-visual-review-pending",
       "branch": "feat/big-bite-catalog-logo",
       "files": [
         {
@@ -371,13 +371,21 @@
       "currentSource": "https://www.bitastad.no/vare-selskaper",
       "currentCandidate": "https://www.bitastad.no/wp-content/uploads/2026/01/Big-Bite-logo-red.svg",
       "rebrandingSource": "https://no.linkedin.com/posts/bitastad_bigbite-realfoodrealfast-stolt-activity-7387007516221616128-O9Bn",
-      "oldPr": 1418
+      "oldPr": 1418,
+      "currentOriginal": {
+        "id": "big-bite",
+        "file": "big-bite.svg",
+        "bytes": 3426,
+        "sha256": "2c9be8d4043443674976ed1f935487a5365a455b911db07fd93b9efb3b63bab8",
+        "viewBox": "0 0 585.656 184.701"
+      },
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46260243854/artifacts/15308949171"
     },
     {
       "id": "jordbarpikene",
       "source": "https://www.bitastad.no/vare-selskaper",
       "logoCandidate": "https://www.bitastad.no/wp-content/uploads/2026/01/jordbarpikene-logo-ren.svg",
-      "status": "candidate-only",
+      "status": "current-original-verified-rights-and-visual-review-pending",
       "restaurants": [
         {
           "name": "Jordbærpikene Lambertseter",
@@ -395,8 +403,51 @@
           "name": "Jordbærpikene Byporten",
           "address": "Jernbanetorget 6, 0154 Oslo"
         }
-      ]
+      ],
+      "currentOriginal": {
+        "id": "jordbarpikene",
+        "file": "jordbarpikene.svg",
+        "bytes": 8088,
+        "sha256": "5ba1ff93b9b1872dd286f594b6f9fa394df15a4976b71d5079d2d552158cee5d",
+        "viewBox": "0 0 262.516 51.238"
+      },
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46260243854/artifacts/15308949171"
     }
   ],
-  "alternateSabruraSource": "https://www.bitastad.no/wp-content/uploads/2026/01/Liggende_Sabrura_logo_sort-tekst.png"
+  "alternateSabruraSource": "https://www.bitastad.no/wp-content/uploads/2026/01/Liggende_Sabrura_logo_sort-tekst.png",
+  "bitastadReview": {
+    "source": "https://www.bitastad.no/vare-selskaper",
+    "contactSource": "https://www.bitastad.no/vare-medarbeidere",
+    "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46260243854/artifacts/15308949171",
+    "originals": [
+      {
+        "id": "big-bite",
+        "file": "big-bite.svg",
+        "bytes": 3426,
+        "sha256": "2c9be8d4043443674976ed1f935487a5365a455b911db07fd93b9efb3b63bab8",
+        "viewBox": "0 0 585.656 184.701"
+      },
+      {
+        "id": "jordbarpikene",
+        "file": "jordbarpikene.svg",
+        "bytes": 8088,
+        "sha256": "5ba1ff93b9b1872dd286f594b6f9fa394df15a4976b71d5079d2d552158cee5d",
+        "viewBox": "0 0 262.516 51.238"
+      },
+      {
+        "id": "sabrura",
+        "file": "sabrura.png",
+        "bytes": 538853,
+        "sha256": "692d32b52dbf02e2386b765f752e2cba1203c95049f07d96225fb373b6d7b82f",
+        "width": 1892,
+        "height": 515
+      }
+    ],
+    "contacts": {
+      "bigBite": "ane.frantzen@bigbite.no",
+      "jordbarpikene": "christian.heger@jbp.no",
+      "sabrura": "thomas.nilssen@bitastad.no"
+    },
+    "status": "No affirmative license for republication identified; no request sent. Retain original files and exact checksums; older Big Bite draft is superseded."
+  }
 }
