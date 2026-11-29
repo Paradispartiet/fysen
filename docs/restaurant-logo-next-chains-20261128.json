@@ -193,13 +193,13 @@
           "address": "Torggata 9A, 0181 Oslo"
         }
       ],
-      "status": "candidate-only",
-      "review": "Direct official press kit download; reuse permission not confirmed."
+      "status": "blocked-download-and-reuse-review",
+      "review": "Official press kit archive exceeds 100 MB download cap; no smaller verified source or directory-use permission confirmed. Press contact press@joejuice.com."
     },
     {
       "id": "subway",
       "name": "Subway",
-      "source": "https://emea.newsroom.subway.com/Logos",
+      "source": "https://commons.wikimedia.org/wiki/File:Subway_2016_logo.svg",
       "download": "https://emea.newsroom.subway.com/download/Subway%2BHi-Res%2BLogo.png.png",
       "restaurants": [
         {
@@ -254,7 +254,8 @@
         }
       ],
       "review": "Official regional media library; reuse permission not confirmed.",
-      "status": "candidate-only"
+      "status": "merged",
+      "pr": 1401
     },
     {
       "id": "mcdonalds",
@@ -396,8 +397,8 @@
     {
       "id": "sabrura",
       "name": "Sabrura",
-      "source": null,
-      "download": null,
+      "source": "https://www.sabrurasushi.no/",
+      "download": "https://www.sabrurasushi.no/contentassets/5816a162db614ea0895311119dd93929/liggende_sabrura_logo_hvit-tekst-uten-sticks.svg",
       "restaurants": [
         {
           "slug": "sabrura-markveien-oslo",
@@ -414,7 +415,9 @@
           "name": "Sabrura Valkyrien",
           "address": "Valkyriegata 1, 0366 Oslo"
         }
-      ]
+      ],
+      "status": "candidate-only",
+      "review": "Official footer SVG; verify visibility on white and reuse conditions before activation."
     },
     {
       "id": "starbucks",
