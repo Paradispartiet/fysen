@@ -16,6 +16,8 @@ import { MapRestaurantArtwork } from "./map-restaurant-artwork";
 import { MapRestaurantMenu } from "./map-restaurant-menu";
 import { ahaMinMatPilotEnabled } from "../lib/aha-min-mat-pilot";
 import { SaveMinMatButton } from "./save-min-mat-button";
+import { MapRestaurantLists } from "./map-restaurant-lists";
+import { restaurantListsKey, parseRestaurantLists, removeRestaurantList, type RestaurantList } from "../lib/map-restaurant-lists.mjs";
 import { restaurantFavoritesKey, parseRestaurantFavorites, toggleRestaurantFavorite } from "../lib/map-favorites.mjs";
 
 export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode = "map", standalone = false }: { rows: readonly CoordinateRow[]; dishQuery?: string; evidence?: MapEvidenceBySlug; initialMode?: "map" | "list"; standalone?: boolean }) {
@@ -58,6 +60,19 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [favoritesNotice, setFavoritesNotice] = useState("");
+  const [personalLists, setPersonalLists] = useState<RestaurantList[]>([]);
+  const [selectedList, setSelectedList] = useState("");
+  const [listsNotice, setListsNotice] = useState("");
+  useEffect(() => {
+    try { setPersonalLists(parseRestaurantLists(window.localStorage.getItem(restaurantListsKey))); }
+    catch { setListsNotice("Lister kan ikke lagres på denne enheten."); }
+  }, []);
+  function saveLists(next: RestaurantList[]) {
+    setPersonalLists(next);
+    if (selectedList && !next.some(list => list.name === selectedList)) setSelectedList("");
+    try { window.localStorage.setItem(restaurantListsKey, JSON.stringify(next)); setListsNotice(""); }
+    catch { setListsNotice("Listene er bare tilgjengelige i denne økten."); }
+  }
   useEffect(() => {
     try { setFavorites(parseRestaurantFavorites(window.localStorage.getItem(restaurantFavoritesKey))); }
     catch { setFavoritesNotice("Favoritter kan ikke lagres på denne enheten."); }
@@ -106,8 +121,8 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   }, [standalone, all]);
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("nb-NO");
-    return { ...all, features: all.features.filter(f => (!favoritesOnly || favorites.includes(f.id)) && (!hasMenuFilter || filterIndex === null || Object.hasOwn(filterIndex, f.id)) && (!term || (f.properties.name + " " + f.properties.address).toLocaleLowerCase("nb-NO").includes(term))) };
-  }, [all, query, favorites, favoritesOnly, hasMenuFilter, filterIndex]);
+    return { ...all, features: all.features.filter(f => (!favoritesOnly || favorites.includes(f.id)) && (!selectedList || personalLists.some(list => list.name === selectedList && list.slugs.includes(f.id))) && (!hasMenuFilter || filterIndex === null || Object.hasOwn(filterIndex, f.id)) && (!term || (f.properties.name + " " + f.properties.address).toLocaleLowerCase("nb-NO").includes(term))) };
+  }, [all, query, favorites, favoritesOnly, personalLists, selectedList, hasMenuFilter, filterIndex]);
   const panelFeatures = useMemo(() => visibleOnly ? featuresInMapBounds(filtered.features, viewport) : filtered.features, [filtered, viewport, visibleOnly]);
   const exploreFeatures = useMemo(() => photosOnly ? panelFeatures.filter(f => restaurantExplorePhoto(f.properties) !== null) : panelFeatures, [panelFeatures, photosOnly]);
   const nearest = useMemo(() => location ? nearestMapFeatures(filtered.features, location, 4) : [], [filtered, location]);
@@ -272,6 +287,8 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Fjern favoritt" : "♡ Lagre restaurant"}</button>
           <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
           </div>
+          <MapRestaurantLists key={current.id + "-lists"} slug={current.id} lists={personalLists} onChange={saveLists} />
+          {listsNotice && <p role="status">{listsNotice}</p>}
           <MapRestaurantArtwork key={current.id} restaurant={current.properties} />
           <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />
           {currentEvidence.length > 0 && <ul className={styles.evidence}>
@@ -300,8 +317,17 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           <button className={styles.more} type="button" aria-pressed={visibleOnly} disabled={!viewport} onClick={() => { setVisibleOnly(value => !value); setLimit(30); }}>I kartutsnittet</button>
           <button className={styles.more} type="button" aria-pressed={favoritesOnly} onClick={() => { setFavoritesOnly(value => !value); setLimit(30); }}>♡ Favoritter</button>
           <button className={styles.more} type="button" aria-pressed={photosOnly} onClick={() => { setPhotosOnly(value => !value); setLimit(30); }}>Med bilder</button>
-          {(query || hasMenuFilter || favoritesOnly || visibleOnly || photosOnly) && <button className={styles.more} type="button" onClick={() => { setQuery(""); clearMenuFilters(); setFavoritesOnly(false); setVisibleOnly(false); setPhotosOnly(false); setSelected(null); setLimit(30); }}>Nullstill</button>}
+          {(query || hasMenuFilter || favoritesOnly || visibleOnly || photosOnly || selectedList) && <button className={styles.more} type="button" onClick={() => { setQuery(""); clearMenuFilters(); setFavoritesOnly(false); setVisibleOnly(false); setPhotosOnly(false); setSelectedList(""); setSelected(null); setLimit(30); }}>Nullstill</button>}
         </div>
+        {personalLists.length > 0 && <div className={styles.listSelector}>
+          <label>Mine lister<select value={selectedList} onChange={event => {setSelectedList(event.target.value);setSelected(null);setLimit(30);}}>
+            <option value="">Alle lister og steder</option>
+            {personalLists.map(list => <option key={list.name} value={list.name}>{list.name}</option>)}
+          </select></label>
+          {selectedList && <button className={styles.more} type="button" onClick={() => {if(window.confirm("Slette listen «" + selectedList + "»?")) saveLists(removeRestaurantList(personalLists, selectedList));}}>Slett liste</button>}
+          <small>Lagres på denne enheten, ikke i AHA.</small>
+        </div>}
+        {listsNotice && <p role="status">{listsNotice}</p>}
         {inlineFoodFilter && <fieldset className={styles.priceFilters}>
           <legend>Pris per menyrett</legend>
           <div className={styles.exploreActions}>
