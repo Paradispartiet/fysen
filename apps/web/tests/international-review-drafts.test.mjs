@@ -1,3 +1,4 @@
+import { URL } from "node:url";
 import { readFileSync } from "node:fs";
 import { draftInternationalCuisines, draftInternationalGalleryNames, draftInternationalDishNames } from "../lib/international-food-drafts.ts";
 import { galleryNames } from "../lib/visual-messages.ts";

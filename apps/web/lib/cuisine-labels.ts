@@ -1305,7 +1305,7 @@ const indexes = { nn: 0, sv: 1, da: 2, fi: 3, is: 4, en: 5 } as const;
 export function cuisineLabel(name: string, locale: PreviewLocale): string {
   if (Object.hasOwn(draftInternationalCuisines, locale)) {
     const entries: Readonly<Record<string,string>> = draftInternationalCuisines[locale as InternationalReviewLocale];
-    return Object.hasOwn(entries, name) ? entries[name] : name;
+    return Object.hasOwn(entries, name) ? entries[name] ?? name : name;
   }
   if (locale === "nb" || !Object.hasOwn(translations, name)) return name;
   return translations[name]?.[indexes[locale as keyof typeof indexes]] ?? name;

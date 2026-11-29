@@ -113,5 +113,5 @@ const labels = {
 } as const;
 type PhotoKey = keyof typeof labels.nb;
 export function restaurantPhotoText(locale: PreviewLocale, key: PhotoKey, values: Record<string,string> = {}): string {
- return labels[locale][key].replace(/\{(\w+)\}/gu, (token, name: string) => Object.hasOwn(values, name) ? values[name] : token);
+ return labels[locale][key].replace(/\{(\w+)\}/gu, (token, name: string) => Object.hasOwn(values, name) ? values[name] ?? token : token);
 }
