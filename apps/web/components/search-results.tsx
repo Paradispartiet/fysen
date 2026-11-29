@@ -2,6 +2,9 @@
 
 import type { DishSearchResult } from "@fysen/contracts";
 import { useState } from "react";
+import { usePreviewLocale } from "./language-preview";
+import { resultText, type ResultMessageKey } from "../lib/result-messages";
+import { MapText } from "./map-text";
 import { filterSearchResults } from "../lib/search-result-filters";
 import { DishResult } from "./dish-result";
 import { RestaurantMap } from "./restaurant-map";
@@ -21,6 +24,8 @@ interface SearchResultsProps {
 }
 
 export function SearchResults({ primaryResults, nearResults, hasLocation, searchLimitReached, city = "Oslo", query = "", mapAlreadyVisible = false }: SearchResultsProps) {
+  const locale = usePreviewLocale();
+  const t = (key: ResultMessageKey, values?: Record<string, string | number>) => resultText(locale, key, values);
   const [openNow, setOpenNow] = useState(false);
   const [priceCap, setPriceCap] = useState("");
   const [distanceCap, setDistanceCap] = useState("");
@@ -40,7 +45,7 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
     if (!safeMapMenuUrl(result.menu.sourceUrl)) continue;
     const entries = menuEvidence.get(result.restaurant.slug) ?? [];
     entries.push({ name: result.dish.name, sourceUrl: result.menu.sourceUrl, date: result.menu.lastCheckedAt,
-      price: formatDishPrice(result.dish), origin: "live", menuItemId: result.menuItemId });
+      price: formatDishPrice(result.dish, locale), origin: "live", menuItemId: result.menuItemId });
     menuEvidence.set(result.restaurant.slug, entries);
   }
   const evidence = Object.fromEntries(menuEvidence);
@@ -55,17 +60,17 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
   }
 
   return (
-    <section className={styles.surface} aria-label="Søkeresultater og filtre">
+    <section lang={locale} className={styles.surface} aria-label={t("results")}>
       <div className={styles.filterPanel}>
-        <div className={styles.filters} role="group" aria-label="Filtrer viste treff">
+        <div className={styles.filters} role="group" aria-label={t("filters")}>
           <label className={styles.checkbox}>
             <input type="checkbox" checked={openNow} onChange={(event) => setOpenNow(event.target.checked)} />
-            Kjøkken åpent nå
+            {t("openNow")}
           </label>
           <label className={styles.filterField}>
-            Makspris
+            {t("maxPrice")}
             <select value={priceCap} onChange={(event) => setPriceCap(event.target.value)}>
-              <option value="">Alle priser</option>
+              <option value="">{t("allPrices")}</option>
               <option value="15000">150 kr</option>
               <option value="25000">250 kr</option>
               <option value="35000">350 kr</option>
@@ -73,22 +78,22 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
           </label>
           {hasLocation ? (
             <label className={styles.filterField}>
-              Avstand
+              {t("distance")}
               <select value={distanceCap} onChange={(event) => setDistanceCap(event.target.value)}>
-                <option value="">Alle avstander</option>
-                <option value="1000">Innen 1 km</option>
-                <option value="3000">Innen 3 km</option>
-                <option value="5000">Innen 5 km</option>
+                <option value="">{t("allDistances")}</option>
+                <option value="1000">{t("within", { km: 1 })}</option>
+                <option value="3000">{t("within", { km: 3 })}</option>
+                <option value="5000">{t("within", { km: 5 })}</option>
               </select>
             </label>
           ) : null}
           {filterActive ? (
-            <button className={styles.reset} type="button" onClick={resetFilters}>Nullstill filtre</button>
+            <button className={styles.reset} type="button" onClick={resetFilters}>{t("reset")}</button>
           ) : null}
         </div>
         <div className={styles.viewControls}>
           <p className={styles.count} role="status" aria-live="polite">
-            Viser {visibleResults.length} av {total} hentede rettetreff
+            {t("count", { visible: visibleResults.length, total })}
           </p>
           {showOsloMap ? <button
             className={styles.mapToggle}
@@ -97,28 +102,28 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
             aria-controls="fysen-search-map"
             onClick={() => setShowMap((value) => !value)}
           >
-            {showMap ? "Skjul kart" : "Vis kart"}
+            {showMap ? t("hideMap") : t("showMap")}
           </button> : null}
         </div>
         <p className={styles.limitNote}>
-          Filtrene gjelder kun treffene som allerede er hentet
-          {searchLimitReached ? " (API-et har ikke bekreftet fullstendig dekning). Flere restauranter kan finnes." : "."}
-          {" "}Ukjent pris, avstand eller åpningstid regnes ikke som et bekreftet filtertreff.
+          {t("filterScope")}
+          {searchLimitReached ? t("limit") : "."}
+          {" "}{t("unknownFilter")}
         </p>
       </div>
 
       {showMap && showOsloMap ? (
-        <section className={styles.mapPanel} id="fysen-search-map" aria-label="Kart over restauranter i de viste treffene">
+        <section className={styles.mapPanel} id="fysen-search-map" aria-label={t("mapRegion")}>
           {mappedRows.length ? <RestaurantMap rows={mappedRows} dishQuery={query} evidence={evidence} /> :
-            <p className={styles.empty}>Ingen sikre menytreff med katalogposisjon matcher filtrene.</p>}
-          <p className={styles.mapNote}>Kartet viser sikre menytreff som passer filtrene. Lignende retter vises ikke på kartet.</p>
+            <p className={styles.empty}><MapText message="noSafeMatches" /></p>}
+          <p className={styles.mapNote}><MapText message="mapNote" /></p>
         </section>
       ) : null}
 
       {visibleResults.length === 0 ? (
         <div className={styles.empty} role="status">
-          Ingen av de hentede treffene matcher filtrene.
-          {filterActive ? <button type="button" onClick={resetFilters}>Vis alle hentede treff</button> : null}
+          {t("emptyFilter")}
+          {filterActive ? <button type="button" onClick={resetFilters}>{t("allFetched")}</button> : null}
         </div>
       ) : null}
 
@@ -130,9 +135,9 @@ export function SearchResults({ primaryResults, nearResults, hasLocation, search
 
       {filteredNear.length > 0 ? (
         <section className="nearResults" aria-labelledby="near-results-title">
-          <h2 id="near-results-title">Lignende retter</h2>
+          <h2 id="near-results-title">{t("nearTitle")}</h2>
           <p className="nearResultsLead">
-            Dette er bare navnelignende oppføringer, ikke sikre bevis på at den søkte retten serveres.
+            {t("nearNote")}
           </p>
           <div className="resultList">
             {filteredNear.map((result) => <DishResult result={result} key={result.menuItemId} />)}

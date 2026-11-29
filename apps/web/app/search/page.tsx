@@ -3,6 +3,10 @@ import type { DishSearchResponse, DishSearchSort } from "@fysen/contracts";
 import { DishBrowse } from "../../components/dish-browse";
 import { ArchivedMenuBrowse, ArchivedMenuResults } from "../../components/verified-menu-archive-view";
 import { archiveHasCity, getPublicMenuArchive, searchPublicMenuArchive, reconcileMenuVersions, type ArchivedMenuMatch, type PublicMenuArchive } from "../../lib/verified-menu-archive";
+import { NordicSearchNotice } from "../../components/nordic-search-notice";
+import { resolveNordicDishQuery } from "../../lib/nordic-dish-search";
+import { PageText } from "../../components/page-text";
+import { MapText } from "../../components/map-text";
 import { DishKnowledgeNote } from "../../components/dish-knowledge-note";
 import { RestaurantMap } from "../../components/restaurant-map";
 import { restaurantCoordinateRows } from "../../lib/restaurant-coordinate-data";
@@ -86,6 +90,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const params = await searchParams;
   const q = first(params.q);
   const city = first(params.city) || "Oslo";
+  const expandNordicNames = process.env.NEXT_PUBLIC_FYSEN_LANGUAGE_PREVIEW === "true";
+  const nordicQuery = expandNordicNames ? resolveNordicDishQuery(q) : null;
   const latitude = coordinate(params.lat, -90, 90);
   const longitude = coordinate(params.lon, -180, 180);
   const hasLocation = latitude !== null && longitude !== null;
@@ -111,7 +117,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       archive = selected.archive;
       suppressedLiveSlugs = selected.suppressedLiveSlugs;
       suppressedLiveIds = selected.suppressedLiveIds;
-      if (q.length >= 2) archiveMatches = searchPublicMenuArchive(archive, q, city, Infinity);
+      if (q.length >= 2) archiveMatches = searchPublicMenuArchive(archive, q, city, Infinity, expandNordicNames);
       }
     } catch {
       // Preserve the existing clear unavailable state, never invent menu data.
@@ -122,14 +128,12 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const primaryResults = eligibleLive.filter((result) => result.match.type !== "fuzzy");
   const nearResults = eligibleLive.filter((result) => result.match.type === "fuzzy");
   const countLabel = archive && q.length >= 2
-    ? `${archiveMatches.length + primaryResults.length} menytreff`
+    ? <PageText message="count" values={{ count: archiveMatches.length + primaryResults.length }} />
     : data
     ? primaryResults.length > 0
-      ? `${primaryResults.length} menytreff${data.complete !== true && data.results.length >= 20 ? " blant de hentede treffene" : ""}`
-      : nearResults.length > 0
-        ? "Ingen eksakte treff"
-        : "Ingen treff"
-    : "Søk på retten du har lyst på.";
+      ? <PageText message={data.complete !== true && data.results.length >= 20 ? "countLimited" : "count"} values={{ count: primaryResults.length }} />
+      : <PageText message={nearResults.length > 0 ? "noExact" : "noResults"} />
+    : <PageText message="searchPrompt" />;
 
   const mapView = first(params.view) === "map" && city.toLowerCase() === "oslo" && q.length >= 2;
   const evidenceEntries = new Map<string, MapEvidenceBySlug[string]>();
@@ -163,7 +167,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
         <DishSearch
           defaultValue={q}
           city={city}
-          buttonLabel="Finn retten"
           inputId="results-dish-query"
           latitude={hasLocation ? latitude : null}
           longitude={hasLocation ? longitude : null}
@@ -207,18 +210,19 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
               </div>
 
               {city.toLowerCase() === "oslo" && q.length >= 2 ? (
-                <p><a href={mapView ? searchHref(q, city, latitude, longitude, sort) : searchHref(q, city, latitude, longitude, sort) + "&view=map"}>{mapView ? "Tilbake til rettslisten" : "Vis menytreff på kartet"}</a></p>
+                <p><a href={mapView ? searchHref(q, city, latitude, longitude, sort) : searchHref(q, city, latitude, longitude, sort) + "&view=map"}><MapText message={mapView ? "backToList" : "showMatches"} /></a></p>
               ) : null}
 
               {mapView ? (
                 <>
-                  {error && !archive ? <p role="status">Menydata kunne ikke hentes akkurat nå.</p> : null}
-                  {missingMapCount > 0 ? <p>{missingMapCount} spisesteder med menytreff mangler katalogposisjon. Se rettslisten.</p> : null}
+                  {error && !archive ? <p role="status"><MapText message="unavailable" /></p> : null}
+                  {missingMapCount > 0 ? <p><MapText message="missingPosition" values={{ count: missingMapCount }} /></p> : null}
                   <RestaurantMap key={q} rows={mappedRows} dishQuery={q} evidence={mapEvidence} />
                 </>
               ) : null}
 
-              <DishKnowledgeNote query={q} />
+              {nordicQuery ? <NordicSearchNotice canonicalQuery={nordicQuery.canonicalQuery} query={q} alternatives={nordicQuery.alternatives} href={searchHref(nordicQuery.canonicalQuery, city, latitude, longitude, sort)} hasArchive={Boolean(archive)} /> : null}
+              <DishKnowledgeNote query={nordicQuery?.canonicalQuery ?? q} />
 
               {archive && (archiveMatches.length > 0 || !eligibleLive.length) ? (
                 <ArchivedMenuResults results={archiveMatches} query={q} city={city} />
@@ -226,21 +230,21 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
 
               {error && !archive ? (
                 <SearchState
-                  title={error}
-                  body={q.length === 1 ? undefined : "Prøv igjen om litt."}
+                  title={<PageText message={q.length === 1 ? "tooShort" : "searchError"} />}
+                  body={q.length === 1 ? undefined : <PageText message="retryLater" />}
                   actionHref={
                     q.length > 1
                       ? searchHref(q, city, latitude, longitude, sort)
                       : undefined
                   }
-                  actionLabel={q.length > 1 ? "Prøv igjen" : undefined}
+                  actionLabel={q.length > 1 ? <PageText message="retry" /> : undefined}
                 />
               ) : null}
 
               {!error && data && data.results.length === 0 && !archive ? (
                 <SearchState
-                  title={`Ingen treff på «${q}»`}
-                  body="Prøv et annet rettnavn eller se alle retter."
+                  title={<PageText message="noQueryMatches" values={{ query: q }} />}
+                  body={<PageText message="tryOther" />}
                 />
               ) : null}
 
