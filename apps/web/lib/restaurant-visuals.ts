@@ -290,7 +290,9 @@ const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
 
 const lorry = {
  logo: "/restaurants/lorry/logo.png",
- exterior: "/restaurants/lorry/exterior.jpg",
+ exterior: "/restaurants/lorry/exterior-filter-v1.webp",
+ exteriorOriginal: "/restaurants/lorry/exterior.jpg",
+ photoTreatment: "filter",
  interior: null,
  interiorIllustrationSource: "https://lorry.no/",
  sourceUrl: "https://commons.wikimedia.org/wiki/File:Parkveien_12_med_restaurant_Lorry.jpg",
