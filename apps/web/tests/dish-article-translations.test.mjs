@@ -37,7 +37,7 @@ import { foodKnowledgeDishIds } from "../content/food-knowledge/manifest.ts";
 import { additionalDishes } from "../content/food-knowledge/articles/additional-dishes.ts";
 import { internationalSummaryLocales } from "../lib/international-summary-drafts.ts";
 import { previewLocales } from "../lib/locale-messages.ts";
-import { localizedArticleBody, translatedArticleIds, internationalArticleIds } from "../lib/dish-article-translations.ts";
+import { localizedArticleBody, translatedArticleIds, internationalArticleIds, nordicArticleIds } from "../lib/dish-article-translations.ts";
 
 const numericTokens = (value) => value.match(/[0-9]+|[½¼¾]/gu) ?? [];
 
@@ -73,7 +73,7 @@ test("original article remains the exact fallback for missing translations", () 
   assert.equal(result.body, unregistered);
 });
 
-test("international articles cover the entire catalog; other Nordic locales retain exact fallback", () => {
+test("international articles cover the catalog and Nordic expansion preserves fallback for missing drafts", () => {
   const addedIds = new Set(additionalDishes.map((dish) => dish.dishId));
   const originalIds = foodKnowledgeDishIds.filter((id) => !addedIds.has(id));
   assert.equal(originalIds.length, 33);
@@ -91,8 +91,26 @@ test("international articles cover the entire catalog; other Nordic locales reta
   for (const original of additionalDishes) {
     for (const locale of previewLocales.filter((locale) => !internationalSummaryLocales.includes(locale))) {
       const result = localizedArticleBody(original, locale);
-      assert.equal(result.lang, "nb", original.dishId);
-      assert.equal(result.body, original, original.dishId);
+      if (locale !== "nb" && nordicArticleIds.includes(original.dishId)) {
+        assert.equal(result.lang, locale, original.dishId);
+        for (const field of ["overview", "history", "flavor", "technique"]) assert.ok(result.body[field].trim());
+        for (const field of ["essentials", "variants", "serving", "commonMistakes"]) {
+          assert.equal(result.body[field].length, original[field].length);
+          assert.ok(result.body[field].every((value) => value.trim()));
+        }
+        assert.ok(result.body.recipe.label.trim());
+        for (const field of ["yield", "time"]) assert.deepEqual(numericTokens(result.body.recipe[field]), numericTokens(original.recipe[field]));
+        for (const field of ["ingredients", "steps"]) {
+          assert.equal(result.body.recipe[field].length, original.recipe[field].length);
+          result.body.recipe[field].forEach((value, index) => {
+            assert.ok(value.trim());
+            assert.deepEqual(numericTokens(value), numericTokens(original.recipe[field][index]));
+          });
+        }
+      } else {
+        assert.equal(result.lang, "nb", original.dishId);
+        assert.equal(result.body, original, original.dishId);
+      }
     }
   }
 });
