@@ -13,3 +13,14 @@ export function featuresInMapBounds(features, bounds) {
     return lon >= west && lon <= east && lat >= south && lat <= north;
   });
 }
+
+// Choose from the already-filtered catalog only; avoid repeating the last
+// discovery when alternatives exist. Randomness is injected for testing.
+export function discoverRestaurant(features, previousId = null, random = Math.random) {
+  if (!features.length) return null;
+  const alternatives = features.filter(feature => feature.id !== previousId);
+  const pool = alternatives.length ? alternatives : features;
+  const sample = random();
+  const index = Number.isFinite(sample) ? Math.max(0, Math.min(pool.length - 1, Math.floor(sample * pool.length))) : 0;
+  return pool[index] ?? null;
+}
