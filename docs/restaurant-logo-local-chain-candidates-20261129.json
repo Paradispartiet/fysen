@@ -412,6 +412,41 @@
         "viewBox": "0 0 262.516 51.238"
       },
       "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46260243854/artifacts/15308949171"
+    },
+    {
+      "id": "max",
+      "source": "https://commons.wikimedia.org/wiki/File:Max_(Restaurant)_logo.svg",
+      "originalSource": "2008 MAX climate report; converted vector published on Commons",
+      "brandReference": "https://www.n96.co/work/max-burgers-2",
+      "review": "Commons PD-textlogo and trademark notice; historical vector, current visual variant needs comparison. Do not label as newly issued official original.",
+      "status": "candidate-transfer-queued",
+      "branch": "feat/max-fridays-catalog-logos",
+      "restaurants": [
+        {
+          "name": "MAX Egertorget",
+          "address": "Karl Johans gate 18C, 0159 Oslo"
+        },
+        {
+          "name": "MAX Grønland",
+          "address": "Tøyengata 2, 0190 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "tgi-fridays",
+      "source": "https://commons.wikimedia.org/wiki/File:Tgi_fridays_logo13.svg",
+      "originalSource": "2013 design, SVG conversion on Commons",
+      "brandReference": "https://fridays.no/oslo-city/",
+      "terms": "https://fridays.no/legal-terms/",
+      "review": "Commons PD-textlogo and trademark notice. Official Norwegian website restricts commercial reuse of its own content; do not use assets copied from that website. Compare current logo variant before activation.",
+      "status": "candidate-transfer-queued",
+      "branch": "feat/max-fridays-catalog-logos",
+      "restaurants": [
+        {
+          "name": "TGI Fridays Oslo City",
+          "address": "Biskop Gunnerus' gate 3, 0155 Oslo"
+        }
+      ]
     }
   ],
   "alternateSabruraSource": "https://www.bitastad.no/wp-content/uploads/2026/01/Liggende_Sabrura_logo_sort-tekst.png",
