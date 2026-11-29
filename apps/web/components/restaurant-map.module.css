@@ -215,3 +215,12 @@
 .explorePhoto { margin: 0; min-width: 0; display: grid; gap: 3px; }
 .explorePhoto img { display: block; width: 100%; max-height: 148px; height: auto; object-fit: contain; object-position: center; background: #080908; border-radius: 6px; }
 .explorePhoto small { color: var(--map-muted); font-size: .7rem; line-height: 1.4; }
+
+/* Local personal lists are collapsed inside the existing card. */
+.selected > .personalLists { grid-column: 1 / -1; min-width: 0; }
+.personalLists > .more { width: 100%; }
+.personalLists p, .listSelector small { font-size: .78rem; color: var(--map-muted); }
+.listCreate, .listSelector { display: grid; gap: 6px; margin: 8px 0; min-width: 0; }
+.listCreate label, .listSelector label { display: grid; gap: 4px; font-size: .85rem; }
+.listCreate input, .listSelector select { min-height: 44px; min-width: 0; width: 100%; border: 1px solid var(--map-border); border-radius: 8px; padding: 8px; background: #141814; color: #f5f4ed; font: inherit; }
+.personalLists .exploreActions button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
