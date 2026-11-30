@@ -232,7 +232,7 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
               {interiorIllustrationSource ? <a className="cuisineExploreRestaurantArtSource" href={interiorIllustrationSource} target="_blank" rel="noopener noreferrer">{restaurantPhotoText(locale, "interiorSource")}</a> : null}
               {interiorPhoto ? <>
                 <a className="cuisineExploreRestaurantArtSource" href={interiorPhoto.sourceUrl} target="_blank" rel="noopener noreferrer">{restaurantPhotoText(locale, "interiorCredit", { credit: interiorPhoto.photoCredit })} · {interiorPhoto.sourceName}</a>
-                <a href={interiorPhoto.licenseUrl} target="_blank" rel="noopener noreferrer">{interiorPhoto.licenseLabel} · {restaurantPhotoText(locale, "scaled")}</a>
+                {interiorPhoto.licenseUrl ? <a href={interiorPhoto.licenseUrl} target="_blank" rel="noopener noreferrer">{interiorPhoto.licenseLabel} · {restaurantPhotoText(locale, "scaled")}</a> : null}
               </> : null}
             </figure>
             ) : null}

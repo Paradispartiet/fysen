@@ -553,3 +553,14 @@ test('Dovrehallen interior preserves its own author, license and unknown date', 
  assert.match(p.interiorPhoto.licenseUrl,/\/2\.0\//);
  assert.equal(p.photoDate,'2022-01-27');
 });
+
+
+test('Asylet official interior and logo stay on Grønland 28 without invented metadata', () => {
+ const p=restaurantVisuals({name:'Kafe Asylet',address:'Grønland 28'});
+ assert.equal(p.logo,'/restaurants/asylet/logo.png');
+ assert.equal(p.interior,'/restaurants/asylet/interior.jpg');
+ assert.equal(p.interiorPhoto.sourceUrl,'https://asylet.no/selskapslokale/');
+ assert.equal(p.interiorPhoto.photoDate,null);
+ assert.equal(p.interiorPhoto.licenseUrl,null);
+ assert.equal(restaurantVisuals({name:'Kafe Asylet',address:'Grønland 280'}),null);
+});

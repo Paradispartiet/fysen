@@ -1,0 +1,20 @@
+{
+  "restaurant": "Kafe Asylet",
+  "address": "Grønland 28, Oslo",
+  "sourcePage": "https://asylet.no/selskapslokale/",
+  "sourceUrl": "https://asylet.no/wp-content/uploads/2018/11/asylet-anton5-main.jpg",
+  "file": "interior.jpg",
+  "dimensions": [
+    1200,
+    800
+  ],
+  "retrieved": "2026-11-30",
+  "photoDate": null,
+  "photographer": null,
+  "creditSource": "Kafe Asylet",
+  "license": null,
+  "rightsNote": "Official-site photograph; no Creative Commons license claimed. Source is linked in interface.",
+  "treatment": "Unmodified original JPEG.",
+  "review": "Visually inspected official photograph of the upstairs function room. Source page associates it with venue function rooms. No generative modifications, upscaling or invented year.",
+  "gitBlob": "eda883b01d80b42437313be4eb954ef36bd9b6e3"
+}

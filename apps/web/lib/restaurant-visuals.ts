@@ -524,9 +524,18 @@ const frognerseteren = {
 } as const;
 
 const asylet = {
-  logo: null, exterior: "/restaurants/asylet/exterior.jpg",
+  logo: "/restaurants/asylet/logo.png",
+  logoSourceUrl: "https://asylet.no/wp-content/uploads/2018/10/cropped-asylet-logo.png", exterior: "/restaurants/asylet/exterior.jpg",
   exteriorOriginal: "/restaurants/asylet/exterior-original.jpg",
-  exteriorLabel: "Uteservering", interior: null,
+  exteriorLabel: "Uteservering", interior: "/restaurants/asylet/interior.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://asylet.no/selskapslokale/",
+    sourceName: "Kafe Asylet",
+    photoCredit: "Kafe Asylet",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Asylet_(Gr%C3%B8nland).JPG",
   photoCredit: "Ole Anders Flatmo", photoDate: "2013-09-22",
   licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en",
