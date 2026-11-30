@@ -1,0 +1,171 @@
+{
+  "sourceCommit": "58a4253c7d84336c55cee2d39f577a41946f6303",
+  "publishedLogoRecords": 94,
+  "groups": [
+    {
+      "id": "los-tacos",
+      "prefix": "Los Tacos",
+      "sources": [
+        "https://www.lostacos.no/restaurant",
+        "https://www.lostacos.no/contact"
+      ],
+      "status": "next candidate; official list corroborates all ten branch names; compare exact addresses and logo source before activation",
+      "additionalOfficialBranches": [
+        "Oslo City",
+        "Torggata"
+      ],
+      "restaurants": [
+        {
+          "slug": "los-tacos-aker-brygge-oslo",
+          "name": "Los Tacos Aker Brygge",
+          "address": "Bryggetorget 14, 0250 Oslo"
+        },
+        {
+          "slug": "los-tacos-alexander-kiellands-plass-oslo",
+          "name": "Los Tacos Alexander Kiellands Plass",
+          "address": "Darres gate 1A, 0175 Oslo"
+        },
+        {
+          "slug": "los-tacos-bjorvika-oslo",
+          "name": "Los Tacos Bjørvika",
+          "address": "Operagata 35, 0194 Oslo"
+        },
+        {
+          "slug": "los-tacos-jernbanetorget-oslo",
+          "name": "Los Tacos Jernbanetorget",
+          "address": "Europarådets plass 1, 0154 Oslo"
+        },
+        {
+          "slug": "los-tacos-lokka-oslo",
+          "name": "Los Tacos Løkka",
+          "address": "Seilduksgata 17, 0553 Oslo"
+        },
+        {
+          "slug": "los-tacos-majorstua-oslo",
+          "name": "Los Tacos Majorstua",
+          "address": "Bogstadveien 64A, 0366 OSLO"
+        },
+        {
+          "slug": "los-tacos-smestad-oslo",
+          "name": "Los Tacos Smestad",
+          "address": "Hoffsveien 92, 0377 Oslo"
+        },
+        {
+          "slug": "los-tacos-steen-strom-oslo",
+          "name": "Los Tacos Steen & Strøm",
+          "address": "Nedre Slottsgate 8, 0157 Oslo"
+        },
+        {
+          "slug": "los-tacos-storo-oslo",
+          "name": "Los Tacos Storo",
+          "address": "Vitaminveien 11, 0484 Oslo"
+        },
+        {
+          "slug": "los-tacos-torshov-oslo",
+          "name": "Los Tacos Torshov",
+          "address": "Vogts gate 60A, 0477 OSLO"
+        }
+      ]
+    },
+    {
+      "id": "sabi-sushi",
+      "prefix": "Sabi Sushi",
+      "sources": [
+        "https://sabi.no/",
+        "https://nettbutikk.sabi.no/places",
+        "https://sabi.no/firmaavtale/",
+        "https://sabi.no/sabi-sushi-pa-holtet-har-apnet/"
+      ],
+      "status": "next candidate; verify exact branch and whether Vika uses distinct artwork; no asset approved",
+      "restaurants": [
+        {
+          "slug": "sabi-sushi-frogner-oslo",
+          "name": "Sabi Sushi Frogner",
+          "address": "Bygdøy allé 63B, 0265 Oslo"
+        },
+        {
+          "slug": "sabi-sushi-grunerlokka-oslo",
+          "name": "Sabi Sushi Grünerløkka",
+          "address": "Korsgata 25A, 0551 Oslo"
+        },
+        {
+          "slug": "sabi-sushi-holtet-oslo",
+          "name": "Sabi Sushi Holtet",
+          "address": "Kongsveien 91, 1177 Oslo"
+        },
+        {
+          "slug": "sabi-sushi-manglerud-oslo",
+          "name": "Sabi Sushi Manglerud",
+          "address": "Plogveien 6, 0679 Oslo"
+        },
+        {
+          "slug": "sabi-sushi-skoyen-oslo",
+          "name": "Sabi Sushi Skøyen",
+          "address": "Harbitzalléen 19, 0275 Oslo"
+        },
+        {
+          "slug": "sabi-sushi-storo-oslo",
+          "name": "Sabi Sushi Storo",
+          "address": "Nycoveien 2, 0483 Oslo"
+        },
+        {
+          "slug": "sabi-sushi-vika-oslo",
+          "name": "Sabi Sushi Vika",
+          "address": "Ruseløkkveien 3, 0251 Oslo"
+        },
+        {
+          "slug": "sabi-sushi-vinderen-oslo",
+          "name": "Sabi Sushi Vinderen",
+          "address": "Holmenveien 1, 0374 Oslo"
+        }
+      ]
+    },
+    {
+      "id": "fly-chicken",
+      "prefix": "Fly Chicken",
+      "sources": [
+        "https://www.flychicken.no/",
+        "https://kfc-norge.no/nytt/fly-chicken-brings-kfc-to-norway/",
+        "https://kfc-norge.no/restauranter/"
+      ],
+      "status": "hold for current branch-level brand audit; KFC Norway restaurant-list search index reports first branch open at Storo, while Fly Chicken ordering list still includes Storo. Direct KFC restaurant-list page retrieval failed; do not infer that Fly Chicken Storo or other branches converted, closed or moved. No rebranding or removal performed.",
+      "restaurants": [
+        {
+          "slug": "fly-chicken-carl-berner-oslo",
+          "name": "Fly Chicken Carl Berner",
+          "address": "Trondheimsveien 133, 0571 Oslo"
+        },
+        {
+          "slug": "fly-chicken-kirkeveien-oslo",
+          "name": "Fly Chicken Kirkeveien",
+          "address": "Kirkeveien 43, 0368 Oslo"
+        },
+        {
+          "slug": "fly-chicken-linderud-oslo",
+          "name": "Fly Chicken Linderud",
+          "address": "Erich Mogensøns vei 38, 0594 Oslo"
+        },
+        {
+          "slug": "fly-chicken-oslo-city-oslo",
+          "name": "Fly Chicken Oslo City",
+          "address": "Stenersgata 1A, 0050 OSLO"
+        },
+        {
+          "slug": "fly-chicken-steen-strom-oslo",
+          "name": "Fly Chicken Steen & Strøm",
+          "address": "Kongens gate 23, 0153 Oslo"
+        },
+        {
+          "slug": "fly-chicken-storo-oslo",
+          "name": "Fly Chicken Storo",
+          "address": "Vitaminveien 31, 0485 Oslo"
+        },
+        {
+          "slug": "fly-chicken-torggata-oslo",
+          "name": "Fly Chicken Torggata",
+          "address": "Torggata 9A, 0181 Oslo"
+        }
+      ]
+    }
+  ]
+}
