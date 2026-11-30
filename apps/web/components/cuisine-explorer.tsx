@@ -228,11 +228,11 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
             {visuals.interior ? (
             <figure>
               <img src={withPublicBasePath(visuals.interior)} alt={interiorPhoto ? restaurantPhotoText(locale, "interiorAlt", { name: restaurant.name }) : visualText(locale, "interiorAlt", { name: restaurant.name })} width={1536} height={1024} loading="lazy" decoding="async" />
-              <figcaption>{interiorPhoto ? restaurantPhotoText(locale, "interiorYear", { year: interiorPhoto.photoDate.slice(0, 4) }) : visualText(locale, "interior")}</figcaption>
+              <figcaption>{interiorPhoto ? (interiorPhoto.photoDate ? restaurantPhotoText(locale, "interiorYear", { year: interiorPhoto.photoDate.slice(0, 4) }) : restaurantPhotoText(locale, "interiorAlt", { name: restaurant.name })) : visualText(locale, "interior")}</figcaption>
               {interiorIllustrationSource ? <a className="cuisineExploreRestaurantArtSource" href={interiorIllustrationSource} target="_blank" rel="noopener noreferrer">{restaurantPhotoText(locale, "interiorSource")}</a> : null}
               {interiorPhoto ? <>
-                <a className="cuisineExploreRestaurantArtSource" href={interiorPhoto.sourceUrl} target="_blank" rel="noopener noreferrer">{restaurantPhotoText(locale, "interiorCredit", { credit: interiorPhoto.photoCredit })} · Wikimedia Commons</a>
-                <a href={interiorPhoto.licenseUrl} target="_blank" rel="noopener noreferrer">CC BY-SA 4.0 · {restaurantPhotoText(locale, "scaled")}</a>
+                <a className="cuisineExploreRestaurantArtSource" href={interiorPhoto.sourceUrl} target="_blank" rel="noopener noreferrer">{restaurantPhotoText(locale, "interiorCredit", { credit: interiorPhoto.photoCredit })} · {interiorPhoto.sourceName}</a>
+                {interiorPhoto.licenseUrl ? <a href={interiorPhoto.licenseUrl} target="_blank" rel="noopener noreferrer">{interiorPhoto.licenseLabel} · {restaurantPhotoText(locale, "scaled")}</a> : null}
               </> : null}
             </figure>
             ) : null}

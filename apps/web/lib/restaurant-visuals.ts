@@ -338,6 +338,8 @@ const schroder = {
  photoTreatment: "filter",
  interior: "/restaurants/schroder/interior.jpg",
  interiorPhoto: {
+  sourceName: "Wikimedia Commons",
+  licenseLabel: "CC BY-SA 4.0",
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Restaurant_Schr%C3%B8der_Oslo_with_painting_of_Youngstorget.jpg",
   photoCredit: "Helge Høifødt",
   photoDate: "2016-01-22",
@@ -522,18 +524,35 @@ const frognerseteren = {
 } as const;
 
 const asylet = {
-  logo: null, exterior: "/restaurants/asylet/exterior.jpg",
+  logo: "/restaurants/asylet/logo.png",
+  logoSourceUrl: "https://asylet.no/wp-content/uploads/2018/10/cropped-asylet-logo.png", exterior: "/restaurants/asylet/exterior.jpg",
   exteriorOriginal: "/restaurants/asylet/exterior-original.jpg",
-  exteriorLabel: "Uteservering", interior: null,
+  exteriorLabel: "Uteservering", interior: "/restaurants/asylet/interior.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://asylet.no/selskapslokale/",
+    sourceName: "Kafe Asylet",
+    photoCredit: "Kafe Asylet",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Asylet_(Gr%C3%B8nland).JPG",
   photoCredit: "Ole Anders Flatmo", photoDate: "2013-09-22",
   licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en",
 } as const;
 const dovrehallen = {
-  logo: null, exterior: "/restaurants/dovrehallen/exterior-filter-v1.webp",
+  logo: "/restaurants/dovrehallen/logo.png", exterior: "/restaurants/dovrehallen/exterior-filter-v1.webp",
   photoTreatment: "filter",
   exteriorOriginal: "/restaurants/dovrehallen/exterior-original.jpg",
-  interior: null,
+  interior: "/restaurants/dovrehallen/interior.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://snl.no/Dovrehallen",
+    sourceName: "Store norske leksikon / Oslo Museum",
+    photoCredit: "Rune Aakvik / Oslo Museum",
+    photoDate: null,
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    licenseLabel: "CC BY-SA 2.0",
+  },
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Storgata_22_Oslo_med_Dovrehallen_og_Dovrestua.jpg",
   photoCredit: "Helge Høifødt", photoDate: "2022-01-27",
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
