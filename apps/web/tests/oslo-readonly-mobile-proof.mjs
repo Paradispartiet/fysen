@@ -57,10 +57,18 @@ try {
     viewport: { width: 390, height: 844 },
     isMobile: true,
     hasTouch: true,
+    // This proof deliberately asserts the Norwegian Bokmål accessibility labels.
+    // Do not inherit the CI runner's default English browser language.
+    locale: "nb-NO",
+  });
+  await page.addInitScript(() => {
+    try { globalThis.localStorage.setItem("fysen.locale", "nb"); } catch { /* browser locale still applies */ }
   });
 
   await page.goto(webBase, { waitUntil: "domcontentloaded", timeout: 30_000 });
-  const input = page.getByRole("searchbox", { name: "Retten du vil spise" });
+  const input = page.getByRole("searchbox", { name: "Retten du vil spise", exact: true });
+  await input.waitFor({ state: "visible", timeout: 30_000 });
+  assert.equal(await input.locator("xpath=ancestor::form").getAttribute("lang"), "nb", "Bokmål search proof must use the Bokmål form");
   await input.fill("ramen");
   await page.getByRole("button", { name: "Finn retten" }).click();
   await page.waitForURL((url) =>
