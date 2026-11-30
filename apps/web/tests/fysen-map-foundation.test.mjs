@@ -38,6 +38,9 @@ test("daylight map uses Liberty and preserves provider cartography, attribution 
   assert.equal(byId("water").paint["fill-color"],FYSEN_MAP_COLORS.water);
   assert.equal(byId("road_minor").paint["line-color"],FYSEN_MAP_COLORS.street);
   assert.equal(byId("building").minzoom,16);
+  assert.equal(byId("landuse_residential").paint["fill-color"], "#d5d3cf");
+  assert.equal(byId("building").paint["fill-color"], "#bcb9b3");
+  assert.equal(byId("building").paint["fill-outline-color"], "#bcb9b3");
   assert.deepEqual(byId("landcover_sand"),style.layers[3]);
   assert.equal(byId("landcover_wetland").paint["fill-pattern"],undefined);
   assert.equal(byId("road_trunk_primary").paint["line-color"],FYSEN_MAP_COLORS.mainRoad);
@@ -91,4 +94,21 @@ test("quiet daylight cartography removes technical decoration and reveals detail
   assert.equal(byId("highway-name-minor").minzoom,16);
   assert.equal(byId("building").minzoom,16);
   assert.equal(byId("building").maxzoom,undefined);
+});
+
+test("darker built-up areas leave other landuse and the base palette unchanged", () => {
+  const style = {version:8,sources:{},layers:[
+    {id:"landuse_residential",type:"fill","source-layer":"landuse",paint:{"fill-color":"#eee","fill-opacity":0.6}},
+    {id:"landuse_hospital",type:"fill","source-layer":"landuse",paint:{"fill-color":"#fbd"}},
+    {id:"landuse_industrial",type:"fill","source-layer":"landuse",paint:{"fill-color":"#fce"}},
+    {id:"background",type:"background"},
+  ]};
+  const mapped = fysenBaseStyle(style);
+  assert.equal(mapped.layers[0].paint["fill-color"], "#d5d3cf");
+  assert.equal(mapped.layers[0].paint["fill-opacity"], 0.6);
+  assert.deepEqual(mapped.layers.slice(1,3), style.layers.slice(1,3));
+  assert.equal(mapped.layers[3].paint["background-color"], "#f5f2ec");
+  assert.equal(FYSEN_MAP_COLORS.water, "#a9d5e8");
+  assert.equal(FYSEN_MAP_COLORS.park, "#cce4b7");
+  assert.equal(FYSEN_MAP_COLORS.street, "#ffffff");
 });
