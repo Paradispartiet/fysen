@@ -1,0 +1,70 @@
+name: Prepare seven-brand visual logo review
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/prepare-logo-visual-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: seven-brand-verified-logo-review-bundle
+          run-id: 46400850276
+          github-token: ${{ github.token }}
+          path: verified
+      - name: Prepare standalone visual review without publication
+        run: |
+          python - <<'PY'
+          import base64, hashlib, html, json, re, struct, xml.etree.ElementTree as ET
+          from pathlib import Path
+          root=Path('verified')
+          manifest=json.loads((root/'manifest.json').read_text())
+          labels={'bislett-kebab-house':'Bislett Kebab House','digg':'DIGG Pizza','pizzabakeren':'Pizzabakeren','big-bite':'Big Bite','jordbarpikene':'Jordbærpikene','joe-the-juice':'Joe & The Juice','sabrura':'Sabrura'}
+          sections=[]
+          for item in manifest['files']:
+              path=root/item['archivePath']
+              data=path.read_bytes()
+              assert len(data)==item['bytes'] and hashlib.sha256(data).hexdigest()==item['sha256']
+              if item['file'].endswith('.svg'):
+                  assert b'<!DOCTYPE' not in data.upper() and b'<!ENTITY' not in data.upper()
+                  svg=ET.fromstring(data)
+                  assert svg.tag.split('}')[-1]=='svg'
+                  for e in svg.iter():
+                      assert e.tag.split('}')[-1] not in {'script','foreignObject','image','animate','set','animateTransform'}
+                      for k,v in e.attrib.items():
+                          assert not k.lower().startswith('on')
+                          if k.split('}')[-1]=='href': assert v.startswith('#')
+                          for m in re.findall(r'url\\((.*?)\\)',v,flags=re.I): assert m.strip().startswith('#')
+                      if e.tag.split('}')[-1]=='style':
+                          assert '@import' not in (e.text or '').lower()
+                          for m in re.findall(r'url\\((.*?)\\)',e.text or '',flags=re.I): assert m.strip().startswith('#')
+                  mime='image/svg+xml'
+                  size=svg.attrib.get('viewBox','SVG')
+              else:
+                  assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR'
+                  w,h=struct.unpack('>II',data[16:24])
+                  assert 0<w<=4096 and 0<h<=4096
+                  size=f'{w} × {h} px'
+                  mime='image/png'
+              src='data:'+mime+';base64,'+base64.b64encode(data).decode()
+              brand=html.escape(labels[item['brand']])
+              file=html.escape(item['file'])
+              image=f'<img src="{src}" alt="{brand}">'
+              sections.append(f'<section><h2>{brand}</h2><p>{file} · {html.escape(size)}</p><div class="samples"><div class="light">{image}</div><div class="dark">{image}</div><div class="pins"><div class="pin">{image}</div><div class="pin small">{image}</div></div></div><p class="note">Kontroller lesbarhet, kontrast og utsnitt. Ikke godkjent for publisering.</p></section>')
+          out=Path('review-output')
+          out.mkdir()
+          page='''<!doctype html><html lang="nb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><title>Fysen – logogjennomgang</title><style>body{font:16px system-ui;margin:24px auto;padding:0 16px;max-width:900px;color:#222}h1{font-size:26px}h2{font-size:20px;margin:0}section{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}.samples{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.light,.dark{display:grid;place-items:center;width:200px;height:110px;border:1px solid #ddd;border-radius:8px}.dark{background:#222}.light img,.dark img{max-width:180px;max-height:90px}.pins{display:flex;align-items:center;gap:14px;padding:10px;background:#e4ecd9;border-radius:8px}.pin{width:44px;height:44px;border-radius:50%;background:white;border:1px solid #999;display:grid;place-items:center;box-shadow:0 1px 3px #999}.pin img{max-width:34px;max-height:34px}.pin.small{width:32px;height:32px}.pin.small img{max-width:24px;max-height:24px}.note,p{font-size:13px;color:#555}</style><h1>Fysen – visuell logogjennomgang</h1><p>Ni verifiserte originalfiler. Simulert kartvisning i 44 og 32 piksler. Ingen automatisk godkjenning eller publisering.</p>'''+''.join(sections)+'</html>'
+          (out/'logo-review.html').write_text(page)
+          (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
+          print('Prepared',len(sections),'original variants')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seven-brand-visual-logo-review
+          path: review-output/
+          retention-days: 30
