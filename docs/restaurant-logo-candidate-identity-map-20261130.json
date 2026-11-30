@@ -4,7 +4,7 @@
   "counts": {
     "matched": 45,
     "existingLogo": 0,
-    "identityHold": 33
+    "identityHold": 22
   },
   "rows": [
     {
@@ -309,10 +309,16 @@
       "slug": "pizzabakeren-ensjo-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://wolt.com/nb/nor/oslo/restaurant/pizzabakeren-ensjo",
+          "https://www.waze.com/live-map/directions/no/oslo/pizzabakeren-ensjo?to=place.ChIJpdzyElJuQUYRVKQHITp8zYw"
+        ],
+        "note": "Matching branded ordering listing and map directory; chain-specific page not confirmed",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -322,10 +328,16 @@
       "slug": "pizzabakeren-lambertseter-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://wolt.com/nb/nor/oslo/restaurant/pizzabakeren-lambertseter",
+          "https://www.proff.no/selskap/pizzabakeren-lambertseter/oslo/serveringssteder/IDGYRPC0DRM-1"
+        ],
+        "note": "Matching ordering and company listing",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -335,10 +347,16 @@
       "slug": "pizzabakeren-pilestredet-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.semeny.no/public/sted/pizzabakerenpilestredet",
+          "https://www.foodora.no/restaurant/f4bu/pizzabakeren-pilestredet-f4bu?opening_type=pickup"
+        ],
+        "note": "Matching branded menu and ordering listings",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -348,10 +366,16 @@
       "slug": "pizzabakeren-tasen-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.foodora.no/restaurant/obag/pizzabakeren-tasen-obag",
+          "https://www.proff.no/selskap/pizzabakeren-t%C3%A5sen/oslo/serveringssteder/IF2T7MJ10KE"
+        ],
+        "note": "Matching ordering and company listing",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -361,10 +385,16 @@
       "slug": "pizzabakeren-ulsrud-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://wolt.com/nb/nor/oslo/restaurant/pizzabakeren-ulsrud",
+          "https://semeny.no/public/sted/pizzabakerenulsrud"
+        ],
+        "note": "Matching branded ordering and menu listings",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -435,10 +465,17 @@
       "slug": "jordbaerpikene-lambertseter-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.lambertsetersenter.no/butikker-og-tjenester/jordbaerpikene",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/995265990",
+          "https://www.foodora.no/restaurant/rv80/jordbaerpikene-lambertseter"
+        ],
+        "note": "Shopping centre identity confirmed; registry street number 17 within catalog range 17-21",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -448,10 +485,16 @@
       "slug": "jordbaerpikene-storo-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://thonsenter.no/storo/jordbarpikene/",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/995340038"
+        ],
+        "note": "Centre and registry confirm branch",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -461,10 +504,16 @@
       "slug": "jordbaerpikene-tveita-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.tveitasenter.no/butikker-og-tjenester/jordbaerpikene",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/896923862"
+        ],
+        "note": "Centre and registry confirm branch",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -474,10 +523,16 @@
       "slug": "jordbarpikene-byporten-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://byporten.no/butikker/jordbaerpikene/",
+          "https://byporten.no/butikker/kategori/spisesteder/"
+        ],
+        "note": "Official shopping centre listing and address",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -617,10 +672,15 @@
       "slug": "sabrura-markveien-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.sabrurasushi.no/restauranter/ost-norge/sabrura-markveien/"
+        ],
+        "note": "Exact official branch address",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -630,11 +690,18 @@
       "slug": "sabrura-stortorvet-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
+      "identityReview": {
+        "status": "official branch found; address discrepancy unresolved",
+        "officialAddress": "Stortorvet 7, 0155 Oslo",
+        "sources": [
+          "https://www.sabrurasushi.no/restauranter/ost-norge/sabrura-stortorvet"
+        ]
+      },
       "identityHold": [
-        "confirm official address before activation"
+        "Catalog Grensen 4, 0159 Oslo differs from official Stortorvet 7, 0155 Oslo; verify premises and coordinates"
       ],
-      "activation": "blocked pending visual and reuse review"
+      "activation": "blocked pending visual and reuse review",
+      "addressCorrectionCandidate": "Stortorvet 7, 0155 Oslo"
     },
     {
       "brand": "sabrura",
@@ -643,10 +710,15 @@
       "slug": "sabrura-valkyrien-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.sabrurasushi.no/restauranter/ost-norge/sabrura-valkyrien/"
+        ],
+        "note": "Official street range Valkyriegaten 1-3 includes catalog no. 1; preserve existing address",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     }
   ]
