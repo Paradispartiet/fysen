@@ -7,7 +7,8 @@ export const FYSEN_MAP_COLORS = Object.freeze({
   grass: "#d7e8c2",
   forest: "#b7d5a6",
   water: "#a9d5e8",
-  building: "#dedbd4",
+  residential: "#d5d3cf",
+  building: "#bcb9b3",
   street: "#ffffff",
   casing: "#ded8ce",
   mainRoad: "#fff3d7",
@@ -73,6 +74,9 @@ export function fysenBaseStyle(style) {
       delete paint["fill-pattern"];
       paint["fill-color"] = "#d3e2cf";
       paint["fill-opacity"] = 0.65;
+    } else if (source === "landuse" && id === "landuse_residential" && layer.type === "fill") {
+      // Muted gray built-up areas at city zoom; keep natural landcover and roads intact.
+      paint["fill-color"] = c.residential;
     } else if (id === "building") {
       // Liberty normally swaps to 3D at zoom 14. Retain flat, quiet
       // building footprints only at close zoom instead.
