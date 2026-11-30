@@ -448,7 +448,7 @@ test('Engebret facade preserves an attributed original and matches Bankplassen o
   assert.equal(v.exterior,'/restaurants/engebret/exterior.jpg');
   assert.equal(v.exteriorOriginal,'/restaurants/engebret/exterior-original.jpg');
   assert.equal(v.photoCredit,'Anne-Sophie Ofrim');
-  assert.equal(v.interior,null);
+  assert.equal(v.interior,'/restaurants/engebret/interior.jpg');
   assert.equal(restaurantVisuals({name:'Engebret Café',address:'Bankplassen 10'}),null);
 });
 
@@ -563,4 +563,16 @@ test('Asylet official interior and logo stay on Grønland 28 without invented me
  assert.equal(p.interiorPhoto.photoDate,null);
  assert.equal(p.interiorPhoto.licenseUrl,null);
  assert.equal(restaurantVisuals({name:'Kafe Asylet',address:'Grønland 280'}),null);
+});
+
+
+test('Engebret official interior retains its own source without borrowing exterior metadata', () => {
+ const v=restaurantVisuals({name:'Engebret Café',address:'Bankplassen 1'});
+ assert.equal(v.logo,'/restaurants/engebret/logo.png');
+ assert.equal(v.interior,'/restaurants/engebret/interior.jpg');
+ assert.equal(v.interiorPhoto.sourceName,'Engebret Café');
+ assert.equal(v.interiorPhoto.photoDate,null);
+ assert.equal(v.interiorPhoto.licenseUrl,null);
+ assert.equal(v.photoDate,'2011-04-20');
+ assert.equal(restaurantVisuals({name:'Engebret Café',address:'Bankplassen 10'}),null);
 });
