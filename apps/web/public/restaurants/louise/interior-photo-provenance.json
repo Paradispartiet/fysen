@@ -1,0 +1,21 @@
+{
+  "restaurant": "Louise Restaurant & Bar",
+  "address": "Stranden 3, Oslo",
+  "file": "interior-photo.jpg",
+  "sourcePage": "https://www.restaurantlouise.no/no/selskap",
+  "sourceUrl": "https://www.restaurantlouise.no/louise/selskap/hoved.jpg",
+  "retrieved": "2026-11-30",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "gitBlob": "dd05d598b6e81ad1ca75e848bfa98d3b6a9077ad",
+  "photoDate": null,
+  "photographer": null,
+  "sourceCredit": "Louise Restaurant",
+  "license": null,
+  "treatment": "Unmodified original JPEG; no generated details or crop.",
+  "review": "Visually inspected official function-room/dining-room photo showing maritime decor, timber ceiling, chandeliers, tables and diners. Historical boat/shipyard images on the site's homepage/About gallery were not used as restaurant interiors. Generic repeated alt labels are not used as identity evidence.",
+  "visibility": "Louise has a prepared visual registry match but no row in the currently generated Oslo coordinate catalog. This asset preparation does not add a restaurant catalog entry or claim map visibility.",
+  "existingExterior": "2008 facade and Andy Mitchell credit/license remain separate."
+}
