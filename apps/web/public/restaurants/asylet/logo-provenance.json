@@ -1,0 +1,16 @@
+{
+  "restaurant": "Kafe Asylet",
+  "address": "Grønland 28, Oslo",
+  "file": "logo.png",
+  "sourcePage": "https://asylet.no/",
+  "sourceUrl": "https://asylet.no/wp-content/uploads/2018/10/cropped-asylet-logo.png",
+  "retrieved": "2026-11-30",
+  "dimensions": [
+    144,
+    92
+  ],
+  "treatment": "Unmodified original PNG; no upscale saved.",
+  "usage": "Official restaurant identity; no open-license claim.",
+  "review": "Visually checked official header logo. Registry keeps existing exact venue/address match and courtyard photo. Interior still pending.",
+  "gitBlob": "b3b0ccdd04592d8def3d3e7821382943eb6ab2b9"
+}
