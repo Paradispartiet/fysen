@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { restaurantVisuals } from '../lib/restaurant-visuals.ts';
+import { restaurantVisuals, restaurantMarkerArtwork } from '../lib/restaurant-visuals.ts';
 
 test("tgi-fridays logo matches only exact catalog identities", () => {
  for (const [name,address] of [["TGI Fridays Oslo City","Biskop Gunnerus' gate 3"]]) {
@@ -588,4 +588,16 @@ test('Theatercafeen official logo and interior keep their own source metadata', 
  assert.equal(v.photoCredit,'Larry Lamsa');
  assert.equal(v.photoDate,'2015-10-18');
  assert.equal(restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 240'}),null);
+});
+
+test("map logo variant preserves the card logo and supports explicit backing or omission", () => {
+ const logo="/restaurants/example/logo.png";
+ const markerLogo="/restaurants/example/marker.png";
+ const visual={logo,markerLogo,markerBacking:"dark"};
+ assert.deepEqual(restaurantMarkerArtwork(visual),{logo:markerLogo,backing:"dark"});
+ assert.equal(visual.logo,logo);
+ assert.deepEqual(restaurantMarkerArtwork({logo}),{logo,backing:undefined});
+ assert.equal(restaurantMarkerArtwork({logo,markerLogo:null}),null);
+ assert.equal(restaurantMarkerArtwork({logo,markerLogo:"https://example.com/logo.png"}),null);
+ assert.equal(restaurantMarkerArtwork(null),null);
 });
