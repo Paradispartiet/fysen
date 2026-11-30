@@ -1,0 +1,624 @@
+{
+  "catalogSourceCommit": "695672f85838aed312993a03ff2c091bf6862b43",
+  "scope": "Candidate identity mapping only; no logo activated and no branch identity inferred from shared shopping-centre address",
+  "counts": {
+    "matched": 45,
+    "existingLogo": 0,
+    "identityHold": 38
+  },
+  "rows": [
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Bislett",
+      "address": "Hegdehaugsveien 2, 0167 Oslo",
+      "slug": "bislett-kebab-house-bislett-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Carl Berner",
+      "address": "Trondheimsveien 139A, 0570 OSLO",
+      "slug": "bislett-kebab-house-carl-berner-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "street-number suffix discrepancy",
+        "officialStreet": "Trondheimsveien 139"
+      },
+      "identityHold": [
+        "street-number suffix discrepancy"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Grünerløkka",
+      "address": "Thorvald Meyers gate 83A, 0552 Oslo",
+      "slug": "bislett-kebab-house-grunerlokka-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "street-number suffix discrepancy",
+        "officialStreet": "Thorvald Meyers gate 83"
+      },
+      "identityHold": [
+        "street-number suffix discrepancy"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Kalbakken",
+      "address": "Trondheimsveien 391, 0953 Oslo",
+      "slug": "bislett-kebab-house-kalbakken-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Linderud",
+      "address": "Trondheimsveien 320, 0593 Oslo",
+      "slug": "bislett-kebab-house-linderud-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Majorstuen",
+      "address": "Bogstadveien 62B, 0366 Oslo",
+      "slug": "bislett-kebab-house-majorstuen-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "street-number suffix discrepancy",
+        "officialStreet": "Bogstadveien 62"
+      },
+      "identityHold": [
+        "street-number suffix discrepancy"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "slug": "bislett-kebab-house-manglerud-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Pilestredet",
+      "address": "Pilestredet 55A, 0350 OSLO",
+      "slug": "bislett-kebab-house-pilestredet-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "street-number suffix discrepancy",
+        "officialStreet": "Pilestredet 55"
+      },
+      "identityHold": [
+        "street-number suffix discrepancy"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Prinsdal",
+      "address": "Nedre Prinsdals vei 77, 1263 Oslo",
+      "slug": "bislett-kebab-house-prinsdal-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Sandaker",
+      "address": "Sandakerveien 72C, 0484 Oslo",
+      "slug": "bislett-kebab-house-sandaker-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Tveita",
+      "address": "Tvetenveien 150, 0671 Oslo",
+      "slug": "bislett-kebab-house-tveita-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Bislett",
+      "address": "Pilestredet 65A, 0350 OSLO",
+      "slug": "digg-bislett-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch listed; verify exact address"
+      },
+      "identityHold": [
+        "official branch listed; verify exact address"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Grünerløkka",
+      "address": "Thorvald Meyers gate 40A, 0555 Oslo",
+      "slug": "digg-grunerlokka-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch listed; verify exact address"
+      },
+      "identityHold": [
+        "official branch listed; verify exact address"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Majorstuen",
+      "address": "Bogstadveien 62A, 0366 OSLO",
+      "slug": "digg-majorstuen-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch listed; verify exact address"
+      },
+      "identityHold": [
+        "official branch listed; verify exact address"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "digg",
+      "name": "Digg Pizza Grønland",
+      "address": "Grønlandsleiret 1, 0190 Oslo",
+      "slug": "digg-pizza-gronland-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "not on official navigation; separate corroboration required"
+      },
+      "identityHold": [
+        "not on official navigation; separate corroboration required"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Pizza Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "slug": "digg-pizza-manglerud-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "not on official navigation; separate corroboration required"
+      },
+      "identityHold": [
+        "not on official navigation; separate corroboration required"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "digg",
+      "name": "Digg Pizza Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "slug": "digg-pizza-torggata-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch; duplicate candidate at Torggata 18"
+      },
+      "identityHold": [
+        "official branch; duplicate candidate at Torggata 18"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "slug": "digg-storo-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch listed; verify exact address"
+      },
+      "identityHold": [
+        "official branch listed; verify exact address"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "slug": "digg-torggata-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": {
+        "status": "official branch; duplicate candidate at Torggata 18"
+      },
+      "identityHold": [
+        "official branch; duplicate candidate at Torggata 18"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Ensjø",
+      "address": "Gladengveien 24, 0661 Oslo",
+      "slug": "pizzabakeren-ensjo-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Lambertseter",
+      "address": "Raschs vei 40, 1153 Oslo",
+      "slug": "pizzabakeren-lambertseter-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Pilestredet",
+      "address": "Tullins gate 6, 0166 Oslo",
+      "slug": "pizzabakeren-pilestredet-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Tåsen",
+      "address": "Tåsenveien 26, 0853 Oslo",
+      "slug": "pizzabakeren-tasen-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Ulsrud",
+      "address": "Østmarkveien 27, 0687 Oslo",
+      "slug": "pizzabakeren-ulsrud-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "big-bite",
+      "name": "Big Bite Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "slug": "big-bite-byporten-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "big-bite",
+      "name": "Big Bite Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "slug": "big-bite-manglerud-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "big-bite",
+      "name": "Big Bite Oslo City",
+      "address": "Stenersgata 1E, 0050 Oslo",
+      "slug": "big-bite-oslo-city-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "street number suffix discrepancy documented in source register"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "big-bite",
+      "name": "Big Bite Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "slug": "big-bite-storo-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "jordbarpikene",
+      "name": "Jordbærpikene Lambertseter",
+      "address": "Cecilie Thoresens vei 17-21, 1153 Oslo",
+      "slug": "jordbaerpikene-lambertseter-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "jordbarpikene",
+      "name": "Jordbærpikene Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "slug": "jordbaerpikene-storo-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "jordbarpikene",
+      "name": "Jordbærpikene Tveita",
+      "address": "Tvetenveien 150, 0671 Oslo",
+      "slug": "jordbaerpikene-tveita-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "jordbarpikene",
+      "name": "Jordbærpikene Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "slug": "jordbarpikene-byporten-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Aker Brygge",
+      "address": "Stranden 1, 0250 Oslo",
+      "slug": "joe-the-juice-aker-brygge-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Akersgata",
+      "address": "Akersgata 51, 0190 Oslo",
+      "slug": "joe-the-juice-akersgata-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice CC Vest",
+      "address": "Lilleakerveien 16, 0283 Oslo",
+      "slug": "joe-the-juice-cc-vest-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Colosseum",
+      "address": "Essendrops gate 9, 0368 Oslo",
+      "slug": "joe-the-juice-colosseum-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Frogner",
+      "address": "Skovveien 5, 0257 Oslo",
+      "slug": "joe-the-juice-frogner-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Nordstrand",
+      "address": "Nordstrandveien 40A, 1162 OSLO",
+      "slug": "joe-the-juice-nordstrand-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Oscars Gate",
+      "address": "Oscars gate 19, 0352 Oslo",
+      "slug": "joe-the-juice-oscars-gate-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Skøyen",
+      "address": "Messepromenaden 2, 0279 Oslo",
+      "slug": "joe-the-juice-skoyen-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Storo Storsenter",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "slug": "joe-the-juice-storo-storsenter-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Torggata",
+      "address": "Torggata 9A, 0181 Oslo",
+      "slug": "joe-the-juice-torggata-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "sabrura",
+      "name": "Sabrura Markveien",
+      "address": "Markveien 67A, 0550 Oslo",
+      "slug": "sabrura-markveien-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "sabrura",
+      "name": "Sabrura Stortorvet",
+      "address": "Grensen 4, 0159 Oslo",
+      "slug": "sabrura-stortorvet-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    },
+    {
+      "brand": "sabrura",
+      "name": "Sabrura Valkyrien",
+      "address": "Valkyriegata 1, 0366 Oslo",
+      "slug": "sabrura-valkyrien-oslo",
+      "catalogMatchCount": 1,
+      "existingLogo": null,
+      "identityReview": null,
+      "identityHold": [
+        "confirm official address before activation"
+      ],
+      "activation": "blocked pending visual and reuse review"
+    }
+  ]
+}
