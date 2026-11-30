@@ -10,7 +10,7 @@ import styles from "./restaurant-map.module.css";
 import { featuresInMapBounds, validMapBounds, discoverRestaurant, type MapBounds } from "../lib/map-explore.mjs";
 import { loadStaticMapIndex, searchStaticMap } from "../lib/static-map-menu";
 import { GlobalHeader } from "./global-header";
-import { restaurantVisuals } from "../lib/restaurant-visuals";
+import { restaurantVisuals, restaurantMarkerArtwork } from "../lib/restaurant-visuals";
 import { ExploreRestaurantPhoto, restaurantExplorePhoto } from "./explore-restaurant-photo";
 import { MapRestaurantArtwork } from "./map-restaurant-artwork";
 import { MapRestaurantMenu } from "./map-restaurant-menu";
@@ -176,10 +176,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   useEffect(() => {
     if (!frameReady || !baseStyle) return;
     const logos = filtered.features.flatMap(feature => {
-      const logo = restaurantVisuals(feature.properties)?.logo;
-      if (!logo || !logo.startsWith("/restaurants/")) return [];
+      const artwork = restaurantMarkerArtwork(restaurantVisuals(feature.properties));
+      if (!artwork) return [];
       return [{ slug: feature.id, name: feature.properties.name, coordinates: feature.geometry.coordinates,
-        url: new URL(withPublicBasePath(logo), window.location.origin).href }];
+        url: new URL(withPublicBasePath(artwork.logo), window.location.origin).href, backing: artwork.backing }];
     });
     frame.current?.contentWindow?.postMessage({
       type: "fysen-map-data", style: baseStyle, features: filtered, logos,
