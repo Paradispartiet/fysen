@@ -1,0 +1,53 @@
+name: Stage verified TGI Fridays raster logo
+on:
+  push:
+    branches: [feat/fridays-catalog-logo-png]
+    paths: ['.github/workflows/stage-fridays-raster-logo.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/feat/fridays-catalog-logo-png'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: fridays-original-and-960px-preview
+          run-id: 46271821719
+          github-token: ${{ github.token }}
+          path: verified-fridays
+      - name: Verify checksum-pinned raster asset and inert original
+        run: |
+          python - <<'PY'
+          import hashlib,json,struct,urllib.request
+          from pathlib import Path
+          source='https://upload.wikimedia.org/wikipedia/commons/4/44/Tgi_fridays_logo13.svg'
+          preview='https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Tgi_fridays_logo13.svg/960px-Tgi_fridays_logo13.svg.png'
+          def fetch(filename,size,sha):
+              data=(Path('verified-fridays')/filename).read_bytes()
+              assert len(data)==size and hashlib.sha256(data).hexdigest()==sha, filename+' failed original checksum'
+              return data
+          data=fetch('fridays.png',26234,'8239d62b846125a4a3fd936614866f3ffa14a98a6887716afa73b25369b679d9')
+          assert data[:8]==b'\x89PNG\r\n\x1a\n' and data[12:16]==b'IHDR'
+          assert struct.unpack('>II',data[16:24])==(960,370)
+          p=Path('apps/web/public/restaurants/tgi-fridays')
+          p.mkdir(parents=True,exist_ok=True)
+          (p/'logo.png').write_bytes(data)
+          # Archive source as inert text, never in public web assets.
+          original=fetch('fridays.svg.txt',12042,'d7c881b440fad954b79e0fe509db383d874231839bbba8d99c9fd990b71c59a4')
+          q=Path('docs/restaurant-logo-originals/tgi-fridays.svg.txt')
+          q.parent.mkdir(parents=True,exist_ok=True)
+          q.write_bytes(original)
+          meta={'sourceUrl':'https://commons.wikimedia.org/wiki/File:Tgi_fridays_logo13.svg','copyrightStatus':'PD-textlogo per Commons','trademark':'Retained; identification only; no affiliation implied','displayVariant':'Commons 960px PNG rasterization, no local alteration','sha256':hashlib.sha256(data).hexdigest(),'originalSha256':hashlib.sha256(original).hexdigest(),'originalArchive':str(q),'review':'Current variant visual review pending'}
+          (p/'logo-source.json').write_text(json.dumps(meta,indent=2)+'\n')
+          PY
+      - name: Commit only selected logo assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/tgi-fridays/logo.png apps/web/public/restaurants/tgi-fridays/logo-source.json docs/restaurant-logo-originals/tgi-fridays.svg.txt
+          git commit -m 'Stage checksum-verified TGI Fridays raster and inert SVG archive'
+          git push origin HEAD:refs/heads/feat/fridays-catalog-logo-png

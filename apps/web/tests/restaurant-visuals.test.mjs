@@ -2,6 +2,18 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { restaurantVisuals } from '../lib/restaurant-visuals.ts';
 
+test("tgi-fridays logo matches only exact catalog identities", () => {
+ for (const [name,address] of [["TGI Fridays Oslo City","Biskop Gunnerus' gate 3"]]) {
+  const visual=restaurantVisuals({name,address:address+", Oslo"});
+  assert.equal(visual?.logo,"/restaurants/tgi-fridays/logo.png");
+  assert.equal(visual.exterior,null);
+  assert.equal(visual.interior,null);
+  assert.equal(restaurantVisuals({name,address:address+"0"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address}),null);
+ }
+});
+
+
 test("max logo matches only exact catalog identities", () => {
  for (const [name,address] of [["MAX Egertorget","Karl Johans gate 18C"],["MAX Grønland","Tøyengata 2"]]) {
   const visual=restaurantVisuals({name,address:address+", Oslo"});
