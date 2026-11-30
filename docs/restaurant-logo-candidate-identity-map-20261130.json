@@ -4,7 +4,7 @@
   "counts": {
     "matched": 45,
     "existingLogo": 0,
-    "identityHold": 22
+    "identityHold": 10
   },
   "rows": [
     {
@@ -404,10 +404,15 @@
       "slug": "big-bite-byporten-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialAddress": "Jernbanetorget 6, 0154 Oslo",
+        "sources": [
+          "https://byporten.no/butikker/big-bite/"
+        ],
+        "note": "Official shopping-centre branch listing; address preserved."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -417,10 +422,16 @@
       "slug": "big-bite-manglerud-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialAddress": "Plogveien 6, 0679 Oslo",
+        "sources": [
+          "https://www.manglerudsenter.no/butikker-og-tjenester/big-bite",
+          "https://www.1850.no/bedrifter/kjeder/big-bite/oslo"
+        ],
+        "note": "Official shopping-centre branch listing; address preserved."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -452,10 +463,16 @@
       "slug": "big-bite-storo-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialAddress": "Vitaminveien 7-9, 0485 Oslo",
+        "sources": [
+          "https://www.thonsenter.info/storo/big-bite/",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/929887409"
+        ],
+        "note": "Official shopping-centre branch listing; address preserved."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -542,9 +559,18 @@
       "slug": "joe-the-juice-aker-brygge-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
+      "identityReview": {
+        "status": "official branch confirmed; conflicting location addresses",
+        "registeredAddress": "Bryggetorget, Oslo",
+        "sources": [
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/915839118",
+          "https://www.akerbrygge.no/restaurant/joe-and-the-juice",
+          "https://content.joejuice.com/locations/aker-brygge",
+          "https://www.semeny.no/public/sted/joethejuiceakerbrygge"
+        ]
+      },
       "identityHold": [
-        "confirm official address before activation"
+        "Resolve Stranden 1 versus Bryggetorget before activating exact location"
       ],
       "activation": "blocked pending visual and reuse review"
     },
@@ -555,10 +581,21 @@
       "slug": "joe-the-juice-akersgata-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Akersgata 51, 0180 Oslo",
+        "registryUnit": "938082456",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice",
+          "https://www.joejuice.com/store/1155",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/938082456",
+          "https://wolt.com/nb/nor/oslo/restaurant/joe-the-juice-akersgata"
+        ],
+        "note": "Postcode differs from Wolt (0190); branch street and number match."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -568,10 +605,18 @@
       "slug": "joe-the-juice-cc-vest-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Lilleakerveien 16, 0283 Oslo",
+        "registryUnit": "922533695",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -581,10 +626,19 @@
       "slug": "joe-the-juice-colosseum-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Essendrops gate 9, 0368 Oslo",
+        "registryUnit": "831100842",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice",
+          "https://content.joejuice.com/locations/colosseum"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -594,10 +648,18 @@
       "slug": "joe-the-juice-frogner-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Skovveien 5, 0257 Oslo",
+        "registryUnit": "915839266",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Registry uses Skovveien branch name; Wolt uses Frogner."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -607,10 +669,20 @@
       "slug": "joe-the-juice-nordstrand-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Nordstrandveien 40, 1163 Oslo",
+        "registryUnit": "918378812",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice",
+          "https://content.joejuice.com/locations/nordstrand",
+          "https://wolt.com/nb/nor/oslo/restaurant/joe-the-juice-nordstrand"
+        ],
+        "note": "Wolt lists 40, 1162; catalog 40A, 1162. Exact entrance unconfirmed."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -620,10 +692,18 @@
       "slug": "joe-the-juice-oscars-gate-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Oscars gate 19, 0352 Oslo",
+        "registryUnit": "917586144",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -633,10 +713,18 @@
       "slug": "joe-the-juice-skoyen-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Messepromenaden 2, 0279 Oslo",
+        "registryUnit": "915839029",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -646,10 +734,18 @@
       "slug": "joe-the-juice-storo-storsenter-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Vitaminveien 7, 0485 Oslo",
+        "registryUnit": "928553647",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Registry number 7 within catalog range 7-9."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -659,10 +755,18 @@
       "slug": "joe-the-juice-torggata-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "confirm official address before activation"
-      ],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Torggata 9A, 0181 Oslo",
+        "registryUnit": "918378871",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
