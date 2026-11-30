@@ -32,8 +32,13 @@ try {
       viewport: { width: device.width, height: device.height },
       isMobile: true,
       hasTouch: true,
+      locale: "nb-NO",
     });
     try {
+      // This proof verifies the Norwegian taxonomy and accessible labels.
+      await page.addInitScript(() => {
+        try { globalThis.localStorage.setItem("fysen.locale", "nb"); } catch { /* browser locale still applies */ }
+      });
       // DOM can be visible before Next/React hydrates button handlers.
       // Wait for the page to settle so a pre-hydration click cannot vanish.
       await page.goto(base, { waitUntil: "networkidle", timeout: 45_000 });
