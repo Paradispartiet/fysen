@@ -458,7 +458,7 @@ test('Theatercafeen facade is attributed and matched to Stortingsgata 24 only', 
   assert.equal(v.exterior,'/restaurants/theatercafeen/exterior.jpg');
   assert.equal(v.exteriorOriginal,'/restaurants/theatercafeen/exterior-original.jpg');
   assert.equal(v.photoCredit,'Larry Lamsa');
-  assert.equal(v.interior,null);
+  assert.equal(v.interior,'/restaurants/theatercafeen/interior.jpg');
   assert.equal(restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 240'}),null);
 });
 
@@ -575,4 +575,17 @@ test('Engebret official interior retains its own source without borrowing exteri
  assert.equal(v.interiorPhoto.licenseUrl,null);
  assert.equal(v.photoDate,'2011-04-20');
  assert.equal(restaurantVisuals({name:'Engebret Café',address:'Bankplassen 10'}),null);
+});
+
+
+test('Theatercafeen official logo and interior keep their own source metadata', () => {
+ const v=restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 24'});
+ assert.equal(v.logo,'/restaurants/theatercafeen/logo.svg');
+ assert.equal(v.interior,'/restaurants/theatercafeen/interior.jpg');
+ assert.equal(v.interiorPhoto.sourceName,'Hotel Continental');
+ assert.equal(v.interiorPhoto.photoDate,null);
+ assert.equal(v.interiorPhoto.licenseUrl,null);
+ assert.equal(v.photoCredit,'Larry Lamsa');
+ assert.equal(v.photoDate,'2015-10-18');
+ assert.equal(restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 240'}),null);
 });
