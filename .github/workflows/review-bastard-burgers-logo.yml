@@ -38,7 +38,7 @@ jobs:
           parser=Links()
           parser.feed(fetch(url,3000000).decode('utf-8','replace'))
           links=sorted(set(parser.links))
-          logos=[u for u in links if any(word in urllib.parse.unquote(u).lower() for word in ('logo','logotyp','logga'))]
+          logos=[u for u in links if u=='https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png']
           assert len(logos)==1, 'Manual source review needed: '+str(links)
           source=logos[0]
           data=fetch(source,4000000)
