@@ -228,3 +228,34 @@
 .sharedListPrompt { position:absolute; z-index:6; top:12px; left:12px; right:12px; max-width:390px; padding:12px; border:1px solid var(--map-border); border-radius:10px; background:#111611; color:#f5f4ed; overflow-wrap:anywhere; box-shadow:0 8px 28px #0009; }
 .sharedListPrompt p { font-size:.85rem; line-height:1.4; margin:8px 0; }
 .sharedListPrompt .exploreActions { margin:0; }
+
+/* Restaurant pages fill the map, leaving a quiet, narrow map frame. */
+.workspace .shell .layout[data-mode="map"] .selected {
+  inset: 10px;
+  width: auto;
+  height: calc(100% - 20px);
+  max-height: none;
+  margin: 0;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 36px);
+  overflow: auto;
+  align-content: start;
+  z-index: 5;
+  border-radius: 14px;
+}
+.selected .cardIdentity h2 { font-size: clamp(1.6rem, 4vw, 2.7rem); }
+.selected .cardClose { position: sticky; top: 0; z-index: 2; background: #111411; }
+.selected .artwork .scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.selected .scenes img { max-height: 520px; object-fit: contain; }
+.workspace[data-directory="true"] .shell { max-width: 1200px; padding: 24px clamp(12px, 3vw, 32px); }
+.workspace[data-directory="true"] .heading { margin-bottom: 20px; }
+.workspace[data-directory="true"] .heading h1 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.workspace[data-directory="true"] .selected { padding: clamp(16px, 3vw, 32px); align-content: start; }
+.workspace[data-directory="true"] .layout[data-selected="true"] .explore { display: none; }
+.workspace[data-directory="true"] .mapColumn { min-height: 0; }
+@media (max-width: 600px) {
+  .workspace .shell .layout[data-mode="map"] .selected { inset: 6px; height: calc(100% - 12px); padding: 14px; }
+  .selected .artwork .scenes { grid-template-columns: minmax(0, 1fr); }
+  .selected .scenes img { max-height: 420px; }
+  .selected .cardClose { white-space: normal; max-width: 110px; }
+}
