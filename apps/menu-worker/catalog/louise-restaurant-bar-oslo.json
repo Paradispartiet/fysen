@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "restaurant": {
+    "slug": "louise-restaurant-bar-oslo",
+    "name": "Louise Restaurant & Bar",
+    "websiteUrl": "https://www.restaurantlouise.no/",
+    "address": "Stranden 3, 0250 Oslo",
+    "city": "Oslo",
+    "countryCode": "NO",
+    "latitude": 59.91017143625782,
+    "longitude": 10.727808208689956
+  },
+  "menuSource": {
+    "url": "https://www.restaurantlouise.no/no/meny",
+    "sourceType": "html",
+    "fetchMode": "http",
+    "userAgent": "FysenMenuBot/0.1",
+    "checkIntervalMinutes": 10080,
+    "minimumExpectedItems": 18,
+    "sourceSupport": {
+      "redirectOrigins": [],
+      "browserDataOrigins": [],
+      "browserBlockedOrigins": []
+    }
+  },
+  "verification": {
+    "hours": {
+      "status": "unverified",
+      "checkedAt": "2026-11-30",
+      "note": "Restaurantnavn/adresse og offisiell menyside kontrollert mot restaurantlouise.no. Koordinater er Kartverkets adressepunkt for Stranden 3, adresseid 285798555, ikke en målt inngang; stedfestingverifisert=false i kilden. Åpningstider er ikke kontrollert. Menysiden viser separate lunsj-/middagspriser og juleretter; ny oppføring er ikke bevis på vellykket menyinnhenting eller løpende tilgjengelighet."
+    }
+  },
+  "actions": [],
+  "qualityAssertions": {
+    "requiredDishNames": [
+      "Cæsarsmørbrød med pannestekt kyllinglår, hjertesalat, parmesankrem og Røros-bacon",
+      "Varmrøkt laksesalat med kokt potet, Nobis-dressing, syltet agurk og egg",
+      "Kamskjell fra Frøya med lettsyltet knutekål, karamellisert gjærsaus med Røros-smør"
+    ],
+    "requiredDishVariants": [
+      {
+        "name": "Cæsarsmørbrød med pannestekt kyllinglår, hjertesalat, parmesankrem og Røros-bacon",
+        "priceMinor": 29500
+      },
+      {
+        "name": "Varmrøkt laksesalat med kokt potet, Nobis-dressing, syltet agurk og egg",
+        "priceMinor": 24500
+      },
+      {
+        "name": "Kamskjell fra Frøya med lettsyltet knutekål, karamellisert gjærsaus med Røros-smør",
+        "priceMinor": 35500
+      }
+    ],
+    "forbiddenDishNames": []
+  }
+}
