@@ -376,9 +376,16 @@ const louise = {
 const kaffistova = {
  logo: "/restaurants/kaffistova/logo.png",
  exterior: null,
- interior: null,
+ interior: "/restaurants/kaffistova/interior-photo.jpg",
  sourceUrl: "https://www.kaffistova.no/",
- interiorIllustrationSource: "https://www.kaffistova.no/",
+ interiorPhoto: {
+  sourceUrl: "https://www.bondeheimen.no/kaffistova/heim",
+  sourceName: "Kaffistova / Hotell Bondeheimen",
+  photoCredit: "Kaffistova / Hotell Bondeheimen",
+  photoDate: null,
+  licenseUrl: null,
+  licenseLabel: null,
+ },
 } as const;
 
 const dominos = {

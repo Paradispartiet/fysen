@@ -214,7 +214,9 @@ test('Kaffistova uses its official identity and verified building or entrance ad
  assert.ok(p);
  assert.equal(p.exterior,null);
  assert.equal(p.logo,'/restaurants/kaffistova/logo.png');
- assert.equal(p.interior,null);
+ assert.equal(p.interior,'/restaurants/kaffistova/interior-photo.jpg');
+ assert.equal(p.interiorPhoto.photoDate,null);
+ assert.equal(p.interiorPhoto.sourceName,'Kaffistova / Hotell Bondeheimen');
  assert.deepEqual(make('Kristian IVs gate 2'),p);
  assert.equal(make("Rosenkrantz' gate 80"),null);
  assert.equal(make('Kristian IVs gate 20'),null);
