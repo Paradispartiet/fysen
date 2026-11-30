@@ -136,9 +136,10 @@
         }
       ],
       "logoReview": {
-        "status": "No explicit reusable press logo located; official site footer copyright notice, not a reuse grant.",
+        "status": "Official marketing contact identified; no request sent; original artwork and reuse scope pending",
         "source": "https://www.lostacos.no/",
-        "contact": "https://www.lostacos.no/contact"
+        "contact": "https://www.lostacos.no/contact",
+        "marketingEmail": "andrea@lostacos.no"
       }
     },
     {
@@ -150,49 +151,94 @@
         "https://sabi.no/firmaavtale/",
         "https://sabi.no/sabi-sushi-pa-holtet-har-apnet/"
       ],
-      "status": "next candidate; verify exact branch and whether Vika uses distinct artwork; no asset approved",
+      "status": "All eight Oslo branch identities corroborated; original logo and reuse scope pending",
       "restaurants": [
         {
           "slug": "sabi-sushi-frogner-oslo",
           "name": "Sabi Sushi Frogner",
-          "address": "Bygdøy allé 63B, 0265 Oslo"
+          "address": "Bygdøy allé 63B, 0265 Oslo",
+          "identityReview": {
+            "status": "exact street and number corroborated on official ordering list",
+            "source": "https://nettbutikk.sabi.no/places",
+            "note": "Case and spelling variants do not change identity."
+          }
         },
         {
           "slug": "sabi-sushi-grunerlokka-oslo",
           "name": "Sabi Sushi Grünerløkka",
-          "address": "Korsgata 25A, 0551 Oslo"
+          "address": "Korsgata 25A, 0551 Oslo",
+          "identityReview": {
+            "status": "exact street and number corroborated on official ordering list",
+            "source": "https://nettbutikk.sabi.no/places",
+            "note": "Case and spelling variants do not change identity."
+          }
         },
         {
           "slug": "sabi-sushi-holtet-oslo",
           "name": "Sabi Sushi Holtet",
-          "address": "Kongsveien 91, 1177 Oslo"
+          "address": "Kongsveien 91, 1177 Oslo",
+          "identityReview": {
+            "status": "exact street and number corroborated on official ordering list",
+            "source": "https://nettbutikk.sabi.no/places",
+            "note": "Case and spelling variants do not change identity."
+          }
         },
         {
           "slug": "sabi-sushi-manglerud-oslo",
           "name": "Sabi Sushi Manglerud",
-          "address": "Plogveien 6, 0679 Oslo"
+          "address": "Plogveien 6, 0679 Oslo",
+          "identityReview": {
+            "status": "exact street and number corroborated on official ordering list",
+            "source": "https://nettbutikk.sabi.no/places",
+            "note": "Official list uses 679 instead of 0679; same postcode after zero-padding."
+          }
         },
         {
           "slug": "sabi-sushi-skoyen-oslo",
           "name": "Sabi Sushi Skøyen",
-          "address": "Harbitzalléen 19, 0275 Oslo"
+          "address": "Harbitzalléen 19, 0275 Oslo",
+          "identityReview": {
+            "status": "exact street and number corroborated on official ordering list",
+            "source": "https://nettbutikk.sabi.no/places",
+            "note": "Case and spelling variants do not change identity."
+          }
         },
         {
           "slug": "sabi-sushi-storo-oslo",
           "name": "Sabi Sushi Storo",
-          "address": "Nycoveien 2, 0483 Oslo"
+          "address": "Nycoveien 2, 0483 Oslo",
+          "identityReview": {
+            "status": "exact street and number corroborated on official ordering list",
+            "source": "https://nettbutikk.sabi.no/places",
+            "note": "Case and spelling variants do not change identity."
+          }
         },
         {
           "slug": "sabi-sushi-vika-oslo",
           "name": "Sabi Sushi Vika",
-          "address": "Ruseløkkveien 3, 0251 Oslo"
+          "address": "Ruseløkkveien 3, 0251 Oslo",
+          "identityReview": {
+            "status": "exact street and number corroborated on official ordering list",
+            "source": "https://nettbutikk.sabi.no/places",
+            "note": "Confirmed standard Sabi branch in ordering list; logo variant still to review separately from Omakase."
+          }
         },
         {
           "slug": "sabi-sushi-vinderen-oslo",
           "name": "Sabi Sushi Vinderen",
-          "address": "Holmenveien 1, 0374 Oslo"
+          "address": "Holmenveien 1, 0374 Oslo",
+          "identityReview": {
+            "status": "exact street and number corroborated on official ordering list",
+            "source": "https://nettbutikk.sabi.no/places",
+            "note": "Case and spelling variants do not change identity."
+          }
         }
-      ]
+      ],
+      "logoReview": {
+        "status": "No affirmative reuse grant identified; no source asset yet verified",
+        "source": "https://sabi.no/",
+        "contact": "https://sabi.no/ta-kontakt/"
+      }
     },
     {
       "id": "fly-chicken",
