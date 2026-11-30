@@ -637,3 +637,15 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
     (address === "jernbanetorget 6" || address.startsWith("jernbanetorget 6 "))
     ? byporten : null;
 }
+
+/** Optional map-specific artwork. Preserve the original card logo and existing defaults. */
+export function restaurantMarkerArtwork(visuals: {
+  readonly logo: string | null;
+  readonly markerLogo?: string | null;
+  readonly markerBacking?: "light" | "dark";
+} | null) {
+  if (!visuals) return null;
+  const logo = visuals.markerLogo === undefined ? visuals.logo : visuals.markerLogo;
+  if (!logo || !/^\/restaurants\/[a-z0-9-]+\/[a-z0-9-]+\.(svg|png|webp)$/u.test(logo)) return null;
+  return { logo, backing: visuals.markerBacking };
+}
