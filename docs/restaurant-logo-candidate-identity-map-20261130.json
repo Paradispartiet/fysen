@@ -4,7 +4,7 @@
   "counts": {
     "matched": 45,
     "existingLogo": 0,
-    "identityHold": 38
+    "identityHold": 33
   },
   "rows": [
     {
@@ -28,13 +28,18 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "street-number suffix discrepancy",
-        "officialStreet": "Trondheimsveien 139"
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Trondheimsveien 139, 0570 Oslo",
+        "registryUnit": "998009073",
+        "sources": [
+          "https://www.bislettkebabhouse.no/our-stores",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/998009073"
+        ],
+        "note": "Official chain and register use street number without letter; retain original catalog address until separate address-data review."
       },
-      "identityHold": [
-        "street-number suffix discrepancy"
-      ],
-      "activation": "blocked pending visual and reuse review"
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review",
+      "addressCorrectionCandidate": "Trondheimsveien 139, 0570 Oslo"
     },
     {
       "brand": "bislett-kebab-house",
@@ -44,13 +49,18 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "street-number suffix discrepancy",
-        "officialStreet": "Thorvald Meyers gate 83"
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Thorvald Meyers gate 83, 0552 Oslo",
+        "registryUnit": "993729108",
+        "sources": [
+          "https://www.bislettkebabhouse.no/our-stores",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/993729108"
+        ],
+        "note": "Official chain and register use street number without letter; retain original catalog address until separate address-data review."
       },
-      "identityHold": [
-        "street-number suffix discrepancy"
-      ],
-      "activation": "blocked pending visual and reuse review"
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review",
+      "addressCorrectionCandidate": "Thorvald Meyers gate 83, 0552 Oslo"
     },
     {
       "brand": "bislett-kebab-house",
@@ -86,13 +96,18 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "street-number suffix discrepancy",
-        "officialStreet": "Bogstadveien 62"
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Bogstadveien 62, 0366 Oslo",
+        "registryUnit": "936297234",
+        "sources": [
+          "https://www.bislettkebabhouse.no/our-stores",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/936297234"
+        ],
+        "note": "Official chain and register use street number without letter; retain original catalog address until separate address-data review."
       },
-      "identityHold": [
-        "street-number suffix discrepancy"
-      ],
-      "activation": "blocked pending visual and reuse review"
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review",
+      "addressCorrectionCandidate": "Bogstadveien 62, 0366 Oslo"
     },
     {
       "brand": "bislett-kebab-house",
@@ -115,13 +130,18 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "street-number suffix discrepancy",
-        "officialStreet": "Pilestredet 55"
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Pilestredet 55, 0355 Oslo",
+        "registryUnit": "918905650",
+        "sources": [
+          "https://www.bislettkebabhouse.no/our-stores",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/918905650"
+        ],
+        "note": "Official chain and register use street number without letter; retain original catalog address until separate address-data review."
       },
-      "identityHold": [
-        "street-number suffix discrepancy"
-      ],
-      "activation": "blocked pending visual and reuse review"
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review",
+      "addressCorrectionCandidate": "Pilestredet 55, 0355 Oslo"
     },
     {
       "brand": "bislett-kebab-house",
@@ -380,11 +400,20 @@
       "slug": "big-bite-oslo-city-oslo",
       "catalogMatchCount": 1,
       "existingLogo": null,
-      "identityReview": null,
-      "identityHold": [
-        "street number suffix discrepancy documented in source register"
-      ],
-      "activation": "blocked pending visual and reuse review"
+      "identityReview": {
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Stenersgata 1, 0050 Oslo",
+        "registryUnit": "924897503",
+        "sources": [
+          "https://www.bigbite.no/finn-oss/sor--og-ost-norge/big-bite-oslo-city/",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/924897503",
+          "https://virksomhet.brreg.no/en/oppslag/enheter/995499436"
+        ],
+        "note": "Registered business address 1E and registered branch location 1 are distinct address fields."
+      },
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review",
+      "addressCorrectionCandidate": "Stenersgata 1, 0050 Oslo"
     },
     {
       "brand": "big-bite",
