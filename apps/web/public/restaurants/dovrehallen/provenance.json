@@ -21,11 +21,22 @@
     }
   },
   "interior": {
-    "status": "pending",
-    "reason": "No sufficiently documented interior selected."
+    "status": "selected",
+    "file": "interior.jpg",
+    "sourceUrl": "https://snl.no/Dovrehallen",
+    "downloadUrl": "https://media.snl.no/media/321428/standard_Dovrehallen.jpg",
+    "museumRecord": "https://digitaltmuseum.org/021015853616/dovrehallen-restaurant",
+    "photoCredit": "Rune Aakvik / Oslo Museum",
+    "photoDate": null,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "review": "Real historical bar interior, no synthetic edits. Date not verified; interface omits the year rather than borrowing the exterior year. Oslobilder OB.A5976 is a 1993 candidate but exact record match not confirmed; do not assume date."
   },
   "logo": {
-    "status": "pending",
-    "reason": "No verified separate logo selected."
+    "status": "selected",
+    "file": "logo.png",
+    "sourceUrl": "https://dovrehallen.no/assets/images/logo-cream.png",
+    "reviewed": "2026-11-30",
+    "usage": "Official restaurant identity; unchanged original, no open-license claim."
   }
 }

@@ -480,7 +480,7 @@ test('Asylet courtyard and Dovrehallen facade match only the actual venues', () 
  const d=restaurantVisuals({name:'Dovrehallen',address:'Storgata 22, Oslo'});
  assert.equal(d?.exteriorOriginal,'/restaurants/dovrehallen/exterior-original.jpg');
  assert.equal(d?.photoCredit,'Helge Høifødt');
- assert.equal(d?.interior,null);
+ assert.equal(d?.interior,'/restaurants/dovrehallen/interior.jpg');
  assert.equal(restaurantVisuals({name:'Dovrehallen',address:'Storgata 220'}),null);
  assert.equal(restaurantVisuals({name:'Kafe Asylet',address:'Grønland 280'}),null);
 });
@@ -538,6 +538,18 @@ test('Dovrehallen filtered facade retains original, date and exact address', () 
  assert.equal(p.photoTreatment,'filter');
  assert.equal(p.photoDate,'2022-01-27');
  assert.equal(p.photoCredit,'Helge Høifødt');
- assert.equal(p.interior,null);
+ assert.equal(p.interior,'/restaurants/dovrehallen/interior.jpg');
  assert.equal(restaurantVisuals({name:'Dovrehallen',address:'Storgata 220'}),null);
+});
+
+
+test('Dovrehallen interior preserves its own author, license and unknown date', () => {
+ const p=restaurantVisuals({name:'Dovrehallen',address:'Storgata 22'});
+ assert.equal(p.logo,'/restaurants/dovrehallen/logo.png');
+ assert.equal(p.interiorPhoto.photoDate,null);
+ assert.equal(p.interiorPhoto.photoCredit,'Rune Aakvik / Oslo Museum');
+ assert.equal(p.interiorPhoto.sourceName,'Store norske leksikon / Oslo Museum');
+ assert.equal(p.interiorPhoto.licenseLabel,'CC BY-SA 2.0');
+ assert.match(p.interiorPhoto.licenseUrl,/\/2\.0\//);
+ assert.equal(p.photoDate,'2022-01-27');
 });
