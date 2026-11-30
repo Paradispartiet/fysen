@@ -4,7 +4,7 @@
   "counts": {
     "matched": 45,
     "existingLogo": 0,
-    "identityHold": 10
+    "identityHold": 3
   },
   "rows": [
     {
@@ -190,11 +190,17 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "official branch listed; verify exact address"
+        "status": "branch corroborated",
+        "officialStreet": "Pilestredet 65",
+        "registryUnit": "933977900",
+        "sources": [
+          "https://digg.no/bislett",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/933977900"
+        ],
+        "note": "Official street number 65; registry explicitly confirms catalog 65A"
       },
-      "identityHold": [
-        "official branch listed; verify exact address"
-      ],
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -205,11 +211,16 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "official branch listed; verify exact address"
+        "status": "branch corroborated",
+        "officialStreet": "Thorvald Meyers gate 40A",
+        "registryUnit": "933279286",
+        "sources": [
+          "https://digg.no/grunerlokka",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874"
+        ],
+        "note": "Official address matches"
       },
-      "identityHold": [
-        "official branch listed; verify exact address"
-      ],
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -220,11 +231,16 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "official branch listed; verify exact address"
+        "status": "branch corroborated",
+        "officialStreet": "Bogstadveien 62",
+        "registryUnit": null,
+        "sources": [
+          "https://digg.no/majorstuen",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874"
+        ],
+        "note": "Official number 62; suffix A not independently confirmed; preserve catalog address"
       },
-      "identityHold": [
-        "official branch listed; verify exact address"
-      ],
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -235,11 +251,18 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "not on official navigation; separate corroboration required"
+        "status": "branch corroborated",
+        "officialStreet": "Grønlandsleiret 1",
+        "registryUnit": "938240132",
+        "sources": [
+          "https://digg.no/gronland",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://wolt.com/nb/nor/oslo/restaurant/digg-pizza-gronland",
+          "https://firmablikk.no/923884874"
+        ],
+        "note": "Official branch search result and matching registered-unit directory and Wolt; full official page fetch unavailable"
       },
-      "identityHold": [
-        "not on official navigation; separate corroboration required"
-      ],
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -250,11 +273,17 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "not on official navigation; separate corroboration required"
+        "status": "branch corroborated",
+        "officialStreet": "Plogveien 6",
+        "registryUnit": "938499330",
+        "sources": [
+          "https://digg.no/manglerud",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://www.proff.no/selskap/digg-pizza-manglerud/oslo/serveringssteder/IFIRAPU0DRM"
+        ],
+        "note": "Official branch search result and matching company directory; full official page fetch unavailable"
       },
-      "identityHold": [
-        "not on official navigation; separate corroboration required"
-      ],
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -265,11 +294,17 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "official branch; duplicate candidate at Torggata 18"
+        "status": "branch corroborated",
+        "officialStreet": "Torggata 18",
+        "registryUnit": "933279332",
+        "sources": [
+          "https://digg.no/torggata",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279332"
+        ],
+        "note": "Provisional canonical candidate uses registered branch name; preserve both source records until menu and slug references reviewed"
       },
-      "identityHold": [
-        "official branch; duplicate candidate at Torggata 18"
-      ],
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -280,11 +315,17 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "official branch listed; verify exact address"
+        "status": "branch corroborated",
+        "officialStreet": "Vitaminveien 7-9",
+        "registryUnit": "933279308",
+        "sources": [
+          "https://digg.no/diggstoro",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279308"
+        ],
+        "note": "Official visitor address matches; registry lists Vitaminveien 5-7"
       },
-      "identityHold": [
-        "official branch listed; verify exact address"
-      ],
+      "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     },
     {
@@ -295,12 +336,18 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "official branch; duplicate candidate at Torggata 18"
+        "status": "same physical branch as Digg Pizza Torggata",
+        "registryUnit": "933279332",
+        "sources": [
+          "https://digg.no/torggata",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279332"
+        ]
       },
       "identityHold": [
-        "official branch; duplicate candidate at Torggata 18"
+        "Duplicate catalog record; review menu history, route links and references before deduplication"
       ],
-      "activation": "blocked pending visual and reuse review"
+      "activation": "blocked pending visual and reuse review",
+      "duplicateOf": "digg-pizza-torggata-oslo"
     },
     {
       "brand": "pizzabakeren",
@@ -825,5 +872,12 @@
       "identityHold": [],
       "activation": "blocked pending visual and reuse review"
     }
-  ]
+  ],
+  "duplicateReview": {
+    "status": "confirmed same physical location; no deletion",
+    "canonicalCandidate": "digg-pizza-torggata-oslo",
+    "aliasCandidate": "digg-torggata-oslo",
+    "registryUnit": "933279332",
+    "note": "Canonical choice is provisional, pending reference and menu provenance audit."
+  }
 }
