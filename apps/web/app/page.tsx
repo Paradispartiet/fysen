@@ -8,7 +8,7 @@ import { browseDishes } from "../lib/fysen-api";
 import { getPublicMenuArchive, reconcileMenuVersions } from "../lib/verified-menu-archive";
 import { summarizeArchivedMatlyst, type ArchivedMatlystCoverage } from "../lib/archived-matlyst-coverage";
 import { homeCuisines } from "../components/cuisine-explorer-data";
-import { dishBrowseHref } from "../lib/public-path";
+import { dishBrowseHref, nordicCities } from "../lib/public-path";
 
 export default async function HomePage() {
   let browseData: DishBrowseResponse | null = null;
@@ -59,6 +59,16 @@ export default async function HomePage() {
                 <LocalizedText message="allDishes" city="Oslo" />
                 <span aria-hidden="true">→</span>
               </a>
+              <details>
+                <summary className="homeDishBrowseLink" style={{ cursor: "pointer" }}>
+                  <LocalizedText message="otherCities" /> <span aria-hidden="true">▾</span>
+                </summary>
+                {nordicCities.filter(({ name }) => name !== "Oslo").map(({ name }) => (
+                  <a key={name} className="homeDishBrowseLink" href={dishBrowseHref(name)}>
+                    {name} <span aria-hidden="true">→</span>
+                  </a>
+                ))}
+              </details>
             </nav>
           </div>
         </section>
