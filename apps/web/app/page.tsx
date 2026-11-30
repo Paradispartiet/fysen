@@ -54,6 +54,7 @@ export default async function HomePage() {
               <LocalizedText message="proof" />
             </p>
             <DishSearch />
+            <a className="homeDishBrowseLink" href={withPublicBasePath("/restauranter")}>Finn restaurant <span aria-hidden="true">→</span></a>
             <nav aria-label="Finn retter i en by">
               <a className="homeDishBrowseLink" href={dishBrowseHref("Oslo")}>
                 <LocalizedText message="allDishes" city="Oslo" />
