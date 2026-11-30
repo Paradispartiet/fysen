@@ -4,7 +4,7 @@
   "counts": {
     "matched": 45,
     "existingLogo": 0,
-    "identityHold": 3
+    "identityHold": 2
   },
   "rows": [
     {
@@ -294,7 +294,7 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "branch corroborated",
+        "status": "secondary menu-source record for same physical location",
         "officialStreet": "Torggata 18",
         "registryUnit": "933279332",
         "sources": [
@@ -302,10 +302,15 @@
           "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
           "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279332"
         ],
-        "note": "Provisional canonical candidate uses registered branch name; preserve both source records until menu and slug references reviewed"
+        "note": "Provisional canonical candidate uses registered branch name; preserve both source records until menu and slug references reviewed",
+        "menuSource": "https://semeny.no/public/sted/diggpizzatorggata",
+        "catalogPath": "apps/menu-worker/catalog/digg-pizza-torggata-oslo.json"
       },
-      "identityHold": [],
-      "activation": "blocked pending visual and reuse review"
+      "identityHold": [
+        "Duplicate physical branch; secondary menu source has distinct menu items and prices; retain history until alias/reference audit and safe source reconciliation"
+      ],
+      "activation": "blocked pending visual and reuse review",
+      "duplicateOf": "digg-torggata-oslo"
     },
     {
       "brand": "digg",
@@ -336,18 +341,17 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "same physical branch as Digg Pizza Torggata",
+        "status": "confirmed same physical branch; preferred primary record has first-party menu and official branch website",
         "registryUnit": "933279332",
         "sources": [
           "https://digg.no/torggata",
           "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279332"
-        ]
+        ],
+        "menuSource": "https://digg.no/meny-2",
+        "catalogPath": "apps/menu-worker/catalog/digg-torggata-oslo.json"
       },
-      "identityHold": [
-        "Duplicate catalog record; review menu history, route links and references before deduplication"
-      ],
-      "activation": "blocked pending visual and reuse review",
-      "duplicateOf": "digg-pizza-torggata-oslo"
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
     },
     {
       "brand": "pizzabakeren",
@@ -607,14 +611,17 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "official branch confirmed; conflicting location addresses",
+        "status": "branch exists; exact location still unresolved",
         "registeredAddress": "Bryggetorget, Oslo",
         "sources": [
           "https://virksomhet.brreg.no/nb/oppslag/underenheter/915839118",
           "https://www.akerbrygge.no/restaurant/joe-and-the-juice",
           "https://content.joejuice.com/locations/aker-brygge",
-          "https://www.semeny.no/public/sted/joethejuiceakerbrygge"
-        ]
+          "https://www.semeny.no/public/sted/joethejuiceakerbrygge",
+          "https://semeny.no/public/sted/joethejuiceakerbrygge",
+          "https://www.waze.com/live-map/directions/no/oslo/joe-and-the-juice-aker-brygge-ii?to=place.ChIJOQnYHYFuQUYRJt2oKb-9AQI"
+        ],
+        "note": "Separate Aker Brygge II listing at Bryggegata 5 increases risk of conflation. No coordinate or address changes without corroborated physical entrance."
       },
       "identityHold": [
         "Resolve Stranden 1 versus Bryggetorget before activating exact location"
@@ -842,17 +849,20 @@
       "catalogMatchCount": 1,
       "existingLogo": null,
       "identityReview": {
-        "status": "official branch found; address discrepancy unresolved",
-        "officialAddress": "Stortorvet 7, 0155 Oslo",
+        "status": "same premises corroborated by property owner, chain, registered operating unit and food safety authority",
+        "officialVisitorAddress": "Stortorvet 7, 0155 Oslo",
+        "registeredAddress": "Grensen 4, 0159 Oslo",
+        "registryUnit": "929093852",
         "sources": [
-          "https://www.sabrurasushi.no/restauranter/ost-norge/sabrura-stortorvet"
-        ]
+          "https://www.sabrurasushi.no/restauranter/ost-norge/sabrura-stortorvet/",
+          "https://www.klpeiendom.no/oslo/portefolje/n%C3%A6ringsbygg/stortorvet-7",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/929093852",
+          "https://smilefjes.mattilsynet.no/spisested/oslo/sabrura_stortorvet.Z2304261433157270128IXZWX/"
+        ],
+        "note": "KLP explicitly confirms Grensen 4 and Stortorvet 7 are part of the interconnected property occupied by Sabrura. Retain original catalog address and coordinates; official visitor address is an alternate label, not a verified pin correction."
       },
-      "identityHold": [
-        "Catalog Grensen 4, 0159 Oslo differs from official Stortorvet 7, 0155 Oslo; verify premises and coordinates"
-      ],
-      "activation": "blocked pending visual and reuse review",
-      "addressCorrectionCandidate": "Stortorvet 7, 0155 Oslo"
+      "identityHold": [],
+      "activation": "blocked pending visual and reuse review"
     },
     {
       "brand": "sabrura",
@@ -874,10 +884,22 @@
     }
   ],
   "duplicateReview": {
-    "status": "confirmed same physical location; no deletion",
-    "canonicalCandidate": "digg-pizza-torggata-oslo",
-    "aliasCandidate": "digg-torggata-oslo",
+    "status": "same address and exact coordinates; distinct menu sources; no deletion",
+    "canonicalCandidate": "digg-torggata-oslo",
+    "aliasCandidate": "digg-pizza-torggata-oslo",
     "registryUnit": "933279332",
-    "note": "Canonical choice is provisional, pending reference and menu provenance audit."
+    "reason": "Canonical candidate changed following direct main-branch catalog inspection: official restaurant website and first-party menu versus secondary service menu. Do not merge menu price histories or erase source links. Reference audit required.",
+    "sourceRecords": [
+      {
+        "slug": "digg-torggata-oslo",
+        "url": "https://digg.no/meny-2",
+        "minimumExpectedItems": 12
+      },
+      {
+        "slug": "digg-pizza-torggata-oslo",
+        "url": "https://semeny.no/public/sted/diggpizzatorggata",
+        "minimumExpectedItems": 54
+      }
+    ]
   }
 }
