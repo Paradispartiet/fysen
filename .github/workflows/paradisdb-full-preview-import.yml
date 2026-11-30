@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          ref: fysen-free-public-index
+          ref: 15974349202069f30a232c8e837d79ff77aa43d6 # Verified v1 archive for the pilot
           path: verified-index
           persist-credentials: false
       - uses: actions/setup-node@v4
