@@ -1,3 +1,5 @@
+import { nordicArticleWave26 } from "../content/food-knowledge/translations/nordic-wave-26.ts";
+import { nordicArticleWave27 } from "../content/food-knowledge/translations/nordic-wave-27.ts";
 import { nordicArticleWave24 } from "../content/food-knowledge/translations/nordic-wave-24.ts";
 import { nordicArticleWave25 } from "../content/food-knowledge/translations/nordic-wave-25.ts";
 import { nordicArticleWave22 } from "../content/food-knowledge/translations/nordic-wave-22.ts";
@@ -110,7 +112,7 @@ const internationalArticles: Readonly<Record<string, Partial<Record<Exclude<Arti
 };
 export const internationalArticleIds = Object.keys(internationalArticles);
 type NordicDraft = Readonly<Partial<Record<Exclude<ArticleLocale, "nb">, { readonly body: ArticleBody }>>>;
-const nordicArticles: Readonly<Record<string, NordicDraft>> = { ...nordicArticleWave1, ...nordicArticleWave2, ...nordicArticleWave3, ...nordicArticleWave4, ...nordicArticleWave5, ...nordicArticleWave6, ...nordicArticleWave7, ...nordicArticleWave8, ...nordicArticleWave9, ...nordicArticleWave10, ...nordicArticleWave11, ...nordicArticleWave12, ...nordicArticleWave13, ...nordicArticleWave14, ...nordicArticleWave15, ...nordicArticleWave16, ...nordicArticleWave17, ...nordicArticleWave18, ...nordicArticleWave19, ...nordicArticleWave20, ...nordicArticleWave21, ...nordicArticleWave22, ...nordicArticleWave23, ...nordicArticleWave24, ...nordicArticleWave25 };
+const nordicArticles: Readonly<Record<string, NordicDraft>> = { ...nordicArticleWave1, ...nordicArticleWave2, ...nordicArticleWave3, ...nordicArticleWave4, ...nordicArticleWave5, ...nordicArticleWave6, ...nordicArticleWave7, ...nordicArticleWave8, ...nordicArticleWave9, ...nordicArticleWave10, ...nordicArticleWave11, ...nordicArticleWave12, ...nordicArticleWave13, ...nordicArticleWave14, ...nordicArticleWave15, ...nordicArticleWave16, ...nordicArticleWave17, ...nordicArticleWave18, ...nordicArticleWave19, ...nordicArticleWave20, ...nordicArticleWave21, ...nordicArticleWave22, ...nordicArticleWave23, ...nordicArticleWave24, ...nordicArticleWave25, ...nordicArticleWave26, ...nordicArticleWave27 };
 export const nordicArticleIds = Object.keys(nordicArticles);
 export function localizedArticleBody<L extends ArticleLocale>(article: FoodKnowledgeArticle, locale: L): { body: ArticleBody; lang: L | "nb" } {
   if (locale === "nb") return { body: article, lang: "nb" };
