@@ -8,7 +8,7 @@ import { browseDishes } from "../lib/fysen-api";
 import { getPublicMenuArchive, reconcileMenuVersions } from "../lib/verified-menu-archive";
 import { summarizeArchivedMatlyst, type ArchivedMatlystCoverage } from "../lib/archived-matlyst-coverage";
 import { homeCuisines } from "../components/cuisine-explorer-data";
-import { dishBrowseHref } from "../lib/public-path";
+import { dishBrowseHref, withPublicBasePath } from "../lib/public-path";
 
 export default async function HomePage() {
   let browseData: DishBrowseResponse | null = null;
