@@ -1,0 +1,56 @@
+name: Consolidate checksum verified logo review files
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/consolidate-logo-review-artifacts.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: norwegian-original-logo-candidates
+          run-id: 46247248149
+          github-token: ${{ github.token }}
+          path: review-input/46247248149
+      - uses: actions/download-artifact@v4
+        with:
+          name: bitastad-current-logo-candidates
+          run-id: 46260243854
+          github-token: ${{ github.token }}
+          path: review-input/46260243854
+      - uses: actions/download-artifact@v4
+        with:
+          name: joe-original-logo-candidates
+          run-id: 46242671896
+          github-token: ${{ github.token }}
+          path: review-input/46242671896
+      - name: Verify exact archived bytes and consolidate without publishing
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          specs=json.loads('''[{"brand":"bislett-kebab-house","file":"bislett.png","bytes":61953,"sha256":"b91fcd75940d31195667b70865c1aed523679b98b7dbfbcc59055739dca7e168","run":"46247248149"},{"brand":"digg","file":"digg.png","bytes":130709,"sha256":"49100488c2c4ef614a54a6388681c601b092519e6886e55ccb05a8165a164744","run":"46247248149"},{"brand":"pizzabakeren","file":"pizzabakeren.png","bytes":3445,"sha256":"ac10505bf7b332c7bdec0f3e588a24b451af1f1b32a41dc54ed7a669e281f475","run":"46247248149"},{"brand":"pizzabakeren","file":"pizzabakeren-bubble.png","bytes":3077,"sha256":"f3975aa50a8d53f8609f41b41a8c94f43835e9701778d23fa5345b9762fd4316","run":"46247248149"},{"brand":"big-bite","file":"big-bite.svg","bytes":3426,"sha256":"2c9be8d4043443674976ed1f935487a5365a455b911db07fd93b9efb3b63bab8","run":"46260243854"},{"brand":"jordbarpikene","file":"jordbarpikene.svg","bytes":8088,"sha256":"5ba1ff93b9b1872dd286f594b6f9fa394df15a4976b71d5079d2d552158cee5d","run":"46260243854"},{"brand":"joe-the-juice","file":"joe-inverted.png","bytes":92886,"sha256":"2a2ceed4edfa565f2f6e05d9223dcd3c7b00d71d09f8aedfee9d18d4ef3e9572","run":"46242671896"},{"brand":"joe-the-juice","file":"joe-pink.png","bytes":325816,"sha256":"40fcc7845dd46c526c40da8942482c5e786658b6c92239f72da7de20d3c93b5c","run":"46242671896"},{"brand":"sabrura","file":"sabrura.png","bytes":538853,"sha256":"692d32b52dbf02e2386b765f752e2cba1203c95049f07d96225fb373b6d7b82f","run":"46260243854"}]''')
+          for spec in specs:
+              matches=list(Path('review-input',spec['run']).rglob(spec['file']))
+              assert len(matches)==1, spec['file']
+              data=matches[0].read_bytes()
+              assert len(data)==spec['bytes'], spec['file']
+              assert hashlib.sha256(data).hexdigest()==spec['sha256'], spec['file']
+              name=spec['file']+'.txt' if spec['file'].endswith('.svg') else spec['file']
+              p=Path('review-bundle',spec['brand'],name)
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(data)
+              spec['archivePath']=str(p.relative_to('review-bundle'))
+              print('verified', spec['brand'], spec['file'], spec['sha256'])
+          Path('review-bundle/manifest.json').write_text(json.dumps({'status':'review only; no publication approval implied','files':specs},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seven-brand-verified-logo-review-bundle
+          path: review-bundle/
+          retention-days: 30
