@@ -1,0 +1,1359 @@
+{
+  "schemaVersion": 1,
+  "reviewOnly": true,
+  "scope": "Staging data only; never imported by the application. Source snapshots are not a fresh live-catalog verification. Exact normalized names and street addresses must be checked against current main before release. No rights grants inferred.",
+  "counts": {
+    "verifiedOriginalCandidateRecords": 43,
+    "identityHold": 2,
+    "newCollectionRecords": 18,
+    "bastardBurgersPending": 2,
+    "enabled": 0
+  },
+  "sourceFiles": [
+    "restaurant-logo-candidate-identity-map-20261130.json",
+    "restaurant-logo-next-priority-20261130.json",
+    "restaurant-logo-visual-findings-20261130.md"
+  ],
+  "assets": {
+    "bislett-kebab-house": {
+      "card": "bislett.png",
+      "marker": "bislett.png",
+      "backing": "dark",
+      "markerRetest": true
+    },
+    "digg": {
+      "card": "digg.png",
+      "marker": "digg.png",
+      "backing": "white"
+    },
+    "pizzabakeren": {
+      "card": "pizzabakeren.png",
+      "marker": "pizzabakeren-bubble.png",
+      "backing": "white"
+    },
+    "big-bite": {
+      "card": "big-bite.svg",
+      "marker": "big-bite.svg",
+      "backing": "white"
+    },
+    "jordbarpikene": {
+      "card": "jordbarpikene.svg",
+      "marker": null,
+      "backing": "white",
+      "markerRetest": true
+    },
+    "joe-the-juice": {
+      "card": "joe-pink.png",
+      "marker": "joe-pink.png",
+      "backing": "white"
+    },
+    "sabrura": {
+      "card": "sabrura.png",
+      "marker": null,
+      "backing": "white",
+      "markerRetest": true
+    }
+  },
+  "rows": [
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Bislett",
+      "address": "Hegdehaugsveien 2, 0167 Oslo",
+      "slug": "bislett-kebab-house-bislett-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house bislett",
+      "matchStreet": "hegdehaugsveien 2"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Carl Berner",
+      "address": "Trondheimsveien 139A, 0570 OSLO",
+      "slug": "bislett-kebab-house-carl-berner-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Trondheimsveien 139, 0570 Oslo",
+        "registryUnit": "998009073",
+        "sources": [
+          "https://www.bislettkebabhouse.no/our-stores",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/998009073"
+        ],
+        "note": "Official chain and register use street number without letter; retain original catalog address until separate address-data review."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house carl berner",
+      "matchStreet": "trondheimsveien 139a"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Grünerløkka",
+      "address": "Thorvald Meyers gate 83A, 0552 Oslo",
+      "slug": "bislett-kebab-house-grunerlokka-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Thorvald Meyers gate 83, 0552 Oslo",
+        "registryUnit": "993729108",
+        "sources": [
+          "https://www.bislettkebabhouse.no/our-stores",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/993729108"
+        ],
+        "note": "Official chain and register use street number without letter; retain original catalog address until separate address-data review."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house grünerløkka",
+      "matchStreet": "thorvald meyers gate 83a"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Kalbakken",
+      "address": "Trondheimsveien 391, 0953 Oslo",
+      "slug": "bislett-kebab-house-kalbakken-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house kalbakken",
+      "matchStreet": "trondheimsveien 391"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Linderud",
+      "address": "Trondheimsveien 320, 0593 Oslo",
+      "slug": "bislett-kebab-house-linderud-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house linderud",
+      "matchStreet": "trondheimsveien 320"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Majorstuen",
+      "address": "Bogstadveien 62B, 0366 Oslo",
+      "slug": "bislett-kebab-house-majorstuen-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Bogstadveien 62, 0366 Oslo",
+        "registryUnit": "936297234",
+        "sources": [
+          "https://www.bislettkebabhouse.no/our-stores",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/936297234"
+        ],
+        "note": "Official chain and register use street number without letter; retain original catalog address until separate address-data review."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house majorstuen",
+      "matchStreet": "bogstadveien 62b"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "slug": "bislett-kebab-house-manglerud-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house manglerud",
+      "matchStreet": "plogveien 6"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Pilestredet",
+      "address": "Pilestredet 55A, 0350 OSLO",
+      "slug": "bislett-kebab-house-pilestredet-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Pilestredet 55, 0355 Oslo",
+        "registryUnit": "918905650",
+        "sources": [
+          "https://www.bislettkebabhouse.no/our-stores",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/918905650"
+        ],
+        "note": "Official chain and register use street number without letter; retain original catalog address until separate address-data review."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house pilestredet",
+      "matchStreet": "pilestredet 55a"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Prinsdal",
+      "address": "Nedre Prinsdals vei 77, 1263 Oslo",
+      "slug": "bislett-kebab-house-prinsdal-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house prinsdal",
+      "matchStreet": "nedre prinsdals vei 77"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Sandaker",
+      "address": "Sandakerveien 72C, 0484 Oslo",
+      "slug": "bislett-kebab-house-sandaker-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house sandaker",
+      "matchStreet": "sandakerveien 72c"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "name": "Bislett Kebab House Tveita",
+      "address": "Tvetenveien 150, 0671 Oslo",
+      "slug": "bislett-kebab-house-tveita-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch and street number corroborated"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bislett kebab house tveita",
+      "matchStreet": "tvetenveien 150"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Bislett",
+      "address": "Pilestredet 65A, 0350 OSLO",
+      "slug": "digg-bislett-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialStreet": "Pilestredet 65",
+        "registryUnit": "933977900",
+        "sources": [
+          "https://digg.no/bislett",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/933977900"
+        ],
+        "note": "Official street number 65; registry explicitly confirms catalog 65A"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "digg bislett",
+      "matchStreet": "pilestredet 65a"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Grünerløkka",
+      "address": "Thorvald Meyers gate 40A, 0555 Oslo",
+      "slug": "digg-grunerlokka-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialStreet": "Thorvald Meyers gate 40A",
+        "registryUnit": "933279286",
+        "sources": [
+          "https://digg.no/grunerlokka",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874"
+        ],
+        "note": "Official address matches"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "digg grünerløkka",
+      "matchStreet": "thorvald meyers gate 40a"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Majorstuen",
+      "address": "Bogstadveien 62A, 0366 OSLO",
+      "slug": "digg-majorstuen-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialStreet": "Bogstadveien 62",
+        "registryUnit": null,
+        "sources": [
+          "https://digg.no/majorstuen",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874"
+        ],
+        "note": "Official number 62; suffix A not independently confirmed; preserve catalog address"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "digg majorstuen",
+      "matchStreet": "bogstadveien 62a"
+    },
+    {
+      "brand": "digg",
+      "name": "Digg Pizza Grønland",
+      "address": "Grønlandsleiret 1, 0190 Oslo",
+      "slug": "digg-pizza-gronland-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialStreet": "Grønlandsleiret 1",
+        "registryUnit": "938240132",
+        "sources": [
+          "https://digg.no/gronland",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://wolt.com/nb/nor/oslo/restaurant/digg-pizza-gronland",
+          "https://firmablikk.no/923884874"
+        ],
+        "note": "Official branch search result and matching registered-unit directory and Wolt; full official page fetch unavailable"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "digg pizza grønland",
+      "matchStreet": "grønlandsleiret 1"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Pizza Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "slug": "digg-pizza-manglerud-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialStreet": "Plogveien 6",
+        "registryUnit": "938499330",
+        "sources": [
+          "https://digg.no/manglerud",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://www.proff.no/selskap/digg-pizza-manglerud/oslo/serveringssteder/IFIRAPU0DRM"
+        ],
+        "note": "Official branch search result and matching company directory; full official page fetch unavailable"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "digg pizza manglerud",
+      "matchStreet": "plogveien 6"
+    },
+    {
+      "brand": "digg",
+      "name": "Digg Pizza Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "slug": "digg-pizza-torggata-oslo",
+      "identityHold": [
+        "Duplicate physical branch; secondary menu source has distinct menu items and prices; retain history until alias/reference audit and safe source reconciliation"
+      ],
+      "identityReview": {
+        "status": "secondary menu-source record for same physical location",
+        "officialStreet": "Torggata 18",
+        "registryUnit": "933279332",
+        "sources": [
+          "https://digg.no/torggata",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279332"
+        ],
+        "note": "Provisional canonical candidate uses registered branch name; preserve both source records until menu and slug references reviewed",
+        "menuSource": "https://semeny.no/public/sted/diggpizzatorggata",
+        "catalogPath": "apps/menu-worker/catalog/digg-pizza-torggata-oslo.json"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "digg pizza torggata",
+      "matchStreet": "torggata 18"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "slug": "digg-storo-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialStreet": "Vitaminveien 7-9",
+        "registryUnit": "933279308",
+        "sources": [
+          "https://digg.no/diggstoro",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/923884874",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279308"
+        ],
+        "note": "Official visitor address matches; registry lists Vitaminveien 5-7"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "digg storo",
+      "matchStreet": "vitaminveien 7 9"
+    },
+    {
+      "brand": "digg",
+      "name": "DIGG Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "slug": "digg-torggata-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "confirmed same physical branch; preferred primary record has first-party menu and official branch website",
+        "registryUnit": "933279332",
+        "sources": [
+          "https://digg.no/torggata",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279332"
+        ],
+        "menuSource": "https://digg.no/meny-2",
+        "catalogPath": "apps/menu-worker/catalog/digg-torggata-oslo.json"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "digg torggata",
+      "matchStreet": "torggata 18"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Ensjø",
+      "address": "Gladengveien 24, 0661 Oslo",
+      "slug": "pizzabakeren-ensjo-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://wolt.com/nb/nor/oslo/restaurant/pizzabakeren-ensjo",
+          "https://www.waze.com/live-map/directions/no/oslo/pizzabakeren-ensjo?to=place.ChIJpdzyElJuQUYRVKQHITp8zYw"
+        ],
+        "note": "Matching branded ordering listing and map directory; chain-specific page not confirmed",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "pizzabakeren ensjø",
+      "matchStreet": "gladengveien 24"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Lambertseter",
+      "address": "Raschs vei 40, 1153 Oslo",
+      "slug": "pizzabakeren-lambertseter-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://wolt.com/nb/nor/oslo/restaurant/pizzabakeren-lambertseter",
+          "https://www.proff.no/selskap/pizzabakeren-lambertseter/oslo/serveringssteder/IDGYRPC0DRM-1"
+        ],
+        "note": "Matching ordering and company listing",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "pizzabakeren lambertseter",
+      "matchStreet": "raschs vei 40"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Pilestredet",
+      "address": "Tullins gate 6, 0166 Oslo",
+      "slug": "pizzabakeren-pilestredet-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.semeny.no/public/sted/pizzabakerenpilestredet",
+          "https://www.foodora.no/restaurant/f4bu/pizzabakeren-pilestredet-f4bu?opening_type=pickup"
+        ],
+        "note": "Matching branded menu and ordering listings",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "pizzabakeren pilestredet",
+      "matchStreet": "tullins gate 6"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Tåsen",
+      "address": "Tåsenveien 26, 0853 Oslo",
+      "slug": "pizzabakeren-tasen-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.foodora.no/restaurant/obag/pizzabakeren-tasen-obag",
+          "https://www.proff.no/selskap/pizzabakeren-t%C3%A5sen/oslo/serveringssteder/IF2T7MJ10KE"
+        ],
+        "note": "Matching ordering and company listing",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "pizzabakeren tåsen",
+      "matchStreet": "tåsenveien 26"
+    },
+    {
+      "brand": "pizzabakeren",
+      "name": "Pizzabakeren Ulsrud",
+      "address": "Østmarkveien 27, 0687 Oslo",
+      "slug": "pizzabakeren-ulsrud-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://wolt.com/nb/nor/oslo/restaurant/pizzabakeren-ulsrud",
+          "https://semeny.no/public/sted/pizzabakerenulsrud"
+        ],
+        "note": "Matching branded ordering and menu listings",
+        "sourceTier": "ordering and secondary corroboration"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "pizzabakeren ulsrud",
+      "matchStreet": "østmarkveien 27"
+    },
+    {
+      "brand": "big-bite",
+      "name": "Big Bite Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "slug": "big-bite-byporten-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialAddress": "Jernbanetorget 6, 0154 Oslo",
+        "sources": [
+          "https://byporten.no/butikker/big-bite/"
+        ],
+        "note": "Official shopping-centre branch listing; address preserved."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "big bite byporten",
+      "matchStreet": "jernbanetorget 6"
+    },
+    {
+      "brand": "big-bite",
+      "name": "Big Bite Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "slug": "big-bite-manglerud-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialAddress": "Plogveien 6, 0679 Oslo",
+        "sources": [
+          "https://www.manglerudsenter.no/butikker-og-tjenester/big-bite",
+          "https://www.1850.no/bedrifter/kjeder/big-bite/oslo"
+        ],
+        "note": "Official shopping-centre branch listing; address preserved."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "big bite manglerud",
+      "matchStreet": "plogveien 6"
+    },
+    {
+      "brand": "big-bite",
+      "name": "Big Bite Oslo City",
+      "address": "Stenersgata 1E, 0050 Oslo",
+      "slug": "big-bite-oslo-city-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch identity corroborated by official chain and registered operating unit; exact entrance suffix not independently established",
+        "officialAddress": "Stenersgata 1, 0050 Oslo",
+        "registryUnit": "924897503",
+        "sources": [
+          "https://www.bigbite.no/finn-oss/sor--og-ost-norge/big-bite-oslo-city/",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/924897503",
+          "https://virksomhet.brreg.no/en/oppslag/enheter/995499436"
+        ],
+        "note": "Registered business address 1E and registered branch location 1 are distinct address fields."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "big bite oslo city",
+      "matchStreet": "stenersgata 1e"
+    },
+    {
+      "brand": "big-bite",
+      "name": "Big Bite Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "slug": "big-bite-storo-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "officialAddress": "Vitaminveien 7-9, 0485 Oslo",
+        "sources": [
+          "https://www.thonsenter.info/storo/big-bite/",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/929887409"
+        ],
+        "note": "Official shopping-centre branch listing; address preserved."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "big bite storo",
+      "matchStreet": "vitaminveien 7 9"
+    },
+    {
+      "brand": "jordbarpikene",
+      "name": "Jordbærpikene Lambertseter",
+      "address": "Cecilie Thoresens vei 17-21, 1153 Oslo",
+      "slug": "jordbaerpikene-lambertseter-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.lambertsetersenter.no/butikker-og-tjenester/jordbaerpikene",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/995265990",
+          "https://www.foodora.no/restaurant/rv80/jordbaerpikene-lambertseter"
+        ],
+        "note": "Shopping centre identity confirmed; registry street number 17 within catalog range 17-21",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "jordbærpikene lambertseter",
+      "matchStreet": "cecilie thoresens vei 17 21"
+    },
+    {
+      "brand": "jordbarpikene",
+      "name": "Jordbærpikene Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "slug": "jordbaerpikene-storo-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://thonsenter.no/storo/jordbarpikene/",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/995340038"
+        ],
+        "note": "Centre and registry confirm branch",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "jordbærpikene storo",
+      "matchStreet": "vitaminveien 7 9"
+    },
+    {
+      "brand": "jordbarpikene",
+      "name": "Jordbærpikene Tveita",
+      "address": "Tvetenveien 150, 0671 Oslo",
+      "slug": "jordbaerpikene-tveita-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.tveitasenter.no/butikker-og-tjenester/jordbaerpikene",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/896923862"
+        ],
+        "note": "Centre and registry confirm branch",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "jordbærpikene tveita",
+      "matchStreet": "tvetenveien 150"
+    },
+    {
+      "brand": "jordbarpikene",
+      "name": "Jordbærpikene Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "slug": "jordbarpikene-byporten-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://byporten.no/butikker/jordbaerpikene/",
+          "https://byporten.no/butikker/kategori/spisesteder/"
+        ],
+        "note": "Official shopping centre listing and address",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "jordbærpikene byporten",
+      "matchStreet": "jernbanetorget 6"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Aker Brygge",
+      "address": "Stranden 1, 0250 Oslo",
+      "slug": "joe-the-juice-aker-brygge-oslo",
+      "identityHold": [
+        "Resolve Stranden 1 versus Bryggetorget before activating exact location"
+      ],
+      "identityReview": {
+        "status": "branch exists; exact location still unresolved",
+        "registeredAddress": "Bryggetorget, Oslo",
+        "sources": [
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/915839118",
+          "https://www.akerbrygge.no/restaurant/joe-and-the-juice",
+          "https://content.joejuice.com/locations/aker-brygge",
+          "https://www.semeny.no/public/sted/joethejuiceakerbrygge",
+          "https://semeny.no/public/sted/joethejuiceakerbrygge",
+          "https://www.waze.com/live-map/directions/no/oslo/joe-and-the-juice-aker-brygge-ii?to=place.ChIJOQnYHYFuQUYRJt2oKb-9AQI"
+        ],
+        "note": "Separate Aker Brygge II listing at Bryggegata 5 increases risk of conflation. No coordinate or address changes without corroborated physical entrance."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice aker brygge",
+      "matchStreet": "stranden 1"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Akersgata",
+      "address": "Akersgata 51, 0190 Oslo",
+      "slug": "joe-the-juice-akersgata-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Akersgata 51, 0180 Oslo",
+        "registryUnit": "938082456",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice",
+          "https://www.joejuice.com/store/1155",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/938082456",
+          "https://wolt.com/nb/nor/oslo/restaurant/joe-the-juice-akersgata"
+        ],
+        "note": "Postcode differs from Wolt (0190); branch street and number match."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice akersgata",
+      "matchStreet": "akersgata 51"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice CC Vest",
+      "address": "Lilleakerveien 16, 0283 Oslo",
+      "slug": "joe-the-juice-cc-vest-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Lilleakerveien 16, 0283 Oslo",
+        "registryUnit": "922533695",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice cc vest",
+      "matchStreet": "lilleakerveien 16"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Colosseum",
+      "address": "Essendrops gate 9, 0368 Oslo",
+      "slug": "joe-the-juice-colosseum-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Essendrops gate 9, 0368 Oslo",
+        "registryUnit": "831100842",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice",
+          "https://content.joejuice.com/locations/colosseum"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice colosseum",
+      "matchStreet": "essendrops gate 9"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Frogner",
+      "address": "Skovveien 5, 0257 Oslo",
+      "slug": "joe-the-juice-frogner-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Skovveien 5, 0257 Oslo",
+        "registryUnit": "915839266",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Registry uses Skovveien branch name; Wolt uses Frogner."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice frogner",
+      "matchStreet": "skovveien 5"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Nordstrand",
+      "address": "Nordstrandveien 40A, 1162 OSLO",
+      "slug": "joe-the-juice-nordstrand-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Nordstrandveien 40, 1163 Oslo",
+        "registryUnit": "918378812",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice",
+          "https://content.joejuice.com/locations/nordstrand",
+          "https://wolt.com/nb/nor/oslo/restaurant/joe-the-juice-nordstrand"
+        ],
+        "note": "Wolt lists 40, 1162; catalog 40A, 1162. Exact entrance unconfirmed."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice nordstrand",
+      "matchStreet": "nordstrandveien 40a"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Oscars Gate",
+      "address": "Oscars gate 19, 0352 Oslo",
+      "slug": "joe-the-juice-oscars-gate-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Oscars gate 19, 0352 Oslo",
+        "registryUnit": "917586144",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice oscars gate",
+      "matchStreet": "oscars gate 19"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Skøyen",
+      "address": "Messepromenaden 2, 0279 Oslo",
+      "slug": "joe-the-juice-skoyen-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Messepromenaden 2, 0279 Oslo",
+        "registryUnit": "915839029",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice skøyen",
+      "matchStreet": "messepromenaden 2"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Storo Storsenter",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "slug": "joe-the-juice-storo-storsenter-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Vitaminveien 7, 0485 Oslo",
+        "registryUnit": "928553647",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Registry number 7 within catalog range 7-9."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice storo storsenter",
+      "matchStreet": "vitaminveien 7 9"
+    },
+    {
+      "brand": "joe-the-juice",
+      "name": "Joe & The Juice Torggata",
+      "address": "Torggata 9A, 0181 Oslo",
+      "slug": "joe-the-juice-torggata-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated by registered-unit directory and branded ordering list",
+        "registeredAddress": "Torggata 9A, 0181 Oslo",
+        "registryUnit": "918378871",
+        "sources": [
+          "https://firmablikk.no/911738066",
+          "https://www.1850.no/bedrifter/kjeder/joe-the-juice/oslo",
+          "https://wolt.com/nb/nor/oslo/brand/joe-the-juice"
+        ],
+        "note": "Exact catalog street and number corroborated; no address modification."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "joe the juice torggata",
+      "matchStreet": "torggata 9a"
+    },
+    {
+      "brand": "sabrura",
+      "name": "Sabrura Markveien",
+      "address": "Markveien 67A, 0550 Oslo",
+      "slug": "sabrura-markveien-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.sabrurasushi.no/restauranter/ost-norge/sabrura-markveien/"
+        ],
+        "note": "Exact official branch address",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabrura markveien",
+      "matchStreet": "markveien 67a"
+    },
+    {
+      "brand": "sabrura",
+      "name": "Sabrura Stortorvet",
+      "address": "Grensen 4, 0159 Oslo",
+      "slug": "sabrura-stortorvet-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "same premises corroborated by property owner, chain, registered operating unit and food safety authority",
+        "officialVisitorAddress": "Stortorvet 7, 0155 Oslo",
+        "registeredAddress": "Grensen 4, 0159 Oslo",
+        "registryUnit": "929093852",
+        "sources": [
+          "https://www.sabrurasushi.no/restauranter/ost-norge/sabrura-stortorvet/",
+          "https://www.klpeiendom.no/oslo/portefolje/n%C3%A6ringsbygg/stortorvet-7",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/929093852",
+          "https://smilefjes.mattilsynet.no/spisested/oslo/sabrura_stortorvet.Z2304261433157270128IXZWX/"
+        ],
+        "note": "KLP explicitly confirms Grensen 4 and Stortorvet 7 are part of the interconnected property occupied by Sabrura. Retain original catalog address and coordinates; official visitor address is an alternate label, not a verified pin correction."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabrura stortorvet",
+      "matchStreet": "grensen 4"
+    },
+    {
+      "brand": "sabrura",
+      "name": "Sabrura Valkyrien",
+      "address": "Valkyriegata 1, 0366 Oslo",
+      "slug": "sabrura-valkyrien-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "branch corroborated",
+        "sources": [
+          "https://www.sabrurasushi.no/restauranter/ost-norge/sabrura-valkyrien/"
+        ],
+        "note": "Official street range Valkyriegaten 1-3 includes catalog no. 1; preserve existing address",
+        "sourceTier": "primary branch, centre or registry"
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabrura valkyrien",
+      "matchStreet": "valkyriegata 1"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Aker Brygge",
+      "address": "Bryggetorget 14, 0250 Oslo",
+      "slug": "los-tacos-aker-brygge-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Bryggetorget 14",
+        "source": "https://www.lostacos.no/restaurant/aker-brygge",
+        "note": "Official street address matches catalog."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos aker brygge",
+      "matchStreet": "bryggetorget 14"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Alexander Kiellands Plass",
+      "address": "Darres gate 1A, 0175 Oslo",
+      "slug": "los-tacos-alexander-kiellands-plass-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Darres gate 1",
+        "source": "https://www.lostacos.no/restaurant/alexander-kiellands-plass",
+        "note": "Catalog suffix differs; retain original address until entrance independently verified."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos alexander kiellands plass",
+      "matchStreet": "darres gate 1a"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Bjørvika",
+      "address": "Operagata 35, 0194 Oslo",
+      "slug": "los-tacos-bjorvika-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Operagata 35",
+        "source": "https://www.lostacos.no/restaurant/los-tacos-bjorvika",
+        "note": "Official street address matches catalog."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos bjørvika",
+      "matchStreet": "operagata 35"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Jernbanetorget",
+      "address": "Europarådets plass 1, 0154 Oslo",
+      "slug": "los-tacos-jernbanetorget-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Europarådets plass 1",
+        "source": "https://www.lostacos.no/restaurant/jernbanetorget",
+        "note": "Official street address matches catalog."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos jernbanetorget",
+      "matchStreet": "europarådets plass 1"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Løkka",
+      "address": "Seilduksgata 17, 0553 Oslo",
+      "slug": "los-tacos-lokka-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Seilduksgata 17",
+        "source": "https://www.lostacos.no/restaurant/grunerlokka",
+        "note": "Official street address matches catalog."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos løkka",
+      "matchStreet": "seilduksgata 17"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Majorstua",
+      "address": "Bogstadveien 64A, 0366 OSLO",
+      "slug": "los-tacos-majorstua-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Bogstadveien 64",
+        "source": "https://www.lostacos.no/restaurant/majorstuen",
+        "note": "Catalog suffix differs; retain original address until entrance independently verified."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos majorstua",
+      "matchStreet": "bogstadveien 64a"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Smestad",
+      "address": "Hoffsveien 92, 0377 Oslo",
+      "slug": "los-tacos-smestad-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Hoffsveien 92",
+        "source": "https://www.lostacos.no/restaurant/smestad",
+        "note": "Official street address matches catalog."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos smestad",
+      "matchStreet": "hoffsveien 92"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Steen & Strøm",
+      "address": "Nedre Slottsgate 8, 0157 Oslo",
+      "slug": "los-tacos-steen-strom-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Nedre Slottsgate 8",
+        "source": "https://www.lostacos.no/restaurant/steen-og-strom",
+        "note": "Official street address matches catalog."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos steen strøm",
+      "matchStreet": "nedre slottsgate 8"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Storo",
+      "address": "Vitaminveien 11, 0484 Oslo",
+      "slug": "los-tacos-storo-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Vitaminveien 6 / Vitaminveien 11",
+        "source": "https://www.lostacos.no/restaurant/storo",
+        "note": "Official page lists both street numbers; retain catalog 11."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos storo",
+      "matchStreet": "vitaminveien 11"
+    },
+    {
+      "brand": "los-tacos",
+      "name": "Los Tacos Torshov",
+      "address": "Vogts gate 60A, 0477 OSLO",
+      "slug": "los-tacos-torshov-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "official branch corroborated",
+        "officialAddress": "Vogts gate 60",
+        "source": "https://www.lostacos.no/restaurant/torshov",
+        "note": "Catalog suffix differs; retain original address until entrance independently verified."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "los tacos torshov",
+      "matchStreet": "vogts gate 60a"
+    },
+    {
+      "brand": "sabi-sushi",
+      "name": "Sabi Sushi Frogner",
+      "address": "Bygdøy allé 63B, 0265 Oslo",
+      "slug": "sabi-sushi-frogner-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "exact street and number corroborated on official ordering list",
+        "source": "https://nettbutikk.sabi.no/places",
+        "note": "Case and spelling variants do not change identity."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabi sushi frogner",
+      "matchStreet": "bygdøy allé 63b"
+    },
+    {
+      "brand": "sabi-sushi",
+      "name": "Sabi Sushi Grünerløkka",
+      "address": "Korsgata 25A, 0551 Oslo",
+      "slug": "sabi-sushi-grunerlokka-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "exact street and number corroborated on official ordering list",
+        "source": "https://nettbutikk.sabi.no/places",
+        "note": "Case and spelling variants do not change identity."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabi sushi grünerløkka",
+      "matchStreet": "korsgata 25a"
+    },
+    {
+      "brand": "sabi-sushi",
+      "name": "Sabi Sushi Holtet",
+      "address": "Kongsveien 91, 1177 Oslo",
+      "slug": "sabi-sushi-holtet-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "exact street and number corroborated on official ordering list",
+        "source": "https://nettbutikk.sabi.no/places",
+        "note": "Case and spelling variants do not change identity."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabi sushi holtet",
+      "matchStreet": "kongsveien 91"
+    },
+    {
+      "brand": "sabi-sushi",
+      "name": "Sabi Sushi Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "slug": "sabi-sushi-manglerud-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "exact street and number corroborated on official ordering list",
+        "source": "https://nettbutikk.sabi.no/places",
+        "note": "Official list uses 679 instead of 0679; same postcode after zero-padding."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabi sushi manglerud",
+      "matchStreet": "plogveien 6"
+    },
+    {
+      "brand": "sabi-sushi",
+      "name": "Sabi Sushi Skøyen",
+      "address": "Harbitzalléen 19, 0275 Oslo",
+      "slug": "sabi-sushi-skoyen-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "exact street and number corroborated on official ordering list",
+        "source": "https://nettbutikk.sabi.no/places",
+        "note": "Case and spelling variants do not change identity."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabi sushi skøyen",
+      "matchStreet": "harbitzalléen 19"
+    },
+    {
+      "brand": "sabi-sushi",
+      "name": "Sabi Sushi Storo",
+      "address": "Nycoveien 2, 0483 Oslo",
+      "slug": "sabi-sushi-storo-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "exact street and number corroborated on official ordering list",
+        "source": "https://nettbutikk.sabi.no/places",
+        "note": "Case and spelling variants do not change identity."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabi sushi storo",
+      "matchStreet": "nycoveien 2"
+    },
+    {
+      "brand": "sabi-sushi",
+      "name": "Sabi Sushi Vika",
+      "address": "Ruseløkkveien 3, 0251 Oslo",
+      "slug": "sabi-sushi-vika-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "exact street and number corroborated on official ordering list",
+        "source": "https://nettbutikk.sabi.no/places",
+        "note": "Confirmed standard Sabi branch in ordering list; logo variant still to review separately from Omakase."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabi sushi vika",
+      "matchStreet": "ruseløkkveien 3"
+    },
+    {
+      "brand": "sabi-sushi",
+      "name": "Sabi Sushi Vinderen",
+      "address": "Holmenveien 1, 0374 Oslo",
+      "slug": "sabi-sushi-vinderen-oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "exact street and number corroborated on official ordering list",
+        "source": "https://nettbutikk.sabi.no/places",
+        "note": "Case and spelling variants do not change identity."
+      },
+      "assetReview": "collection queued",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "sabi sushi vinderen",
+      "matchStreet": "holmenveien 1"
+    }
+  ],
+  "bastardBurgersPending": {
+    "run": "https://github.com/Paradispartiet/fysen/actions/runs/46420055902",
+    "identities": [
+      {
+        "name": "Bastard Burgers Solli",
+        "catalogStreet": "Frognerveien 1",
+        "officialStreet": "Frognerveien 1A"
+      },
+      {
+        "name": "Bastard Burgers Torggata",
+        "catalogStreet": "Torggata 18",
+        "officialStreet": "Torggata 18"
+      }
+    ],
+    "enabled": false,
+    "gate": "download and checksum, review original, confirm reuse scope, retrieve exact catalog slug and address"
+  },
+  "collectionRun": "https://github.com/Paradispartiet/fysen/actions/runs/46425188464",
+  "releaseRules": [
+    "Recheck against fresh main, do not overwrite existing logos or use branch-wide name matching.",
+    "Keep held identity rows disabled.",
+    "Document permitted use and required attribution before enabling each brand.",
+    "Select card and marker variant independently; do not crop or recolor; verify actual current UI supports separate variants and backing.",
+    "Use fresh scoped branch, test positive exact match and negative wrong address/name, and verify production separately."
+  ]
+}
