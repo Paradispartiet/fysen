@@ -1,3 +1,5 @@
+import { nordicArticleWave18 } from "../content/food-knowledge/translations/nordic-wave-18.ts";
+import { nordicArticleWave19 } from "../content/food-knowledge/translations/nordic-wave-19.ts";
 import { nordicArticleWave16 } from "../content/food-knowledge/translations/nordic-wave-16.ts";
 import { nordicArticleWave17 } from "../content/food-knowledge/translations/nordic-wave-17.ts";
 import { nordicArticleWave14 } from "../content/food-knowledge/translations/nordic-wave-14.ts";
@@ -291,7 +293,7 @@ const indexes = { nn: 0, sv: 1, da: 2, fi: 3, is: 4, en: 5 } as const;
 export const translatedSummaryIds = Object.keys(summaries);
 const internationalSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, string>>>> = draftInternationalSummaries;
 export const internationalSummaryIds = Object.keys(internationalSummaries);
-const nordicSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, { readonly summary: string }>>>> = { ...nordicArticleWave1, ...nordicArticleWave2, ...nordicArticleWave3, ...nordicArticleWave4, ...nordicArticleWave5, ...nordicArticleWave6, ...nordicArticleWave7, ...nordicArticleWave8, ...nordicArticleWave9, ...nordicArticleWave10, ...nordicArticleWave11, ...nordicArticleWave12, ...nordicArticleWave13, ...nordicArticleWave14, ...nordicArticleWave15, ...nordicArticleWave16, ...nordicArticleWave17 };
+const nordicSummaries: Readonly<Record<string, Partial<Record<SummaryLocale, { readonly summary: string }>>>> = { ...nordicArticleWave1, ...nordicArticleWave2, ...nordicArticleWave3, ...nordicArticleWave4, ...nordicArticleWave5, ...nordicArticleWave6, ...nordicArticleWave7, ...nordicArticleWave8, ...nordicArticleWave9, ...nordicArticleWave10, ...nordicArticleWave11, ...nordicArticleWave12, ...nordicArticleWave13, ...nordicArticleWave14, ...nordicArticleWave15, ...nordicArticleWave16, ...nordicArticleWave17, ...nordicArticleWave18, ...nordicArticleWave19 };
 export const nordicSummaryIds = Object.keys(nordicSummaries);
 export function localizedSummary<L extends SummaryLocale>(id: string, original: string, locale: L): { text: string; lang: L | "nb" } {
   if (locale === "nb") return { text: original, lang: "nb" };
