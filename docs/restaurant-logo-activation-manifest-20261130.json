@@ -3,10 +3,9 @@
   "reviewOnly": true,
   "scope": "Staging data only; never imported by the application. Source snapshots are not a fresh live-catalog verification. Exact normalized names and street addresses must be checked against current main before release. No rights grants inferred.",
   "counts": {
-    "verifiedOriginalCandidateRecords": 43,
+    "verifiedOriginalCandidateRecords": 53,
     "identityHold": 2,
-    "newCollectionRecords": 18,
-    "bastardBurgersPending": 2,
+    "missingOriginalRecords": 10,
     "enabled": 0
   },
   "sourceFiles": [
@@ -52,6 +51,25 @@
       "marker": null,
       "backing": "white",
       "markerRetest": true
+    },
+    "sabi-sushi": {
+      "card": "sabi-sushi-1.svg",
+      "marker": "sabi-sushi-1.svg",
+      "backing": "dark",
+      "markerRetest": true,
+      "cardBackingRequired": true,
+      "sha256": "eb8a5940227b9f7f728a76e27f7974c858815ba6753f1c37a223467ad7a09e9a",
+      "source": "https://sabi.no/wp-content/uploads/2017/07/LOGO.svg",
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46425188464/artifacts/15387238666"
+    },
+    "bastard-burgers": {
+      "card": "bastard-burgers.png",
+      "marker": "bastard-burgers.png",
+      "backing": "white",
+      "markerRetest": true,
+      "sha256": "42e244f4bbee4a96bb628c974d521d1f9a4dd55e255c7393c568c31ea90b2a46",
+      "source": "https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png",
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46420055902/artifacts/15385252686"
     }
   },
   "rows": [
@@ -1026,7 +1044,7 @@
         "source": "https://www.lostacos.no/restaurant/aker-brygge",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos aker brygge",
@@ -1044,7 +1062,7 @@
         "source": "https://www.lostacos.no/restaurant/alexander-kiellands-plass",
         "note": "Catalog suffix differs; retain original address until entrance independently verified."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos alexander kiellands plass",
@@ -1062,7 +1080,7 @@
         "source": "https://www.lostacos.no/restaurant/los-tacos-bjorvika",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos bjørvika",
@@ -1080,7 +1098,7 @@
         "source": "https://www.lostacos.no/restaurant/jernbanetorget",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos jernbanetorget",
@@ -1098,7 +1116,7 @@
         "source": "https://www.lostacos.no/restaurant/grunerlokka",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos løkka",
@@ -1116,7 +1134,7 @@
         "source": "https://www.lostacos.no/restaurant/majorstuen",
         "note": "Catalog suffix differs; retain original address until entrance independently verified."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos majorstua",
@@ -1134,7 +1152,7 @@
         "source": "https://www.lostacos.no/restaurant/smestad",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos smestad",
@@ -1152,7 +1170,7 @@
         "source": "https://www.lostacos.no/restaurant/steen-og-strom",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos steen strøm",
@@ -1170,7 +1188,7 @@
         "source": "https://www.lostacos.no/restaurant/storo",
         "note": "Official page lists both street numbers; retain catalog 11."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos storo",
@@ -1188,7 +1206,7 @@
         "source": "https://www.lostacos.no/restaurant/torshov",
         "note": "Catalog suffix differs; retain original address until entrance independently verified."
       },
-      "assetReview": "collection queued",
+      "assetReview": "collection completed; no candidate returned",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos torshov",
@@ -1205,7 +1223,7 @@
         "source": "https://nettbutikk.sabi.no/places",
         "note": "Case and spelling variants do not change identity."
       },
-      "assetReview": "collection queued",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "sabi sushi frogner",
@@ -1222,7 +1240,7 @@
         "source": "https://nettbutikk.sabi.no/places",
         "note": "Case and spelling variants do not change identity."
       },
-      "assetReview": "collection queued",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "sabi sushi grünerløkka",
@@ -1239,7 +1257,7 @@
         "source": "https://nettbutikk.sabi.no/places",
         "note": "Case and spelling variants do not change identity."
       },
-      "assetReview": "collection queued",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "sabi sushi holtet",
@@ -1256,7 +1274,7 @@
         "source": "https://nettbutikk.sabi.no/places",
         "note": "Official list uses 679 instead of 0679; same postcode after zero-padding."
       },
-      "assetReview": "collection queued",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "sabi sushi manglerud",
@@ -1273,7 +1291,7 @@
         "source": "https://nettbutikk.sabi.no/places",
         "note": "Case and spelling variants do not change identity."
       },
-      "assetReview": "collection queued",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "sabi sushi skøyen",
@@ -1290,7 +1308,7 @@
         "source": "https://nettbutikk.sabi.no/places",
         "note": "Case and spelling variants do not change identity."
       },
-      "assetReview": "collection queued",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "sabi sushi storo",
@@ -1307,7 +1325,7 @@
         "source": "https://nettbutikk.sabi.no/places",
         "note": "Confirmed standard Sabi branch in ordering list; logo variant still to review separately from Omakase."
       },
-      "assetReview": "collection queued",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "sabi sushi vika",
@@ -1324,36 +1342,58 @@
         "source": "https://nettbutikk.sabi.no/places",
         "note": "Case and spelling variants do not change identity."
       },
-      "assetReview": "collection queued",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "sabi sushi vinderen",
       "matchStreet": "holmenveien 1"
+    },
+    {
+      "brand": "bastard-burgers",
+      "slug": "bastard-burgers-solli-oslo",
+      "name": "Bastard Burgers Solli",
+      "address": "Frognerveien 1, 0257 Oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "Catalog identity checked on main; official branch street corroborated in review",
+        "officialStreet": "Frognerveien 1A",
+        "source": "https://bastardburgers.com/no/restauranter/",
+        "catalogSource": "https://github.com/Paradispartiet/fysen/blob/5cc18224ea39f1174e8066f3c49cdf10a86b6025/apps/menu-worker/catalog/bastard-burgers-solli-oslo.json",
+        "note": "Retain catalog address; do not change street-number suffix without separate address audit."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bastard burgers solli",
+      "matchStreet": "frognerveien 1"
+    },
+    {
+      "brand": "bastard-burgers",
+      "slug": "bastard-burgers-torggata-oslo",
+      "name": "Bastard Burgers Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "identityHold": [],
+      "identityReview": {
+        "status": "Catalog identity checked on main; official branch street corroborated in review",
+        "officialStreet": "Torggata 18",
+        "source": "https://bastardburgers.com/no/restauranter/",
+        "catalogSource": "https://github.com/Paradispartiet/fysen/blob/5cc18224ea39f1174e8066f3c49cdf10a86b6025/apps/menu-worker/catalog/bastard-burgers-torggata-oslo.json",
+        "note": "Retain catalog address; do not change street-number suffix without separate address audit."
+      },
+      "assetReview": "original verified, visual recommendation documented",
+      "rightsReview": "pending",
+      "enabled": false,
+      "matchName": "bastard burgers torggata",
+      "matchStreet": "torggata 18"
     }
   ],
-  "bastardBurgersPending": {
-    "run": "https://github.com/Paradispartiet/fysen/actions/runs/46420055902",
-    "identities": [
-      {
-        "name": "Bastard Burgers Solli",
-        "catalogStreet": "Frognerveien 1",
-        "officialStreet": "Frognerveien 1A"
-      },
-      {
-        "name": "Bastard Burgers Torggata",
-        "catalogStreet": "Torggata 18",
-        "officialStreet": "Torggata 18"
-      }
-    ],
-    "enabled": false,
-    "gate": "download and checksum, review original, confirm reuse scope, retrieve exact catalog slug and address"
-  },
   "collectionRun": "https://github.com/Paradispartiet/fysen/actions/runs/46425188464",
   "releaseRules": [
     "Recheck against fresh main, do not overwrite existing logos or use branch-wide name matching.",
     "Keep held identity rows disabled.",
     "Document permitted use and required attribution before enabling each brand.",
     "Select card and marker variant independently; do not crop or recolor; verify actual current UI supports separate variants and backing.",
-    "Use fresh scoped branch, test positive exact match and negative wrong address/name, and verify production separately."
+    "Use fresh scoped branch, test positive exact match and negative wrong address/name, and verify production separately.",
+    "Sabi Sushi needs dark backing on cards as well as map; do not enable white artwork on light cards."
   ]
 }
