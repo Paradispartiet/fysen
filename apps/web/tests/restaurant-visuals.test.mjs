@@ -201,9 +201,9 @@ test('official chain logo is shared while branch photos remain distinct', () => 
 
 test('Lorry retains its photo and logo while inaccurate illustration is withheld', () => {
  const p = restaurantVisuals({name:'Lorry Restaurant',address:'Parkveien 12'});
- assert.equal(p.interior,null);
- assert.equal(p.interiorIllustrationSource,'https://lorry.no/');
- assert.equal('interiorPhoto' in p,false);
+ assert.equal(p.interior,'/restaurants/lorry/interior-photo.jpg');
+ assert.equal(p.interiorPhoto.sourceUrl,'https://lorry.no/');
+ assert.equal(p.interiorPhoto.photoDate,null);
  assert.equal(p.photoDate,'2020-04-22');
  assert.equal(p.logo,'/restaurants/lorry/logo.png');
 });
@@ -518,7 +518,7 @@ test('Lorry filtered exterior preserves original, year and source rights', () =>
  assert.equal(p.exteriorOriginal,'/restaurants/lorry/exterior.jpg');
  assert.equal(p.photoTreatment,'filter');
  assert.equal(p.photoDate,'2020-04-22');
- assert.equal(p.interior,null);
+ assert.equal(p.interior,'/restaurants/lorry/interior-photo.jpg');
  assert.equal(p.photoCredit,'Helge Høifødt');
 });
 

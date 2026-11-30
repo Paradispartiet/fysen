@@ -1,0 +1,21 @@
+{
+  "restaurant": "Lorry Restaurant",
+  "address": "Parkveien 12, Oslo",
+  "file": "interior-photo.jpg",
+  "sourcePage": "https://lorry.no/",
+  "sourceUrl": "https://lorrys-hjemmeside.s3.eu-north-1.amazonaws.com/images/images/516A1291-1-min.jpg",
+  "sourceAlt": "Lorry 1. etasje",
+  "retrieved": "2026-11-30",
+  "dimensions": [
+    5760,
+    3840
+  ],
+  "gitBlob": "126793699b35be7baa027eb42fcefad77b965eb5",
+  "photoDate": null,
+  "photographer": null,
+  "sourceCredit": "Lorry",
+  "license": null,
+  "treatment": "Unchanged official-site JPEG; complete framing retained.",
+  "review": "Visually inspected overview of ground-floor dining room, booths, lamps, artwork and tiled floor. Source compression is preserved; no invented details or claimed open license. Prior inaccurate illustration remains withheld and preserved separately.",
+  "existingExterior": "Filtered facade retains its separate Helge Høifødt credit, 2020 date, CC BY-SA 4.0 and original photo link."
+}
