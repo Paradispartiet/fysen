@@ -323,8 +323,15 @@ const lorry = {
  exterior: "/restaurants/lorry/exterior-filter-v1.webp",
  exteriorOriginal: "/restaurants/lorry/exterior.jpg",
  photoTreatment: "filter",
- interior: null,
- interiorIllustrationSource: "https://lorry.no/",
+ interior: "/restaurants/lorry/interior-photo.jpg",
+ interiorPhoto: {
+  sourceUrl: "https://lorry.no/",
+  sourceName: "Lorry",
+  photoCredit: "Lorry",
+  photoDate: null,
+  licenseUrl: null,
+  licenseLabel: null,
+ },
  sourceUrl: "https://commons.wikimedia.org/wiki/File:Parkveien_12_med_restaurant_Lorry.jpg",
  photoCredit: "Helge Høifødt",
  photoDate: "2020-04-22",
@@ -376,9 +383,16 @@ const louise = {
 const kaffistova = {
  logo: "/restaurants/kaffistova/logo.png",
  exterior: null,
- interior: null,
+ interior: "/restaurants/kaffistova/interior-photo.jpg",
  sourceUrl: "https://www.kaffistova.no/",
- interiorIllustrationSource: "https://www.kaffistova.no/",
+ interiorPhoto: {
+  sourceUrl: "https://www.bondeheimen.no/kaffistova/heim",
+  sourceName: "Kaffistova / Hotell Bondeheimen",
+  photoCredit: "Kaffistova / Hotell Bondeheimen",
+  photoDate: null,
+  licenseUrl: null,
+  licenseLabel: null,
+ },
 } as const;
 
 const dominos = {
@@ -531,10 +545,19 @@ const theatercafeen = {
 } as const;
 
 const frognerseteren = {
-  logo: null,
+  logo: "/restaurants/frognerseteren/logo.png",
+  logoSourceUrl: "https://www.frognerseteren.no/restaurant-finstua",
   exterior: "/restaurants/frognerseteren/exterior.jpg",
   exteriorOriginal: "/restaurants/frognerseteren/exterior-original.jpg",
-  interior: null,
+  interior: "/restaurants/frognerseteren/interior.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://www.frognerseteren.no/restaurant-finstua",
+    sourceName: "Frognerseteren",
+    photoCredit: "Frognerseteren",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Frogners%C3%A6teren_restaurant.jpg",
   photoCredit: "Bjørn Erik Pedersen",
   photoDate: "2009-03-18",

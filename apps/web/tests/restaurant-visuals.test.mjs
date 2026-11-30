@@ -201,9 +201,9 @@ test('official chain logo is shared while branch photos remain distinct', () => 
 
 test('Lorry retains its photo and logo while inaccurate illustration is withheld', () => {
  const p = restaurantVisuals({name:'Lorry Restaurant',address:'Parkveien 12'});
- assert.equal(p.interior,null);
- assert.equal(p.interiorIllustrationSource,'https://lorry.no/');
- assert.equal('interiorPhoto' in p,false);
+ assert.equal(p.interior,'/restaurants/lorry/interior-photo.jpg');
+ assert.equal(p.interiorPhoto.sourceUrl,'https://lorry.no/');
+ assert.equal(p.interiorPhoto.photoDate,null);
  assert.equal(p.photoDate,'2020-04-22');
  assert.equal(p.logo,'/restaurants/lorry/logo.png');
 });
@@ -214,7 +214,9 @@ test('Kaffistova uses its official identity and verified building or entrance ad
  assert.ok(p);
  assert.equal(p.exterior,null);
  assert.equal(p.logo,'/restaurants/kaffistova/logo.png');
- assert.equal(p.interior,null);
+ assert.equal(p.interior,'/restaurants/kaffistova/interior-photo.jpg');
+ assert.equal(p.interiorPhoto.photoDate,null);
+ assert.equal(p.interiorPhoto.sourceName,'Kaffistova / Hotell Bondeheimen');
  assert.deepEqual(make('Kristian IVs gate 2'),p);
  assert.equal(make("Rosenkrantz' gate 80"),null);
  assert.equal(make('Kristian IVs gate 20'),null);
@@ -468,7 +470,7 @@ test('Frognerseteren Finstua shows the attributed building exterior and full ori
  assert.equal(v?.exterior,'/restaurants/frognerseteren/exterior.jpg');
  assert.equal(v?.exteriorOriginal,'/restaurants/frognerseteren/exterior-original.jpg');
  assert.equal(v?.photoCredit,'Bjørn Erik Pedersen');
- assert.equal(v?.interior,null);
+ assert.equal(v?.interior,'/restaurants/frognerseteren/interior.jpg');
  assert.equal(restaurantVisuals({name:'Frognerseteren Finstua',address:'Holmenkollveien 2000'}),null);
 });
 
@@ -516,7 +518,7 @@ test('Lorry filtered exterior preserves original, year and source rights', () =>
  assert.equal(p.exteriorOriginal,'/restaurants/lorry/exterior.jpg');
  assert.equal(p.photoTreatment,'filter');
  assert.equal(p.photoDate,'2020-04-22');
- assert.equal(p.interior,null);
+ assert.equal(p.interior,'/restaurants/lorry/interior-photo.jpg');
  assert.equal(p.photoCredit,'Helge Høifødt');
 });
 
