@@ -2,6 +2,7 @@ name: Review original chain logo packs
 on:
   push:
     branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/fysen-next-chain-logo-review.yml']
 permissions:
   contents: read
 jobs:
