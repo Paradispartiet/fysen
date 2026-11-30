@@ -531,7 +531,7 @@ export function CuisineExplorer({
                 >
                   <img
                     className="cuisineBrowseChoiceImage"
-                    src={withPublicBasePath(cuisineChoiceImages[cuisine.name])}
+                    src={withPublicBasePath(cuisineChoiceImages[cuisine.name] ?? "/food-icons/soup.svg")}
                     alt=""
                     width={512}
                     height={512}
