@@ -468,7 +468,7 @@ test('Frognerseteren Finstua shows the attributed building exterior and full ori
  assert.equal(v?.exterior,'/restaurants/frognerseteren/exterior.jpg');
  assert.equal(v?.exteriorOriginal,'/restaurants/frognerseteren/exterior-original.jpg');
  assert.equal(v?.photoCredit,'Bjørn Erik Pedersen');
- assert.equal(v?.interior,null);
+ assert.equal(v?.interior,'/restaurants/frognerseteren/interior.jpg');
  assert.equal(restaurantVisuals({name:'Frognerseteren Finstua',address:'Holmenkollveien 2000'}),null);
 });
 
