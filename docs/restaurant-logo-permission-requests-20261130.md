@@ -59,3 +59,16 @@ Fysen / History Go
 3. Keep two unresolved identity records out of activation: secondary DIGG Torggata record and Joe Aker Brygge.
 4. Exact identity matching and negative tests, no replacement of existing logos.
 5. CI, public catalog export and separate production checks.
+
+## Additional verified contact routes — 2026-11-30
+
+| Brand | Catalog locations | Official route | Requested material |
+| --- | ---: | --- | --- |
+| Bastard Burgers | 2 | https://bastardburgers.com/no/kontakt/ — press@bastardburgers.com; marketing: malin.hansegard@bastardburgers.com | Confirm use of PNG published at https://bastardburgers.com/no/media/ in card and map; compact official mark if available. |
+| Sabi Sushi | 8 | https://sabi.no/ta-kontakt/ — contact form, ask for brand/marketing team | Confirm use of official white wordmark, dark backing and request compact original variant. |
+| Los Tacos | 10 existing, 2 additional candidates | https://www.lostacos.no/contact — andrea@lostacos.no (marketing) | Obtain original logo file, preferred map variant and confirmation of permitted use. |
+| Pizzabakeren | 5 (already in queue) | https://www.pizzabakeren.no/kontakt — post@pizzabakeren.no | Confirm full wordmark plus compact PB original. |
+
+Bastard Burgers public media page explicitly lists downloadable PDF and PNG logos but does not state directory/map reuse terms. The identified media and marketing addresses are public professional contacts, not evidence of authorization. The Sabi contact form is the proposed route, not a verified dedicated marketing email. The Los Tacos official restaurant overview lists twelve Oslo branches, two of which are outside the existing ten-row activation list. Do not include these two without intake and menu-source verification.
+
+Requests remain drafts; nothing sent and no permission inferred. Use existing Norwegian template, replacing only chain name and requested artwork; English version for Bastard Burgers if preferred. Record actual responses before release. Do not publish unapproved asset packs through a public repo.
