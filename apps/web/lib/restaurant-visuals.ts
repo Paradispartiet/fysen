@@ -166,6 +166,23 @@ const starbucksBranches: ReadonlyArray<readonly [string, string]> = [
   ]
 ];
 
+const maxBurgers = {
+  logo: "/restaurants/max/logo.png",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Max_(Restaurant)_logo.svg",
+} as const;
+const maxBurgersBranches: ReadonlyArray<readonly [string, string]> = [
+  [
+    "max egertorget",
+    "karl johans gate 18c"
+  ],
+  [
+    "max grønland",
+    "tøyengata 2"
+  ]
+];
+
 const byporten = {
   logo: "/restaurants/egon-byporten/logo.svg",
   exterior: null,
@@ -515,6 +532,7 @@ function normalized(value: string): string {
 /** Match the branch and street address, independent of archive/live IDs. */
 export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const address = normalized(restaurant.address);
+  if (maxBurgersBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return maxBurgers;
   if (starbucksBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return starbucks;
   if (mcdonaldsBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return mcdonalds;
   if (burgerKingBranches.some(([branch, street]) => normalized(restaurant.name) === branch && (address === street || address.startsWith(street + " ")))) return burgerKing;
