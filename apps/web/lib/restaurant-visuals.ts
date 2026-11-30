@@ -511,10 +511,19 @@ const engebret = {
 } as const;
 
 const theatercafeen = {
-  logo: null,
+  logo: "/restaurants/theatercafeen/logo.svg",
+  logoSourceUrl: "https://www.theatercafeen.no/",
   exterior: "/restaurants/theatercafeen/exterior.jpg",
   exteriorOriginal: "/restaurants/theatercafeen/exterior-original.jpg",
-  interior: null,
+  interior: "/restaurants/theatercafeen/interior.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://hotelcontinental.no/restauranter-barer/theatercafeen/",
+    sourceName: "Hotel Continental",
+    photoCredit: "Hotel Continental",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Theatercafeen_01.jpg",
   photoCredit: "Larry Lamsa",
   photoDate: "2015-10-18",
