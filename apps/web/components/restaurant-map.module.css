@@ -259,3 +259,6 @@
   .selected .scenes img { max-height: 420px; }
   .selected .cardClose { white-space: normal; max-width: 110px; }
 }
+
+.restaurantLogo[src$="/restaurants/frognerseteren/logo.png"],
+.selected .restaurantLogo[src$="/restaurants/frognerseteren/logo.png"] { background: #242424; }

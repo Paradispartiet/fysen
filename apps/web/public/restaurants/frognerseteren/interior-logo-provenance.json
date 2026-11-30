@@ -1,0 +1,31 @@
+{
+  "restaurant": "Frognerseteren Finstua",
+  "address": "Holmenkollveien 200, Oslo",
+  "retrieved": "2026-11-30",
+  "sourcePage": "https://www.frognerseteren.no/restaurant-finstua",
+  "logo": {
+    "file": "logo.png",
+    "sourceUrl": "https://images.squarespace-cdn.com/content/v1/64c12e3495956568ccb18223/dc7b4fb9-98dd-483d-9f98-6de569d7b8ff/Full%2Blogo%2Bhvit.png",
+    "dimensions": [
+      2500,
+      668
+    ],
+    "gitBlob": "d6b5ebea431acc0c181edc72361fa084efa96a55",
+    "rendering": "Original white logo, unchanged. Dark CSS background on map markers and restaurant artwork."
+  },
+  "interior": {
+    "file": "interior.jpg",
+    "sourceUrl": "https://images.squarespace-cdn.com/content/v1/64c12e3495956568ccb18223/99793462-cbbd-49ac-9ad4-25bcf544f271/DSCF3488-130.jpg",
+    "dimensions": [
+      2500,
+      1667
+    ],
+    "gitBlob": "6493e14e76f92fcbdbc2969c68a6da41eb8ed37b",
+    "photoDate": null,
+    "photographer": null,
+    "sourceCredit": "Frognerseteren",
+    "license": null,
+    "review": "Official Finstua page labels this as Oversiktsbilde Finstua. Visually reviewed the dining room, red chairs, timber walls and windows. Original photo preserved without generative edits; no photo date or open license inferred."
+  },
+  "exterior": "Existing attributed 2009 facade photo and original link retained with separate license."
+}
