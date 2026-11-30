@@ -1,0 +1,67 @@
+name: Inspect official Los Tacos embedded artwork
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-los-tacos-embedded-logo.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Inventory official page header and embedded SVG candidates
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin,urlsplit
+          import xml.etree.ElementTree as ET
+          page='https://www.lostacos.no/'
+          out=Path('review-output')
+          out.mkdir()
+          req=urllib.request.Request(page,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+          with urllib.request.urlopen(req,timeout=20) as r:
+              assert urlsplit(r.geturl()).hostname in ('www.lostacos.no','lostacos.no')
+              data=r.read(3000001)
+          assert len(data)<=3000000
+          html=data.decode('utf-8','replace')
+          report={'sourcePage':page,'pageSha256':hashlib.sha256(data).hexdigest(),'status':'review only; no activation','rights':'unresolved','svgCandidates':[],'imageReferences':[]}
+          class Images(HTMLParser):
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag in ('img','source','link','meta') and len(report['imageReferences'])<150:
+                      report['imageReferences'].append({'tag':tag,'attributes':{k:str(v)[:500] for k,v in attrs if k in ('src','srcset','data-src','href','alt','class','id','rel','content','property')}})
+          Images().feed(html)
+          for n,m in enumerate(re.finditer(r'<svg\b[\s\S]*?</svg\s*>',html,re.I)):
+              if n>=40: break
+              raw=m.group().encode()
+              if len(raw)>300000: continue
+              context=html[max(0,m.start()-400):m.start()]
+              item={'index':n,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'precedingContext':context[-400:],'logoHint':bool(re.search(r'logo|brand',context+ m.group()[:400],re.I))}
+              report['svgCandidates'].append(item)
+              if not item['logoHint']: continue
+              try:
+                  assert b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper()
+                  svg=ET.fromstring(raw)
+                  assert svg.tag.split('}')[-1]=='svg'
+                  for e in svg.iter():
+                      assert e.tag.split('}')[-1] not in {'script','foreignObject','image','animate','set','animateTransform','style'}
+                      for k,v in e.attrib.items():
+                          assert not k.lower().startswith('on')
+                          if k.split('}')[-1]=='href': assert v.startswith('#')
+                          for ref in re.findall(r'url\((.*?)\)',v,re.I): assert ref.strip().strip("'\"").startswith('#')
+                  name=f'embedded-candidate-{n}.svg'
+                  (out/name).write_bytes(raw)
+                  item['file']=name
+              except Exception as exc:
+                  item['rejected']=str(exc) or 'unsafe or invalid SVG'
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print('SVG candidates:',len(report['svgCandidates']),'saved:',sum('file' in x for x in report['svgCandidates']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: los-tacos-embedded-artwork-review
+          path: review-output/
+          retention-days: 30
