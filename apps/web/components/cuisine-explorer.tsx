@@ -209,7 +209,7 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
   const visuals = restaurantVisuals(restaurant);
   const photo = visuals && "photoCredit" in visuals ? visuals : null;
   const interiorPhoto = visuals && "interiorPhoto" in visuals ? visuals.interiorPhoto : null;
-  const interiorIllustrationSource = visuals && "interiorIllustrationSource" in visuals ? visuals.interiorIllustrationSource : null;
+  const interiorIllustrationSource = visuals && "interiorIllustrationSource" in visuals && typeof visuals.interiorIllustrationSource === "string" ? visuals.interiorIllustrationSource : null;
   const [failedLogo, setFailedLogo] = useState<string | null>(null);
   const identity = (
     <>
