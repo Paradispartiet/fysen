@@ -1,3 +1,5 @@
+import { nordicArticleWave22 } from "../content/food-knowledge/translations/nordic-wave-22.ts";
+import { nordicArticleWave23 } from "../content/food-knowledge/translations/nordic-wave-23.ts";
 import { nordicArticleWave20 } from "../content/food-knowledge/translations/nordic-wave-20.ts";
 import { nordicArticleWave21 } from "../content/food-knowledge/translations/nordic-wave-21.ts";
 import { nordicArticleWave18 } from "../content/food-knowledge/translations/nordic-wave-18.ts";
@@ -106,7 +108,7 @@ const internationalArticles: Readonly<Record<string, Partial<Record<Exclude<Arti
 };
 export const internationalArticleIds = Object.keys(internationalArticles);
 type NordicDraft = Readonly<Partial<Record<Exclude<ArticleLocale, "nb">, { readonly body: ArticleBody }>>>;
-const nordicArticles: Readonly<Record<string, NordicDraft>> = { ...nordicArticleWave1, ...nordicArticleWave2, ...nordicArticleWave3, ...nordicArticleWave4, ...nordicArticleWave5, ...nordicArticleWave6, ...nordicArticleWave7, ...nordicArticleWave8, ...nordicArticleWave9, ...nordicArticleWave10, ...nordicArticleWave11, ...nordicArticleWave12, ...nordicArticleWave13, ...nordicArticleWave14, ...nordicArticleWave15, ...nordicArticleWave16, ...nordicArticleWave17, ...nordicArticleWave18, ...nordicArticleWave19, ...nordicArticleWave20, ...nordicArticleWave21 };
+const nordicArticles: Readonly<Record<string, NordicDraft>> = { ...nordicArticleWave1, ...nordicArticleWave2, ...nordicArticleWave3, ...nordicArticleWave4, ...nordicArticleWave5, ...nordicArticleWave6, ...nordicArticleWave7, ...nordicArticleWave8, ...nordicArticleWave9, ...nordicArticleWave10, ...nordicArticleWave11, ...nordicArticleWave12, ...nordicArticleWave13, ...nordicArticleWave14, ...nordicArticleWave15, ...nordicArticleWave16, ...nordicArticleWave17, ...nordicArticleWave18, ...nordicArticleWave19, ...nordicArticleWave20, ...nordicArticleWave21, ...nordicArticleWave22, ...nordicArticleWave23 };
 export const nordicArticleIds = Object.keys(nordicArticles);
 export function localizedArticleBody<L extends ArticleLocale>(article: FoodKnowledgeArticle, locale: L): { body: ArticleBody; lang: L | "nb" } {
   if (locale === "nb") return { body: article, lang: "nb" };
