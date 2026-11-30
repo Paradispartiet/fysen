@@ -517,7 +517,8 @@ const asylet = {
   licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/no/deed.en",
 } as const;
 const dovrehallen = {
-  logo: null, exterior: "/restaurants/dovrehallen/exterior.jpg",
+  logo: null, exterior: "/restaurants/dovrehallen/exterior-filter-v1.webp",
+  photoTreatment: "filter",
   exteriorOriginal: "/restaurants/dovrehallen/exterior-original.jpg",
   interior: null,
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Storgata_22_Oslo_med_Dovrehallen_og_Dovrestua.jpg",

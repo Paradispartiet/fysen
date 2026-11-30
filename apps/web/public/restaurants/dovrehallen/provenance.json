@@ -1,0 +1,31 @@
+{
+  "restaurant": "Dovrehallen",
+  "address": "Storgata 22, Oslo",
+  "exterior": {
+    "original": "exterior-original.jpg",
+    "display": "exterior-filter-v1.webp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Storgata_22_Oslo_med_Dovrehallen_og_Dovrestua.jpg",
+    "author": "Helge Høifødt",
+    "photoDate": "2022-01-27",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "treatment": "Deterministic Pillow grayscale edge multiplication with desaturation and warm paper blend; WebP quality 90. No crop, resizing, geometry changes, inpainting or generative content.",
+    "dimensions": [
+      2048,
+      1414
+    ],
+    "review": {
+      "date": "2026-11-30",
+      "status": "accepted",
+      "comparison": "Original and filtered facade visually compared: windows, signs, ornate gable, neighboring buildings and tram remain in their source positions. Historical photo, not a claim about current appearance."
+    }
+  },
+  "interior": {
+    "status": "pending",
+    "reason": "No sufficiently documented interior selected."
+  },
+  "logo": {
+    "status": "pending",
+    "reason": "No verified separate logo selected."
+  }
+}

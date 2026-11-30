@@ -517,3 +517,15 @@ test('Louise filtered facade preserves historical metadata and original', () => 
  assert.equal(p.photoCredit,'Andy Mitchell');
  assert.equal(restaurantVisuals({name:'D/S Louise',address:'Stranden 30'}),null);
 });
+
+
+test('Dovrehallen filtered facade retains original, date and exact address', () => {
+ const p=restaurantVisuals({name:'Dovrehallen',address:'Storgata 22, Oslo'});
+ assert.equal(p.exterior,'/restaurants/dovrehallen/exterior-filter-v1.webp');
+ assert.equal(p.exteriorOriginal,'/restaurants/dovrehallen/exterior-original.jpg');
+ assert.equal(p.photoTreatment,'filter');
+ assert.equal(p.photoDate,'2022-01-27');
+ assert.equal(p.photoCredit,'Helge Høifødt');
+ assert.equal(p.interior,null);
+ assert.equal(restaurantVisuals({name:'Dovrehallen',address:'Storgata 220'}),null);
+});
