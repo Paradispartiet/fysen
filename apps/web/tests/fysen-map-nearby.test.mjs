@@ -23,5 +23,7 @@ test("nearby uses explicit position request and does not pass position to map if
   assert.match(view, /features: filtered,/);
   assert.doesNotMatch(view, /postMessage\([^)]*location/);
   assert.match(view, /Slå av posisjon/);
-  assert.match(home, /withPublicBasePath\("\/kart"\)/);
+  assert.doesNotMatch(home, /Utforsk Oslo på kartet/);
+  assert.doesNotMatch(home, /withPublicBasePath\("\/kart"\)/);
+  assert.match(home, /withPublicBasePath\("\/restauranter"\)/);
 });

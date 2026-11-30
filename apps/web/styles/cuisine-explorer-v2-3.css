@@ -1118,9 +1118,9 @@
   gap: 10px;
 }
 .cuisineExploreDishIdentity .dishPhotoSmall {
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
   margin: 0;
   border-radius: 5px;
   background-color: #0b0d0b;
@@ -1130,9 +1130,10 @@
 }
 .cuisineExploreDishCopy h4 {
   margin: 0;
-  font-size: 14px;
-  font-weight: 610;
-  line-height: 1.3;
+  font-size: 28px;
+  font-weight: 750;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 .cuisineExploreDishEvidence {
   margin: 3px 0 0;
@@ -1170,7 +1171,7 @@
   outline-offset: 2px;
 }
 .cuisineExploreRestaurantPreview {
-  margin: 8px 0 0 48px;
+  margin: 8px 0 0 64px;
 }
 .cuisineExploreRestaurantNames {
   display: flex;
@@ -1242,16 +1243,19 @@ a.cuisineExploreRestaurantName:focus-visible {
     flex: 1 1 100%;
   }
   .cuisineExploreDishIdentity .dishPhotoSmall {
-    width: 34px;
-    height: 34px;
-    flex-basis: 34px;
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+  }
+  .cuisineExploreDishCopy h4 {
+    font-size: 24px;
   }
   .cuisineExploreDishActions {
-    margin-left: 44px;
+    margin-left: 58px;
     flex-wrap: wrap;
   }
   .cuisineExploreRestaurantPreview {
-    margin-left: 44px;
+    margin-left: 58px;
   }
 }
 

@@ -1,0 +1,28 @@
+{
+  "restaurant": "Theatercaféen",
+  "address": "Stortingsgata 24, Oslo",
+  "retrieved": "2026-11-30",
+  "logo": {
+    "file": "logo.svg",
+    "sourcePage": "https://www.theatercafeen.no/",
+    "sourceUrl": "https://www.theatercafeen.no/wp-content/uploads/sites/5/2025/09/Theatrecafeen-logo.svg",
+    "gitBlob": "814f1e461b06f722197db375b01b097384dea359",
+    "review": "Original gold wordmark; SVG embeds PNG and contains no external references."
+  },
+  "interior": {
+    "file": "interior.jpg",
+    "sourcePage": "https://hotelcontinental.no/restauranter-barer/theatercafeen/",
+    "sourceUrl": "https://hotelcontinental.no/wp-content/uploads/2025/07/DSC08457-scaled.jpg",
+    "dimensions": [
+      2048,
+      2560
+    ],
+    "gitBlob": "cff7b19b1c8297dec9d5373919bc3ce3ae9a2749",
+    "photoDate": null,
+    "photographer": null,
+    "sourceCredit": "Hotel Continental",
+    "license": null,
+    "review": "Visually inspected real dining-room photograph on the hotel restaurant page. Original framing and pixels preserved. Upload date is not treated as photo date; no open license claimed."
+  },
+  "exterior": "Existing Larry Lamsa facade photo, original link, 2015 date and CC BY 2.0 remain separate."
+}

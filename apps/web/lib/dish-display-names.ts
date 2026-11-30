@@ -96,9 +96,13 @@ const names: Readonly<Record<string, readonly [string, string, string, string, s
 };
 const indexes = { nn: 0, sv: 1, da: 2, fi: 3, is: 4, en: 5 } as const;
 export function dishDisplayName(id: string, original: string, locale: PreviewLocale): string {
+  let label = original;
   if (Object.hasOwn(draftInternationalDishNames, locale)) {
     const entries: Readonly<Record<string,string>> = draftInternationalDishNames[locale as InternationalReviewLocale];
-    return Object.hasOwn(entries, id) ? entries[id] ?? original : original;
+    label = Object.hasOwn(entries, id) ? entries[id] ?? original : original;
+  } else if (locale !== "nb" && Object.hasOwn(names, id)) {
+    label = names[id]?.[indexes[locale as keyof typeof indexes]] ?? original;
   }
-  return locale === "nb" || !Object.hasOwn(names, id) ? original : names[id]?.[indexes[locale as keyof typeof indexes]] ?? original;
+  // Keep the proper name capitalized without changing search aliases or translations.
+  return id === "pizza-margherita" ? label.replace(/\bmargherita\b/gi, "Margherita") : label;
 }

@@ -511,10 +511,19 @@ const engebret = {
 } as const;
 
 const theatercafeen = {
-  logo: null,
+  logo: "/restaurants/theatercafeen/logo.svg",
+  logoSourceUrl: "https://www.theatercafeen.no/",
   exterior: "/restaurants/theatercafeen/exterior.jpg",
   exteriorOriginal: "/restaurants/theatercafeen/exterior-original.jpg",
-  interior: null,
+  interior: "/restaurants/theatercafeen/interior.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://hotelcontinental.no/restauranter-barer/theatercafeen/",
+    sourceName: "Hotel Continental",
+    photoCredit: "Hotel Continental",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Theatercafeen_01.jpg",
   photoCredit: "Larry Lamsa",
   photoDate: "2015-10-18",
@@ -522,10 +531,19 @@ const theatercafeen = {
 } as const;
 
 const frognerseteren = {
-  logo: null,
+  logo: "/restaurants/frognerseteren/logo.png",
+  logoSourceUrl: "https://www.frognerseteren.no/restaurant-finstua",
   exterior: "/restaurants/frognerseteren/exterior.jpg",
   exteriorOriginal: "/restaurants/frognerseteren/exterior-original.jpg",
-  interior: null,
+  interior: "/restaurants/frognerseteren/interior.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://www.frognerseteren.no/restaurant-finstua",
+    sourceName: "Frognerseteren",
+    photoCredit: "Frognerseteren",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Frogners%C3%A6teren_restaurant.jpg",
   photoCredit: "Bjørn Erik Pedersen",
   photoDate: "2009-03-18",
