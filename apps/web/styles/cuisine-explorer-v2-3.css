@@ -1380,3 +1380,10 @@ a.cuisineExploreRestaurantName:focus-visible {
 .cuisineExploreRestaurantScenes:has(> figure:only-child) {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* The original brown Engebret logo requires a light background. */
+.cuisineExploreDish .cuisineExploreRestaurantLogo[src$="/restaurants/engebret/logo.png"] {
+  background: #f5f2ec;
+  border-radius: 4px;
+  padding: 3px;
+}

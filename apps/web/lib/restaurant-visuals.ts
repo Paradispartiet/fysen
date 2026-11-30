@@ -491,10 +491,19 @@ const mammaSole = { logo: "/restaurants/mamma-sole/logo.png", exterior: null, in
 const lofthus = { logo: "/restaurants/lofthus/logo.png", exterior: null, interior: null, sourceUrl: "https://images.squarespace-cdn.com/content/v1/63370b3ed561825e9ea2107c/e3ee7280-529d-4442-8ed2-a2f71d5795a3/logo2.png?format=1500w" } as const;
 
 const engebret = {
-  logo: null,
+  logo: "/restaurants/engebret/logo.png",
+  logoSourceUrl: "https://www.engebret-cafe.no/",
   exterior: "/restaurants/engebret/exterior.jpg",
   exteriorOriginal: "/restaurants/engebret/exterior-original.jpg",
-  interior: null,
+  interior: "/restaurants/engebret/interior.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://www.engebret-cafe.no/",
+    sourceName: "Engebret Café",
+    photoCredit: "Engebret Café",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
   sourceUrl: "https://commons.wikimedia.org/wiki/File:Engebret_1.jpg",
   photoCredit: "Anne-Sophie Ofrim",
   photoDate: "2011-04-20",

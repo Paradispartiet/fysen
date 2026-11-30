@@ -1,0 +1,32 @@
+{
+  "restaurant": "Engebret Café",
+  "address": "Bankplassen 1, Oslo",
+  "retrieved": "2026-11-30",
+  "sourcePage": "https://www.engebret-cafe.no/",
+  "logo": {
+    "file": "logo.png",
+    "sourceUrl": "https://images.squarespace-cdn.com/content/v1/59d0aebe49fc2b35c5b45714/1523015399347-62UQRLURAMJOPEWU26BP/edit-engebretcafe_logo_bred_rgb.edit.1369245023296.png?format=1500w",
+    "dimensions": [
+      560,
+      149
+    ],
+    "gitBlob": "434cc470948a453a1453766dbaae24970d72939c",
+    "treatment": "Unmodified original; light CSS background for contrast."
+  },
+  "interior": {
+    "file": "interior.jpg",
+    "sourceUrl": "https://images.squarespace-cdn.com/content/v1/59d0aebe49fc2b35c5b45714/1545142626113-NDGIDPMWYNNC4EQ3RJEK/restaurant.jpg",
+    "dimensions": [
+      1200,
+      799
+    ],
+    "gitBlob": "9b745cc49de1629a83388b92c4eeafeee3a86d01",
+    "photoDate": null,
+    "photographer": null,
+    "sourceCredit": "Engebret Café",
+    "license": null,
+    "treatment": "Unmodified original official-site photograph. No generative edits.",
+    "review": "Visually inspected restaurant.jpg in official gallery; dining room, portraits, timber ceiling and chandeliers. Photo date not inferred from upload path. No Creative Commons license claimed."
+  },
+  "exterior": "Existing attributed facade photo and original preserved, including its separate 2011 date and license."
+}
