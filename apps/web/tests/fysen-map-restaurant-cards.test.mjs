@@ -22,7 +22,9 @@ test("map restaurant cards use shared identity checks and show credits", () => {
   assert.match(view, /<MapRestaurantArtwork key=\{current\.id\} restaurant=\{current\.properties\}/);
   assert.match(artwork, /restaurantVisuals\(restaurant\)/);
   assert.match(artwork, /scene\.credit\.photoCredit/);
-  assert.match(artwork, /scene\.credit\.licenseUrl/);
+  assert.match(artwork, /const licenseUrl = scene\.credit\?\.licenseUrl;/);
+  assert.match(artwork, /href=\{scene\.credit\.sourceUrl\}/);
+  assert.match(artwork, /licenseUrl \? <> · <a href=\{licenseUrl\}/);
   assert.match(artwork, /Illustrasjon/);
   assert.match(artwork, /href=\{scene\.original \? withPublicBasePath\(scene\.original\) : imageUrl\}/);
 });
