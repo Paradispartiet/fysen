@@ -9,63 +9,137 @@
         "https://www.lostacos.no/restaurant",
         "https://www.lostacos.no/contact"
       ],
-      "status": "next candidate; official list corroborates all ten branch names; compare exact addresses and logo source before activation",
+      "status": "10 existing identities corroborated by individual official branch pages; 2 additional official branches require intake and verified menu source; authentic logo asset and reuse scope pending",
       "additionalOfficialBranches": [
-        "Oslo City",
-        "Torggata"
+        {
+          "name": "Los Tacos Oslo City",
+          "address": "Stenersgata 1, Oslo",
+          "source": "https://www.lostacos.no/restaurant/oslo-city"
+        },
+        {
+          "name": "Los Tacos Torggata",
+          "address": "Torggata 18, Oslo",
+          "source": "https://www.lostacos.no/restaurant/torggata",
+          "note": "Shared street address with other catalog restaurants; no inferred duplicate or coordinates."
+        }
       ],
       "restaurants": [
         {
           "slug": "los-tacos-aker-brygge-oslo",
           "name": "Los Tacos Aker Brygge",
-          "address": "Bryggetorget 14, 0250 Oslo"
+          "address": "Bryggetorget 14, 0250 Oslo",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Bryggetorget 14",
+            "source": "https://www.lostacos.no/restaurant/aker-brygge",
+            "note": "Official street address matches catalog."
+          }
         },
         {
           "slug": "los-tacos-alexander-kiellands-plass-oslo",
           "name": "Los Tacos Alexander Kiellands Plass",
-          "address": "Darres gate 1A, 0175 Oslo"
+          "address": "Darres gate 1A, 0175 Oslo",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Darres gate 1",
+            "source": "https://www.lostacos.no/restaurant/alexander-kiellands-plass",
+            "note": "Catalog suffix differs; retain original address until entrance independently verified."
+          }
         },
         {
           "slug": "los-tacos-bjorvika-oslo",
           "name": "Los Tacos Bjørvika",
-          "address": "Operagata 35, 0194 Oslo"
+          "address": "Operagata 35, 0194 Oslo",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Operagata 35",
+            "source": "https://www.lostacos.no/restaurant/los-tacos-bjorvika",
+            "note": "Official street address matches catalog."
+          }
         },
         {
           "slug": "los-tacos-jernbanetorget-oslo",
           "name": "Los Tacos Jernbanetorget",
-          "address": "Europarådets plass 1, 0154 Oslo"
+          "address": "Europarådets plass 1, 0154 Oslo",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Europarådets plass 1",
+            "source": "https://www.lostacos.no/restaurant/jernbanetorget",
+            "note": "Official street address matches catalog."
+          }
         },
         {
           "slug": "los-tacos-lokka-oslo",
           "name": "Los Tacos Løkka",
-          "address": "Seilduksgata 17, 0553 Oslo"
+          "address": "Seilduksgata 17, 0553 Oslo",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Seilduksgata 17",
+            "source": "https://www.lostacos.no/restaurant/grunerlokka",
+            "note": "Official street address matches catalog."
+          }
         },
         {
           "slug": "los-tacos-majorstua-oslo",
           "name": "Los Tacos Majorstua",
-          "address": "Bogstadveien 64A, 0366 OSLO"
+          "address": "Bogstadveien 64A, 0366 OSLO",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Bogstadveien 64",
+            "source": "https://www.lostacos.no/restaurant/majorstuen",
+            "note": "Catalog suffix differs; retain original address until entrance independently verified."
+          }
         },
         {
           "slug": "los-tacos-smestad-oslo",
           "name": "Los Tacos Smestad",
-          "address": "Hoffsveien 92, 0377 Oslo"
+          "address": "Hoffsveien 92, 0377 Oslo",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Hoffsveien 92",
+            "source": "https://www.lostacos.no/restaurant/smestad",
+            "note": "Official street address matches catalog."
+          }
         },
         {
           "slug": "los-tacos-steen-strom-oslo",
           "name": "Los Tacos Steen & Strøm",
-          "address": "Nedre Slottsgate 8, 0157 Oslo"
+          "address": "Nedre Slottsgate 8, 0157 Oslo",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Nedre Slottsgate 8",
+            "source": "https://www.lostacos.no/restaurant/steen-og-strom",
+            "note": "Official street address matches catalog."
+          }
         },
         {
           "slug": "los-tacos-storo-oslo",
           "name": "Los Tacos Storo",
-          "address": "Vitaminveien 11, 0484 Oslo"
+          "address": "Vitaminveien 11, 0484 Oslo",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Vitaminveien 6 / Vitaminveien 11",
+            "source": "https://www.lostacos.no/restaurant/storo",
+            "note": "Official page lists both street numbers; retain catalog 11."
+          }
         },
         {
           "slug": "los-tacos-torshov-oslo",
           "name": "Los Tacos Torshov",
-          "address": "Vogts gate 60A, 0477 OSLO"
+          "address": "Vogts gate 60A, 0477 OSLO",
+          "identityReview": {
+            "status": "official branch corroborated",
+            "officialAddress": "Vogts gate 60",
+            "source": "https://www.lostacos.no/restaurant/torshov",
+            "note": "Catalog suffix differs; retain original address until entrance independently verified."
+          }
         }
-      ]
+      ],
+      "logoReview": {
+        "status": "No explicit reusable press logo located; official site footer copyright notice, not a reuse grant.",
+        "source": "https://www.lostacos.no/",
+        "contact": "https://www.lostacos.no/contact"
+      }
     },
     {
       "id": "sabi-sushi",
