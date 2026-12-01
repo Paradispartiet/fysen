@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": 1,
+  "reviewOnly": true,
+  "asOf": "2026-12-01",
+  "purpose": "Single release backlog, not runtime data. No asset rights inferred; do not enable rows until rights and fresh catalog matching are confirmed.",
+  "counts": {
+    "rows": 94,
+    "readyForRightsDecision": 79,
+    "otherHolds": 15,
+    "enabled": 0
+  },
+  "sourceReviews": [
+    {
+      "path": "docs/restaurant-logo-activation-manifest-20261130.json",
+      "ref": "0560ba3c703d92230898278e3156e83f11a1cb9f"
+    },
+    {
+      "path": "docs/restaurant-logo-next-four-chains-20261201.json",
+      "ref": "209ebfc855542876f1ad9b2c4b52957acac9317d"
+    },
+    {
+      "path": "docs/restaurant-logo-identity-review-20261201.md",
+      "ref": "7a3651f62e3f2dea2532895e344a80766d409975"
+    }
+  ],
+  "notes": [
+    "Prior review identity status is not a new live verification. Recheck before activation.",
+    "Bastard Burgers official newsroom offers PNG and PDF downloads, but no explicit directory reuse scope was found; see https://bastardburgers.com/no/media/ and https://bastardburgers.com/no/kontakt/.",
+    "Big Bite Commons variant is obsolete; do not use it as licence evidence for the newer artwork.",
+    "Pizza Baronen is separate from these 94 rows: collection run 46653155515 queued, three corroborated identities, two holds."
+  ],
+  "rows": [
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-bislett-oslo",
+      "name": "Bislett Kebab House Bislett",
+      "address": "Hegdehaugsveien 2, 0167 Oslo",
+      "matchName": "bislett kebab house bislett",
+      "matchStreet": "hegdehaugsveien 2",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-carl-berner-oslo",
+      "name": "Bislett Kebab House Carl Berner",
+      "address": "Trondheimsveien 139A, 0570 OSLO",
+      "matchName": "bislett kebab house carl berner",
+      "matchStreet": "trondheimsveien 139a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-grunerlokka-oslo",
+      "name": "Bislett Kebab House Grünerløkka",
+      "address": "Thorvald Meyers gate 83A, 0552 Oslo",
+      "matchName": "bislett kebab house grünerløkka",
+      "matchStreet": "thorvald meyers gate 83a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-kalbakken-oslo",
+      "name": "Bislett Kebab House Kalbakken",
+      "address": "Trondheimsveien 391, 0953 Oslo",
+      "matchName": "bislett kebab house kalbakken",
+      "matchStreet": "trondheimsveien 391",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-linderud-oslo",
+      "name": "Bislett Kebab House Linderud",
+      "address": "Trondheimsveien 320, 0593 Oslo",
+      "matchName": "bislett kebab house linderud",
+      "matchStreet": "trondheimsveien 320",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-majorstuen-oslo",
+      "name": "Bislett Kebab House Majorstuen",
+      "address": "Bogstadveien 62B, 0366 Oslo",
+      "matchName": "bislett kebab house majorstuen",
+      "matchStreet": "bogstadveien 62b",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-manglerud-oslo",
+      "name": "Bislett Kebab House Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "matchName": "bislett kebab house manglerud",
+      "matchStreet": "plogveien 6",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-pilestredet-oslo",
+      "name": "Bislett Kebab House Pilestredet",
+      "address": "Pilestredet 55A, 0350 OSLO",
+      "matchName": "bislett kebab house pilestredet",
+      "matchStreet": "pilestredet 55a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-prinsdal-oslo",
+      "name": "Bislett Kebab House Prinsdal",
+      "address": "Nedre Prinsdals vei 77, 1263 Oslo",
+      "matchName": "bislett kebab house prinsdal",
+      "matchStreet": "nedre prinsdals vei 77",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-sandaker-oslo",
+      "name": "Bislett Kebab House Sandaker",
+      "address": "Sandakerveien 72C, 0484 Oslo",
+      "matchName": "bislett kebab house sandaker",
+      "matchStreet": "sandakerveien 72c",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-tveita-oslo",
+      "name": "Bislett Kebab House Tveita",
+      "address": "Tvetenveien 150, 0671 Oslo",
+      "matchName": "bislett kebab house tveita",
+      "matchStreet": "tvetenveien 150",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-bislett-oslo",
+      "name": "DIGG Bislett",
+      "address": "Pilestredet 65A, 0350 OSLO",
+      "matchName": "digg bislett",
+      "matchStreet": "pilestredet 65a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-grunerlokka-oslo",
+      "name": "DIGG Grünerløkka",
+      "address": "Thorvald Meyers gate 40A, 0555 Oslo",
+      "matchName": "digg grünerløkka",
+      "matchStreet": "thorvald meyers gate 40a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-majorstuen-oslo",
+      "name": "DIGG Majorstuen",
+      "address": "Bogstadveien 62A, 0366 OSLO",
+      "matchName": "digg majorstuen",
+      "matchStreet": "bogstadveien 62a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-pizza-gronland-oslo",
+      "name": "Digg Pizza Grønland",
+      "address": "Grønlandsleiret 1, 0190 Oslo",
+      "matchName": "digg pizza grønland",
+      "matchStreet": "grønlandsleiret 1",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-pizza-manglerud-oslo",
+      "name": "DIGG Pizza Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "matchName": "digg pizza manglerud",
+      "matchStreet": "plogveien 6",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-pizza-torggata-oslo",
+      "name": "Digg Pizza Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "matchName": "digg pizza torggata",
+      "matchStreet": "torggata 18",
+      "identity": "hold",
+      "holds": [
+        "Duplicate physical branch; secondary menu source has distinct menu items and prices; retain history until alias/reference audit and safe source reconciliation"
+      ],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-storo-oslo",
+      "name": "DIGG Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "matchName": "digg storo",
+      "matchStreet": "vitaminveien 7 9",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-torggata-oslo",
+      "name": "DIGG Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "matchName": "digg torggata",
+      "matchStreet": "torggata 18",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-ensjo-oslo",
+      "name": "Pizzabakeren Ensjø",
+      "address": "Gladengveien 24, 0661 Oslo",
+      "matchName": "pizzabakeren ensjø",
+      "matchStreet": "gladengveien 24",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-lambertseter-oslo",
+      "name": "Pizzabakeren Lambertseter",
+      "address": "Raschs vei 40, 1153 Oslo",
+      "matchName": "pizzabakeren lambertseter",
+      "matchStreet": "raschs vei 40",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-pilestredet-oslo",
+      "name": "Pizzabakeren Pilestredet",
+      "address": "Tullins gate 6, 0166 Oslo",
+      "matchName": "pizzabakeren pilestredet",
+      "matchStreet": "tullins gate 6",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-tasen-oslo",
+      "name": "Pizzabakeren Tåsen",
+      "address": "Tåsenveien 26, 0853 Oslo",
+      "matchName": "pizzabakeren tåsen",
+      "matchStreet": "tåsenveien 26",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-ulsrud-oslo",
+      "name": "Pizzabakeren Ulsrud",
+      "address": "Østmarkveien 27, 0687 Oslo",
+      "matchName": "pizzabakeren ulsrud",
+      "matchStreet": "østmarkveien 27",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "big-bite",
+      "slug": "big-bite-byporten-oslo",
+      "name": "Big Bite Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "matchName": "big bite byporten",
+      "matchStreet": "jernbanetorget 6",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "big-bite",
+      "slug": "big-bite-manglerud-oslo",
+      "name": "Big Bite Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "matchName": "big bite manglerud",
+      "matchStreet": "plogveien 6",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "big-bite",
+      "slug": "big-bite-oslo-city-oslo",
+      "name": "Big Bite Oslo City",
+      "address": "Stenersgata 1E, 0050 Oslo",
+      "matchName": "big bite oslo city",
+      "matchStreet": "stenersgata 1e",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "big-bite",
+      "slug": "big-bite-storo-oslo",
+      "name": "Big Bite Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "matchName": "big bite storo",
+      "matchStreet": "vitaminveien 7 9",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jordbarpikene",
+      "slug": "jordbaerpikene-lambertseter-oslo",
+      "name": "Jordbærpikene Lambertseter",
+      "address": "Cecilie Thoresens vei 17-21, 1153 Oslo",
+      "matchName": "jordbærpikene lambertseter",
+      "matchStreet": "cecilie thoresens vei 17 21",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jordbarpikene",
+      "slug": "jordbaerpikene-storo-oslo",
+      "name": "Jordbærpikene Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "matchName": "jordbærpikene storo",
+      "matchStreet": "vitaminveien 7 9",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jordbarpikene",
+      "slug": "jordbaerpikene-tveita-oslo",
+      "name": "Jordbærpikene Tveita",
+      "address": "Tvetenveien 150, 0671 Oslo",
+      "matchName": "jordbærpikene tveita",
+      "matchStreet": "tvetenveien 150",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jordbarpikene",
+      "slug": "jordbarpikene-byporten-oslo",
+      "name": "Jordbærpikene Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "matchName": "jordbærpikene byporten",
+      "matchStreet": "jernbanetorget 6",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-aker-brygge-oslo",
+      "name": "Joe & The Juice Aker Brygge",
+      "address": "Stranden 1, 0250 Oslo",
+      "matchName": "joe the juice aker brygge",
+      "matchStreet": "stranden 1",
+      "identity": "hold",
+      "holds": [
+        "Resolve Stranden 1 versus Bryggetorget before activating exact location"
+      ],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-akersgata-oslo",
+      "name": "Joe & The Juice Akersgata",
+      "address": "Akersgata 51, 0190 Oslo",
+      "matchName": "joe the juice akersgata",
+      "matchStreet": "akersgata 51",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-cc-vest-oslo",
+      "name": "Joe & The Juice CC Vest",
+      "address": "Lilleakerveien 16, 0283 Oslo",
+      "matchName": "joe the juice cc vest",
+      "matchStreet": "lilleakerveien 16",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-colosseum-oslo",
+      "name": "Joe & The Juice Colosseum",
+      "address": "Essendrops gate 9, 0368 Oslo",
+      "matchName": "joe the juice colosseum",
+      "matchStreet": "essendrops gate 9",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-frogner-oslo",
+      "name": "Joe & The Juice Frogner",
+      "address": "Skovveien 5, 0257 Oslo",
+      "matchName": "joe the juice frogner",
+      "matchStreet": "skovveien 5",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-nordstrand-oslo",
+      "name": "Joe & The Juice Nordstrand",
+      "address": "Nordstrandveien 40A, 1162 OSLO",
+      "matchName": "joe the juice nordstrand",
+      "matchStreet": "nordstrandveien 40a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-oscars-gate-oslo",
+      "name": "Joe & The Juice Oscars Gate",
+      "address": "Oscars gate 19, 0352 Oslo",
+      "matchName": "joe the juice oscars gate",
+      "matchStreet": "oscars gate 19",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-skoyen-oslo",
+      "name": "Joe & The Juice Skøyen",
+      "address": "Messepromenaden 2, 0279 Oslo",
+      "matchName": "joe the juice skøyen",
+      "matchStreet": "messepromenaden 2",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-storo-storsenter-oslo",
+      "name": "Joe & The Juice Storo Storsenter",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "matchName": "joe the juice storo storsenter",
+      "matchStreet": "vitaminveien 7 9",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "joe-the-juice",
+      "slug": "joe-the-juice-torggata-oslo",
+      "name": "Joe & The Juice Torggata",
+      "address": "Torggata 9A, 0181 Oslo",
+      "matchName": "joe the juice torggata",
+      "matchStreet": "torggata 9a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabrura",
+      "slug": "sabrura-markveien-oslo",
+      "name": "Sabrura Markveien",
+      "address": "Markveien 67A, 0550 Oslo",
+      "matchName": "sabrura markveien",
+      "matchStreet": "markveien 67a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabrura",
+      "slug": "sabrura-stortorvet-oslo",
+      "name": "Sabrura Stortorvet",
+      "address": "Grensen 4, 0159 Oslo",
+      "matchName": "sabrura stortorvet",
+      "matchStreet": "grensen 4",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabrura",
+      "slug": "sabrura-valkyrien-oslo",
+      "name": "Sabrura Valkyrien",
+      "address": "Valkyriegata 1, 0366 Oslo",
+      "matchName": "sabrura valkyrien",
+      "matchStreet": "valkyriegata 1",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-aker-brygge-oslo",
+      "name": "Los Tacos Aker Brygge",
+      "address": "Bryggetorget 14, 0250 Oslo",
+      "matchName": "los tacos aker brygge",
+      "matchStreet": "bryggetorget 14",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-alexander-kiellands-plass-oslo",
+      "name": "Los Tacos Alexander Kiellands Plass",
+      "address": "Darres gate 1A, 0175 Oslo",
+      "matchName": "los tacos alexander kiellands plass",
+      "matchStreet": "darres gate 1a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-bjorvika-oslo",
+      "name": "Los Tacos Bjørvika",
+      "address": "Operagata 35, 0194 Oslo",
+      "matchName": "los tacos bjørvika",
+      "matchStreet": "operagata 35",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-jernbanetorget-oslo",
+      "name": "Los Tacos Jernbanetorget",
+      "address": "Europarådets plass 1, 0154 Oslo",
+      "matchName": "los tacos jernbanetorget",
+      "matchStreet": "europarådets plass 1",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-lokka-oslo",
+      "name": "Los Tacos Løkka",
+      "address": "Seilduksgata 17, 0553 Oslo",
+      "matchName": "los tacos løkka",
+      "matchStreet": "seilduksgata 17",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-majorstua-oslo",
+      "name": "Los Tacos Majorstua",
+      "address": "Bogstadveien 64A, 0366 OSLO",
+      "matchName": "los tacos majorstua",
+      "matchStreet": "bogstadveien 64a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-smestad-oslo",
+      "name": "Los Tacos Smestad",
+      "address": "Hoffsveien 92, 0377 Oslo",
+      "matchName": "los tacos smestad",
+      "matchStreet": "hoffsveien 92",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-steen-strom-oslo",
+      "name": "Los Tacos Steen & Strøm",
+      "address": "Nedre Slottsgate 8, 0157 Oslo",
+      "matchName": "los tacos steen strøm",
+      "matchStreet": "nedre slottsgate 8",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-storo-oslo",
+      "name": "Los Tacos Storo",
+      "address": "Vitaminveien 11, 0484 Oslo",
+      "matchName": "los tacos storo",
+      "matchStreet": "vitaminveien 11",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "los-tacos",
+      "slug": "los-tacos-torshov-oslo",
+      "name": "Los Tacos Torshov",
+      "address": "Vogts gate 60A, 0477 OSLO",
+      "matchName": "los tacos torshov",
+      "matchStreet": "vogts gate 60a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabi-sushi",
+      "slug": "sabi-sushi-frogner-oslo",
+      "name": "Sabi Sushi Frogner",
+      "address": "Bygdøy allé 63B, 0265 Oslo",
+      "matchName": "sabi sushi frogner",
+      "matchStreet": "bygdøy allé 63b",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabi-sushi",
+      "slug": "sabi-sushi-grunerlokka-oslo",
+      "name": "Sabi Sushi Grünerløkka",
+      "address": "Korsgata 25A, 0551 Oslo",
+      "matchName": "sabi sushi grünerløkka",
+      "matchStreet": "korsgata 25a",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabi-sushi",
+      "slug": "sabi-sushi-holtet-oslo",
+      "name": "Sabi Sushi Holtet",
+      "address": "Kongsveien 91, 1177 Oslo",
+      "matchName": "sabi sushi holtet",
+      "matchStreet": "kongsveien 91",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabi-sushi",
+      "slug": "sabi-sushi-manglerud-oslo",
+      "name": "Sabi Sushi Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "matchName": "sabi sushi manglerud",
+      "matchStreet": "plogveien 6",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabi-sushi",
+      "slug": "sabi-sushi-skoyen-oslo",
+      "name": "Sabi Sushi Skøyen",
+      "address": "Harbitzalléen 19, 0275 Oslo",
+      "matchName": "sabi sushi skøyen",
+      "matchStreet": "harbitzalléen 19",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabi-sushi",
+      "slug": "sabi-sushi-storo-oslo",
+      "name": "Sabi Sushi Storo",
+      "address": "Nycoveien 2, 0483 Oslo",
+      "matchName": "sabi sushi storo",
+      "matchStreet": "nycoveien 2",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabi-sushi",
+      "slug": "sabi-sushi-vika-oslo",
+      "name": "Sabi Sushi Vika",
+      "address": "Ruseløkkveien 3, 0251 Oslo",
+      "matchName": "sabi sushi vika",
+      "matchStreet": "ruseløkkveien 3",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sabi-sushi",
+      "slug": "sabi-sushi-vinderen-oslo",
+      "name": "Sabi Sushi Vinderen",
+      "address": "Holmenveien 1, 0374 Oslo",
+      "matchName": "sabi sushi vinderen",
+      "matchStreet": "holmenveien 1",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bastard-burgers",
+      "slug": "bastard-burgers-solli-oslo",
+      "name": "Bastard Burgers Solli",
+      "address": "Frognerveien 1, 0257 Oslo",
+      "matchName": "bastard burgers solli",
+      "matchStreet": "frognerveien 1",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "bastard-burgers",
+      "slug": "bastard-burgers-torggata-oslo",
+      "name": "Bastard Burgers Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "matchName": "bastard burgers torggata",
+      "matchStreet": "torggata 18",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-aker-brygge-oslo",
+      "identity": "hold",
+      "holds": [
+        "address conflict"
+      ],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-bislett-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-bogstadveien-oslo",
+      "identity": "hold",
+      "holds": [
+        "suffix discrepancy"
+      ],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-frogner-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-grensen-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-hegdehaugsveien-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-sjolyst-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-steen-strom-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-storo-oslo",
+      "identity": "hold",
+      "holds": [
+        "same shopping centre; address discrepancy"
+      ],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-valkyrien-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-wessels-plass-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jonk",
+      "slug": "jonk-colosseum-senter-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [
+        "current logo variant not selected"
+      ],
+      "asset": "two original candidates; selection pending",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jonk",
+      "slug": "jonk-fredensborg-oslo",
+      "identity": "hold",
+      "holds": [
+        "official branch listing corroborates name; address comparison pending",
+        "current logo variant not selected"
+      ],
+      "asset": "two original candidates; selection pending",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jonk",
+      "slug": "jonk-frysja-oslo",
+      "identity": "hold",
+      "holds": [
+        "official branch listing corroborates name; address comparison pending",
+        "current logo variant not selected"
+      ],
+      "asset": "two original candidates; selection pending",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jonk",
+      "slug": "jonk-gronland-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [
+        "current logo variant not selected"
+      ],
+      "asset": "two original candidates; selection pending",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jonk",
+      "slug": "jonk-grorud-oslo",
+      "identity": "hold",
+      "holds": [
+        "suffix discrepancy",
+        "current logo variant not selected"
+      ],
+      "asset": "two original candidates; selection pending",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jonk",
+      "slug": "jonk-holmlia-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [
+        "current logo variant not selected"
+      ],
+      "asset": "two original candidates; selection pending",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "jonk",
+      "slug": "jonk-roa-oslo",
+      "identity": "hold",
+      "holds": [
+        "street and number exact; postcode differs",
+        "current logo variant not selected"
+      ],
+      "asset": "two original candidates; selection pending",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-bogstadveien-oslo",
+      "identity": "hold",
+      "holds": [
+        "suffix discrepancy"
+      ],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-byporten-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-egertorget-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-frogner-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-klingeberg-oslo",
+      "identity": "hold",
+      "holds": [
+        "address conflict"
+      ],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-oslo-city-oslo",
+      "identity": "hold",
+      "holds": [
+        "registry corroborated; current operation unverified"
+      ],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-bjorvika-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-hegdehaugsveien-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-karl-johan-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-solli-plass-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-storo-oslo",
+      "identity": "corroborated under prior review",
+      "holds": [],
+      "asset": "original reviewed",
+      "rights": "unresolved",
+      "enabled": false
+    }
+  ]
+}
