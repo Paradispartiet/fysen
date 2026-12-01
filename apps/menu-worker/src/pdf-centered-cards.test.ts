@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recoverCenteredPdfCards } from "./pdf-centered-cards.js";
+import { recoverCenteredPdfCards, recoverPerPersonPdfMenu } from "./pdf-centered-cards.js";
 import { extractMenuItemsFromPdfLines } from "./pdf-extractor.js";
 import { scopePdfMenuItems } from "./pdf-source-extractor.js";
 
@@ -37,5 +37,27 @@ describe("centered PDF food cards", () => {
     const lines = ["Gyoza 145 kr","I n nehold er: soya 89 kr","Drinks Menu","Whisky 245 kr"];
     const result = scopePdfMenuItems(lines.join("\n"),extractMenuItemsFromPdfLines(lines));
     expect(result.map(x=>x.name)).toEqual(["Gyoza"]);
+  });
+});
+
+describe("mixed compact and fixed-price PDF cards", () => {
+  it("keeps separately priced ice cream choices under an unpriced heading", () => {
+    const raw = [...card("Fondant",100,350,"155,-"),
+      span("Hjemmelaget iskrem",100,250,15,"title",150),
+      span("Matcha-is",100,225,10,"body",60), span("Inneholder: melk",100,215,7,"body",72), span("95,-",100,205,10,"body",32),
+      span("Yuzu-is",100,175,10,"body",54), span("Inneholder: melk",100,165,7,"body",72), span("95,-",100,155,10,"body",32)];
+    expect(recoverCenteredPdfCards(raw).map(c => [c.name,c.price])).toEqual([["Fondant","155"],["Matcha-is","95"],["Yuzu-is","95"]]);
+  });
+  it("uses only the food price for a named per-person menu", () => {
+    const raw = [span("Evening selection",100,600,30,"heading",200),
+      span("Inneholder: egg",100,500,7,"body",80), span("Inneholder: soya",100,400,7,"body",80),
+      span("Inneholder: melk",100,300,7,"body",80), span("720,- pr. person",100,200,10,"body",110),
+      span("Drink pairing menu",100,150,30,"heading",200),span("550,- pr. person",100,70,10,"body",110)];
+    expect(recoverPerPersonPdfMenu(raw)).toEqual({name:"Evening selection (pr. person)",price:"720",description:""});
+    expect(recoverPerPersonPdfMenu(raw.filter(x => x.str !== "Drink pairing menu"))).toBeNull();
+  });
+  it("recognizes letter-spaced drink cover and single malt labels", () => {
+    const lines = ["Gyoza 145 kr", "D r i n k s M e n u", "Okinawa 165 kr", "Nikka Yoichi, single malt 245 kr"];
+    expect(scopePdfMenuItems(lines.join("\n"),extractMenuItemsFromPdfLines(lines)).map(x=>x.name)).toEqual(["Gyoza"]);
   });
 });

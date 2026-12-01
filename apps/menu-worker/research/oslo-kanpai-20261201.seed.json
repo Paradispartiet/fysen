@@ -35,7 +35,7 @@
         }
       },
       "actions": [],
-      "assertionCount": 10,
+      "assertionCount": 19,
       "minimumSourceItems": 60,
       "requiredDishVariants": [
         {
@@ -77,6 +77,42 @@
         {
           "name": "Katsu Soba",
           "priceMinor": 21900
+        },
+        {
+          "name": "Goma wakame",
+          "priceMinor": 6500
+        },
+        {
+          "name": "Unagi yaki",
+          "priceMinor": 18500
+        },
+        {
+          "name": "Hamachi kosho",
+          "priceMinor": 19500
+        },
+        {
+          "name": "Avokado",
+          "priceMinor": 8000
+        },
+        {
+          "name": "Omelett nigiri",
+          "priceMinor": 8000
+        },
+        {
+          "name": "Matcha-is",
+          "priceMinor": 9500
+        },
+        {
+          "name": "Yuzu-is",
+          "priceMinor": 9500
+        },
+        {
+          "name": "Chocolate fondant",
+          "priceMinor": 15500
+        },
+        {
+          "name": "Sanshu",
+          "priceMinor": 15500
         }
       ],
       "forbiddenDishNames": [
@@ -93,7 +129,13 @@
         "Kylling dumplings med ponzu-saus",
         "Fritterte kyllingbiter med nori-krydder",
         "Kokt ris med nori-krydder",
-        "Nikka Yoichi, single malt"
+        "Nikka Yoichi, single malt",
+        "Okinawa",
+        "Med vaniljeis og saltet karamellsaus",
+        "En harmonisk kombinasjon av",
+        "Sjøtangsalat med sesamfrø",
+        "Kingfish med yuzu kosho, kremost, lakserogn og ponzusaus",
+        "Grillet ål med andelever og nori"
       ]
     }
   ]

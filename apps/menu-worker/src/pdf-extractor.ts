@@ -1,4 +1,4 @@
-import { recoverCenteredPdfCards } from "./pdf-centered-cards.js";
+import { recoverCenteredPdfCards, recoverPerPersonPdfMenu } from "./pdf-centered-cards.js";
 import { recoverTypographicPdfRows } from "./pdf-typographic-rows.js";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import {
@@ -8,7 +8,7 @@ import {
   type MenuPriceKind,
 } from "@fysen/menu-core";
 
-export const PDF_EXTRACTOR_VERSION = "pdf-text-v20";
+export const PDF_EXTRACTOR_VERSION = "pdf-text-v21";
 
 export interface ExtractedPdfMenu {
   readonly items: readonly MenuObservedItem[];
@@ -558,6 +558,8 @@ function shouldUseVisualReadingOrder(lines: readonly VisualPdfLine[]): boolean {
 }
 
 function reconstructLines(items: readonly unknown[], page: number): readonly PdfLine[] {
+  const perPerson = recoverPerPersonPdfMenu(items);
+  if (perPerson) return [{ text: `${perPerson.name} ${perPerson.price} kr`, page }];
   const centered = recoverCenteredPdfCards(items);
   if (centered.length) {
     return centered.flatMap(card => [
