@@ -607,6 +607,17 @@ const dovrehallen = {
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
 } as const;
 
+const jafs = {
+  logo: "/restaurants/jafs/logo.png",
+  markerLogo: "/restaurants/jafs/logo.png",
+  markerBacking: "light",
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.norgesgruppen.no/presse/logoarkiv/",
+  logoSourceUrl: "https://www.norgesgruppen.no/globalassets/logoer/ny_jafs_logo_orig.png",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -623,6 +634,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if ((name === "jafs oppsal" && /^haakon tveters vei 67(?: |$)/u.test(address)) ||
+      (name === "jafs stovner" && /^stovner senter 3(?: |$)/u.test(address))) return jafs;
   if (["kafe asylet", "kafé asylet", "asylet"].includes(name) && /^grønland 28(?: |$)/u.test(address)) return asylet;
   if (name === "dovrehallen" && /^storgata 22(?: |$)/u.test(address)) return dovrehallen;
   if (["frognerseteren finstua", "frognerseteren"].includes(name) && /^holmenkollveien 200(?: |$)/u.test(address)) return frognerseteren;
