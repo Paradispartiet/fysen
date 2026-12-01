@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "restaurant": {
+    "slug": "kanpai-izakaya-oslo",
+    "name": "Kanpai Izakaya",
+    "websiteUrl": "https://www.kanpai.no/",
+    "address": "Parkveien 1B, 0350 Oslo",
+    "city": "Oslo",
+    "countryCode": "NO",
+    "latitude": 59.92238570256358,
+    "longitude": 10.73167429316301
+  },
+  "menuSource": {
+    "url": "https://www.kanpai.no/s/Kanpai-Norsk-211025-New.pdf",
+    "sourceType": "pdf",
+    "fetchMode": "http",
+    "userAgent": "FysenMenuBot/0.1",
+    "checkIntervalMinutes": 720,
+    "minimumExpectedItems": 60,
+    "sourceSupport": {
+      "redirectOrigins": [
+        "https://static1.squarespace.com"
+      ],
+      "browserDataOrigins": [],
+      "browserBlockedOrigins": []
+    }
+  },
+  "verification": {
+    "hours": {
+      "status": "unverified",
+      "checkedAt": "2026-12-01",
+      "note": "Independent identity: https://www.kanpai.no/menu and https://virksomhet.brreg.no/nb/oppslag/enheter/924549874 confirm Kanpai at Parkveien 1B. Phone +47 91308248. Address coordinates retained provisionally from existing location record, not proof of shared business identity. Official menu page links this PDF; encoded target https://static1.squarespace.com/static/664b570cfff80600728e0e63/t/69b1d92ff42a2a60bec27090/1773263151839/Kanpai%2BNorsk%2B%2B21.10.25%2BNew.pdf was readable on 2026-12-01. Manual food-page count: 60 unique priced offers including 2 set menus, excluding duplicate Norway meets Japan and drinks. Ten exact food price pairs cross-checked against menu layout. Live worker PDF extraction, full output review, coordinates and hours remain to be verified before promotion. Recheck the official menu-page link on refresh. Do not activate or merge with kagayaki-oslo; issue #1464."
+    }
+  },
+  "actions": [],
+  "qualityAssertions": {
+    "requiredDishNames": [
+      "Chicken karaage",
+      "Edamame",
+      "Rice furikake",
+      "Gyoza",
+      "Crispy mushrooms",
+      "Lechon bun",
+      "Crispy Wan-tan",
+      "Yaki Soba",
+      "Soba Carbonara",
+      "Katsu Soba"
+    ],
+    "requiredDishVariants": [
+      {
+        "name": "Chicken karaage",
+        "priceMinor": 16900
+      },
+      {
+        "name": "Edamame",
+        "priceMinor": 8900
+      },
+      {
+        "name": "Rice furikake",
+        "priceMinor": 6500
+      },
+      {
+        "name": "Gyoza",
+        "priceMinor": 14500
+      },
+      {
+        "name": "Crispy mushrooms",
+        "priceMinor": 16900
+      },
+      {
+        "name": "Lechon bun",
+        "priceMinor": 15500
+      },
+      {
+        "name": "Crispy Wan-tan",
+        "priceMinor": 14500
+      },
+      {
+        "name": "Yaki Soba",
+        "priceMinor": 19900
+      },
+      {
+        "name": "Soba Carbonara",
+        "priceMinor": 25900
+      },
+      {
+        "name": "Katsu Soba",
+        "priceMinor": 21900
+      }
+    ],
+    "forbiddenDishNames": [
+      "Drinks Menu",
+      "Drink pairing menu",
+      "Cocktails",
+      "Mocktails",
+      "Andesteg Ramen",
+      "Karaage Karry"
+    ]
+  }
+}
