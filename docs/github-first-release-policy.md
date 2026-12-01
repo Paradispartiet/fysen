@@ -21,3 +21,9 @@ Owner decision, 2026-12-01: GitHub is the canonical publishing destination. A Ve
 - PR #1469: `cfff49e88349cea846819d7fd8d008df8f1a1c12` on main (PR head `4782c1a9738cc17eff65955e241b1af4afeba7aa`).
 - Adds independent light/dark card logo background, with no new logo assets or activations. Isolated helper passed strict TypeScript and eight focused checks; full CI `46623130130` was queued at merge.
 - This runtime batch supersedes the previous pending #1466/#1458 runtime snapshot. Release the latest qualified main batch; do not deploy the older snapshot afterward. Production release still requires CI qualification and public verification.
+
+## Pending production release: cuisine image cards
+
+- PR #1452 (`806e4beb94bfe2d7ac7ce93604907b9e2c3ee075`) is merged into `main`. The PR CI and mobile/iPad proof passed.
+- Production run https://github.com/Paradispartiet/fysen/actions/runs/46643906419 reached the web deploy step on 2026-12-01. Vercel rejected it with `api-deployments-free-per-day`, so public verification did not run.
+- Include these changes in the latest eligible main batch after the provider quota clears.
