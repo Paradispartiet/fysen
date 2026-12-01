@@ -145,7 +145,59 @@
         "jonk-holmlia-oslo",
         "jonk-roa-oslo"
       ],
-      "review": "Official locations page reports nine branches; seven existing catalog slugs, exact address reconciliation pending."
+      "review": "Official locations page reports nine branches; seven existing catalog slugs, exact address reconciliation pending.",
+      "identityReview": [
+        {
+          "slug": "jonk-colosseum-senter-oslo",
+          "status": "official branch listing corroborates name; address comparison pending",
+          "source": "https://www.jonkburger.no/blank-1"
+        },
+        {
+          "slug": "jonk-fredensborg-oslo",
+          "status": "official branch listing corroborates name; address comparison pending",
+          "source": "https://www.jonkburger.no/blank-1"
+        },
+        {
+          "slug": "jonk-frysja-oslo",
+          "status": "official branch listing corroborates name; address comparison pending",
+          "source": "https://www.jonkburger.no/blank-1"
+        },
+        {
+          "slug": "jonk-gronland-oslo",
+          "status": "official branch listing corroborates name; address comparison pending",
+          "source": "https://www.jonkburger.no/blank-1"
+        },
+        {
+          "slug": "jonk-grorud-oslo",
+          "status": "suffix discrepancy",
+          "source": "https://www.jonkburger.no/grorud",
+          "officialStreet": "Bergensveien 2",
+          "catalogStreet": "Bergensveien 2H"
+        },
+        {
+          "slug": "jonk-holmlia-oslo",
+          "status": "official branch listing corroborates name; address comparison pending",
+          "source": "https://www.jonkburger.no/blank-1"
+        },
+        {
+          "slug": "jonk-roa-oslo",
+          "status": "street and number exact; postcode differs",
+          "source": "https://www.jonkburger.no/roa",
+          "officialStreet": "Tore Hals Mejdells vei 5",
+          "officialPostcode": "0752",
+          "catalogPostcode": "0751"
+        }
+      ],
+      "additionalOfficialBranches": [
+        {
+          "name": "JØNK Mortensrud",
+          "status": "separate intake candidate"
+        },
+        {
+          "name": "JØNK Triaden",
+          "status": "separate intake candidate; not Oslo municipality"
+        }
+      ]
     },
     {
       "id": "smoothiexchange",
@@ -249,7 +301,31 @@
           "address": "Markveien 38",
           "status": "separate intake candidate; verify catalog and menu source"
         }
-      ]
+      ],
+      "logoReview": {
+        "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46632825064/artifacts/15480701119",
+        "originals": [
+          {
+            "file": "smoothiexchange-1.png",
+            "bytes": 35185,
+            "width": 360,
+            "height": 164,
+            "sha256": "1b67d1727e15c05b7f0a037acb6830dc2530f5e2dba3e551445afcb16e049c35",
+            "source": "https://smoothiexchange.com/wp-content/themes/smoothiexchange/assets/images/sx-wordmark-white.png"
+          },
+          {
+            "file": "smoothiexchange-2.png",
+            "bytes": 110827,
+            "width": 1024,
+            "height": 467,
+            "sha256": "444c2a2cf15fd83efe00f4bff62609d60f1e3f1b9e0d66bd660354c60c26deec",
+            "source": "https://smoothiexchange.com/wp-content/uploads/2022/09/SX_Wordmark_White_RGB-01-e1663163466422-1024x467.png"
+          }
+        ],
+        "compactCandidate": "https://smoothiexchange.com/wp-content/themes/smoothiexchange/assets/images/sx-monogram-white.png",
+        "rights": "unresolved",
+        "status": "both original wordmarks hash verified; compact candidate not downloaded"
+      }
     },
     {
       "id": "sumo",
@@ -269,6 +345,33 @@
         "https://sumorestaurant.no/no/restaurants/karl-johan",
         "https://sumorestaurant.no/no/restaurants/solli-plass",
         "https://sumorestaurant.no/no/restaurants/storo"
+      ],
+      "identityReview": [
+        {
+          "slug": "sumo-bjorvika-oslo",
+          "status": "official branch page confirms name; street address still needs independent verification",
+          "source": "https://sumorestaurant.no/no/restaurants/bjorvika"
+        },
+        {
+          "slug": "sumo-hegdehaugsveien-oslo",
+          "status": "official branch page confirms name; street address still needs independent verification",
+          "source": "https://sumorestaurant.no/no/restaurants/hegdehaugsveien"
+        },
+        {
+          "slug": "sumo-karl-johan-oslo",
+          "status": "official branch page confirms name; street address still needs independent verification",
+          "source": "https://sumorestaurant.no/no/restaurants/karl-johan"
+        },
+        {
+          "slug": "sumo-solli-plass-oslo",
+          "status": "official branch page confirms name; street address still needs independent verification",
+          "source": "https://sumorestaurant.no/no/restaurants/solli-plass"
+        },
+        {
+          "slug": "sumo-storo-oslo",
+          "status": "official branch page confirms name; street address still needs independent verification",
+          "source": "https://sumorestaurant.no/no/restaurants/storo"
+        }
       ]
     }
   ],
@@ -277,5 +380,12 @@
     "sha256": "225823fe15003ddfcda5b6191b338602f18af38761ac6aeb36b3c5d334140dd0",
     "decision": "Do not activate: 2021 red/yellow striped serif logo differs from newer dark red sans-serif official candidate. Commons licensing metadata also conflicts. Retain current candidate and hold rights review."
   },
-  "identityReviewDate": "2026-12-01"
+  "identityReviewDate": "2026-12-01",
+  "collectionResult": {
+    "run": 46632825064,
+    "artifact": 15480701119,
+    "originalFiles": 2,
+    "brandsWithFiles": 1,
+    "note": "LETT, JONK, Sumo returned no explicitly downloadable logo image in initial parser. JONK logo img lacks src; LETT and Sumo may use embedded vectors. Do not count those three as verified."
+  }
 }
