@@ -3,8 +3,8 @@
   "restaurant": {
     "slug": "bastard-burgers-solli-oslo",
     "name": "Bastard Burgers Solli",
-    "websiteUrl": null,
-    "address": "Frognerveien 1, 0257 Oslo",
+    "websiteUrl": "https://bastardburgers.com/no/restaurants/solli/",
+    "address": "Frognerveien 1A, 0257 Oslo",
     "city": "Oslo",
     "countryCode": "NO",
     "latitude": 59.91523917463707,
