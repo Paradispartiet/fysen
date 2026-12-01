@@ -1,0 +1,103 @@
+name: Collect Villa Paradiso and Bambus originals
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-villa-bambus-originals.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Collect official header vectors and linked logos
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,urllib.request,html
+          from pathlib import Path
+          from urllib.parse import urlsplit,urljoin
+          from html.parser import HTMLParser
+          import xml.etree.ElementTree as ET
+          out=Path('review');out.mkdir()
+          sites={
+            'villa-paradiso':('https://www.villaparadiso.no/',{'villaparadiso.no','www.villaparadiso.no','cdn.prod.website-files.com','assets.website-files.com'}),
+            'bambus':('https://www.bambussushi.no/',{'bambussushi.no','www.bambussushi.no','bambus.filer.no'})
+          }
+          report={}
+          def fetch(url,hosts,limit):
+              assert urlsplit(url).scheme=='https' and urlsplit(url).hostname in hosts
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert urlsplit(r.geturl()).hostname in hosts
+                  raw=r.read(limit+1)
+              assert 0<len(raw)<=limit
+              return raw
+          def save(raw,brand,rec,source,kind):
+              if raw.startswith(b'\x89PNG\r\n\x1a\n'): ext='png'
+              elif raw[:4]==b'RIFF' and raw[8:12]==b'WEBP': ext='webp'
+              elif raw.startswith(b'\xff\xd8\xff'): ext='jpg'
+              else:
+                  assert b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper()
+                  root=ET.fromstring(raw)
+                  assert root.tag.split('}')[-1]=='svg'
+                  for e in root.iter():
+                      assert e.tag.split('}')[-1] not in {'script','foreignObject','image','animate','animateTransform','set','style'}
+                      for k,v in e.attrib.items():
+                          assert not k.lower().startswith('on')
+                          if k.split('}')[-1]=='href': assert v.startswith('#')
+                          for ref in re.findall(r'url\((.*?)\)',v,re.I): assert ref.strip().strip("'\"").startswith('#')
+                  ext='svg'
+              digest=hashlib.sha256(raw).hexdigest()
+              if any(x['sha256']==digest for x in rec['files']): return
+              name=f'{brand}-{len(rec["files"])+1}.{ext}'
+              (out/name).write_bytes(raw)
+              rec['files'].append({'file':name,'source':source,'kind':kind,'bytes':len(raw),'sha256':digest})
+          class Images(HTMLParser):
+              def __init__(self): super().__init__();self.items=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag in ('img','source','wix-image','wow-image','div','a','link'):
+                      a={k:v for k,v in attrs if v and k in ('src','data-src','srcset','data-image-info','data-image','href','style','alt','aria-label','class','id','title','data-testid')}
+                      if re.search(r'logo|wordmark|monogram|brand.?mark',str(a),re.I):
+                          self.items.append({'tag':tag,'attrs':a})
+          for brand,(page,hosts) in sites.items():
+              rec={'page':page,'files':[],'errors':[],'embedded':[],'references':[],'rights':'unresolved'}
+              report[brand]=rec
+              links=set()
+              try:
+                  data=fetch(page,hosts,6000000)
+                  rec['pageSha256']=hashlib.sha256(data).hexdigest()
+                  doc=data.decode('utf-8','replace')
+                  parser=Images();parser.feed(doc)
+                  rec['references']=parser.items[:60]
+                  for item in parser.items[:60]:
+                      a=item['attrs']
+                      for k in ('src','data-src','href'):
+                          if a.get(k): links.add(urljoin(page,a[k]))
+                      for v in a.values():
+                          # Wix data-image-info retains the original media identifier.
+                          for m in re.finditer(r'(?:wix:image://v1/)?([a-zA-Z0-9_~-]+\.(?:png|svg|webp|jpg))',v,re.I):
+                              if brand=='jonk' and '~mv2' in m.group(1):
+                                  links.add('https://static.wixstatic.com/media/'+m.group(1))
+                  for n,m in enumerate(re.finditer(r'<svg\b[\s\S]*?</svg\s*>',doc,re.I)):
+                      if n>=50: break
+                      raw=m.group().encode()
+                      if len(raw)>300000: continue
+                      ctx=doc[max(0,m.start()-300):m.start()]+m.group()[:350]
+                      hint=bool(re.search(r'logo|wordmark|monogram|brand.?mark',ctx,re.I))
+                      rec['embedded'].append({'index':n,'bytes':len(raw),'logoHint':hint,'context':ctx[:500]})
+                      if hint:
+                          try: save(raw,brand,rec,page+'#embedded-svg-'+str(n),'inline candidate; visual confirmation required')
+                          except Exception as e: rec['errors'].append({'index':n,'error':str(e) or 'invalid or unsafe SVG'})
+              except Exception as e: rec['errors'].append({'page':page,'error':str(e)[:250]})
+              for url in sorted(links)[:12]:
+                  if urlsplit(url).hostname not in hosts: continue
+                  try: save(fetch(url,hosts,2000000),brand,rec,url,'linked candidate; visual confirmation required')
+                  except Exception as e: rec['errors'].append({'url':url,'error':str(e)[:250] or 'invalid or unsafe image'})
+              print(brand,'files',len(rec['files']),'embedded',len(rec['embedded']))
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: villa-bambus-logo-review
+          path: review/
+          retention-days: 30
