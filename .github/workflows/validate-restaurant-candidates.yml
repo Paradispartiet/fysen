@@ -152,7 +152,11 @@ jobs:
             echo "Strict live validation: $manifest"
             # Run each exact-head proof even when another source fails.
             # Do not hide first-pass errors behind batch retries.
-            if pnpm --filter @fysen/menu-worker validate:manifest "$manifest"; then
+            trace_page=""
+            if [[ "$manifest" == "candidates/kanpai-izakaya-oslo.json" ]]; then
+              trace_page="11"
+            fi
+            if FYSEN_PDF_LAYOUT_TRACE_PAGE="$trace_page" pnpm --filter @fysen/menu-worker validate:manifest "$manifest"; then
               echo "PASS: $manifest"
             else
               failures+=("$manifest")

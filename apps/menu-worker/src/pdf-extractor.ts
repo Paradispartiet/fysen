@@ -1189,6 +1189,13 @@ export async function extractPdfMenu(bytes: Uint8Array): Promise<ExtractedPdfMen
     for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
       const page = await document.getPage(pageNumber);
       const content = await page.getTextContent();
+      // Opt-in diagnostic for a single public menu page. Never enabled in production.
+      if (process.env.FYSEN_PDF_LAYOUT_TRACE_PAGE === String(pageNumber)) {
+        console.error("PDF_LAYOUT_TRACE", JSON.stringify(content.items.filter(isTextItem).map(item => ({
+          str: item.str, transform: item.transform, width: item.width,
+          fontName: "fontName" in item ? item.fontName : undefined, hasEOL: item.hasEOL,
+        }))));
+      }
       lines.push(...reconstructLines(content.items, pageNumber));
       page.cleanup();
     }

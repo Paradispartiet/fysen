@@ -31,7 +31,7 @@
         "hours": {
           "status": "unverified",
           "checkedAt": "2026-12-01",
-          "note": "Kitchen hours not independently verified. Identity: official https://www.kanpai.no/menu and Brønnøysund entity 924549874; Parkveien 1B, phone +47 91308248. Address coordinates provisional, independently verify before promotion. Official linked PDF reviewed 2026-12-01: 60 unique priced food offers incl. 2 set menus, excluding duplicates and drinks; ten price pairs cross-checked. Run 46632923810 returned HTTP 200 but pdf-text-v44 extracted 27/60 with title, description, allergen and beverage errors; all ten required price pairs missing. Run 46643855380 stopped before extraction because this note exceeded 1000 characters. Do not lower the quality floor or transfer Kagayaki identity/media. Related issue #1464 and PR #1470."
+          "note": "Kitchen hours not independently verified. Official restaurant https://www.kanpai.no/menu and Brønnøysund entity 924549874 confirm Parkveien 1B. Official 27-page PDF reviewed 2026-12-01: 60 unique priced food offers including two set menus; no duplicate Norway meets Japan or drinks. Run 46647511232 (v47): 59 items, all forbidden drink rows absent; 17/19 required price pairs matched. Page 11 visually confirms Avokado and Omelett nigiri both at 80 NOK. Corrupted title tmeʼneƖƖ nigiri is explicitly forbidden. Preserve quality floor and separate Kagayaki identity. Related #1464 / #1470."
         }
       },
       "actions": [],
@@ -135,7 +135,8 @@
         "En harmonisk kombinasjon av",
         "Sjøtangsalat med sesamfrø",
         "Kingfish med yuzu kosho, kremost, lakserogn og ponzusaus",
-        "Grillet ål med andelever og nori"
+        "Grillet ål med andelever og nori",
+        "tmeʼneƖƖ nigiri"
       ]
     }
   ]
