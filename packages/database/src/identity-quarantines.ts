@@ -12,4 +12,5 @@ export const publicIdentityQuarantineSlugs = [
   "falafel-station-brugata-oslo",
   "fancii-oslo",
   "ferrys-pizzeria-filipstad-oslo",
+  "kagayaki-oslo",
 ] as const;

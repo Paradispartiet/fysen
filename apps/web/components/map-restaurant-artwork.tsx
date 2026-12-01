@@ -10,7 +10,7 @@ export function MapRestaurantArtwork({ restaurant }: { restaurant: { name: strin
   const [failed, setFailed] = useState<string[]>([]);
   const photo = visuals && "photoCredit" in visuals ? visuals : null;
   const interiorPhoto = visuals && "interiorPhoto" in visuals ? visuals.interiorPhoto : null;
-  const interiorSource = visuals && "interiorIllustrationSource" in visuals ? visuals.interiorIllustrationSource : visuals?.sourceUrl;
+  const interiorSource = visuals && "interiorIllustrationSource" in visuals && typeof visuals.interiorIllustrationSource === "string" ? visuals.interiorIllustrationSource : visuals?.sourceUrl;
   const initials = (restaurant.name.match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 2).map(word => Array.from(word)[0]).join("").toLocaleUpperCase("nb-NO") || "R";
   const logo = visuals?.logo;
   const exteriorOriginal = visuals && "exteriorOriginal" in visuals ? visuals.exteriorOriginal : null;
