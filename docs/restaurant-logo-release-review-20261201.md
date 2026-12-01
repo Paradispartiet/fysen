@@ -43,3 +43,14 @@ The Commons indexed record reconfirms CC BY 4.0, author Pizzabaronen 22332233 as
 | Bislett | Not in current official chain list; hold | https://www.pizzabaronen.no/forside/ |
 
 Three branch matches ready for logo identity binding once the graphic is verified. Do not change coordinates or addresses from this review. No activation performed.
+
+## Pizza Baronen — completed visual comparison
+
+Collection run 46653155515 succeeded: https://github.com/Paradispartiet/fysen/actions/runs/46653155515/artifacts/15492296083 . Independently checked both downloaded SHA-256 values against manifest and rendered the two unchanged files for comparison.
+
+| File | Dimensions | SHA-256 | Decision |
+|---|---|---|---|
+| pizza-baronen-commons.jpg | 960 × 620 | `612a5df15a829531723fcde584d11e812cce3a6c30b3b09b923bb8a236dba236` | CC BY 4.0 confirmed by Commons API; historical variant includes phone number 22 33 22 33 inside oval. Not selected as current brand artwork. |
+| official-1.png | 290 × 248 | `558ee784335463b0065432d305b5c6c3c4078f4ef41c264cce2479c4fdaf571f` | Current homepage variant: orange text inside dark oval, white text Siden 1989 beneath. Source https://www.pizzabaronen.no/forside/docs/logo-ver-new.png ; use dark backing to retain white text. Current artwork reuse basis remains unresolved. |
+
+The two variants share the core brand design but differ in lettering and layout. The older file's licence does not automatically cover the newer file. Do not remove the phone number or synthesize a hybrid mark. Three identity-reviewed locations remain candidates for the current original; Lilleaker and Bislett remain on hold. No assets or bindings activated.
