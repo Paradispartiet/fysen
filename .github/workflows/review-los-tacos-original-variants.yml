@@ -1,0 +1,63 @@
+name: Collect official Los Tacos logo variants
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-los-tacos-original-variants.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download exact logo references from official homepage
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,urllib.request
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from html.parser import HTMLParser
+          import xml.etree.ElementTree as ET
+          out=Path('review-output'); out.mkdir()
+          page='https://www.lostacos.no/'
+          assets={
+            'horizontal':'https://cdn.sanity.io/images/0jdvgpij/production/6a55e5260a5a09c78015e0cf1e3a18de24e933b9-114x20.svg',
+            'compact':'https://cdn.sanity.io/images/0jdvgpij/production/cd7b9a3174450997664497d94e5d724af8ad9534-68x43.svg',
+          }
+          def fetch(url,hosts,limit):
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  assert urlsplit(r.geturl()).hostname in hosts
+                  raw=r.read(limit+1)
+              assert 0<len(raw)<=limit
+              return raw
+          html=fetch(page,{'www.lostacos.no','lostacos.no'},3000000)
+          refs=set()
+          class Logos(HTMLParser):
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='img' and a.get('alt')=='Los Tacos Logo': refs.add(a.get('src'))
+          Logos().feed(html.decode('utf-8','replace'))
+          report={'sourcePage':page,'pageSha256':hashlib.sha256(html).hexdigest(),'rights':'unresolved','assets':[]}
+          for name,url in assets.items():
+              assert url in refs, 'Official homepage no longer references '+name
+              raw=fetch(url,{'cdn.sanity.io'},300000)
+              assert b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper()
+              root=ET.fromstring(raw)
+              assert root.tag.split('}')[-1]=='svg'
+              for e in root.iter():
+                  assert e.tag.split('}')[-1] not in {'script','foreignObject','image','animate','animateTransform','set','style'}
+                  for k,v in e.attrib.items():
+                      assert not k.lower().startswith('on')
+                      if k.split('}')[-1]=='href': assert v.startswith('#')
+                      for ref in re.findall(r'url\((.*?)\)',v,re.I): assert ref.strip().strip("'\"").startswith('#')
+              file='los-tacos-'+name+'.svg'
+              (out/file).write_bytes(raw)
+              report['assets'].append({'file':file,'source':url,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'width':root.get('width'),'height':root.get('height'),'viewBox':root.get('viewBox')})
+          (out/'manifest.json').write_text(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: los-tacos-official-original-variants
+          path: review-output/
+          retention-days: 30
