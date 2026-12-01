@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "outputDirectory": "candidates",
+  "concurrency": 1,
+  "restaurants": [
+    {
+      "version": 1,
+      "restaurant": {
+        "slug": "kanpai-izakaya-oslo",
+        "name": "Kanpai Izakaya",
+        "websiteUrl": "https://www.kanpai.no/",
+        "address": "Parkveien 1B, 0350 Oslo",
+        "city": "Oslo",
+        "countryCode": "NO"
+      },
+      "menuSource": {
+        "url": "https://www.kanpai.no/s/Kanpai-Norsk-211025-New.pdf",
+        "sourceType": "pdf",
+        "fetchMode": "http",
+        "userAgent": "FysenMenuBot/0.1",
+        "checkIntervalMinutes": 720,
+        "sourceSupport": {
+          "redirectOrigins": [
+            "https://static1.squarespace.com"
+          ],
+          "browserDataOrigins": [],
+          "browserBlockedOrigins": []
+        }
+      },
+      "verification": {
+        "hours": {
+          "status": "unverified",
+          "checkedAt": "2026-12-01",
+          "note": "Kitchen hours not independently verified. Identity: official https://www.kanpai.no/menu and Brønnøysund entity 924549874; Parkveien 1B, phone +47 91308248. Address coordinates provisional, independently verify before promotion. Official linked PDF reviewed 2026-12-01: 60 unique priced food offers incl. 2 set menus, excluding duplicates and drinks; ten price pairs cross-checked. Run 46632923810 returned HTTP 200 but pdf-text-v44 extracted 27/60 with title, description, allergen and beverage errors; all ten required price pairs missing. Run 46643855380 stopped before extraction because this note exceeded 1000 characters. Do not lower the quality floor or transfer Kagayaki identity/media. Related issue #1464 and PR #1470."
+        }
+      },
+      "actions": [],
+      "assertionCount": 10,
+      "minimumSourceItems": 60,
+      "requiredDishVariants": [
+        {
+          "name": "Chicken karaage",
+          "priceMinor": 16900
+        },
+        {
+          "name": "Edamame",
+          "priceMinor": 8900
+        },
+        {
+          "name": "Rice furikake",
+          "priceMinor": 6500
+        },
+        {
+          "name": "Gyoza",
+          "priceMinor": 14500
+        },
+        {
+          "name": "Crispy mushrooms",
+          "priceMinor": 16900
+        },
+        {
+          "name": "Lechon bun",
+          "priceMinor": 15500
+        },
+        {
+          "name": "Crispy Wan-tan",
+          "priceMinor": 14500
+        },
+        {
+          "name": "Yaki Soba",
+          "priceMinor": 19900
+        },
+        {
+          "name": "Soba Carbonara",
+          "priceMinor": 25900
+        },
+        {
+          "name": "Katsu Soba",
+          "priceMinor": 21900
+        }
+      ],
+      "forbiddenDishNames": [
+        "Drinks Menu",
+        "Drink pairing menu",
+        "Cocktails",
+        "Mocktails",
+        "Andesteg Ramen",
+        "Karaage Karry",
+        "I n nehold er : soya",
+        "I n nehold er: melk, egg",
+        "I n nehold er: fisk",
+        "I n nehold er: egg, melk",
+        "Kylling dumplings med ponzu-saus",
+        "Fritterte kyllingbiter med nori-krydder",
+        "Kokt ris med nori-krydder",
+        "Nikka Yoichi, single malt"
+      ]
+    }
+  ]
+}
