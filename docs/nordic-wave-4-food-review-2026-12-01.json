@@ -281,7 +281,7 @@
         {
           "service": "a-la-carte",
           "source": "https://www.kolmekruunua.fi/menu?menu=paaruoat",
-          "scope": "main-course tab only; incomplete restaurant menu",
+          "scope": "ordinary main-course tab; seven previously recorded prices rechecked unchanged",
           "items": [
             {
               "section": "Pääruoat",
@@ -328,15 +328,247 @@
               "publishEligible": false
             }
           ]
+        },
+        {
+          "service": "a-la-carte",
+          "source": "https://www.kolmekruunua.fi/menu",
+          "scope": "ordinary food tab alkuun",
+          "items": [
+            {
+              "section": "Alkuruoat",
+              "name": "Suolakurkut",
+              "priceMinor": 880,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Toast Skagen",
+              "priceMinor": 1450,
+              "note": "Starter portion; not the bread-tab offer",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Valkosipulietanat",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Aurajuustoetanat",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Kolmen Kruunun kalalautanen",
+              "priceMinor": 1700,
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit",
+              "name": "Bataatti-halloumijuustosalaatti",
+              "priceMinor": 1300,
+              "portion": "Pieni",
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit",
+              "name": "Bataatti-halloumijuustosalaatti",
+              "priceMinor": 2100,
+              "portion": "Iso",
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit",
+              "name": "Kana-Caesarsalaatti",
+              "priceMinor": 1300,
+              "portion": "Pieni",
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit",
+              "name": "Kana-Caesarsalaatti",
+              "priceMinor": 2100,
+              "portion": "Iso",
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit",
+              "name": "Katkarapu-Caesarsalaatti",
+              "priceMinor": 1400,
+              "portion": "Pieni",
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit",
+              "name": "Katkarapu-Caesarsalaatti",
+              "priceMinor": 2200,
+              "portion": "Iso",
+              "publishEligible": false
+            },
+            {
+              "section": "Keitot",
+              "name": "Tomaatti-basilikakeitto",
+              "priceMinor": 1250,
+              "portion": "Pieni",
+              "publishEligible": false
+            },
+            {
+              "section": "Keitot",
+              "name": "Tomaatti-basilikakeitto",
+              "priceMinor": 1800,
+              "portion": "Iso",
+              "publishEligible": false
+            },
+            {
+              "section": "Keitot",
+              "name": "Perinteistä lohikeittoa",
+              "priceMinor": 1500,
+              "portion": "Pieni",
+              "publishEligible": false
+            },
+            {
+              "section": "Keitot",
+              "name": "Perinteistä lohikeittoa",
+              "priceMinor": 2000,
+              "portion": "Iso",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "a-la-carte",
+          "source": "https://www.kolmekruunua.fi/menu?menu=klassikot",
+          "scope": "ordinary food tab klassikot",
+          "items": [
+            {
+              "section": "Klassikkoruoat",
+              "name": "Paistetut silakat",
+              "priceMinor": 2100,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikkoruoat",
+              "name": "Perinteinen pyttipannu",
+              "priceMinor": 2000,
+              "note": "Vegan option available",
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikkoruoat",
+              "name": "Läskisoosi",
+              "priceMinor": 2000,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikkoruoat",
+              "name": "Lihapullat",
+              "priceMinor": 2250,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikkoruoat",
+              "name": "Poronkäristys",
+              "priceMinor": 3000,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikkoruoat",
+              "name": "Wieninleike",
+              "priceMinor": 3000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "a-la-carte",
+          "source": "https://www.kolmekruunua.fi/menu?menu=leivat",
+          "scope": "ordinary food tab leivat",
+          "items": [
+            {
+              "section": "Leivät",
+              "name": "Toast Skagen",
+              "priceMinor": 2500,
+              "note": "Bread-tab serving with salad; distinct from starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Leivät",
+              "name": "Oopperaleipä",
+              "priceMinor": 2000,
+              "publishEligible": false
+            },
+            {
+              "section": "Leivät",
+              "name": "Oskarinleipä",
+              "priceMinor": 2800,
+              "publishEligible": false
+            },
+            {
+              "section": "Leivät",
+              "name": "Metsästäjänleipä",
+              "priceMinor": 2800,
+              "publishEligible": false
+            },
+            {
+              "section": "Leivät",
+              "name": "Lohikappelileipä",
+              "priceMinor": 2800,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "a-la-carte",
+          "source": "https://www.kolmekruunua.fi/menu?menu=jalkiruoat",
+          "scope": "ordinary food tab jalkiruoat",
+          "items": [
+            {
+              "section": "Jälkiruoat",
+              "name": "Rikkaat ritarit",
+              "priceMinor": 1040,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Mustikkapiirakka",
+              "priceMinor": 1080,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Vanhanajan vaniljajäätelöä",
+              "priceMinor": 980,
+              "portion": "2 scoops",
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Suklaabrownie",
+              "priceMinor": 1080,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Sorbettia",
+              "priceMinor": 980,
+              "note": "Ask staff for flavors",
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Lämmintä leipäjuustoa",
+              "priceMinor": 1080,
+              "publishEligible": false
+            }
+          ]
         }
       ],
-      "remainingSources": [
-        "https://www.kolmekruunua.fi/menu",
-        "https://www.kolmekruunua.fi/menu?menu=klassikot",
-        "https://www.kolmekruunua.fi/menu?menu=jalkiruoat"
-      ],
       "notes": [
-        "Review bread tab and all remaining food tabs separately. Exclude drink and group menus."
+        "All five ordinary food tabs manually reviewed; drinks and group tabs excluded.",
+        "Preserve small/large variants and category distinction for Toast Skagen starter versus bread serving.",
+        "Do not infer vegan status for standard dishes when only an alternative is available."
       ]
     },
     {
@@ -350,8 +582,7 @@
         {
           "service": "lunch",
           "source": "https://tholstrup.dk/nyhavns-faergekro/",
-          "scope": "Frokostmenu accordion, smørrebrød and desserts only; not the complete restaurant menu",
-          "localService": "until 17:00",
+          "scope": "ordinary lunch accordion, ten sandwiches and four desserts; buffet separately scoped",
           "items": [
             {
               "section": "Smørrebrød",
@@ -439,12 +670,191 @@
               "publishEligible": false
             }
           ]
+        },
+        {
+          "service": "lunch-buffet",
+          "source": "https://tholstrup.dk/nyhavns-faergekro/",
+          "scope": "Sildebordet accordion; per-person buffet, twelve herring varieties included",
+          "items": [
+            {
+              "section": "Sildebordet",
+              "name": "Sildebord",
+              "priceMinor": 19500,
+              "note": "Per person; do not price individual varieties",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://tholstrup.dk/nyhavns-faergekro/",
+          "scope": "Aftenmenu accordion; current seasonal dinner offerings, including a fixed menu and repeated dessert offers",
+          "items": [
+            {
+              "section": "Fast menu",
+              "name": "3-retters julemenu",
+              "priceMinor": 49500,
+              "note": "Per person; courses not independently priced as part of package",
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Sildebordet som forret",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Gravad laks",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Lune tarteletter",
+              "priceMinor": 12000,
+              "portion": "2 stk.",
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Andesteg",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Stegt flæsk med persillesovs",
+              "priceMinor": 23000,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Finns frikadeller",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Lune tarteletter",
+              "priceMinor": 18500,
+              "portion": "3 stk.",
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Færgekroens juleservering",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Bagt blomkål",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Æbleskiver",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Risalamande",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokoladekage",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Petit fours",
+              "priceMinor": 6500,
+              "portion": "3 stk.",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-lunch-package",
+          "source": "https://tholstrup.dk/nyhavns-faergekro/",
+          "scope": "Julefrokost på et sølvfad accordion; all-day service; minimum two guests, same size for whole table; seasonal end date not stated",
+          "items": [
+            {
+              "section": "Julefrokost",
+              "name": "Den lille julefrokost",
+              "priceMinor": 42500,
+              "note": "Per person; minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Julefrokost",
+              "name": "Den store julefrokost",
+              "priceMinor": 59500,
+              "note": "Per person; minimum two",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-weekend",
+          "source": "https://tholstrup.dk/nyhavns-faergekro/",
+          "scope": "Only extra distinct offers; other listed packages and desserts repeat reviewed scopes; weekend menu takes precedence for listed dates",
+          "serviceDates": [
+            "2026-11-27/2026-11-29",
+            "2026-12-04/2026-12-06",
+            "2026-12-11/2026-12-13"
+          ],
+          "items": [
+            {
+              "section": "Julemenu",
+              "name": "Smørrebrødsbræt",
+              "priceMinor": 29500,
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Julemenu",
+              "name": "Flæskestegssandwich",
+              "priceMinor": 19500,
+              "note": "Per person",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "theatre",
+          "source": "https://tholstrup.dk/nyhavns-faergekro/",
+          "scope": "Advance online booking; arrival 16:30–17:30, table for two hours, max ten guests per booking",
+          "items": [
+            {
+              "section": "Teatermenu",
+              "name": "To retter",
+              "priceMinor": 29500,
+              "note": "Per person; advance booking; salmon and pork courses included",
+              "publishEligible": false
+            },
+            {
+              "section": "Teatermenu",
+              "name": "Chokoladekage",
+              "priceMinor": 7000,
+              "note": "Optional add-on to theatre package only",
+              "publishEligible": false
+            }
+          ]
         }
       ],
       "previousSource": "https://www.nyhavnsfaergekro.dk/menu-frokost",
       "notes": [
-        "Old official URL redirects to operator page. Reconfirm operator page menu boundaries, seasonal validity and all other food menus before import.",
-        "Herring buffet charged per person; do not assign its price to individual herring varieties. Exclude drinks and expired event menus."
+        "Ordinary lunch, buffet and dinner plus separately scoped Christmas/weekend and theatre offers manually reviewed. Ordinary lunch times not explicitly confirmed on reviewed accordion.",
+        "Do not show ordinary service during the exclusive weekend Christmas menu unless confirmed; past dates are historical only. Seasonal menu expiry not stated beyond explicit weekend dates.",
+        "Do not treat dishes in packages as separately priced. Exclude beverages and duplicate copies of packages; preserve repeated dessert entries by service or consolidate only if service conditions are represented.",
+        "Theatre dessert add-on is not ordinary dessert pricing. All special offers require support for restrictions and dates before import."
       ]
     },
     {
