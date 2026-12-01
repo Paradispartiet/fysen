@@ -234,6 +234,89 @@
         "Use Swedish titles to avoid translation inconsistencies (cod is mistranslated in the seasonal box). Price assertions use title anchors."
       ],
       "publishEligible": false
+    },
+    {
+      "restaurantSlug": "old-iceland-laugavegur-reykjavik",
+      "name": "Old Iceland",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Laugavegur 72, 101 Reykjavík, Iceland",
+      "source": "https://www.oldiceland.is/menu",
+      "observedPricedOffers": 16,
+      "sectionCounts": {
+        "starters": 6,
+        "breadSupplement": 1,
+        "mains": 6,
+        "desserts": 3
+      },
+      "priceAssertions": [
+        {
+          "name": "Wild mushroom soup",
+          "priceMinor": 339000
+        },
+        {
+          "name": "Fillet of cod",
+          "priceMinor": 629000
+        },
+        {
+          "name": "Skyr & blueberries",
+          "priceMinor": 299000
+        }
+      ],
+      "constraints": [
+        "Restaurant-owned bilingual page retrieved 2026-12-01 (index crawled yesterday); source has no explicit menu validity interval.",
+        "The same price occurs twice for most titles in dot and comma thousands formats; count once, require agreement.",
+        "Whole ISK amounts stored at existing archive scale 100. Preserve catch-of-the-day restriction. Treat extra bread as a supplement, not a main dish. Stop before drinks and wine sections. No alcohol listings."
+      ],
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "harald-aleksanterinkatu-helsinki",
+      "name": "Viikinkiravintola Harald",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Aleksanterinkatu 21, 00100 Helsinki (Citykäytävä 2. krs)",
+      "source": "https://www.ravintolaharald.fi/menut/",
+      "locationSource": "https://www.ravintolaharald.fi/helsinki/",
+      "observedPricedOffers": 35,
+      "observedNumberedDishTitles": 30,
+      "sectionCounts": {
+        "starterOffers": 7,
+        "mainOffers": 18,
+        "dessertOffers": 10
+      },
+      "priceAssertions": [
+        {
+          "name": "Metsänväen sienikeitto",
+          "priceMinor": 990,
+          "portion": "starter"
+        },
+        {
+          "name": "Metsänväen sienikeitto",
+          "priceMinor": 1390,
+          "portion": "main"
+        },
+        {
+          "name": "Berserkkien possua",
+          "priceMinor": 1990,
+          "portion": "150 g"
+        },
+        {
+          "name": "Berserkkien possua",
+          "priceMinor": 2660,
+          "portion": "300 g"
+        }
+      ],
+      "constraints": [
+        "Official Helsinki location links the shared chain menu; verify location applicability in normal worker before promotion.",
+        "Numbered Finnish à la carte entries 1–30 only; entries 5, 12, 16, 21, 30 each have two explicitly priced portion sizes.",
+        "Preserve exact serving conditions for shared platters, per-person vs total prices and scoop counts; do not multiply alternative flavors into independent offers.",
+        "Three unnumbered side supplements and optional dietary/extra-person surcharges are outside counted scope; keep separate if later supported. Exclude family packages, Christmas lunch, group menus, beverages and gift vouchers.",
+        "Location announces Christmas lunch weekdays 7–22 Dec; do not infer ordinary menu availability during that service."
+      ],
+      "publishEligible": false
     }
   ],
   "held": [
