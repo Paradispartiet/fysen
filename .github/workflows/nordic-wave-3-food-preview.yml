@@ -5,27 +5,28 @@ on:
       - "apps/menu-worker/src/nordic-wave-3-food-*.ts"
       - "docs/nordic-wave-3-food-rows-2026-12-01.json"
       - "docs/nordic-wave-3-finnish-rows-2026-12-01.json"
+      - "docs/nordic-wave-3-final-rows-2026-12-01.json"
       - ".github/workflows/nordic-wave-3-food-preview.yml"
 permissions:
   contents: read
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-node-pnpm
       - run: pnpm --filter @fysen/menu-worker... build
-      - run: pnpm --filter @fysen/menu-worker exec vitest run src/nordic-wave-3-food-preview.test.ts src/nordic-wave-3-food-finnish.test.ts
-      - name: Verify four reviewed food menus
+      - run: pnpm --filter @fysen/menu-worker exec vitest run src/nordic-wave-3-food-preview.test.ts src/nordic-wave-3-food-finnish.test.ts src/nordic-wave-3-food-final.test.ts
+      - name: Verify six reviewed food menus
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/wave3"
           failed=0
-          for source in old-iceland animo kappeli harald; do
+          for source in old-iceland animo kappeli harald aamanns prinsen; do
             if pnpm --filter @fysen/menu-worker exec tsx src/nordic-wave-3-food-probe.ts "$source" > "$RUNNER_TEMP/wave3/$source.json"; then
               python3 -m json.tool "$RUNNER_TEMP/wave3/$source.json" >/dev/null
             else
