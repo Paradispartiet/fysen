@@ -212,7 +212,7 @@ test('Kaffistova uses its official identity and verified building or entrance ad
  const make=address=>restaurantVisuals({name:'Kaffistova',address});
  const p=make("Rosenkrantz' gate 8, 0159 Oslo");
  assert.ok(p);
- assert.equal(p.exterior,null);
+ assert.equal(p.exterior,'/restaurants/kaffistova/exterior-photo.jpg');
  assert.equal(p.logo,'/restaurants/kaffistova/logo.png');
  assert.equal(p.interior,'/restaurants/kaffistova/interior-photo.jpg');
  assert.equal(p.interiorPhoto.photoDate,null);

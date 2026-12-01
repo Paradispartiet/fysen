@@ -390,9 +390,13 @@ const louise = {
 
 const kaffistova = {
  logo: "/restaurants/kaffistova/logo.png",
- exterior: null,
+ logoSourceUrl: "https://www.kaffistova.no/",
+ exterior: "/restaurants/kaffistova/exterior-photo.jpg",
+ photoCredit: "Oslo i Sentrum",
+ photoDate: null,
+ licenseUrl: null,
  interior: "/restaurants/kaffistova/interior-photo.jpg",
- sourceUrl: "https://www.kaffistova.no/",
+ sourceUrl: "https://osloisentrum.no/Virksomhet/kaffistova/",
  interiorPhoto: {
   sourceUrl: "https://www.bondeheimen.no/kaffistova/heim",
   sourceName: "Kaffistova / Hotell Bondeheimen",
