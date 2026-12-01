@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-01",
+  "restaurants": [
+    {
+      "restaurantSlug": "kappeli-etelaesplanadi-helsinki",
+      "name": "Kappeli",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Eteläesplanadi 1, Helsinki",
+      "source": "https://www.raflaamo.fi/fi/ravintola/helsinki/kappeli/menu/14648/kappelin-a-la-carte-1692026-1342027",
+      "englishSource": "https://www.raflaamo.fi/en/restaurant/helsinki/kappeli/menu/14648/kappeli-a-la-carte",
+      "validFrom": "2026-09-16",
+      "validUntil": "2027-04-13",
+      "observedPricedOffers": 21,
+      "observedIndividualOffers": 18,
+      "observedSetMenus": 3,
+      "sectionCounts": {
+        "starters": 4,
+        "soups": 3,
+        "vegetarian": 1,
+        "fish": 2,
+        "meat": 4,
+        "desserts": 4,
+        "menus": 3
+      },
+      "priceAssertions": [
+        {
+          "name": "Kappelin kalalajitelma",
+          "priceMinor": 2190
+        },
+        {
+          "name": "Kappelin kermainen lohikeitto",
+          "priceMinor": 2100
+        },
+        {
+          "name": "Iso Kappelin kermainen lohikeitto",
+          "priceMinor": 2800
+        },
+        {
+          "name": "Metsäsienipithivier",
+          "priceMinor": 3400
+        },
+        {
+          "name": "Petit fours",
+          "priceMinor": 1400
+        },
+        {
+          "name": "Menu Eino Leino",
+          "priceMinor": 7800
+        }
+      ],
+      "constraints": [
+        "Use Finnish primary titles; English source has identical labels for two soup sizes.",
+        "Keep ordinary public prices, never substitute co-op member discounts.",
+        "Do not duplicate the separate fixed-menu page or count courses within set menus as individually priced items.",
+        "Exclude Christmas, children, cafe and lunch menus from this à la carte scope."
+      ],
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "aamanns-1921-kobenhavn",
+      "name": "Aamanns 1921",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Niels Hemmingsens Gade 19-21, 1153 København K",
+      "source": "https://aamanns.dk/restaurant/aamanns-1921/",
+      "validityText": "17 November–28 December; page also labels New Year's Eve 2026",
+      "serviceScopes": [
+        {
+          "service": "lunch",
+          "observedPricedOffers": 20,
+          "sectionCounts": {
+            "sandwiches": 13,
+            "cheeseAndDesserts": 4,
+            "wholeTableMenus": 2,
+            "children": 1
+          },
+          "priceAssertions": [
+            {
+              "name": "Julesmørrebrødsmenu",
+              "priceMinor": 45500
+            },
+            {
+              "name": "Julefrokostmenu",
+              "priceMinor": 65500
+            },
+            {
+              "name": "Petit fours",
+              "priceMinor": 10500
+            },
+            {
+              "name": "Risalamande",
+              "priceMinor": 12000
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "observedPricedOffers": 23,
+          "sectionCounts": {
+            "appetizers": 7,
+            "startersAndSandwiches": 6,
+            "mains": 3,
+            "sharedSide": 1,
+            "cheeseAndDesserts": 4,
+            "wholeTableMenus": 1,
+            "children": 1
+          },
+          "priceAssertions": [
+            {
+              "name": "Aftenmenu",
+              "priceMinor": 74500
+            },
+            {
+              "name": "Risalamande",
+              "priceMinor": 13000
+            },
+            {
+              "name": "Petit fours",
+              "priceMinor": 10500
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        "Preserve lunch and dinner as separate concurrent scopes; prices of some identical dishes differ by service.",
+        "Exclude drinks, wine-inclusive packages, New Year's event and group duplicates from ordinary food extraction.",
+        "Whole-table set menus are conditional; children's item restricted to under 12; per-piece/shared-side qualifiers must be retained.",
+        "Seasonal menu must not persist as current after December 28 without fresh source evidence."
+      ],
+      "publishEligible": false
+    }
+  ],
+  "held": [
+    {
+      "name": "Vigårda Vasagatan 44",
+      "city": "Stockholm",
+      "source": "https://vigarda.se/vasagatan-44/",
+      "reason": "Former location page visible in search snapshot, but linked menu redirected to unrelated gambling content on domain root at review. Do not trust or import domain; independent current operator/source verification required.",
+      "publishEligible": false
+    }
+  ],
+  "nextCandidate": {
+    "name": "Restaurang Tradition",
+    "city": "Stockholm",
+    "address": "Österlånggatan 1, 111 31 Stockholm",
+    "source": "https://www.restaurangtradition.se/menu/",
+    "contactSource": "https://www.restaurangtradition.se/contact-us/",
+    "status": "identity reviewed, menu navigation visible but current linked à la carte document not established; do not use old indexed PDFs",
+    "publishEligible": false
+  }
+}
