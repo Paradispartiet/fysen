@@ -615,3 +615,17 @@ test("restaurant card contrast is independent of marker backing and preserves ex
    assert.equal(restaurantCardLogoBackground({logo}),"#242424");
  }
 });
+
+test('Jafs uses original logo only for confirmed locations', () => {
+  for (const [name, address] of [['Jafs Oppsal', 'Haakon Tveters vei 67'], ['Jafs Stovner', 'Stovner Senter 3']]) {
+    const v = restaurantVisuals({name, address: address + ', Oslo'});
+    assert.equal(v?.logo, '/restaurants/jafs/logo.png');
+    assert.equal(v.exterior, null);
+    assert.equal(v.interior, null);
+    assert.deepEqual(restaurantMarkerArtwork(v), {logo: v.logo, backing: 'light'});
+    assert.equal(restaurantCardLogoBackground(v), '#f5f2ec');
+    assert.equal(restaurantVisuals({name, address: address + '0'}), null);
+    assert.equal(restaurantVisuals({name: 'Other restaurant', address}), null);
+  }
+  assert.equal(restaurantVisuals({name:'Jafs Tøyen', address:'Tøyengata 45A'}), null);
+});
