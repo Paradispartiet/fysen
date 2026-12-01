@@ -113,6 +113,7 @@ integrationDescribe("source-proven identity quarantines in public DB searches", 
         (SELECT count(*)::text FROM fysen.restaurants) AS restaurants,
         (SELECT count(*)::text FROM fysen.menu_items) AS items`,
     );
-    expect(rows.rows[0]).toEqual({ restaurants: "5", items: "5" });
+    const expectedCount = String(publicIdentityQuarantineSlugs.length + 1);
+    expect(rows.rows[0]).toEqual({ restaurants: expectedCount, items: expectedCount });
   });
 });
