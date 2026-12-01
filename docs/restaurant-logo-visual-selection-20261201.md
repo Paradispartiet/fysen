@@ -24,3 +24,9 @@ Accepted size variants: hanami-1..6.png; girotondo-1..2.png. No alteration to or
 Reject den-glade-gris-3..7.png (third-party social icons), statholdergaarden-1,2,4,5.png (awards, partners, distinct downstairs restaurant), hanami-7..11.png (Miso Ramen), girotondo-3.png (Friends Hospitality Group), sushi-dinner-1.png (BRIDGE template logo), grytelokket-1.svg (TikTok). Do not bind these to the reviewed restaurant identities.
 
 Zero files: Arakataka, Kanpai, Dinner, Eckers, Munchies. Sushi Dinner has no usable logo from this run. Recover exact site-specific header asset references before requesting another collection. Usage basis remains unresolved for selected artwork; original review sources and exact branch checks remain in earlier documents. Do not merge review branch wholesale; Vercel independent.
+
+## Targeted recovery, six missing restaurant brands
+
+Examined the previous archive manifests directly. Sushi Dinner normal and mobile header point to http://sushidinner.no/wp-content/uploads/2022/03/71.jpg; old collector correctly rejected non-HTTPS. Retry exact path over HTTPS, exclude WordPress theme-default graphics. Arakataka and Eckers use Wix; their prior manifests expose no logo-labelled image, so inspect actual header image attributes and original Wix media IDs. Kanpai's Squarespace manifest exposed social and navigation SVGs only; inspect header image attributes on /home. Dinner's landing-page manifest had no image references; inspect /nationaltheatret and /barcode independently. Munchies official domain failed DNS resolution from runner; inspect restaurant-managed ordering listing at https://www.semeny.no/public/sted/116munchies without assuming a logo is present. No unverified alternative brand graphic accepted.
+
+Targeted workflow commit 0f471cbf452696245bf01daa6dd1d50da210ef9a on review branch. Seven endpoints, six restaurant brands. Result not yet verified. No new runtime logo bindings in this update.
