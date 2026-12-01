@@ -46,7 +46,7 @@ test("Utforsk matretter is a closed-by-default accordion before the optional pho
 
 test("cuisine overview shows one existing image per category in a three-column grid", () => {
   const imageMap = explorer.split("const cuisineChoiceImages:")[1].split("};")[0];
-  const entries = [...imageMap.matchAll(/^  ("[^"]+"|[^:]+): "(\/[^"]+)",$/gmu)];
+  const entries = [...imageMap.matchAll(/^ {2}("[^"]+"|[^:]+): "(\/[^"]+)",$/gmu)];
   const cuisineSpecs = read("components/cuisine-explorer-data.ts")
     .split("const homeCuisineSpecs:")[1].split("const cuisineSpecs:")[0];
   const names = [...cuisineSpecs.matchAll(/name: "([^"]+)"/gu)].map(([, name]) => name);
