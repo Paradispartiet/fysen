@@ -1,0 +1,68 @@
+name: Collect Jafs official web logo
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-jafs-official-logo.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch the official web and press logo references
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,urllib.request
+          from pathlib import Path
+          from urllib.parse import urljoin,urlsplit
+          from html.parser import HTMLParser
+          out=Path('review');out.mkdir()
+          hosts={'jafs.no','www.jafs.no','norgesgruppen.no','www.norgesgruppen.no'}
+          def fetch(url,limit):
+              assert urlsplit(url).scheme=='https' and urlsplit(url).hostname in hosts
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert urlsplit(r.geturl()).hostname in hosts
+                  raw=r.read(limit+1)
+              assert 0<len(raw)<=limit
+              return raw
+          class Links(HTMLParser):
+              def __init__(self): super().__init__();self.items=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag in ('img','a','source'):
+                      for k in ('src','href','data-src'):
+                          if a.get(k):self.items.append({'url':a[k],'context':str(a)[:350]})
+          report={'sources':[],'files':[],'errors':[],'rights':'Official brand guide and press archive; confirm scope before activation.'}
+          for page in ['https://www.jafs.no/logo/','https://www.norgesgruppen.no/presse/logoarkiv/']:
+              try:
+                  data=fetch(page,4000000)
+                  p=Links();p.feed(data.decode('utf-8','replace'))
+                  refs=[x for x in p.items if re.search(r'jafs|logo',x['context'],re.I)]
+                  report['sources'].append({'page':page,'sha256':hashlib.sha256(data).hexdigest(),'refs':refs[:100]})
+                  for x in refs[:100]:
+                      url=urljoin(page,x['url'])
+                      if urlsplit(url).hostname not in hosts or not re.search(r'jafs|logo',url,re.I):continue
+                      if 'norgesgruppen' in urlsplit(page).hostname and 'jafs' not in url.lower():continue
+                      if not re.search(r'\.(png|jpe?g|webp)(\?|$)',url,re.I):continue
+                      try:
+                          raw=fetch(url,3000000)
+                          ext='png' if raw.startswith(b'\x89PNG\r\n\x1a\n') else 'jpg' if raw.startswith(b'\xff\xd8\xff') else 'webp' if raw[:4]==b'RIFF' and raw[8:12]==b'WEBP' else None
+                          if not ext:continue
+                          h=hashlib.sha256(raw).hexdigest()
+                          if any(y['sha256']==h for y in report['files']):continue
+                          name=f'jafs-{len(report["files"])+1}.{ext}'
+                          (out/name).write_bytes(raw)
+                          report['files'].append({'file':name,'source':url,'page':page,'bytes':len(raw),'sha256':h})
+                          if len(report['files'])>=10:break
+                      except Exception as e:report['errors'].append({'url':url,'error':str(e)[:200]})
+              except Exception as e:report['errors'].append({'page':page,'error':str(e)[:200]})
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print('Candidates:',len(report['files']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jafs-official-logo-review
+          path: review/
+          retention-days: 30
