@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { restaurantVisuals } from "../lib/restaurant-visuals";
+import { restaurantVisuals, restaurantCardLogoBackground } from "../lib/restaurant-visuals";
 import { withPublicBasePath } from "../lib/public-path";
 import styles from "./restaurant-map.module.css";
 
@@ -21,7 +21,7 @@ export function MapRestaurantArtwork({ restaurant }: { restaurant: { name: strin
 
   return <section className={styles.artwork} aria-label="Restaurantens visuelle identitet">
     {logo && !failed.includes(logo) ? (
-      <img className={styles.restaurantLogo} src={withPublicBasePath(logo)} alt={restaurant.name + " – logo"} width={100} height={48} onError={() => setFailed(previous => [...previous, logo])} />
+      <img className={styles.restaurantLogo} style={{ backgroundColor: restaurantCardLogoBackground(visuals) }} src={withPublicBasePath(logo)} alt={restaurant.name + " – logo"} width={100} height={48} onError={() => setFailed(previous => [...previous, logo])} />
     ) : <span className={styles.monogram} aria-hidden="true">{initials}</span>}
     {scenes.length > 0 && <div className={styles.scenes}>
       {scenes.map(scene => {

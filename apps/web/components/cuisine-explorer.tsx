@@ -21,7 +21,7 @@ import { discoveryCoverage } from "../lib/dish-discovery";
 import { menuEvidenceLabel, type MenuEvidenceKind } from "../lib/menu-evidence-label";
 import type { ArchivedMatlystCoverage } from "../lib/archived-matlyst-coverage";
 import { dishSearchHref, withPublicBasePath } from "../lib/public-path";
-import { restaurantVisuals } from "../lib/restaurant-visuals";
+import { restaurantVisuals, restaurantCardLogoBackground } from "../lib/restaurant-visuals";
 import { rankRestaurantsByDistance, type Coordinates } from "../lib/restaurant-distance";
 import {
   homeCuisines,
@@ -199,7 +199,7 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
   const identity = (
     <>
       {visuals?.logo && failedLogo !== visuals.logo ? (
-        <img className="cuisineExploreRestaurantLogo" src={withPublicBasePath(visuals.logo)}
+        <img className="cuisineExploreRestaurantLogo" style={{ backgroundColor: restaurantCardLogoBackground(visuals) }} src={withPublicBasePath(visuals.logo)}
           alt="" width={64} height={38} loading="lazy" decoding="async"
           onError={() => setFailedLogo(visuals.logo)} />
       ) : (
