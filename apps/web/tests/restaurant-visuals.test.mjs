@@ -615,3 +615,15 @@ test("restaurant card contrast is independent of marker backing and preserves ex
    assert.equal(restaurantCardLogoBackground({logo}),"#242424");
  }
 });
+
+test('Bastard Burgers press original is scoped to Torggata', () => {
+  const v = restaurantVisuals({name:'Bastard Burgers Torggata',address:'Torggata 18, 0181 Oslo'});
+  assert.equal(v?.logo, '/restaurants/bastard-burgers/logo.png');
+  assert.equal(v.exterior, null);
+  assert.equal(v.interior, null);
+  assert.equal(restaurantMarkerArtwork(v), null);
+  assert.equal(restaurantCardLogoBackground(v), '#f5f2ec');
+  assert.equal(restaurantVisuals({name:'Bastard Burgers Torggata',address:'Torggata 180'}), null);
+  assert.equal(restaurantVisuals({name:'Bastard Burgers Solli',address:'Frognerveien 1'}), null);
+  assert.equal(restaurantVisuals({name:'Other restaurant',address:'Torggata 18'}), null);
+});

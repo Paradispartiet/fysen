@@ -607,6 +607,16 @@ const dovrehallen = {
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
 } as const;
 
+const bastardBurgers = {
+  logo: "/restaurants/bastard-burgers/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://bastardburgers.com/no/media/",
+  logoSourceUrl: "https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -623,6 +633,7 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (name === "bastard burgers torggata" && /^torggata 18(?: |$)/u.test(address)) return bastardBurgers;
   if (["kafe asylet", "kafé asylet", "asylet"].includes(name) && /^grønland 28(?: |$)/u.test(address)) return asylet;
   if (name === "dovrehallen" && /^storgata 22(?: |$)/u.test(address)) return dovrehallen;
   if (["frognerseteren finstua", "frognerseteren"].includes(name) && /^holmenkollveien 200(?: |$)/u.test(address)) return frognerseteren;
