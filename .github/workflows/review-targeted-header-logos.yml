@@ -1,0 +1,123 @@
+name: Recover missing restaurant header logos
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-targeted-header-logos.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Collect official header graphics and logo references
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,urllib.request,html
+          from pathlib import Path
+          from urllib.parse import urlsplit,urljoin
+          from html.parser import HTMLParser
+          import xml.etree.ElementTree as ET
+          out=Path('review');out.mkdir()
+          sites={
+            'arakataka':('https://www.arakataka.no/',{'arakataka.no','www.arakataka.no','static.wixstatic.com'}),
+            'kanpai':('https://www.kanpai.no/home',{'kanpai.no','www.kanpai.no','images.squarespace-cdn.com','static1.squarespace.com'}),
+            'dinner-national':('https://www.dinner.no/nationaltheatret',{'dinner.no','www.dinner.no','cdn.prod.website-files.com','assets.website-files.com'}),
+            'dinner-barcode':('https://www.dinner.no/barcode',{'dinner.no','www.dinner.no','cdn.prod.website-files.com','assets.website-files.com'}),
+            'eckers':('https://www.eckers.no/',{'eckers.no','www.eckers.no','static.wixstatic.com'}),
+            'munchies':('https://www.semeny.no/public/sted/116munchies',{'semeny.no','www.semeny.no','meny.semeny.no'}),
+            'sushi-dinner':('https://sushidinner.no/',{'sushidinner.no','www.sushidinner.no'})
+          }
+          report={}
+          def fetch(url,hosts,limit):
+              assert urlsplit(url).scheme=='https' and urlsplit(url).hostname in hosts
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert urlsplit(r.geturl()).hostname in hosts
+                  raw=r.read(limit+1)
+              assert 0<len(raw)<=limit
+              return raw
+          def save(raw,brand,rec,source,kind):
+              if raw.startswith(b'\x89PNG\r\n\x1a\n'): ext='png'
+              elif raw[:4]==b'RIFF' and raw[8:12]==b'WEBP': ext='webp'
+              elif raw.startswith(b'\xff\xd8\xff'): ext='jpg'
+              else:
+                  assert b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper()
+                  root=ET.fromstring(raw)
+                  assert root.tag.split('}')[-1]=='svg'
+                  for e in root.iter():
+                      assert e.tag.split('}')[-1] not in {'script','foreignObject','image','animate','animateTransform','set','style'}
+                      for k,v in e.attrib.items():
+                          assert not k.lower().startswith('on')
+                          if k.split('}')[-1]=='href': assert v.startswith('#')
+                          for ref in re.findall(r'url\((.*?)\)',v,re.I): assert ref.strip().strip("'\"").startswith('#')
+                  ext='svg'
+              digest=hashlib.sha256(raw).hexdigest()
+              if any(x['sha256']==digest for x in rec['files']): return
+              name=f'{brand}-{len(rec["files"])+1}.{ext}'
+              (out/name).write_bytes(raw)
+              rec['files'].append({'file':name,'source':source,'kind':kind,'bytes':len(raw),'sha256':digest})
+          class Images(HTMLParser):
+              def __init__(self): super().__init__();self.items=[];self.header=False;self.header_items=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='header' or dict(attrs).get('id')=='SITE_HEADER': self.header=True
+                  if self.header and tag in ('img','wix-image','wow-image','source'):
+                      self.header_items.append({'tag':tag,'attrs':dict(attrs)})
+                  if tag in ('img','source','wix-image','wow-image','div','a','link','meta','header','use','object'):
+                      a={k:v for k,v in attrs if v and k in ('src','data-src','srcset','data-image-info','data-image','href','style','alt','aria-label','class','id','title','data-testid','data-srcset','content','property','data','xlink:href')}
+                      if re.search(r'logo|wordmark|monogram|brand.?mark',str(a),re.I):
+                          self.items.append({'tag':tag,'attrs':a})
+              def handle_endtag(self,tag):
+                  if tag=='header': self.header=False
+          for brand,(page,hosts) in sites.items():
+              rec={'page':page,'files':[],'errors':[],'embedded':[],'references':[],'rights':'unresolved'}
+              report[brand]=rec
+              links=set()
+              if brand=='sushi-dinner': links.add('https://sushidinner.no/wp-content/uploads/2022/03/71.jpg')
+              try:
+                  data=fetch(page,hosts,6000000)
+                  rec['pageSha256']=hashlib.sha256(data).hexdigest()
+                  doc=data.decode('utf-8','replace')
+                  parser=Images();parser.feed(doc)
+                  rec['references']=parser.items[:60]
+                  rec['headerReferences']=parser.header_items[:30]
+                  for item in parser.header_items[:20]+parser.items[:60]:
+                      a=item['attrs']
+                      for k in ('src','data-src','href','data','xlink:href'):
+                          if a.get(k): links.add(urljoin(page,a[k]))
+                      for v in a.values():
+                          # Wix data-image-info retains the original media identifier.
+                          for m in re.finditer(r'(?:wix:image://v1/)?([a-zA-Z0-9_~-]+\.(?:png|svg|webp|jpg))',v,re.I):
+                              if brand in {'arakataka','eckers'} and '~mv2' in m.group(1):
+                                  links.add('https://static.wixstatic.com/media/'+m.group(1))
+                  # Look for asset references missed by the tag parser, including CSS and JSON.
+                  for m in re.finditer(r"""(?:https?://|//|/)[^"'<> \t\r\n()\\]{1,600}""",doc):
+                      candidate=m.group()
+                      if re.search(r'logo|wordmark|brand.?mark',candidate,re.I) and re.search(r'\.(svg|png|webp|jpe?g)(?:\?|$)',candidate,re.I):
+                          links.add(urljoin(page,html.unescape(candidate)))
+                  for n,m in enumerate(re.finditer(r'<svg\b[\s\S]*?</svg\s*>',doc,re.I)):
+                      if n>=50: break
+                      raw=m.group().encode()
+                      if len(raw)>300000: continue
+                      ctx=doc[max(0,m.start()-300):m.start()]+m.group()[:350]
+                      hint=bool(re.search(r'logo|wordmark|monogram|brand.?mark',ctx,re.I))
+                      rec['embedded'].append({'index':n,'bytes':len(raw),'logoHint':hint,'context':ctx[:500]})
+                      if hint:
+                          try: save(raw,brand,rec,page+'#embedded-svg-'+str(n),'inline candidate; visual confirmation required')
+                          except Exception as e: rec['errors'].append({'index':n,'error':str(e) or 'invalid or unsafe SVG'})
+              except Exception as e: rec['errors'].append({'page':page,'error':str(e)[:250]})
+              # Prefer the restaurant-specific HTTPS source, never a theme default.
+              links={re.sub(r'^http://','https://',u) for u in links}
+              ranked=sorted(links,key=lambda u:(0 if '/2022/03/71.jpg' in u else 1 if re.search(r'logo|wordmark',u,re.I) else 2,u))
+              for url in ranked[:14]:
+                  if urlsplit(url).hostname not in hosts or '/wp-content/themes/' in url: continue
+                  try: save(fetch(url,hosts,2000000),brand,rec,url,'linked candidate; visual confirmation required')
+                  except Exception as e: rec['errors'].append({'url':url,'error':str(e)[:250] or 'invalid or unsafe image'})
+              print(brand,'files',len(rec['files']),'embedded',len(rec['embedded']))
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: targeted-header-logo-review
+          path: review/
+          retention-days: 30
