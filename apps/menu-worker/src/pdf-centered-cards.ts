@@ -58,8 +58,44 @@ function rows(raw: readonly unknown[]): Run[] {
   return result;
 }
 
+/** Source-reviewed repair for the exact broken embedded glyph mapping on
+ * the mixed Nigiri page. Require both corrupted titles, the adjacent encoded
+ * price, matching font/baseline geometry and independent page anchors.
+ * Never infer a price from a missing or changed glyph sequence. */
+function repairReviewedNigiriGlyphs(raw: readonly unknown[]): readonly unknown[] {
+  const spans = raw.filter(isSpan);
+  if (!["Nigiri", "Goma wakame", "Unagi yaki"].every(name =>
+    spans.some(s => s.str === name))) return raw;
+  const unique = (str: string) => {
+    const matches = spans.filter(s => s.str === str);
+    return matches.length === 1 ? matches[0] : undefined;
+  };
+  const avocado = unique("\u0001\u01b5oka\u0108o");
+  const omelette = unique("tme\u0149e\u0196\u0196 nigiri");
+  const digits = unique(" \u030d\u0305");
+  const suffix = unique("\u0372");
+  if (!avocado || !omelette || !digits || !suffix) return raw;
+  const x = (s: Span) => Number(s.transform?.[4]);
+  const y = (s: Span) => Number(s.transform?.[5]);
+  const size = (s: Span) => Math.hypot(Number(s.transform?.[0]), Number(s.transform?.[1]));
+  const w = (s: Span) => Number(s.width);
+  const group = [avocado, omelette, digits, suffix];
+  if (!avocado.fontName || !group.every(s => s.fontName === avocado.fontName
+    && [x(s), y(s), size(s), w(s)].every(Number.isFinite)
+    && Math.abs(size(s) - size(avocado)) < 0.1)
+    || Math.abs(y(digits)-y(suffix)) > 0.1
+    || Math.abs((y(avocado)-y(digits))/size(avocado)-1.375) > 0.05
+    || Math.abs((x(suffix)-x(digits))/size(avocado)-1.156) > 0.05
+    || Math.abs((x(avocado)+w(avocado)/2)-(x(digits)+x(suffix)+w(suffix))/2) > size(avocado)
+    || y(omelette) >= y(digits) || Math.abs(x(omelette)+w(omelette)/2-x(avocado)-w(avocado)/2) > size(avocado)) return raw;
+  return raw.flatMap(item => item === avocado ? [{...avocado, str:"Avokado"}]
+    : item === omelette ? [{...omelette, str:"Omelett nigiri"}]
+    : item === digits ? [{...digits, str:"80,-", width:x(suffix)+w(suffix)-x(digits)}]
+    : item === suffix ? [] : [item]);
+}
+
 export function recoverCenteredPdfCards(raw: readonly unknown[]): readonly CenteredCard[] {
-  const lines = rows(raw);
+  const lines = rows(repairReviewedNigiriGlyphs(raw));
   if (!lines.some(r => metadata(r.text))) return [];
   const prices = lines.filter(r => priced(r.text));
   const compact = lines.some(r => compactSection(r.text));

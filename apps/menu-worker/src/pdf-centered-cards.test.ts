@@ -61,3 +61,24 @@ describe("mixed compact and fixed-price PDF cards", () => {
     expect(scopePdfMenuItems(lines.join("\n"),extractMenuItemsFromPdfLines(lines)).map(x=>x.name)).toEqual(["Gyoza"]);
   });
 });
+
+describe("reviewed broken Nigiri font mapping", () => {
+  it("decodes only the exact source glyphs and their observed geometry", () => {
+    const raw = [
+      span("Nigiri",481,773.57,18,"title",41.4),
+      span("\u0001\u01b5oka\u0108o",338.2356,694.79744,12.004416,"title",48.0896),
+      span(" \u030d\u0305",329.790006,678.291368,12.004416,"title",0),
+      span("\u0372",347.287443,678.291368,12.004416,"title",7.250667),
+      span("tme\u0149e\u0196\u0196 nigiri",344.825357,645.279032,12.004416,"title",82.2301),
+      span("Inneholder: egg",339,634.775168,7,"body",51),
+      span("80,-",339.3,619.269464,12.004416,"body",21.3),
+      ...card("Unagi yaki",163,120,"185,-"),
+      ...card("Goma wakame",488,99,"65,-"),
+    ];
+    const pairs = recoverCenteredPdfCards(raw).map(c => [c.name,c.price]);
+    expect(pairs).toContainEqual(["Avokado","80"]);
+    expect(pairs).toContainEqual(["Omelett nigiri","80"]);
+    const changed = raw.map(s => s.str === "\u0372" ? {...s,str:"X"} : s);
+    expect(recoverCenteredPdfCards(changed).map(c=>c.name)).not.toContain("Avokado");
+  });
+});

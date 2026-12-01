@@ -8,7 +8,7 @@ import {
   type MenuPriceKind,
 } from "@fysen/menu-core";
 
-export const PDF_EXTRACTOR_VERSION = "pdf-text-v21";
+export const PDF_EXTRACTOR_VERSION = "pdf-text-v22";
 
 export interface ExtractedPdfMenu {
   readonly items: readonly MenuObservedItem[];
@@ -1189,13 +1189,6 @@ export async function extractPdfMenu(bytes: Uint8Array): Promise<ExtractedPdfMen
     for (let pageNumber = 1; pageNumber <= pageCount; pageNumber += 1) {
       const page = await document.getPage(pageNumber);
       const content = await page.getTextContent();
-      // Opt-in diagnostic for a single public menu page. Never enabled in production.
-      if (process.env.FYSEN_PDF_LAYOUT_TRACE_PAGE === String(pageNumber)) {
-        console.error("PDF_LAYOUT_TRACE", JSON.stringify(content.items.flatMap(item => "str" in item ? [{
-          str: item.str, transform: item.transform, width: item.width,
-          fontName: item.fontName, hasEOL: item.hasEOL,
-        }] : [])));
-      }
       lines.push(...reconstructLines(content.items, pageNumber));
       page.cleanup();
     }
