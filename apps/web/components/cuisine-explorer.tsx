@@ -34,6 +34,21 @@ import { foodTypesForCuisine, matchingCuisineFoodType } from "./cuisine-food-typ
 import { FoodIllustration } from "./food-illustration";
 import { CuisineCountryFlag } from "./cuisine-country-flag";
 
+const cuisineChoiceImages: Readonly<Record<string, string>> = {
+  Asiatisk: "/dish-images/ramen-thumb-512.avif",
+  Indisk: "/dish-images/butter-chicken-thumb-512.avif",
+  "Fast food": "/dish-images/cheeseburger-thumb-512.avif",
+  Italiensk: "/dish-images/pizza-margherita-thumb-512.avif",
+  Midtøsten: "/dish-images/hummus-thumb-512.avif",
+  Mexicansk: "/dish-images/tacos-al-pastor-thumb-512.avif",
+  Afrikansk: "/dish-images/koshari-thumb-512.avif",
+  Fransk: "/food-icons/croissant.svg",
+  Spansk: "/food-icons/rice.svg",
+  Gresk: "/food-icons/olive.svg",
+  Amerikansk: "/dish-images/grillet-biff-thumb-512.avif",
+  Nordisk: "/dish-images/rekesmorbrod-thumb-512.avif",
+};
+
 type RestaurantExample = DishBrowseRestaurantExample & {
   /** Verified archive examples include the original menu URL. Both sources may include a menu date. */
   readonly sourceUrl?: string;
@@ -507,19 +522,25 @@ export function CuisineExplorer({
         <div className="cuisineBrowseInside">
           <ul className="cuisineBrowseList" lang={locale} aria-label={resultText(locale, "chooseCuisine")}>
             {homeCuisines.map((cuisine) => (
-                <li key={cuisine.name}>
-                  <button
-                    type="button"
-                    className="cuisineBrowseChoice"
-                    aria-haspopup="dialog"
-                    onClick={(event) => openCuisine(cuisine, event.currentTarget)}
-                  >
-                    <span className="cuisineBrowseChoiceName">{cuisineLabel(cuisine.name, locale)}</span>
-                    <span className="cuisineBrowseChoiceCount">
-                      {browseText(locale,cuisine.areas.length === 1 ? "subOne" : "subMany",{count:cuisine.areas.length})}
-                    </span>
-                  </button>
-                </li>
+              <li key={cuisine.name}>
+                <button
+                  type="button"
+                  className="cuisineBrowseChoice"
+                  aria-haspopup="dialog"
+                  onClick={(event) => openCuisine(cuisine, event.currentTarget)}
+                >
+                  <img
+                    className="cuisineBrowseChoiceImage"
+                    src={withPublicBasePath(cuisineChoiceImages[cuisine.name] ?? "/food-icons/soup.svg")}
+                    alt=""
+                    width={512}
+                    height={512}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="cuisineBrowseChoiceName">{cuisineLabel(cuisine.name, locale)}</span>
+                </button>
+              </li>
             ))}
           </ul>
         </div>

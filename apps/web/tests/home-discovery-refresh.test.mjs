@@ -44,6 +44,25 @@ test("Utforsk matretter is a closed-by-default accordion before the optional pho
   assert.match(css, /\.cuisineBrowsePreview:focus-visible/u);
 });
 
+test("cuisine overview shows one existing image per category in a three-column grid", () => {
+  const imageMap = explorer.split("const cuisineChoiceImages:")[1].split("};")[0];
+  const entries = [...imageMap.matchAll(/^ {2}("[^"]+"|[^:]+): "(\/[^"]+)",$/gmu)];
+  const cuisineSpecs = read("components/cuisine-explorer-data.ts")
+    .split("const homeCuisineSpecs:")[1].split("const cuisineSpecs:")[0];
+  const names = [...cuisineSpecs.matchAll(/name: "([^"]+)"/gu)].map(([, name]) => name);
+  assert.equal(names.length, 12);
+  assert.deepEqual(entries.map(([, name]) => name.replaceAll('"', "")), names);
+  assert.equal(new Set(entries.map(([, , asset]) => asset)).size, 12);
+  for (const [, , asset] of entries) {
+    assert.ok(readFileSync(path.join(web, "public", asset.slice(1))).length > 0);
+  }
+  assert.match(explorer, /className="cuisineBrowseChoiceImage"/u);
+  assert.doesNotMatch(explorer, /cuisineBrowseChoiceCount/u);
+  const grids = [...css.matchAll(/\.cuisineBrowseInside \.cuisineBrowseList\s*\{([^}]+)\}/gu)];
+  assert.equal(grids.length, 1);
+  assert.match(grids[0][1], /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/u);
+});
+
 test("kitchen dialog keeps regions and illustrated food types behind separate closed accordions", () => {
   assert.match(explorer, /<details className="cuisineExploreFilter cuisineExploreAreas" name="cuisine-discovery-filter">/u);
   assert.match(explorer, /<details className="cuisineExploreFilter cuisineExploreFoodTypes" name="cuisine-discovery-filter">/u);
