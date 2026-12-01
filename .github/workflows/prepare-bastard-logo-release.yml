@@ -1,0 +1,87 @@
+name: Prepare Bastard Burgers logo candidate
+on:
+  push:
+    branches: [fysen-bastard-logo-release-20261201]
+    paths: ['.github/workflows/prepare-bastard-logo-release.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reviewed press original and exact branch
+        run: |
+          python - <<'PY'
+          import hashlib,json,struct,urllib.request
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          source='https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png'
+          expected='42e244f4bbee4a96bb628c974d521d1f9a4dd55e255c7393c568c31ea90b2a46'
+          req=urllib.request.Request(source,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+          with urllib.request.urlopen(req,timeout=20) as response:
+              assert urlsplit(response.geturl()).hostname in ('bastardburgers.com','www.bastardburgers.com')
+              raw=response.read(3000001)
+          assert hashlib.sha256(raw).hexdigest()==expected
+          assert raw.startswith(b'\x89PNG\r\n\x1a\n')
+          assert struct.unpack('>II',raw[16:24])==(1920,1256)
+          row=json.loads(Path('apps/menu-worker/catalog/bastard-burgers-torggata-oslo.json').read_text())['restaurant']
+          assert row['name']=='Bastard Burgers Torggata' and row['address'].split(',')[0]=='Torggata 18'
+          target=Path('apps/web/public/restaurants/bastard-burgers/logo.png')
+          assert not target.exists()
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_bytes(raw)
+          p=Path('apps/web/lib/restaurant-visuals.ts')
+          src=p.read_text()
+          anchor='function normalized(value: string): string {'
+          assert src.count(anchor)==1 and 'const bastardBurgers =' not in src
+          src=src.replace(anchor,'''const bastardBurgers = {
+            logo: "/restaurants/bastard-burgers/logo.png",
+            markerLogo: null,
+            cardBacking: "light",
+            exterior: null,
+            interior: null,
+            sourceUrl: "https://bastardburgers.com/no/media/",
+            logoSourceUrl: "https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png",
+          } as const;
+
+          '''+anchor)
+          anchor='  const name = normalized(restaurant.name);'
+          assert src.count(anchor)==1
+          src=src.replace(anchor,anchor+'''
+            if (name === "bastard burgers torggata" && /^torggata 18(?: |$)/u.test(address)) return bastardBurgers;''')
+          p.write_text(src)
+          t=Path('apps/web/tests/restaurant-visuals.test.mjs')
+          with t.open('a') as file:
+              file.write("""
+          test('Bastard Burgers press original is scoped to Torggata', () => {
+            const v = restaurantVisuals({name:'Bastard Burgers Torggata',address:'Torggata 18, 0181 Oslo'});
+            assert.equal(v?.logo, '/restaurants/bastard-burgers/logo.png');
+            assert.equal(v.exterior, null);
+            assert.equal(v.interior, null);
+            assert.equal(restaurantMarkerArtwork(v), null);
+            assert.equal(restaurantCardLogoBackground(v), '#f5f2ec');
+            assert.equal(restaurantVisuals({name:'Bastard Burgers Torggata',address:'Torggata 180'}), null);
+            assert.equal(restaurantVisuals({name:'Bastard Burgers Solli',address:'Frognerveien 1'}), null);
+            assert.equal(restaurantVisuals({name:'Other restaurant',address:'Torggata 18'}), null);
+          });
+          """)
+          Path('docs/restaurant-logo-bastard-release-candidate-20261201.md').write_text(
+              '# Bastard Burgers candidate\n\n'
+              'Exact PNG offered for download on the official media page: https://bastardburgers.com/no/media/ . '
+              'Torggata 18 confirmed at https://bastardburgers.com/no/restaurants/torggata/ . '
+              'Prepared for limited referential identification; a separate directory-use licence is not established. '
+              'Draft only pending rights decision. Solli excluded (1 versus 1A). Full original unchanged; plain map dot pending compact suitability. '
+              'No menus, coordinates or photos changed. SHA-256: '+expected+'\n')
+          PY
+          node --experimental-strip-types --test apps/web/tests/restaurant-visuals.test.mjs
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/public/restaurants/bastard-burgers/logo.png apps/web/lib/restaurant-visuals.ts apps/web/tests/restaurant-visuals.test.mjs docs/restaurant-logo-bastard-release-candidate-20261201.md
+          git commit -m "Stage verified Bastard Burgers Torggata logo candidate"
+          git push origin HEAD:fysen-bastard-logo-release-20261201
