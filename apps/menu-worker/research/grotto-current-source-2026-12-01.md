@@ -6,3 +6,6 @@
 - Before promotion, inspect the current PDF and all actual extracted name/price variants, check bilingual duplicates, shared plates and oyster quantity/price binding, remove drinks and allergen labels, and set independently source-backed minimum and representative assertions. Do not borrow any prices from old PDFs.
 - Official venue hours Tue–Sun 17:00–23:30, Mon closed; last seating Tue–Sat 21:00, Sun 20:00. Do not equate with kitchen closing hours.
 - Existing Oslo restaurant import PR #1478 is independent; no catalog, public archive or deployment changes in this PR.
+
+## Address reconciliation, 2026-12-01
+Run 46665541380 stopped before PDF retrieval: Kartverket returned no Oslo address point matching the published postcode for Hallings gate 5. Oslo byleksikon https://oslobyleksikon.no/side/Stensberggata identifies Stensberggata 11 as formerly Hallings gate 5. Brønnøysund https://virksomhet.brreg.no/nb/oppslag/underenheter/931565443 independently confirms Grotto's current registered physical address Stensberggata 11, 0170 Oslo. Official website https://www.grottooslo.no/ explicitly lists both addresses. Use the current registered address for Kartverket lookup; retain Hallings gate 5 as the restaurant's public entrance and delivery address. Do not invent entrance coordinates or weaken the postal/municipality checks. Menu retrieval remains untested.
