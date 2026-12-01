@@ -90,9 +90,9 @@ test('Karl Johan retains its identity and official chain logo with scenes withhe
   const byporten = restaurantVisuals({ name: 'Egon Byporten', address: 'Jernbanetorget 6' });
   assert.ok(visuals && byporten);
   assert.equal(visuals.exterior, null);
-  assert.equal(byporten.exterior, null);
+  assert.equal(byporten.exterior, '/restaurants/egon-byporten/exterior-photo.jpg');
   assert.equal(visuals.interior, null);
-  assert.equal(byporten.interior, null);
+  assert.equal(byporten.interior, '/restaurants/egon-byporten/interior-photo.jpg');
   assert.equal(visuals.logo, byporten.logo);
   assert.deepEqual(restaurantVisuals({ ...branch, id: 'live-uuid' }), visuals);
   assert.equal(restaurantVisuals({ ...branch, address: 'Karl Johans gate 370' }), null);
@@ -222,7 +222,7 @@ test('Kaffistova uses its official identity and verified building or entrance ad
  assert.equal(make('Kristian IVs gate 20'),null);
 });
 
-test('all eight Egon illustrations remain withheld after accuracy review', () => {
+test('Egon Byporten uses official photos while other branches keep scenes withheld', () => {
  for (const [name,address] of [
  ['Egon Byporten','Jernbanetorget 6'],
  ['Egon Karl Johan','Karl Johans gate 37'],
@@ -232,8 +232,8 @@ test('all eight Egon illustrations remain withheld after accuracy review', () =>
  ]) {
  const p=restaurantVisuals({name,address});
  assert.ok(p);
- assert.equal(p.exterior,null);
- assert.equal(p.interior,null);
+ assert.equal(p.exterior,name === 'Egon Byporten' ? '/restaurants/egon-byporten/exterior-photo.jpg' : null);
+ assert.equal(p.interior,name === 'Egon Byporten' ? '/restaurants/egon-byporten/interior-photo.jpg' : null);
  assert.equal(p.logo,'/restaurants/egon-byporten/logo.svg');
  }
 });

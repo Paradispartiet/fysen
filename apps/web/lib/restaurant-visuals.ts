@@ -198,9 +198,21 @@ const tgiFridaysBranches: ReadonlyArray<readonly [string, string]> = [
 
 const byporten = {
   logo: "/restaurants/egon-byporten/logo.svg",
-  exterior: null,
-  interior: null,
-  sourceUrl: "https://egon.no/restauranter/oslo/egon-byporten",
+  logoSourceUrl: "https://egon.no/no/restauranter/oslo/egon-byporten",
+  exterior: "/restaurants/egon-byporten/exterior-photo.jpg",
+  interior: "/restaurants/egon-byporten/interior-photo.jpg",
+  sourceUrl: "https://egon.no/no/restauranter/oslo/egon-byporten",
+  photoCredit: "Egon",
+  photoDate: null,
+  licenseUrl: null,
+  interiorPhoto: {
+    sourceUrl: "https://egon.no/no/restauranter/oslo/egon-byporten",
+    sourceName: "Egon Byporten",
+    photoCredit: "Egon",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
 } as const;
 
 const karlJohan = {
