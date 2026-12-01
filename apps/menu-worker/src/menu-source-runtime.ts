@@ -9,7 +9,7 @@ import {
 } from "./html-sibling-price-card-recovery.js";
 import { BrowserMenuClient } from "./browser-client.js";
 import { FESTNINGEN_BILINGUAL_VERSION, recoverFestningenBilingualDinner } from "./html-festningen-bilingual-dinner.js";
-import { HTML_PARALLEL_LANGUAGE_PRICE_VERSION, recoverParallelLeadingPriceMenu, recoverParallelTrailingPriceMenu } from "./html-parallel-language-price.js";
+import { HTML_PARALLEL_LANGUAGE_PRICE_VERSION, recoverParallelLeadingPriceMenu, recoverParallelTrailingPriceMenu, recoverParallelInlineTitleMenu } from "./html-parallel-language-price.js";
 import {
   HTML_HYPHEN_PRICED_FOOD_RECOVERY_VERSION,
   recoverHyphenDescriptionPricedFoodItems,
@@ -603,7 +603,7 @@ export async function extractMenuSource(
     const fullVisibleText = extractHtmlVisibleText(recoveryHtml);
     assertExtractionMethodForSourceType(sourceType, extracted.method);
     const parallelLanguageItems = extracted.method === "html_heuristic"
-      ? recoverParallelLeadingPriceMenu(recoveryHtml) ?? recoverParallelTrailingPriceMenu(recoveryHtml)
+      ? recoverParallelLeadingPriceMenu(recoveryHtml) ?? recoverParallelTrailingPriceMenu(recoveryHtml) ?? recoverParallelInlineTitleMenu(recoveryHtml)
       : null;
     if (parallelLanguageItems !== null) {
       return { items: parallelLanguageItems, method: extracted.method, extractorVersion: HTML_RUNTIME_EXTRACTOR_VERSION };

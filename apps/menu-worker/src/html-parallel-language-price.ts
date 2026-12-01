@@ -1,7 +1,8 @@
 import { createMenuItemSourceKey, normalizeDishName, type MenuObservedItem } from "@fysen/menu-core";
+import { load } from "cheerio";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
-export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v1";
+export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v2";
 const linesOf = (html: string) => extractHtmlVisibleText(html).split("\n").map(s => s.trim()).filter(Boolean);
 const price = (line: string) => {
   const m = /^(?:(?:kr\.?|nok)\s*)?([1-9]\d{1,3})\s*(?:,\s*-|kr\.?|nok)$/iu.exec(line);
@@ -91,4 +92,49 @@ export function recoverParallelTrailingPriceMenu(html: string): readonly MenuObs
   if(firstPrice!==2||!title(children[0]??"")||!title(children[1]??""))return null;
   result.push(item(children[0]!+" (barn under 12 år)",price(children[firstPrice]!)!,"Barnemeny",children.slice(0,3),result.length));
   return result.length>=18?dedupe(result):null;
+}
+
+/** A bilingual food card contains two complete titles in separate inline
+ * elements and a price immediately following its heading. Never split a
+ * concatenated string by guessing the language boundary. The section and
+ * ordering restrictions must also be explicit in the same source. */
+export function recoverParallelInlineTitleMenu(html: string): readonly MenuObservedItem[] | null {
+  const $ = load(html);
+  const lines = linesOf(html);
+  if (!lines.some(s => /torsdag til lørdag.*13.*10 retter/iu.test(s)) ||
+      !lines.some(s => /søndager.*omakase/iu.test(s))) return null;
+  const sections = [/^Forrett\s*Starter$/iu,/^Mellomrett\s*Entrée$/iu,/^Hovedrett\s*Main$/iu,/^Dessert\s*Dessert$/iu];
+  const starts = sections.map(re => lines.findIndex(s => re.test(s)));
+  const end = lines.findIndex((s,i)=>i>starts[3]! && /^Keyser Experience$/iu.test(s));
+  if (starts.some((s,i)=>s<0||(i>0&&s<=starts[i-1]!)) || end<0) return null;
+  const headingTitles = new Map<string,string>();
+  $("h5").each((_, el) => {
+    const h = $(el);
+    // Prefer two complete inline translations; reject nested ambiguous
+    // candidates and incomplete title fragments.
+    const parts = h.children().toArray().map(e=>$(e).text().normalize("NFKC").replace(/\s+/gu," ").trim()).filter(Boolean);
+    if (parts.length !== 2 || !parts.every(s=>s.split("·").length===3 && title(s))) return;
+    const whole = h.text().normalize("NFKC").replace(/\s+/gu," ").trim();
+    if (whole.replace(/\s/gu,"")!==parts.join("").replace(/\s/gu,"")) return;
+    headingTitles.set(whole,parts[0]!);
+  });
+  const result: MenuObservedItem[]=[];
+  for (let k=0;k<4;k++){
+    const part=lines.slice(starts[k]!+1,starts[k+1]??end);
+    for(let i=0;i<part.length;i++){
+      const row=part[i]!;
+      const name=headingTitles.get(row);
+      if(!name)continue;
+      const amount=/^([1-9]\d{1,3})(?:\s*(?:,-|kr\.?|nok))?$/iu.exec(part[i+1]??"");
+      if(!amount)return null;
+      const next=part.slice(i+2).findIndex(s=>headingTitles.has(s));
+      const block=part.slice(i,next<0?part.length:i+2+next);
+      if(block.length<4)return null;
+      const observed=item(name,Number(amount[1])*100,["Forrett","Mellomrett","Hovedrett","Dessert"][k]!,block,result.length);
+      result.push({...observed,description:"À la carte mandag–onsdag. Torsdag–lørdag kun smaksmenyer; søndag omakase."});
+    }
+  }
+  // All current individually priced course headings must be represented.
+  // Snacks and package offers have different semantics and are not inferred.
+  return result.length>=10 && result.length===dedupe(result).length ? result : null;
 }

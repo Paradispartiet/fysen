@@ -178,7 +178,7 @@
         "countryCode": "NO"
       },
       "menuSource": {
-        "url": "https://keysersocial.no/meny/",
+        "url": "https://keysersocial.no/meny",
         "sourceType": "html",
         "fetchMode": "http",
         "userAgent": "FysenMenuBot/0.1",
@@ -193,7 +193,7 @@
         "hours": {
           "status": "unverified",
           "checkedAt": "2026-12-01",
-          "note": "Official Oslo site identifies Frognerveien 9c and org 929027329. New official bilingual HTML menu inspected 2026-12-01 lists ten individually priced food courses plus shared snack serving and two package prices; beverage sections must not enter food output. Verify exact Norwegian titles and whether standalone ordering is available before promotion; do not assign shared snack or set price to component dishes. Last booking times are not verified kitchen hours."
+          "note": "Official /meny (no trailing slash) current bilingual food cards reviewed 2026-12-01; /meny/ is also indexed as an older menu summary. Ten individually priced named courses, plus shared snacks and packages not counted in this floor. À la carte Mon–Wed only; Thu–Sat tasting menus, Sun omakase. Do not promote until ordering restrictions can be communicated in the public dish view. Kitchen hours unverified."
         }
       },
       "actions": [],

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recoverParallelLeadingPriceMenu, recoverParallelTrailingPriceMenu } from "./html-parallel-language-price.js";
+import { recoverParallelLeadingPriceMenu, recoverParallelTrailingPriceMenu, recoverParallelInlineTitleMenu } from "./html-parallel-language-price.js";
 const html=(lines:string[])=>"<body>"+lines.map(s=>"<p>"+s+"</p>").join("")+"</body>";
 const leading=(n:string,e:string,p:number)=>[p+",-",n,"med tilbehør",p+",-",e,"with garnish","Allergener / allergens: melk / milk"];
 const daily=(n:string,e:string,p:number)=>[p+",-",n,"Spør din servitør",p+",-",e,"Ask your waiter"];
@@ -25,4 +25,17 @@ describe("parallel bilingual price bindings",()=>{
  const duplicate=rows.slice();duplicate.splice(5,0,"199,-");
  expect(recoverParallelTrailingPriceMenu(html(duplicate))).toBeNull();
  });
+});
+
+it("keeps separate inline translations and does not import unpriced snacks or drinks",()=>{
+  const card=(n:string,p:number)=>"<h5><span>"+n+" · Ris · Urter</span><span>"+n+" · Rice · Herbs</span></h5><p>"+p+"</p><p>Beskrivelse. Description.</p><p>Soya Soy</p>";
+  const cards=(n:string,k:number)=>Array.from({length:k},(_,i)=>card(n+" "+(i+1),155+i*10)).join("");
+  const source="<body><p>Torsdag til lørdag er det bare mulig å velge mellom våre 13 &amp; 10 retter. På søndager serverer vi vår Omakase-meny.</p><h3>Snacks Snacks</h3><h5>Unpriced snack</h5><h3>Forrett Starter</h3>"+cards("Forrett",3)+"<h3>Mellomrett Entrée</h3>"+cards("Mellomrett",3)+"<h3>Hovedrett Main</h3>"+cards("Hovedrett",3)+"<h3>Dessert Dessert</h3>"+cards("Sorbet",1)+"<h4>Keyser Experience</h4><p>895 per person</p><h3>Øl Beer</h3>"+card("Beer",120)+"</body>";
+  const result=recoverParallelInlineTitleMenu(source);
+  expect(result?.length).toBe(10);
+  expect(result?.[0]?.name).toBe("Forrett 1 · Ris · Urter");
+  expect(result?.[0]?.description).toContain("mandag–onsdag");
+  expect(result?.some(r=>r.name.includes("Beer"))).toBe(false);
+  expect(recoverParallelInlineTitleMenu(source.replace("Torsdag til lørdag","På hverdager"))).toBeNull();
+  expect(recoverParallelInlineTitleMenu(source.replace(/<\/span><span>/g," "))).toBeNull();
 });
