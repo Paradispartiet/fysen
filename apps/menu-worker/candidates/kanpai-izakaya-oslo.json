@@ -29,7 +29,7 @@
     "hours": {
       "status": "unverified",
       "checkedAt": "2026-12-01",
-      "note": "Independent identity: https://www.kanpai.no/menu and https://virksomhet.brreg.no/nb/oppslag/enheter/924549874 confirm Kanpai at Parkveien 1B. Phone +47 91308248. Address coordinates retained provisionally from existing location record, not proof of shared business identity. Official menu page links this PDF; encoded target https://static1.squarespace.com/static/664b570cfff80600728e0e63/t/69b1d92ff42a2a60bec27090/1773263151839/Kanpai%2BNorsk%2B%2B21.10.25%2BNew.pdf was readable on 2026-12-01. Manual food-page count: 60 unique priced offers including 2 set menus, excluding duplicate Norway meets Japan and drinks. Ten exact food price pairs cross-checked against menu layout. Live worker PDF extraction, full output review, coordinates and hours remain to be verified before promotion. Recheck the official menu-page link on refresh. Do not activate or merge with kagayaki-oslo; issue #1464."
+      "note": "Independent identity: https://www.kanpai.no/menu and https://virksomhet.brreg.no/nb/oppslag/enheter/924549874 confirm Kanpai at Parkveien 1B. Phone +47 91308248. Address coordinates retained provisionally from existing location record, not proof of shared business identity. Official menu page links this PDF; encoded target https://static1.squarespace.com/static/664b570cfff80600728e0e63/t/69b1d92ff42a2a60bec27090/1773263151839/Kanpai%2BNorsk%2B%2B21.10.25%2BNew.pdf was readable on 2026-12-01. Manual food-page count: 60 unique priced offers including 2 set menus, excluding duplicate Norway meets Japan and drinks. Ten exact food price pairs cross-checked against menu layout. Live worker PDF extraction, full output review, coordinates and hours remain to be verified before promotion. Recheck the official menu-page link on refresh. Do not activate or merge with kagayaki-oslo; issue #1464. Live validation run 46632923810: HTTP 200 and pdf-text-v44, but 27/60 observed items and all 10 named price assertions missing. PDF visual review confirms centered bold titles with body/allergen/price beneath each card; source reading order sometimes places title after price. Do not lower minimum or substitute description strings. Added concrete forbidden outputs to protect future recovery; general geometry-aware card parsing and beverage exclusion still required."
     }
   },
   "actions": [],
@@ -94,7 +94,15 @@
       "Cocktails",
       "Mocktails",
       "Andesteg Ramen",
-      "Karaage Karry"
+      "Karaage Karry",
+      "I n nehold er : soya",
+      "I n nehold er: melk, egg",
+      "I n nehold er: fisk",
+      "I n nehold er: egg, melk",
+      "Kylling dumplings med ponzu-saus",
+      "Fritterte kyllingbiter med nori-krydder",
+      "Kokt ris med nori-krydder",
+      "Nikka Yoichi, single malt"
     ]
   }
 }
