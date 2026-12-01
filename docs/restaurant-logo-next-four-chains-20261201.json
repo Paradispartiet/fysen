@@ -29,7 +29,7 @@
     {
       "id": "jonk",
       "page": "https://www.jonkburger.no/",
-      "locations": "https://www.jonkburger.no/",
+      "locations": "https://www.jonkburger.no/blank-1",
       "contact": "kontakt@jonkburger.no",
       "catalogSlugs": [
         "jonk-colosseum-senter-oslo",
@@ -40,7 +40,7 @@
         "jonk-holmlia-oslo",
         "jonk-roa-oslo"
       ],
-      "review": "pending exact branch identity and original logo; do not activate based on slug alone"
+      "review": "Official locations page reports nine branches; seven existing catalog slugs, exact address reconciliation pending."
     },
     {
       "id": "smoothiexchange",
@@ -77,7 +77,19 @@
         "sumo-solli-plass-oslo",
         "sumo-storo-oslo"
       ],
-      "review": "pending exact branch identity and original logo; do not activate based on slug alone"
+      "review": "pending exact branch identity and original logo; do not activate based on slug alone",
+      "officialBranchPages": [
+        "https://sumorestaurant.no/no/restaurants/bjorvika",
+        "https://sumorestaurant.no/no/restaurants/hegdehaugsveien",
+        "https://sumorestaurant.no/no/restaurants/karl-johan",
+        "https://sumorestaurant.no/no/restaurants/solli-plass",
+        "https://sumorestaurant.no/no/restaurants/storo"
+      ]
     }
-  ]
+  ],
+  "bigBiteCommonsReview": {
+    "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46623529274/artifacts/15474403408",
+    "sha256": "225823fe15003ddfcda5b6191b338602f18af38761ac6aeb36b3c5d334140dd0",
+    "decision": "Do not activate: 2021 red/yellow striped serif logo differs from newer dark red sans-serif official candidate. Commons licensing metadata also conflicts. Retain current candidate and hold rights review."
+  }
 }
