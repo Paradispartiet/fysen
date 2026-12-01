@@ -22,8 +22,113 @@
       ],
       "review": "pending exact branch identity and original logo; do not activate based on slug alone",
       "identityWarnings": [
-        "Storo absent from retrieved official restaurant list; do not assume current operation.",
-        "Aker Brygge source snapshot mentions renovation; confirm reopening independently."
+        "Storo corroborated by chain and centre; earlier absence warning superseded. Keep address discrepancy visible.",
+        "Aker Brygge listed by chain and shopping district at Grundingen 3; catalog 1 requires correction review. Do not infer temporary closure."
+      ],
+      "identityReview": [
+        {
+          "slug": "lett-aker-brygge-oslo",
+          "catalogStreet": "Grundingen 1",
+          "officialStreet": "Grundingen 3",
+          "status": "address conflict",
+          "note": "Official restaurant and Aker Brygge list number 3; retain catalog unchanged pending address and coordinates reconciliation.",
+          "source": "https://lett.family/no",
+          "additionalSources": [
+            "https://www.akerbrygge.no/restaurant/lett"
+          ]
+        },
+        {
+          "slug": "lett-bislett-oslo",
+          "catalogStreet": "Thereses gate 52A",
+          "officialStreet": "Thereses gate 52A",
+          "status": "exact",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        },
+        {
+          "slug": "lett-bogstadveien-oslo",
+          "catalogStreet": "Bogstadveien 39D",
+          "officialStreet": "Bogstadveien 39",
+          "status": "suffix discrepancy",
+          "note": "Verify entrance suffix.",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        },
+        {
+          "slug": "lett-frogner-oslo",
+          "catalogStreet": "Frognerveien 8",
+          "officialStreet": "Frognerveien 8",
+          "status": "exact",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        },
+        {
+          "slug": "lett-grensen-oslo",
+          "catalogStreet": "Akersgata 45",
+          "officialStreet": "Akersgata 45",
+          "status": "exact",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        },
+        {
+          "slug": "lett-hegdehaugsveien-oslo",
+          "catalogStreet": "Hegdehaugsveien 32",
+          "officialStreet": "Hegdehaugsveien 32",
+          "status": "exact",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        },
+        {
+          "slug": "lett-sjolyst-oslo",
+          "catalogStreet": "Karenslyst allé 9",
+          "officialStreet": "Karenslyst Allé 9",
+          "status": "exact",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        },
+        {
+          "slug": "lett-steen-strom-oslo",
+          "catalogStreet": "Nedre Slottsgate 8",
+          "officialStreet": "Nedre Slottsgate 8",
+          "status": "exact",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        },
+        {
+          "slug": "lett-storo-oslo",
+          "catalogStreet": "Vitaminveien 7-9",
+          "officialStreet": "Vitaminveien 11",
+          "status": "same shopping centre; address discrepancy",
+          "note": "Thon confirms branch and centre address 7-9; chain lists 11. No closure inferred.",
+          "source": "https://lett.family/no",
+          "additionalSources": [
+            "https://www.thonsenter.info/storo/sommer/lett-har-apnet/",
+            "https://thonsenter.info/storo/lett/"
+          ]
+        },
+        {
+          "slug": "lett-valkyrien-oslo",
+          "catalogStreet": "Valkyriegata 3",
+          "officialStreet": "Valkyriegata 3",
+          "status": "exact",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        },
+        {
+          "slug": "lett-wessels-plass-oslo",
+          "catalogStreet": "Akersgata 18",
+          "officialStreet": "Akersgata 18",
+          "status": "exact",
+          "source": "https://lett.family/no",
+          "additionalSources": []
+        }
+      ],
+      "additionalOfficialBranches": [
+        {
+          "name": "LETT Klingenberg",
+          "address": "Klingenberggata 7",
+          "status": "separate intake candidate; verify catalog and menu source"
+        }
       ]
     },
     {
@@ -64,7 +169,87 @@
         "height": 467,
         "backing": "dark",
         "visualReview": "Official footer image, white two-line wordmark on transparent/dark display. No recoloring or cropping. Not yet downloaded and hashed; reuse permission unresolved."
-      }
+      },
+      "identityReview": [
+        {
+          "slug": "smoothiexchange-bogstadveien-oslo",
+          "catalogStreet": "Bogstadveien 46A",
+          "officialStreet": "Bogstadveien 46",
+          "status": "suffix discrepancy",
+          "note": "Verify entrance suffix.",
+          "source": "https://smoothiexchange.com/locations/",
+          "additionalSources": []
+        },
+        {
+          "slug": "smoothiexchange-byporten-oslo",
+          "catalogStreet": "Jernbanetorget 6",
+          "officialStreet": "Jernbanetorget 6",
+          "status": "exact",
+          "source": "https://smoothiexchange.com/locations/",
+          "additionalSources": []
+        },
+        {
+          "slug": "smoothiexchange-egertorget-oslo",
+          "catalogStreet": "Karl Johans gate 20",
+          "officialStreet": "Karl Johans gate 20",
+          "status": "exact",
+          "source": "https://smoothiexchange.com/locations/",
+          "additionalSources": []
+        },
+        {
+          "slug": "smoothiexchange-frogner-oslo",
+          "catalogStreet": "Niels Juels gate 31",
+          "officialStreet": "Niels Juels gate 31",
+          "status": "exact",
+          "source": "https://smoothiexchange.com/locations/",
+          "additionalSources": []
+        },
+        {
+          "slug": "smoothiexchange-klingeberg-oslo",
+          "catalogStreet": "Olav Vs gate 6",
+          "officialStreet": "Olav Vs gate 4",
+          "status": "address conflict",
+          "note": "Official order page confirms 4; Wolt source says 6. Resolve source and coordinates before activation.",
+          "source": "https://smoothiexchange.com/locations/",
+          "additionalSources": [
+            "https://order.ninito.com/no/group/sx/oslo",
+            "https://wolt.com/nb/nor/oslo/restaurant/smoothiexchange"
+          ]
+        },
+        {
+          "slug": "smoothiexchange-oslo-city-oslo",
+          "catalogStreet": "Stenersgata 1A",
+          "officialStreet": null,
+          "status": "registry corroborated; current operation unverified",
+          "note": "Registered branch matches address, but not found in reviewed official location list. Do not infer closure.",
+          "source": "https://smoothiexchange.com/locations/",
+          "additionalSources": [
+            "https://virksomhet.brreg.no/nb/oppslag/underenheter/920369502"
+          ]
+        }
+      ],
+      "additionalOfficialBranches": [
+        {
+          "name": "SmoothieXchange Storo",
+          "address": "Vitaminveien 9",
+          "status": "separate intake candidate; verify catalog and menu source"
+        },
+        {
+          "name": "SmoothieXchange CC Vest",
+          "address": "Lilleakerveien 16",
+          "status": "separate intake candidate; verify catalog and menu source"
+        },
+        {
+          "name": "SmoothieXchange Oslo S",
+          "address": "Jernbanetorget 1",
+          "status": "separate intake candidate; verify catalog and menu source"
+        },
+        {
+          "name": "SmoothieXchange Grünerløkka",
+          "address": "Markveien 38",
+          "status": "separate intake candidate; verify catalog and menu source"
+        }
+      ]
     },
     {
       "id": "sumo",
@@ -91,5 +276,6 @@
     "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46623529274/artifacts/15474403408",
     "sha256": "225823fe15003ddfcda5b6191b338602f18af38761ac6aeb36b3c5d334140dd0",
     "decision": "Do not activate: 2021 red/yellow striped serif logo differs from newer dark red sans-serif official candidate. Commons licensing metadata also conflicts. Retain current candidate and hold rights review."
-  }
+  },
+  "identityReviewDate": "2026-12-01"
 }
