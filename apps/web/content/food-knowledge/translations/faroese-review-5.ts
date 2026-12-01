@@ -439,4 +439,4 @@ export const faroeseArticleReview5 = {
       ]
     }
   }
-} as const satisfies Readonly<Record<string, { summary: string; body: ArticleBody }>>>;
+} as const satisfies Readonly<Record<string, { summary: string; body: ArticleBody }>>;
