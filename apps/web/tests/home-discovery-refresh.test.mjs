@@ -68,7 +68,7 @@ test("kitchens open with all geography and only twelve proposals before opt-in e
   assert.match(explorer, /seenNames\.has\(name\)/u);
 });
 
-test("kitchen dishes use enlarged imagery and opt-in restaurant examples without inventing availability", () => {
+test("kitchen dishes use enlarged thumbnails and opt-in restaurant examples without inventing availability", () => {
   const styles = read("styles/cuisine-explorer-v2-3.css");
   assert.match(explorer, /className="cuisineExploreDishIdentity"/u);
   assert.match(explorer, /<DishPhotoThumbnail dishId=\{dish\.id\} label=\{dish\.label\} \/>/u);
@@ -93,7 +93,7 @@ test("kitchen dishes use enlarged imagery and opt-in restaurant examples without
   assert.equal(visualText("nb", "interior"), "Interiør · Illustrasjon");
   assert.match(styles, /\.cuisineExploreDishIdentity \.dishPhotoSmall/u);
   assert.match(styles, /\.cuisineExploreDishIdentity \.dishPhotoSmall\s*\{\s*width: 54px;\s*height: 54px/u);
-  assert.match(styles, /\.cuisineExploreDishIdentity \.dishPhotoSmall\s*\{\s*width: 48px;\s*height: 48px/u);
+  assert.match(styles, /@media \(max-width: 580px\)\s*\{[\s\S]*?\.cuisineExploreDishIdentity \.dishPhotoSmall\s*\{\s*width: 48px;\s*height: 48px/u);
   assert.match(styles, /\.cuisineExploreRestaurantNames/u);
 });
 

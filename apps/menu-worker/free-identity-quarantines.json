@@ -28,6 +28,13 @@
       "expectedSourceUrl": "https://semeny.no/sted/ferryspizzeria",
       "issue": "https://github.com/Paradispartiet/fysen/issues/1142",
       "quarantinedAt": "2026-11-05"
+    },
+    {
+      "code": "identity-unverified",
+      "slug": "kagayaki-oslo",
+      "expectedSourceUrl": "https://semeny.no/sted/kagayaki",
+      "issue": "https://github.com/Paradispartiet/fysen/issues/1464",
+      "quarantinedAt": "2026-12-01"
     }
   ]
 }

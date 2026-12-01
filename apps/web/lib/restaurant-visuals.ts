@@ -323,8 +323,15 @@ const lorry = {
  exterior: "/restaurants/lorry/exterior-filter-v1.webp",
  exteriorOriginal: "/restaurants/lorry/exterior.jpg",
  photoTreatment: "filter",
- interior: null,
- interiorIllustrationSource: "https://lorry.no/",
+ interior: "/restaurants/lorry/interior-photo.jpg",
+ interiorPhoto: {
+  sourceUrl: "https://lorry.no/",
+  sourceName: "Lorry",
+  photoCredit: "Lorry",
+  photoDate: null,
+  licenseUrl: null,
+  licenseLabel: null,
+ },
  sourceUrl: "https://commons.wikimedia.org/wiki/File:Parkveien_12_med_restaurant_Lorry.jpg",
  photoCredit: "Helge Høifødt",
  photoDate: "2020-04-22",
@@ -366,7 +373,15 @@ const louise = {
  exterior: "/restaurants/louise/exterior-filter-v1.webp",
  exteriorOriginal: "/restaurants/louise/exterior.jpg",
  photoTreatment: "filter",
- interior: null,
+ interior: "/restaurants/louise/interior-photo.jpg",
+ interiorPhoto: {
+  sourceUrl: "https://www.restaurantlouise.no/no/selskap",
+  sourceName: "Louise Restaurant",
+  photoCredit: "Louise Restaurant",
+  photoDate: null,
+  licenseUrl: null,
+  licenseLabel: null,
+ },
  sourceUrl: "https://commons.wikimedia.org/wiki/File:DS_Louise_Restaurant%2C_Aker_Brygge_(2327057427).jpg",
  photoCredit: "Andy Mitchell",
  photoDate: "2008-03-09",
@@ -376,9 +391,16 @@ const louise = {
 const kaffistova = {
  logo: "/restaurants/kaffistova/logo.png",
  exterior: null,
- interior: null,
+ interior: "/restaurants/kaffistova/interior-photo.jpg",
  sourceUrl: "https://www.kaffistova.no/",
- interiorIllustrationSource: "https://www.kaffistova.no/",
+ interiorPhoto: {
+  sourceUrl: "https://www.bondeheimen.no/kaffistova/heim",
+  sourceName: "Kaffistova / Hotell Bondeheimen",
+  photoCredit: "Kaffistova / Hotell Bondeheimen",
+  photoDate: null,
+  licenseUrl: null,
+  licenseLabel: null,
+ },
 } as const;
 
 const dominos = {
@@ -645,4 +667,16 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   return normalized(restaurant.name) === "egon byporten" &&
     (address === "jernbanetorget 6" || address.startsWith("jernbanetorget 6 "))
     ? byporten : null;
+}
+
+/** Optional map-specific artwork. Preserve the original card logo and existing defaults. */
+export function restaurantMarkerArtwork(visuals: {
+  readonly logo: string | null;
+  readonly markerLogo?: string | null;
+  readonly markerBacking?: "light" | "dark";
+} | null) {
+  if (!visuals) return null;
+  const logo = visuals.markerLogo === undefined ? visuals.logo : visuals.markerLogo;
+  if (!logo || !/^\/restaurants\/[a-z0-9-]+\/[a-z0-9-]+\.(svg|png|webp)$/u.test(logo)) return null;
+  return { logo, backing: visuals.markerBacking };
 }

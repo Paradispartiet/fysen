@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { restaurantVisuals } from '../lib/restaurant-visuals.ts';
+import { restaurantVisuals, restaurantMarkerArtwork } from '../lib/restaurant-visuals.ts';
 
 test("tgi-fridays logo matches only exact catalog identities", () => {
  for (const [name,address] of [["TGI Fridays Oslo City","Biskop Gunnerus' gate 3"]]) {
@@ -201,9 +201,9 @@ test('official chain logo is shared while branch photos remain distinct', () => 
 
 test('Lorry retains its photo and logo while inaccurate illustration is withheld', () => {
  const p = restaurantVisuals({name:'Lorry Restaurant',address:'Parkveien 12'});
- assert.equal(p.interior,null);
- assert.equal(p.interiorIllustrationSource,'https://lorry.no/');
- assert.equal('interiorPhoto' in p,false);
+ assert.equal(p.interior,'/restaurants/lorry/interior-photo.jpg');
+ assert.equal(p.interiorPhoto.sourceUrl,'https://lorry.no/');
+ assert.equal(p.interiorPhoto.photoDate,null);
  assert.equal(p.photoDate,'2020-04-22');
  assert.equal(p.logo,'/restaurants/lorry/logo.png');
 });
@@ -214,7 +214,9 @@ test('Kaffistova uses its official identity and verified building or entrance ad
  assert.ok(p);
  assert.equal(p.exterior,null);
  assert.equal(p.logo,'/restaurants/kaffistova/logo.png');
- assert.equal(p.interior,null);
+ assert.equal(p.interior,'/restaurants/kaffistova/interior-photo.jpg');
+ assert.equal(p.interiorPhoto.photoDate,null);
+ assert.equal(p.interiorPhoto.sourceName,'Kaffistova / Hotell Bondeheimen');
  assert.deepEqual(make('Kristian IVs gate 2'),p);
  assert.equal(make("Rosenkrantz' gate 80"),null);
  assert.equal(make('Kristian IVs gate 20'),null);
@@ -516,7 +518,7 @@ test('Lorry filtered exterior preserves original, year and source rights', () =>
  assert.equal(p.exteriorOriginal,'/restaurants/lorry/exterior.jpg');
  assert.equal(p.photoTreatment,'filter');
  assert.equal(p.photoDate,'2020-04-22');
- assert.equal(p.interior,null);
+ assert.equal(p.interior,'/restaurants/lorry/interior-photo.jpg');
  assert.equal(p.photoCredit,'Helge Høifødt');
 });
 
@@ -588,4 +590,16 @@ test('Theatercafeen official logo and interior keep their own source metadata', 
  assert.equal(v.photoCredit,'Larry Lamsa');
  assert.equal(v.photoDate,'2015-10-18');
  assert.equal(restaurantVisuals({name:'Theatercaféen',address:'Stortingsgata 240'}),null);
+});
+
+test("map logo variant preserves the card logo and supports explicit backing or omission", () => {
+ const logo="/restaurants/example/logo.png";
+ const markerLogo="/restaurants/example/marker.png";
+ const visual={logo,markerLogo,markerBacking:"dark"};
+ assert.deepEqual(restaurantMarkerArtwork(visual),{logo:markerLogo,backing:"dark"});
+ assert.equal(visual.logo,logo);
+ assert.deepEqual(restaurantMarkerArtwork({logo}),{logo,backing:undefined});
+ assert.equal(restaurantMarkerArtwork({logo,markerLogo:null}),null);
+ assert.equal(restaurantMarkerArtwork({logo,markerLogo:"https://example.com/logo.png"}),null);
+ assert.equal(restaurantMarkerArtwork(null),null);
 });

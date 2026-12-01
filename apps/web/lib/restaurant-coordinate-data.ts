@@ -218,6 +218,7 @@ export const restaurantCoordinateRows: readonly (readonly [string, string, strin
   ["los-tacos-jernbanetorget-oslo","Los Tacos Jernbanetorget","Europarådets plass 1, 0154 Oslo",59.911999,10.74927],
   ["los-tacos-steen-strom-oslo","Los Tacos Steen & Strøm","Nedre Slottsgate 8, 0157 Oslo",59.91215712574447,10.742755978420295],
   ["los-tacos-storo-oslo","Los Tacos Storo","Vitaminveien 11, 0484 Oslo",59.94658508837636,10.77472716705884],
+  ["louise-restaurant-bar-oslo","Louise Restaurant & Bar","Stranden 3, 0250 Oslo",59.91017143625782,10.727808208689956],
   ["lulu-irakisk-restaurant-oslo","Lulu Irakisk Restaurant","Grønland 18, 0188 Oslo",59.913023,10.7614024],
   ["madonna-oslo","Madonna","Operagata 17, 0194 Oslo",59.90721321095675,10.75605886691602],
   ["majorstuen-sushi-oslo","Majorstuen Sushi","Bogstadveien 53",59.929533812051446,10.714159740005755],
