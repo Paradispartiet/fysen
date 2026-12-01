@@ -284,6 +284,19 @@ const delicatessen = {
   sourceUrl: "https://delicatessen.no/wp-content/themes/delicatessen/assets/img/logo_fp.svg",
 } as const;
 
+const delicatessenGrunerlokka = {
+  ...delicatessen,
+  logoSourceUrl: delicatessen.sourceUrl,
+  sourceUrl: "https://www.delicatessen.no/grunerlokka/",
+  interior: "/restaurants/delicatessen-grunerlokka/interior-photo.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://www.delicatessen.no/grunerlokka/", sourceName: "Delicatessen", photoCredit: "Delicatessen",
+    photoDate: null, licenseUrl: null, licenseLabel: null,
+  },
+  exterior: "/restaurants/delicatessen-grunerlokka/exterior-photo.jpg",
+  photoCredit: "Delicatessen", photoDate: null, licenseUrl: null,
+} as const;
+
 const delicatessenBranches: ReadonlyArray<readonly [string, RegExp]> = [
   ["delicatessen grünerløkka", /^søndre gate 8(?: |$)/u],
   ["delicatessen aker brygge", /^holmens gate 2(?: |$)/u],
@@ -310,6 +323,17 @@ const dognvill = {
   exterior: null,
   interior: null,
   sourceUrl: "https://cdn.prod.website-files.com/5faa24a9aaffbb0d83d7dcda/647cdafb20dd96af7c16965b_Asset%201.svg",
+} as const;
+
+const dognvillVulkan = {
+  ...dognvill,
+  logoSourceUrl: dognvill.sourceUrl,
+  sourceUrl: "https://www.dognvillburger.no/restaurant/vulkan",
+  interior: "/restaurants/dognvill-vulkan/interior-photo.webp",
+  interiorPhoto: {
+    sourceUrl: "https://www.dognvillburger.no/restaurant/vulkan", sourceName: "Døgnvill", photoCredit: "Døgnvill",
+    photoDate: null, licenseUrl: null, licenseLabel: null,
+  },
 } as const;
 
 const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
@@ -668,12 +692,12 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (dominosBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return dominos;
   if (espressoHouseBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return espressoHouse;
   if (delicatessenBranches.some(([branchName, street]) =>
-    (name === branchName || name === "delicatessen") && street.test(address))) return delicatessen;
+    (name === branchName || name === "delicatessen") && street.test(address))) return /^søndre gate 8(?: |$)/u.test(address) ? delicatessenGrunerlokka : delicatessen;
   if (oliviaBranches.some(([branch, street]) =>
     (name === "olivia" || name === `olivia ${branch}`) && street.test(address))) return olivia;
   if (dognvillBranches.some(([branch, street]) =>
     ["døgnvill", "døgnvill burger", `døgnvill ${branch}`, `døgnvill burger ${branch}`].includes(name) &&
-    street.test(address))) return dognvill;
+    street.test(address))) return /^vulkan 12(?: |$)/u.test(address) ? dognvillVulkan : dognvill;
   if (name === "restaurant schrøder" && /^waldemar thranes gate 8(?: |$)/u.test(address)) return schroder;
   if (["palmyra café", "palmyra cafe"].includes(name) && /^norbygata 15 ?a(?: |$)/u.test(address)) return palmyra;
   if (["d s louise", "d s louise restaurant bar", "louise restaurant bar"].includes(name) && /^stranden 3(?: |$)/u.test(address)) return louise;

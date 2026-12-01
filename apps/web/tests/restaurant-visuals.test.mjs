@@ -266,8 +266,8 @@ test('Delicatessen shares its original logo across the three Oslo addresses', ()
   ]) {
     const visuals = restaurantVisuals({ name, address: address + ', Oslo' });
     assert.equal(visuals.logo, '/restaurants/delicatessen/logo.svg');
-    assert.equal(visuals.exterior, null);
-    assert.equal(visuals.interior, null);
+    assert.equal(visuals.exterior, address === 'Søndre gate 8' ? '/restaurants/delicatessen-grunerlokka/exterior-photo.jpg' : null);
+    assert.equal(visuals.interior, address === 'Søndre gate 8' ? '/restaurants/delicatessen-grunerlokka/interior-photo.jpg' : null);
     assert.equal(restaurantVisuals({ name: 'Delicatessen', address }), visuals);
     assert.equal(restaurantVisuals({ name, address: address + '0' }), null);
     assert.equal(restaurantVisuals({ name: 'Unrelated Tapas', address }), null);
@@ -279,7 +279,7 @@ test('Delicatessen logo belongs to three catalog addresses only', () => {
  for (const [name,address] of [['Delicatessen Aker Brygge','Holmens gate 2'],['Delicatessen Grünerløkka','Søndre gate 8'],['Delicatessen Majorstuen','Vibes gate 8']]) {
    const p=restaurantVisuals({name,address:address+', Oslo'});
    assert.ok(p); assert.equal(p.logo,'/restaurants/delicatessen/logo.svg');
-   assert.equal(p.exterior,null); assert.equal(p.interior,null);
+   assert.equal(p.exterior,address === 'Søndre gate 8' ? '/restaurants/delicatessen-grunerlokka/exterior-photo.jpg' : null); assert.equal(p.interior,address === 'Søndre gate 8' ? '/restaurants/delicatessen-grunerlokka/interior-photo.jpg' : null);
    assert.equal(restaurantVisuals({name,address:address+'0'}),null);
    assert.equal(restaurantVisuals({name:'Unrelated restaurant',address}),null);
  }
@@ -297,6 +297,7 @@ test('Olivia and Døgnvill use their original logos at the verified Oslo locatio
     ['Døgnvill Bjørvika', 'Operagata 6', 'Døgnvill', 'dognvill'],
   ]) {
     const visuals = restaurantVisuals({ name, address: address + ', Oslo' });
+    assert.equal(visuals.interior,address === 'Vulkan 12' ? '/restaurants/dognvill-vulkan/interior-photo.webp' : null);
     assert.equal(visuals?.logo, `/restaurants/${logo}/logo.svg`);
     assert.equal(restaurantVisuals({ name: brand, address }), visuals);
     assert.equal(restaurantVisuals({ name, address: address + '0' }), null);
