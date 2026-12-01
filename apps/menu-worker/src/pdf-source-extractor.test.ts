@@ -33,12 +33,26 @@ describe("PDF source scope", () => {
     const parsed = extractMenuItemsFromPdfLines(lines);
     const scoped = scopePdfMenuItems(visibleText, parsed);
 
-    expect(PDF_SOURCE_EXTRACTOR_VERSION).toBe("pdf-text-v44");
+    expect(PDF_SOURCE_EXTRACTOR_VERSION).toBe("pdf-text-v48");
     expect(scoped.map((item) => item.name)).toEqual([
       "Phở bò tái / Pho beef noodle soup",
       "Kem yuzu / Yuzu ice cream",
     ]);
     expect(scoped.map((item) => item.position)).toEqual([0, 1]);
+  });
+
+  it("scopes two-line beverage titles under a letter-spaced drinks heading", () => {
+    const pages = [
+      ["Gyoza 145 kr"],
+      ["D r i n k s M e n u"],
+      ["Okinawa 165 kr"],
+      ["Nikka Yoichi,", "single malt", "195 kr"],
+      ["DESSERT", "Matcha-is 95 kr"],
+    ];
+    const parsed = extractMenuItemsFromPdfPages(pages);
+    expect(parsed.map((item) => item.name)).toContain("Nikka Yoichi, single malt");
+    expect(scopePdfMenuItems(pages.flat().join("\n"), parsed).map((item) => item.name))
+      .toEqual(["Gyoza", "Matcha-is"]);
   });
 
   it("drops bottle and vintage-price labels that are not dish names", () => {

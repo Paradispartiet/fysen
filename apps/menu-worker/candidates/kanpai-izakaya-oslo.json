@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "restaurant": {
+    "slug": "kanpai-izakaya-oslo",
+    "name": "Kanpai Izakaya",
+    "websiteUrl": "https://www.kanpai.no/",
+    "address": "Parkveien 1B, 0350 Oslo",
+    "city": "Oslo",
+    "countryCode": "NO",
+    "latitude": 59.92238570256358,
+    "longitude": 10.73167429316301
+  },
+  "menuSource": {
+    "url": "https://www.kanpai.no/s/Kanpai-Norsk-211025-New.pdf",
+    "sourceType": "pdf",
+    "fetchMode": "http",
+    "userAgent": "FysenMenuBot/0.1",
+    "checkIntervalMinutes": 720,
+    "minimumExpectedItems": 60,
+    "sourceSupport": {
+      "redirectOrigins": [
+        "https://static1.squarespace.com"
+      ],
+      "browserDataOrigins": [],
+      "browserBlockedOrigins": []
+    }
+  },
+  "verification": {
+    "hours": {
+      "status": "unverified",
+      "checkedAt": "2026-12-01",
+      "note": "Kitchen hours not independently verified. Official restaurant https://www.kanpai.no/menu and Brønnøysund entity 924549874 confirm Parkveien 1B. Official 27-page PDF reviewed 2026-12-01: 60 unique priced food offers including two set menus; no duplicate Norway meets Japan or drinks. Run 46647511232 (v47): 59 items, all forbidden drink rows absent; 17/19 required price pairs matched. Page 11 visually confirms Avokado and Omelett nigiri both at 80 NOK. Corrupted title tmeʼneƖƖ nigiri is explicitly forbidden. Preserve quality floor and separate Kagayaki identity. Related #1464 / #1470."
+    }
+  },
+  "actions": [],
+  "qualityAssertions": {
+    "requiredDishNames": [
+      "Chicken karaage",
+      "Edamame",
+      "Rice furikake",
+      "Gyoza",
+      "Crispy mushrooms",
+      "Lechon bun",
+      "Crispy Wan-tan",
+      "Yaki Soba",
+      "Soba Carbonara",
+      "Katsu Soba",
+      "Goma wakame",
+      "Unagi yaki",
+      "Hamachi kosho",
+      "Avokado",
+      "Omelett nigiri",
+      "Matcha-is",
+      "Yuzu-is",
+      "Chocolate fondant",
+      "Sanshu"
+    ],
+    "requiredDishVariants": [
+      {
+        "name": "Chicken karaage",
+        "priceMinor": 16900
+      },
+      {
+        "name": "Edamame",
+        "priceMinor": 8900
+      },
+      {
+        "name": "Rice furikake",
+        "priceMinor": 6500
+      },
+      {
+        "name": "Gyoza",
+        "priceMinor": 14500
+      },
+      {
+        "name": "Crispy mushrooms",
+        "priceMinor": 16900
+      },
+      {
+        "name": "Lechon bun",
+        "priceMinor": 15500
+      },
+      {
+        "name": "Crispy Wan-tan",
+        "priceMinor": 14500
+      },
+      {
+        "name": "Yaki Soba",
+        "priceMinor": 19900
+      },
+      {
+        "name": "Soba Carbonara",
+        "priceMinor": 25900
+      },
+      {
+        "name": "Katsu Soba",
+        "priceMinor": 21900
+      },
+      {
+        "name": "Goma wakame",
+        "priceMinor": 6500
+      },
+      {
+        "name": "Unagi yaki",
+        "priceMinor": 18500
+      },
+      {
+        "name": "Hamachi kosho",
+        "priceMinor": 19500
+      },
+      {
+        "name": "Avokado",
+        "priceMinor": 8000
+      },
+      {
+        "name": "Omelett nigiri",
+        "priceMinor": 8000
+      },
+      {
+        "name": "Matcha-is",
+        "priceMinor": 9500
+      },
+      {
+        "name": "Yuzu-is",
+        "priceMinor": 9500
+      },
+      {
+        "name": "Chocolate fondant",
+        "priceMinor": 15500
+      },
+      {
+        "name": "Sanshu",
+        "priceMinor": 15500
+      }
+    ],
+    "forbiddenDishNames": [
+      "Drinks Menu",
+      "Drink pairing menu",
+      "Mocktails",
+      "Andesteg Ramen",
+      "Karaage Karry",
+      "I n nehold er : soya",
+      "I n nehold er: melk, egg",
+      "I n nehold er: fisk",
+      "I n nehold er: egg, melk",
+      "Kylling dumplings med ponzu-saus",
+      "Fritterte kyllingbiter med nori-krydder",
+      "Kokt ris med nori-krydder",
+      "Nikka Yoichi, single malt",
+      "Okinawa",
+      "Med vaniljeis og saltet karamellsaus",
+      "En harmonisk kombinasjon av",
+      "Sjøtangsalat med sesamfrø",
+      "Kingfish med yuzu kosho, kremost, lakserogn og ponzusaus",
+      "Grillet ål med andelever og nori",
+      "tmeʼneƖƖ nigiri"
+    ]
+  }
+}

@@ -5,7 +5,7 @@ import {
 } from "@fysen/menu-core";
 import { extractPdfMenu, type ExtractedPdfMenu } from "./pdf-extractor.js";
 
-export const PDF_SOURCE_EXTRACTOR_VERSION = "pdf-text-v44";
+export const PDF_SOURCE_EXTRACTOR_VERSION = "pdf-text-v48";
 
 const LOW_PER_ITEM_PRICE =
   /^(?:(?:kr\.?|nok)\s*(3\d)|(3\d)\s*(?:kr\.?|nok))\s*(?:,-)?\s*\((?:pr\.?\s*stk\.?|per\s+(?:piece|item|stk\.?)|each)\)$/iu;
@@ -144,8 +144,9 @@ function normalizeVisibleLine(value: string): string {
 
 function isBeverageSectionHeading(value: string): boolean {
   const line = normalizeScopeLine(value);
+  if (/^(?:drinksmenu|drikkemeny|beveragesmenu)$/u.test(line.replace(/\s+/gu, ""))) return true;
   if (/^(?:fatol draft|drinker(?: og sann)?|brus soda|dessertvin|portvin|vin wine|ol beer|beer ol|pale ale|double ipa|ipa|saison|porter|stout|hvete wheat|lager bayer|red ale|brown ale|fruktol|surol berliner|belgisk trippel|blonde|sider)$/u.test(line)) return true;
-  return /^(?:bia va ruou(?: beer spirits)?|beer(?: and)? spirits|giai khat(?: non alcohol(?:ic)?)?|non alcoholic(?: drinks?)?|alkoholfrie? alternativ(?: non alcoholic alternative)?(?: glass bottle)?|ruou pha(?: cocktails?)?|(?:[\p{L}\p{N}]+ )?cocktails?|aperitifs?|khong con(?: mocktails?)?|mocktails?|pre ?drinks?(?: \d{2,4})?|do uong(?: drinks?)?|drikke(?:meny)?|drinks?|beverages?|soft drinks?|barnedrinker|barne drikker|kids drinks?|children s drinks?|vinkart|vin(?:kart|liste|meny)?|musserende(?: sparkling)?(?: glass bottle)?|sparkling(?: wine)?s?(?: glass bottle)?|hvitvin(?: white wines?)?(?: glass bottle)?|white wines?(?: glass bottle)?|rodvin(?: red wines?)?(?: glass bottle)?|red wines?(?: glass bottle)?|rosevin(?: rose wines?)?(?: glass bottle)?|rose wines?(?: glass bottle)?|wine(?: list| menu| by the glass)?|bubbles|champagne|ol(?: beer)?|beer(?:s)?|(?:single malt )?whisk(?:e)?y(?: bourbon)?|bourbon|brandy(?: cognac)?|cognac|bitters?|(?:various )?spirits?|brennevin|liquor|vodka|gin|rum|tequila(?: mezcal)?|mezcal|aquavit|akevitt|liqueurs?|calvados|armagnac|grappa|port(?: wine)?|sherry|vermouth|sake|coffee|kaffe|tea|te|varm drikke(?: hot beverages?)?)$/u.test(
+  return /^(?:bia va ruou(?: beer spirits)?|beer(?: and)? spirits|giai khat(?: non alcohol(?:ic)?)?|non alcoholic(?: drinks?)?|alkoholfrie? alternativ(?: non alcoholic alternative)?(?: glass bottle)?|ruou pha(?: cocktails?)?|(?:[\p{L}\p{N}]+ )?cocktails?|aperitifs?|khong con(?: mocktails?)?|mocktails?|pre ?drinks?(?: \d{2,4})?|do uong(?: drinks?)?|drikke(?:meny)?|drinks?(?: menu)?|beverages?(?: menu)?|soft drinks?|barnedrinker|barne drikker|kids drinks?|children s drinks?|vinkart|vin(?:kart|liste|meny)?|musserende(?: sparkling)?(?: glass bottle)?|sparkling(?: wine)?s?(?: glass bottle)?|hvitvin(?: white wines?)?(?: glass bottle)?|white wines?(?: glass bottle)?|rodvin(?: red wines?)?(?: glass bottle)?|red wines?(?: glass bottle)?|rosevin(?: rose wines?)?(?: glass bottle)?|rose wines?(?: glass bottle)?|wine(?: list| menu| by the glass)?|bubbles|champagne|ol(?: beer)?|beer(?:s)?|(?:single malt )?whisk(?:e)?y(?: bourbon)?|bourbon|brandy(?: cognac)?|cognac|bitters?|(?:various )?spirits?|brennevin|liquor|vodka|gin|rum|tequila(?: mezcal)?|mezcal|aquavit|akevitt|liqueurs?|calvados|armagnac|grappa|port(?: wine)?|sherry|vermouth|sake|coffee|kaffe|tea|te|varm drikke(?: hot beverages?)?)$/u.test(
     line,
   );
 }
@@ -221,6 +222,12 @@ function findNextDishLine(
 ): number | null {
   for (let index = Math.max(0, startIndex); index < lines.length; index += 1) {
     if (lineStartsWithDishName(lines[index] ?? "", dishName)) return index;
+    // The parser joins two-line titles; scope those titles at their first line.
+    const first = normalizeDishName(lines[index] ?? "");
+    const name = normalizeDishName(dishName);
+    if (first && name.startsWith(`${first} `) &&
+      lineStartsWithDishName(`${lines[index]} ${lines[index + 1] ?? ""}`, dishName))
+      return index;
   }
   return null;
 }
@@ -331,13 +338,14 @@ export function disambiguateConflictingPdfSourceKeys(
 }
 
 function looksLikeLabeledPdfAllergenMetadata(value: string): boolean {
-  return /^(?:allergener?|allergens?)\s*:/iu.test(normalizeVisibleLine(value));
+  return /^(?:allergener?|allergens?|inneholder|contains):/iu.test(normalizeVisibleLine(value).replace(/\s+/gu, ""));
 }
 
 function looksLikePdfBeverageItem(name: string): boolean {
   const normalized = normalizeVisibleLine(name);
   return (
     PDF_WINE_STYLE_ITEM.test(normalized) ||
+    /,\s*single malt(?: whisky)?$/iu.test(normalized) ||
     /\d+(?:[.,]\d+)?\s*%\s+\d+[.,]\d+/u.test(normalized) ||
     (PDF_BEVERAGE_STYLE_ITEM.test(normalized) &&
       PDF_BEVERAGE_VOLUME_ITEM.test(normalized))
