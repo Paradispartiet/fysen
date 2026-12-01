@@ -12,3 +12,8 @@ Research only. Existing canonical catalog checked before this intake; all six na
 | Solsiden | https://solsiden.no/meny-menu | Hold: official site states closed for season. Recheck current menu when restaurant reopens. No availability claims. |
 
 All reviewed 2026-12-01. Batch seed `oslo-reproof-three-20261201.seed.json` uses current first-party sources only, real price anchors and conservative counted floors for named dishes. Geographic verification delegated to standard Kartverket intake. Full semantic review of every observed output required before promotion; no lowered thresholds to conceal extraction loss. Existing catalog and Kanpai registration unchanged.
+
+## First batch result (46659557432)
+- Opera: 5/21 extracted; trailing bilingual price ownership needs recovery.
+- Ekeberg: 33 rows, nine anchors matched but waiter instructions and English labels assigned next-card prices. New paired-price recovery deliberately emits only 14 named offers (unnamed daily dishes excluded).
+- Keyser: title assertion failed. Official menu explicitly restricts Thu–Sat to tasting menus and Sun to omakase. A separate title/ordering-context fix is necessary; do not imply everyday à la carte availability.
