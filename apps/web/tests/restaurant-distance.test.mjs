@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { distanceMeters, rankRestaurantsByDistance, restaurantCoordinates } from "../lib/restaurant-distance.ts";
+import { distanceMeters, rankRestaurantsByDistance, restaurantCoordinates, restaurantDirectorySlug } from "../lib/restaurant-distance.ts";
 import { restaurantCoordinateRows } from "../lib/restaurant-coordinate-data.ts";
 
 const first = restaurantCoordinateRows.find(row => row[0] === "ki-sushi-ramen-oslo");
@@ -22,4 +22,13 @@ test("coordinate matching protects against moved branches and different addresse
   assert.equal(restaurantCoordinates({ ...a, address: "Other address" }), null);
   assert.deepEqual(restaurantCoordinates({ ...a, id: "live-uuid" }), from);
   assert.equal(restaurantCoordinates({ ...a, id: "live-uuid", address: "Other address" }), null);
+});
+
+test("restaurant directory links resolve only verified branch identities", () => {
+  assert.equal(restaurantDirectorySlug(a), a.id);
+  assert.equal(restaurantDirectorySlug({ ...a, id: "live-uuid" }), a.id);
+  assert.equal(restaurantDirectorySlug({ ...a, address: "Other address" }), null);
+  assert.equal(restaurantDirectorySlug({ ...a, name: "Other restaurant" }), null);
+  assert.equal(restaurantDirectorySlug({ ...a, id: b.id }), null);
+  assert.equal(restaurantDirectorySlug(unknown), null);
 });

@@ -22,7 +22,7 @@ import { menuEvidenceLabel, type MenuEvidenceKind } from "../lib/menu-evidence-l
 import type { ArchivedMatlystCoverage } from "../lib/archived-matlyst-coverage";
 import { dishSearchHref, withPublicBasePath } from "../lib/public-path";
 import { restaurantVisuals, restaurantCardLogoBackground } from "../lib/restaurant-visuals";
-import { rankRestaurantsByDistance, type Coordinates } from "../lib/restaurant-distance";
+import { rankRestaurantsByDistance, restaurantDirectorySlug, type Coordinates } from "../lib/restaurant-distance";
 import {
   homeCuisines,
   type Cuisine,
@@ -192,6 +192,8 @@ function restaurantInitials(name: string): string {
 function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample }) {
   const locale = usePreviewLocale();
   const visuals = restaurantVisuals(restaurant);
+  const directorySlug = restaurantDirectorySlug(restaurant);
+  const directoryHref = directorySlug ? withPublicBasePath("/restauranter") + "?" + new URLSearchParams({ restaurant: directorySlug }) : null;
   const photo = visuals && "photoCredit" in visuals ? visuals : null;
   const interiorPhoto = visuals && "interiorPhoto" in visuals ? visuals.interiorPhoto : null;
   const interiorIllustrationSource = visuals && "interiorIllustrationSource" in visuals && typeof visuals.interiorIllustrationSource === "string" ? visuals.interiorIllustrationSource : null;
@@ -213,11 +215,14 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
   );
   return (
     <li>
-      {restaurant.sourceUrl ? (
+      {directoryHref ? (
+        <a className="cuisineExploreRestaurantName" href={directoryHref}>{identity}</a>
+      ) : restaurant.sourceUrl ? (
         <a className="cuisineExploreRestaurantName" href={restaurant.sourceUrl} target="_blank" rel="noopener noreferrer">
           {identity}
         </a>
       ) : <div className="cuisineExploreRestaurantName">{identity}</div>}
+      {directoryHref && restaurant.sourceUrl ? <a className="cuisineExploreRestaurantArtSource" href={restaurant.sourceUrl} target="_blank" rel="noopener noreferrer">{resultText(locale, "menuMatches")} <span aria-hidden="true">↗</span></a> : null}
       {visuals && (visuals.exterior || visuals.interior) ? (
         <div className="cuisineExploreRestaurantArtwork">
           <div className="cuisineExploreRestaurantScenes">

@@ -14,6 +14,13 @@ for (const row of rows) {
   const identity = key(row[1], row[2]);
   byIdentity.set(identity, byIdentity.has(identity) ? null : row);
 }
+/** A directory link needs an exact branch identity, not merely nearby coordinates. */
+export function restaurantDirectorySlug(restaurant: RestaurantIdentity): string | null {
+  const identity = key(restaurant.name, restaurant.address);
+  const slug = bySlug.get(restaurant.id);
+  if (slug) return key(slug[1], slug[2]) === identity ? slug[0] : null;
+  return byIdentity.get(identity)?.[0] ?? null;
+}
 export function restaurantCoordinates(restaurant: RestaurantIdentity): Coordinates | null {
   const slug = bySlug.get(restaurant.id);
   const row = slug && normalize(slug[2]) === normalize(restaurant.address)

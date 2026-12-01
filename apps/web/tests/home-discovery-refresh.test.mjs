@@ -83,6 +83,10 @@ test("kitchen dishes use enlarged thumbnails and opt-in restaurant examples with
   assert.match(explorer, /\(ranked \? known : restaurants\)\.slice\(0, restaurantPreviewLimit\)/u);
   assert.match(explorer, /restaurants\.slice\(restaurantPreviewLimit\)/u);
   assert.match(explorer, /href=\{restaurant.sourceUrl\}/u);
+  assert.match(explorer, /restaurantDirectorySlug\(restaurant\)/u);
+  assert.match(explorer, /withPublicBasePath\("\/restauranter"\)/u);
+  assert.match(explorer, /href=\{directoryHref\}/u);
+  assert.match(explorer, /directoryHref && restaurant.sourceUrl/u);
   assert.match(explorer, /<details className="cuisineExploreRestaurantDetails">/u);
   assert.doesNotMatch(explorer, /<details className="cuisineExploreRestaurantDetails" open>/u);
   assert.match(explorer, /browseText\(locale,"more",/u);
