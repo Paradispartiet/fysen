@@ -635,7 +635,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
   if ((name === "jafs oppsal" && /^haakon tveters vei 67(?: |$)/u.test(address)) ||
-      (name === "jafs stovner" && /^stovner senter 3(?: |$)/u.test(address))) return jafs;
+      (name === "jafs stovner" && /^stovner senter 3(?: |$)/u.test(address)) ||
+      (name === "jafs tøyen" && /^tøyengata 45(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address))) return jafs;
   if (["kafe asylet", "kafé asylet", "asylet"].includes(name) && /^grønland 28(?: |$)/u.test(address)) return asylet;
   if (name === "dovrehallen" && /^storgata 22(?: |$)/u.test(address)) return dovrehallen;
   if (["frognerseteren finstua", "frognerseteren"].includes(name) && /^holmenkollveien 200(?: |$)/u.test(address)) return frognerseteren;

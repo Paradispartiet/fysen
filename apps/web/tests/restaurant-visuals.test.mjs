@@ -627,5 +627,13 @@ test('Jafs uses original logo only for confirmed locations', () => {
     assert.equal(restaurantVisuals({name, address: address + '0'}), null);
     assert.equal(restaurantVisuals({name: 'Other restaurant', address}), null);
   }
-  assert.equal(restaurantVisuals({name:'Jafs Tøyen', address:'Tøyengata 45A'}), null);
+  for (const address of ['Tøyengata 45A', 'Tøyengata 45', 'Tøyengata 45 A, 0578 Oslo', 'Tøyengata 45, 0578 Oslo']) {
+    const v = restaurantVisuals({name:'Jafs Tøyen', address});
+    assert.equal(v?.logo, '/restaurants/jafs/logo.png');
+    assert.deepEqual(restaurantMarkerArtwork(v), {logo: v.logo, backing:'light'});
+  }
+  for (const address of ['Tøyengata 450', 'Tøyengata 45B', 'Tøyengata 45 B, 0578 Oslo']) {
+    assert.equal(restaurantVisuals({name:'Jafs Tøyen', address}), null);
+  }
+  assert.equal(restaurantVisuals({name:'Other restaurant', address:'Tøyengata 45A'}), null);
 });
