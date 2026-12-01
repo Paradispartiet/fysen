@@ -30,3 +30,20 @@ Zero files: Arakataka, Kanpai, Dinner, Eckers, Munchies. Sushi Dinner has no usa
 Examined the previous archive manifests directly. Sushi Dinner normal and mobile header point to http://sushidinner.no/wp-content/uploads/2022/03/71.jpg; old collector correctly rejected non-HTTPS. Retry exact path over HTTPS, exclude WordPress theme-default graphics. Arakataka and Eckers use Wix; their prior manifests expose no logo-labelled image, so inspect actual header image attributes and original Wix media IDs. Kanpai's Squarespace manifest exposed social and navigation SVGs only; inspect header image attributes on /home. Dinner's landing-page manifest had no image references; inspect /nationaltheatret and /barcode independently. Munchies official domain failed DNS resolution from runner; inspect restaurant-managed ordering listing at https://www.semeny.no/public/sted/116munchies without assuming a logo is present. No unverified alternative brand graphic accepted.
 
 Targeted workflow commit 0f471cbf452696245bf01daa6dd1d50da210ef9a on review branch. Seven endpoints, six restaurant brands. Result not yet verified. No new runtime logo bindings in this update.
+
+## Targeted recovery result
+
+Run 46665122966 completed: https://github.com/Paradispartiet/fysen/actions/runs/46665122966/artifacts/15497780221 . Downloaded all eight files, checked each SHA-256 against manifest, and rendered all eight unchanged originals for visual inspection.
+
+| Files | SHA-256 | Decision |
+|---|---|---|
+| dinner-national-1.svg, dinner-barcode-1.svg | 486cd64d9f001bdcc381cb4617a5bd16806b4246f90718b05db53ec7dd2708f8 | Identical black group symbol from both branch pages; group identity, not confirmed individual restaurant mark. |
+| dinner-national-2.svg, dinner-barcode-2.svg | f3b2dfdd4828a0b2b4d0149464090cb5d4aafcd6384369c92761bad2b7d46754 | Identical Dinner-group wordmark. Do not present as a unique branch logo. |
+| sushi-dinner-1.jpg | 7981fbfad549bc72d929de92513dda32a4f78a14cb2aa77803fdfc4b31a57d75 | Genuine Sushi & Dinner header, 231 × 54, white background; source https://sushidinner.no/wp-content/uploads/2022/03/71.jpg ; candidate for card only, plain map dot. Reuse basis unresolved. |
+| munchies-1.png | d26242d08bfc34e77fb3794e3fa8b1cbf0b302fe61c28d7b43f87d9234744ad9 | Reject: SE MENY portal brand. |
+| munchies-2.jpg | 14e6d9a0f0b44b97ff8336127aa9153a0de943aa87726304615bfe581bcc98d7 | Reject as logo: food photo. |
+| munchies-3.jpg | 5e9083d4bf17ec9a486cb98668b5cbfe04f1cae0580f61da2ba14f65b463be81 | Reject as logo: interior photo. |
+
+Five files represent three distinct actual graphics, of which only the Sushi Dinner header is a confirmed restaurant-specific candidate. No files for Arakataka, Kanpai or Eckers. Dinner's group website lists five different concepts (https://www.dinner-group.com/restauranter); do not propagate its group identity automatically. No new runtime artwork added.
+
+Bastard Burgers: PR #1483's preparation run 46669410404 remains queued at this check. The official newsroom publicly provides the original PNG for download (https://bastardburgers.com/no/media/), without express directory-specific licence. Solli catalog address was corrected in main commit 1b583cc7861d797ea909f5eed9c56e9f40b32861. When the existing preparation job finishes, reconcile with the latest main including Jafs Tøyen and include both exact Bastard locations if the reuse decision permits. Do not start another duplicate collection job.
