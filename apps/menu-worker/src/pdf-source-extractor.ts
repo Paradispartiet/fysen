@@ -5,7 +5,7 @@ import {
 } from "@fysen/menu-core";
 import { extractPdfMenu, type ExtractedPdfMenu } from "./pdf-extractor.js";
 
-export const PDF_SOURCE_EXTRACTOR_VERSION = "pdf-text-v46";
+export const PDF_SOURCE_EXTRACTOR_VERSION = "pdf-text-v47";
 
 const LOW_PER_ITEM_PRICE =
   /^(?:(?:kr\.?|nok)\s*(3\d)|(3\d)\s*(?:kr\.?|nok))\s*(?:,-)?\s*\((?:pr\.?\s*stk\.?|per\s+(?:piece|item|stk\.?)|each)\)$/iu;
@@ -222,6 +222,12 @@ function findNextDishLine(
 ): number | null {
   for (let index = Math.max(0, startIndex); index < lines.length; index += 1) {
     if (lineStartsWithDishName(lines[index] ?? "", dishName)) return index;
+    // The parser joins two-line titles; scope those titles at their first line.
+    const first = normalizeDishName(lines[index] ?? "");
+    const name = normalizeDishName(dishName);
+    if (first && name.startsWith(`${first} `) &&
+      lineStartsWithDishName(`${lines[index]} ${lines[index + 1] ?? ""}`, dishName))
+      return index;
   }
   return null;
 }
