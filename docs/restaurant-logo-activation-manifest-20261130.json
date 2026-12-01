@@ -3,9 +3,9 @@
   "reviewOnly": true,
   "scope": "Staging data only; never imported by the application. Source snapshots are not a fresh live-catalog verification. Exact normalized names and street addresses must be checked against current main before release. No rights grants inferred.",
   "counts": {
-    "verifiedOriginalCandidateRecords": 53,
+    "verifiedOriginalCandidateRecords": 63,
     "identityHold": 2,
-    "missingOriginalRecords": 10,
+    "missingOriginalRecords": 0,
     "enabled": 0
   },
   "sourceFiles": [
@@ -70,6 +70,30 @@
       "sha256": "42e244f4bbee4a96bb628c974d521d1f9a4dd55e255c7393c568c31ea90b2a46",
       "source": "https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png",
       "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46420055902/artifacts/15385252686"
+    },
+    "los-tacos": {
+      "card": "los-tacos-horizontal.svg",
+      "marker": "los-tacos-compact.svg",
+      "backing": "dark",
+      "cardBackingRequired": true,
+      "markerRetest": true,
+      "sourcePage": "https://www.lostacos.no/",
+      "artifact": "https://github.com/Paradispartiet/fysen/actions/runs/46610212394/artifacts/15467955949",
+      "originals": [
+        {
+          "file": "los-tacos-horizontal.svg",
+          "bytes": 24789,
+          "sha256": "43d82b943b664f296c97d09c5cd1ed18037b9f1f175d9c683f4928283f794724",
+          "source": "https://cdn.sanity.io/images/0jdvgpij/production/6a55e5260a5a09c78015e0cf1e3a18de24e933b9-114x20.svg"
+        },
+        {
+          "file": "los-tacos-compact.svg",
+          "bytes": 21835,
+          "sha256": "9152d1ad5400190414180953b3f816d52421b7e853a6984b0f3eca4446637bcb",
+          "source": "https://cdn.sanity.io/images/0jdvgpij/production/cd7b9a3174450997664497d94e5d724af8ad9534-68x43.svg"
+        }
+      ],
+      "note": "Both originals use white fills; dark backing required. Independently matched byte lengths and SHA-256 in downloaded artifact on 2026-12-01."
     }
   },
   "rows": [
@@ -1044,7 +1068,7 @@
         "source": "https://www.lostacos.no/restaurant/aker-brygge",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos aker brygge",
@@ -1062,7 +1086,7 @@
         "source": "https://www.lostacos.no/restaurant/alexander-kiellands-plass",
         "note": "Catalog suffix differs; retain original address until entrance independently verified."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos alexander kiellands plass",
@@ -1080,7 +1104,7 @@
         "source": "https://www.lostacos.no/restaurant/los-tacos-bjorvika",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos bjørvika",
@@ -1098,7 +1122,7 @@
         "source": "https://www.lostacos.no/restaurant/jernbanetorget",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos jernbanetorget",
@@ -1116,7 +1140,7 @@
         "source": "https://www.lostacos.no/restaurant/grunerlokka",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos løkka",
@@ -1134,7 +1158,7 @@
         "source": "https://www.lostacos.no/restaurant/majorstuen",
         "note": "Catalog suffix differs; retain original address until entrance independently verified."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos majorstua",
@@ -1152,7 +1176,7 @@
         "source": "https://www.lostacos.no/restaurant/smestad",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos smestad",
@@ -1170,7 +1194,7 @@
         "source": "https://www.lostacos.no/restaurant/steen-og-strom",
         "note": "Official street address matches catalog."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos steen strøm",
@@ -1188,7 +1212,7 @@
         "source": "https://www.lostacos.no/restaurant/storo",
         "note": "Official page lists both street numbers; retain catalog 11."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos storo",
@@ -1206,7 +1230,7 @@
         "source": "https://www.lostacos.no/restaurant/torshov",
         "note": "Catalog suffix differs; retain original address until entrance independently verified."
       },
-      "assetReview": "collection completed; no candidate returned",
+      "assetReview": "original verified, visual recommendation documented",
       "rightsReview": "pending",
       "enabled": false,
       "matchName": "los tacos torshov",
@@ -1394,6 +1418,7 @@
     "Document permitted use and required attribution before enabling each brand.",
     "Select card and marker variant independently; do not crop or recolor; verify actual current UI supports separate variants and backing.",
     "Use fresh scoped branch, test positive exact match and negative wrong address/name, and verify production separately.",
-    "Sabi Sushi needs dark backing on cards as well as map; do not enable white artwork on light cards."
+    "Sabi Sushi needs dark backing on cards as well as map; do not enable white artwork on light cards.",
+    "Los Tacos white original variants require dark card and map backing; retain unchanged source SVGs."
   ]
 }
