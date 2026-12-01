@@ -29,3 +29,17 @@ Lørenskog is listed by the chain but not present among the five catalog slugs a
 4. Keep GitHub integration and production release independent under docs/github-first-release-policy.md. Do not trigger a duplicate full build for documentation only.
 
 No permission request has been sent. No new logo is activated by this review.
+
+## Pizza Baronen — address evidence and collection request
+
+The Commons indexed record reconfirms CC BY 4.0, author Pizzabaronen 22332233 as and owner permission. Current homepage reconfirms the four catalog branches plus Lørenskog. A direct fetch through the research browser failed; acquisition and visual comparison are requested in review workflow commit 4489029937ca869627cad0baafc92ddd0d0702b9. No bytes verified yet.
+
+| Branch | Catalog address check | Source |
+|---|---|---|
+| Furuset | 32B matches delivery listing; company registered at 32 | https://wolt.com/nb/nor/oslo/restaurant/pizza-baronen-furuset ; https://virksomhet.brreg.no/nb/oppslag/enheter/983765750 |
+| Hauketo | Ljabruveien 92 exact | https://wolt.com/nb/nor/oslo/restaurant/pizza-baronen-hauketo |
+| Nydalen | Maridalsveien 256 exact | https://www.foodora.no/restaurant/r83a/pizza-baronen-nydalen-r83a |
+| Lilleaker | Catalog 47A; both current delivery listing and company listing use 47. Hold exact address correction pending entrance verification. | https://wolt.com/nb/nor/oslo/restaurant/pizza-baronen-lilleaker ; https://www.proff.no/selskap/pizza-baronen-lilleaker-as/oslo/serveringssteder/IDT2S0K0DRM |
+| Bislett | Not in current official chain list; hold | https://www.pizzabaronen.no/forside/ |
+
+Three branch matches ready for logo identity binding once the graphic is verified. Do not change coordinates or addresses from this review. No activation performed.
