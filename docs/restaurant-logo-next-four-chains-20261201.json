@@ -1,0 +1,70 @@
+{
+  "sourceCommit": "4e468058c8d6a3f780cca76e1fae6b2faae7ea49",
+  "recorded": "2026-12-01",
+  "groups": [
+    {
+      "id": "lett",
+      "page": "https://lett.family/no",
+      "locations": "https://lett.family/no",
+      "contact": "hei@lettoslo.no",
+      "catalogSlugs": [
+        "lett-aker-brygge-oslo",
+        "lett-bislett-oslo",
+        "lett-bogstadveien-oslo",
+        "lett-frogner-oslo",
+        "lett-grensen-oslo",
+        "lett-hegdehaugsveien-oslo",
+        "lett-sjolyst-oslo",
+        "lett-steen-strom-oslo",
+        "lett-storo-oslo",
+        "lett-valkyrien-oslo",
+        "lett-wessels-plass-oslo"
+      ],
+      "review": "pending exact branch identity and original logo; do not activate based on slug alone"
+    },
+    {
+      "id": "jonk",
+      "page": "https://www.jonkburger.no/",
+      "locations": "https://www.jonkburger.no/",
+      "contact": "kontakt@jonkburger.no",
+      "catalogSlugs": [
+        "jonk-colosseum-senter-oslo",
+        "jonk-fredensborg-oslo",
+        "jonk-frysja-oslo",
+        "jonk-gronland-oslo",
+        "jonk-grorud-oslo",
+        "jonk-holmlia-oslo",
+        "jonk-roa-oslo"
+      ],
+      "review": "pending exact branch identity and original logo; do not activate based on slug alone"
+    },
+    {
+      "id": "smoothiexchange",
+      "page": "https://smoothiexchange.com/locations/",
+      "locations": "https://smoothiexchange.com/locations/",
+      "contact": "info@smoothiexchange.com",
+      "catalogSlugs": [
+        "smoothiexchange-bogstadveien-oslo",
+        "smoothiexchange-byporten-oslo",
+        "smoothiexchange-egertorget-oslo",
+        "smoothiexchange-frogner-oslo",
+        "smoothiexchange-klingeberg-oslo",
+        "smoothiexchange-oslo-city-oslo"
+      ],
+      "review": "pending exact branch identity and original logo; do not activate based on slug alone"
+    },
+    {
+      "id": "sumo",
+      "page": "https://sumorestaurant.no/",
+      "locations": "https://sumorestaurant.no/en/restaurants?city=oslo",
+      "catalogSlugs": [
+        "sumo-bjorvika-oslo",
+        "sumo-hegdehaugsveien-oslo",
+        "sumo-karl-johan-oslo",
+        "sumo-solli-plass-oslo",
+        "sumo-storo-oslo"
+      ],
+      "review": "pending exact branch identity and original logo; do not activate based on slug alone"
+    }
+  ]
+}
