@@ -297,7 +297,7 @@ test('Olivia and Døgnvill use their original logos at the verified Oslo locatio
     ['Døgnvill Bjørvika', 'Operagata 6', 'Døgnvill', 'dognvill'],
   ]) {
     const visuals = restaurantVisuals({ name, address: address + ', Oslo' });
-    assert.equal(visuals.interior,address === 'Vulkan 12' ? '/restaurants/dognvill-vulkan/interior-photo.webp' : null);
+    assert.equal(visuals.interior,address === 'Vulkan 12' ? '/restaurants/dognvill-vulkan/interior-photo.webp' : address === 'Stranden 3' ? '/restaurants/olivia-aker-brygge/interior-photo.jpg' : null);
     assert.equal(visuals?.logo, `/restaurants/${logo}/logo.svg`);
     assert.equal(restaurantVisuals({ name: brand, address }), visuals);
     assert.equal(restaurantVisuals({ name, address: address + '0' }), null);

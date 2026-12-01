@@ -322,6 +322,19 @@ const olivia = {
   sourceUrl: "https://oliviarestauranter.no/wp-content/uploads/2022/11/logo.svg",
 } as const;
 
+const oliviaAkerBrygge = {
+  ...olivia,
+  logoSourceUrl: olivia.sourceUrl,
+  interior: "/restaurants/olivia-aker-brygge/interior-photo.jpg",
+  sourceUrl: "https://www.visitoslo.com/no/servering/olivia-aker-brygge",
+  interiorPhoto: {
+    sourceUrl: "https://www.visitoslo.com/no/servering/olivia-aker-brygge",
+    sourceName: "VisitOSLO – Olivia Aker Brygge",
+    photoCredit: "VisitOSLO",
+    photoDate: null, licenseUrl: null, licenseLabel: null,
+  },
+} as const;
+
 const oliviaBranches: ReadonlyArray<readonly [string, RegExp]> = [
   ["aker brygge", /^stranden 3(?: |$)/u],
   ["tjuvholmen", /^bryggegangen 4(?: |$)/u],
@@ -706,7 +719,7 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (delicatessenBranches.some(([branchName, street]) =>
     (name === branchName || name === "delicatessen") && street.test(address))) return /^søndre gate 8(?: |$)/u.test(address) ? delicatessenGrunerlokka : delicatessen;
   if (oliviaBranches.some(([branch, street]) =>
-    (name === "olivia" || name === `olivia ${branch}`) && street.test(address))) return olivia;
+    (name === "olivia" || name === `olivia ${branch}`) && street.test(address))) return /^stranden 3(?: |$)/u.test(address) ? oliviaAkerBrygge : olivia;
   if (dognvillBranches.some(([branch, street]) =>
     ["døgnvill", "døgnvill burger", `døgnvill ${branch}`, `døgnvill burger ${branch}`].includes(name) &&
     street.test(address))) return /^vulkan 12(?: |$)/u.test(address) ? dognvillVulkan : dognvill;
