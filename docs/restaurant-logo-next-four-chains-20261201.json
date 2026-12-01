@@ -20,7 +20,11 @@
         "lett-valkyrien-oslo",
         "lett-wessels-plass-oslo"
       ],
-      "review": "pending exact branch identity and original logo; do not activate based on slug alone"
+      "review": "pending exact branch identity and original logo; do not activate based on slug alone",
+      "identityWarnings": [
+        "Storo absent from retrieved official restaurant list; do not assume current operation.",
+        "Aker Brygge source snapshot mentions renovation; confirm reopening independently."
+      ]
     },
     {
       "id": "jonk",
@@ -51,7 +55,16 @@
         "smoothiexchange-klingeberg-oslo",
         "smoothiexchange-oslo-city-oslo"
       ],
-      "review": "pending exact branch identity and original logo; do not activate based on slug alone"
+      "review": "pending exact branch identity and original logo; do not activate based on slug alone",
+      "logoCandidate": {
+        "url": "https://smoothiexchange.com/wp-content/uploads/2022/09/SX_Wordmark_White_RGB-01-e1663163466422-1024x467.png",
+        "sourcePage": "https://smoothiexchange.com/locations/",
+        "format": "PNG",
+        "width": 1024,
+        "height": 467,
+        "backing": "dark",
+        "visualReview": "Official footer image, white two-line wordmark on transparent/dark display. No recoloring or cropping. Not yet downloaded and hashed; reuse permission unresolved."
+      }
     },
     {
       "id": "sumo",
