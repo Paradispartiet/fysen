@@ -353,12 +353,14 @@ const dognvill = {
 const dognvillVulkan = {
   ...dognvill,
   logoSourceUrl: dognvill.sourceUrl,
-  sourceUrl: "https://www.dognvillburger.no/restaurant/vulkan",
+  sourceUrl: "https://gladkokken.no/blogg/dognvill-burger-vulkan-gladkokken-spiser",
   interior: "/restaurants/dognvill-vulkan/interior-photo.webp",
   interiorPhoto: {
     sourceUrl: "https://www.dognvillburger.no/restaurant/vulkan", sourceName: "Døgnvill", photoCredit: "Døgnvill",
     photoDate: null, licenseUrl: null, licenseLabel: null,
   },
+  exterior: "/restaurants/dognvill-vulkan/exterior-photo.jpg",
+  photoCredit: "Gladkokken", photoDate: null, licenseUrl: null,
 } as const;
 
 const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
@@ -564,9 +566,9 @@ const mammaItaliana = { logo: "/restaurants/mamma-italiana/logo.png", exterior: 
 const mammaMare = {
  logo: "/restaurants/mamma-mare/logo.png",
  logoSourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Logo-Osteria-del-Mare-copia-1920w.png",
- exterior: null,
+ exterior: "/restaurants/mamma-mare/exterior-photo.jpg",
  interior: "/restaurants/mamma-mare/interior-photo.jpg",
- sourceUrl: "https://www.mammapizza.no/osteria-di-mare",
+ sourceUrl: "https://meravoslo.no/nyheter/osteria-di-mare-italiensk-aften-i-vika",
  interiorPhoto: {
   sourceUrl: "https://www.mammapizza.no/osteria-di-mare",
   sourceName: "Mamma Pizza",
@@ -575,6 +577,7 @@ const mammaMare = {
   licenseUrl: null,
   licenseLabel: null,
  },
+  photoCredit: "Maren Mjelstad / Mer av Oslo", photoDate: null, licenseUrl: null,
 } as const;
 const mammaSole = {
  logo: "/restaurants/mamma-sole/logo.png",
