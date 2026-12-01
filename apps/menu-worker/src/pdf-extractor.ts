@@ -1,3 +1,4 @@
+import { recoverCenteredPdfCards } from "./pdf-centered-cards.js";
 import { recoverTypographicPdfRows } from "./pdf-typographic-rows.js";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import {
@@ -7,7 +8,7 @@ import {
   type MenuPriceKind,
 } from "@fysen/menu-core";
 
-export const PDF_EXTRACTOR_VERSION = "pdf-text-v19";
+export const PDF_EXTRACTOR_VERSION = "pdf-text-v20";
 
 export interface ExtractedPdfMenu {
   readonly items: readonly MenuObservedItem[];
@@ -557,6 +558,13 @@ function shouldUseVisualReadingOrder(lines: readonly VisualPdfLine[]): boolean {
 }
 
 function reconstructLines(items: readonly unknown[], page: number): readonly PdfLine[] {
+  const centered = recoverCenteredPdfCards(items);
+  if (centered.length) {
+    return centered.flatMap(card => [
+      { text: `${card.name} ${card.price} kr`, page },
+      ...(card.description ? [{ text: card.description, page }] : []),
+    ]);
+  }
   const recovered = recoverTypographicPdfRows(items);
   if (recovered.length) {
     const lines: PdfLine[] = [];
@@ -679,7 +687,7 @@ function looksLikeParentheticalAllergenMetadata(value: string): boolean {
 }
 
 function looksLikeLabeledAllergenMetadata(value: string): boolean {
-  return /^(?:allergener?|allergens?)\s*:/iu.test(normalizeLine(value));
+  return /^(?:allergener?|allergens?|inneholder|contains):/iu.test(normalizeLine(value).replace(/\s+/gu, ""));
 }
 
 function looksLikeAllergenMetadata(value: string): boolean {
@@ -717,7 +725,7 @@ function looksLikeDishName(value: string): boolean {
   if (/https?:\/\/|www\.|@/iu.test(text)) return false;
   if (/©|™|\bcopyright\b|\ball rights reserved\b/iu.test(text)) return false;
   if (PDF_NON_DISH_METADATA.test(text)) return false;
-  if (looksLikeAllergenCodeOnly(text) || looksLikeQuantityPricingMetadata(text)) return false;
+  if (looksLikeAllergenMetadata(text) || looksLikeAllergenCodeOnly(text) || looksLikeQuantityPricingMetadata(text)) return false;
   if (/^(allerg|contains|inneholder|priser|prices|kjøkken|opening|åpning|mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)\b/iu.test(text)) return false;
   return true;
 }
