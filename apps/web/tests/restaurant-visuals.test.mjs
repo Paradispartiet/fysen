@@ -439,7 +439,7 @@ test('Mamma Pizza and Lofthus retain branch-specific original logo identities', 
     assert.ok(visual,name);
     assert.equal(visual.logo,'/restaurants/'+brand+'/logo.png');
     assert.equal(visual.exterior,null);
-    assert.equal(visual.interior,null);
+    assert.equal(visual.interior,['mamma-mare','mamma-sole'].includes(brand) ? '/restaurants/'+brand+'/interior-photo.jpg' : null);
     assert.equal(restaurantVisuals({name,address:'Ukjent gate 999'}),null);
   }
 });
