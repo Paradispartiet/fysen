@@ -38,12 +38,20 @@ const ferrys = {
   quarantinedAt: "2026-11-05",
 } as const;
 
+const kagayaki = {
+  code: "identity-unverified",
+  slug: "kagayaki-oslo",
+  expectedSourceUrl: "https://semeny.no/sted/kagayaki",
+  issue: "https://github.com/Paradispartiet/fysen/issues/1464",
+  quarantinedAt: "2026-12-01",
+} as const;
+
 describe("manually reviewed Free identity quarantines", () => {
-  it("loads the committed City Work policy, rather than an implicit error-code rule", async () => {
+  it("loads all committed, individually reviewed policies, rather than an implicit error-code rule", async () => {
     const policies = await readReviewedIdentityQuarantines(
       fileURLToPath(new URL("../free-identity-quarantines.json", import.meta.url)),
     );
-    expect(policies).toEqual([cityWork, falafelStation, fancii, ferrys]);
+    expect(policies).toEqual([cityWork, falafelStation, fancii, ferrys, kagayaki]);
   });
 
   it("accepts two independent, separately reviewed entries", () => {
