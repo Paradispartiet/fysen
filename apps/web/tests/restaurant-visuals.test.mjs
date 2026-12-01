@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { restaurantVisuals, restaurantMarkerArtwork } from '../lib/restaurant-visuals.ts';
+import { restaurantVisuals, restaurantMarkerArtwork, restaurantCardLogoBackground } from '../lib/restaurant-visuals.ts';
 
 test("tgi-fridays logo matches only exact catalog identities", () => {
  for (const [name,address] of [["TGI Fridays Oslo City","Biskop Gunnerus' gate 3"]]) {
@@ -602,4 +602,16 @@ test("map logo variant preserves the card logo and supports explicit backing or 
  assert.equal(restaurantMarkerArtwork({logo,markerLogo:null}),null);
  assert.equal(restaurantMarkerArtwork({logo,markerLogo:"https://example.com/logo.png"}),null);
  assert.equal(restaurantMarkerArtwork(null),null);
+});
+
+test("restaurant card contrast is independent of marker backing and preserves existing defaults", () => {
+ const logo="/restaurants/example/logo.svg";
+ assert.equal(restaurantCardLogoBackground({logo,cardBacking:"dark"}),"#242424");
+ assert.equal(restaurantCardLogoBackground({logo,cardBacking:"light"}),"#f5f2ec");
+ assert.equal(restaurantCardLogoBackground({logo,markerBacking:"dark"}),undefined);
+ assert.equal(restaurantCardLogoBackground({logo:null,cardBacking:"dark"}),undefined);
+ assert.equal(restaurantCardLogoBackground(null),undefined);
+ for (const logo of ["/restaurants/delicatessen/logo.svg","/restaurants/olivia/logo.svg","/restaurants/frognerseteren/logo.png"]) {
+   assert.equal(restaurantCardLogoBackground({logo}),"#242424");
+ }
 });

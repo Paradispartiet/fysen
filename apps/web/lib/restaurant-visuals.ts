@@ -680,3 +680,17 @@ export function restaurantMarkerArtwork(visuals: {
   if (!logo || !/^\/restaurants\/[a-z0-9-]+\/[a-z0-9-]+\.(svg|png|webp)$/u.test(logo)) return null;
   return { logo, backing: visuals.markerBacking };
 }
+
+
+/** Explicit card contrast is independent of the map marker variant. */
+export function restaurantCardLogoBackground(visuals: {
+  readonly logo: string | null;
+  readonly cardBacking?: "light" | "dark";
+} | null): string | undefined {
+  if (!visuals?.logo) return undefined;
+  if (visuals.cardBacking === "dark") return "#242424";
+  if (visuals.cardBacking === "light") return "#f5f2ec";
+  // Preserve the existing dark backing for known white originals on both cards.
+  if (["/restaurants/delicatessen/logo.svg", "/restaurants/olivia/logo.svg", "/restaurants/frognerseteren/logo.png"].includes(visuals.logo)) return "#242424";
+  return undefined;
+}
