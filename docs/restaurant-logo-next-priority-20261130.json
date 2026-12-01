@@ -248,7 +248,7 @@
         "https://kfc-norge.no/nytt/fly-chicken-brings-kfc-to-norway/",
         "https://kfc-norge.no/restauranter/"
       ],
-      "status": "hold for current branch-level brand audit; KFC Norway restaurant-list search index reports first branch open at Storo, while Fly Chicken ordering list still includes Storo. Direct KFC restaurant-list page retrieval failed; do not infer that Fly Chicken Storo or other branches converted, closed or moved. No rebranding or removal performed.",
+      "status": "Hold stale Fly Chicken logo activation pending branch-level transition. Storo operator confirmed opening 2026-11-23. Oslo City opening announced 2026-11-30, not independently confirmed after opening. Business register names for Carl Berner, Kirkeveien, Linderud, Storo and Oslo City now KFC; registration alone does not prove customer-facing launch. Preserve historical menu data; verify current menus before rebranding.",
       "restaurants": [
         {
           "slug": "fly-chicken-carl-berner-oslo",
@@ -285,7 +285,26 @@
           "name": "Fly Chicken Torggata",
           "address": "Torggata 9A, 0181 Oslo"
         }
-      ]
+      ],
+      "transitionAudit": {
+        "date": "2026-12-01",
+        "sources": [
+          "https://kommunikasjon.ntb.no/pressemelding/19145100/fra-kentucky-til-storo-endelig-far-nordmenn-smake-pa-kfc?publisherId=17854693",
+          "https://virksomhet.brreg.no/nb/oppslag/enheter/821017432",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/931089242",
+          "https://virksomhet.brreg.no/nb/oppslag/underenheter/920623077",
+          "https://www.flychicken.no/location/torggata"
+        ],
+        "branchStates": {
+          "fly-chicken-storo-oslo": "confirmed KFC opening 23 November; verify address and menu before public catalog replacement",
+          "fly-chicken-oslo-city-oslo": "KFC opening announced 30 November; registry renamed; verify actual opening",
+          "fly-chicken-carl-berner-oslo": "registered KFC since 19 November; launch unverified",
+          "fly-chicken-kirkeveien-oslo": "registered KFC; launch unverified",
+          "fly-chicken-linderud-oslo": "registered KFC; launch unverified",
+          "fly-chicken-torggata-oslo": "official Fly Chicken branch page still lists address; no KFC launch confirmed",
+          "fly-chicken-steen-strom-oslo": "recheck shopping centre listing and street address"
+        }
+      }
     }
   ]
 }
