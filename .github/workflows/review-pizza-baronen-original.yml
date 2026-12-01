@@ -1,0 +1,73 @@
+name: Review licensed Pizza Baronen original
+on:
+  push:
+    branches: [fysen-logo-review-next-chains-20261128]
+    paths: ['.github/workflows/review-pizza-baronen-original.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Collect Commons original and current official logo references
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,urllib.request,urllib.parse
+          from pathlib import Path
+          from html.parser import HTMLParser
+          out=Path('review');out.mkdir()
+          def fetch(url,hosts,limit):
+              assert urllib.parse.urlsplit(url).scheme=='https' and urllib.parse.urlsplit(url).hostname in hosts
+              req=urllib.request.Request(url,headers={'User-Agent':'Fysen media provenance review/1.0 (https://github.com/Paradispartiet/fysen)','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  assert urllib.parse.urlsplit(r.geturl()).hostname in hosts
+                  data=r.read(limit+1)
+              assert 0<len(data)<=limit
+              return data
+          query=urllib.parse.urlencode({'action':'query','titles':'File:PizzaBaronen.jpg','prop':'imageinfo','iiprop':'url|sha1|size|mime|extmetadata','format':'json'})
+          api='https://commons.wikimedia.org/w/api.php?'+query
+          info=json.loads(fetch(api,{'commons.wikimedia.org'},1000000))
+          page=next(iter(info['query']['pages'].values()))
+          item=page['imageinfo'][0]
+          meta=item['extmetadata']
+          assert meta['LicenseShortName']['value']=='CC BY 4.0'
+          assert 'creativecommons.org/licenses/by/4.0' in meta['LicenseUrl']['value']
+          raw=fetch(item['url'],{'upload.wikimedia.org'},2000000)
+          assert len(raw)==item['size'] and hashlib.sha1(raw).hexdigest()==item['sha1']
+          assert raw.startswith(b'\xff\xd8\xff')
+          assert (item['width'],item['height'])==(960,620)
+          (out/'pizza-baronen-commons.jpg').write_bytes(raw)
+          report={'commons':{'file':'pizza-baronen-commons.jpg','source':item['url'],'filePage':item['descriptionurl'],'sha256':hashlib.sha256(raw).hexdigest(),'sha1':item['sha1'],'bytes':len(raw),'metadata':meta},'currentSiteCandidates':[],'errors':[],'status':'visual comparison and exact identity review required; no activation'}
+          hosts={'pizzabaronen.no','www.pizzabaronen.no'}
+          class Images(HTMLParser):
+              def __init__(self): super().__init__();self.items=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='img' and re.search(r'logo|brand',str(a),re.I): self.items.append(a)
+          for site in ['https://www.pizzabaronen.no/forside/','https://www.pizzabaronen.no/baronen/forside']:
+              try:
+                  html=fetch(site,hosts,3000000)
+                  p=Images();p.feed(html.decode('utf-8','replace'))
+                  for a in p.items[:12]:
+                      url=urllib.parse.urljoin(site,a.get('src',''))
+                      if urllib.parse.urlsplit(url).hostname not in hosts: continue
+                      try:
+                          data=fetch(url,hosts,2000000)
+                          ext='png' if data.startswith(b'\x89PNG\r\n\x1a\n') else 'jpg' if data.startswith(b'\xff\xd8\xff') else 'webp' if data[:4]==b'RIFF' and data[8:12]==b'WEBP' else None
+                          if not ext: continue
+                          h=hashlib.sha256(data).hexdigest()
+                          if any(x['sha256']==h for x in report['currentSiteCandidates']): continue
+                          name=f'official-{len(report["currentSiteCandidates"])+1}.{ext}'
+                          (out/name).write_bytes(data)
+                          report['currentSiteCandidates'].append({'file':name,'source':url,'page':site,'bytes':len(data),'sha256':h})
+                      except Exception as e: report['errors'].append(str(e)[:200])
+              except Exception as e: report['errors'].append(str(e)[:200])
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+          print('Licensed original verified; current site candidate count:',len(report['currentSiteCandidates']))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pizza-baronen-original-review
+          path: review/
+          retention-days: 30
