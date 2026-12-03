@@ -298,7 +298,7 @@ export const northernSamiArticleReview12 = {
         "steps": [
           "Šolgat vuoja, seagut jáfuid mielde ja lasit mielkki dađistaga.",
           "Vuošša suohkat seaguhussan, lasit skiŋkka ja geahččal mágu.",
-          "Juoge hápmái ja galmmet jođánit ovdal máŋga diimmu galbmaásskis.",
+          "Juoge hápmái ja galmmet jođánit ovdal máŋga diimmu galmmihanskábes.",
           "Hábme kroketaid ja jorgal jáfuin, maniiguin ja láibeborcagiiguin.",
           "Báistte oljjus smávva vuoruin 175 °C temperatuvrras dassážii go leat fiskesruškadat ja ollásit lieggasat."
         ]
@@ -386,7 +386,7 @@ export const northernSamiArticleReview12 = {
           "pitaláibi"
         ],
         "steps": [
-          "Čuohpa bierggu bihtáide ja marinere oljjuin, sitrovnnain, vilgeslávkkiin ja oreganoin galbmaásskis.",
+          "Čuohpa bierggu bihtáide ja marinere oljjuin, sitrovnnain, vilgeslávkkiin ja oreganoin galmmihanskábes.",
           "Bija bierggu spiddiide.",
           "Grille dahje báistte ollásit gárvásin.",
           "Guossut liegga pitaláibbiin, ruotnasiiguin ja tzatzikiin."
@@ -433,7 +433,7 @@ export const northernSamiArticleReview12 = {
         ],
         "steps": [
           "Čuohpa bierggu seakka guhkes bihtáide.",
-          "Marinere oljjuin, sitrovnnain ja máisttaiguin galbmaásskis.",
+          "Marinere oljjuin, sitrovnnain ja máisttaiguin galmmihanskábes.",
           "Báistte smávva vuoruin dassážii go lea ollásit basson ja ruškes.",
           "Deavdde liegga pitaláibbi biergguin, ruotnasiiguin ja tzatzikiin."
         ]
