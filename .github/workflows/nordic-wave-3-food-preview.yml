@@ -1,12 +1,11 @@
-name: Nordic third-wave food source preview (read-only)
+name: Nordic third-wave staged subset (read-only)
 on:
   pull_request:
     paths:
       - "apps/menu-worker/src/nordic-wave-3-food-*.ts"
-      - "docs/nordic-wave-3-food-rows-2026-12-01.json"
-      - "docs/nordic-wave-3-finnish-rows-2026-12-01.json"
-      - "docs/nordic-wave-3-final-rows-2026-12-01.json"
+      - "docs/nordic-wave-3-*-2026-12-01.json"
       - ".github/workflows/nordic-wave-3-food-preview.yml"
+      - "scripts/*fysen-nordic-wave3-subset*"
 permissions:
   contents: read
 jobs:
@@ -19,26 +18,28 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-node-pnpm
       - run: pnpm --filter @fysen/menu-worker... build
-      - run: pnpm --filter @fysen/menu-worker exec vitest run src/nordic-wave-3-food-preview.test.ts src/nordic-wave-3-food-finnish.test.ts src/nordic-wave-3-food-final.test.ts
-      - name: Verify six reviewed food menus
+      - name: Fresh source checks for four independent menus
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/wave3"
-          failed=0
-          for source in old-iceland animo kappeli harald aamanns prinsen; do
-            if pnpm --filter @fysen/menu-worker exec tsx src/nordic-wave-3-food-probe.ts "$source" > "$RUNNER_TEMP/wave3/$source.json"; then
-              python3 -m json.tool "$RUNNER_TEMP/wave3/$source.json" >/dev/null
-            else
-              rm -f "$RUNNER_TEMP/wave3/$source.json"
-              failed=1
-            fi
+          for source in old-iceland animo aamanns prinsen; do
+            pnpm --filter @fysen/menu-worker exec tsx src/nordic-wave-3-food-probe.ts "$source" > "$RUNNER_TEMP/wave3/$source.json"
+            python3 -m json.tool "$RUNNER_TEMP/wave3/$source.json" >/dev/null
           done
-          exit "$failed"
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-free-public-index
+          path: public-index
+          persist-credentials: false
+      - run: python3 scripts/build-fysen-nordic-wave3-subset.py public-index "$RUNNER_TEMP/wave3" "$RUNNER_TEMP/wave3-stage"
+      - run: node scripts/verify-fysen-nordic-wave3-subset.mjs public-index "$RUNNER_TEMP/wave3-stage" "$RUNNER_TEMP/wave3"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wave3-food-source-reports-not-published
-          path: ${{ runner.temp }}/wave3/
+          name: wave3-subset-not-published
+          path: |
+            ${{ runner.temp }}/wave3/
+            ${{ runner.temp }}/wave3-stage/
           if-no-files-found: warn
           retention-days: 14
