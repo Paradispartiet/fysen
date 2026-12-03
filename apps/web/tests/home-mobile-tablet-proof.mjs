@@ -147,7 +147,15 @@ try {
         }
         for (const link of await preview.locator("a.cuisineExploreRestaurantName").all()) {
           const href = await link.getAttribute("href");
-          assert.ok(/^https?:\/\//u.test(href ?? ""), "Names only link to actual menu sources");
+          assert.ok(href, "Restaurant name links have a destination");
+          if (href.startsWith("/")) {
+            const profile = new URL(href, page.url());
+            assert.equal(profile.origin, new URL(page.url()).origin);
+            assert.match(profile.pathname, /\/restauranter\/?$/u);
+            assert.match(profile.searchParams.get("restaurant") ?? "", /^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
+          } else {
+            assert.match(href, /^https?:\/\//u, "Unmatched restaurants can link to their menu source");
+          }
         }
       }
       await context.grantPermissions(["geolocation"]);
