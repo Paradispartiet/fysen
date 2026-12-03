@@ -35,7 +35,7 @@ export const northernSamiArticleReview16 = {
           "čáhci"
         ],
         "steps": [
-          "Njuoskat bønneriid ija badjel galbmaásskis, njorre čázi eret ja basa bønneriid.",
+          "Njuoskat bønneriid ija badjel galmmihanskábes, njorre čázi eret ja basa bønneriid.",
           "Báistte bierggu, bacon ja lávkki veahá ruškadin ruitos.",
           "Lasit bønneriid, vilgeslávkki, lágermuorralasttaid ja čázi dassážii go gokčá buot. Vuošša garrasit unnimusat 10 minuhta, unnida liegga ja vuošša hiljit dassážii go bønnerat ja biergu leat dipmat.",
           "Lasit márffi loahpas, ligge ollásit ja geahččal mágu."
