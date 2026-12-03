@@ -158,7 +158,7 @@ export const northernSamiArticleReview12 = {
           "1 paidáigi 24 cm hápmái",
           "150 g bacon",
           "4 mani",
-          "250 ml lákcá",
+          "250 ml lákca",
           "100 ml mielki",
           "muskat"
         ],
@@ -323,7 +323,7 @@ export const northernSamiArticleReview12 = {
       "technique": "Báistte aubergine ovddalgihtii ja vuošša biergosovssa suohkadin.",
       "essentials": [
         "2 aubergine",
-        "400 g biergodeahki",
+        "400 g biergodáiggi",
         "1 lávki"
       ],
       "recipe": {
@@ -332,7 +332,7 @@ export const northernSamiArticleReview12 = {
         "time": "Sullii 90 min",
         "ingredients": [
           "2 aubergine",
-          "400 g biergodeahki",
+          "400 g biergodáiggi",
           "1 lávki",
           "400 g čuhppojuvvon tomáhtat",
           "kanel",
@@ -501,7 +501,7 @@ export const northernSamiArticleReview12 = {
       "technique": "Vuošša pasta veahá oaneheappot go dábálaččat ja divtte biergosovssa suohkut.",
       "essentials": [
         "350 g ráiggepastat",
-        "400 g biergodeahki",
+        "400 g biergodáiggi",
         "1 lávki"
       ],
       "recipe": {
@@ -510,7 +510,7 @@ export const northernSamiArticleReview12 = {
         "time": "Sullii 90 min",
         "ingredients": [
           "350 g ráiggepastat",
-          "400 g biergodeahki",
+          "400 g biergodáiggi",
           "1 lávki",
           "400 g tomáhtat",
           "kanel",
