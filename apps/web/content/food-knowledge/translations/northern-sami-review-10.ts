@@ -153,7 +153,7 @@ export const northernSamiArticleReview10 = {
       "technique": "Geavat unnán jáfuid buđetdáiggis ja seagut pesto mielde almmá garra liegga haga.",
       "essentials": [
         "600 g jáffolaš buđehat",
-        "150 g nissujáffut, sullii",
+        "150 g nisojáffut, sullii",
         "1 monni"
       ],
       "recipe": {
@@ -162,7 +162,7 @@ export const northernSamiArticleReview10 = {
         "time": "Sullii 60 min",
         "ingredients": [
           "600 g jáffolaš buđehat",
-          "150 g nissujáffut, sullii",
+          "150 g nisojáffut, sullii",
           "1 monni",
           "40 g basilika",
           "25 g pinjekjerner",
@@ -240,7 +240,7 @@ export const northernSamiArticleReview10 = {
       "essentials": [
         "200 g rekerat",
         "200 g ruotnasat",
-        "100 g nissujáffut"
+        "100 g nisojáffut"
       ],
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
@@ -249,7 +249,7 @@ export const northernSamiArticleReview10 = {
         "ingredients": [
           "200 g rekerat",
           "200 g ruotnasat",
-          "100 g nissujáffut",
+          "100 g nisojáffut",
           "150 ml jiekŋagalbma čáhci",
           "1 monni",
           "olju bassimii"
@@ -281,7 +281,7 @@ export const northernSamiArticleReview10 = {
       "technique": "Báistte gaskamearálaš lieggas dassážii go guovddáš lea gárvvis.",
       "essentials": [
         "250 g kála",
-        "150 g nissujáffut",
+        "150 g nisojáffut",
         "150 ml dashi"
       ],
       "recipe": {
@@ -290,7 +290,7 @@ export const northernSamiArticleReview10 = {
         "time": "Sullii 30–50 min",
         "ingredients": [
           "250 g kála",
-          "150 g nissujáffut",
+          "150 g nisojáffut",
           "150 ml dashi",
           "2 mani",
           "150 g seakka svinabiergoláhki",
@@ -323,7 +323,7 @@ export const northernSamiArticleReview10 = {
       "flavor": "Basson olggobealli ja dipma liegga siskkobealli.",
       "technique": "Geavat takoyakibánnu ja jorgal bollaid dađistaga.",
       "essentials": [
-        "150 g nissujáffut",
+        "150 g nisojáffut",
         "450 ml dashi",
         "2 mani"
       ],
@@ -332,7 +332,7 @@ export const northernSamiArticleReview10 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 30–50 min",
         "ingredients": [
-          "150 g nissujáffut",
+          "150 g nisojáffut",
           "450 ml dashi",
           "2 mani",
           "150 g vuššon blekksprut",
@@ -549,7 +549,7 @@ export const northernSamiArticleReview10 = {
       "flavor": "Njálggis, geahppes máisttat ja nana umamimáhcu.",
       "technique": "Galmmet liemigelé bures ja gidde dáiggi dárkilit.",
       "essentials": [
-        "300 g nissujáffut",
+        "300 g nisojáffut",
         "150 ml čáhci, sullii",
         "300 g svinabiergodáiggi"
       ],
@@ -558,7 +558,7 @@ export const northernSamiArticleReview10 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 90 min + liema galmmen",
         "ingredients": [
-          "300 g nissujáffut",
+          "300 g nisojáffut",
           "150 ml čáhci, sullii",
           "300 g svinabiergodáiggi",
           "200 g nana liemigelé",
@@ -627,7 +627,7 @@ export const northernSamiArticleReview10 = {
     }
   },
   "chow-mein": {
-    "summary": "Kiinna basson nissujáffonudelat ruotnasiiguin ja vejolaččat biergguin.",
+    "summary": "Kiinna basson nisojáffonudelat ruotnasiiguin ja vejolaččat biergguin.",
     "body": {
       "overview": "Nudelat bassojuvvojit sojasovssain ja lasáhusaiguin; sáhttet leat dipmat dahje garasat.",
       "history": "Chow mein gávdno máŋgga málle mielde Kiinná ja riikkaidgaskasaš kiinnálaš restoráŋŋain.",
