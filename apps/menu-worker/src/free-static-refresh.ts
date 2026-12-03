@@ -10,7 +10,7 @@ import { readRestaurantOnboardingManifest, type RestaurantOnboardingManifest } f
 import { extractMenuSource, fetchMenuSource } from "./menu-source-runtime.js";
 import { assertFreeIndexCurrencies, freeCityCurrency, findMatchingFreeSourceIndex, prioritizeEditedFreeSources, readRecentCatalogEdits, prioritizeOneRecoverableFreeQualityFailure, prioritizeUnpublishedMenuMigrations, quarantineUnverifiedFreeSource, recordFreeSourceFailure, replaceOneSource, publishedFreeObservationTime, retainPublishableFreeMenuObservations, selectBoundedFreeRefreshEntries, type FreeIndex, type FreeManifest } from "./free-static-refresh-core.js";
 
-import { approvedFreeAdmission, appendReviewedFreeAdmission } from "./free-static-admission.js";
+import { approvedFreeAdmission, appendReviewedFreeAdmission, admissionRetryDue, type AdmissionAttemptManifest } from "./free-static-refresh-admission.js";
 
 async function main(): Promise<void> {
   const [archiveDir, catalogDir, countArg, changeLogPath] = process.argv.slice(2);
@@ -26,7 +26,7 @@ async function main(): Promise<void> {
   const [compressed, manifestRaw] = await Promise.all([
     readFile(indexPath), readFile(manifestPath, "utf8"),
   ]);
-  const manifest = JSON.parse(manifestRaw) as FreeManifest;
+  const manifest = JSON.parse(manifestRaw) as FreeManifest & AdmissionAttemptManifest;
   if (createHash("sha256").update(compressed).digest("hex") !== manifest.sha256) {
     throw new Error("Existing public index failed SHA-256 checksum");
   }
@@ -143,8 +143,10 @@ async function main(): Promise<void> {
     sourceProofHashes,
   );
   // Negative IDs are local scheduling tokens only, never published or stored.
+  const admissionAttempts = { ...(manifest.admissionAttempts ?? {}) };
   const admissions: [number, RestaurantOnboardingManifest][] = [...admissionCandidates.values()]
-    .filter(entry => catalogSlugCounts.get(entry.restaurant.slug) === 1)
+    .filter(entry => catalogSlugCounts.get(entry.restaurant.slug) === 1 &&
+      admissionRetryDue(admissionAttempts[entry.restaurant.slug], Date.now()))
     .map((entry, i) => [-1 - i, entry]);
   const sorted = selectBoundedFreeRefreshEntries(
     [...admissions, ...prioritizeEditedFreeSources(scheduled, sourceEdits, index.sources, attempts)],
@@ -156,7 +158,8 @@ async function main(): Promise<void> {
   for (const [sourceIndex, restaurant] of sorted) {
     const isAdmission = sourceIndex < 0;
     const attemptedAt = new Date().toISOString();
-    if (!isAdmission) attempts[String(sourceIndex)] = attemptedAt;
+    if (isAdmission) admissionAttempts[restaurant.restaurant.slug] = attemptedAt;
+    else attempts[String(sourceIndex)] = attemptedAt;
     try {
       const fetched = await fetchMenuSource({
         url: restaurant.menuSource.url,
@@ -207,6 +210,7 @@ async function main(): Promise<void> {
       nextIndex = isAdmission
         ? appendReviewedFreeAdmission(nextIndex, restaurant, observedAt, publishable, quarantines)
         : replaceOneSource(nextIndex, sourceIndex, observedAt, publishable, restaurant.menuSource.url);
+      if (isAdmission) delete admissionAttempts[restaurant.restaurant.slug];
       attempts[String(publishedSourceIndex)] = attemptedAt;
       refreshed.add(publishedSourceIndex);
       delete failures[String(publishedSourceIndex)];
@@ -242,6 +246,7 @@ async function main(): Promise<void> {
   }
   manifest.refreshedSourceIndices = [...refreshed].sort((a, b) => a - b);
   manifest.sourceAttempts = attempts;
+  manifest.admissionAttempts = admissionAttempts;
   manifest.sourceFailures = failures;
   manifest.sourceQuarantines = quarantines;
   await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + "\n", "utf8");

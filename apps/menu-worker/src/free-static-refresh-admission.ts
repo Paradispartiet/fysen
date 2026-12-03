@@ -78,3 +78,16 @@ export function appendReviewedFreeAdmission(
   assertFreeIndexCurrencies(next);
   return next;
 }
+
+export interface AdmissionAttemptManifest {
+  admissionAttempts?: Record<string, string>;
+}
+
+// New identities have no published source index yet. Keep their retry clock
+// separate; never use negative scheduling tokens as public source IDs.
+export function admissionRetryDue(lastAttempt: string | undefined, now: number): boolean {
+  if (lastAttempt === undefined) return true;
+  const previous = Date.parse(lastAttempt);
+  return Number.isFinite(now) && Number.isFinite(previous) &&
+    now - previous >= 12 * 60 * 60 * 1000;
+}

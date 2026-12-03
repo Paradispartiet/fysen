@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MenuObservedItem } from "@fysen/menu-core";
 import { assertFreeIndexCurrencies, classifyFreeSourceFailure, findMatchingFreeSourceIndex, prioritizeEditedFreeSources, readRecentCatalogEdits, prioritizeOneRecoverableFreeQualityFailure, prioritizeUnpublishedMenuMigrations, quarantineUnverifiedFreeSource, recordFreeSourceFailure, replaceOneSource, publishedFreeObservationTime, retainPublishableFreeMenuObservations, selectBoundedFreeRefreshEntries, type FreeIndex, type FreeSourceFailure } from "./free-static-refresh-core.js";
-import { appendReviewedFreeAdmission, approvedFreeAdmission } from "./free-static-admission.js";
+import { appendReviewedFreeAdmission, approvedFreeAdmission, admissionRetryDue } from "./free-static-refresh-admission.js";
 import type { RestaurantOnboardingManifest } from "./onboarding-manifest.js";
 const baseline: FreeIndex = {
   version: 1, archiveDate: "2026-11-02",
@@ -457,5 +457,16 @@ describe("Reviewed new Oslo public archive admission", () => {
     expect(() => appendReviewedFreeAdmission(old, entry, observedAt, [{ ...observations[0]!, currency: "DKK" }, ...observations.slice(1)], quarantine)).toThrow();
     expect(approvedFreeAdmission({ ...entry, restaurant: { ...entry.restaurant, slug: "basso-social-oslo" } })).toBe(false);
     expect(() => appendReviewedFreeAdmission({ ...old, sources: [...old.sources, [0, entry.menuSource.url, observedAt]] }, entry, observedAt, observations, quarantine)).toThrow();
+  });
+});
+
+describe("Free admission retry budget", () => {
+  it("does not repeat failed new-venue requests at every scheduled refresh", () => {
+    const now = Date.parse("2026-12-04T12:00:00Z");
+    expect(admissionRetryDue(undefined, now)).toBe(true);
+    expect(admissionRetryDue("2026-12-04T00:00:00Z", now)).toBe(true);
+    expect(admissionRetryDue("2026-12-04T04:00:00Z", now)).toBe(false);
+    expect(admissionRetryDue("2026-12-04T13:00:00Z", now)).toBe(false);
+    expect(admissionRetryDue("invalid", now)).toBe(false);
   });
 });
