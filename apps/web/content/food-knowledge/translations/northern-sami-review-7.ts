@@ -10,13 +10,13 @@ export const northernSamiArticleReview7 = {
     "summary": "Japána nudelamális mas leat liemi, tare, nudelat, hádját olju ja lasáhusat.",
     "body": {
       "overview": "Ramen lea máŋgga nudelamáli oktasaš namma. Liemi, tare, nudelat ja olju galget heivet oktii.",
-      "history": "Ramen ovdánii Japánis Kiinna nissujáffonudeliid váikkuhusain. 1900-logus šadde máŋga báikkálaš málle, nugo shoyu, shio, tonkotsu ja miso.",
+      "history": "Ramen ovdánii Japánis Kiinna nisojáffonudeliid váikkuhusain. 1900-logus šadde máŋga báikkálaš málle, nugo shoyu, shio, tonkotsu ja miso.",
       "flavor": "Máhcu sáhttá leat geahppis ja sálttis dahje nana ja fermenterejuvvon.",
       "technique": "Ráhkat liema, tare ja oljju sierra. Vuošša nudeliid easka ovdal guossuheami.",
       "essentials": [
         "Vuoncá-, svina-, mearrabiebmo-, guoppar- dahje ruotnasaliemi.",
         "Tare sojasovssas, misos dahje sáltis.",
-        "Alkálaš nissujáffonudelat.",
+        "Alkálaš nisojáffonudelat.",
         "Hádját olju, manit, giđđalávki, nori, guopparat dahje biergu."
       ],
       "recipe": {
@@ -31,7 +31,7 @@ export const northernSamiArticleReview7 = {
           "5 ss sojasovsa",
           "1 ss riisaeddik",
           "1 ts sesamaolju",
-          "400 g ramen- dahje nissujáffonudelat",
+          "400 g ramen- dahje nisojáffonudelat",
           "4 mani, jus háliidat",
           "giđđalávki, nori ja eará lasáhusat"
         ],
@@ -133,7 +133,7 @@ export const northernSamiArticleReview7 = {
         "ingredients": [
           "4 smávva vuoncáfilehta",
           "sálti ja bihppor",
-          "60 g nissujáffut",
+          "60 g nisojáffut",
           "2 mani",
           "120 g panko",
           "olju bassimii",
