@@ -434,7 +434,7 @@ export const northernSamiArticleReview15 = {
           "vatapá dahje rekedeavdda háliidusa mielde"
         ],
         "steps": [
-          "Njuoskat bønneriid galbmaásskis, váldde skuoruid eret ja basa.",
+          "Njuoskat bønneriid galmmihanskábes, váldde skuoruid eret ja basa.",
           "Molle bønneriid lávkkiin ja nu unnán čáziin go vejolaš.",
           "Fiero seaguhusa geahppasin ja geahččal mágu sálttiin.",
           "Hábme basttiin ja báistte oljjus smávva vuoruin sullii 170 °C temperatuvrras dassážii go leat fiskesruškadat ja ollásit basson.",
@@ -658,7 +658,7 @@ export const northernSamiArticleReview15 = {
           "sennep mágu mielde"
         ],
         "steps": [
-          "Marinere svinabierggu viinnain, vilgeslávkkiin, paprikain ja lágermuorralasttain galbmaásskis.",
+          "Marinere svinabierggu viinnain, vilgeslávkkiin, paprikain ja lágermuorralasttain galmmihanskábes.",
           "Báistte bierggu vuoruid mielde; olles biergobihtáid unnimusat 63 °C temperatuvrii ja divtte vuoigŋat golbma minuhta.",
           "Jus geavahat marináda sovssan, vuošša dan sierra ja divtte vuoššat bures.",
           "Juoge bierggu liegga smávva láibbiide ja guossut."
