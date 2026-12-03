@@ -205,7 +205,7 @@ export const northernSamiArticleReview3 = {
       "commonMistakes": [
         "Kikertat mat eai leat doarvái dipmat.",
         "Menddo unnán tahini dahje sitrovdna.",
-        "Jiekŋagalbma hummus njuolga galbmaásskis."
+        "Jiekŋagalbma hummus njuolga galmmihanskábes."
       ]
     }
   },
