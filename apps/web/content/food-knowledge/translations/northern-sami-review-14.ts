@@ -45,7 +45,7 @@ export const northernSamiArticleReview14 = {
         "Sate Padang ja Bali sate lilit leat sierra guovllulaš mállet."
       ],
       "serving": [
-        "Guossut riissain, agurkkain ja lávkkiin."
+        "Guossut riissain, gurkkáin ja lávkkiin."
       ],
       "commonMistakes": [
         "Ale guossut vuššakeahtes marináda sovssan."
@@ -53,7 +53,7 @@ export const northernSamiArticleReview14 = {
     }
   },
   "nasi-lemak": {
-    "summary": "Kokosmielkkis vuššon riisa sambalain, maniiguin, agurkkain, peanøtteriin ja dávjá goikaduvvon ansjosain.",
+    "summary": "Kokosmielkkis vuššon riisa sambalain, maniiguin, gurkkáin, peanøtteriin ja dávjá goikaduvvon ansjosain.",
     "body": {
       "overview": "Kokosriisa lea málli vuođđu; lasáhusat addet iešguđetlágan máguid ja hámiid.",
       "history": "Nasi lemak lea erenoamáš dovddus Malaysia borramuš ja dábálaš iđitbiebmu.",
@@ -74,7 +74,7 @@ export const northernSamiArticleReview14 = {
           "čáhci dárbbu mielde",
           "1 pandanlasta, jus háliidat",
           "4 mani",
-          "1 agurka",
+          "1 gurká",
           "60 g peanøtterat",
           "50 g ikan bilis",
           "sambal"
@@ -83,7 +83,7 @@ export const northernSamiArticleReview14 = {
           "Basa riissa ja vuošša kokosmielkkiin, čáziin, sálttiin ja vejolaččat pandanin.",
           "Vuošša maniid garrasat.",
           "Báistte peanøtteriid ja goikaduvvon ansjosaid garasin.",
-          "Guossut kokosriissa sambalain, agurkkain, maniiguin ja lasáhusaiguin."
+          "Guossut kokosriissa sambalain, gurkkáin, maniiguin ja lasáhusaiguin."
         ]
       },
       "variants": [
