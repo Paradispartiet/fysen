@@ -32,7 +32,7 @@ export const northernSamiArticleReview9 = {
           "suvrra rušpi"
         ],
         "steps": [
-          "Marinere kotelehtaid guollesovssain, sohkáriin ja vilgeslávkkiin galbmaásskis.",
+          "Marinere kotelehtaid guollesovssain, sohkáriin ja vilgeslávkkiin galmmihanskábes.",
           "Vuošša riissa páhka bagadusa mielde.",
           "Grille bierggu dassážii go lea ollásit basson.",
           "Guossut gurkkáin, suvrra rušppiin ja sovssain."
@@ -423,7 +423,7 @@ export const northernSamiArticleReview9 = {
           "100 ml lákca"
         ],
         "steps": [
-          "Marinere vuoncábierggu jogurttain ja máisttaiguin galbmaásskis.",
+          "Marinere vuoncábierggu jogurttain ja máisttaiguin galmmihanskábes.",
           "Grille vuoncábierggu ommana grillain.",
           "Báistte lávkki, ingefær ja vilgeslávkki, lasit tomáhtaid ja máisttaid ja vuošša hiljit.",
           "Lasit vuoncábierggu ja lávcca ja vuošša dassážii go vuoncábiergu lea ollásit vuššon."
@@ -556,7 +556,7 @@ export const northernSamiArticleReview9 = {
         ],
         "steps": [
           "Molle chili ja máisttaid eddihiin ja vilgeslávkkiin.",
-          "Marinere bierggu galbmaásskis.",
+          "Marinere bierggu galmmihanskábes.",
           "Báistte lávkki ja lasit bierggu ja marináda.",
           "Lasit veahá čázi ja vuošša hiljit dassážii go biergu lea dipma."
         ]
