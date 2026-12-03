@@ -628,6 +628,26 @@ const bastardBurgers = {
   logoSourceUrl: "https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png",
 } as const;
 
+const sabiSushi = {
+  logo: "/restaurants/sabi-sushi/logo.svg",
+  markerLogo: null,
+  cardBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://nettbutikk.sabi.no/places",
+  logoSourceUrl: "https://sabi.no/wp-content/uploads/2017/07/LOGO.svg",
+} as const;
+
+const losTacos = {
+  logo: "/restaurants/los-tacos/logo.svg",
+  markerLogo: "/restaurants/los-tacos/marker.svg",
+  cardBacking: "dark",
+  markerBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.lostacos.no/",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -644,6 +664,28 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (([
+    ["sabi sushi frogner", /^bygdøy allé 63 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi grünerløkka", /^korsgata 25 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi holtet", /^kongsveien 91(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi manglerud", /^plogveien 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi skøyen", /^harbitzalléen 19(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi storo", /^nycoveien 2(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi vika", /^ruseløkkveien 3(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi vinderen", /^holmenveien 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sabiSushi;
+  if (([
+    ["los tacos aker brygge", /^bryggetorget 14(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos bjørvika", /^operagata 35(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos jernbanetorget", /^europarådets plass 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos løkka", /^seilduksgata 17(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos smestad", /^hoffsveien 92(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos steen strøm", /^nedre slottsgate 8(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos storo", /^vitaminveien 11(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos alexander kiellands plass", /^darres gate 1(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos majorstua", /^bogstadveien 64(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos torshov", /^vogts gate 60(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return losTacos;
   if ((name === "bastard burgers torggata" && /^torggata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address)) ||
       (name === "bastard burgers solli" && /^frognerveien 1 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address))) return bastardBurgers;
   if ((name === "jafs oppsal" && /^haakon tveters vei 67(?: |$)/u.test(address)) ||

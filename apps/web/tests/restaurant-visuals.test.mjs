@@ -660,3 +660,24 @@ test('Bastard Burgers original is scoped to both verified restaurant locations',
     ['Bastard Burgers Solli','Torggata 18'],
   ]) assert.equal(restaurantVisuals({name,address}), null);
 });
+
+test("Sabi and Los Tacos originals are scoped to all 18 verified branches", () => {
+  const entries = [{"brand":"los-tacos","name":"Los Tacos Aker Brygge","address":"Bryggetorget 14, 0250 Oslo","street":"bryggetorget 14","optionalA":false},{"brand":"los-tacos","name":"Los Tacos Bjørvika","address":"Operagata 35, 0194 Oslo","street":"operagata 35","optionalA":false},{"brand":"los-tacos","name":"Los Tacos Jernbanetorget","address":"Europarådets plass 1, 0154 Oslo","street":"europarådets plass 1","optionalA":false},{"brand":"los-tacos","name":"Los Tacos Løkka","address":"Seilduksgata 17, 0553 Oslo","street":"seilduksgata 17","optionalA":false},{"brand":"los-tacos","name":"Los Tacos Smestad","address":"Hoffsveien 92, 0377 Oslo","street":"hoffsveien 92","optionalA":false},{"brand":"los-tacos","name":"Los Tacos Steen & Strøm","address":"Nedre Slottsgate 8, 0157 Oslo","street":"nedre slottsgate 8","optionalA":false},{"brand":"los-tacos","name":"Los Tacos Storo","address":"Vitaminveien 11, 0484 Oslo","street":"vitaminveien 11","optionalA":false},{"brand":"sabi-sushi","name":"Sabi Sushi Frogner","address":"Bygdøy allé 63B, 0265 Oslo","street":"bygdøy allé 63b","optionalA":false},{"brand":"sabi-sushi","name":"Sabi Sushi Grünerløkka","address":"Korsgata 25A, 0551 Oslo","street":"korsgata 25a","optionalA":false},{"brand":"sabi-sushi","name":"Sabi Sushi Holtet","address":"Kongsveien 91, 1177 Oslo","street":"kongsveien 91","optionalA":false},{"brand":"sabi-sushi","name":"Sabi Sushi Manglerud","address":"Plogveien 6, 0679 Oslo","street":"plogveien 6","optionalA":false},{"brand":"sabi-sushi","name":"Sabi Sushi Skøyen","address":"Harbitzalléen 19, 0275 Oslo","street":"harbitzalléen 19","optionalA":false},{"brand":"sabi-sushi","name":"Sabi Sushi Storo","address":"Nycoveien 2, 0483 Oslo","street":"nycoveien 2","optionalA":false},{"brand":"sabi-sushi","name":"Sabi Sushi Vika","address":"Ruseløkkveien 3, 0251 Oslo","street":"ruseløkkveien 3","optionalA":false},{"brand":"sabi-sushi","name":"Sabi Sushi Vinderen","address":"Holmenveien 1, 0374 Oslo","street":"holmenveien 1","optionalA":false},{"brand":"los-tacos","name":"Los Tacos Alexander Kiellands Plass","address":"Darres gate 1A, 0175 Oslo","street":"darres gate 1","optionalA":true},{"brand":"los-tacos","name":"Los Tacos Majorstua","address":"Bogstadveien 64A, 0366 OSLO","street":"bogstadveien 64","optionalA":true},{"brand":"los-tacos","name":"Los Tacos Torshov","address":"Vogts gate 60A, 0477 OSLO","street":"vogts gate 60","optionalA":true}];
+  for (const e of entries) {
+    const v = restaurantVisuals({name:e.name,address:e.address});
+    assert.equal(v?.logo, "/restaurants/"+e.brand+"/logo.svg");
+    assert.equal(v.exterior,null);
+    assert.equal(v.interior,null);
+    assert.equal(restaurantCardLogoBackground(v),"#242424");
+    assert.deepEqual(restaurantMarkerArtwork(v),e.brand==="los-tacos"?{logo:"/restaurants/los-tacos/marker.svg",backing:"dark"}:null);
+    assert.equal(restaurantVisuals({name:e.name,address:"Unknown street 999"}),null);
+    assert.equal(restaurantVisuals({name:"Unrelated restaurant",address:e.address}),null);
+    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
+    if(e.optionalA) {
+      for(const address of [e.street,e.street+"a",e.street+" A, 0250 Oslo"]) {
+        assert.equal(restaurantVisuals({name:e.name,address})?.logo,"/restaurants/los-tacos/logo.svg");
+      }
+      assert.equal(restaurantVisuals({name:e.name,address:e.street+" B, 0250 Oslo"}),null);
+    }
+  }
+});
