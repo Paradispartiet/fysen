@@ -27,7 +27,7 @@ export const northernSamiArticleReview8 = {
           "1 olles vuonjalas",
           "sálti",
           "seakka kiinnálaš bánnogáhkut",
-          "agurka",
+          "gurká",
           "giđđalávki",
           "njálggis bønnesovsa"
         ],
@@ -42,7 +42,7 @@ export const northernSamiArticleReview8 = {
         "Ruovttumálle lea álkkibut go árbevirolaš ommanvuohki."
       ],
       "serving": [
-        "Guossut agurkkain, giđđalávkkiin ja njálggis bønnesovssain."
+        "Guossut gurkkáin, giđđalávkkiin ja njálggis bønnesovssain."
       ],
       "commonMistakes": [
         "Ale gokča garas náhki nu ahte bávkan dahká dan dipman."
