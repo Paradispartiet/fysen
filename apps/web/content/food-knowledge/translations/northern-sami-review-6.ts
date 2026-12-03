@@ -263,7 +263,7 @@ export const northernSamiArticleReview6 = {
       "technique": "Gidde ravddaid bures ovdal vuššama.",
       "essentials": [
         "24 dumpling-dáiggeláhki",
-        "300 g svinabiergodeahki",
+        "300 g svinabiergodáiggi",
         "150 g kiinnákála"
       ],
       "recipe": {
@@ -272,7 +272,7 @@ export const northernSamiArticleReview6 = {
         "time": "Sullii 30–45 min",
         "ingredients": [
           "24 dumpling-dáiggeláhki",
-          "300 g svinabiergodeahki",
+          "300 g svinabiergodáiggi",
           "150 g kiinnákála",
           "ingefær",
           "sojasovsa"
@@ -303,7 +303,7 @@ export const northernSamiArticleReview6 = {
       "flavor": "Garra, sálttis ja urtaid máhcu.",
       "technique": "Geavat alla liegga ja lasit basilika loahpas.",
       "essentials": [
-        "400 g biergodeahki",
+        "400 g biergodáiggi",
         "4 vilgeslávkbana",
         "chili mágu mielde"
       ],
@@ -312,7 +312,7 @@ export const northernSamiArticleReview6 = {
         "yield": "Sullii 2–4 oasi",
         "time": "Sullii 30–45 min",
         "ingredients": [
-          "400 g biergodeahki",
+          "400 g biergodáiggi",
           "4 vilgeslávkbana",
           "chili mágu mielde",
           "holy basilika",
