@@ -1,0 +1,61 @@
+name: Basso package-only admission proof
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/basso-package-admission-proof.yml"
+      - "scripts/probe-basso-package-coordinate.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: basso-package-proof-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 9bc6192315d5dd06351ec1ab09b0862b53a9890c
+          path: reviewed-probe-source
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Exact Kartverket address proof
+        id: coordinate
+        continue-on-error: true
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/basso-proof"
+          node scripts/probe-basso-package-coordinate.mjs "$RUNNER_TEMP/basso-proof/coordinate.json"
+      - name: Build source probe from pinned PR 1511 head
+        run: |
+          cp reviewed-probe-source/apps/menu-worker/src/basso-package-intake.ts apps/menu-worker/src/
+          cp reviewed-probe-source/apps/menu-worker/src/basso-package-probe.ts apps/menu-worker/src/
+          pnpm --filter @fysen/menu-worker... build
+      - name: Live first-party six-package proof
+        id: menu
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/basso-proof"
+          node apps/menu-worker/dist/basso-package-probe.js "$RUNNER_TEMP/basso-proof/packages.json"
+      - name: Upload evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: basso-admission-proof-${{ github.sha }}
+          path: ${{ runner.temp }}/basso-proof/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Require both proofs
+        if: always()
+        env:
+          COORDINATE: ${{ steps.coordinate.outcome }}
+          MENU: ${{ steps.menu.outcome }}
+        run: |
+          printf 'Coordinate: %s\nMenu: %s\nPublication: none\n' "$COORDINATE" "$MENU"
+          test "$COORDINATE" = success && test "$MENU" = success
