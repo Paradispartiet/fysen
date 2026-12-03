@@ -296,7 +296,7 @@ export const northernSamiArticleReview12 = {
           "olju"
         ],
         "steps": [
-          "Suddada vuoja, seagut jáfuid mielde ja lasit mielkki dađistaga.",
+          "Šolgat vuoja, seagut jáfuid mielde ja lasit mielkki dađistaga.",
           "Vuošša suohkat seaguhussan, lasit skiŋkka ja geahččal mágu.",
           "Juoge hápmái ja galmmet jođánit ovdal máŋga diimmu galbmaásskis.",
           "Hábme kroketaid ja jorgal jáfuin, maniiguin ja láibeborcagiiguin.",
