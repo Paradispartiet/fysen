@@ -24,6 +24,9 @@ describe("parallel bilingual price bindings",()=>{
  expect(items?.at(-1)?.name).toContain("barn under 12");
  const duplicate=rows.slice();duplicate.splice(5,0,"199,-");
  expect(recoverParallelTrailingPriceMenu(html(duplicate))).toBeNull();
+ const notice=rows.slice();notice.splice(notice.indexOf("LUNSJ")+1,0,"Snacks- og dessertmenyen er tilgjengelig hele dagen.","The snacks and dessert menu is available all day.");
+ expect(recoverParallelTrailingPriceMenu(html(notice))?.length).toBe(21);
+ expect(recoverParallelTrailingPriceMenu(html(notice))?.some(r=>r.name==="LUNCH 1")).toBe(true);
  });
 });
 
@@ -38,4 +41,8 @@ it("keeps separate inline translations and does not import unpriced snacks or dr
   expect(result?.some(r=>r.name.includes("Beer"))).toBe(false);
   expect(recoverParallelInlineTitleMenu(source.replace("Torsdag til lørdag","På hverdager"))).toBeNull();
   expect(recoverParallelInlineTitleMenu(source.replace(/<\/span><span>/g," "))).toBeNull();
+  const duck=source.replace("Hovedrett 1 · Ris · Urter","And · Massaman Curry · Svartkål").replace("Hovedrett 1 · Rice · Herbs","Duck · Massaman Curry · Black Kale");
+  expect(recoverParallelInlineTitleMenu(duck)?.find(r=>r.name==="And · Massaman Curry · Svartkål")?.priceMinor).toBe(15500);
+  const mixed=duck.replace("<span>And · Massaman Curry · Svartkål</span>","And · Massaman Curry · Svartkål ");
+  expect(recoverParallelInlineTitleMenu(mixed)?.length).toBe(10);
 });
