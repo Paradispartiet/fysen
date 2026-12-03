@@ -215,7 +215,7 @@ export const northernSamiArticleReview6 = {
     }
   },
   "udon": {
-    "summary": "Japána assás nissujáffonudelat mat leat dipmat ja njuovžilat.",
+    "summary": "Japána assás nisojáffonudelat mat leat dipmat ja njuovžilat.",
     "body": {
       "overview": "Udon guossuhuvvo liegga liemis, galbmasin sovssain dahje basson.",
       "history": "Udon lea dološ Japána biebmoárbevierru; sanuki udon lea okta guovllulaš málle.",
