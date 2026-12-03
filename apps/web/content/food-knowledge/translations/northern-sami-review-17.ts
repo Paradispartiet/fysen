@@ -239,7 +239,7 @@ export const northernSamiArticleReview17 = {
       "overview": "Vuoššon makaroni seaguhuvvo mielke- ja vuostásovssain. Ommanmálle oažžu fiskesruškes olggobeali.",
       "history": "Borramuš lea dovddus USA árgabeaivviid ja feasttaid biebmu, maiddái máttastáhtaid biebmoárbevieruin.",
       "flavor": "Dipma, sálttis ja nana, geahppes nuohtamáhcu vuostás.",
-      "technique": "Suddada vuostá liegga sovssas almmá garra vuššama haga.",
+      "technique": "Šolgat vuosttá liegga sovssas almmá garra vuššama haga.",
       "essentials": [
         "300 g makaroni",
         "40 g vuodja",
@@ -260,7 +260,7 @@ export const northernSamiArticleReview17 = {
         ],
         "steps": [
           "Vuošša makaroni veahá oaneheappot go páhka bagadus muitala.",
-          "Suddada vuoja, seagut jáfuid ja lasit mielkki dađistaga. Vuošša sovssa hiljit suohkadin.",
+          "Šolgat vuoja, seagut jáfuid ja lasit mielkki dađistaga. Vuošša sovssa hiljit suohkadin.",
           "Váldde ruito eret lieggas ja seagut eanas vuostá mielde. Seagut makaroniin.",
           "Juoge hápmái, lasit báhcán vuostá ala ja báistte 200 °C temperatuvrras fiskesruškadin."
         ]
@@ -304,7 +304,7 @@ export const northernSamiArticleReview17 = {
         "steps": [
           "Goikat soajiid, seagut oljjuin ja sálttiin ja juoge ruvttii ommanpláhta alde.",
           "Báistte 220 °C temperatuvrras garasin ja ollásit gárvásin, unnimusat 74 °C assámus biergooasis, dávtti guoskkakeahttá.",
-          "Suddada vuoja ja seagut chilisovssain.",
+          "Šolgat vuoja ja seagut chilisovssain.",
           "Seagut soajiid sovssain ja guossut dakkaviđe."
         ]
       },
