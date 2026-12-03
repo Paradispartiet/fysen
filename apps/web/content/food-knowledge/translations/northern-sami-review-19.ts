@@ -172,17 +172,17 @@ export const northernSamiArticleReview19 = {
     }
   },
   "dal-makhani": {
-    "summary": "Dipma Punjab dal olles čáhppes uradbønneriiguin ja rukses kidneybønneriiguin. Bønnerat vuššojuvvojit hiljit tomáhtaiguin ja máisttaiguin; loahpas lasihuvvojit vuodja ja fløte.",
+    "summary": "Dipma Punjab dal olles čáhppes uradbønneriiguin ja rukses kidneybønneriiguin. Bønnerat vuššojuvvojit hiljit tomáhtaiguin ja máisttaiguin; loahpas lasihuvvojit vuodja ja lákca.",
     "body": {
       "overview": "Dal makhani lea nana bønneruitu. Olles uradbønnerat addet sevdnjes ivnni ja dipma hámi go vuššojuvvojit dipmán; rukses bønnerat leat veahá nanaseappot.",
-      "history": "Dal makhani gullá Davvi-India Punjab biebmokultuvrii. Borramuš ráhkaduvvo sihke ruovttus ja restoráŋŋain, gos nana vuodja- ja fløtemálle lea dábálaš.",
-      "flavor": "Uradbønneriin lea eatnanmáhcu, tomáhtain suvrra máhcu, ja vuodja ja fløte geahppudit chili ja ingefær garrudaga. Muhtun restoráŋŋamállet leat veahá suovvamáhcuin.",
+      "history": "Dal makhani gullá Davvi-India Punjab biebmokultuvrii. Borramuš ráhkaduvvo sihke ruovttus ja restoráŋŋain, gos nana vuodja- ja lákcamálle lea dábálaš.",
+      "flavor": "Uradbønneriin lea eatnanmáhcu, tomáhtain suvrra máhcu, ja vuodja ja lákca geahppudit chili ja ingefær garrudaga. Muhtun restoráŋŋamállet leat veahá suovvamáhcuin.",
       "technique": "Vuošša njuoskaduvvon uradbønneriid ollásit dipmán ovdal go seagut tomáhta- ja máisttavuođuin. Molle muhtun bønneriid ruito ravdda vuostá ja vuošša hiljit dassážii go seaguhus suohku.",
       "essentials": [
         "Olles čáhppes uradbønnerat (sabut urad dal).",
         "Rukses kidneybønnerat (rajma).",
         "Tomáhta, ingefær, spisskummen ja chili.",
-        "Vuodja ja fløte addet nana mágu."
+        "Vuodja ja lákca addet nana mágu."
       ],
       "recipe": {
         "label": "Dal makhani urad ja rajma bønneriiguin",
@@ -195,23 +195,23 @@ export const northernSamiArticleReview19 = {
           "2 vilgeslávkbana ja 2 cm ingefær, smávvát riibbojuvvon",
           "250 g passerte tomáhtat",
           "1 ts spisskummensiepmana, ½ ts chilipulvar ja ½ ts garam masala",
-          "2 ss vuodja, ½ dl fløte ja sálti"
+          "2 ss vuodja, ½ dl lákca ja sálti"
         ],
         "steps": [
           "Basa uradbønneriid ja vuošša ođđa čázis dassážii go leat ollásit dipmat. Vurke veahá vuššančázi.",
           "Ligge vuoja ruitos. Báistte spisskummen oanehaččat, báistte lávkki dipmán ja lasit vilgeslávkki ja ingefær.",
           "Seagut tomáhtaid ja chili mielde. Vuošša suohkat vuođđun.",
           "Lasit uradbønneriid, kidneybønneriid ja veahá vuššančázi. Molle muhtun bønneriid ja vuošša hiljit 20–30 minuhta. Seagut muhtumin.",
-          "Seagut garam masala ja fløte mielde loahpas ja geahččal mágu sálttiin."
+          "Seagut garam masala ja lávcca mielde loahpas ja geahččal mágu sálttiin."
         ]
       },
       "variants": [
-        "Ruovttumállet unnán fløttein.",
+        "Ruovttumállet unnán lávccain.",
         "Nana restoráŋŋamállet eambbo vuodjain dahje geahppes suovvamáhcuin."
       ],
       "serving": [
         "Guossut lieggasin naanain, rotiin dahje riissain.",
-        "Veahá fløte dahje varas koriander sáhttá lasihuvvot ala."
+        "Veahá lákca dahje varas koriander sáhttá lasihuvvot ala."
       ],
       "commonMistakes": [
         "Ale lasit uradbønneriid ovdal go leat ollásit vuššon.",
