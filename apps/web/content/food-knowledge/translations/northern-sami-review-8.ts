@@ -456,7 +456,7 @@ export const northernSamiArticleReview8 = {
         "steps": [
           "Njuoskat riisagáhkuid dárbbu mielde páhka bagadusa mielde.",
           "Vuošša liema gochujangain, sohkáriin ja sojasovssain.",
-          "Lasit riisagáhkuid ja vuošša hiljit seaguhettiin dassážii go leat dipmat.",
+          "Lasit riisagáhkuid ja vuošša hiljit seaguhettiin dassážii go leat dipmat ja sovsa šaddá suohkat.",
           "Lasit giđđalávkki ala."
         ]
       },
@@ -479,7 +479,7 @@ export const northernSamiArticleReview8 = {
       "flavor": "Nana basson máhcu ja varas lasáhusat.",
       "technique": "Grille smávva vuoruin ja divtte buoiddi golgat eret.",
       "essentials": [
-        "600 g svinačoavjebiergu láhkiin",
+        "600 g svinačoavjebiergu láhkiin (svinebuk)",
         "saláhtalasttat",
         "vilgeslávki"
       ],
@@ -488,7 +488,7 @@ export const northernSamiArticleReview8 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 30–45 min",
         "ingredients": [
-          "600 g svinačoavjebiergu láhkiin",
+          "600 g svinačoavjebiergu láhkiin (svinebuk)",
           "saláhtalasttat",
           "vilgeslávki",
           "ssamjang",
@@ -509,7 +509,7 @@ export const northernSamiArticleReview8 = {
         "Guossut kimchiin, riissain ja vilgeslávkkiin."
       ],
       "commonMistakes": [
-        "Ale geavat seamma reaiddut vuššakeahtes ja gárves biergui almmá bassama haga."
+        "Ale geavat seamma reaidduid vuššakeahtes ja gárves biergui almmá ahte basat daid gaskkas."
       ]
     }
   },
@@ -519,7 +519,7 @@ export const northernSamiArticleReview8 = {
       "overview": "Seakka seaguhus bassojuvvo garasin ja máhccojuvvo deavdda badjel.",
       "history": "Borramuš gávdno máŋgga guovllulaš málle mielde Vietnams.",
       "flavor": "Garas, geahppis máisttat ja varas urtat.",
-      "technique": "Geavat liegga bánnu ja seakka gearddi seaguhusas.",
+      "technique": "Geavat liegga bánnu ja seakka gearddi seaguhusas vai gáhku šaddá garasin.",
       "essentials": [
         "200 g riisajáffut",
         "300 ml čáhci",
@@ -579,11 +579,11 @@ export const northernSamiArticleReview8 = {
           "300 g assás riisanudelat",
           "chiliolju",
           "guollesovsa",
-          "rekepasta mágu mielde"
+          "Fermenterejuvvon rekepasta mágu mielde"
         ],
         "steps": [
           "Vuošša bierggu hiljit liemis veahá mollon sitrovnnarássiin dassážii go biergu lea dipma.",
-          "Geahččal mágu guollesovssain, chiliin ja veahá rekepastain.",
+          "Geahččal mágu guollesovssain, chiliin ja veahá fermenterejuvvon rekepastain.",
           "Vuošša nudeliid sierra.",
           "Čuohpa bierggu ja guossut liemis nudeliiguin."
         ]
@@ -605,7 +605,7 @@ export const northernSamiArticleReview8 = {
       "overview": "Nana nudelat guossuhuvvojit veahá liemiin, máisttalaš biergguin ja ruotnasiiguin.",
       "history": "Cao lầu čatnasa Hội An báikkálaš biebmokultuvrii.",
       "flavor": "Sálttis, varas urtat ja dipma ja garas ávdnasat.",
-      "technique": "Geavat nana nudeliid ja nana liema; ruovttumálle čuovvu árbevirolaš biepmu.",
+      "technique": "Geavat nana nudeliid ja nana liema; ruovttumálle lea árbevirolaš biepmu molssaeaktu.",
       "essentials": [
         "300 g assás riisanudelat",
         "400 g svinabiergu",
