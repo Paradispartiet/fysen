@@ -10,11 +10,11 @@ export const northernSamiArticleReview5 = {
     "summary": "Kiinna dipma bávkkanusain vuššon nisojáffobollat, deavdojuvvon biergguin, tofuin dahje ruotnasiiguin.",
     "body": {
       "overview": "Bao lea máŋgga dáiggebolla namma. Baozi lea gitta deavdda birra, gua bao lea rabas ja máhccojuvvon.",
-      "history": "Bávkkanusain vuššon nisojáffobollat leat dološ árbevierru Kiinnás. Guovlluin leat iešguđetlágan mállet.",
+      "history": "Bávkkanusain vuššon nisojáffobollat leat dološ árbevierru Kiinnás. Guovlluin leat iešguđetlágan mállet. Kiinná olggobealde geavahuvvo namma bao dávjá viidábut go Kiinnás.",
       "flavor": "Geahppis, veahá njálggis ja áibbas dáigi sálttis dahje suvrra deavddain.",
-      "technique": "Divtte dáiggi buvttáhuvvat ja vuošša bávkkanusain. Gokčasa sáhttá gokčat buhtes liinniin vai čáhci ii gahča bollaid ala.",
+      "technique": "Divtte dáiggi geavvat bures ja vuošša bávkkanusain várrogasat. Gokčasa sáhttá gokčat buhtes liinniin vai čáhci ii gahča bollaid ala.",
       "essentials": [
-        "Nissujáffodáigi jearain ja veahá sohkáriin.",
+        "Nisojáffodáigi jeasttain ja veahá sohkáriin.",
         "Bávkkanusain vuššan, ii ommanis bassin.",
         "Sálttis, suvrra dahje máisttalaš deavdda.",
         "Varas gurká, urtat dahje suvrra ruotnasat."
@@ -25,10 +25,10 @@ export const northernSamiArticleReview5 = {
         "time": "Sullii 2 diimmu",
         "ingredients": [
           "350 g nisojáffut",
-          "7 g goikejeara",
+          "7 g goikejeasta",
           "2 ss sohkar",
-          "2 dl liegga čáhci",
-          "1 ss olju",
+          "2 dl loika čáhci",
+          "1 ss olju, mas ii leat nana máhcu",
           "1/2 ts sálti",
           "sesamaolju voiddasamii",
           "tofu, svinabiergu dahje guopparat deavdan",
@@ -36,9 +36,9 @@ export const northernSamiArticleReview5 = {
           "hoisin dahje chilisovsa"
         ],
         "steps": [
-          "Seagut jáfuid, jeara, sohkára, čázi, oljju ja sáltti njuovžilis dáigin ja divtte buvttáhuvvat measta duppal sturrodahkii.",
+          "Soatkka jáfuid, jeastta, sohkára, čázi, oljju ja sáltti njuovžilis dáigin ja divtte dáiggi geavvat measta duppal sturrodahkii.",
           "Juođe dáiggi bihtáide, hábme guhkes jorbbasin ja voiddas veahá oljjuin ovdal máhccuma.",
-          "Divtte buvttáhuvvat 20–30 minuhta smávva báistinbáhpára alde.",
+          "Divtte dáiggebollaid geavvat fas 20–30 minuhta smávva báhkinbáhpára alde.",
           "Vuošša bollaid bávkkanusain moatti vuorus dassážii go leat áibbasat ja ollásit vuššon.",
           "Deavdde easka ovdal guossuheami vai dáigi bissá dipman."
         ]
@@ -54,7 +54,7 @@ export const northernSamiArticleReview5 = {
       ],
       "commonMistakes": [
         "Menddo olu bollat seamma lihtis.",
-        "Menddo oanehis buvttáheapmi.",
+        "Menddo oanehis geavvanáigi.",
         "Gokčasa rahpan máŋgga geardde vuššama áigge."
       ]
     }
@@ -62,8 +62,8 @@ export const northernSamiArticleReview5 = {
   "mapo-tofu": {
     "summary": "Sichuan borramuš hui dipma tofuin, garra chilisovssain, fermenterejuvvon bønnerain ja sichuanbihpporiin.",
     "body": {
-      "overview": "Dipma tofu ja garra sovsa leat biepmu guovddážis. Biergodeahki geavahuvvo dávjá, muhto guopparat sáhttet geavahuvvot dan sadjái.",
-      "history": "Borramuš čatnasa Chengdu gávpogii Sichuanas ja lea guovllu okta dovddumus biepmuin.",
+      "overview": "Dipma tofu ja garra sovsa leat biepmu guovddážis. Chili addá garra mágu, ja sichuanbihppor addá sitrusmágu ja dovddu mii lea nugo njálbmi livččii oađđimin. Biergodáigi geavahuvvo dávjá, muhto guopparat sáhttet geavahuvvot dan sadjái.",
+      "history": "Borramuš čatnasa Chengdu gávpogii Sichuanas ja lea guovllu okta dovddumus biepmuin. Kiinná olggobealde geavahuvvo dávjá unnit fermenterejuvvon bønnerat ja sichuanbihppor.",
       "flavor": "Garra, sálttis, fermenterejuvvon máhcu ja chili ja sichuanbihppora ma-la-máhcu.",
       "technique": "Seagut tofu várrogasat gárves sovssii. Sichuanbihppor sáhttá lasihuvvot maiddái loahpas.",
       "essentials": [
@@ -113,7 +113,7 @@ export const northernSamiArticleReview5 = {
     }
   },
   "pad-thai": {
-    "summary": "Thailand wokborramuš riisanudeliiguin, njálggis, suvrra ja sálttis sovssain, maniiguin, peanøtteriin ja limein.",
+    "summary": "Thailand wokborramuš riisanudeliiguin, njálggis, suvrra ja sálttis sovssain, maniiguin, peanøtteriin, limein ja bønnespireriiguin.",
     "body": {
       "overview": "Nudelat galget leat njuovžilat ja sovsa galgá gokčat daid, ii leat menddo njuoska. Tamarind addá suvrra mágu, guollesovsa ja sohkar sálttis ja njálgga mágu.",
       "history": "Pad thai šattai Thailand dovddus našunálabiebmun 1900-logus. Otná mállet rievddadit restoráŋŋaid gaskkas.",
@@ -123,7 +123,7 @@ export const northernSamiArticleReview5 = {
         "Duolba riisanudelat.",
         "Tamarind, guollesovsa ja sohkar.",
         "Manit, tofu, rekerat dahje vuoncábiergu.",
-        "Bønnespirer, peanøtterat, lime ja lávkerássi."
+        "Bønnespirer, peanøtterat, lime ja dávjá hvitløksgressløk (Allium tuberosum)."
       ],
       "recipe": {
         "label": "Pad thai tofuin ja rekerain",
@@ -136,7 +136,7 @@ export const northernSamiArticleReview5 = {
           "2–3 ss palmasohkar dahje ruškes sohkar",
           "2 mani",
           "200 g nana tofu",
-          "200 g rátnostuvvon rekerat, jus háliidat",
+          "200 g buhtistuvvon rekerat, jus háliidat",
           "150 g bønnespirer",
           "60 g basson peanøtterat",
           "lime ja giđđalávki"
@@ -171,11 +171,11 @@ export const northernSamiArticleReview5 = {
       "overview": "Liemis lea nana urtaid ja sitrusšattuid hádja. Mális galgá leat varas ja suvrra, ii lossat.",
       "history": "Tom yum čatnasa Thailand guovddášguovllu biebmoárbevieruide. Tom yum goong rekerain lea erenoamáš dovddus.",
       "flavor": "Suvrra, garra, sálttis ja sitrusmáhcu.",
-      "technique": "Deaddil urtaid veahá ja divtte daid leat lieggas liemis. Lasit limejuice loahpas.",
+      "technique": "Deaddil urtaid veahá ja divtte daid leat lieggas liemis. Daid dábálaččat eai bora. Lasit limesáhppi loahpas vai varas máhcu bissá.",
       "essentials": [
         "Sitrovnnarássi, galangal ja kaffirlimelasttat.",
         "Chili ja guollesovsa.",
-        "Limejuice.",
+        "Limesáhppi.",
         "Rekerat, guopparat dahje eará ávdnasat mat vuššojuvvojit jođánit."
       ],
       "recipe": {
@@ -184,21 +184,21 @@ export const northernSamiArticleReview5 = {
         "time": "Sullii 30 min",
         "ingredients": [
           "1,2 l vuoncá- dahje mearrabiebmoliemi",
-          "2 sitrovnnarássi",
+          "2 sitrovnnarássestielkka (sitrongress)",
           "30 g galangal dahje ingefær",
           "4 kaffirlimelastta",
           "2–4 thai-chili",
           "250 g guopparat",
           "300 g vuššakeahtes rekerat",
           "2 ss guollesovsa",
-          "3 ss limejuice",
+          "3 ss limesáhppi",
           "koriander"
         ],
         "steps": [
           "Deaddil sitrovnnarássi ja galangal veahá ja divtte daid leat liemis limelasttaiguin ja chiliin 10 minuhta.",
           "Lasit guoppariid ja vuošša dipmán.",
           "Lasit rekeriid ja vuošša hiljit dassážii go leat ollásit vuššon.",
-          "Váldde ruitu eret lieggas ja geahččal mágu guollesovssain ja limejuicein.",
+          "Váldde ruitu eret lieggas ja geahččal mágu guollesovssain ja limesáhpáin.",
           "Guossut dakkaviđe korianderin; urtat sáhttet váldojuvvot eret dahje báhcit liemis."
         ]
       },
@@ -213,7 +213,7 @@ export const northernSamiArticleReview5 = {
         "Riisa geahpeda chili ja suvrra mágu."
       ],
       "commonMistakes": [
-        "Limejuice guhkes vuššan.",
+        "Limesáhpi guhkes vuššan.",
         "Menddo olu sohkar.",
         "Rekeriid dahje guoppariid menddo guhkes vuššan."
       ]
@@ -222,10 +222,10 @@ export const northernSamiArticleReview5 = {
   "chana-masala": {
     "summary": "Davvi-India ja Punjab máisttalaš kikeartaborramuš tomáhtaiguin, lávkkiin, ingefærin ja suvrra máisttaiguin.",
     "body": {
-      "overview": "Kikertat vuššojuvvojit suohkat lávke- ja tomáhtamasalas. Loahpas lasihuvvojit dávjá suvrra máisttat ja varas urtat.",
+      "overview": "Kikearttat vuššojuvvojit suohkat lávke- ja tomáhtamasalas. Loahpas lasihuvvojit dávjá suvrra máisttat ja varas urtat.",
       "history": "Chana masala ja chole gávdnojit Davvi-Indias ja Pakistanas máŋgga málle mielde.",
       "flavor": "Lieggas máisttat, suvrra máhcu ja guhkit basson lávki ja tomáhta. Amchur dahje sitrovdna addá varas mágu.",
-      "technique": "Báistte masala doarvái guhkit. Mollestit muhtun kikearttaid ruito ravddas vai sovsa šaddá suohkadin.",
+      "technique": "Báistte masala doarvái guhkit vai lávkki ja tomáhta vuššakeahtes máhcu jávká. Mollestit muhtun kikearttaid ruito ravddas vai sovsa šaddá suohkadin.",
       "essentials": [
         "Vuššon kikearttat veahá vuššančáziin.",
         "Lávki, tomáhta, ingefær ja vilgeslávki.",
@@ -246,7 +246,7 @@ export const northernSamiArticleReview5 = {
           "2 ts mollon koriander",
           "1 ts garam masala",
           "chili ja gurkemeie mágu mielde",
-          "1 ts amchur dahje sitrovnnalihtti",
+          "1 ts amchur dahje sitrovnnasáhppi",
           "koriander"
         ],
         "steps": [
