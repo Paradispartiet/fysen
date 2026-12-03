@@ -595,7 +595,7 @@ export const northernSamiArticleReview15 = {
       "essentials": [
         "300 g jorbas riisa",
         "250 g vuššakeahtes ráhkaduvvon rekerat",
-        "300 g blåskjell"
+        "300 g bohkkáskálžut (blåskjell)"
       ],
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
@@ -604,7 +604,7 @@ export const northernSamiArticleReview15 = {
         "ingredients": [
           "300 g jorbas riisa",
           "250 g vuššakeahtes ráhkaduvvon rekerat",
-          "300 g blåskjell",
+          "300 g bohkkáskálžut (blåskjell)",
           "200 g blekksprut bihtáin",
           "400 g tomáhtat",
           "1 lávki",
@@ -616,7 +616,7 @@ export const northernSamiArticleReview15 = {
         "steps": [
           "Báistte lávkki ja vilgeslávkki oljjus ja lasit tomáhtaid.",
           "Lasit liema, riissa ja blekksprut ja vuošša hiljit dassážii go riisa lea measta dipma.",
-          "Lasit buhtistuvvon blåskjell ja rekeriid; vuošša mearrabiepmu ollásit gárvásin. Bálkes skáhllaid mat eai rahpasa.",
+          "Lasit buhtistuvvon bohkkáskálžuid ja rekeriid; vuošša mearrabiepmu ollásit gárvásin. Bálkes skálžuid mat eai rahpasa.",
           "Lasit liegga liema dárbbu mielde ja lasit koriander ala."
         ]
       },
