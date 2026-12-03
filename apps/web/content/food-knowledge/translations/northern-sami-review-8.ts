@@ -13,7 +13,7 @@ export const northernSamiArticleReview8 = {
       "overview": "Náhkki goikaduvvo ovdal bassima vai šaddá garasin.",
       "history": "Pekingand čatnasa erenoamážit Beijing restoráŋŋaárbevieruide.",
       "flavor": "Suorsábierggu nana máhcu, garas náhkki ja njálggis sovsa.",
-      "technique": "Goikat suorsá galbmaásskis almmá gokčasa haga ja báistte ruvttis.",
+      "technique": "Goikat suorsá galmmihanskábes almmá gokčasa haga ja báistte ruvttis.",
       "essentials": [
         "1 olles suorsa (and)",
         "sálti",
@@ -33,7 +33,7 @@ export const northernSamiArticleReview8 = {
         ],
         "steps": [
           "Goikat suorsá bures ja sálte dan.",
-          "Divtte leat galbmaásskis gokčakeahttá ija badjel.",
+          "Divtte leat galmmihanskábes gokčakeahttá ija badjel.",
           "Báistte ruvttis 180 °C temperatuvrras dassážii go lea ollásit basson, unnimusat 74 °C assámus oasis.",
           "Čuohpa bierggu ja guossut bánnogáhkuiguin ja lasáhusaiguin."
         ]
@@ -198,7 +198,7 @@ export const northernSamiArticleReview8 = {
           "pistášnuohtat"
         ],
         "steps": [
-          "Divtte čázi golgat eret ricottas galbmaásskis.",
+          "Divtte čázi golgat eret ricottas galmmihanskábes.",
           "Seagut sohkárbulvariin ja čuhppojuvvon šokoládain njuovžilin.",
           "Deavdde skuoruid deavdinpošea veahkiin.",
           "Čiŋat gežiid čuhppojuvvon pistášnuohtaiguin."
@@ -327,7 +327,7 @@ export const northernSamiArticleReview8 = {
         ],
         "steps": [
           "Riibbo pæra ja seagut marináda.",
-          "Čuohpa bierggu seakka láhkkiide ja marinere galbmaásskis 30 minuhta.",
+          "Čuohpa bierggu seakka láhkkiide ja marinere galmmihanskábes 30 minuhta.",
           "Báistte smávva vuoruin dassážii go biergu lea gárvvis.",
           "Lasit giđđalávkki ala."
         ]
