@@ -712,6 +712,107 @@ const sabruraLogo = {
   logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/Liggende_Sabrura_logo_sort-tekst.png",
 } as const;
 
+const tastyThaiLogo = {
+  logo: "/restaurants/tasty-thai/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://tasty-thai.no/avdelinger/",
+} as const;
+
+const bambooLogo = {
+  logo: "/restaurants/bamboo/logo.webp",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://bamboorestaurant.no/",
+} as const;
+
+const brasserieFranceLogo = {
+  logo: "/restaurants/brasserie-france/logo.svg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.brasseriefrance.no/",
+} as const;
+
+const denGladeGrisLogo = {
+  logo: "/restaurants/den-glade-gris/logo.png",
+  markerLogo: "/restaurants/den-glade-gris/marker.png",
+  cardBacking: "dark",
+  markerBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.dengladegris.no/finn-oss",
+} as const;
+
+const statholdergaardenLogo = {
+  logo: "/restaurants/statholdergaarden/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://statholdergaarden.no/kontakt",
+} as const;
+
+const hanamiLogo = {
+  logo: "/restaurants/hanami/logo.png",
+  markerLogo: null,
+  cardBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://hanami.no/",
+} as const;
+
+const girotondoLogo = {
+  logo: "/restaurants/girotondo/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.girotondo.no/",
+} as const;
+
+const bosuLogo = {
+  logo: "/restaurants/bosu/logo.webp",
+  markerLogo: "/restaurants/bosu/logo.webp",
+  cardBacking: "light",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://bosu.winorder.no/shops",
+} as const;
+
+const mrFishLogo = {
+  logo: "/restaurants/mr-fish/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://mrfish.no/contact",
+} as const;
+
+const grytelokketLogo = {
+  logo: "/restaurants/grytelokket/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://grytelokket.no/",
+} as const;
+
+const sushiDinnerLogo = {
+  logo: "/restaurants/sushi-dinner/logo.jpg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://sushidinner.no/",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -728,6 +829,46 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (([
+    ["tasty thai bislett", /^thereses gate 51 ?e(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["tasty thai grønland", /^grønland 12 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["tasty thai stovner senter", /^stovner senter 3(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return tastyThaiLogo;
+  if (([
+    ["bamboo sagene", /^stockfleths gate 53 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bamboo skøyen", /^karenslyst allé 30(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return bambooLogo;
+  if (([
+    ["brasserie france", /^øvre slottsgate 16(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return brasserieFranceLogo;
+  if (([
+    ["den glade gris", /^st olavs gate 33(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return denGladeGrisLogo;
+  if (([
+    ["statholdergaarden", /^rådhusgate 11(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return statholdergaardenLogo;
+  if (([
+    ["hanami", /^kanalen 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return hanamiLogo;
+  if (([
+    ["girotondo", /^youngs gate 19(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return girotondoLogo;
+  if (([
+    ["bosu boba sushi carl berner", /^trondheimsveien 111 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bosu boba sushi sannergata", /^sannergata 5 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bosu boba sushi schweigaards", /^schweigaards gate 17(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return bosuLogo;
+  if (([
+    ["mr fish colosseum", /^sørkedalsveien 10(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["mr fish", /^sandakerveien 22 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return mrFishLogo;
+  if (([
+    ["grytelokket klemetsrud", /^enebakkveien 393(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["grytelokket torshov", /^vogts gate 39(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return grytelokketLogo;
+  if (([
+    ["dinner sushi", /^hegdehaugsveien 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sushiDinnerLogo;
   if (([
     ["bislett kebab house bislett", /^hegdehaugsveien 2(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["bislett kebab house carl berner", /^trondheimsveien 139 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
