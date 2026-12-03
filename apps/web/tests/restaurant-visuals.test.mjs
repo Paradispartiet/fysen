@@ -637,3 +637,26 @@ test('Jafs uses original logo only for confirmed locations', () => {
   }
   assert.equal(restaurantVisuals({name:'Other restaurant', address:'Tøyengata 45A'}), null);
 });
+
+test('Bastard Burgers original is scoped to both verified restaurant locations', () => {
+  for (const [name,address] of [
+    ['Bastard Burgers Torggata','Torggata 18, 0181 Oslo'],
+    ['Bastard Burgers Solli','Frognerveien 1A, 0257 Oslo'],
+    ['Bastard Burgers Solli','Frognerveien 1 A, 0257 Oslo'],
+  ]) {
+    const v = restaurantVisuals({name,address});
+    assert.equal(v?.logo, '/restaurants/bastard-burgers/logo.png');
+    assert.equal(v.exterior, null);
+    assert.equal(v.interior, null);
+    assert.equal(restaurantMarkerArtwork(v), null);
+    assert.equal(restaurantCardLogoBackground(v), '#f5f2ec');
+    assert.equal(restaurantVisuals({name:'Other restaurant',address}), null);
+  }
+  for (const [name,address] of [
+    ['Bastard Burgers Torggata','Torggata 180'],
+    ['Bastard Burgers Torggata','Torggata 18 A, 0181 Oslo'],
+    ['Bastard Burgers Solli','Frognerveien 1'],
+    ['Bastard Burgers Solli','Frognerveien 1B'],
+    ['Bastard Burgers Solli','Torggata 18'],
+  ]) assert.equal(restaurantVisuals({name,address}), null);
+});

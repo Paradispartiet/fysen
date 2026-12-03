@@ -1,0 +1,7 @@
+# Bastard Burgers restaurant logo release — 2026-12-03
+
+The official newsroom offers the original PNG at https://bastardburgers.com/no/media/ . Original source https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png . SHA-256 42e244f4bbee4a96bb628c974d521d1f9a4dd55e255c7393c568c31ea90b2a46, 1920 × 1256; verified by preparation run https://github.com/Paradispartiet/fysen/actions/runs/46669410404 . Git blob d37496aeff06163b8ed6ccbdc39fd9dbff552c9f reused unchanged from PR #1483.
+
+Decision: use the press-download original solely for identifying the proprietor's restaurants on their Fysen cards, no implied partnership or endorsement. No blanket licence or individual permission is asserted; the press archive does not explicitly state directory-specific reuse terms. Review/remove if the proprietor objects. Plain map dots retained pending compact logo suitability.
+
+Exact restaurant names and street addresses: Bastard Burgers Torggata, Torggata 18; Bastard Burgers Solli, Frognerveien 1A (space before A allowed). Solli's correction already in main commit 1b583cc7861d797ea909f5eed9c56e9f40b32861. Preserve all other main changes, including the three Jafs locations. Menus, coordinates and existing photos unchanged. One-time preparation workflow excluded. Original Torggata preparation passed 42/42 tests; combined release adds new assertions, nine isolated matching checks passed before commit, full suite not rerun. Production publication is independent and not verified here.

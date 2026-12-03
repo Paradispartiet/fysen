@@ -618,6 +618,16 @@ const jafs = {
   logoSourceUrl: "https://www.norgesgruppen.no/globalassets/logoer/ny_jafs_logo_orig.png",
 } as const;
 
+const bastardBurgers = {
+  logo: "/restaurants/bastard-burgers/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://bastardburgers.com/no/media/",
+  logoSourceUrl: "https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -634,6 +644,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if ((name === "bastard burgers torggata" && /^torggata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address)) ||
+      (name === "bastard burgers solli" && /^frognerveien 1 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address))) return bastardBurgers;
   if ((name === "jafs oppsal" && /^haakon tveters vei 67(?: |$)/u.test(address)) ||
       (name === "jafs stovner" && /^stovner senter 3(?: |$)/u.test(address)) ||
       (name === "jafs tøyen" && /^tøyengata 45(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address))) return jafs;
