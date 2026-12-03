@@ -16,7 +16,7 @@ export const northernSamiArticleReview11 = {
       "technique": "Gidde dáiggeláhkiid bures ja vuošša wontoniid sierra jus liemi galgá bissut čielggasin.",
       "essentials": [
         "24 wontonláhki",
-        "250 g svinabiergodeahki",
+        "250 g svinabiergodáiggi",
         "100 g rekerat"
       ],
       "recipe": {
@@ -25,7 +25,7 @@ export const northernSamiArticleReview11 = {
         "time": "Sullii 45 min",
         "ingredients": [
           "24 wontonláhki",
-          "250 g svinabiergodeahki",
+          "250 g svinabiergodáiggi",
           "100 g rekerat",
           "ingefær",
           "sojasovsa",
@@ -148,7 +148,7 @@ export const northernSamiArticleReview11 = {
       "essentials": [
         "4 stuorra nissujáffotortilla",
         "300 g vuššon bønnerat",
-        "300 g biergodeahki"
+        "300 g biergodáiggi"
       ],
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
@@ -157,13 +157,13 @@ export const northernSamiArticleReview11 = {
         "ingredients": [
           "4 stuorra nissujáffotortilla",
           "300 g vuššon bønnerat",
-          "300 g biergodeahki",
+          "300 g biergodáiggi",
           "1 lávki",
           "spisskummen",
           "salsa"
         ],
         "steps": [
-          "Báistte lávkki ja biergodeahki ollásit gárvásin.",
+          "Báistte lávkki ja biergodáiggi ollásit gárvásin.",
           "Lasit máisttaid ja bønneriid.",
           "Ligge tortilláid.",
           "Juoge deavdda ja salsa ja rulle gitta."
@@ -356,7 +356,7 @@ export const northernSamiArticleReview11 = {
     }
   },
   "lahmacun": {
-    "summary": "Seakka duolba láibi máisttalaš biergodeahkkiin, tomáhtaiguin ja urtaiguin.",
+    "summary": "Seakka duolba láibi máisttalaš biergodáiggiin, tomáhtaiguin ja urtaiguin.",
     "body": {
       "overview": "Smávvát čuhppojuvvon biergoseaguhus juogaduvvo seakka dáiggi ala ja bassojuvvo alla lieggas.",
       "history": "Lahmacun lea viidát leavvan Durkkis; Gaziantep ja Şanlıurfa leat guovllulaš mállet.",
@@ -375,7 +375,7 @@ export const northernSamiArticleReview11 = {
           "300 g nissujáffut",
           "170 ml čáhci",
           "sálti",
-          "250 g láppis- dahje gusabiergodeahki",
+          "250 g láppis- dahje gusabiergodáigi",
           "1 tomáhta",
           "1 lávki",
           "persilla",
@@ -419,7 +419,7 @@ export const northernSamiArticleReview11 = {
           "300 g nissujáffut",
           "1 monni",
           "čáhci ja sálti",
-          "250 g biergodeahki",
+          "250 g biergodáiggi",
           "1 unna lávki",
           "300 g jogurta",
           "2 vilgeslávkbana",
@@ -428,7 +428,7 @@ export const northernSamiArticleReview11 = {
         ],
         "steps": [
           "Seagut jáfuid, moni, čázi ja sáltti nana dáigin ja divtte vuoigŋat.",
-          "Seagut biergodeahki riibbojuvvon lávkkiin ja sálttiin.",
+          "Seagut biergodáiggi riibbojuvvon lávkkiin ja sálttiin.",
           "Hábme seakkasin, čuohpa smávva njealječiegagiidda, deavdde ja gidde.",
           "Vuošša dassážii go dáigi lea dipma ja biergu ollásit vuššon; lasit vilgeslávkejogurtta ja paprikavuoja ala."
         ]
@@ -496,7 +496,7 @@ export const northernSamiArticleReview11 = {
       "flavor": "Njálggis, basson ja hádját.",
       "technique": "Hábme ovttasturrosaš gáhkuid ja báistte ollásit gárvásin.",
       "essentials": [
-        "500 g biergodeahki",
+        "500 g biergodáiggi",
         "1 unna lávki",
         "2 ss láibeborcagat"
       ],
@@ -505,7 +505,7 @@ export const northernSamiArticleReview11 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 40 min",
         "ingredients": [
-          "500 g biergodeahki",
+          "500 g biergodáiggi",
           "1 unna lávki",
           "2 ss láibeborcagat",
           "persilla",
