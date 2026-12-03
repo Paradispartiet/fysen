@@ -159,24 +159,24 @@ export const northernSamiArticleReview3 = {
     }
   },
   "hummus": {
-    "summary": "Dipma kikerta- ja tahiniborramuš Nuorta Gaskameara guovllus, sitrovnnain, vilgeslávkkiin ja oliivaoljuin.",
+    "summary": "Dipma kikearta- ja tahiniborramuš Nuorta Gaskameara guovllus, sitrovnnain, vilgeslávkkiin ja oliivaoljuin.",
     "body": {
-      "overview": "Hummusa hápmi sorjá das mo kikertat vuššojuvvojit ja mollejuvvojit. Tahini addá mágu ja suohkadaga; sitrovdna ja sálti dárbbašuvvojit.",
+      "overview": "Hummusa hápmi sorjá das mo kikearttat vuššojuvvojit ja mollejuvvojit. Tahini addá mágu ja suohkadaga; sitrovdna ja sálti dárbbašuvvojit.",
       "history": "Kikertat ja sesama leat guovllu dološ biebmoávdnasat. Hummus lea dehálaš máŋgga riikka biebmokultuvrras Levantas ja Gaska Nuortan. Dárkilis álgu lea digaštallon.",
       "flavor": "Dipma, sesama ja sitrovnna máhcu, veahá vilgeslávki, oliivaolju ja máisttat.",
-      "technique": "Vuošša kikerttaid hui dipmasin ja geavat buori tahini. Fiero tahini sitrovnnain ja jiekŋagalbma čáziin ovdal kikerttaid lasiheami.",
+      "technique": "Vuošša kikearttaid hui dipmasin ja geavat buori tahini. Fiero tahini sitrovnnain ja jiekŋagalbma čáziin ovdal kikearttaid lasiheami.",
       "essentials": [
-        "Bures vuššon kikertat.",
+        "Bures vuššon kikearttat.",
         "Tahini sesama siepmanais.",
         "Sitrovdna, vilgeslávki ja sálti.",
-        "Oliivaolju, paprika, spisskummen dahje olles kikertat."
+        "Oliivaolju, paprika, spisskummen dahje olles kikearttat."
       ],
       "recipe": {
         "label": "Erenoamáš dipma hummus",
         "yield": "1 stuorra lihtti",
         "time": "Sullii 20 min",
         "ingredients": [
-          "500 g hui dipma vuššon kikertat",
+          "500 g hui dipma vuššon kikearttat",
           "120 g tahini",
           "1 stuorra sitrovdna",
           "1–2 vilgeslávkbana",
@@ -188,14 +188,14 @@ export const northernSamiArticleReview3 = {
         "steps": [
           "Seagut tahini, sitrovnna, vilgeslávkki ja sáltti muhtun sekundda dassážii go seaguhus šaddá suohkkadin.",
           "Lasit jiekŋagalbma čázi dađistaga dassážii go tahini lea čuovgat ja áibbas.",
-          "Lasit liegga dahje lanjat temperatuvrras hui dipma kikerttaid ja molle dassážii go seaguhus lea njuovžil.",
+          "Lasit liegga dahje lanjat temperatuvrras hui dipma kikearttaid ja molle dassážii go seaguhus lea njuovžil.",
           "Lasit čázi, sitrovnna ja sáltti dárbbu mielde.",
           "Juoge vuollegis lihtái ja lasit oliivaoljju ja máisttaid ala."
         ]
       },
       "variants": [
         "Hummus mas lea lassi tahini ja njuovžilis hápmi.",
-        "Alde sáhttá leat máisttalaš biergu, guopparat dahje olles kikertat.",
+        "Alde sáhttá leat máisttalaš biergu, guopparat dahje olles kikearttat.",
         "Hummus fatteh čatná hummusa láibbiin ja eará gearddagiiguin."
       ],
       "serving": [
@@ -210,14 +210,14 @@ export const northernSamiArticleReview3 = {
     }
   },
   "falafel": {
-    "summary": "Oljjus basson bollat dahje duolba gáhkut njuoskkaduvvon kikerttain dahje eará bádnišattuin, urtaiguin ja máisttaiguin.",
+    "summary": "Oljjus basson bollat dahje duolba gáhkut njuoskkaduvvon kikearttaiguin dahje eará bádnišattuin, urtaiguin ja máisttaiguin.",
     "body": {
-      "overview": "Falafel ráhkaduvvo dávjá vuššakeahtes, njuoskkaduvvon kikerttain dahje favabønnerain, mat mollejuvvojit urtaiguin. Gáhku galgá leat garas olggobealde ja dipma siskkobealde.",
+      "overview": "Falafel ráhkaduvvo dávjá vuššakeahtes, njuoskkaduvvon kikearttaiguin dahje favabønnerain, mat mollejuvvojit urtaiguin. Gáhku galgá leat garas olggobealde ja dipma siskkobealde.",
       "history": "Falafel álgu lea digaštallon, muhto das leat nana oktavuođat Egyptii ja Levantai. Ráhkadeapmi ja guossuheapmi rievddada guovlluid ja bearrašiid gaskkas.",
       "flavor": "Bádnišattuid, spisskummen, koriandera, vilgeslávkki ja varas urtaid máhcu.",
       "technique": "Njuoskat goike bádnišattuid, muhto ale vuošša daid ovdal mollema. Seaguhus galgá leat veahá njuoska ja stuorát mollejuvvon. Divtte dan vuoigŋat ovdal hábmema.",
       "essentials": [
-        "Goike kikertat dahje favabønnerat, mat njuoskkaduvvojit guhkit.",
+        "Goike kikearttat dahje favabønnerat, mat njuoskkaduvvojit guhkit.",
         "Persilla, koriander, lávki ja vilgeslávki.",
         "Spisskummen ja eará guovllu máisttat.",
         "Doarvái liegga olju vai olggobealli šaddá garasin jođánit."
@@ -227,7 +227,7 @@ export const northernSamiArticleReview3 = {
         "yield": "18–20 bihtá",
         "time": "Sullii 35 min + 12–18 diimmu njuoskkadeapmi",
         "ingredients": [
-          "250 g goike kikertat",
+          "250 g goike kikearttat",
           "1 unna lávki",
           "3 vilgeslávkbana",
           "1 stuorra giehta persilla",
@@ -239,15 +239,15 @@ export const northernSamiArticleReview3 = {
           "olju bassimii, mas ii leat nana máhcu"
         ],
         "steps": [
-          "Njuoskat kikerttaid olu galbma čázis 12–18 diimmu ja goikat bures.",
-          "Molle kikerttaid, lávkki, vilgeslávkki ja urtaid oanehis vuoruin, dassážii go leat veahá njuoska smávva bihtát.",
+          "Njuoskat kikearttaid olu galbma čázis 12–18 diimmu ja goikat bures.",
+          "Molle kikearttaid, lávkki, vilgeslávkki ja urtaid oanehis vuoruin, dassážii go leat veahá njuoska smávva bihtát.",
           "Seagut máisttaid, gáhkkenbulvara ja sáltti mielde ja divtte seaguhusa vuoigŋat unnimusat 20 minuhta.",
           "Hábme smávva bollaid dahje duolba gáhkuid ja geahččal ovtta oljjus ovdal earáid bassima.",
           "Báistte oljjus dassážii go leat sevdnjes fiskesruškadat ja garas olggobealde, ja ollásit lieggan siskkobealde. Divtte oljju golgat eret."
         ]
       },
       "variants": [
-        "Levanta kikertfalafel.",
+        "Levanta kikeartafalafel.",
         "Egypta ta’ameya favabønnerain ja olu ruoná urtaiguin.",
         "Falafel sesama siepmanaiguin alde.",
         "Ommanis basson málle lea eará hápmái go oljjus basson."
@@ -257,7 +257,7 @@ export const northernSamiArticleReview3 = {
         "Varas ja suvrra lasáhusat heivejit oljjus basson gáhkuide."
       ],
       "commonMistakes": [
-        "Vuššon kikertat sáhttet dahkat seaguhusa njuoskkasin.",
+        "Vuššon kikearttat sáhttet dahkat seaguhusa njuoskkasin.",
         "Seaguhusa molleheapmi nu smávvát ahte šaddá hummus.",
         "Menddo galbma olju."
       ]
