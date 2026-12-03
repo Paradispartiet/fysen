@@ -4,16 +4,16 @@ import { preparePackageArchiveCandidate,BASSO_REVIEW_PLAN } from "./free-package
 import type { FreeManifest } from "./free-static-refresh-core.js";
 
 async function main(){
- const [archiveDir,probePath,outputDir]=process.argv.slice(2);
- if(!archiveDir||!probePath||!outputDir)throw new Error("Usage: node dist/basso-package-archive-candidate.js <read-only-archive-dir> <probe.json> <new-output-dir>");
+ const [archiveDir,probePath,coordinatePath,outputDir]=process.argv.slice(2);
+ if(!archiveDir||!probePath||!coordinatePath||!outputDir)throw new Error("Usage: node dist/basso-package-archive-candidate.js <read-only-archive-dir> <probe.json> <coordinate.json> <new-output-dir>");
  const input=await realpath(archiveDir);
  const parent=await realpath(dirname(resolve(outputDir)));
  const target=join(parent,resolve(outputDir).split("/").pop()!);
  if(target===input||target.startsWith(input+"/"))throw new Error("Output must be outside the input archive");
- const [compressed,metadata,probe]=await Promise.all([
-  readFile(join(input,"index.json.gz")),readFile(join(input,"manifest.json"),"utf8"),readFile(probePath,"utf8"),
+ const [compressed,metadata,probe,coordinate]=await Promise.all([
+  readFile(join(input,"index.json.gz")),readFile(join(input,"manifest.json"),"utf8"),readFile(probePath,"utf8"),readFile(coordinatePath,"utf8"),
  ]);
- const result=preparePackageArchiveCandidate(compressed,JSON.parse(metadata) as FreeManifest,BASSO_REVIEW_PLAN,JSON.parse(probe),new Date());
+ const result=preparePackageArchiveCandidate(compressed,JSON.parse(metadata) as FreeManifest,BASSO_REVIEW_PLAN,JSON.parse(probe),new Date(),JSON.parse(coordinate));
  // Exclusive new directory: never modify the checked-out public data branch.
  await mkdir(target,{recursive:false});
  await writeFile(join(target,"index.json.gz"),result.compressed,{flag:"wx"});

@@ -1,7 +1,7 @@
 import { describe,it,expect } from "vitest";
 import { gzipSync,gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
-import { preparePackageArchiveCandidate } from "./free-package-archive-candidate.js";
+import { preparePackageArchiveCandidate,prepareBassoVenueCandidate,BASSO_REVIEW_PLAN } from "./free-package-archive-candidate.js";
 import type { FreeIndex,FreeManifest } from "./free-static-refresh-core.js";
 const index:FreeIndex={version:2,archiveDate:"2026-11-02",restaurants:[["Venue","venue-oslo","Oslo","Oslo",""]],
  sources:[[0,"https://example.org/dishes","2026-12-01T12:00:00Z"]],
@@ -29,5 +29,30 @@ describe("package candidate serialization",()=>{
   expect(()=>preparePackageArchiveCandidate(bytes,{...manifest,dishes:2},plan,candidate,now)).toThrow(/counts/u);
   expect(()=>preparePackageArchiveCandidate(bytes,manifest,plan,{...candidate,status:"research_only"},now)).toThrow();
   expect(()=>preparePackageArchiveCandidate(bytes,manifest,{...plan,restaurantSlug:"unknown-oslo"},candidate,now)).toThrow(/admitted/u);
+ });
+});
+
+describe("Basso package-only candidate admission",()=>{
+ // Synthetic coordinates and offers test shape only; they are NOT live proof.
+ const coordinate={publication:"none",slug:"basso-social-oslo",provider:"Kartverket Adresser API v1",matchedAddress:"Storgata 10B",kommunenummer:"0301",postnummer:"0155",latitude:59.91,longitude:10.75,checkedAt:"2026-12-03T12:00:00Z"};
+ const offers=BASSO_REVIEW_PLAN.sources.flatMap(source=>source.expectedIds.map(id=>({...offer,id,restaurantSlug:BASSO_REVIEW_PLAN.restaurantSlug,sourceUrl:source.sourceUrl})));
+ it("adds one package-only venue and three sources to an isolated candidate",()=>{
+  const out=preparePackageArchiveCandidate(bytes,manifest,BASSO_REVIEW_PLAN,{status:"candidate",offers},now,coordinate);
+  const next=JSON.parse(gunzipSync(out.compressed).toString("utf8")) as FreeIndex;
+  expect(out.manifest.restaurants).toBe(2);
+  expect(out.manifest.sources).toBe(4);
+  expect(out.manifest.tastingMenus).toBe(6);
+  expect(next.items).toEqual(index.items);
+  expect(out.proof.admittedVenue).toBe(true);
+  expect(out.proof.publication).toBe("none");
+  expect(prepareBassoVenueCandidate(next,out.manifest,coordinate,now).index).toBe(next);
+  expect(index.restaurants).toHaveLength(1);
+ });
+ it("rejects absent, stale, wrong-address and quarantined proofs or competing identities",()=>{
+  for(const bad of [undefined,{...coordinate,matchedAddress:"Storgata 10"},{...coordinate,checkedAt:"2026-11-30T12:00:00Z"},{...coordinate,longitude:0}])
+   expect(()=>prepareBassoVenueCandidate(index,manifest,bad,now)).toThrow();
+  expect(()=>prepareBassoVenueCandidate({...index,restaurants:[...index.restaurants,["Other Basso","other-basso","Storgata 10, Oslo","Oslo",""]]},manifest,coordinate,now)).toThrow(/reconciliation/u);
+  expect(()=>prepareBassoVenueCandidate(index,{...manifest,sourceQuarantines:{"0":{code:"identity-unverified",slug:"basso-social-oslo",issue:"test",quarantinedAt:"2026-12-01",hiddenDishes:0}}},coordinate,now)).toThrow(/quarantined/u);
+  expect(()=>preparePackageArchiveCandidate(bytes,manifest,BASSO_REVIEW_PLAN,{status:"candidate",offers:offers.slice(1)},now,coordinate)).toThrow();
  });
 });
