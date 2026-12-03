@@ -12,12 +12,12 @@ export const northernSamiArticleReview1 = {
   "pizza-marinara": {
     "summary": "Napoli pizza mas leat tomáhtat, vilgeslávki, oregano ja oliivaolju, muhto ii leat vuostá.",
     "body": {
-      "overview": "Álkes tomáhtapizza mas deahki ja ávdnasat leat guovddážis.",
+      "overview": "Álkes tomáhtapizza mas dáigi ja ávdnasat leat guovddážis.",
       "history": "Marinara gullá Napoli árbevirolaš pizzaráhkadeapmái.",
-      "flavor": "Tomáhta varas máhcu, vilgeslávki ja basson deahki.",
+      "flavor": "Tomáhta varas máhcu, vilgeslávki ja basson dáigi.",
       "technique": "Báste pizza hui liegga pizzageađggis dahje stálais.",
       "essentials": [
-        "500 g pizzadeahki",
+        "500 g pizzadáigi",
         "250 g mollon tomáhtaid",
         "2 vilgeslávkebana"
       ],
@@ -26,14 +26,14 @@ export const northernSamiArticleReview1 = {
         "yield": "Sullii 2–4 oasi",
         "time": "Sullii 30–45 minuhta",
         "ingredients": [
-          "500 g pizzadeahki",
+          "500 g pizzadáigi",
           "250 g mollon tomáhtaid",
           "2 vilgeslávkebana",
           "oregano",
           "oliivaolju"
         ],
         "steps": [
-          "Juođe deahki ja hábme dan.",
+          "Juođe dáiggi ja hábme dan.",
           "Juoge tomáhtaid, vilgeslávkki ja oregano pizza ala.",
           "Njorre veahá oljju ala.",
           "Báste ovddalgihtii liggejuvvon pizzastálais ommana alimus temperatuvrras dassážii go pizza lea gárvvis."
