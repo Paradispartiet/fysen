@@ -617,7 +617,7 @@ export const northernSamiArticleReview17 = {
         ],
         "steps": [
           "Váldde assás sierraide eret bierggus ja čuohpa ovttasturrosaš bihtáide.",
-          "Seagut chilipasta, eddihka, vilgeslávkki, spisskummen ja oljju; marinere galbmaásskis.",
+          "Seagut chilipasta, eddihka, vilgeslávkki, spisskummen ja oljju; marinere galmmihanskábes.",
           "Bija bierggu spiddiide ja grille ollásit gárvásin, unnimusat 71 °C siskkáldas orgánaide.",
           "Guossut vuššon buđehiiguin. Bálkes vuššakeahtes marináda."
         ]
