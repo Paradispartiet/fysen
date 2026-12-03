@@ -9,13 +9,13 @@ export const northernSamiArticleReview7 = {
   "ramen": {
     "summary": "Japána nudelamális mas leat liemi, tare, nudelat, hádját olju ja lasáhusat.",
     "body": {
-      "overview": "Ramen lea máŋgga nudelamáli oktasaš namma. Liemi, tare, nudelat ja olju galget heivet oktii.",
+      "overview": "Ramen lea máŋgga nudelamáli oktasaš namma, ii okta ráhkadanvuohki. Liemi, sálttis ja umamimáhcu tare, njuovžilis nudelat ja hádját olju galget heivet oktii.",
       "history": "Ramen ovdánii Japánis Kiinna nisojáffonudeliid váikkuhusain. 1900-logus šadde máŋga báikkálaš málle, nugo shoyu, shio, tonkotsu ja miso.",
-      "flavor": "Máhcu sáhttá leat geahppis ja sálttis dahje nana ja fermenterejuvvon.",
-      "technique": "Ráhkat liema, tare ja oljju sierra. Vuošša nudeliid easka ovdal guossuheami.",
+      "flavor": "Máhcu sáhttá leat geahppis ja sálttis, fermenterejuvvon dahje hui nana. Umami ja liegga máli, nudeliid ja lasáhusaid iešguđetlágan hámiid gaskasaš erohusat leat dehálaččat.",
+      "technique": "Ráhkat liema, tare ja hádját oljju sierra ja heivet daid lihtis. Vuošša nudeliid easka ovdal guossuheami; ale divtte daid leat liemis guhkit ovdal borrama.",
       "essentials": [
         "Vuoncá-, svina-, mearrabiebmo-, guoppar- dahje ruotnasaliemi.",
-        "Tare sojasovssas, misos dahje sáltis.",
+        "Tare – nana máisttavuođđu sojasovssas, misos dahje sáltis.",
         "Alkálaš nisojáffonudelat.",
         "Hádját olju, manit, giđđalávki, nori, guopparat dahje biergu."
       ],
@@ -63,7 +63,7 @@ export const northernSamiArticleReview7 = {
   "sushi": {
     "summary": "Japána biebmošládja eddihiin máisttaduvvon riissain, guoliin, mearriebiepmuin, ruotnasiiguin dahje eará ávdnasiiguin.",
     "body": {
-      "overview": "Sushi váldoávnnas lea riisa. Nigiri, maki ja chirashi ráhkaduvvojit eddihiin máisttaduvvon riissas. Vuoššakeahtes guolli lea dušše okta vejolaš lasáhus.",
+      "overview": "Sushi váldoávnnas lea riisa. Nigiri, maki, chirashi ja eará mállet ráhkaduvvojit eddihiin máisttaduvvon riissas. Vuoššakeahtes guolli lea dušše okta vejolaš lasáhus.",
       "history": "Sushi lea ovdánan guoli seailluheamis fermenterejuvvon riissain. Edomae-sushi ovdánii Edos, dálá Tokyos, varas ávdnasiiguin ja jođánis guossuhemiin.",
       "flavor": "Geahppis suvrra ja njálggis riisa, sálti ja ávdnasiid iežaset máhcu. Temperatuvra ja hápmi leat dehálaččat.",
       "technique": "Basa riissa, vuošša dárkilit ja seagut eddihka várrogasat mielde. Hábme nigiri almmá garra deaddima haga.",
@@ -93,17 +93,17 @@ export const northernSamiArticleReview7 = {
           "Vuošša riissa páhka bagadusa mielde ja divtte vuoigŋat gokčasa vuolde.",
           "Suddada sohkára ja sáltti riisaeddihkas ja seagut várrogasat liegga riisii.",
           "Juoge seakka riisagearddi nori ala, bija deavdda linnjái ja rulle gitta bambusmáhtain dahje báistinbáhpáriin.",
-          "Divtte rullaid vuoigŋat moadde minuhta ja čuohpa njuoska, bassilis niibbiin."
+          "Divtte rullaid vuoigŋat moadde minuhta ja čuohpa njuoska, basilis niibbiin."
         ]
       },
       "variants": [
         "Nigiri gieđain hábmejuvvon riissain ja lasáhusain alde.",
         "Maki noris rullejuvvon riissain ja deavddain.",
         "Chirashi riisa lihtis lasáhusaiguin alde.",
-        "Temaki gieđain rullejuvvon nori."
+        "Temaki: gieđain rullejuvvon nori, keglehápmásaš."
       ],
       "serving": [
-        "Riisa ii galgga leat galbmaásskegalbma.",
+        "Sushi lea buoremus go riisa ii leat nu galbma go galmmihanskábes.",
         "Geavat sojasovssa veahá máistun."
       ],
       "commonMistakes": [
@@ -136,14 +136,14 @@ export const northernSamiArticleReview7 = {
           "60 g nisojáffut",
           "2 mani",
           "120 g panko",
-          "olju bassimii",
+          "Olju bassimii, mas ii leat nana máhcu.",
           "seakkát čuhppojuvvon kála",
           "tonkatsusovsa dahje njálggis-suvrra ruškes sovsa"
         ],
         "steps": [
           "Deaddil vuoncábierggu várrogasat ovttalágan assodahkii ja lasit máisttaid.",
           "Jorgal jáfuin, maniiguin ja maŋimusat pankoin.",
-          "Ligge oljju ja báistte filehtaid fiskesruškadin goappaš bealde.",
+          "Ligge oljju gaskamearálaš alla lieggas ja báistte filehtaid fiskesruškadin goappaš bealde.",
           "Dárkkis ahte vuoncábiergu lea ollásit basson ja divtte dan vuoigŋat oanehaččat ruvttis.",
           "Čuohpa láhkkiide ja guossut kálain ja sovssain."
         ]
@@ -160,7 +160,7 @@ export const northernSamiArticleReview7 = {
       ],
       "commonMistakes": [
         "Menddo galbma olju.",
-        "Biergu mas lea iešguđetlágan assodat.",
+        "Biergu mas lea iešguđetlágan assodat: ravddat sáhttet goikat ja siskkobealli báhcit vuššakeahttá.",
         "Gárves katsu maid bávkan dahká dipman."
       ]
     }
@@ -169,9 +169,9 @@ export const northernSamiArticleReview7 = {
     "summary": "Vietnam nudelamális čielga hádját liemiin, riisanudeliiguin, urtaiguin ja dávjá gusa- dahje vuoncábiergguin.",
     "body": {
       "overview": "Phở váldoávnnas lea liemi. Čielga liemi ráhkaduvvo basson lávkkiin, ingefærin ja máisttaiguin.",
-      "history": "Phở čatnasa Davvi-Vietnamii ja ovdánii 1900-logu álggus. Davvi- ja máttaguovlluin leat iešguđetlágan guossuhanvuogit.",
+      "history": "Phở čatnasa Davvi-Vietnamii ja ovdánii 1900-logu álggus. Davviguovllu mállet leat dávjá unnit lasáhusaiguin, muhto máttaguovllu mállet guossuhuvvojit dávjá eambbo urtaiguin ja lasáhusaiguin.",
       "flavor": "Hádját, veahá njálggis, stjerneanis, kanel ja basson lávki. Urtat, lime ja chili lasihuvvojit mágu mielde.",
-      "technique": "Vuošša liema hiljit ja váldde vuođa eret. Báistte máisttaid ja doala nudeliid sierra guossuheami rádjai.",
+      "technique": "Vuošša liema hiljit ja váldde šávnnji eret liema alde. Báistte máisttaid ovdal liemii lasiheami ja doala nudeliid sierra guossuheami rádjai.",
       "essentials": [
         "Čielga gusa- dahje vuoncáliemi.",
         "Basson lávki ja ingefær.",
@@ -184,7 +184,7 @@ export const northernSamiArticleReview7 = {
         "time": "Sullii 75 min",
         "ingredients": [
           "1,5 l buorre vuoncáliemi",
-          "400 g vuoncáčibbi",
+          "400 g kyllinglår (vuoncájuolgebiergu)",
           "1 lávki, juhkkojuvvon",
           "50 g ingefær",
           "2 stjerneanis",
@@ -199,7 +199,7 @@ export const northernSamiArticleReview7 = {
           "Divtte liema, vuoncábierggu, lávkki, ingefær ja máisttaid vuoššat hiljit dassážii go biergu lea dipma.",
           "Váldde vuoncábierggu eret, sille liema ja geahččal mágu guollesovssain.",
           "Vuošša riisanudeliid sierra ja juoge liegga lihtiide láhkkiide čuhppojuvvon vuoncábiergguin.",
-          "Njorre hui liegga liema ala ja guossut urtaiguin, limein ja chiliin."
+          "Njorre duolli liegga liema ala ja guossut urtaiguin, limein ja chiliin."
         ]
       },
       "variants": [
@@ -223,7 +223,7 @@ export const northernSamiArticleReview7 = {
     "summary": "Davvi-India vuoncábiergu suohkat tomáhta- ja vuodjasovssas, dovddus maiddái murgh makhani namain.",
     "body": {
       "overview": "Marinerejuvvon vuoncábiergu grillejuvvo dahje bassojuvvo ja lasihuvvo tomáhta-, vuodja- ja dávjá lávccasovssii. Tomáhta suvrra máhcu ja máisttat galget oidnot.",
-      "history": "Borramuš čatnasa Delhi restoráŋŋaide India juohkima maŋŋá ja tandoor-ommanis basson vuoncábiergui.",
+      "history": "Borramuš čatnasa Delhi restoráŋŋaide India juohkima maŋŋá. Tandoor-ommanis basson vuoncábiergu dahje báhcán grillen biergu seaguhuvvo makhani-sovssii.",
       "flavor": "Suohkat, geahppis máisttat, tomáhta ja vuodja, dávjá kasuri methi hájain.",
       "technique": "Marinere vuoncábierggu ja báistte alla lieggas. Vuošša tomáhtasovssa suohkadin ovdal vuoja ja lávcca lasiheami.",
       "essentials": [
@@ -237,7 +237,7 @@ export const northernSamiArticleReview7 = {
         "yield": "4 oasi",
         "time": "Sullii 75 min + marineren",
         "ingredients": [
-          "700 g vuoncáčibbi bihtáin",
+          "700 g kyllinglår (vuoncájuolgebiergu) bihtáin",
           "150 g jogurta",
           "2 ss riibbojuvvon ingefær ja vilgeslávki",
           "1 ts garam masala",
@@ -245,14 +245,14 @@ export const northernSamiArticleReview7 = {
           "1 ts chilipulvar mágu mielde",
           "500 g mollon tomáhtat",
           "50 g vuodja",
-          "1 dl lákca",
+          "1 dl kremfløte (lákca)",
           "1 ts kasuri methi, jus háliidat",
           "sálti ja sitrovdna"
         ],
         "steps": [
-          "Marinere vuoncábierggu jogurttain, beali ingefær ja vilgeslávkeseaguhusain ja máisttaiguin unnimusat 30 minuhta.",
+          "Marinere vuoncábierggu jogurttain, beali ingefær- ja vilgeslávkeseaguhusain ja máisttaiguin unnimusat 30 minuhta galmmihanskábes.",
           "Báistte dahje grille vuoncábierggu alla lieggas moatti vuorus dassážii go das lea čielga ivdni.",
-          "Vuošša tomáhtaid báhcán máisttaiguin dassážii go sovsa lea suohkat ja njuovžil.",
+          "Vuošša tomáhtaid báhcán ingefærin, vilgeslávkkiin ja máisttaiguin dassážii go sovsa lea suohkat ja njuovžil.",
           "Seagut vuoja ja lávcca mielde, lasit vuoncábierggu ja vuošša sovssas ollásit gárvásin.",
           "Geahččal mágu sálttiin, sitrovnnain ja mollon kasuri methiin ovdal guossuheami."
         ]
