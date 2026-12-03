@@ -229,7 +229,7 @@ export const northernSamiArticleReview7 = {
       "essentials": [
         "Vuoncábiergu marinerejuvvon jogurttain, ingefærin, vilgeslávkkiin ja máisttaiguin.",
         "Tomáhtasovsa mii lea vuššon suohkadin.",
-        "Vuodja ja vejolaš lákcá.",
+        "Vuodja ja vejolaš lákca.",
         "Kasuri methi dahje eará hádját máisttat."
       ],
       "recipe": {
@@ -245,7 +245,7 @@ export const northernSamiArticleReview7 = {
           "1 ts chilipulvar mágu mielde",
           "500 g mollon tomáhtat",
           "50 g vuodja",
-          "1 dl lákcá",
+          "1 dl lákca",
           "1 ts kasuri methi, jus háliidat",
           "sálti ja sitrovdna"
         ],
@@ -269,7 +269,7 @@ export const northernSamiArticleReview7 = {
       "commonMistakes": [
         "Vuoššakeahtes vuoncábierggu vuššan njuolga sovssas ovdal bassima.",
         "Menddo olu sohkar.",
-        "Menddo olu lákcá mii gokčá tomáhta ja máisttaid mágu."
+        "Menddo olu lákca mii gokčá tomáhta ja máisttaid mágu."
       ]
     }
   }
