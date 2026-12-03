@@ -1,3 +1,4 @@
+import { MenuOrderingNotice } from "./menu-ordering-notice";
 import { BrowseText, CuisineText, BrowseResultText } from "./browse-text";
 import { LocalizedText } from "./language-preview";
 import { ArchivePrice, ArchiveResultText } from "./localized-archive-result";
@@ -39,6 +40,7 @@ export function ArchivedMenuResults({
               </div>
               {result.priceNote ? <p>{result.priceNote}</p> : null}
               <p className={styles.restaurant}>{result.restaurantName}</p>
+              <MenuOrderingNotice slug={result.restaurantSlug} />
               <p>{result.address}, {city}</p>
               <p><ArchiveResultText kind="recorded" /> <time dateTime={result.observedAt}>{result.observedAt.slice(0, 10)}</time></p>
               <a href={result.sourceUrl} target="_blank" rel="noopener noreferrer">

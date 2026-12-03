@@ -10,6 +10,7 @@ import { ahaMinMatPilotEnabled } from "../lib/aha-min-mat-pilot";
 import { formatDishPrice } from "../lib/dish-price";
 import { priceProvenanceLabel } from "../lib/price-provenance";
 import { restaurantClaimHref } from "../lib/public-path";
+import { MenuOrderingNotice } from "./menu-ordering-notice";
 import { DishComposition } from "./dish-composition";
 import { FoodIllustration } from "./food-illustration";
 import { illustrationForDishName } from "./food-illustration-match";
@@ -91,6 +92,7 @@ export function DishResult({ result }: { result: DishSearchResult }) {
         </div>
       </div>
 
+      <MenuOrderingNotice slug={result.restaurant.slug} />
       {result.dish.description ? <p className="dishDescription">{result.dish.description}</p> : null}
       <DishComposition description={result.dish.description} />
 
