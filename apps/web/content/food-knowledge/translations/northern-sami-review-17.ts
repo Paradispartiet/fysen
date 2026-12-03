@@ -150,7 +150,7 @@ export const northernSamiArticleReview17 = {
       "flavor": "Dipma, urtamáhcu ja jogurtta suvrra máhcu.",
       "technique": "Basa purre bures ja gidde dáiggebihtáid ravddaid dárkilit.",
       "essentials": [
-        "300 g nissujáffut",
+        "300 g nisojáffut",
         "150 ml čáhci",
         "300 g purre"
       ],
@@ -159,7 +159,7 @@ export const northernSamiArticleReview17 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 90 min",
         "ingredients": [
-          "300 g nissujáffut",
+          "300 g nisojáffut",
           "150 ml čáhci",
           "300 g purre",
           "1 ss olju",
@@ -197,7 +197,7 @@ export const northernSamiArticleReview17 = {
       "flavor": "Garas fiskesruškes olggobealli ja dipma máisttalaš deavdda.",
       "technique": "Hábme dáiggi seakkasin ja geavat galbmon deavdda.",
       "essentials": [
-        "350 g nissujáffut",
+        "350 g nisojáffut",
         "180 ml čáhci",
         "1 ts sálti"
       ],
@@ -206,7 +206,7 @@ export const northernSamiArticleReview17 = {
         "yield": "6 láibbi",
         "time": "Sullii 60 min",
         "ingredients": [
-          "350 g nissujáffut",
+          "350 g nisojáffut",
           "180 ml čáhci",
           "1 ts sálti",
           "400 g buđehat",
@@ -243,7 +243,7 @@ export const northernSamiArticleReview17 = {
       "essentials": [
         "300 g makaroni",
         "40 g vuodja",
-        "40 g nissujáffut"
+        "40 g nisojáffut"
       ],
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
@@ -252,7 +252,7 @@ export const northernSamiArticleReview17 = {
         "ingredients": [
           "300 g makaroni",
           "40 g vuodja",
-          "40 g nissujáffut",
+          "40 g nisojáffut",
           "500 ml mielki",
           "250 g cheddar",
           "sálti",
@@ -418,7 +418,7 @@ export const northernSamiArticleReview17 = {
       "technique": "Seagut jáfuid ja oljju dávjá várrogasat lieggas dassážii go ivdni lea rievttes, almmá buollima haga.",
       "essentials": [
         "60 ml olju mágu haga",
-        "60 g nissujáffut",
+        "60 g nisojáffut",
         "1 lávki"
       ],
       "recipe": {
@@ -427,7 +427,7 @@ export const northernSamiArticleReview17 = {
         "time": "Sullii 90 min",
         "ingredients": [
           "60 ml olju mágu haga",
-          "60 g nissujáffut",
+          "60 g nisojáffut",
           "1 lávki",
           "1 paprika",
           "2 selleristávra",
@@ -641,7 +641,7 @@ export const northernSamiArticleReview17 = {
       "flavor": "Garas dahje dipma dáigi njálggis máisttalaš deavddain.",
       "technique": "Galmmet deavdda ja gidde dáiggi ravddaid bures.",
       "essentials": [
-        "350 g nissujáffut",
+        "350 g nisojáffut",
         "80 g vuodja",
         "150 ml čáhci, sullii"
       ],
@@ -650,7 +650,7 @@ export const northernSamiArticleReview17 = {
         "yield": "Sullii 12 empanadas",
         "time": "Sullii 75 min",
         "ingredients": [
-          "350 g nissujáffut",
+          "350 g nisojáffut",
           "80 g vuodja",
           "150 ml čáhci, sullii",
           "400 g biergodáigi",
