@@ -1,0 +1,113 @@
+name: Prepare verified Sabi and Los Tacos originals
+on:
+  push:
+    branches: [fysen-sabi-los-tacos-logo-release-20261203]
+    paths: ['.github/workflows/prepare-sabi-los-tacos-logos.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify original bytes and exact catalog identities
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,urllib.request,xml.etree.ElementTree as ET
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          config=json.loads(r'''{"assets":[{"path":"apps/web/public/restaurants/sabi-sushi/logo.svg","url":"https://sabi.no/wp-content/uploads/2017/07/LOGO.svg","sha256":"eb8a5940227b9f7f728a76e27f7974c858815ba6753f1c37a223467ad7a09e9a"},{"path":"apps/web/public/restaurants/los-tacos/logo.svg","url":"https://cdn.sanity.io/images/0jdvgpij/production/6a55e5260a5a09c78015e0cf1e3a18de24e933b9-114x20.svg","sha256":"43d82b943b664f296c97d09c5cd1ed18037b9f1f175d9c683f4928283f794724"},{"path":"apps/web/public/restaurants/los-tacos/marker.svg","url":"https://cdn.sanity.io/images/0jdvgpij/production/cd7b9a3174450997664497d94e5d724af8ad9534-68x43.svg","sha256":"9152d1ad5400190414180953b3f816d52421b7e853a6984b0f3eca4446637bcb"}],"entries":[{"brand":"los-tacos","slug":"los-tacos-aker-brygge-oslo","name":"Los Tacos Aker Brygge","address":"Bryggetorget 14, 0250 Oslo","street":"bryggetorget 14"},{"brand":"los-tacos","slug":"los-tacos-bjorvika-oslo","name":"Los Tacos Bjørvika","address":"Operagata 35, 0194 Oslo","street":"operagata 35"},{"brand":"los-tacos","slug":"los-tacos-jernbanetorget-oslo","name":"Los Tacos Jernbanetorget","address":"Europarådets plass 1, 0154 Oslo","street":"europarådets plass 1"},{"brand":"los-tacos","slug":"los-tacos-lokka-oslo","name":"Los Tacos Løkka","address":"Seilduksgata 17, 0553 Oslo","street":"seilduksgata 17"},{"brand":"los-tacos","slug":"los-tacos-smestad-oslo","name":"Los Tacos Smestad","address":"Hoffsveien 92, 0377 Oslo","street":"hoffsveien 92"},{"brand":"los-tacos","slug":"los-tacos-steen-strom-oslo","name":"Los Tacos Steen & Strøm","address":"Nedre Slottsgate 8, 0157 Oslo","street":"nedre slottsgate 8"},{"brand":"los-tacos","slug":"los-tacos-storo-oslo","name":"Los Tacos Storo","address":"Vitaminveien 11, 0484 Oslo","street":"vitaminveien 11"},{"brand":"sabi-sushi","slug":"sabi-sushi-frogner-oslo","name":"Sabi Sushi Frogner","address":"Bygdøy allé 63B, 0265 Oslo","street":"bygdøy allé 63b"},{"brand":"sabi-sushi","slug":"sabi-sushi-grunerlokka-oslo","name":"Sabi Sushi Grünerløkka","address":"Korsgata 25A, 0551 Oslo","street":"korsgata 25a"},{"brand":"sabi-sushi","slug":"sabi-sushi-holtet-oslo","name":"Sabi Sushi Holtet","address":"Kongsveien 91, 1177 Oslo","street":"kongsveien 91"},{"brand":"sabi-sushi","slug":"sabi-sushi-manglerud-oslo","name":"Sabi Sushi Manglerud","address":"Plogveien 6, 0679 Oslo","street":"plogveien 6"},{"brand":"sabi-sushi","slug":"sabi-sushi-skoyen-oslo","name":"Sabi Sushi Skøyen","address":"Harbitzalléen 19, 0275 Oslo","street":"harbitzalléen 19"},{"brand":"sabi-sushi","slug":"sabi-sushi-storo-oslo","name":"Sabi Sushi Storo","address":"Nycoveien 2, 0483 Oslo","street":"nycoveien 2"},{"brand":"sabi-sushi","slug":"sabi-sushi-vika-oslo","name":"Sabi Sushi Vika","address":"Ruseløkkveien 3, 0251 Oslo","street":"ruseløkkveien 3"},{"brand":"sabi-sushi","slug":"sabi-sushi-vinderen-oslo","name":"Sabi Sushi Vinderen","address":"Holmenveien 1, 0374 Oslo","street":"holmenveien 1"}]}''')
+          for entry in config['entries']:
+              row=json.loads(Path('apps/menu-worker/catalog/'+entry['slug']+'.json').read_text())['restaurant']
+              assert row['name']==entry['name'] and row['address']==entry['address'],entry['slug']
+          for asset in config['assets']:
+              req=urllib.request.Request(asset['url'],headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=20) as response:
+                  assert urlsplit(response.geturl()).scheme=='https'
+                  assert urlsplit(response.geturl()).hostname in {'sabi.no','www.sabi.no','cdn.sanity.io'}
+                  raw=response.read(300001)
+              assert len(raw)<=300000 and hashlib.sha256(raw).hexdigest()==asset['sha256'],asset['path']
+              assert b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper()
+              root=ET.fromstring(raw)
+              assert root.tag.split('}')[-1]=='svg'
+              for e in root.iter():
+                  assert e.tag.split('}')[-1] not in {'script','foreignObject','image','style','animate','animateTransform','set'}
+                  for k,v in e.attrib.items():
+                      assert not k.lower().startswith('on')
+                      if k.split('}')[-1]=='href': assert v.startswith('#')
+                      for ref in re.findall(r'url\((.*?)\)',v,re.I): assert ref.strip().strip("'\"").startswith('#')
+              p=Path(asset['path'])
+              assert not p.exists()
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(raw)
+          p=Path('apps/web/lib/restaurant-visuals.ts')
+          src=p.read_text()
+          anchor='function normalized(value: string): string {'
+          assert src.count(anchor)==1 and 'const sabiSushi =' not in src and 'const losTacos =' not in src
+          defs='''const sabiSushi = {
+            logo: "/restaurants/sabi-sushi/logo.svg",
+            markerLogo: null,
+            cardBacking: "dark",
+            exterior: null,
+            interior: null,
+            sourceUrl: "https://nettbutikk.sabi.no/places",
+            logoSourceUrl: "https://sabi.no/wp-content/uploads/2017/07/LOGO.svg",
+          } as const;
+
+          const losTacos = {
+            logo: "/restaurants/los-tacos/logo.svg",
+            markerLogo: "/restaurants/los-tacos/marker.svg",
+            cardBacking: "dark",
+            markerBacking: "dark",
+            exterior: null,
+            interior: null,
+            sourceUrl: "https://www.lostacos.no/",
+          } as const;
+
+          '''
+          src=src.replace(anchor,defs+anchor)
+          anchor='  const name = normalized(restaurant.name);'
+          assert src.count(anchor)==1
+          bindings=[]
+          for brand,obj in [('sabi-sushi','sabiSushi'),('los-tacos','losTacos')]:
+              pairs=[]
+              for e in config['entries']:
+                  if e['brand']!=brand: continue
+                  name=re.sub(r'[^\w]+',' ',e['name'].lower()).strip()
+                  street=re.sub(r'(?<=\d)([a-z])$',r' ?\1',e['street'])
+                  pairs.append('    ['+json.dumps(name,ensure_ascii=False)+', /^'+street+r'(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]')
+              bindings.append('  if (([\n'+',\n'.join(pairs)+'\n  ] as const).some(([branch, street]) => name === branch && street.test(address))) return '+obj+';')
+          src=src.replace(anchor,anchor+'\n'+'\n'.join(bindings))
+          p.write_text(src)
+          tests=Path('apps/web/tests/restaurant-visuals.test.mjs')
+          fixture=json.dumps(config['entries'],ensure_ascii=False)
+          with tests.open('a') as out:
+              out.write('\n\ntest("Sabi and Los Tacos match only reviewed locations", () => {\n  const entries = '+fixture+''';
+            for (const e of entries) {
+              const v = restaurantVisuals({name:e.name,address:e.address});
+              assert.equal(v?.logo, "/restaurants/"+e.brand+"/logo.svg");
+              assert.equal(v.exterior,null);
+              assert.equal(v.interior,null);
+              assert.equal(restaurantCardLogoBackground(v),"#242424");
+              assert.deepEqual(restaurantMarkerArtwork(v),e.brand==="los-tacos"?{logo:"/restaurants/los-tacos/marker.svg",backing:"dark"}:null);
+              assert.equal(restaurantVisuals({name:e.name,address:"Unknown street 999"}),null);
+              assert.equal(restaurantVisuals({name:"Unrelated restaurant",address:e.address}),null);
+            }
+            for (const [name,address] of [["Los Tacos Majorstua","Bogstadveien 64A"],["Los Tacos Torshov","Vogts gate 60A"],["Los Tacos Alexander Kiellands Plass","Darres gate 1A"]]) {
+              assert.equal(restaurantVisuals({name,address}),null);
+            }
+          });
+          ''')
+          Path('docs/restaurant-logo-sabi-los-tacos-candidate-20261203.json').write_text(json.dumps({**config,'status':'release candidate; directory reuse decision remains open','excluded':['Darres gate 1A versus 1','Bogstadveien 64A versus 64','Vogts gate 60A versus 60'],'note':'Three verified originals; white graphics on dark backing; Sabi wide wordmark uses ordinary map dot. No general licence asserted; no change to photos, menus or coordinates.'},ensure_ascii=False,indent=2)+'\n')
+          PY
+          node --experimental-strip-types --test apps/web/tests/restaurant-visuals.test.mjs
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/public/restaurants/sabi-sushi apps/web/public/restaurants/los-tacos apps/web/lib/restaurant-visuals.ts apps/web/tests/restaurant-visuals.test.mjs docs/restaurant-logo-sabi-los-tacos-candidate-20261203.json
+          git commit -m "Stage exact Sabi and Los Tacos originals for 15 confirmed locations"
+          git push origin HEAD:fysen-sabi-los-tacos-logo-release-20261203
