@@ -203,7 +203,7 @@ export const northernSamiArticleReview4 = {
       },
       "variants": [
         "Kaşarlı pide vuostáin.",
-        "Kıymalı pide máisttalaš biergodeahkkiin.",
+        "Kıymalı pide máisttalaš biergodáiggiin.",
         "Kuşbaşılı pide smávva biergobihtáiguin.",
         "Monni sáhttá lasihuvvot bassima loahpas."
       ],
@@ -277,7 +277,7 @@ export const northernSamiArticleReview4 = {
       "overview": "Biergu deaddilojuvvo ovtta geardde báistima álggus. Stuorra oassi bierggus guoská liegga stálii ja šaddá ruškadin.",
       "history": "Seakka burgereat leat guhkes áiggi ráhkaduvvon USA:s. Smashburger lea ođđa restoráŋŋaid dovddus namma.",
       "flavor": "Basson bierggu, sáltti, suddan vuostá ja dipma láibbi máhcu.",
-      "technique": "Geavat galbma biergodeahki mas lea doarvái buoidi. Deaddil ovtta geardde hui liegga stális.",
+      "technique": "Geavat galbma biergodáiggi mas lea doarvái buoidi. Deaddil ovtta geardde hui liegga stális.",
       "essentials": [
         "Biergodeahki mas lea doarvái buoidi.",
         "Hui liegga stáli dahje ruovdebánnu.",
@@ -289,7 +289,7 @@ export const northernSamiArticleReview4 = {
         "yield": "4 burger",
         "time": "Sullii 25 min",
         "ingredients": [
-          "600 g biergodeahki mas lea sullii 20 % buoidi",
+          "600 g biergodáiggi mas lea sullii 20 % buoidi",
           "8 láhki burgervuostá",
           "4 dipma burgerláibbi",
           "sálti ja bihppor",
@@ -502,7 +502,7 @@ export const northernSamiArticleReview4 = {
         "time": "Sullii 55 min",
         "ingredients": [
           "28 gyoza-dáiggeláhki",
-          "300 g svinabiergodeahki",
+          "300 g svinabiergodáiggi",
           "200 g seakkát čuhppojuvvon kála",
           "2 giđđalávkki",
           "1 ss riibbojuvvon ingefær",
