@@ -39,3 +39,10 @@ Use [UiT Giellatekno / Northern Sami dictionaries](https://giellatekno.uit.no/di
 ## Approval status
 
 200 draft articles; 0 articles approved through this review. No merge, runtime activation, or public deployment. No build or browser tests were run in phase 1. Review status must be recorded per article and per revision before activation.
+
+## Phase 2 — targeted terminology corrections
+
+- Corrected 60 occurrences of `lákcá` or `biergodeahki` and its inflected forms in 13 files. Replaced with `lákca` and `biergodáigi` respectively, using appropriate provisional inflections in identified contexts; retained valid `lávcca` and `lávccain` forms.
+- References: [MatPrat](https://www.matprat.no/oppdelingsguiden/norsk---samisk-ordliste-med-stykningsdeler-for-reinsdyr/), [Biebmu — Málesteapmi](https://calliidlagadus.org/biebmu/kapihttalat/oassi-2-kapihtalbagadus/kap-2-malesteapmi/), [Biebmu — Jávreguollemálli](https://calliidlagadus.org/biebmu/biebmorahkadanneavvagat/geasset/javreguollemalli/), [Buljo bilingual recipe](https://www.tine.no/presserom/nyhetsarkiv/de-er-samisk-sprakuke--test-en-tradisjonsrik-samisk-rett).
+- Read all 19 files back and parsed their JSON-shaped export objects: 200 unique IDs, zero remaining matches for the two targeted erroneous spellings/stems. This check does not establish grammatical correctness of all replacement forms.
+- Remaining priorities: egg and cucumber forms, sour cream versus cream, species/cuts of meat, retained Norwegian terminology, and semantic comparison. Native-speaker review still required; no runtime activation or build/browser tests.
