@@ -344,7 +344,7 @@ export const northernSamiArticleReview15 = {
           "1 lávki",
           "2 vilgeslávkbana",
           "300 ml vuoncáliemi",
-          "200 g nissujáffut",
+          "200 g nisojáffut",
           "25 g vuodja",
           "1 monni",
           "láibeborcagat",
@@ -652,13 +652,13 @@ export const northernSamiArticleReview15 = {
           "3 vilgeslávkbana",
           "100 ml vilges viidna dahje alkoholfri vilges viidna",
           "1 ts paprikapulvar",
-          "1 laurbærlasta",
+          "1 lágermuorralasta",
           "olju",
           "4 smávva láibbi",
           "sennep mágu mielde"
         ],
         "steps": [
-          "Marinere svinabierggu viinnain, vilgeslávkkiin, paprikain ja laurbærlasttain galbmaásskis.",
+          "Marinere svinabierggu viinnain, vilgeslávkkiin, paprikain ja lágermuorralasttain galbmaásskis.",
           "Báistte bierggu vuoruid mielde; olles biergobihtáid unnimusat 63 °C temperatuvrii ja divtte vuoigŋat golbma minuhta.",
           "Jus geavahat marináda sovssan, vuošša dan sierra ja divtte vuoššat bures.",
           "Juoge bierggu liegga smávva láibbiide ja guossut."
