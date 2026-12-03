@@ -141,14 +141,14 @@ export const northernSamiArticleReview18 = {
   "fattoush": {
     "summary": "Levantta varas saláhta garas duolba láibbiin, ruotnasiiguin ja sumakain.",
     "body": {
-      "overview": "Tomáhta, agurka ja urtat seaguhuvvojit suvrra sovssain ja basson láibebihtáiguin.",
+      "overview": "Tomáhta, gurká ja urtat seaguhuvvojit suvrra sovssain ja basson láibebihtáiguin.",
       "history": "Fattoush lea dovddus Levantta biebmokultuvrras, earret eará Libanonas, ja lea vuohki geavahit báhcán láibbi.",
       "flavor": "Varas, suvrra, urtamáhcu ja garas.",
       "technique": "Lasit láibbi easka guossuheami ovdal vai dat bissá garasin.",
       "essentials": [
         "2 pitaláibbi",
         "3 tomáhta",
-        "1 agurka"
+        "1 gurká"
       ],
       "recipe": {
         "label": "Ruovttumálle",
@@ -157,7 +157,7 @@ export const northernSamiArticleReview18 = {
         "ingredients": [
           "2 pitaláibbi",
           "3 tomáhta",
-          "1 agurka",
+          "1 gurká",
           "6 reddik",
           "1 hjertesalat",
           "persilla",
