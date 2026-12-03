@@ -84,7 +84,7 @@ export const northernSamiArticleReview7 = {
           "2 ss sohkar",
           "1 ts sálti",
           "4 noriláhki",
-          "avokado ja agurka guhkes bihtáin",
+          "avokado ja gurká guhkes bihtáin",
           "200 g ollásit lieggain ráhkaduvvon luossa dahje eará sihkkaris lasáhus",
           "sojasovsa ja suvrra ingefær"
         ],
