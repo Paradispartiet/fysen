@@ -710,3 +710,17 @@ test("Bislett Kebab House and Sabrura match only verified restaurant identities"
     assert.equal(restaurantVisuals({name:"Unrelated restaurant",address:e.address}),null);
   }
 });
+
+test("LETT, SmoothieXchange and Sumo match reviewed catalog locations", () => {
+  const entries = [{"name":"LETT Bislett","address":"Thereses gate 52A, 0168 Oslo","logo":"/restaurants/lett/logo.svg","marker":null,"backing":"light"},{"name":"LETT Frogner","address":"Frognerveien 8, 0257 Oslo","logo":"/restaurants/lett/logo.svg","marker":null,"backing":"light"},{"name":"LETT Grensen","address":"Akersgata 45, 0158 Oslo","logo":"/restaurants/lett/logo.svg","marker":null,"backing":"light"},{"name":"LETT Hegdehaugsveien","address":"Hegdehaugsveien 32, 0352 Oslo","logo":"/restaurants/lett/logo.svg","marker":null,"backing":"light"},{"name":"LETT Sjølyst","address":"Karenslyst allé 9, 0278 Oslo","logo":"/restaurants/lett/logo.svg","marker":null,"backing":"light"},{"name":"LETT Steen & Strøm","address":"Nedre Slottsgate 8, 0157 Oslo","logo":"/restaurants/lett/logo.svg","marker":null,"backing":"light"},{"name":"LETT Valkyrien","address":"Valkyriegata 3, 0366 Oslo","logo":"/restaurants/lett/logo.svg","marker":null,"backing":"light"},{"name":"LETT Wessels Plass","address":"Akersgata 18, 0158 Oslo","logo":"/restaurants/lett/logo.svg","marker":null,"backing":"light"},{"name":"SmoothieXchange Byporten","address":"Jernbanetorget 6, 0154 Oslo","logo":"/restaurants/smoothiexchange/logo.png","marker":"/restaurants/smoothiexchange/marker.png","backing":"dark"},{"name":"SmoothieXchange Egertorget","address":"Karl Johans gate 20, 0159 Oslo","logo":"/restaurants/smoothiexchange/logo.png","marker":"/restaurants/smoothiexchange/marker.png","backing":"dark"},{"name":"SmoothieXchange Frogner","address":"Niels Juels gate 31, 0257 Oslo","logo":"/restaurants/smoothiexchange/logo.png","marker":"/restaurants/smoothiexchange/marker.png","backing":"dark"},{"name":"Sumo Bjørvika","address":"Operagata 73C, 0194 Oslo","logo":"/restaurants/sumo/logo.svg","marker":null,"backing":"light"},{"name":"Sumo Hegdehaugsveien","address":"Hegdehaugsveien 31, 0352 Oslo","logo":"/restaurants/sumo/logo.svg","marker":null,"backing":"light"},{"name":"Sumo Karl Johan","address":"Karl Johans gate 45, 0162 Oslo","logo":"/restaurants/sumo/logo.svg","marker":null,"backing":"light"},{"name":"Sumo Solli Plass","address":"Henrik Ibsens gate 90, 0255 Oslo","logo":"/restaurants/sumo/logo.svg","marker":null,"backing":"light"},{"name":"Sumo Storo","address":"Vitaminveien 31, 0485 Oslo","logo":"/restaurants/sumo/logo.svg","marker":null,"backing":"light"}];
+  for (const e of entries) {
+    const v = restaurantVisuals({name:e.name,address:e.address});
+    assert.equal(v?.logo,e.logo);
+    assert.equal(v.exterior,null);
+    assert.equal(v.interior,null);
+    assert.equal(restaurantCardLogoBackground(v),e.backing==="dark"?"#242424":"#f5f2ec");
+    assert.deepEqual(restaurantMarkerArtwork(v),e.marker?{logo:e.marker,backing:"light"}:null);
+    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
+    assert.equal(restaurantVisuals({name:"Unrelated restaurant",address:e.address}),null);
+  }
+});
