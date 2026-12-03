@@ -31,13 +31,13 @@ export const northernSamiArticleReview16 = {
           "100 g bacon",
           "1 lávki",
           "3 vilgeslávkbana",
-          "2 laurbærlastta",
+          "2 lágermuorralastta",
           "čáhci"
         ],
         "steps": [
           "Njuoskat bønneriid ija badjel galbmaásskis, njorre čázi eret ja basa bønneriid.",
           "Báistte bierggu, bacon ja lávkki veahá ruškadin ruitos.",
-          "Lasit bønneriid, vilgeslávkki, laurbærlasttaid ja čázi dassážii go gokčá buot. Vuošša garrasit unnimusat 10 minuhta, unnida liegga ja vuošša hiljit dassážii go bønnerat ja biergu leat dipmat.",
+          "Lasit bønneriid, vilgeslávkki, lágermuorralasttaid ja čázi dassážii go gokčá buot. Vuošša garrasit unnimusat 10 minuhta, unnida liegga ja vuošša hiljit dassážii go bønnerat ja biergu leat dipmat.",
           "Lasit márffi loahpas, ligge ollásit ja geahččal mágu."
         ]
       },
@@ -103,7 +103,7 @@ export const northernSamiArticleReview16 = {
       "flavor": "Dipma dáigi ja geahppes, nana deavdda.",
       "technique": "Hábme dáiggi dássedit ja deaddil ravddaid bures oktii.",
       "essentials": [
-        "350 g nissujáffut",
+        "350 g nisojáffut",
         "180 ml liegga čáhci",
         "1 ss olju"
       ],
@@ -112,7 +112,7 @@ export const northernSamiArticleReview16 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 90 min",
         "ingredients": [
-          "350 g nissujáffut",
+          "350 g nisojáffut",
           "180 ml liegga čáhci",
           "1 ss olju",
           "400 g buđehat",
@@ -161,7 +161,7 @@ export const northernSamiArticleReview16 = {
           "200 g suovastuvvon márfi",
           "1 lávki",
           "20 g goikaduvvon guopparat",
-          "2 laurbærlastta",
+          "2 lágermuorralastta",
           "bihppor",
           "čáhci dahje liemi"
         ],
@@ -324,7 +324,7 @@ export const northernSamiArticleReview16 = {
       "flavor": "Dipma dáigi ja nana, geahppes máhcu buđetmálle mielde.",
       "technique": "Divtte dáiggi vuoigŋat ja gidde ravddaid bures ovdal vuššama.",
       "essentials": [
-        "350 g nissujáffut",
+        "350 g nisojáffut",
         "180 ml čáhci",
         "1 ss olju"
       ],
@@ -333,7 +333,7 @@ export const northernSamiArticleReview16 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 80 min",
         "ingredients": [
-          "350 g nissujáffut",
+          "350 g nisojáffut",
           "180 ml čáhci",
           "1 ss olju",
           "500 g buđehat",
@@ -367,7 +367,7 @@ export const northernSamiArticleReview16 = {
       "flavor": "Nana, sálttis ja dipma fiskesruškes láibeolggobealiin.",
       "technique": "Geavat loktan dáiggi mii sáhttá geassit ja vuostá mii suddá bures.",
       "essentials": [
-        "400 g nissujáffut",
+        "400 g nisojáffut",
         "250 ml čáhci",
         "5 g goike jeasta"
       ],
@@ -376,7 +376,7 @@ export const northernSamiArticleReview16 = {
         "yield": "2 láibbi",
         "time": "Sullii 45 min + loktaneapmi",
         "ingredients": [
-          "400 g nissujáffut",
+          "400 g nisojáffut",
           "250 ml čáhci",
           "5 g goike jeasta",
           "1 ts sálti",
@@ -411,7 +411,7 @@ export const northernSamiArticleReview16 = {
       "flavor": "Njálggis, bihppormáhcu ja nana.",
       "technique": "Gidde dáiggi bures ja doala biergodeavdda galbmasin hábmema áigge.",
       "essentials": [
-        "400 g nissujáffut",
+        "400 g nisojáffut",
         "200 ml čáhci",
         "1 ts sálti"
       ],
@@ -420,7 +420,7 @@ export const northernSamiArticleReview16 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 90 min",
         "ingredients": [
-          "400 g nissujáffut",
+          "400 g nisojáffut",
           "200 ml čáhci",
           "1 ts sálti",
           "400 g biergodáigi",
