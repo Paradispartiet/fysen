@@ -344,7 +344,7 @@ export const northernSamiArticleReview8 = {
     }
   },
   "japchae": {
-    "summary": "Korea čađačuovgi nudelat søtpotetstivelses (Ipomoea batatas), ruotnasiiguin ja soja-sesamasovssain.",
+    "summary": "Korea čađačuovgi nudelat søtpotetstárkkas (søtpotetstivelse), ruotnasiiguin ja soja-sesamasovssain.",
     "body": {
       "overview": "Nudelat seaguhuvvojit basson ruotnasiiguin ja vejolaččat biergguin.",
       "history": "Japchae guossuhuvvo sihke feasttain ja árgabiepmuin Koreas.",
