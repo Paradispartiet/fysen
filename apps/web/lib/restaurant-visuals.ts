@@ -648,6 +648,49 @@ const losTacos = {
   sourceUrl: "https://www.lostacos.no/",
 } as const;
 
+const diggLogo = {
+  logo: "/restaurants/digg/logo.png",
+  markerLogo: "/restaurants/digg/logo.png",
+  cardBacking: "light",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://digg.no/",
+  logoSourceUrl: "https://images.squarespace-cdn.com/content/v1/5e9d8dc90d780c124198c4a8/4f66f6ea-5abf-40b4-b9a5-b1c7f5385bcb/DIGG+LOGO+GOOGLE.png",
+} as const;
+
+const pizzabakerenLogo = {
+  logo: "/restaurants/pizzabakeren/logo.png",
+  markerLogo: "/restaurants/pizzabakeren/marker.png",
+  cardBacking: "light",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.pizzabakeren.no/",
+  logoSourceUrl: "https://static.pizzabakeren.com/resources/img/logo.png",
+} as const;
+
+const bigBiteLogo = {
+  logo: "/restaurants/big-bite/logo.svg",
+  markerLogo: "/restaurants/big-bite/logo.svg",
+  cardBacking: "light",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.bitastad.no/",
+  logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/Big-Bite-logo-red.svg",
+} as const;
+
+const jordbarpikeneLogo = {
+  logo: "/restaurants/jordbarpikene/logo.svg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.bitastad.no/",
+  logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/jordbarpikene-logo-ren.svg",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -664,6 +707,34 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (([
+    ["digg bislett", /^pilestredet 65 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg grünerløkka", /^thorvald meyers gate 40 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg majorstuen", /^bogstadveien 62 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg pizza grønland", /^grønlandsleiret 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg pizza manglerud", /^plogveien 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg storo", /^vitaminveien 7 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg torggata", /^torggata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return diggLogo;
+  if (([
+    ["pizzabakeren ensjø", /^gladengveien 24(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["pizzabakeren lambertseter", /^raschs vei 40(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["pizzabakeren pilestredet", /^tullins gate 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["pizzabakeren tåsen", /^tåsenveien 26(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["pizzabakeren ulsrud", /^østmarkveien 27(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return pizzabakerenLogo;
+  if (([
+    ["big bite byporten", /^jernbanetorget 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["big bite manglerud", /^plogveien 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["big bite oslo city", /^stenersgata 1 ?e(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["big bite storo", /^vitaminveien 7 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return bigBiteLogo;
+  if (([
+    ["jordbærpikene lambertseter", /^cecilie thoresens vei 17 21(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["jordbærpikene storo", /^vitaminveien 7 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["jordbærpikene tveita", /^tvetenveien 150(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["jordbærpikene byporten", /^jernbanetorget 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return jordbarpikeneLogo;
   if (([
     ["sabi sushi frogner", /^bygdøy allé 63 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["sabi sushi grünerløkka", /^korsgata 25 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
