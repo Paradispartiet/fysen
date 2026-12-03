@@ -7,14 +7,14 @@ type ArticleBody = Omit<FoodKnowledgeArticle, "dishId" | "summary" | "relatedDis
 // https://www.matprat.no/reinsdyrkjott-nordsamisk/
 export const northernSamiArticleReview2 = {
   "naan": {
-    "summary": "Dipma ommanis basson nissujáffoláibi.",
+    "summary": "Dipma ommanis basson nisojáffoláibi.",
     "body": {
       "overview": "Dáigi buvttáhuvvo ja bassojuvvo jođánit alla temperatuvrras.",
       "history": "Naan gávdno Oarje-, Gaska- ja Mátta-Ásia máŋgga láibunárbevierus.",
       "flavor": "Dipma, basson báikkiiguin.",
       "technique": "Hui liegga báistinbánnu sáhttá addit sullasaš liegga go tandoor.",
       "essentials": [
-        "400 g nissujáffut",
+        "400 g nisojáffut",
         "150 g jogurta",
         "100 ml čáhci"
       ],
@@ -23,7 +23,7 @@ export const northernSamiArticleReview2 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 40 minuhta + buvttáheapmi",
         "ingredients": [
-          "400 g nissujáffut",
+          "400 g nisojáffut",
           "150 g jogurta",
           "100 ml čáhci",
           "1 teskje goikegággu",
@@ -56,7 +56,7 @@ export const northernSamiArticleReview2 = {
       "flavor": "Dipma, áibbas buvttáhuvvon ja sálttis, fiskesruškes gurppain.",
       "technique": "Divtte dáiggi buvttáhuvvat bures ja geavat oliivaoljju ommanhámis.",
       "essentials": [
-        "500 g nissujáffut",
+        "500 g nisojáffut",
         "380 ml čáhci",
         "5 g goikegággu"
       ],
@@ -65,7 +65,7 @@ export const northernSamiArticleReview2 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 40 minuhta + buvttáheapmi",
         "ingredients": [
-          "500 g nissujáffut",
+          "500 g nisojáffut",
           "380 ml čáhci",
           "5 g goikegággu",
           "10 g sálti",
@@ -114,7 +114,7 @@ export const northernSamiArticleReview2 = {
           "150 ml mielki",
           "bihppor ja muskahtta",
           "vuodja",
-          "3 borranbaste nissujáffut",
+          "3 borranbaste nisojáffut",
           "500 ml liemi"
         ],
         "steps": [
@@ -200,7 +200,7 @@ export const northernSamiArticleReview2 = {
           "700 g buđehat",
           "olju",
           "1 borranbaste oliivaolju",
-          "1 borranbaste nissujáffut",
+          "1 borranbaste nisojáffut",
           "1 teskje njálggis paprikabulvar",
           "garra paprikabulvar mágu mielde",
           "200 ml liemi",
