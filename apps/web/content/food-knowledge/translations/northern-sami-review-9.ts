@@ -28,14 +28,14 @@ export const northernSamiArticleReview9 = {
           "2 ss guollesovsa",
           "1 ss sohkar",
           "vilgeslávki",
-          "agurka",
+          "gurká",
           "suvrra rušpi"
         ],
         "steps": [
           "Marinere kotelehtaid guollesovssain, sohkáriin ja vilgeslávkkiin galbmaásskis.",
           "Vuošša riissa páhka bagadusa mielde.",
           "Grille bierggu dassážii go lea ollásit basson.",
-          "Guossut agurkkain, suvrra rušppiin ja sovssain."
+          "Guossut gurkkáin, suvrra rušppiin ja sovssain."
         ]
       },
       "variants": [
@@ -390,7 +390,7 @@ export const northernSamiArticleReview9 = {
         "Khao pad goong rekerain ja khao pad gai vuoncábiergguin."
       ],
       "serving": [
-        "Guossut limein, agurkkain ja vejolaččat chiliin guollesovssas."
+        "Guossut limein, gurkkáin ja vejolaččat chiliin guollesovssas."
       ],
       "commonMistakes": [
         "Ale geavat riissa mii lea guhkit leamaš lanjat temperatuvrras."
