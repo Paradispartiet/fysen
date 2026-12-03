@@ -52,7 +52,7 @@ export const northernSamiArticleReview8 = {
   "dan-dan-noodles": {
     "summary": "Sichuan nudelat chilioljuin, máisttalaš biergguin ja hádját sovssain.",
     "body": {
-      "overview": "Nissujáffonudelat seaguhuvvojit nana sovssain ja dávjá basson biergodáiggiin.",
+      "overview": "Nisojáffonudelat seaguhuvvojit nana sovssain ja dávjá basson biergodáiggiin.",
       "history": "Borramuš čatnasa Sichuan gáhta- ja nudelabiebmoárbevieruide.",
       "flavor": "Garra, sálttis, sesamamáhcu ja sichuanbihppor.",
       "technique": "Seagut sovssa lihtis ovdal liegga nudeliid lasiheami.",
@@ -95,7 +95,7 @@ export const northernSamiArticleReview8 = {
   "amatriciana": {
     "summary": "Itália pasta tomáhtaiguin, guancialein ja pecorinoin.",
     "body": {
-      "overview": "Guanciale addá buoiddi ja mágu álkes tomáhtasovssii.",
+      "overview": "Guanciale (svinekjake) addá buoiddi ja mágu álkes tomáhtasovssii.",
       "history": "Borramuš čatnasa Amatrice gávpogii ja Roma biebmokultuvrii.",
       "flavor": "Sálttis, nana ja tomáhtamáhcu, dávjá veahá chiliin.",
       "technique": "Báistte guanciale hiljit vai buoidi suddá.",
@@ -134,14 +134,14 @@ export const northernSamiArticleReview8 = {
     }
   },
   "saltimbocca": {
-    "summary": "Seakka njuorabatbiergoláhkit prosciuttoin ja salvie-lasttaiguin.",
+    "summary": "Seakka kalvekjøttláhkit prosciuttoin ja salvielasttaiguin.",
     "body": {
       "overview": "Biergu bassojuvvo jođánit ja guossuhuvvo álkes sovssain.",
       "history": "Saltimbocca alla romana lea dovddus Roma restoráŋŋabiebmu.",
       "flavor": "Dipma biergu, sálttis skiŋka ja salvie hádja.",
       "technique": "Báistte seakka láhkiid oanehaččat vai biergu bissá njálggisin.",
       "essentials": [
-        "400 g seakka njuorabatbiergoláhki",
+        "400 g seakka kalvekjøttláhki (kalveskiver)",
         "8 láhki prosciutto",
         "8 salvielastta"
       ],
@@ -150,7 +150,7 @@ export const northernSamiArticleReview8 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 30–45 min",
         "ingredients": [
-          "400 g seakka njuorabatbiergoláhki",
+          "400 g seakka kalvekjøttláhki (kalveskiver)",
           "8 láhki prosciutto",
           "8 salvielastta",
           "vuodja",
@@ -195,7 +195,7 @@ export const northernSamiArticleReview8 = {
           "500 g ricotta",
           "100 g sohkárbulvar",
           "50 g sevdnjes šokoláda",
-          "pistášnuohtat"
+          "Pistasjnøtter (pistášnuohtat)"
         ],
         "steps": [
           "Divtte čázi golgat eret ricottas galmmihanskábes.",
@@ -276,7 +276,7 @@ export const northernSamiArticleReview8 = {
         "ingredients": [
           "400 g vuššon riisa",
           "200 g spináhta",
-          "2 rušppi",
+          "2 rušppi (gulrøtter)",
           "150 g bønnespirer",
           "4 mani",
           "gochujang",
@@ -344,7 +344,7 @@ export const northernSamiArticleReview8 = {
     }
   },
   "japchae": {
-    "summary": "Korea čađačuovgi nudelat njálggis buđehiid stárkkas, ruotnasiiguin ja soja-sesamasovssain.",
+    "summary": "Korea čađačuovgi nudelat søtpotetstivelses (Ipomoea batatas), ruotnasiiguin ja soja-sesamasovssain.",
     "body": {
       "overview": "Nudelat seaguhuvvojit basson ruotnasiiguin ja vejolaččat biergguin.",
       "history": "Japchae guossuhuvvo sihke feasttain ja árgabiepmuin Koreas.",
