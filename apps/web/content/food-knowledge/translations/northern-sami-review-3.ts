@@ -10,14 +10,14 @@ type ArticleBody = Omit<FoodKnowledgeArticle, "dishId" | "summary" | "relatedDis
 // Do not import into public locale resolver until qualified review is complete.
 export const northernSamiArticleReview3 = {
   "pizza-margherita": {
-    "summary": "Napoli pizza mas leat buvttáhuvvon dáigi, tomáhtat, mozzarella, basilika ja oliivaolju.",
+    "summary": "Napoli pizza mas leat fermenterejuvvon dáigi, tomáhtat, mozzarella, basilika ja oliivaolju; dat bassojuvvo hui alla lieggas oanehis áiggi.",
     "body": {
       "overview": "Dáigi galgá leat njuovžil ja ravda galgá leat áibbas, muhto guovddáš seakka ja dipma. Tomáhtat galget leat varas ja vuostá suddan.",
       "history": "Pizza lea boahtán Napoli biebmoárbevierus. Margherita nama birra leat máŋga muitalusa. Tomáhta, mozzarella ja basilika leat Napoli pizza dovddus mearkkat.",
       "flavor": "Suvrra tomáhtat, mozzarella, varas basilika ja basson dáigi.",
       "technique": "Divtte dáiggi buvttáhuvvat doarvái guhkit. Hábme gieđaiguin vai áibmu báhcá ravdii, ja báiste hui alla temperatuvrras.",
       "essentials": [
-        "Nissujáffodáigi, mii lea buvttáhuvvon doarvái.",
+        "Nisojáffodáigi, mii lea fermenterejuvvon dárkilit.",
         "Mollon tomáhtat, eai menddo njuoskat.",
         "Mozzarella mas čáhci lea golgan eret.",
         "Basilika, oliivaolju ja alla báistintemperatuvra."
@@ -25,22 +25,22 @@ export const northernSamiArticleReview3 = {
       "recipe": {
         "label": "Margherita ruovttu pizzageađggis dahje stálais",
         "yield": "4 pizza",
-        "time": "Sullii 45 min + 8–24 diimmu buvttáheapmi",
+        "time": "Sullii 45 min + 8–24 diimmu fermenteren",
         "ingredients": [
-          "600 g pizzajáffut dahje nisojáffut",
+          "600 g pizzajáffut dahje nana nisojáffut",
           "390 g čáhci",
           "15 g sálti",
-          "2 g goikejeara",
+          "2 g goikejeasta",
           "1 boaksa olles tomáhtaid",
           "400 g mozzarella",
           "basilika",
           "extra virgin oliivaolju"
         ],
         "steps": [
-          "Seagut jáfuid, čázi, jeara ja sáltti njuovžilis dáigin. Divtte buvttáhuvvat čoaskis dahje lanjat temperatuvrras.",
+          "Soatkka jáfuid, čázi, jeastta ja sáltti njuovžilis dáigin. Divtte fermenteret jáldosis dahje lanja temperatuvrras áigeplána mielde.",
           "Juođe dáiggi njealljái ja divtte bihtáid šaddat dipmasin ja áibbasin.",
           "Ligge pizzastáli dahje geađggi ommana alimus temperatuvrras unnimusat 45 minuhta.",
-          "Hábme dáiggi gieđaiguin, bija seakka tomáhtagearddi ja doarvái mozzarella ala.",
+          "Hábme dáiggi gieđaiguin, bija seakka tomáhtagearddi ja muttágis meari mozzarellain ala.",
           "Báistte jođánit dassážii go ravda lea ruškes, ja lasit basilika ja oliivaoljju."
         ]
       },
@@ -69,7 +69,7 @@ export const northernSamiArticleReview3 = {
       "technique": "Seagut manit ja vuostá liegga pastai, muhto ale alla liegga alde. Pastavuššančáhci mudde sovssa.",
       "essentials": [
         "Pasta, dávjá spaghetti dahje rigatoni.",
-        "Manit dahje manit ja lassi monneviessat.",
+        "Monit dahje monit ja lassi monnefiskadasat.",
         "Pecorino romano ja olu čáhppes bihppor.",
         "Guanciale, mii bassojuvvo dassážii go buoidi suddá ja ravddat šaddet garasin."
       ],
@@ -81,23 +81,23 @@ export const northernSamiArticleReview3 = {
           "400 g spaghetti dahje rigatoni",
           "150 g guanciale",
           "3 mani",
-          "2 monneviessat",
+          "2 monnefiskadasa (eggeplommer)",
           "100 g smávvát riibbojuvvon pecorino romano",
           "stuorát mollon čáhppes bihppor",
           "sálti pastavuššančáhcái"
         ],
         "steps": [
           "Čuohpa guanciale bihtáide ja báistte hiljit dassážii go buoidi suddá ja biergu lea fiskesruškes.",
-          "Fiero manit, monneviessat, pecorino ja olu bihppora suohkat seaguhussan.",
+          "Fiero moniid, monnefiskadasaid, pecorino ja olu bihppora suohkat seaguhussan.",
           "Vuošša pasta veahá garrasat go al dente ja vurke vuššančázi.",
           "Seagut pasta guanciale-buoiddis, váldde bánnu eret lieggas ja divtte galbmot moadde sekundda.",
-          "Fiero monneseaguhusa ja smávva meariid vuššančázi mielde dassážii go sovsa lea njuovžil ja dipma, almmá ahte manit šaddet monnefiervun."
+          "Seagut monneseaguhusa ja smávva meariid vuššančázi mielde garrasit dassážii go sovsa lea njuovžil ja dipma, almmá ahte monit šaddet monnefiervun."
         ]
       },
       "variants": [
         "Spaghetti carbonara lea erenoamáš dovddus málle.",
         "Rigatoni siste leat saji sovssii ja guanciale-bihtáide.",
-        "Maid maniid ja monneviessaid mearri rievddada koahkkameasttiriid gaskkas."
+        "Moniid ja monnefiskadasaid mearri rievddada koahkkameasttiriid gaskkas."
       ],
       "serving": [
         "Guossut dakkaviđe lassi pecorinoin ja bihpporiin.",
@@ -162,7 +162,7 @@ export const northernSamiArticleReview3 = {
     "summary": "Dipma kikearta- ja tahiniborramuš Nuorta Gaskameara guovllus, sitrovnnain, vilgeslávkkiin ja oliivaoljuin.",
     "body": {
       "overview": "Hummusa hápmi sorjá das mo kikearttat vuššojuvvojit ja mollejuvvojit. Tahini addá mágu ja suohkadaga; sitrovdna ja sálti dárbbašuvvojit.",
-      "history": "Kikertat ja sesama leat guovllu dološ biebmoávdnasat. Hummus lea dehálaš máŋgga riikka biebmokultuvrras Levantas ja Gaska Nuortan. Dárkilis álgu lea digaštallon.",
+      "history": "Kikearttat ja sesama leat guovllu dološ biebmoávdnasat. Hummus lea dehálaš máŋgga riikka biebmokultuvrras Levantas ja Gaska Nuortan. Dárkilis álgu lea digaštallon, ja dat lea guovllu borramuš, ii dušše ovtta riikka borramuš.",
       "flavor": "Dipma, sesama ja sitrovnna máhcu, veahá vilgeslávki, oliivaolju ja máisttat.",
       "technique": "Vuošša kikearttaid hui dipmasin ja geavat buori tahini. Fiero tahini sitrovnnain ja jiekŋagalbma čáziin ovdal kikearttaid lasiheami.",
       "essentials": [
@@ -203,7 +203,7 @@ export const northernSamiArticleReview3 = {
         "Liegga láibi, vuššakeahtes ruotnasat ja suvrra ruotnasat heivejit dasa."
       ],
       "commonMistakes": [
-        "Kikertat mat eai leat doarvái dipmat.",
+        "Kikearttat mat eai leat doarvái dipmat.",
         "Menddo unnán tahini dahje sitrovdna.",
         "Jiekŋagalbma hummus njuolga galmmihanskábes."
       ]
@@ -223,15 +223,15 @@ export const northernSamiArticleReview3 = {
         "Doarvái liegga olju vai olggobealli šaddá garasin jođánit."
       ],
       "recipe": {
-        "label": "Kikertfalafel",
+        "label": "Kikeartafalafel",
         "yield": "18–20 bihtá",
         "time": "Sullii 35 min + 12–18 diimmu njuoskkadeapmi",
         "ingredients": [
           "250 g goike kikearttat",
           "1 unna lávki",
           "3 vilgeslávkbana",
-          "1 stuorra giehta persilla",
-          "1 unna giehta koriander",
+          "1 stuorra čorbma persilla",
+          "1 unna čorbma koriander",
           "1 ts spisskummen",
           "1 ts mollon koriander",
           "1/2 ts gáhkkenbulvar",
