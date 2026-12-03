@@ -724,3 +724,17 @@ test("LETT, SmoothieXchange and Sumo match reviewed catalog locations", () => {
     assert.equal(restaurantVisuals({name:"Unrelated restaurant",address:e.address}),null);
   }
 });
+
+test("LETT and SmoothieXchange use documented address variants for four additional branches", () => {
+  for (const e of [{"brand":"lett","name":"LETT Storo","address":"Vitaminveien 7-9, 0485 Oslo","aliases":["Vitaminveien 7-9","Vitaminveien 11"]},{"brand":"lett","name":"LETT Aker Brygge","address":"Grundingen 1, 0250 Oslo","aliases":["Grundingen 1","Grundingen 3"]},{"brand":"smoothiexchange","name":"SmoothieXchange Bogstadveien","address":"Bogstadveien 46A, 0366 Oslo","aliases":["Bogstadveien 46","Bogstadveien 46A","Bogstadveien 46 A"]},{"brand":"smoothiexchange","name":"SmoothieXchange Klingeberg","address":"Olav Vs gate 6, 0161 Oslo","aliases":["Olav Vs gate 4","Olav Vs gate 6"]}]) {
+    for (const address of [e.address,...e.aliases]) {
+      const v=restaurantVisuals({name:e.name,address});
+      assert.equal(v?.logo,e.brand==="lett"?"/restaurants/lett/logo.svg":"/restaurants/smoothiexchange/logo.png");
+      assert.equal(v.exterior,null);
+      assert.equal(v.interior,null);
+      assert.deepEqual(restaurantMarkerArtwork(v),e.brand==="lett"?null:{logo:"/restaurants/smoothiexchange/marker.png",backing:"light"});
+      assert.equal(restaurantVisuals({name:"Unrelated restaurant",address}),null);
+    }
+    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
+  }
+});

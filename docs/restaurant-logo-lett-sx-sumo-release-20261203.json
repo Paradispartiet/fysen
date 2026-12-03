@@ -166,5 +166,84 @@
     "failed": 0,
     "combinedChecks": 32,
     "fullCombinedCI": "Not verified."
-  }
+  },
+  "additionalBindings": [
+    {
+      "brand": "lett",
+      "name": "LETT Storo",
+      "slug": "lett-storo-oslo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "aliases": [
+        "Vitaminveien 7-9",
+        "Vitaminveien 11"
+      ],
+      "street": "vitaminveien (?:7 9|11)",
+      "sources": [
+        "https://lett.family/no/om",
+        "https://www.thonsenter.info/storo/sommer/lett-har-apnet/"
+      ],
+      "note": "Chain identifies visitor address 11, shopping centre identifies same branch and centre address 7-9."
+    },
+    {
+      "brand": "lett",
+      "name": "LETT Aker Brygge",
+      "slug": "lett-aker-brygge-oslo",
+      "address": "Grundingen 1, 0250 Oslo",
+      "aliases": [
+        "Grundingen 1",
+        "Grundingen 3"
+      ],
+      "street": "grundingen (?:1|3)",
+      "sources": [
+        "https://lett.family/no/om",
+        "https://www.akerbrygge.no/restaurant/lett",
+        "https://meny.semeny.no/sted/738lettakerbrygge",
+        "https://www.proff.no/selskap/lett-aker-brygge/oslo/serveringssteder/IF8UDSI0DRM"
+      ],
+      "note": "Official visitor address 3; company and existing menu listing use 1, same telephone on official directory and menu."
+    },
+    {
+      "brand": "smoothiexchange",
+      "name": "SmoothieXchange Bogstadveien",
+      "slug": "smoothiexchange-bogstadveien-oslo",
+      "address": "Bogstadveien 46A, 0366 Oslo",
+      "aliases": [
+        "Bogstadveien 46",
+        "Bogstadveien 46A",
+        "Bogstadveien 46 A"
+      ],
+      "street": "bogstadveien 46(?: ?a)?",
+      "sources": [
+        "https://smoothiexchange.com/locations/",
+        "https://virksomhet.brreg.no/nb/oppslag/underenheter/929704657"
+      ],
+      "note": "Official chain lists 46; Brønnøysund location address 46A."
+    },
+    {
+      "brand": "smoothiexchange",
+      "name": "SmoothieXchange Klingeberg",
+      "slug": "smoothiexchange-klingeberg-oslo",
+      "address": "Olav Vs gate 6, 0161 Oslo",
+      "aliases": [
+        "Olav Vs gate 4",
+        "Olav Vs gate 6"
+      ],
+      "street": "olav vs gate (?:4|6)",
+      "sources": [
+        "https://order.ninito.com/no/group/sx/oslo",
+        "https://wolt.com/nb/nor/oslo/restaurant/smoothiexchange",
+        "https://www.proff.no/selskap/smoothie-xchange-as-avd-klingenberg/oslo/serveringssteder/IFICJLH0DRM"
+      ],
+      "note": "Official ordering and operating unit use 4; Wolt uses 6 and same branch name with spelling Klingeberg. Preserve catalog and menu history."
+    }
+  ],
+  "additionalChecks": {
+    "isolated": 21,
+    "fullCI": "Not yet verified"
+  },
+  "remainingHolds": [
+    "LETT Bogstadveien: catalog 39D, official 39; suffix not independently established",
+    "SmoothieXchange Oslo City: registered branch and menu listing, missing from official current locations; do not infer closure"
+  ],
+  "note": "Four additional bindings use the existing original files unchanged. No catalog addresses, coordinates or menus changed."
 }

@@ -767,12 +767,16 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
     ["lett sjølyst", /^karenslyst allé 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["lett steen strøm", /^nedre slottsgate 8(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["lett valkyrien", /^valkyriegata 3(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
-    ["lett wessels plass", /^akersgata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+    ["lett wessels plass", /^akersgata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett storo", /^vitaminveien (?:7 9|11)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett aker brygge", /^grundingen (?:1|3)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
   ] as const).some(([branch, street]) => name === branch && street.test(address))) return lettLogo;
   if (([
     ["smoothiexchange byporten", /^jernbanetorget 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["smoothiexchange egertorget", /^karl johans gate 20(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
-    ["smoothiexchange frogner", /^niels juels gate 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+    ["smoothiexchange frogner", /^niels juels gate 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange bogstadveien", /^bogstadveien 46(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange klingeberg", /^olav vs gate (?:4|6)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
   ] as const).some(([branch, street]) => name === branch && street.test(address))) return smoothieXchangeLogo;
   if (([
     ["sumo bjørvika", /^operagata 73 ?c(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
