@@ -78,7 +78,7 @@ export const northernSamiArticleReview5 = {
         "time": "Sullii 30 min",
         "ingredients": [
           "500 g tofu bihtáin",
-          "200 g svinabiergodeahki dahje smávvát čuhppojuvvon guopparat",
+          "200 g svinabiergodáiggi dahje smávvát čuhppojuvvon guopparat",
           "2 ss doubanjiang",
           "1 ts mollon sichuanbihppor",
           "2 vilgeslávkbana",
@@ -97,7 +97,7 @@ export const northernSamiArticleReview5 = {
         ]
       },
       "variants": [
-        "Árbevirolaš málle svina- dahje gusabiergodeahkkiin.",
+        "Árbevirolaš málle svina- dahje gusabiergodáiggiin.",
         "Guopparat ja vejolaččat fermenterejuvvon čáhppes bønnerat.",
         "Geahppiseabbo málle unnit chiliin ja sichuanbihpporiin."
       ],
