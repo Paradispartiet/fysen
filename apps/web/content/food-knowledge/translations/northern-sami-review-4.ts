@@ -31,7 +31,7 @@ export const northernSamiArticleReview4 = {
           "40 g parmesan",
           "250 g suohkat biergo- dahje linseragù",
           "150 g mozzarella bihtáin",
-          "80 g nissujáffut",
+          "80 g nisojáffut",
           "2 mani",
           "150 g láibeborcagat",
           "olju bassimii"
@@ -120,7 +120,7 @@ export const northernSamiArticleReview4 = {
       "flavor": "Basson láibi, za’atar, sesama ja suvrra sumak.",
       "technique": "Divtte dáiggi buvttáhuvvat. Seagut za’atara oliivaoljuin seaguhussan maid sáhttá juohkit dáiggi ala.",
       "essentials": [
-        "Dipma nissujáffodáigi jearain.",
+        "Dipma nisojáffodáigi jearain.",
         "Za’atar ja oliivaolju.",
         "Alla báistintemperatuvra.",
         "Varas ruotnasat, labneh dahje suvrra ruotnasat."
@@ -130,7 +130,7 @@ export const northernSamiArticleReview4 = {
         "yield": "6 smávva láibbi",
         "time": "Sullii 90 min",
         "ingredients": [
-          "500 g nissujáffut",
+          "500 g nisojáffut",
           "7 g goikejeara",
           "3 dl liegga čáhci",
           "1 ts sohkar",
@@ -182,7 +182,7 @@ export const northernSamiArticleReview4 = {
         "yield": "4 pide",
         "time": "Sullii 90 min",
         "ingredients": [
-          "500 g nissujáffut",
+          "500 g nisojáffut",
           "7 g goikejeara",
           "3 dl liegga čáhci",
           "1 ts sohkar",
@@ -341,7 +341,7 @@ export const northernSamiArticleReview4 = {
         "time": "Sullii 40 min",
         "ingredients": [
           "700 g dorski, sáidi dahje eará nana vilges guolli",
-          "150 g nissujáffut",
+          "150 g nisojáffut",
           "1 ts gáhkkenbulvar",
           "2 dl jiekŋagalbma bubbločáhci dahje vuola",
           "sálti ja chili",
