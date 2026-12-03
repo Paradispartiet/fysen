@@ -17,7 +17,7 @@ export const northernSamiArticleReview5 = {
         "Nissujáffodáigi jearain ja veahá sohkáriin.",
         "Bávkkanusain vuššan, ii ommanis bassin.",
         "Sálttis, suvrra dahje máisttalaš deavdda.",
-        "Varas agurka, urtat dahje suvrra ruotnasat."
+        "Varas gurká, urtat dahje suvrra ruotnasat."
       ],
       "recipe": {
         "label": "Álkes máhccojuvvon bao",
@@ -32,7 +32,7 @@ export const northernSamiArticleReview5 = {
           "1/2 ts sálti",
           "sesamaolju voiddasamii",
           "tofu, svinabiergu dahje guopparat deavdan",
-          "agurka ja giđđalávki",
+          "gurká ja giđđalávki",
           "hoisin dahje chilisovsa"
         ],
         "steps": [
