@@ -3,6 +3,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { assessExtraction } from "@fysen/menu-core";
+import { assertFreePackageArchive } from "./free-package-archive.js";
 import { evaluateManifestMenuQuality } from "./manifest-quality.js";
 import { assertNoImplicitQuarantineRelease, readReviewedIdentityQuarantines, resolveReviewedIdentityQuarantines } from "./free-identity-quarantine-policy.js";
 import { canonicalizeUniqueMenuSourceKeys } from "./menu-source-key-canonicalizer.js";
@@ -35,6 +36,7 @@ async function main(): Promise<void> {
     throw new Error("Existing public index and manifest disagree; refusing refresh");
   }
   assertFreeIndexCurrencies(index);
+  assertFreePackageArchive(index, manifest);
   const counts = index.items.reduce((acc, row) => {
     if (!Number.isInteger(row[0]) || row[0] < 0 || row[0] >= index.sources.length) {
       throw new Error("Corrupted source reference in published index");
@@ -61,6 +63,7 @@ async function main(): Promise<void> {
       index, entry.restaurant.slug, entry.menuSource.url,
     );
     if (sourceIndex === null || ambiguous.has(sourceIndex)) continue;
+    if (index.tastingMenus?.some(offer => offer.restaurantSlug === entry.restaurant.slug && offer.sourceUrl === index.sources[sourceIndex]?.[1])) continue;
     const restaurant = index.restaurants[index.sources[sourceIndex]![0]];
     if (!restaurant || freeCityCurrency(restaurant[3]) !== "NOK") continue;
     if (matching.has(sourceIndex)) {
@@ -209,8 +212,11 @@ async function main(): Promise<void> {
   }
   // Even when all external providers fail, remember attempted times so a failing
   // oldest source does not starve all other restaurants on every scheduled run.
-  if (accepted > 0 || quarantineItemsRemoved > 0) {
+  const packageCountChanged = (index.tastingMenus?.length ?? 0) !== (nextIndex.tastingMenus?.length ?? 0);
+  if (accepted > 0 || quarantineItemsRemoved > 0 || packageCountChanged) {
     assertFreeIndexCurrencies(nextIndex);
+    if (nextIndex.tastingMenus !== undefined) manifest.tastingMenus = nextIndex.tastingMenus.length;
+    assertFreePackageArchive(nextIndex, { ...manifest, sourceQuarantines: quarantines });
     const output = gzipSync(Buffer.from(JSON.stringify(nextIndex), "utf8"), { level: 9 });
     await writeFile(indexPath, output);
     manifest.bytes = output.byteLength;
