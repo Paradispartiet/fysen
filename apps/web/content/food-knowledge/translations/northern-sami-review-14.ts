@@ -162,13 +162,13 @@ export const northernSamiArticleReview14 = {
           "60 ml eddik",
           "50 ml sojasovsa",
           "5 vilgeslávkbana",
-          "2 laurbærlastta",
+          "2 lágermuorralastta",
           "1 ts olles bihppor",
           "200 ml čáhci"
         ],
         "steps": [
           "Čuohpa bierggu bihtáide ja báistte veahá ruškadin.",
-          "Lasit eddihka, sojasovssa, vilgeslávkki, laurbærlasttaid, bihppora ja čázi.",
+          "Lasit eddihka, sojasovssa, vilgeslávkki, lágermuorralasttaid, bihppora ja čázi.",
           "Vuošša hiljit gokčasa vuolde dassážii go biergu lea dipma.",
           "Váldde gokčasa eret ja vuošša sovssa suohkadin mágu mielde."
         ]
@@ -347,7 +347,7 @@ export const northernSamiArticleReview14 = {
         ]
       },
       "variants": [
-        "Pancit canton geavaha nissujáffonudeliid; pancit palabok:s lea eará sovsa ja lasáhusat."
+        "Pancit canton geavaha nisojáffonudeliid; pancit palabok:s lea eará sovsa ja lasáhusat."
       ],
       "serving": [
         "Guossut calamansiin dahje limein."
