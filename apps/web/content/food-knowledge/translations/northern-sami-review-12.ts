@@ -279,7 +279,7 @@ export const northernSamiArticleReview12 = {
       "technique": "Galmmet deavdda bures ovdal hábmema ja gokčama.",
       "essentials": [
         "60 g vuodja",
-        "75 g nissujáffut",
+        "75 g nisojáffut",
         "500 ml mielki"
       ],
       "recipe": {
@@ -288,7 +288,7 @@ export const northernSamiArticleReview12 = {
         "time": "Sullii 60 min + galmmen",
         "ingredients": [
           "60 g vuodja",
-          "75 g nissujáffut",
+          "75 g nisojáffut",
           "500 ml mielki",
           "100 g smávvát čuhppojuvvon skiŋka",
           "2 mani",
