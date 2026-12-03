@@ -263,7 +263,7 @@ export const northernSamiArticleReview15 = {
         "steps": [
           "Čuohpa lávkki ja paprika seakka guhkes bihtáide.",
           "Báistte ruotnasiid oljjus dipmán.",
-          "Grille dahje báistte márffiid ollásit gárvásin, unnimusat 71 °C jus leat láppis- dahje gusabiergodeahkis.",
+          "Grille dahje báistte márffiid ollásit gárvásin, unnimusat 71 °C jus leat láppis- dahje gusabiergodáiggis.",
           "Guossut ruotnasiiguin, sitrovnnain ja láibbiin."
         ]
       },
