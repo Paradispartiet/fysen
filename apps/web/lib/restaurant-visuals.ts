@@ -691,6 +691,37 @@ const jordbarpikeneLogo = {
   logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/jordbarpikene-logo-ren.svg",
 } as const;
 
+const lettLogo = {
+  logo: "/restaurants/lett/logo.svg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://lett.family/no",
+  logoSourceUrl: "https://lett.family/no#embedded-svg-0",
+} as const;
+
+const smoothieXchangeLogo = {
+  logo: "/restaurants/smoothiexchange/logo.png",
+  markerLogo: "/restaurants/smoothiexchange/marker.png",
+  cardBacking: "dark",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://smoothiexchange.com/locations/",
+  logoSourceUrl: "https://smoothiexchange.com/wp-content/uploads/2022/09/SX_Wordmark_White_RGB-01-e1663163466422-1024x467.png",
+} as const;
+
+const sumoLogo = {
+  logo: "/restaurants/sumo/logo.svg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://sumorestaurant.no/",
+  logoSourceUrl: "https://sumorestaurant.no/#embedded-svg-0",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -707,6 +738,28 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (([
+    ["lett bislett", /^thereses gate 52 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett frogner", /^frognerveien 8(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett grensen", /^akersgata 45(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett hegdehaugsveien", /^hegdehaugsveien 32(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett sjølyst", /^karenslyst allé 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett steen strøm", /^nedre slottsgate 8(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett valkyrien", /^valkyriegata 3(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett wessels plass", /^akersgata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return lettLogo;
+  if (([
+    ["smoothiexchange byporten", /^jernbanetorget 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange egertorget", /^karl johans gate 20(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange frogner", /^niels juels gate 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return smoothieXchangeLogo;
+  if (([
+    ["sumo bjørvika", /^operagata 73 ?c(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sumo hegdehaugsveien", /^hegdehaugsveien 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sumo karl johan", /^karl johans gate 45(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sumo solli plass", /^henrik ibsens gate 90(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sumo storo", /^vitaminveien 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sumoLogo;
   if (([
     ["digg bislett", /^pilestredet 65 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["digg grünerløkka", /^thorvald meyers gate 40 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],

@@ -1,0 +1,161 @@
+{
+  "assets": [
+    {
+      "path": "apps/web/public/restaurants/lett/logo.svg",
+      "archive": "embedded/lett-1.svg",
+      "source": "https://lett.family/no#embedded-svg-0",
+      "sha256": "88e7589360eac252c1ae2a445167eed7bf04d63ee0d86017a0852d56f400f939"
+    },
+    {
+      "path": "apps/web/public/restaurants/smoothiexchange/logo.png",
+      "archive": "wordmarks/smoothiexchange-2.png",
+      "source": "https://smoothiexchange.com/wp-content/uploads/2022/09/SX_Wordmark_White_RGB-01-e1663163466422-1024x467.png",
+      "sha256": "444c2a2cf15fd83efe00f4bff62609d60f1e3f1b9e0d66bd660354c60c26deec"
+    },
+    {
+      "path": "apps/web/public/restaurants/smoothiexchange/marker.png",
+      "archive": "embedded/smoothiexchange-5.png",
+      "source": "https://smoothiexchange.com/wp-content/uploads/2022/09/cropped-SX_logo_192x192-192x192.png",
+      "sha256": "5fa37f9f7a0f7b8c00691116dd02f79b272c894b89621244e330fa56cb919387"
+    },
+    {
+      "path": "apps/web/public/restaurants/sumo/logo.svg",
+      "archive": "embedded/sumo-1.svg",
+      "source": "https://sumorestaurant.no/#embedded-svg-0",
+      "sha256": "5c2f24a2817d830a70ae64bd74b234f0174c105f09208b5c6ff1380dc6f888e0"
+    }
+  ],
+  "entries": [
+    {
+      "brand": "lett",
+      "slug": "lett-bislett-oslo",
+      "name": "LETT Bislett",
+      "address": "Thereses gate 52A, 0168 Oslo",
+      "normalizedName": "lett bislett",
+      "pattern": "^thereses gate 52 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-frogner-oslo",
+      "name": "LETT Frogner",
+      "address": "Frognerveien 8, 0257 Oslo",
+      "normalizedName": "lett frogner",
+      "pattern": "^frognerveien 8(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-grensen-oslo",
+      "name": "LETT Grensen",
+      "address": "Akersgata 45, 0158 Oslo",
+      "normalizedName": "lett grensen",
+      "pattern": "^akersgata 45(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-hegdehaugsveien-oslo",
+      "name": "LETT Hegdehaugsveien",
+      "address": "Hegdehaugsveien 32, 0352 Oslo",
+      "normalizedName": "lett hegdehaugsveien",
+      "pattern": "^hegdehaugsveien 32(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-sjolyst-oslo",
+      "name": "LETT Sjølyst",
+      "address": "Karenslyst allé 9, 0278 Oslo",
+      "normalizedName": "lett sjølyst",
+      "pattern": "^karenslyst allé 9(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-steen-strom-oslo",
+      "name": "LETT Steen & Strøm",
+      "address": "Nedre Slottsgate 8, 0157 Oslo",
+      "normalizedName": "lett steen strøm",
+      "pattern": "^nedre slottsgate 8(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-valkyrien-oslo",
+      "name": "LETT Valkyrien",
+      "address": "Valkyriegata 3, 0366 Oslo",
+      "normalizedName": "lett valkyrien",
+      "pattern": "^valkyriegata 3(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "lett",
+      "slug": "lett-wessels-plass-oslo",
+      "name": "LETT Wessels Plass",
+      "address": "Akersgata 18, 0158 Oslo",
+      "normalizedName": "lett wessels plass",
+      "pattern": "^akersgata 18(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-byporten-oslo",
+      "name": "SmoothieXchange Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "normalizedName": "smoothiexchange byporten",
+      "pattern": "^jernbanetorget 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-egertorget-oslo",
+      "name": "SmoothieXchange Egertorget",
+      "address": "Karl Johans gate 20, 0159 Oslo",
+      "normalizedName": "smoothiexchange egertorget",
+      "pattern": "^karl johans gate 20(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "smoothiexchange",
+      "slug": "smoothiexchange-frogner-oslo",
+      "name": "SmoothieXchange Frogner",
+      "address": "Niels Juels gate 31, 0257 Oslo",
+      "normalizedName": "smoothiexchange frogner",
+      "pattern": "^niels juels gate 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-bjorvika-oslo",
+      "name": "Sumo Bjørvika",
+      "address": "Operagata 73C, 0194 Oslo",
+      "normalizedName": "sumo bjørvika",
+      "pattern": "^operagata 73 ?c(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-hegdehaugsveien-oslo",
+      "name": "Sumo Hegdehaugsveien",
+      "address": "Hegdehaugsveien 31, 0352 Oslo",
+      "normalizedName": "sumo hegdehaugsveien",
+      "pattern": "^hegdehaugsveien 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-karl-johan-oslo",
+      "name": "Sumo Karl Johan",
+      "address": "Karl Johans gate 45, 0162 Oslo",
+      "normalizedName": "sumo karl johan",
+      "pattern": "^karl johans gate 45(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-solli-plass-oslo",
+      "name": "Sumo Solli Plass",
+      "address": "Henrik Ibsens gate 90, 0255 Oslo",
+      "normalizedName": "sumo solli plass",
+      "pattern": "^henrik ibsens gate 90(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "sumo",
+      "slug": "sumo-storo-oslo",
+      "name": "Sumo Storo",
+      "address": "Vitaminveien 31, 0485 Oslo",
+      "normalizedName": "sumo storo",
+      "pattern": "^vitaminveien 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    }
+  ],
+  "status": "candidate; separate copyright permission not established",
+  "originalPolicy": "Copy archived original bytes without resizing, re-encoding, cropping, recolouring or generating replacement. Keep authentic compact artwork separate. Verify SHA-256 after copying.",
+  "excluded": "JONK: active variant unresolved; other excluded addresses remain under review. No existing assets, menus or coordinates changed."
+}
