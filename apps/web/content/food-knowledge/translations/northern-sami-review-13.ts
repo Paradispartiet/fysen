@@ -6,14 +6,14 @@ type ArticleBody = Omit<FoodKnowledgeArticle, "dishId" | "summary" | "relatedDis
 // Do not import into public runtime before approval.
 export const northernSamiArticleReview13 = {
   "mie-goreng": {
-    "summary": "Basson nissujáffonudelat ruotnasiiguin, maniiguin ja máisttalaš sovssain.",
+    "summary": "Basson nisojáffonudelat ruotnasiiguin, maniiguin ja máisttalaš sovssain.",
     "body": {
       "overview": "Nudelat bassojuvvojit wokas máisttaiguin ja sovssain; njálggis sojasovsa lea dábálaš Indonesia málle mielde.",
       "history": "Basson nudelat gávdnojit máŋgga Máttanuorta-Asia árbevierus, earret eará Indonesia mie goreng ja Malaysia mee goreng.",
       "flavor": "Njálggis-sálttis, hádját ja veahá garra.",
       "technique": "Ráhkat nudeliid ja sovssa ovdal go ligget woka.",
       "essentials": [
-        "350 g nissujáffonudelat",
+        "350 g nisojáffonudelat",
         "2 mani",
         "200 g kála"
       ],
@@ -22,7 +22,7 @@ export const northernSamiArticleReview13 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 30 min",
         "ingredients": [
-          "350 g nissujáffonudelat",
+          "350 g nisojáffonudelat",
           "2 mani",
           "200 g kála",
           "1 rušpi",
