@@ -94,7 +94,7 @@ export const northernSamiArticleReview19 = {
         ],
         "steps": [
           "Basa riissa bures ja njuoskat 20–30 minuhta.",
-          "Marinere vuoncábierggu jogurttain, ingefærin, vilgeslávkkiin, máisttaiguin ja sálttiin galbmaásskis.",
+          "Marinere vuoncábierggu jogurttain, ingefærin, vilgeslávkkiin, máisttaiguin ja sálttiin galmmihanskábes.",
           "Báistte lávkkiid fiskesruškadin ja váldde muhtun oasi eret lasáhussan ovdal vuoncábierggu bassima báhcán lávkkiiguin.",
           "Vuošša riissa sáltejuvvon čázis sullii 70 proseantta gárvásin ja njorre čázi eret.",
           "Bija riissa, vuoncábierggu, urtaid ja basson lávkkiid geardálagaid, gidde ruito ja vuošša bávkkanusain hui vuollegis lieggas 20–25 minuhta; dárkkis ahte vuoncábiergu lea ollásit gárvvis, unnimusat 74 °C, ja divtte vuoigŋat."
@@ -149,7 +149,7 @@ export const northernSamiArticleReview19 = {
         ],
         "steps": [
           "Seagut achiote, sitrus, vilgeslávkki ja máisttaid ja ruvvet marináda svinabierggu ala.",
-          "Marinere galbmaásskis unnimusat njeallje diimmu, vejolaččat ija badjel.",
+          "Marinere galmmihanskábes unnimusat njeallje diimmu, vejolaččat ija badjel.",
           "Bija bierggu gitta ruitui dahje gokča báhkinbáhpáriin ja foliin ja báistte hiljit dassážii go biergu juhkkojuvvo álkit.",
           "Čuohpa rukses lávkkiid seakkasin ja bija daid oanehaččat eddihkii, limei, sálttiin ja vejolaččat habaneroi.",
           "Juoge bierggu suorggiide bassinliemis ja guossut liegga maisatortilláin suvrra lávkkiin."
@@ -303,7 +303,7 @@ export const northernSamiArticleReview19 = {
           "toum dahje tahinisovsa"
         ],
         "steps": [
-          "Seagut vuoncábierggu jogurttain, sitrovnnain, oljjuin, vilgeslávkkiin ja máisttaiguin ja marinere galbmaásskis unnimusat ovtta diimmu.",
+          "Seagut vuoncábierggu jogurttain, sitrovnnain, oljjuin, vilgeslávkkiin ja máisttaiguin ja marinere galmmihanskábes unnimusat ovtta diimmu.",
           "Váldde liige marináda eret vai biergu sáhttá bassot ruškadin.",
           "Báistte hui liegga bánnus smávva vuoruin dassážii go bierggus leat sevdnjes ravddat ja lea ollásit basson.",
           "Divtte bierggu vuoigŋat oanehaččat ja čuohpa vejolaččat seakkáseabbon ovdal loahpalaš oanehis bassima.",
@@ -357,7 +357,7 @@ export const northernSamiArticleReview19 = {
         ],
         "steps": [
           "Molle achiote, chili, eddihka, appelsiina, vilgeslávkki ja máisttaid njuovžilis marinádan.",
-          "Marinere svinabierggu galbmaásskis unnimusat guokte diimmu, vejolaččat ija badjel.",
+          "Marinere svinabierggu galmmihanskábes unnimusat guokte diimmu, vejolaččat ija badjel.",
           "Báistte bierggu hui liegga bánnus smávva vuoruin vai ravddat šaddet ruškadin ja biergu lea gárvvis.",
           "Divtte bierggu vuoigŋat oanehaččat ja čuohpa smávva bihtáide; báistte vejolaččat vel oanehaččat.",
           "Ligge tortilláid ja deavdde biergguin, lávkkiin, korianderin, salsain, limein ja vejolaččat ananasain."
@@ -411,7 +411,7 @@ export const northernSamiArticleReview19 = {
         ],
         "steps": [
           "Seagut jogurtta, sitrovnna, ingefær, vilgeslávkki, máisttaid ja sáltti.",
-          "Seagut vuoncábierggu marinádain ja divtte leat galbmaásskis unnimusat 2 diimmu, vejolaččat ija badjel.",
+          "Seagut vuoncábierggu marinádain ja divtte leat galmmihanskábes unnimusat 2 diimmu, vejolaččat ija badjel.",
           "Ligge ommana nu alla lieggas go vejolaš ommana ja neavvuid gierdama mielde, vejolaččat grillain dahje liegga báhkinkivváin/stállepláhtain.",
           "Bija vuoncábierggu ruvttii dahje pláhtii nu ahte bihtát eai leat gitta guhtet guimmiid ja báistte dassážii go leat sevdnjes ravddat ja biergu lea ollásit basson.",
           "Divtte bierggu vuoigŋat oanehaččat ja guossut sitrovnnain, lávkkiin, korianderin ja chutneyin."
