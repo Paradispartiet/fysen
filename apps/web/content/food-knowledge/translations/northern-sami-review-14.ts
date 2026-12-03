@@ -232,7 +232,7 @@ export const northernSamiArticleReview14 = {
   "sisig": {
     "summary": "Smávvát čuhppojuvvon basson dahje grillen biergu lávkkiin, chiliin ja sitrusain.",
     "body": {
-      "overview": "Árbevirolaš sisig sáhttá sisttisdoallat svina oaivvi osiid ja vuoiŋŋama; dás geavahuvvo svinabiergu.",
+      "overview": "Árbevirolaš sisig sáhttá sisttisdoallat svina oaivvi osiid ja vuoivasa; dás geavahuvvo svinabiergu.",
       "history": "Sisig čatnasa Kapampangan biebmokultuvrii ja gávdno máŋgga ođđa málle mielde.",
       "flavor": "Basson, suvrra ja máisttalaš.",
       "technique": "Báistte bierggu garasin ovdal čuohppama ja varas ávdnasiiguin seaguheami.",
