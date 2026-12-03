@@ -52,13 +52,13 @@ export const northernSamiArticleReview8 = {
   "dan-dan-noodles": {
     "summary": "Sichuan nudelat chilioljuin, máisttalaš biergguin ja hádját sovssain.",
     "body": {
-      "overview": "Nissujáffonudelat seaguhuvvojit nana sovssain ja dávjá basson biergodeahkkiin.",
+      "overview": "Nissujáffonudelat seaguhuvvojit nana sovssain ja dávjá basson biergodáiggiin.",
       "history": "Borramuš čatnasa Sichuan gáhta- ja nudelabiebmoárbevieruide.",
       "flavor": "Garra, sálttis, sesamamáhcu ja sichuanbihppor.",
       "technique": "Seagut sovssa lihtis ovdal liegga nudeliid lasiheami.",
       "essentials": [
         "300 g nissujáffonudelat",
-        "200 g svinabiergodeahki",
+        "200 g svinabiergodáiggi",
         "2 ss chiliolju"
       ],
       "recipe": {
@@ -67,7 +67,7 @@ export const northernSamiArticleReview8 = {
         "time": "Sullii 30–45 min",
         "ingredients": [
           "300 g nissujáffonudelat",
-          "200 g svinabiergodeahki",
+          "200 g svinabiergodáiggi",
           "2 ss chiliolju",
           "2 ss sesamapasta",
           "sojasovsa",
@@ -75,7 +75,7 @@ export const northernSamiArticleReview8 = {
           "suvrra sennepslasttat"
         ],
         "steps": [
-          "Báistte biergodeahki ollásit gárvásin čuhppojuvvon sennepslasttaiguin.",
+          "Báistte biergodáiggi ollásit gárvásin čuhppojuvvon sennepslasttaiguin.",
           "Seagut chilioljju, sesamapasta, sojasovssa ja sichuanbihppora.",
           "Vuošša nudeliid ja vurke veahá vuššančázi.",
           "Juoge sovssa, nudeliid ja bierggu lihtiide."
