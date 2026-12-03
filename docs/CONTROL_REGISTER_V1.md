@@ -26,3 +26,7 @@ Felles standard: History-Go/docs/COMMON_CONTROL_STANDARD_V1.md (innførings-PR #
 - FY-NORDIC har betinget skrivejobb selv om tittelen sier read-only; ikke behandle hele workflowen som trygg å kansellere. Vurder å skille preview og publisering med eget låst, idempotent release-manifest.
 - FY-MOBILE-LIVE støtter workflow_call og workflow_run: undersøk om begge brukes for samme release-SHA før deduplisering; behold public proof.
 - Branch protection ga 403. Ingen required checks, workflows eller publiseringsregler er endret i denne puljen.
+
+## First technical optimization: FY-RESP draft/ready routing
+
+The existing mobile/iPad visual browser job is deferred while a PR is a draft; existing ordinary CI continues to run. Ready-for-review and subsequent ready-PR pushes run the unchanged full visual proof. Converting back to draft cancels obsolete read-only runs. No merge based on a skipped draft job: require actual successful visual evidence for the final head whenever FY-RESP applies. Preserve existing job name and all assertions. For candidate/restaurant intake workflows, edited triggers remain because PR-body live-proof settings affect required validation. Do not cancel or remove those jobs without verified equivalent behavior.
