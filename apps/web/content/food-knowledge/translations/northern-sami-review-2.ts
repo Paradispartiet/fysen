@@ -94,12 +94,12 @@ export const northernSamiArticleReview2 = {
   "kjottkaker": {
     "summary": "Norgalaš biergogáhkut ruškes sovssain, buđehiiguin ja árbevirolaš lasáhusaiguin.",
     "body": {
-      "overview": "Máisttaid mielde málestuvvon biergodeahki hábmejuvvo duolba gáhkun, bassojuvvo ruškadin ja vuššojuvvo gárvásin sovssas.",
+      "overview": "Máisttaid mielde málestuvvon biergodáigi hábmejuvvo duolba gáhkun, bassojuvvo ruškadin ja vuššojuvvo gárvásin sovssas.",
       "history": "Biergogáhkut ruškes sovssain leat Norgga árbevirolaš ruovttubiepmu.",
       "flavor": "Bierggu nana máhcu, geahppis máisttat ja ruškes sovsa.",
-      "technique": "Lasit galbma mielkki dađistaga biergodeahkkái ja báste gáhkuid ruškadin ovdal go vuoššat daid gárvásin.",
+      "technique": "Lasit galbma mielkki dađistaga biergodáigái ja báste gáhkuid ruškadin ovdal go vuoššat daid gárvásin.",
       "essentials": [
-        "500 g biergodeahki",
+        "500 g biergodáiggi",
         "1 teskje sálti",
         "2 borranbaste buđetjáffut"
       ],
@@ -108,7 +108,7 @@ export const northernSamiArticleReview2 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 45 minuhta",
         "ingredients": [
-          "500 g biergodeahki",
+          "500 g biergodáiggi",
           "1 teskje sálti",
           "2 borranbaste buđetjáffut",
           "150 ml mielki",
@@ -118,7 +118,7 @@ export const northernSamiArticleReview2 = {
           "500 ml liemi"
         ],
         "steps": [
-          "Seagut biergodeahki, sálti, buđetjáffut ja máisttat; lasit mielkki dađistaga.",
+          "Seagut biergodáiggi, sálti, buđetjáffut ja máisttat; lasit mielkki dađistaga.",
           "Hábme gáhkuid ja báste vuojas ruškadin.",
           "Báste jáfuid vuojas ruškadin ja seagut liema dađistaga mielde.",
           "Vuošša biergogáhkuid sovssas dassážii go leat ollásit basson."
@@ -143,7 +143,7 @@ export const northernSamiArticleReview2 = {
       "flavor": "Dipma, máisttalaš ja bierggu máguiguin.",
       "technique": "Hábme smávva ovttasturrosaš bollaid ja báste daid moatti vuorus.",
       "essentials": [
-        "500 g biergodeahki",
+        "500 g biergodáiggi",
         "1 unna lávki",
         "50 g láibeborcagat"
       ],
@@ -152,14 +152,14 @@ export const northernSamiArticleReview2 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 45 minuhta",
         "ingredients": [
-          "500 g biergodeahki",
+          "500 g biergodáiggi",
           "1 unna lávki",
           "50 g láibeborcagat",
           "100 ml mielki",
           "1 monni",
           "sálti ja bihppor",
           "vuodja",
-          "200 ml lákcá",
+          "200 ml lákca",
           "200 ml liemi"
         ],
         "steps": [
