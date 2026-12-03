@@ -691,6 +691,27 @@ const jordbarpikeneLogo = {
   logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/jordbarpikene-logo-ren.svg",
 } as const;
 
+const bislettKebabLogo = {
+  logo: "/restaurants/bislett-kebab-house/logo.png",
+  markerLogo: "/restaurants/bislett-kebab-house/logo.png",
+  cardBacking: "dark",
+  markerBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.bislettkebabhouse.no/",
+  logoSourceUrl: "https://static.wixstatic.com/media/6b3973_b04a684840ae4c1bb0bd8d70d5406253~mv2.png",
+} as const;
+
+const sabruraLogo = {
+  logo: "/restaurants/sabrura/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.bitastad.no/",
+  logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/Liggende_Sabrura_logo_sort-tekst.png",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -707,6 +728,24 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (([
+    ["bislett kebab house bislett", /^hegdehaugsveien 2(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house carl berner", /^trondheimsveien 139 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house grünerløkka", /^thorvald meyers gate 83 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house kalbakken", /^trondheimsveien 391(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house linderud", /^trondheimsveien 320(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house majorstuen", /^bogstadveien 62 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house manglerud", /^plogveien 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house pilestredet", /^pilestredet 55 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house prinsdal", /^nedre prinsdals vei 77(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house sandaker", /^sandakerveien 72 ?c(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house tveita", /^tvetenveien 150(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return bislettKebabLogo;
+  if (([
+    ["sabrura markveien", /^markveien 67 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabrura stortorvet", /^grensen 4(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabrura valkyrien", /^valkyriegata 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sabruraLogo;
   if (([
     ["digg bislett", /^pilestredet 65 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["digg grünerløkka", /^thorvald meyers gate 40 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],

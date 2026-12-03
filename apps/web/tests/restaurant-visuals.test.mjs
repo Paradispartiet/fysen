@@ -696,3 +696,17 @@ test("Four original chain logos match only reviewed restaurant identities", () =
   }
   assert.equal(restaurantVisuals({name:"Digg Pizza Torggata",address:"Torggata 18"}),null);
 });
+
+test("Bislett Kebab House and Sabrura match only verified restaurant identities", () => {
+  const entries = [{"name":"Bislett Kebab House Bislett","address":"Hegdehaugsveien 2, 0167 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Carl Berner","address":"Trondheimsveien 139A, 0570 OSLO","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Grünerløkka","address":"Thorvald Meyers gate 83A, 0552 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Kalbakken","address":"Trondheimsveien 391, 0953 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Linderud","address":"Trondheimsveien 320, 0593 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Majorstuen","address":"Bogstadveien 62B, 0366 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Manglerud","address":"Plogveien 6, 0679 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Pilestredet","address":"Pilestredet 55A, 0350 OSLO","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Prinsdal","address":"Nedre Prinsdals vei 77, 1263 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Sandaker","address":"Sandakerveien 72C, 0484 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Bislett Kebab House Tveita","address":"Tvetenveien 150, 0671 Oslo","logo":"/restaurants/bislett-kebab-house/logo.png","marker":"/restaurants/bislett-kebab-house/logo.png","backing":"dark"},{"name":"Sabrura Markveien","address":"Markveien 67A, 0550 Oslo","logo":"/restaurants/sabrura/logo.png","marker":null,"backing":"light"},{"name":"Sabrura Stortorvet","address":"Grensen 4, 0159 Oslo","logo":"/restaurants/sabrura/logo.png","marker":null,"backing":"light"},{"name":"Sabrura Valkyrien","address":"Valkyriegata 1, 0366 Oslo","logo":"/restaurants/sabrura/logo.png","marker":null,"backing":"light"}];
+  for (const e of entries) {
+    const v = restaurantVisuals({name:e.name,address:e.address});
+    assert.equal(v?.logo,e.logo);
+    assert.equal(v.exterior,null);
+    assert.equal(v.interior,null);
+    assert.equal(restaurantCardLogoBackground(v),e.backing==="dark"?"#242424":"#f5f2ec");
+    assert.deepEqual(restaurantMarkerArtwork(v),e.marker?{logo:e.marker,backing:"dark"}:null);
+    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
+    assert.equal(restaurantVisuals({name:"Unrelated restaurant",address:e.address}),null);
+  }
+});

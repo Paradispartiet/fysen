@@ -1,0 +1,145 @@
+{
+  "assets": [
+    {
+      "path": "apps/web/public/restaurants/bislett-kebab-house/logo.png",
+      "url": "https://static.wixstatic.com/media/6b3973_b04a684840ae4c1bb0bd8d70d5406253~mv2.png",
+      "sha256": "b91fcd75940d31195667b70865c1aed523679b98b7dbfbcc59055739dca7e168"
+    },
+    {
+      "path": "apps/web/public/restaurants/sabrura/logo.png",
+      "url": "https://www.bitastad.no/wp-content/uploads/2026/01/Liggende_Sabrura_logo_sort-tekst.png",
+      "sha256": "692d32b52dbf02e2386b765f752e2cba1203c95049f07d96225fb373b6d7b82f"
+    }
+  ],
+  "entries": [
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-bislett-oslo",
+      "name": "Bislett Kebab House Bislett",
+      "address": "Hegdehaugsveien 2, 0167 Oslo",
+      "street": "hegdehaugsveien 2",
+      "normalizedName": "bislett kebab house bislett",
+      "pattern": "^hegdehaugsveien 2(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-carl-berner-oslo",
+      "name": "Bislett Kebab House Carl Berner",
+      "address": "Trondheimsveien 139A, 0570 OSLO",
+      "street": "trondheimsveien 139a",
+      "normalizedName": "bislett kebab house carl berner",
+      "pattern": "^trondheimsveien 139 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-grunerlokka-oslo",
+      "name": "Bislett Kebab House Grünerløkka",
+      "address": "Thorvald Meyers gate 83A, 0552 Oslo",
+      "street": "thorvald meyers gate 83a",
+      "normalizedName": "bislett kebab house grünerløkka",
+      "pattern": "^thorvald meyers gate 83 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-kalbakken-oslo",
+      "name": "Bislett Kebab House Kalbakken",
+      "address": "Trondheimsveien 391, 0953 Oslo",
+      "street": "trondheimsveien 391",
+      "normalizedName": "bislett kebab house kalbakken",
+      "pattern": "^trondheimsveien 391(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-linderud-oslo",
+      "name": "Bislett Kebab House Linderud",
+      "address": "Trondheimsveien 320, 0593 Oslo",
+      "street": "trondheimsveien 320",
+      "normalizedName": "bislett kebab house linderud",
+      "pattern": "^trondheimsveien 320(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-majorstuen-oslo",
+      "name": "Bislett Kebab House Majorstuen",
+      "address": "Bogstadveien 62B, 0366 Oslo",
+      "street": "bogstadveien 62b",
+      "normalizedName": "bislett kebab house majorstuen",
+      "pattern": "^bogstadveien 62 ?b(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-manglerud-oslo",
+      "name": "Bislett Kebab House Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "street": "plogveien 6",
+      "normalizedName": "bislett kebab house manglerud",
+      "pattern": "^plogveien 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-pilestredet-oslo",
+      "name": "Bislett Kebab House Pilestredet",
+      "address": "Pilestredet 55A, 0350 OSLO",
+      "street": "pilestredet 55a",
+      "normalizedName": "bislett kebab house pilestredet",
+      "pattern": "^pilestredet 55 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-prinsdal-oslo",
+      "name": "Bislett Kebab House Prinsdal",
+      "address": "Nedre Prinsdals vei 77, 1263 Oslo",
+      "street": "nedre prinsdals vei 77",
+      "normalizedName": "bislett kebab house prinsdal",
+      "pattern": "^nedre prinsdals vei 77(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-sandaker-oslo",
+      "name": "Bislett Kebab House Sandaker",
+      "address": "Sandakerveien 72C, 0484 Oslo",
+      "street": "sandakerveien 72c",
+      "normalizedName": "bislett kebab house sandaker",
+      "pattern": "^sandakerveien 72 ?c(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "bislett-kebab-house",
+      "slug": "bislett-kebab-house-tveita-oslo",
+      "name": "Bislett Kebab House Tveita",
+      "address": "Tvetenveien 150, 0671 Oslo",
+      "street": "tvetenveien 150",
+      "normalizedName": "bislett kebab house tveita",
+      "pattern": "^tvetenveien 150(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "sabrura",
+      "slug": "sabrura-markveien-oslo",
+      "name": "Sabrura Markveien",
+      "address": "Markveien 67A, 0550 Oslo",
+      "street": "markveien 67a",
+      "normalizedName": "sabrura markveien",
+      "pattern": "^markveien 67 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "sabrura",
+      "slug": "sabrura-stortorvet-oslo",
+      "name": "Sabrura Stortorvet",
+      "address": "Grensen 4, 0159 Oslo",
+      "street": "grensen 4",
+      "normalizedName": "sabrura stortorvet",
+      "pattern": "^grensen 4(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "sabrura",
+      "slug": "sabrura-valkyrien-oslo",
+      "name": "Sabrura Valkyrien",
+      "address": "Valkyriegata 1, 0366 Oslo",
+      "street": "valkyriegata 1",
+      "normalizedName": "sabrura valkyrien",
+      "pattern": "^valkyriegata 1(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    }
+  ],
+  "status": "candidate, reuse basis not conclusively established",
+  "excluded": "Joe & The Juice excluded: press kit has a written permission requirement; no permission recorded",
+  "note": "Two previously reviewed exact PNG originals; BKH dark backing for white original, Sabrura light backing and plain dot. Exact catalog matching; no coordinate or photo changes."
+}
