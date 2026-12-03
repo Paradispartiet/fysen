@@ -24,6 +24,16 @@ jobs:
           ref: 9bc6192315d5dd06351ec1ab09b0862b53a9890c
           path: reviewed-probe-source
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b253055c4960b3aeb2f66486a55ad1cb7e0cb05
+          path: reviewed-writer-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-free-public-index
+          path: public-index
+          persist-credentials: false
       - uses: ./.github/actions/setup-node-pnpm
       - name: Exact Kartverket address proof
         id: coordinate
@@ -32,10 +42,13 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/basso-proof"
           node scripts/probe-basso-package-coordinate.mjs "$RUNNER_TEMP/basso-proof/coordinate.json"
-      - name: Build source probe from pinned PR 1511 head
+      - name: Build source probe and candidate writer from pinned PR heads
         run: |
           cp reviewed-probe-source/apps/menu-worker/src/basso-package-intake.ts apps/menu-worker/src/
           cp reviewed-probe-source/apps/menu-worker/src/basso-package-probe.ts apps/menu-worker/src/
+          for file in free-static-refresh-core.ts free-package-archive.ts free-package-archive-candidate.ts basso-package-archive-candidate.ts; do
+            cp "reviewed-writer-source/apps/menu-worker/src/$file" apps/menu-worker/src/
+          done
           pnpm --filter @fysen/menu-worker... build
       - name: Live first-party six-package proof
         id: menu
@@ -43,7 +56,18 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/basso-proof"
           node apps/menu-worker/dist/basso-package-probe.js "$RUNNER_TEMP/basso-proof/packages.json"
-      - name: Upload evidence only
+      - name: Prepare isolated candidate using both live proofs
+        id: archive
+        if: steps.coordinate.outcome == 'success' && steps.menu.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C public-index rev-parse HEAD > "$RUNNER_TEMP/basso-proof/input-archive-commit.txt"
+          node apps/menu-worker/dist/basso-package-archive-candidate.js \
+            public-index "$RUNNER_TEMP/basso-proof/packages.json" \
+            "$RUNNER_TEMP/basso-proof/coordinate.json" "$RUNNER_TEMP/basso-proof/candidate"
+      - name: Upload evidence and isolated candidate only
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -51,11 +75,12 @@ jobs:
           path: ${{ runner.temp }}/basso-proof/
           if-no-files-found: warn
           retention-days: 14
-      - name: Require both proofs
+      - name: Require coordinate, menu and candidate proofs
         if: always()
         env:
           COORDINATE: ${{ steps.coordinate.outcome }}
           MENU: ${{ steps.menu.outcome }}
+          ARCHIVE: ${{ steps.archive.outcome }}
         run: |
-          printf 'Coordinate: %s\nMenu: %s\nPublication: none\n' "$COORDINATE" "$MENU"
-          test "$COORDINATE" = success && test "$MENU" = success
+          printf 'Coordinate: %s\nMenu: %s\nCandidate: %s\nPublication: none\n' "$COORDINATE" "$MENU" "$ARCHIVE"
+          test "$COORDINATE" = success && test "$MENU" = success && test "$ARCHIVE" = success
