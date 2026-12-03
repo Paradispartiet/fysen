@@ -3,8 +3,8 @@
   "restaurant": {
     "slug": "jonk-grorud-oslo",
     "name": "Jønk Grorud",
-    "websiteUrl": null,
-    "address": "Bergensveien 2H, 0963 Oslo",
+    "websiteUrl": "https://www.jonkburger.no/grorud",
+    "address": "Bergensveien 2, 0963 Oslo",
     "city": "Oslo",
     "countryCode": "NO",
     "latitude": 59.96057642572976,
