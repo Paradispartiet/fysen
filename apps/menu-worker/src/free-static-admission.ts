@@ -1,0 +1,80 @@
+import type { MenuObservedItem } from "@fysen/menu-core";
+import { assertFreeIndexCurrencies, replaceOneSource, type FreeIndex, type FreeManifest } from "./free-static-refresh-core.js";
+import type { RestaurantOnboardingManifest } from "./onboarding-manifest.js";
+
+type Admission = Pick<RestaurantOnboardingManifest, "restaurant" | "menuSource">;
+
+// Reviewed, independently geocoded catalog promotions only. Package-only
+// venues need their own contract; do not automatically admit all catalog rows.
+const approved = [
+  { slug: "kanpai-izakaya-oslo", name: "Kanpai Izakaya", address: "Parkveien 1B, 0350 Oslo", website: "https://www.kanpai.no/", url: "https://www.kanpai.no/s/Kanpai-Norsk-211025-New.pdf", minimum: 60, predecessor: "kagayaki-oslo" },
+  { slug: "ekebergrestauranten-oslo", name: "Ekebergrestauranten", address: "Kongsveien 15, 0193 Oslo", website: "https://www.ekebergrestauranten.com/", url: "https://www.ekebergrestauranten.com/middagsmeny", minimum: 14, predecessor: null },
+] as const;
+
+export function approvedFreeAdmission(entry: Admission): boolean {
+  const r = entry.restaurant;
+  const m = entry.menuSource;
+  return approved.some(p => p.slug === r.slug && p.name === r.name &&
+    p.address === r.address && p.website === r.websiteUrl &&
+    p.url === m.url && m.minimumExpectedItems >= p.minimum &&
+    r.city === "Oslo" && r.countryCode === "NO" && m.fetchMode === "http" &&
+    m.historicalSnapshotAt === undefined &&
+    Number.isFinite(r.latitude) && r.latitude >= 59.7 && r.latitude <= 60.2 &&
+    Number.isFinite(r.longitude) && r.longitude >= 10.4 && r.longitude <= 11.1);
+}
+
+function key(value: string): string {
+  return value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}
+function street(value: string): string {
+  return key(value.split(",")[0] ?? "");
+}
+function urlKey(value: string): string {
+  try { const url = new URL(value); url.hash = ""; return url.href.replace(/\/$/, ""); }
+  catch { return value; }
+}
+
+// Only called after fresh extraction and quality checks. Preserve every
+// existing positional ID and all quarantine records; never reuse predecessor IDs.
+export function appendReviewedFreeAdmission(
+  index: FreeIndex, entry: Admission, observedAt: string,
+  observations: readonly MenuObservedItem[],
+  quarantines: NonNullable<FreeManifest["sourceQuarantines"]>,
+): FreeIndex {
+  if (!approvedFreeAdmission(entry)) throw new Error("Unapproved public archive admission");
+  const r = entry.restaurant;
+  const m = entry.menuSource;
+  const policy = approved.find(p => p.slug === r.slug)!;
+  if (observations.length < m.minimumExpectedItems ||
+      observations.some(item => item.currency !== "NOK" || item.priceMinor === null ||
+        !Number.isSafeInteger(item.priceMinor) || item.priceMinor < 0)) {
+    throw new Error("Admission requires a complete priced NOK menu");
+  }
+  if (index.sources.some(source => urlKey(source[1]) === urlKey(m.url))) {
+    throw new Error("Admission source already belongs to a public identity");
+  }
+  for (const [i, old] of index.restaurants.entries()) {
+    if (old[1] === r.slug) throw new Error("Admission slug already exists");
+    if (key(old[3]) !== key(r.city)) continue;
+    const addressConflict = street(old[2]) === street(r.address);
+    const nameConflict = key(old[0]) === key(r.name);
+    if (!addressConflict && !nameConflict) continue;
+    const oldSources = index.sources.flatMap((source, n) => source[0] === i ? [n] : []);
+    const allowedPredecessor = addressConflict && !nameConflict &&
+      old[1] === policy.predecessor && oldSources.length > 0 &&
+      oldSources.every(n => quarantines[String(n)]?.slug === old[1] &&
+        quarantines[String(n)]?.code === "identity-unverified" &&
+        !index.items.some(row => row[0] === n));
+    if (!allowedPredecessor) throw new Error("Admission identity or address conflict");
+  }
+  const restaurantIndex = index.restaurants.length;
+  const sourceIndex = index.sources.length;
+  const expanded: FreeIndex = {
+    ...index,
+    restaurants: [...index.restaurants, [r.name, r.slug, r.address, r.city, r.websiteUrl ?? ""]],
+    sources: [...index.sources, [restaurantIndex, m.url, observedAt]],
+  };
+  const next = replaceOneSource(expanded, sourceIndex, observedAt, observations, m.url);
+  assertFreeIndexCurrencies(next);
+  return next;
+}

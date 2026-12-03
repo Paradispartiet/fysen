@@ -10,6 +10,8 @@ import { readRestaurantOnboardingManifest, type RestaurantOnboardingManifest } f
 import { extractMenuSource, fetchMenuSource } from "./menu-source-runtime.js";
 import { assertFreeIndexCurrencies, freeCityCurrency, findMatchingFreeSourceIndex, prioritizeEditedFreeSources, readRecentCatalogEdits, prioritizeOneRecoverableFreeQualityFailure, prioritizeUnpublishedMenuMigrations, quarantineUnverifiedFreeSource, recordFreeSourceFailure, replaceOneSource, publishedFreeObservationTime, retainPublishableFreeMenuObservations, selectBoundedFreeRefreshEntries, type FreeIndex, type FreeManifest } from "./free-static-refresh-core.js";
 
+import { approvedFreeAdmission, appendReviewedFreeAdmission } from "./free-static-admission.js";
+
 async function main(): Promise<void> {
   const [archiveDir, catalogDir, countArg, changeLogPath] = process.argv.slice(2);
   if (!archiveDir || !catalogDir) {
@@ -49,6 +51,8 @@ async function main(): Promise<void> {
   // Detect ambiguous competing catalog entries. No one source may be silently
   // replaced by whichever manifest happened to be read last.
   const ambiguous = new Set<number>();
+  const admissionCandidates = new Map<string, RestaurantOnboardingManifest>();
+  const catalogSlugCounts = new Map<string, number>();
   for (const file of catalogFiles) {
     let entry: RestaurantOnboardingManifest;
     try {
@@ -56,6 +60,11 @@ async function main(): Promise<void> {
     } catch {
       // Historical catalog manifests may not belong to the public snapshot.
       continue;
+    }
+    const slug = entry.restaurant.slug;
+    catalogSlugCounts.set(slug, (catalogSlugCounts.get(slug) ?? 0) + 1);
+    if (approvedFreeAdmission(entry) && !index.restaurants.some(row => row[1] === slug)) {
+      admissionCandidates.set(slug, entry);
     }
     const sourceIndex = findMatchingFreeSourceIndex(
       index, entry.restaurant.slug, entry.menuSource.url,
@@ -133,15 +142,21 @@ async function main(): Promise<void> {
     Date.now(),
     sourceProofHashes,
   );
+  // Negative IDs are local scheduling tokens only, never published or stored.
+  const admissions: [number, RestaurantOnboardingManifest][] = [...admissionCandidates.values()]
+    .filter(entry => catalogSlugCounts.get(entry.restaurant.slug) === 1)
+    .map((entry, i) => [-1 - i, entry]);
   const sorted = selectBoundedFreeRefreshEntries(
-    prioritizeEditedFreeSources(scheduled, sourceEdits, index.sources, attempts),
+    [...admissions, ...prioritizeEditedFreeSources(scheduled, sourceEdits, index.sources, attempts)],
     maxAttempts,
   );
   const refreshed = new Set(manifest.refreshedSourceIndices ?? []);
   let accepted = 0;
   let rejected = 0;
   for (const [sourceIndex, restaurant] of sorted) {
-    attempts[String(sourceIndex)] = new Date().toISOString();
+    const isAdmission = sourceIndex < 0;
+    const attemptedAt = new Date().toISOString();
+    if (!isAdmission) attempts[String(sourceIndex)] = attemptedAt;
     try {
       const fetched = await fetchMenuSource({
         url: restaurant.menuSource.url,
@@ -173,7 +188,7 @@ async function main(): Promise<void> {
           ),
         },
       };
-      const quality = evaluateManifestMenuQuality(unchangedPriceAssertions, publishable);
+      const quality = evaluateManifestMenuQuality(isAdmission ? restaurant : unchangedPriceAssertions, publishable);
       const assessment = assessExtraction(
         counts[sourceIndex] ?? 0, publishable.length,
         restaurant.menuSource.minimumExpectedItems,
@@ -187,18 +202,23 @@ async function main(): Promise<void> {
           (!assessment.accepted ? " " + assessment.code : ""),
         );
       }
-      nextIndex = replaceOneSource(
-        nextIndex, sourceIndex,
-        publishedFreeObservationTime(fetched.fetchedAt, restaurant.menuSource.historicalSnapshotAt),
-        publishable, restaurant.menuSource.url,
-      );
-      refreshed.add(sourceIndex);
-      delete failures[String(sourceIndex)];
+      const observedAt = publishedFreeObservationTime(fetched.fetchedAt, restaurant.menuSource.historicalSnapshotAt);
+      const publishedSourceIndex = isAdmission ? nextIndex.sources.length : sourceIndex;
+      nextIndex = isAdmission
+        ? appendReviewedFreeAdmission(nextIndex, restaurant, observedAt, publishable, quarantines)
+        : replaceOneSource(nextIndex, sourceIndex, observedAt, publishable, restaurant.menuSource.url);
+      attempts[String(publishedSourceIndex)] = attemptedAt;
+      refreshed.add(publishedSourceIndex);
+      delete failures[String(publishedSourceIndex)];
       accepted++;
       console.log("approved", restaurant.restaurant.slug, "items", publishable.length,
         ...(discarded ? ["discarded-invalid", discarded] : []));
     } catch (error) {
       rejected++;
+      if (isAdmission) {
+        console.log("admission-held", restaurant.restaurant.slug, error instanceof Error ? error.message.slice(0, 230) : "unknown failure");
+        continue;
+      }
       const code = recordFreeSourceFailure(
         failures, sourceIndex, attempts[String(sourceIndex)]!, error,
         sourceProofHashes[String(sourceIndex)],
@@ -215,6 +235,8 @@ async function main(): Promise<void> {
     await writeFile(indexPath, output);
     manifest.bytes = output.byteLength;
     manifest.sha256 = createHash("sha256").update(output).digest("hex");
+    manifest.restaurants = nextIndex.restaurants.length;
+    manifest.sources = nextIndex.sources.length;
     manifest.dishes = nextIndex.items.length;
     manifest.lastRefreshAt = new Date().toISOString();
   }
