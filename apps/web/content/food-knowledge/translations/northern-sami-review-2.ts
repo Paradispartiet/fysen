@@ -7,9 +7,9 @@ type ArticleBody = Omit<FoodKnowledgeArticle, "dishId" | "summary" | "relatedDis
 // https://www.matprat.no/reinsdyrkjott-nordsamisk/
 export const northernSamiArticleReview2 = {
   "naan": {
-    "summary": "Dipma ommanis basson nisojáffoláibi.",
+    "summary": "Dipma ommanis basson duolba láibi nisojáfuin.",
     "body": {
-      "overview": "Dáigi buvttáhuvvo ja bassojuvvo jođánit alla temperatuvrras.",
+      "overview": "Dáigi geavvá ja bassojuvvo jođánit alla lieggas.",
       "history": "Naan gávdno Oarje-, Gaska- ja Mátta-Ásia máŋgga láibunárbevierus.",
       "flavor": "Dipma, basson báikkiiguin.",
       "technique": "Hui liegga báistinbánnu sáhttá addit sullasaš liegga go tandoor.",
@@ -21,19 +21,19 @@ export const northernSamiArticleReview2 = {
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
         "yield": "Sullii 4 oasi",
-        "time": "Sullii 40 minuhta + buvttáheapmi",
+        "time": "Sullii 40 minuhta + dáiggi geavvan",
         "ingredients": [
           "400 g nisojáffut",
           "150 g jogurta",
           "100 ml čáhci",
-          "1 teskje goikegággu",
+          "1 teskje goikejeasta",
           "1 teskje sálti",
           "vuodja"
         ],
         "steps": [
-          "Suoma jáfuid, jogurtta, čázi, gágu ja sáltti oktii.",
-          "Divtte dáiggi buvttáhuvvat vai šaddá dipma.",
-          "Juođe gávccái ja rulle dáiggi duolbbasin.",
+          "Soatkka jáfuid, jogurtta, čázi, jeastta ja sáltti dáigin.",
+          "Divtte dáiggi geavvat.",
+          "Juođe dáiggi gávcci oassái ja gelve dan duolbbasin.",
           "Báste liegga bánnus goappaš bealde ja voiddas vuojaiguin."
         ]
       },
@@ -51,31 +51,31 @@ export const northernSamiArticleReview2 = {
   "focaccia": {
     "summary": "Itálialaš duolba láibi oliivaoljuin, dávjá sálti alde.",
     "body": {
-      "overview": "Buvttáhuvvon dáigi deaddilojuvvo oljjuin voiddasuvvon ommanhámis, mas ráhkaduvvojit smávva rokkit.",
+      "overview": "Geavvan dáigi deaddilojuvvo oljjuin voiddasuvvon ommanhápmái, ja dáiggái deaddilojuvvojit smávva roki.",
       "history": "Focaccia gávdno máŋggain Itália guovlluin; Genova molssaeaktu lea erenoamáš dovddus.",
-      "flavor": "Dipma, áibbas buvttáhuvvon ja sálttis, fiskesruškes gurppain.",
-      "technique": "Divtte dáiggi buvttáhuvvat bures ja geavat oliivaoljju ommanhámis.",
+      "flavor": "Dipma, áibmolas ja sálttis, fiskesruškes gurppain.",
+      "technique": "Divtte dáiggi geavvat bures ja geavat oliivaoljju ommanhámis.",
       "essentials": [
         "500 g nisojáffut",
         "380 ml čáhci",
-        "5 g goikegággu"
+        "5 g goikejeasta"
       ],
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
         "yield": "Sullii 4 oasi",
-        "time": "Sullii 40 minuhta + buvttáheapmi",
+        "time": "Sullii 40 minuhta + dáiggi geavvan",
         "ingredients": [
           "500 g nisojáffut",
           "380 ml čáhci",
-          "5 g goikegággu",
+          "5 g goikejeasta",
           "10 g sálti",
           "oliivaolju",
           "stuorra sáltečalmmit"
         ],
         "steps": [
-          "Seagut jáfuid, čázi, gágu ja sáltti njoammu dáigin.",
-          "Divtte dáiggi buvttáhuvvat, ja sáhtát gaskkaid máhccut dan.",
-          "Juoge oljjuin voiddasuvvon hápmái ja divtte ain buvttáhuvvat.",
+          "Seagut jáfuid, čázi, jeastta ja sáltti njoammu dáigin.",
+          "Divtte dáiggi geavvat, ja sáhtát gaskkaid máhccut dan.",
+          "Juoge oljjuin voiddasuvvon hápmái ja divtte dáiggi geavvat fas.",
           "Deaddil rokiid oljjuin voiddasuvvon surpmaiguin, njorre oljju ala ja botkal sáltti.",
           "Báste 220 °C temperatuvrras dassážii go lea fiskesruškes."
         ]
@@ -138,7 +138,7 @@ export const northernSamiArticleReview2 = {
   "kottbullar": {
     "summary": "Smávva ruoŧalaš biergobollat, dávjá lávccasovssain, buđetnjuvvosiin ja joŋaiguin.",
     "body": {
-      "overview": "Biergodeahki lávkkiin ja mielkkis njuoskkaduvvon láibeborcagiiguin hábmejuvvo smávva bollan.",
+      "overview": "Biergodáigi lávkkiin ja mielkkis njuoskkaduvvon láibeborcagiiguin hábmejuvvo smávva bollan.",
       "history": "Köttbullar gullá Ruoŧa árbevirolaš ruovttubiepmui ja lea dábálaš maiddái juovlamáliin.",
       "flavor": "Dipma, máisttalaš ja bierggu máguiguin.",
       "technique": "Hábme smávva ovttasturrosaš bollaid ja báste daid moatti vuorus.",
@@ -209,7 +209,7 @@ export const northernSamiArticleReview2 = {
         "steps": [
           "Čuohpa buđehiid bihtáide ja goikat daid.",
           "Seagut veahá oljjuin ja báste 220 °C temperatuvrras dassážii go leat fiskesruškadat ja dipmat.",
-          "Ligge oliivaoljju, seagut jáfuid ja paprika mielde, ale bálde máisttaid.",
+          "Ligge oliivaoljju, seagut jáfuid ja paprika mielde, ale divtte máisttaid buollit.",
           "Lasit liema dađistaga ja vuošša sovssa hiljit dassážii go lea doarvái suohkat.",
           "Njorre sovssa buđehiid ala."
         ]
@@ -374,14 +374,14 @@ export const northernSamiArticleReview2 = {
           "1 gurká",
           "1–2 vilgeslávkbana",
           "1 borranbaste oliivaolju",
-          "1 borranbaste sitrovnnalihtti",
+          "1 borranbaste sitrovnnasáhppi (sitronsaft)",
           "dilla, háliidettiin",
           "sálti"
         ],
         "steps": [
           "Riibbo gurkká ja deaddil čázi eret.",
           "Seagut jogurtta, gurkká ja smávvát riibbojuvvon vilgeslávkki.",
-          "Lasit oljju, sitrovnnalihti ja sáltti mágu mielde.",
+          "Lasit oljju, sitrovnnasáhppi ja sáltti mágu mielde.",
           "Galmmet dassážii go guossuhat."
         ]
       },
@@ -402,7 +402,7 @@ export const northernSamiArticleReview2 = {
       "overview": "Seaguhus vuššojuvvo suohkkadin, galmmejuvvo, hábmejuvvo bollan ja gokčojuvvo dávjá šokoládabáhcažiiguin.",
       "history": "Brigadeiro lea dovddus oassi Brasilia riegádanbeaivviin ja eará ávvudeamiin.",
       "flavor": "Njálggis, dipma, gassa ja šokoládamáguiguin.",
-      "technique": "Fiero ollu áigge vuollegis dahje gaskamearálaš temperatuvrras dassážii go seaguhus luovvana ruttu vuođus.",
+      "technique": "Seagut álo vuollegis dahje gaskamearálaš lieggas dassážii go seaguhus luovvana ruito vuođus.",
       "essentials": [
         "1 bohka njálggis kondenserejuvvon mielki (sullii 395 g)",
         "2 borranbaste kakáo sohkkara haga",
@@ -420,7 +420,7 @@ export const northernSamiArticleReview2 = {
         ],
         "steps": [
           "Seagut kondenserejuvvon mielkki, kakáo ja vuoja ruitui mas lea assás vuođđu.",
-          "Ligge várrogasat ja fiero álo dassážii go seaguhus šaddá suohkat ja ruttu vuođđu oidno go fierot.",
+          "Ligge várrogasat ja seagut álo dassážii go seaguhus šaddá suohkat ja ruito vuođđu oidno go geasat bastti seaguhusa čađa.",
           "Njorre vuojaiguin voiddasuvvon borranlihttái ja galmmet.",
           "Hábme smávva bollaid vuojaiguin voiddasuvvon gieđaiguin ja jorgal daid šokoládabáhcažiin."
         ]
