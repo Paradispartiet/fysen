@@ -148,7 +148,7 @@ export const northernSamiArticleReview6 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 45 min",
         "ingredients": [
-          "600 g vuoncáčibbi filehta",
+          "600 g vuoncáčibbi filehta (kyllinglårfilet)",
           "giđđalávki",
           "3 ss sojasovsa",
           "3 ss mirin",
@@ -198,7 +198,7 @@ export const northernSamiArticleReview6 = {
         ],
         "steps": [
           "Báistte currypasta veahá kokosmielkkis.",
-          "Lasit báhcán mielkki ja vuoncábierggu.",
+          "Lasit báhcán kokosmielkki ja vuoncábierggu.",
           "Vuošša hiljit aubergine mielde dassážii go vuoncábiergu lea ollásit vuššon.",
           "Geahččal mágu guollesovssain ja basilikain."
         ]
@@ -219,7 +219,7 @@ export const northernSamiArticleReview6 = {
     "body": {
       "overview": "Udon guossuhuvvo liegga liemis, galbmasin sovssain dahje basson.",
       "history": "Udon lea dološ Japána biebmoárbevierru; sanuki udon lea okta guovllulaš málle.",
-      "flavor": "Geahppes nissumáhcu, dipma ja njuovžilis.",
+      "flavor": "Geahppes nisomáhcu, dipma ja njuovžilis.",
       "technique": "Vuošša nudeliid sierra ja basa dárbbu mielde.",
       "essentials": [
         "400 g udon",
@@ -273,12 +273,12 @@ export const northernSamiArticleReview6 = {
         "ingredients": [
           "24 dumpling-dáiggeláhki",
           "300 g svinabiergodáiggi",
-          "150 g kiinnákála",
+          "150 g kiinnákála (kinakål)",
           "ingefær",
           "sojasovsa"
         ],
         "steps": [
-          "Čuohpa kála smávvát ja deaddil čázi eret.",
+          "Čuohpa kiinnákála smávvát ja deaddil čázi eret.",
           "Seagut biergguin ja máisttaiguin.",
           "Deavdde dáiggeláhkiid ja gidde ravddaid.",
           "Vuošša dassážii go deavdda lea ollásit vuššon."
@@ -296,12 +296,12 @@ export const northernSamiArticleReview6 = {
     }
   },
   "pad-kra-pao": {
-    "summary": "Thailand wokborramuš holy basilikain, chiliin ja vilgeslávkkiin.",
+    "summary": "Thailand wokborramuš tulsi-basilikain (Ocimum tenuiflorum), chiliin ja vilgeslávkkiin.",
     "body": {
       "overview": "Čuhppojuvvon biergu bassojuvvo jođánit máisttaiguin ja sovssain.",
       "history": "Borramuš lea dábálaš Thailand árgabiepmus ja gáhtabiepmus.",
       "flavor": "Garra, sálttis ja urtaid máhcu.",
-      "technique": "Geavat alla liegga ja lasit basilika loahpas.",
+      "technique": "Geavat alla liegga ja lasit tulsi-basilika loahpas.",
       "essentials": [
         "400 g biergodáiggi",
         "4 vilgeslávkbana",
@@ -315,7 +315,7 @@ export const northernSamiArticleReview6 = {
           "400 g biergodáiggi",
           "4 vilgeslávkbana",
           "chili mágu mielde",
-          "holy basilika",
+          "Tulsi-basilika (hellig basilikum, Ocimum tenuiflorum)",
           "1 ss guollesovsa",
           "1 ss østerssovsa",
           "riisa"
@@ -324,7 +324,7 @@ export const northernSamiArticleReview6 = {
           "Báistte smávvát čuhppojuvvon vilgeslávkki ja chili jođánit.",
           "Lasit bierggu ja báistte ollásit gárvásin.",
           "Geahččal mágu sovssaiguin.",
-          "Seagut basilika mielde ovdal guossuheami."
+          "Seagut tulsi-basilika mielde ovdal guossuheami."
         ]
       },
       "variants": [
