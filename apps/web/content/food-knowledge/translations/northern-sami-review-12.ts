@@ -562,20 +562,20 @@ export const northernSamiArticleReview12 = {
           "chili",
           "4 mani",
           "olju",
-          "agurka"
+          "gurká"
         ],
         "steps": [
           "Báistte čuhppojuvvon lávkki, vilgeslávkki ja chili.",
           "Lasit riissa ja báistte dassážii go lea hui lieggas.",
           "Seagut kecap manis mielde ja geahččal mágu.",
-          "Báistte maniid sierra ja guossut riissain ja agurkkain."
+          "Báistte maniid sierra ja guossut riissain ja gurkkáin."
         ]
       },
       "variants": [
         "Mállet vuoncábiergguin, mearriebiepmuin dahje gáiccabiergguin."
       ],
       "serving": [
-        "Guossut basson moniin, agurkkain ja krupukain."
+        "Guossut basson moniin, gurkkáin ja krupukain."
       ],
       "commonMistakes": [
         "Ale geavat riissa mii lea guhkit leamaš lanjat temperatuvrras."
