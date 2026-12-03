@@ -35,7 +35,7 @@ export const northernSamiArticleReview14 = {
           "chili"
         ],
         "steps": [
-          "Marinere biergobihtáid sojasovssain, korianderin, vilgeslávkkiin ja oljjuin galbmaásskis.",
+          "Marinere biergobihtáid sojasovssain, korianderin, vilgeslávkkiin ja oljjuin galmmihanskábes.",
           "Bija bierggu spiddiide ja grille ollásit gárvásin.",
           "Ligge peanøttvuoja, kokosmielkki ja chili sierra ruitos.",
           "Geahččal sovssa mágu limein ja guossut spiddiiguin."
