@@ -267,3 +267,5 @@ export type DishSearchResponse = z.infer<typeof dishSearchResponseSchema>;
 export type ConversionEventType = z.infer<typeof conversionEventTypeSchema>;
 export type ConversionEventInput = z.infer<typeof conversionEventInputSchema>;
 export type ConversionEventReceipt = z.infer<typeof conversionEventReceiptSchema>;
+
+export { tastingMenuOfferSchema, tastingMenuListingState, type TastingMenuOffer } from "./tasting-menu.js";
