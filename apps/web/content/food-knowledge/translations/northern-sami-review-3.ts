@@ -27,7 +27,7 @@ export const northernSamiArticleReview3 = {
         "yield": "4 pizza",
         "time": "Sullii 45 min + 8–24 diimmu buvttáheapmi",
         "ingredients": [
-          "600 g pizzajáffut dahje nissujáffut",
+          "600 g pizzajáffut dahje nisojáffut",
           "390 g čáhci",
           "15 g sálti",
           "2 g goikejeara",
