@@ -1,0 +1,41 @@
+# Northern Sami encyclopedia review — phase 1
+
+Date: 2026-12-03. PR #1475. Language: Davvisámegiella (se).
+
+## Inventory and mechanical comparisons
+
+- 19 review-only TypeScript files; 200 distinct dish IDs.
+- All 167 entries from `articles/additional-dishes.ts` represented.
+- All 33 individually imported articles represented.
+- Checked array lengths (essentials, ingredients, steps, variants, serving, common mistakes), numeric tokens in ingredients and steps, and numeric tokens in yields and times. The comparison reported no differences except the explicit additional 74 °C poultry check in biryani's last step.
+- Numeric token comparison is not a unit conversion, a semantic or linguistic check, or a check of numbers written as words. Matching array lengths do not prove completeness.
+- Ramen and sushi required handling quoted property names in the comparison.
+- Biryani safety clarification is a proposed source change, not an approved translation of the original. Review and align the Norwegian source before activation. Review added refrigeration/food-safety wording elsewhere as well.
+
+## Confirmed correction
+
+- Sisig: the overview used `vuoiŋŋama` for liver. Replaced with `vuoivasa` in review file 14 (commit 3526ccdbf6e56093a0682e1e0eb34b0bec7f8c0f). This is a targeted lexical correction, not a complete sentence approval.
+
+## Terminology references (not full translation validation)
+
+| Norwegian | Northern Sami headword | Source |
+| --- | --- | --- |
+| kjøttdeig | biergodáigi | [MatPrat meat-cut glossary](https://www.matprat.no/oppdelingsguiden/norsk---samisk-ordliste-med-stykningsdeler-for-reinsdyr/) |
+| gulrot | rušpi | [Skolehager / Artsdatabanken](https://skolehager.no/plante/gulrot/) |
+| lever | vuoivvas | [Máret Rávdná Buljo bilingual recipe](https://www.tine.no/presserom/nyhetsarkiv/de-er-samisk-sprakuke--test-en-tradisjonsrik-samisk-rett) |
+| fløte | lákca | same bilingual recipe |
+| hvitløk | vilgeslávki | [Efferus plant entry](https://gammel.efferus.no/Allium%20sativum.html) |
+
+Use [UiT Giellatekno / Northern Sami dictionaries](https://giellatekno.uit.no/dicts/smedicts.nob.html) for lexical and inflection checks. Do not blindly replace declined forms with headwords.
+
+## Priority review queue
+
+1. Ingredient identity and allergens: distinguish organ meat, animal species/cuts, dairy products, fish/shellfish, nuts/legumes, and specialized ingredients; resolve retained Norwegian words.
+2. Food safety: check every time, temperature, storage, fermentation, reheating and raw-meat instruction against the source. Prioritize poultry, ground meat, organ meat, shellfish and beans. Compare quantities together with units and number words.
+3. Semantic fidelity: compare every field and list entry against the complete Norwegian source; restore omitted nuance and instructions. Do not treat numeric or array-length checks as sufficient.
+4. Language: native Northern Sami review of spelling, morphology, case, idiom, culinary register, and readability. Do not label machine-assisted texts as approved.
+5. Runtime: only approved articles may enter the public translation resolver. Until approval, retain the existing Norwegian source/fallback. Do not infer approval from presence of a review file.
+
+## Approval status
+
+200 draft articles; 0 articles approved through this review. No merge, runtime activation, or public deployment. No build or browser tests were run in phase 1. Review status must be recorded per article and per revision before activation.
