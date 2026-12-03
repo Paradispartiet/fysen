@@ -472,7 +472,7 @@ export const northernSamiArticleReview11 = {
         ],
         "steps": [
           "Čuohpa vuoncábierggu seakka guhkes bihtáide.",
-          "Marinere jogurttain, oljjuin ja máisttaiguin galbmaásskis.",
+          "Marinere jogurttain, oljjuin ja máisttaiguin galmmihanskábes.",
           "Báistte smávva vuoruin alla lieggas dassážii go biergu lea ollásit basson.",
           "Guossut láibbis dahje láhtis saláhtain."
         ]
