@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "status": "research_only",
+  "observedDate": "2026-12-01",
+  "restaurant": {
+    "slug": "basso-social-oslo",
+    "name": "Basso Social Oslo",
+    "address": "Storgata 10, 0155 Oslo",
+    "organisationNumber": "925120863",
+    "websiteUrl": "https://bassosocial.no/basso-social-oslo/"
+  },
+  "offers": [
+    {
+      "id": "experience",
+      "name": "Basso Experience",
+      "kind": "tasting_menu",
+      "courseCount": 13,
+      "priceMinor": 80000,
+      "currency": "NOK",
+      "priceUnit": "per_person",
+      "sourceUrl": "https://bassosocial.no/meny/",
+      "scope": "ordinary",
+      "conditions": {
+        "wholeTable": true
+      }
+    },
+    {
+      "id": "explore",
+      "name": "Explore",
+      "kind": "tasting_menu",
+      "courseCount": 10,
+      "priceMinor": 70000,
+      "currency": "NOK",
+      "priceUnit": "per_person",
+      "sourceUrl": "https://bassosocial.no/meny/",
+      "scope": "ordinary",
+      "conditions": {
+        "wholeTable": true
+      }
+    },
+    {
+      "id": "sunday",
+      "name": "Sunday Tasting",
+      "kind": "tasting_menu",
+      "courseCount": 13,
+      "priceMinor": 59500,
+      "currency": "NOK",
+      "priceUnit": "per_person",
+      "sourceUrl": "https://bassosocial.no/sunday-tasting/",
+      "scope": "weekday",
+      "conditions": {
+        "weekdays": [
+          7
+        ]
+      }
+    },
+    {
+      "id": "theatre",
+      "name": "Teatermeny",
+      "kind": "tasting_menu",
+      "courseCount": 10,
+      "priceMinor": 59500,
+      "currency": "NOK",
+      "priceUnit": "unverified",
+      "sourceUrl": "https://bassosocial.no/teatermeny/",
+      "scope": "timed",
+      "conditions": {
+        "localStartTimes": [
+          {
+            "weekdays": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "time": "16:00"
+          },
+          {
+            "weekdays": [
+              6
+            ],
+            "time": "15:00"
+          }
+        ],
+        "durationMinutes": 120
+      },
+      "availabilityNote": "Early seating only; source does not explicitly state price unit, per-person interpretation requires confirmation before publication."
+    },
+    {
+      "id": "christmas-all-in",
+      "name": "Christmas All-in",
+      "kind": "tasting_menu",
+      "courseCount": 13,
+      "priceMinor": 100000,
+      "currency": "NOK",
+      "priceUnit": "per_person",
+      "sourceUrl": "https://bassosocial.no/julemeny/",
+      "scope": "seasonal_group",
+      "conditions": {
+        "validFrom": "2026-11-02",
+        "validThrough": "2027-01-10",
+        "minimumGuests": 9,
+        "wholeTable": true,
+        "advanceBooking": true
+      },
+      "additionalInclusions": "Welcome cocktail and coffee/tea",
+      "courseCountLabel": "13+"
+    },
+    {
+      "id": "christmas-experience",
+      "name": "Christmas Experience",
+      "kind": "tasting_menu",
+      "courseCount": 13,
+      "priceMinor": 90000,
+      "currency": "NOK",
+      "priceUnit": "per_person",
+      "sourceUrl": "https://bassosocial.no/julemeny/",
+      "scope": "seasonal_group",
+      "conditions": {
+        "validFrom": "2026-11-02",
+        "validThrough": "2027-01-10",
+        "minimumGuests": 9,
+        "wholeTable": true,
+        "advanceBooking": true
+      },
+      "additionalInclusions": "Welcome bubbles",
+      "courseCountLabel": "13"
+    },
+    {
+      "id": "christmas-explore",
+      "name": "Christmas Explore",
+      "kind": "tasting_menu",
+      "courseCount": 10,
+      "priceMinor": 80000,
+      "currency": "NOK",
+      "priceUnit": "per_person",
+      "sourceUrl": "https://bassosocial.no/julemeny/",
+      "scope": "seasonal_group",
+      "conditions": {
+        "validFrom": "2026-11-02",
+        "validThrough": "2027-01-10",
+        "minimumGuests": 9,
+        "wholeTable": true,
+        "advanceBooking": true
+      },
+      "additionalInclusions": "Welcome bubbles",
+      "courseCountLabel": "10"
+    }
+  ],
+  "componentPricePolicy": "No individually priced component dishes verified. Never allocate package prices to courses. Keep beverage pairings separate.",
+  "promotionBlockers": [
+    "Existing batch intake minimum three eligible independently priced food items is not met by two ordinary packages; do not manufacture a third ordinary dish from conditional offers.",
+    "Existing MenuObservedItem has exact/from/multiple price semantics but no dedicated package scope, price unit or structured applicability.",
+    "Theatre price unit requires explicit confirmation; all offers need live validation and location scope.",
+    "Restaurant identity and coordinates must pass normal onboarding; public profile/search support must preserve restrictions."
+  ]
+}
