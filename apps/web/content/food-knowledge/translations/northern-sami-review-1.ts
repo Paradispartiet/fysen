@@ -135,7 +135,7 @@ export const northernSamiArticleReview1 = {
     }
   },
   "lohikeitto": {
-    "summary": "Suoma luossamális mas leat buđehat, dilla ja dávjá lákcá.",
+    "summary": "Suoma luossamális mas leat buđehat, dilla ja dávjá lákca.",
     "body": {
       "overview": "Buđehat ja ruotnasat vuššojuvvojit liemis ovdal go luossa lasihuvvo loahpas.",
       "history": "Lohikeitto lea suopmelaš guollemális, mas leat sihke lákcain ráhkaduvvon ja čielga báikkálaš molssaeavttut.",
@@ -156,7 +156,7 @@ export const northernSamiArticleReview1 = {
           "1 purrelávki",
           "2 rušppi",
           "800 ml guolleliema",
-          "200 ml lákcá",
+          "200 ml lákca",
           "dilla",
           "vuodja"
         ],
@@ -168,7 +168,7 @@ export const northernSamiArticleReview1 = {
         ]
       },
       "variants": [
-        "Kainuus lea molssaeaktu mas ii leat lákcá."
+        "Kainuus lea molssaeaktu mas ii leat lákca."
       ],
       "serving": [
         "Guossut roggaláibbiin."
