@@ -219,7 +219,7 @@ export const northernSamiArticleReview4 = {
     }
   },
   "koshari": {
-    "summary": "Egypta árgabiebmu riissain, linseiguin, pastain, kikerttain, tomáhtasovssain ja basson lávkkiin.",
+    "summary": "Egypta árgabiebmu riissain, linseiguin, pastain, kikearttaiguin, tomáhtasovssain ja basson lávkkiin.",
     "body": {
       "overview": "Riisa, linssat ja pasta leat vuođđun. Tomáhtasovsa, vilgeslávkeeddik ja garas lávki addet mágu.",
       "history": "Koshari lea Egypta dovddus našunálabiebmu ja dábálaš gáhtabiebmu.",
@@ -239,7 +239,7 @@ export const northernSamiArticleReview4 = {
           "250 g riisa",
           "200 g ruškes linssat",
           "200 g smávva pasta dahje makaroni",
-          "1 boaksa kikertat",
+          "1 boaksa kikearttat",
           "4 stuorra lávkki seakka láhkiin",
           "1 boaksa čuhppojuvvon tomáhtat",
           "4 vilgeslávkbana",
@@ -249,10 +249,10 @@ export const northernSamiArticleReview4 = {
         ],
         "steps": [
           "Vuošša linssaid measta dipmán ja vuošša riissa sierra dahje oktan.",
-          "Vuošša pasta al dente ja ligge kikerttaid.",
+          "Vuošša pasta al dente ja ligge kikearttaid.",
           "Báistte lávkki moatti vuorus dassážii go lea ruškes ja garas ja divtte oljju golgat eret.",
           "Vuošša tomáhtaid vilgeslávkkiin, spisskummeniin ja chiliin suohkat sovssan; seagut veahá vilgeslávkki eddihiin.",
-          "Juoge riissa, linssaid, pasta ja kikerttaid lihtiide, lasit tomáhtasovssa, eddihka ja olu garas lávkki ala."
+          "Juoge riissa, linssaid, pasta ja kikearttaid lihtiide, lasit tomáhtasovssa, eddihka ja olu garas lávkki ala."
         ]
       },
       "variants": [
