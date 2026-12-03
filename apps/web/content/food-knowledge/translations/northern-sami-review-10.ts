@@ -16,7 +16,7 @@ export const northernSamiArticleReview10 = {
       "technique": "Vuošša ragù hiljit ja juoge sovssaid dássedit.",
       "essentials": [
         "250 g lasagneláhkit",
-        "400 g biergodeahki",
+        "400 g biergodáiggi",
         "1 lávki"
       ],
       "recipe": {
@@ -25,7 +25,7 @@ export const northernSamiArticleReview10 = {
         "time": "Sullii 2 diimmu",
         "ingredients": [
           "250 g lasagneláhkit",
-          "400 g biergodeahki",
+          "400 g biergodáiggi",
           "1 lávki",
           "1 rušpi",
           "1 selleristávra",
@@ -198,7 +198,7 @@ export const northernSamiArticleReview10 = {
       "essentials": [
         "250 g savoiardi",
         "500 g mascarpone",
-        "250 ml lákcá"
+        "250 ml lákca"
       ],
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
@@ -207,7 +207,7 @@ export const northernSamiArticleReview10 = {
         "ingredients": [
           "250 g savoiardi",
           "500 g mascarpone",
-          "250 ml lákcá",
+          "250 ml lákca",
           "70 g sohkar",
           "250 ml nana gáffe",
           "kakáo"
@@ -551,7 +551,7 @@ export const northernSamiArticleReview10 = {
       "essentials": [
         "300 g nissujáffut",
         "150 ml čáhci, sullii",
-        "300 g svinabiergodeahki"
+        "300 g svinabiergodáiggi"
       ],
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
@@ -560,7 +560,7 @@ export const northernSamiArticleReview10 = {
         "ingredients": [
           "300 g nissujáffut",
           "150 ml čáhci, sullii",
-          "300 g svinabiergodeahki",
+          "300 g svinabiergodáiggi",
           "200 g nana liemigelé",
           "ingefær",
           "sojasovsa",
