@@ -57,7 +57,7 @@ export const northernSamiArticleReview8 = {
       "flavor": "Garra, sálttis, sesamamáhcu ja sichuanbihppor.",
       "technique": "Seagut sovssa lihtis ovdal liegga nudeliid lasiheami.",
       "essentials": [
-        "300 g nissujáffonudelat",
+        "300 g nisojáffonudelat",
         "200 g svinabiergodáiggi",
         "2 ss chiliolju"
       ],
@@ -66,7 +66,7 @@ export const northernSamiArticleReview8 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 30–45 min",
         "ingredients": [
-          "300 g nissujáffonudelat",
+          "300 g nisojáffonudelat",
           "200 g svinabiergodáiggi",
           "2 ss chiliolju",
           "2 ss sesamapasta",
