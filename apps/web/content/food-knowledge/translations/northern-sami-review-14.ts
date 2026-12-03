@@ -580,9 +580,9 @@ export const northernSamiArticleReview14 = {
       "overview": "Árbevirolaš kitfo sáhttá guossuhuvvot vuššakeahttá dahje veahá basson; dát ruovttumálle geavaha ollásit basson bierggu.",
       "history": "Kitfo čatnasa erenoamážit Gurage álbmoga biebmokultuvrii Etiopias.",
       "flavor": "Nana, vuodjamáhcu ja garra.",
-      "technique": "Geavat varas biergodeahki ja báistte unnimusat 71 °C temperatuvrii olles seaguhusas.",
+      "technique": "Geavat varas biergodáiggi ja báistte unnimusat 71 °C temperatuvrii olles seaguhusas.",
       "essentials": [
-        "500 g gusabiergodeahki",
+        "500 g gusabiergodáiggi",
         "3 ss niter kibbeh dahje vuodja",
         "mitmita mágu mielde"
       ],
@@ -591,26 +591,26 @@ export const northernSamiArticleReview14 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 20 min",
         "ingredients": [
-          "500 g gusabiergodeahki",
+          "500 g gusabiergodáiggi",
           "3 ss niter kibbeh dahje vuodja",
           "mitmita mágu mielde",
           "sálti"
         ],
         "steps": [
           "Suddada vuoja várrogasat.",
-          "Lasit mitmita ja biergodeahki.",
+          "Lasit mitmita ja biergodáiggi.",
           "Báistte seaguhettiin dassážii go biergu lea ollásit basson.",
           "Geahččal mágu ja guossut lieggasin."
         ]
       },
       "variants": [
-        "Leb leb lea veahá lieggain ráhkaduvvon málle. Vuoššakeahtes dahje unnán basson biergodeahki sáhttá dagahit buozalmasvuođa."
+        "Leb leb lea veahá lieggain ráhkaduvvon málle. Vuoššakeahtes dahje unnán basson biergodáigi sáhttá dagahit buozalmasvuođa."
       ],
       "serving": [
         "Guossut injerain, ayibain ja ruoná lasteruotnasiiguin."
       ],
       "commonMistakes": [
-        "Ale vuordde ahte máisttat dahje liegga vuodja dahket vuššakeahtes biergodeahki dorvvolažžan."
+        "Ale vuordde ahte máisttat dahje liegga vuodja dahket vuššakeahtes biergodáiggi dorvvolažžan."
       ]
     }
   },
