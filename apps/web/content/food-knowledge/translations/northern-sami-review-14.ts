@@ -489,14 +489,14 @@ export const northernSamiArticleReview14 = {
     }
   },
   "shiro": {
-    "summary": "Dipma ruitoborramuš kikertjáfuin dahje eará bønnejáfuin.",
+    "summary": "Dipma ruitoborramuš kikeartajáfuin dahje eará bønnejáfuin.",
     "body": {
       "overview": "Jáffut vuššojuvvojit lávkkiin, vilgeslávkkiin ja máisttaiguin njuovžilis sovssan.",
       "history": "Shiro lea dábálaš Etiopia árgabiebmu ja sáhttá ráhkaduvvot šaddoávdnasiin fastebeaivviide.",
       "flavor": "Geahppes nuohtamáhcu, dipma ja máisttalaš.",
       "technique": "Seagut jáfuid dađistaga čázii vai eai šatta klumpat.",
       "essentials": [
-        "100 g shirojáffut dahje kikertjáffut",
+        "100 g shirojáffut dahje kikeartajáffut",
         "1 lávki",
         "2 vilgeslávkbana"
       ],
@@ -505,7 +505,7 @@ export const northernSamiArticleReview14 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 35 min",
         "ingredients": [
-          "100 g shirojáffut dahje kikertjáffut",
+          "100 g shirojáffut dahje kikeartajáffut",
           "1 lávki",
           "2 vilgeslávkbana",
           "1 tomáhta",
