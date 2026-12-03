@@ -8,14 +8,14 @@ type ArticleBody = Omit<FoodKnowledgeArticle, "dishId" | "summary" | "relatedDis
 // Do not import into public locale resolver before review.
 export const northernSamiArticleReview8 = {
   "peking-duck": {
-    "summary": "Kiinna basson vuonjalas, mas lea garas náhkki, dávjá seakka bánnogáhkuiguin.",
+    "summary": "Kiinna basson suorsa, mas lea garas náhkki, dávjá seakka bánnogáhkuiguin.",
     "body": {
       "overview": "Náhkki goikaduvvo ovdal bassima vai šaddá garasin.",
       "history": "Pekingand čatnasa erenoamážit Beijing restoráŋŋaárbevieruide.",
-      "flavor": "Vuonjalasbierggu nana máhcu, garas náhkki ja njálggis sovsa.",
-      "technique": "Goikat vuonjalasa galbmaásskis almmá gokčasa haga ja báistte ruvttis.",
+      "flavor": "Suorsábierggu nana máhcu, garas náhkki ja njálggis sovsa.",
+      "technique": "Goikat suorsá galbmaásskis almmá gokčasa haga ja báistte ruvttis.",
       "essentials": [
-        "1 olles vuonjalas",
+        "1 olles suorsa (and)",
         "sálti",
         "seakka kiinnálaš bánnogáhkut"
       ],
@@ -24,7 +24,7 @@ export const northernSamiArticleReview8 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 2–3 diimmu + goikadeapmi ija badjel",
         "ingredients": [
-          "1 olles vuonjalas",
+          "1 olles suorsa (and)",
           "sálti",
           "seakka kiinnálaš bánnogáhkut",
           "gurká",
@@ -32,7 +32,7 @@ export const northernSamiArticleReview8 = {
           "njálggis bønnesovsa"
         ],
         "steps": [
-          "Goikat vuonjalasa bures ja sálte dan.",
+          "Goikat suorsá bures ja sálte dan.",
           "Divtte leat galbmaásskis gokčakeahttá ija badjel.",
           "Báistte ruvttis 180 °C temperatuvrras dassážii go lea ollásit basson, unnimusat 74 °C assámus oasis.",
           "Čuohpa bierggu ja guossut bánnogáhkuiguin ja lasáhusaiguin."
