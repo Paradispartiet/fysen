@@ -7,3 +7,6 @@ The listing-state helper checks source freshness and inclusive local calendar da
 Next stages: source-backed package validation (exact count/price/unit/conditions), persistence and a separate public restaurant profile section; then explicit source-verified promotion of Basso and other restaurants. No new source fetcher, DB table, index, search behavior or production restaurant is activated by this PR.
 
 Related source research #1485. Research JSON is intentionally not consumed by runtime.
+
+## Stage 2: separate profile presentation
+The map restaurant menu accepts an optional verified `tastingMenus` response array. It validates the strict contract, restaurant identity and unique ids; hides stale, future or expired offers; shows package price/unit, count and every structured restriction beside the source. A missing or invalid array displays no packages, without affecting ordinary dishes. No research JSON is read. The public archive producer, API field production, static preview transport and package-only restaurant admission are still future work; no Basso package is activated by this change. Existing map and list dish search semantics remain unchanged.
