@@ -173,7 +173,7 @@ export const northernSamiArticleReview2 = {
         "Dábálaš lea seaguhit gusabierggu ja svinabierggu."
       ],
       "serving": [
-        "Guossut buđetnjuvvosiin, joŋaiguin ja háliidettiin agurkkain."
+        "Guossut buđetnjuvvosiin, joŋaiguin ja háliidettiin gurkkáin."
       ],
       "commonMistakes": [
         "Ale deavdde báistinbánnu menddo ollu."
@@ -267,7 +267,7 @@ export const northernSamiArticleReview2 = {
     }
   },
   "gazpacho": {
-    "summary": "Galbma spánskalaš ruotnasmális tomáhtain, agurkkain ja paprikain.",
+    "summary": "Galbma spánskalaš ruotnasmális tomáhtain, gurkkáin ja paprikain.",
     "body": {
       "overview": "Vuššakeahtes ruotnasat seaguhuvvojit oljjuin, eddihiin ja vejolaččat láibbiin.",
       "history": "Gazpacho gullá erenoamážit Andalusia biebmoárbevieruide ja guossuhuvvo dávjá liegga dálkkin.",
@@ -275,7 +275,7 @@ export const northernSamiArticleReview2 = {
       "technique": "Geavat láddan tomáhtaid ja galmmet máli ovdal guossuheami.",
       "essentials": [
         "800 g láddan tomáhtat",
-        "1 agurka",
+        "1 gurká",
         "1 ruoná paprika"
       ],
       "recipe": {
@@ -284,7 +284,7 @@ export const northernSamiArticleReview2 = {
         "time": "Sullii 20 minuhta + galmmen",
         "ingredients": [
           "800 g láddan tomáhtat",
-          "1 agurka",
+          "1 gurká",
           "1 ruoná paprika",
           "1 vilgeslávkeban",
           "40 g láibi, háliidettiin",
@@ -354,15 +354,15 @@ export const northernSamiArticleReview2 = {
     }
   },
   "tzatziki": {
-    "summary": "Galbma greikkalaš jogurtasovsa agurkkain ja vilgeslávkkiin.",
+    "summary": "Galbma greikkalaš jogurtasovsa gurkkáin ja vilgeslávkkiin.",
     "body": {
-      "overview": "Suohkat jogurta seaguhuvvo riibbojuvvon agurkkain mas čáhci lea eret deaddilon, ja máisttaiguin.",
+      "overview": "Suohkat jogurta seaguhuvvo riibbojuvvon gurkkáin mas čáhci lea eret deaddilon, ja máisttaiguin.",
       "history": "Tzatziki guossuhuvvo meze-borramuššan ja grillabiepmu lusa Greikkas; sullasaš jogurtasovssat gávdnojit guovllus.",
       "flavor": "Varas, dipma, suvrra ja vilgeslávkki máguiguin.",
-      "technique": "Deaddil čázi eret agurkkas ovdal seaguheami.",
+      "technique": "Deaddil čázi eret gurkkás ovdal seaguheami.",
       "essentials": [
         "400 g greikkalaš jogurta",
-        "1 agurka",
+        "1 gurká",
         "1–2 vilgeslávkbana"
       ],
       "recipe": {
@@ -371,7 +371,7 @@ export const northernSamiArticleReview2 = {
         "time": "Sullii 15 minuhta",
         "ingredients": [
           "400 g greikkalaš jogurta",
-          "1 agurka",
+          "1 gurká",
           "1–2 vilgeslávkbana",
           "1 borranbaste oliivaolju",
           "1 borranbaste sitrovnnalihtti",
@@ -379,8 +379,8 @@ export const northernSamiArticleReview2 = {
           "sálti"
         ],
         "steps": [
-          "Riibbo agurkka ja deaddil čázi eret.",
-          "Seagut jogurtta, agurkka ja smávvát riibbojuvvon vilgeslávkki.",
+          "Riibbo gurkká ja deaddil čázi eret.",
+          "Seagut jogurtta, gurkká ja smávvát riibbojuvvon vilgeslávkki.",
           "Lasit oljju, sitrovnnalihti ja sáltti mágu mielde.",
           "Galmmet dassážii go guossuhat."
         ]
@@ -392,7 +392,7 @@ export const northernSamiArticleReview2 = {
         "Guossut láibbiin, ruotnasiiguin, souvlakiin dahje gyrosiin."
       ],
       "commonMistakes": [
-        "Ale geavat agurkka mas lea ain menddo olu čáhci."
+        "Ale geavat gurkká mas lea ain menddo olu čáhci."
       ]
     }
   },
