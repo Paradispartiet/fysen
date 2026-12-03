@@ -597,7 +597,7 @@ export const northernSamiArticleReview14 = {
           "sálti"
         ],
         "steps": [
-          "Suddada vuoja várrogasat.",
+          "Šolgat vuoja várrogasat.",
           "Lasit mitmita ja biergodáiggi.",
           "Báistte seaguhettiin dassážii go biergu lea ollásit basson.",
           "Geahččal mágu ja guossut lieggasin."
