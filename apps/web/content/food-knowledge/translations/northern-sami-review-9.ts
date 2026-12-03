@@ -113,7 +113,7 @@ export const northernSamiArticleReview9 = {
           "50 g tapiokastárkka",
           "450 ml čáhci",
           "250 g svinabiergodáiggi",
-          "30 g goikaduvvon muorraguopparat",
+          "30 g goikaduvvon muorraguopparat (tørket tresopp)",
           "lávki",
           "olju"
         ],
@@ -157,7 +157,7 @@ export const northernSamiArticleReview9 = {
           "3 ss massamanpasta",
           "300 g buđehat",
           "1 lávki",
-          "50 g peanøtterat",
+          "50 g peaniehtit (peanøtter)",
           "tamarind ja guollesovsa"
         ],
         "steps": [
@@ -204,9 +204,9 @@ export const northernSamiArticleReview9 = {
         ],
         "steps": [
           "Báistte pasta kokosmielkki suohkat oasis.",
-          "Lasit báhcán mielkki ja vuošša sovssa veahá suohkadin.",
+          "Lasit báhcán kokosmielkki ja vuošša sovssa veahá suohkadin.",
           "Lasit bierggu ja vuošša dassážii go lea gárvvis.",
-          "Geahččal mágu guollesovssain ja sohkáriin; lasit seakkát čuhppojuvvon limelasttaid ala."
+          "Geahččal mágu guollesovssain ja palmasohkáriin; lasit seakkát čuhppojuvvon makrutlimelasttaid ala."
         ]
       },
       "variants": [
@@ -244,12 +244,12 @@ export const northernSamiArticleReview9 = {
           "2 ss guollesovsa",
           "1 ss palmasohkar",
           "smávva tomáhtat",
-          "peanøtterat"
+          "Peaniehtit (peanøtter)"
         ],
         "steps": [
           "Váldde papaya náhki eret ja čuohpa seakka guhkes bihtáide.",
           "Molle vilgeslávkki ja chili morttaris.",
-          "Seagut lime, guollesovssa ja sohkára mielde.",
+          "Seagut limesáhppi, guollesovssa ja sohkára mielde.",
           "Seagut tomáhtaid, papaya ja peanøtteriid mielde."
         ]
       },
@@ -270,7 +270,7 @@ export const northernSamiArticleReview9 = {
       "overview": "Kokosmielki addá suohkadaga ja galangal ja lime hája.",
       "history": "Tom kha lea dovddus Thailand málišládja; gai mearkkaša vuoncábierggu.",
       "flavor": "Dipma, suvrra ja hádját, veahá chiliin.",
-      "technique": "Vuošša urtaid hiljit liemis ja lasit limejuice loahpas.",
+      "technique": "Vuošša urtaid hiljit liemis ja lasit lime sáhppi loahpas.",
       "essentials": [
         "400 g vuoncábiergu",
         "400 ml kokosmielki",
@@ -295,7 +295,7 @@ export const northernSamiArticleReview9 = {
           "Ligge liema galangalin, sitrovnnarássiin ja limelasttaiguin.",
           "Lasit kokosmielkki, vuoncábierggu ja guoppariid.",
           "Vuošša hiljit dassážii go vuoncábiergu lea ollásit vuššon.",
-          "Geahččal mágu limein ja guollesovssain."
+          "Geahččal mágu lime sáhpáin ja guollesovssain."
         ]
       },
       "variants": [
@@ -329,7 +329,7 @@ export const northernSamiArticleReview9 = {
           "400 g govda riisanudelat",
           "250 g vuoncábiergu",
           "2 mani",
-          "200 g gai lan",
+          "200 g gai lan (kinesisk brokkoli)",
           "2 ss sojasovsa",
           "1 ss sevdnjes sojasovsa",
           "vilgeslávki",
@@ -338,7 +338,7 @@ export const northernSamiArticleReview9 = {
         "steps": [
           "Ráhkat nudeliid páhka bagadusa mielde.",
           "Báistte vilgeslávkki ja vuoncábierggu dassážii go biergu lea ollásit basson.",
-          "Lasit maniid ja ruotnasiid.",
+          "Lasit maniid ja gai lan.",
           "Seagut nudeliid ja sojasovssa mielde ja báistte jođánit alla lieggas."
         ]
       },
@@ -359,7 +359,7 @@ export const northernSamiArticleReview9 = {
       "overview": "Vuoššon riisa bassojuvvo máisttaiguin liegga bánnus.",
       "history": "Khao pad lea dábálaš Thailand árga- ja restoráŋŋabiebmu.",
       "flavor": "Veahá sálttis, hádját ja basson máhcu.",
-      "technique": "Geavat galbmon riissa mii lea dorvvolaččat vurkejuvvon, ja báistte jođánit alla lieggas.",
+      "technique": "Geavat galbmon riissa mii lea jođánit galmmejuvvon ja vurkejuvvon galmmihanskábes, ja báistte jođánit alla lieggas.",
       "essentials": [
         "600 g vuššon riisa",
         "2 mani",
@@ -393,7 +393,7 @@ export const northernSamiArticleReview9 = {
         "Guossut limein, gurkkáin ja vejolaččat chiliin guollesovssas."
       ],
       "commonMistakes": [
-        "Ale geavat riissa mii lea guhkit leamaš lanjat temperatuvrras."
+        "Ale geavat riissa mii lea guhkit leamaš lanja temperatuvrras."
       ]
     }
   },
@@ -405,7 +405,7 @@ export const northernSamiArticleReview9 = {
       "flavor": "Suohkat, veahá suvrra ja hádját.",
       "technique": "Marinere vuoncábierggu, grille sierra ja vuošša ollásit gárvásin sovssas.",
       "essentials": [
-        "600 g vuoncáčibbi filehta",
+        "600 g vuoncáčibbi filehta (kyllinglårfilet)",
         "150 g jogurta",
         "garam masala"
       ],
@@ -414,7 +414,7 @@ export const northernSamiArticleReview9 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 45 min + marineren",
         "ingredients": [
-          "600 g vuoncáčibbi filehta",
+          "600 g vuoncáčibbi filehta (kyllinglårfilet)",
           "150 g jogurta",
           "garam masala",
           "ingefær ja vilgeslávki",
