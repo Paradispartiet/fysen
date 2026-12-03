@@ -74,7 +74,7 @@ export const northernSamiArticleReview15 = {
           "2 rušppi",
           "1 squash",
           "1 lávki",
-          "400 g vuššon kikerterat",
+          "400 g vuššon kikearttat",
           "400 g tomáhtat",
           "500 ml ruotnasaliemi",
           "spisskummen",
@@ -83,7 +83,7 @@ export const northernSamiArticleReview15 = {
         "steps": [
           "Báistte lávkki ja máisttaid oljjus.",
           "Lasit tomáhtaid, liema ja rušppi ja vuošša hiljit.",
-          "Lasit squash ja kikerteriid ja vuošša dipmán.",
+          "Lasit squash ja kikearttaid ja vuošša dipmán.",
           "Ráhkat couscousa sierra páhka bagadusa mielde ja guossut ruotnasiiguin ja liemiin."
         ]
       },
@@ -99,7 +99,7 @@ export const northernSamiArticleReview15 = {
     }
   },
   "harira": {
-    "summary": "Marokko mális tomáhtaiguin, linssaiguin, kikerteriiguin ja urtaiguin.",
+    "summary": "Marokko mális tomáhtaiguin, linssaiguin, kikearttaiguin ja urtaiguin.",
     "body": {
       "overview": "Bønnerat ja linssat vuššojuvvojit hádját tomáhtaliemis, dávjá jáfuiguin suohkaduvvon.",
       "history": "Harira lea dovddus mállis ramadána fastema loahpaheamis, muhto borrojuvvo maiddái eará áiggiid.",
@@ -108,7 +108,7 @@ export const northernSamiArticleReview15 = {
       "essentials": [
         "400 g tomáhtat",
         "150 g goike linssat",
-        "400 g vuššon kikerterat"
+        "400 g vuššon kikearttat"
       ],
       "recipe": {
         "label": "Ruovttus ráhkaduvvon molssaeaktu",
@@ -117,7 +117,7 @@ export const northernSamiArticleReview15 = {
         "ingredients": [
           "400 g tomáhtat",
           "150 g goike linssat",
-          "400 g vuššon kikerterat",
+          "400 g vuššon kikearttat",
           "1 lávki",
           "2 selleristávra",
           "1,2 l liemi",
@@ -129,7 +129,7 @@ export const northernSamiArticleReview15 = {
         "steps": [
           "Báistte čuhppojuvvon lávkki, selleri ja ingefær.",
           "Lasit tomáhtaid, liema ja linssaid ja vuošša dassážii go linssat leat dipmat.",
-          "Lasit kikerteriid ja čuhppojuvvon urtaid.",
+          "Lasit kikearttaid ja čuhppojuvvon urtaid.",
           "Seagut jáfuid galbma čáziin, lasit dađistaga ja vuošša málli hiljit."
         ]
       },
@@ -145,7 +145,7 @@ export const northernSamiArticleReview15 = {
     }
   },
   "pastilla": {
-    "summary": "Marokko garas gearddalaš pai máisttalaš deavddain, dávjá vuoncábiergguin ja mándaliiguin.",
+    "summary": "Marokko garas gearddalaš pai máisttalaš deavddain, dávjá vuoncábiergguin ja mándeliiguin.",
     "body": {
       "overview": "Seakka dáiggeláhkit gokčet njálggis deavdda; biergomállet dávjá seaguhit sáltti ja njálggis mágu.",
       "history": "Pastilla lea dovddus Marokko feasttabiebmu mas sáhttet leat duvvá, vuoncábiergu dahje mearrabiebmu.",
@@ -165,7 +165,7 @@ export const northernSamiArticleReview15 = {
           "500 g vuoncáčibbi filehta (kyllinglårfilet)",
           "2 lávkki",
           "3 mani",
-          "100 g mándalat",
+          "100 g mándelat",
           "kanel",
           "ingefær",
           "persilla",
@@ -175,8 +175,8 @@ export const northernSamiArticleReview15 = {
         "steps": [
           "Báistte lávkkiid ja máisttaid, lasit vuoncábierggu ja veahá čázi ja vuošša ollásit gárvásin.",
           "Juoge bierggu bihtáide, vuošša sovssa suohkadin ja seagut maniid mielde dassážii go leat nanasat.",
-          "Galmmet deavdda, báistte mándaliid ja čuohpa smávvát.",
-          "Bija vuodjain voiddasuvvon filoláhkiid hápmái, deavdde biergguin, monneseaguhusain ja mándaliiguin ja máhccut gitta.",
+          "Galmmet deavdda, báistte mándeliid ja čuohpa smávvát.",
+          "Bija vuodjain voiddasuvvon filoláhkiid hápmái, deavdde biergguin, monneseaguhusain ja mándeliiguin ja máhccut gitta.",
           "Báistte 190 °C temperatuvrras dassážii go lea fiskesruškes ja ollásit lieggas."
         ]
       },
