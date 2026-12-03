@@ -194,7 +194,7 @@ export const northernSamiArticleReview10 = {
       "overview": "Biscuitat dipmejuvvojit oanehaččat gáffái ja biddjojuvvojit geardálagaid mascarponeseaguhusain.",
       "history": "Tiramisu čatnasa erenoamážit Itália nuortadavviguovlluide; álgobáiki lea digaštallojuvvon.",
       "flavor": "Dipma, njálggis ja gáfe ja kakáo seahkánan máhcu.",
-      "technique": "Geavat galbmon gáfe ja divtte maŋŋebiepmu šaddat nanasin galbmaásskis.",
+      "technique": "Geavat galbmon gáfe ja divtte maŋŋebiepmu šaddat nanasin galmmihanskábes.",
       "essentials": [
         "250 g savoiardi",
         "500 g mascarpone",
@@ -610,7 +610,7 @@ export const northernSamiArticleReview10 = {
         ],
         "steps": [
           "Seagut marináda ja vurke buhtes oasi bierggu voiddasamii.",
-          "Marinere bierggu galbmaásskis máŋga diimmu.",
+          "Marinere bierggu galmmihanskábes máŋga diimmu.",
           "Báistte ruvttis 200 °C temperatuvrras dassážii go bierggu siskkobealli lea unnimusat 63 °C; divtte vuoigŋat unnimusat golbma minuhta.",
           "Voiddas vurkejuvvon buhtes sovssain bassima loahpas ja čuohpa láhkkiide."
         ]
