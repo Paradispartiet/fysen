@@ -220,14 +220,14 @@ export const northernSamiArticleReview5 = {
     }
   },
   "chana-masala": {
-    "summary": "Davvi-India ja Punjab máisttalaš kikertaborramuš tomáhtaiguin, lávkkiin, ingefærin ja suvrra máisttaiguin.",
+    "summary": "Davvi-India ja Punjab máisttalaš kikeartaborramuš tomáhtaiguin, lávkkiin, ingefærin ja suvrra máisttaiguin.",
     "body": {
       "overview": "Kikertat vuššojuvvojit suohkat lávke- ja tomáhtamasalas. Loahpas lasihuvvojit dávjá suvrra máisttat ja varas urtat.",
       "history": "Chana masala ja chole gávdnojit Davvi-Indias ja Pakistanas máŋgga málle mielde.",
       "flavor": "Lieggas máisttat, suvrra máhcu ja guhkit basson lávki ja tomáhta. Amchur dahje sitrovdna addá varas mágu.",
-      "technique": "Báistte masala doarvái guhkit. Mollestit muhtun kikerttaid ruito ravddas vai sovsa šaddá suohkadin.",
+      "technique": "Báistte masala doarvái guhkit. Mollestit muhtun kikearttaid ruito ravddas vai sovsa šaddá suohkadin.",
       "essentials": [
-        "Vuššon kikertat veahá vuššančáziin.",
+        "Vuššon kikearttat veahá vuššančáziin.",
         "Lávki, tomáhta, ingefær ja vilgeslávki.",
         "Spisskummen, koriander, garam masala ja chili.",
         "Amchur, sitrovdna dahje tamarind."
@@ -237,7 +237,7 @@ export const northernSamiArticleReview5 = {
         "yield": "4 oasi",
         "time": "Sullii 45 min",
         "ingredients": [
-          "2 boaksa kikertat, basojuvvon",
+          "2 boaksa kikearttat, basojuvvon",
           "2 lávkki, smávvát čuhppojuvvon",
           "3 tomáhta dahje 1 boaksa čuhppojuvvon tomáhtat",
           "3 vilgeslávkbana",
@@ -253,7 +253,7 @@ export const northernSamiArticleReview5 = {
           "Báistte spisskummen oljjus dassážii go hádjá, lasit lávkki ja báistte fiskesruškkadin.",
           "Lasit ingefær, vilgeslávkki ja goike máisttaid ja báistte oanehaččat.",
           "Lasit tomáhtaid ja vuošša masala suohkkadin ja njuovžilin.",
-          "Lasit kikerttaid ja veahá čázi, vuošša hiljit 15–20 minuhta ja molle muhtun kikerttaid sovssa suohkkadeapmái.",
+          "Lasit kikearttaid ja veahá čázi, vuošša hiljit 15–20 minuhta ja molle muhtun kikearttaid sovssa suohkkadeapmái.",
           "Lasit garam masala, suvrra máisttaid ja varas koriander."
         ]
       },
