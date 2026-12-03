@@ -131,7 +131,7 @@ export const northernSamiArticleReview16 = {
         "Pierogi biergguin, suvrra kálain ja guoppariiguin dahje šattuiguin leat eará mállet."
       ],
       "serving": [
-        "Guossut basson lávkkiin ja rømme."
+        "Guossut basson lávkkiin ja loahppelákca."
       ],
       "commonMistakes": [
         "Ale bija deavdda dáiggi ravddaide go giddet."
@@ -207,13 +207,13 @@ export const northernSamiArticleReview16 = {
           "2 vilgeslávkbana",
           "meriana",
           "4 garrasat vuššon mani",
-          "rømme mágu mielde"
+          "loahppelákca mágu mielde"
         ],
         "steps": [
           "Vuošša buđehiid liemis dipmán.",
           "Vuošša márffi hiljit ollásit gárvásin ja čuohpa láhkkiide.",
           "Seagut zakwas dađistaga mielde ja vuošša málli hiljit.",
-          "Geahččal mágu vilgeslávkkiin, merianain ja vejolaš rømmein; guossut maniiguin ja márffiin."
+          "Geahččal mágu vilgeslávkkiin, merianain ja vejolaš loahppelávccain; guossut maniiguin ja márffiin."
         ]
       },
       "variants": [
@@ -309,7 +309,7 @@ export const northernSamiArticleReview16 = {
         "Gávdnojit mállet biergoliemiin, svinabiergguin dahje ealliávdnasiid haga."
       ],
       "serving": [
-        "Guossut rømmein ja láibbiin dahje vilgeslávkeláibbiin."
+        "Guossut loahppelávccain ja láibbiin dahje vilgeslávkeláibbiin."
       ],
       "commonMistakes": [
         "Ale lasit olu eddihka almmá mágu geahččaleami haga."
@@ -339,7 +339,7 @@ export const northernSamiArticleReview16 = {
           "500 g buđehat",
           "2 lávkki",
           "sálti",
-          "rømme guossuhepmái"
+          "loahppelákca guossuhepmái"
         ],
         "steps": [
           "Seagut jáfuid, čázi, oljju ja sáltti njuovžilis dáigin ja divtte vuoigŋat.",
@@ -352,7 +352,7 @@ export const northernSamiArticleReview16 = {
         "Suvrra kála, varas vuostá dahje kirsebær addet sálttis dahje njálggis málle."
       ],
       "serving": [
-        "Guossut buđetvarenyky basson lávkkiin ja rømmein."
+        "Guossut buđetvarenyky basson lávkkiin ja loahppelávccain."
       ],
       "commonMistakes": [
         "Ale deavdde menddo ollu."
