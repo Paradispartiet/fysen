@@ -312,6 +312,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           <button className={styles.cardClose} type="button" onClick={closeRestaurant} aria-label={directory ? "Til alle restauranter" : "Lukk restaurantsiden"}>{directory ? "Alle restauranter" : "Lukk"}</button>
           <MapRestaurantArtwork key={current.id} restaurant={current.properties} />
           <div className={styles.cardActions}>
+          {current.id === "kaffistova-oslo" && <>
+            <a href="https://www.bondeheimen.no/kaffistova/heim" target="_blank" rel="noopener noreferrer">Nettside ↗</a>
+            <a href="https://www.bondeheimen.no/kaffistova/menyar" target="_blank" rel="noopener noreferrer">Restaurantens meny ↗</a>
+          </>}
           <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Fjern favoritt" : "♡ Lagre restaurant"}</button>
           <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
           <a href={withPublicBasePath(directory ? "/kart" : "/restauranter") + "?" + new URLSearchParams({ restaurant: current.id })}>{directory ? "Vis på kartet" : "Åpne restaurantens side"}</a>
