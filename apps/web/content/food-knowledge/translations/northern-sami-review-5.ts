@@ -7,10 +7,10 @@ type ArticleBody = Omit<FoodKnowledgeArticle, "dishId" | "summary" | "relatedDis
 // Do not import into public locale resolver before qualified review.
 export const northernSamiArticleReview5 = {
   "bao": {
-    "summary": "Kiinna dipma bávkkanusain vuššon nissujáffobollat, deavdojuvvon biergguin, tofuin dahje ruotnasiiguin.",
+    "summary": "Kiinna dipma bávkkanusain vuššon nisojáffobollat, deavdojuvvon biergguin, tofuin dahje ruotnasiiguin.",
     "body": {
       "overview": "Bao lea máŋgga dáiggebolla namma. Baozi lea gitta deavdda birra, gua bao lea rabas ja máhccojuvvon.",
-      "history": "Bávkkanusain vuššon nissujáffobollat leat dološ árbevierru Kiinnás. Guovlluin leat iešguđetlágan mállet.",
+      "history": "Bávkkanusain vuššon nisojáffobollat leat dološ árbevierru Kiinnás. Guovlluin leat iešguđetlágan mállet.",
       "flavor": "Geahppis, veahá njálggis ja áibbas dáigi sálttis dahje suvrra deavddain.",
       "technique": "Divtte dáiggi buvttáhuvvat ja vuošša bávkkanusain. Gokčasa sáhttá gokčat buhtes liinniin vai čáhci ii gahča bollaid ala.",
       "essentials": [
@@ -24,7 +24,7 @@ export const northernSamiArticleReview5 = {
         "yield": "10–12 bihtá",
         "time": "Sullii 2 diimmu",
         "ingredients": [
-          "350 g nissujáffut",
+          "350 g nisojáffut",
           "7 g goikejeara",
           "2 ss sohkar",
           "2 dl liegga čáhci",
