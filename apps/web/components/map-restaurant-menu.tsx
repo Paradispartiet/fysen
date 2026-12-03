@@ -5,7 +5,7 @@ import { withPublicBasePath } from "../lib/public-path";
 import styles from "./restaurant-map.module.css";
 import visualStyles from "./map-restaurant-menu.module.css";
 import { DishEditorialImage, findDishImage } from "./dish-editorial-image";
-import { loadStaticMapIndex, staticRestaurantMenu } from "../lib/static-map-menu";
+import { loadStaticMapIndex, staticRestaurantMenu, staticRestaurantTastingMenus } from "../lib/static-map-menu";
 import type { TastingMenuOffer } from "@fysen/contracts";
 import { parseRestaurantTastingMenus } from "../lib/restaurant-tasting-menus";
 import { RestaurantTastingMenus } from "./restaurant-tasting-menus";
@@ -34,7 +34,7 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
     const controller = new AbortController();
     setOffers([]);
     if (staticPreview) {
-      loadStaticMapIndex().then(index => { if (!controller.signal.aborted) setItems(staticRestaurantMenu(index, slug)); })
+      loadStaticMapIndex().then(index => { if (!controller.signal.aborted) { setItems(staticRestaurantMenu(index, slug)); setOffers(staticRestaurantTastingMenus(index, slug)); setNow(new Date()); } })
         .catch(() => { if (!controller.signal.aborted) setFailed(true); });
       return () => controller.abort();
     }
