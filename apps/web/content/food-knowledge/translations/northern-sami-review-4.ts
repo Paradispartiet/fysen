@@ -118,9 +118,9 @@ export const northernSamiArticleReview4 = {
       "overview": "Dipma dáigi hábmejuvvo duolbbasin ja ávdnasat biddjojuvvojit ala ovdal bassima.",
       "history": "Manakish dahje manoushe gullá Libanona ja lagas riikkaid láibun- ja iđitbiebmoárbevieruide.",
       "flavor": "Basson láibi, za’atar, sesama ja suvrra sumak.",
-      "technique": "Divtte dáiggi buvttáhuvvat. Seagut za’atara oliivaoljuin seaguhussan maid sáhttá juohkit dáiggi ala.",
+      "technique": "Divtte dáiggi geavvat doarvái, ja hábme dan seakkáseabbon go assás pizza. Seagut za’atara oliivaoljuin seaguhussan maid sáhttá juohkit dáiggi ala.",
       "essentials": [
-        "Dipma nisojáffodáigi jearain.",
+        "Dipma nisojáffodáigi jeasttain.",
         "Za’atar ja oliivaolju.",
         "Alla báistintemperatuvra.",
         "Varas ruotnasat, labneh dahje suvrra ruotnasat."
@@ -131,8 +131,8 @@ export const northernSamiArticleReview4 = {
         "time": "Sullii 90 min",
         "ingredients": [
           "500 g nisojáffut",
-          "7 g goikejeara",
-          "3 dl liegga čáhci",
+          "7 g goikejeasta",
+          "3 dl loika čáhci",
           "1 ts sohkar",
           "1,5 ts sálti",
           "2 ss oliivaolju",
@@ -140,7 +140,7 @@ export const northernSamiArticleReview4 = {
           "5 ss oliivaolju láibbi ala"
         ],
         "steps": [
-          "Seagut jáfuid, jeara, čázi, sohkára, sáltti ja oljju dipma dáigin ja divtte buvttáhuvvat measta duppal sturrodahkii.",
+          "Soatkka jáfuid, jeastta, čázi, sohkára, sáltti ja oljju dipma dáigin ja divtte geavvat measta duppal sturrodahkii.",
           "Seagut za’atara ja oliivaoljju suohkat seaguhussan.",
           "Juođe dáiggi guđa bihttái ja deaddil duolba láibin.",
           "Juoge za’atarseaguhusa seakka gearddin ja guođe unna ravdda haga.",
@@ -167,12 +167,12 @@ export const northernSamiArticleReview4 = {
   "pide": {
     "summary": "Durki ommanis basson duolba láibi, dávjá fatnasa hápmásaš, biergguin, vuostáin, ruotnasiiguin dahje moniin alde.",
     "body": {
-      "overview": "Pide ráhkaduvvo dipma jearadáiggis. Ravddat máhccojuvvojit deavdda badjel.",
+      "overview": "Pide ráhkaduvvo dipma jeastadáiggis. Ravddat máhccojuvvojit deavdda badjel vai deavdda báhcá siste, muhto guovddáš lea rabas.",
       "history": "Durkkis leat máŋga guovllulaš pide-málle. Namma sáhttá oaivvildit maiddái eará láibbiid.",
       "flavor": "Basson dáigi, sálttis vuostá, máisttalaš biergu dahje ruotnasat.",
       "technique": "Hábme dáiggi seakkasin guovddážis ja assáseabbon ravddain. Báistte hui liegga vuoládagas.",
       "essentials": [
-        "Njuovžilis jearadáigi.",
+        "Njuovžilis jeastadáigi.",
         "Guhkes dahje fatnasa hápmásaš láibi.",
         "Vuostá, biergu dahje ruotnasat alde.",
         "Alla ommantemperatuvra."
@@ -183,8 +183,8 @@ export const northernSamiArticleReview4 = {
         "time": "Sullii 90 min",
         "ingredients": [
           "500 g nisojáffut",
-          "7 g goikejeara",
-          "3 dl liegga čáhci",
+          "7 g goikejeasta",
+          "3 dl loika čáhci",
           "1 ts sohkar",
           "1,5 ts sálti",
           "2 ss oliivaolju",
@@ -194,7 +194,7 @@ export const northernSamiArticleReview4 = {
           "1 monni ravdda voiddasamii, jus háliidat"
         ],
         "steps": [
-          "Seagut dáiggi njuovžilin ja divtte buvttáhuvvat measta duppal sturrodahkii.",
+          "Soatkka dáiggi njuovžilin ja divtte geavvat measta duppal sturrodahkii.",
           "Juođe njealljái ja gease juohke bihtá guhkes hápmái.",
           "Juoge vuostá ja urtaid guovddážii ja guođe 2–3 cm ravdda haga.",
           "Máhccut ravddaid sisa ja deaddil gežiid oktii fatnasa hápmái.",
@@ -227,7 +227,7 @@ export const northernSamiArticleReview4 = {
       "technique": "Vuošša riissa, linssaid ja pasta sierra. Báistte lávkki dassážii go šaddá garasin.",
       "essentials": [
         "Riisa, ruškes linssat ja smávva pasta.",
-        "Kikertat.",
+        "Kikearttat.",
         "Máisttalaš tomáhtasovsa.",
         "Vilgeslávkeeddik ja garas basson lávki."
       ],
@@ -279,7 +279,7 @@ export const northernSamiArticleReview4 = {
       "flavor": "Basson bierggu, sáltti, suddan vuostá ja dipma láibbi máhcu.",
       "technique": "Geavat galbma biergodáiggi mas lea doarvái buoidi. Deaddil ovtta geardde hui liegga stális.",
       "essentials": [
-        "Biergodeahki mas lea doarvái buoidi.",
+        "Biergodáigi mas lea doarvái buoidi.",
         "Hui liegga stáli dahje ruovdebánnu.",
         "Ovtta geardde nana deaddin álggus.",
         "Dipma láibi, vuostá ja smávva lasáhusat."
@@ -345,7 +345,7 @@ export const northernSamiArticleReview4 = {
           "1 ts gáhkkenbulvar",
           "2 dl jiekŋagalbma bubbločáhci dahje vuola",
           "sálti ja chili",
-          "olju bassimii",
+          "Olju bassimii, mas ii leat nana máhcu.",
           "12 maisatortilla",
           "300 g seakkát čuhppojuvvon kála",
           "1 dl jogurta dahje majonesa",
@@ -354,7 +354,7 @@ export const northernSamiArticleReview4 = {
         "steps": [
           "Čuohpa guoli guhkes bihtáide ja goikat bures.",
           "Seagut jáfuid, gáhkkenbulvara, máisttaid ja jiekŋagalbma čázi jođánit geahppes seaguhussan.",
-          "Dipmet guoli seaguhussii ja báistte liegga oljjus dassážii go olggobealli lea fiskesruškes ja guolli ollásit vuššon.",
+          "Bija guoli seaguhussii ja báistte liegga oljjus dassážii go olggobealli lea fiskesruškes ja guolli ollásit vuššon.",
           "Seagut jogurtta dahje majonesa, lime ja sáltti sovssan ja ligge tortilláid.",
           "Deavdde tortilláid guoliin, kálain, sovssain, salsain, korianderin ja olu limein."
         ]
@@ -503,7 +503,7 @@ export const northernSamiArticleReview4 = {
         "ingredients": [
           "28 gyoza-dáiggeláhki",
           "300 g svinabiergodáiggi",
-          "200 g seakkát čuhppojuvvon kála",
+          "200 g seakkát čuhppojuvvon oaivekála (hodekål)",
           "2 giđđalávkki",
           "1 ss riibbojuvvon ingefær",
           "1 vilgeslávkeban",
