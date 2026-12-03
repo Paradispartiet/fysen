@@ -285,7 +285,7 @@ export const northernSamiArticleReview11 = {
           "4 goikaduvvon ancho-chili",
           "2 goikaduvvon pasilla-chili",
           "30 g sesamasiepmana",
-          "40 g mándalat",
+          "40 g mándelat",
           "1 lávki",
           "2 vilgeslávkbana",
           "1 tomáhta",
@@ -296,7 +296,7 @@ export const northernSamiArticleReview11 = {
         ],
         "steps": [
           "Váldde chiliid stávrraid ja siepmanaid eret, báistte oanehaččat ja njuoskat.",
-          "Báistte siepmanaid, mándaliid, lávkki, vilgeslávkki ja tomáhta.",
+          "Báistte siepmanaid, mándeliid, lávkki, vilgeslávkki ja tomáhta.",
           "Molle chili, liema ja máisttaiguin njuovžilis sovssan.",
           "Vuošša sovssa hiljit, seagut šokoláda mielde ja ligge vuoncábierggu sovssas."
         ]
