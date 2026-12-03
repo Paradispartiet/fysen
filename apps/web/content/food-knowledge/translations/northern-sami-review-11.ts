@@ -146,7 +146,7 @@ export const northernSamiArticleReview11 = {
       "flavor": "Dipma, nana ja máisttalaš.",
       "technique": "Ligge tortilla ja máhccut ravddaid sisa ovdal rullema.",
       "essentials": [
-        "4 stuorra nissujáffotortilla",
+        "4 stuorra nisojáffotortilla",
         "300 g vuššon bønnerat",
         "300 g biergodáiggi"
       ],
@@ -155,7 +155,7 @@ export const northernSamiArticleReview11 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 30 min",
         "ingredients": [
-          "4 stuorra nissujáffotortilla",
+          "4 stuorra nisojáffotortilla",
           "300 g vuššon bønnerat",
           "300 g biergodáiggi",
           "1 lávki",
@@ -363,7 +363,7 @@ export const northernSamiArticleReview11 = {
       "flavor": "Garas ravddat, njálggis deavdda ja hádját máisttat.",
       "technique": "Hábme seakka dáiggi ja geavat seakka deavddagearddi.",
       "essentials": [
-        "300 g nissujáffut",
+        "300 g nisojáffut",
         "170 ml čáhci",
         "sálti"
       ],
@@ -372,7 +372,7 @@ export const northernSamiArticleReview11 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 60 min",
         "ingredients": [
-          "300 g nissujáffut",
+          "300 g nisojáffut",
           "170 ml čáhci",
           "sálti",
           "250 g láppis- dahje gusabiergodáigi",
@@ -407,7 +407,7 @@ export const northernSamiArticleReview11 = {
       "flavor": "Dipma dáigi, njálggis deavdda ja suvrra jogurta.",
       "technique": "Gokča dáiggi go hábmet smávva bihtáid.",
       "essentials": [
-        "300 g nissujáffut",
+        "300 g nisojáffut",
         "1 monni",
         "čáhci ja sálti"
       ],
@@ -416,7 +416,7 @@ export const northernSamiArticleReview11 = {
         "yield": "Sullii 4 oasi",
         "time": "Sullii 90 min",
         "ingredients": [
-          "300 g nissujáffut",
+          "300 g nisojáffut",
           "1 monni",
           "čáhci ja sálti",
           "250 g biergodáiggi",
