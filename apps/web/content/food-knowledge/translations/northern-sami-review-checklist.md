@@ -46,3 +46,11 @@ Use [UiT Giellatekno / Northern Sami dictionaries](https://giellatekno.uit.no/di
 - References: [MatPrat](https://www.matprat.no/oppdelingsguiden/norsk---samisk-ordliste-med-stykningsdeler-for-reinsdyr/), [Biebmu — Málesteapmi](https://calliidlagadus.org/biebmu/kapihttalat/oassi-2-kapihtalbagadus/kap-2-malesteapmi/), [Biebmu — Jávreguollemálli](https://calliidlagadus.org/biebmu/biebmorahkadanneavvagat/geasset/javreguollemalli/), [Buljo bilingual recipe](https://www.tine.no/presserom/nyhetsarkiv/de-er-samisk-sprakuke--test-en-tradisjonsrik-samisk-rett).
 - Read all 19 files back and parsed their JSON-shaped export objects: 200 unique IDs, zero remaining matches for the two targeted erroneous spellings/stems. This check does not establish grammatical correctness of all replacement forms.
 - Remaining priorities: egg and cucumber forms, sour cream versus cream, species/cuts of meat, retained Norwegian terminology, and semantic comparison. Native-speaker review still required; no runtime activation or build/browser tests.
+
+## Phase 3 — cucumber, sour cream and egg terminology
+
+- Replaced 46 occurrences of provisional cucumber and sour cream forms in 12 files, using documented headwords `gurká` and `loahppelákca` and provisional contextual inflections.
+- Source: [Biebmu glossary](https://calliidlagadus.org/biebmu/kapihttalat/oassi-2-kapihtalbagadus/kap-2-malesteapmi/) and [Suovasbiergu pitaláibbis](https://calliidlagadus.org/biebmu/biebmorahkadanneavvagat/cakcat/suovasbiergu-pitalaibbis/) (attested `gurkká`, `loahppelávcca`).
+- [UiT Oahpa food vocabulary](https://kursa.oahpa.no/2013/01/15/biepmut-3/) confirms both monni/moni and manni/mani; no blanket replacement of these variants. Egg yolk terminology and case agreement still require review.
+- Read-back: 200 distinct IDs; no remaining agurk/rømme strings in the draft exports. Checked aligned ingredient, step, serving, essentials and variant entries containing rømme in all 167 additional-dishes source articles: all had the sour-cream term in the corresponding draft entry. This is a lexical presence check, not semantic approval.
+- Remaining: other dairy products, egg yolk, meat species/cuts, specialist ingredient terms, full source fidelity and native grammar. No runtime activation or build/browser tests.
