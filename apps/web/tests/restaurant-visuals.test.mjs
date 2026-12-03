@@ -752,3 +752,17 @@ test("Independent and smaller-chain logo originals match only reviewed restauran
     assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
   }
 });
+
+test("Four additional branches use corroborated existing logo originals and scoped address aliases", () => {
+  for (const e of [{"name":"LETT Bogstadveien","old":"Bogstadveien 39D, 0365 OSLO","address":"Bogstadveien 39, 0365 Oslo","aliases":["Bogstadveien 39","Bogstadveien 39D","Bogstadveien 39G"],"logo":"/restaurants/lett/logo.svg"},{"name":"Bamboo Bjerke","old":"Brobekkveien 31A, 0598 OSLO","address":"Brobekkveien 31B, 0598 Oslo","aliases":["Brobekkveien 31","Brobekkveien 31A","Brobekkveien 31B"],"logo":"/restaurants/bamboo/logo.webp"},{"name":"Grytelokket Storgata","old":"Storgata 45A, 0182 OSLO","address":"Storgata 45, 0182 Oslo","aliases":["Storgata 45","Storgata 45A"],"logo":"/restaurants/grytelokket/logo.png"},{"name":"SmoothieXchange Oslo City","old":"Stenersgata 1A, 0050 OSLO","address":"Stenersgata 1A, 0050 OSLO","aliases":["Stenersgata 1","Stenersgata 1A"],"logo":"/restaurants/smoothiexchange/logo.png"}]) {
+    for(const address of [e.old,e.address,...e.aliases]) {
+      const v=restaurantVisuals({name:e.name,address});
+      assert.equal(v?.logo,e.logo);
+      assert.equal(v.exterior,null);
+      assert.equal(v.interior,null);
+      assert.equal(restaurantVisuals({name:"Unrelated restaurant",address}),null);
+    }
+    assert.equal(restaurantVisuals({name:e.name,address:"Unknown street 99"}),null);
+    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
+  }
+});

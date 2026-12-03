@@ -867,7 +867,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   ] as const).some(([branch, street]) => name === branch && street.test(address))) return tastyThaiLogo;
   if (([
     ["bamboo sagene", /^stockfleths gate 53 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
-    ["bamboo skøyen", /^karenslyst allé 30(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+    ["bamboo skøyen", /^karenslyst allé 30(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bamboo bjerke", /^brobekkveien 31(?: ?[ab])?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
   ] as const).some(([branch, street]) => name === branch && street.test(address))) return bambooLogo;
   if (([
     ["brasserie france", /^øvre slottsgate 16(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
@@ -895,7 +896,8 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   ] as const).some(([branch, street]) => name === branch && street.test(address))) return mrFishLogo;
   if (([
     ["grytelokket klemetsrud", /^enebakkveien 393(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
-    ["grytelokket torshov", /^vogts gate 39(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+    ["grytelokket torshov", /^vogts gate 39(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["grytelokket storgata", /^storgata 45(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
   ] as const).some(([branch, street]) => name === branch && street.test(address))) return grytelokketLogo;
   if (([
     ["dinner sushi", /^hegdehaugsveien 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
@@ -910,14 +912,16 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
     ["lett valkyrien", /^valkyriegata 3(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["lett wessels plass", /^akersgata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["lett storo", /^vitaminveien (?:7 9|11)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
-    ["lett aker brygge", /^grundingen (?:1|3)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+    ["lett aker brygge", /^grundingen (?:1|3)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett bogstadveien", /^bogstadveien 39(?: ?[dg])?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
   ] as const).some(([branch, street]) => name === branch && street.test(address))) return lettLogo;
   if (([
     ["smoothiexchange byporten", /^jernbanetorget 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["smoothiexchange egertorget", /^karl johans gate 20(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["smoothiexchange frogner", /^niels juels gate 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["smoothiexchange bogstadveien", /^bogstadveien 46(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
-    ["smoothiexchange klingeberg", /^olav vs gate (?:4|6)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+    ["smoothiexchange klingeberg", /^olav vs gate (?:4|6)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange oslo city", /^stenersgata 1(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
   ] as const).some(([branch, street]) => name === branch && street.test(address))) return smoothieXchangeLogo;
   if (([
     ["sumo bjørvika", /^operagata 73 ?c(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],

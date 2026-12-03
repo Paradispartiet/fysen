@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-03",
+  "rows": [
+    {
+      "slug": "lett-bogstadveien-oslo",
+      "name": "LETT Bogstadveien",
+      "old": "Bogstadveien 39D, 0365 OSLO",
+      "address": "Bogstadveien 39, 0365 Oslo",
+      "website": "https://lett.family/no/om",
+      "obj": "lettLogo",
+      "logo": "/restaurants/lett/logo.svg",
+      "street": "bogstadveien 39(?: ?[dg])?",
+      "aliases": [
+        "Bogstadveien 39",
+        "Bogstadveien 39D",
+        "Bogstadveien 39G"
+      ],
+      "sources": [
+        "https://lett.family/no/om",
+        "https://meny.semeny.no/sted/724lettbogstadveien",
+        "https://wolt.com/nb/nor/oslo/restaurant/lett-bogstadveien"
+      ],
+      "note": "Official and same-name menu list 39; Wolt lists 39G. 39D retained only as existing catalog compatibility, not confirmed as visitor entrance."
+    },
+    {
+      "slug": "bamboo-bjerke-oslo",
+      "name": "Bamboo Bjerke",
+      "old": "Brobekkveien 31A, 0598 OSLO",
+      "address": "Brobekkveien 31B, 0598 Oslo",
+      "website": "https://bamboorestaurant.no/",
+      "obj": "bambooLogo",
+      "logo": "/restaurants/bamboo/logo.webp",
+      "street": "brobekkveien 31(?: ?[ab])?",
+      "aliases": [
+        "Brobekkveien 31",
+        "Brobekkveien 31A",
+        "Brobekkveien 31B"
+      ],
+      "sources": [
+        "https://bamboorestaurant.no/",
+        "https://virksomhet.brreg.no/nb/oppslag/enheter/925851469",
+        "https://bamboorestaurant.winorder.no/",
+        "https://www.semeny.no/public/sted/428bamboobjerke"
+      ],
+      "note": "Official site, company register and ordering site confirm 31B; previous 31A remains a legacy matching alias only."
+    },
+    {
+      "slug": "grytelokket-storgata-oslo",
+      "name": "Grytelokket Storgata",
+      "old": "Storgata 45A, 0182 OSLO",
+      "address": "Storgata 45, 0182 Oslo",
+      "website": "https://grytelokket.no/storgata/",
+      "obj": "grytelokketLogo",
+      "logo": "/restaurants/grytelokket/logo.png",
+      "street": "storgata 45(?: ?a)?",
+      "aliases": [
+        "Storgata 45",
+        "Storgata 45A"
+      ],
+      "sources": [
+        "https://grytelokket.no/storgata/",
+        "https://virksomhet.brreg.no/nb/oppslag/underenheter/988770140",
+        "https://meny.semeny.no/sted/grytelokketstorgata"
+      ],
+      "note": "Official restaurant and register use number 45. Existing suffix A supported by map directory; keep legacy binding."
+    },
+    {
+      "slug": "smoothiexchange-oslo-city-oslo",
+      "name": "SmoothieXchange Oslo City",
+      "old": "Stenersgata 1A, 0050 OSLO",
+      "address": "Stenersgata 1A, 0050 OSLO",
+      "website": null,
+      "obj": "smoothieXchangeLogo",
+      "logo": "/restaurants/smoothiexchange/logo.png",
+      "street": "stenersgata 1(?: ?a)?",
+      "aliases": [
+        "Stenersgata 1",
+        "Stenersgata 1A"
+      ],
+      "sources": [
+        "https://virksomhet.brreg.no/nb/oppslag/underenheter/920369502",
+        "https://osloisentrum.no/Virksomhet/smoothiexchange/",
+        "https://meny.semeny.no/sted/736smoothiexchangeoslocity",
+        "https://smoothiexchange.com/locations/"
+      ],
+      "note": "Registry and business directory corroborate identity, menu listing exists. Chain locations page does not confirm current operation; no claim of open status. Existing catalog entry only, no new restaurant or reopening."
+    }
+  ],
+  "checks": 26,
+  "originalPolicy": "No asset changed; reuse existing verified logo files. Separate copyright permission unresolved as recorded in original release manifests.",
+  "addressDecision": "Three visitor addresses corrected to official branch site. Coordinates and menus preserved; coordinate entrance precision not newly verified. SmoothieXchange Oslo City identity-only binding, no assertion of current operation.",
+  "fullCI": "Not verified."
+}
