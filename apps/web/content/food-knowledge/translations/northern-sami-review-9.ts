@@ -112,7 +112,7 @@ export const northernSamiArticleReview9 = {
           "150 g riisajáffut",
           "50 g tapiokastárkka",
           "450 ml čáhci",
-          "250 g svinabiergodeahki",
+          "250 g svinabiergodáiggi",
           "30 g goikaduvvon muorraguopparat",
           "lávki",
           "olju"
@@ -420,7 +420,7 @@ export const northernSamiArticleReview9 = {
           "ingefær ja vilgeslávki",
           "400 g tomáhtat",
           "1 lávki",
-          "100 ml lákcá"
+          "100 ml lákca"
         ],
         "steps": [
           "Marinere vuoncábierggu jogurttain ja máisttaiguin galbmaásskis.",
@@ -595,7 +595,7 @@ export const northernSamiArticleReview9 = {
           "1 lávki",
           "300 g tomáhtat",
           "50 g cashewnuohtat",
-          "100 ml lákcá",
+          "100 ml lákca",
           "garam masala",
           "olju"
         ],
