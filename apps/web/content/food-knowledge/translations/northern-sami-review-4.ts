@@ -154,7 +154,7 @@ export const northernSamiArticleReview4 = {
         "Vuostá ja za’atar oktii."
       ],
       "serving": [
-        "Guossut lieggasin, dávjá tomáhtain, agurkkain ja urtaiguin.",
+        "Guossut lieggasin, dávjá tomáhtain, gurkkáin ja urtaiguin.",
         "Labneh ja oliivat heivejit iđitbiepmu lusa."
       ],
       "commonMistakes": [
@@ -294,7 +294,7 @@ export const northernSamiArticleReview4 = {
           "4 dipma burgerláibbi",
           "sálti ja bihppor",
           "1 lávki hui seakka láhkiin",
-          "suvrra agurka",
+          "suvrra gurká",
           "majonesa, sennep ja ketchup mágu mielde",
           "veahá vuodja láibbiide"
         ],
@@ -303,7 +303,7 @@ export const northernSamiArticleReview4 = {
           "Báistte láibbi čuohppanbeali veahá vuojas ja bija eret.",
           "Bija biergobollaid hui liegga stálii dahje ruovdebánnui ja deaddil daid duolbbasin dakkaviđe.",
           "Sálte, divtte šaddat sevdnjes ruškes olggobealli, jorgal ovtta geardde ja bija vuostá ala.",
-          "Bija guokte biergogáhku juohke láibái ja guossut dakkaviđe lávkkiin, suvrra agurkkain ja sovssain."
+          "Bija guokte biergogáhku juohke láibái ja guossut dakkaviđe lávkkiin, suvrra gurkkáin ja sovssain."
         ]
       },
       "variants": [
@@ -313,7 +313,7 @@ export const northernSamiArticleReview4 = {
       ],
       "serving": [
         "Guossut dakkaviđe.",
-        "Suvrra agurka ja lávki heivejit bierggu ja vuostá lusa."
+        "Suvrra gurká ja lávki heivejit bierggu ja vuostá lusa."
       ],
       "commonMistakes": [
         "Bánnu mii ii gierdda alla liegga.",
@@ -440,7 +440,7 @@ export const northernSamiArticleReview4 = {
       "essentials": [
         "Geahppes baguetta dahje bánh mì-láibi.",
         "Suvrra rušpi ja daikon dahje reddik.",
-        "Koriander, agurka ja chili.",
+        "Koriander, gurká ja chili.",
         "Svinabiergu, vuoncábiergu, paté, omelehtta dahje tofu."
       ],
       "recipe": {
@@ -456,7 +456,7 @@ export const northernSamiArticleReview4 = {
           "2 rušppi",
           "150 g daikon dahje reddik",
           "4 ss riisaeddik",
-          "agurka ja koriander",
+          "gurká ja koriander",
           "majonesa ja chili"
         ],
         "steps": [
@@ -464,7 +464,7 @@ export const northernSamiArticleReview4 = {
           "Deaddil čázi eret tofus, čuohpa láhkkiide ja marinere sitrovnnarássiin, sojasovssain ja veahá sohkáriin.",
           "Báistte tofu alla lieggas dassážii go olggobealli lea fiskesruškes.",
           "Ligge baguettaid oanehaččat, juoge daid ja voiddas majonesain.",
-          "Deavdde tofuin, suvrra ruotnasiiguin, agurkkain, korianderin ja chiliin ja guossut dakkaviđe."
+          "Deavdde tofuin, suvrra ruotnasiiguin, gurkkáin, korianderin ja chiliin ja guossut dakkaviđe."
         ]
       },
       "variants": [
