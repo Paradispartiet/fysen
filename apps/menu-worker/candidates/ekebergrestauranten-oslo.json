@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "restaurant": {
+    "slug": "ekebergrestauranten-oslo",
+    "name": "Ekebergrestauranten",
+    "websiteUrl": "https://www.ekebergrestauranten.com/",
+    "address": "Kongsveien 15, 0193 Oslo",
+    "city": "Oslo",
+    "countryCode": "NO",
+    "latitude": 59.89948450744985,
+    "longitude": 10.761656109287818
+  },
+  "menuSource": {
+    "url": "https://www.ekebergrestauranten.com/middagsmeny",
+    "sourceType": "html",
+    "fetchMode": "http",
+    "userAgent": "FysenMenuBot/0.1",
+    "checkIntervalMinutes": 720,
+    "minimumExpectedItems": 14,
+    "sourceSupport": {
+      "redirectOrigins": [],
+      "browserDataOrigins": [],
+      "browserBlockedOrigins": []
+    }
+  },
+  "verification": {
+    "hours": {
+      "status": "unverified",
+      "checkedAt": "2026-12-01",
+      "note": "Official site confirms Kongsveien 15 and current holiday schedule. Dinner menu inspected 2026-12-01: 14 distinct named priced items (four starters, five main courses, five desserts), excluding variable daily dishes and unspecified chef's set menu. Norwegian/English parallel blocks repeat prices; deduplicate only identical offers. Lunch menu is separate and not covered by this source. Kitchen hours unverified."
+    }
+  },
+  "actions": [],
+  "qualityAssertions": {
+    "requiredDishNames": [
+      "RØKT ANDEBRYST",
+      "KASTANJESUPPE",
+      "MARMORERT BREIFLABB",
+      "PANNESTEKT VILLKVEITE",
+      "JORDSKOKKRISOTTO",
+      "PINNEKJØTT",
+      "PÆREMOUSSE",
+      "BRUNOSTGANACHE",
+      "PETITS FOURS"
+    ],
+    "requiredDishVariants": [
+      {
+        "name": "RØKT ANDEBRYST",
+        "priceMinor": 28500
+      },
+      {
+        "name": "KASTANJESUPPE",
+        "priceMinor": 24500
+      },
+      {
+        "name": "MARMORERT BREIFLABB",
+        "priceMinor": 30500
+      },
+      {
+        "name": "PANNESTEKT VILLKVEITE",
+        "priceMinor": 42500
+      },
+      {
+        "name": "JORDSKOKKRISOTTO",
+        "priceMinor": 36500
+      },
+      {
+        "name": "PINNEKJØTT",
+        "priceMinor": 69500
+      },
+      {
+        "name": "PÆREMOUSSE",
+        "priceMinor": 22500
+      },
+      {
+        "name": "BRUNOSTGANACHE",
+        "priceMinor": 22500
+      },
+      {
+        "name": "PETITS FOURS",
+        "priceMinor": 12500
+      }
+    ],
+    "forbiddenDishNames": [
+      "Vinpakke",
+      "Wine pairing",
+      "Spør din servitør",
+      "Ask your waiter",
+      "3-retter",
+      "4-retter",
+      "5-retter",
+      "3 scoops",
+      "3 pieces"
+    ]
+  }
+}

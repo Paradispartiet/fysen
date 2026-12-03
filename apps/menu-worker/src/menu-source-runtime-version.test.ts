@@ -1,5 +1,6 @@
 import { HTML_PARAGRAPH_TITLE_PRICE_RECOVERY_VERSION } from "./html-paragraph-title-price-recovery.js";
 import { FESTNINGEN_BILINGUAL_VERSION } from "./html-festningen-bilingual-dinner.js";
+import { HTML_PARALLEL_LANGUAGE_PRICE_VERSION } from "./html-parallel-language-price.js";
 import { HTML_SEMANTIC_MENU_CARD_RECOVERY_VERSION, HTML_EXPLICIT_MENU_COMPONENT_RECOVERY_VERSION } from "./html-semantic-menu-card-recovery.js";
 import { describe, expect, it } from "vitest";
 import { HTML_ADJACENT_HEADING_PRICE_RECOVERY_VERSION } from "./html-adjacent-heading-price-recovery.js";
@@ -63,6 +64,7 @@ describe("HTML runtime extractor version", () => {
       HTML_PARAGRAPH_TITLE_PRICE_RECOVERY_VERSION,
       HTML_EXPLICIT_MENU_COMPONENT_RECOVERY_VERSION,
       FESTNINGEN_BILINGUAL_VERSION,
+      HTML_PARALLEL_LANGUAGE_PRICE_VERSION,
     ].join("+");
 
     expect(HTML_EXTRACTOR_VERSION).toBe("html-v12");
