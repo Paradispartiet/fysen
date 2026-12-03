@@ -1,0 +1,82 @@
+name: Transfer exact archived LETT SmoothieXchange and Sumo originals
+on:
+  push:
+    branches: [fysen-lett-sx-sumo-release-20261203]
+    paths: ['.github/workflows/prepare-lett-sx-sumo-release.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: remaining-chain-logo-originals-review
+          run-id: 46643353852
+          github-token: ${{ github.token }}
+          path: originals/embedded
+      - uses: actions/download-artifact@v4
+        with:
+          name: four-chain-logo-review
+          run-id: 46632825064
+          github-token: ${{ github.token }}
+          path: originals/wordmarks
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve original bytes and verify restaurant bindings
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,xml.etree.ElementTree as ET
+          from pathlib import Path
+          cfg=json.loads(r'''{"assets":[{"path":"apps/web/public/restaurants/lett/logo.svg","archive":"embedded/lett-1.svg","source":"https://lett.family/no#embedded-svg-0","sha256":"88e7589360eac252c1ae2a445167eed7bf04d63ee0d86017a0852d56f400f939"},{"path":"apps/web/public/restaurants/smoothiexchange/logo.png","archive":"wordmarks/smoothiexchange-2.png","source":"https://smoothiexchange.com/wp-content/uploads/2022/09/SX_Wordmark_White_RGB-01-e1663163466422-1024x467.png","sha256":"444c2a2cf15fd83efe00f4bff62609d60f1e3f1b9e0d66bd660354c60c26deec"},{"path":"apps/web/public/restaurants/smoothiexchange/marker.png","archive":"embedded/smoothiexchange-5.png","source":"https://smoothiexchange.com/wp-content/uploads/2022/09/cropped-SX_logo_192x192-192x192.png","sha256":"5fa37f9f7a0f7b8c00691116dd02f79b272c894b89621244e330fa56cb919387"},{"path":"apps/web/public/restaurants/sumo/logo.svg","archive":"embedded/sumo-1.svg","source":"https://sumorestaurant.no/#embedded-svg-0","sha256":"5c2f24a2817d830a70ae64bd74b234f0174c105f09208b5c6ff1380dc6f888e0"}],"entries":[{"brand":"lett","slug":"lett-bislett-oslo","name":"LETT Bislett","address":"Thereses gate 52A, 0168 Oslo","normalizedName":"lett bislett","pattern":"^thereses gate 52 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"lett","slug":"lett-frogner-oslo","name":"LETT Frogner","address":"Frognerveien 8, 0257 Oslo","normalizedName":"lett frogner","pattern":"^frognerveien 8(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"lett","slug":"lett-grensen-oslo","name":"LETT Grensen","address":"Akersgata 45, 0158 Oslo","normalizedName":"lett grensen","pattern":"^akersgata 45(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"lett","slug":"lett-hegdehaugsveien-oslo","name":"LETT Hegdehaugsveien","address":"Hegdehaugsveien 32, 0352 Oslo","normalizedName":"lett hegdehaugsveien","pattern":"^hegdehaugsveien 32(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"lett","slug":"lett-sjolyst-oslo","name":"LETT Sjølyst","address":"Karenslyst allé 9, 0278 Oslo","normalizedName":"lett sjølyst","pattern":"^karenslyst allé 9(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"lett","slug":"lett-steen-strom-oslo","name":"LETT Steen & Strøm","address":"Nedre Slottsgate 8, 0157 Oslo","normalizedName":"lett steen strøm","pattern":"^nedre slottsgate 8(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"lett","slug":"lett-valkyrien-oslo","name":"LETT Valkyrien","address":"Valkyriegata 3, 0366 Oslo","normalizedName":"lett valkyrien","pattern":"^valkyriegata 3(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"lett","slug":"lett-wessels-plass-oslo","name":"LETT Wessels Plass","address":"Akersgata 18, 0158 Oslo","normalizedName":"lett wessels plass","pattern":"^akersgata 18(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"smoothiexchange","slug":"smoothiexchange-byporten-oslo","name":"SmoothieXchange Byporten","address":"Jernbanetorget 6, 0154 Oslo","normalizedName":"smoothiexchange byporten","pattern":"^jernbanetorget 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"smoothiexchange","slug":"smoothiexchange-egertorget-oslo","name":"SmoothieXchange Egertorget","address":"Karl Johans gate 20, 0159 Oslo","normalizedName":"smoothiexchange egertorget","pattern":"^karl johans gate 20(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"smoothiexchange","slug":"smoothiexchange-frogner-oslo","name":"SmoothieXchange Frogner","address":"Niels Juels gate 31, 0257 Oslo","normalizedName":"smoothiexchange frogner","pattern":"^niels juels gate 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"sumo","slug":"sumo-bjorvika-oslo","name":"Sumo Bjørvika","address":"Operagata 73C, 0194 Oslo","normalizedName":"sumo bjørvika","pattern":"^operagata 73 ?c(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"sumo","slug":"sumo-hegdehaugsveien-oslo","name":"Sumo Hegdehaugsveien","address":"Hegdehaugsveien 31, 0352 Oslo","normalizedName":"sumo hegdehaugsveien","pattern":"^hegdehaugsveien 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"sumo","slug":"sumo-karl-johan-oslo","name":"Sumo Karl Johan","address":"Karl Johans gate 45, 0162 Oslo","normalizedName":"sumo karl johan","pattern":"^karl johans gate 45(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"sumo","slug":"sumo-solli-plass-oslo","name":"Sumo Solli Plass","address":"Henrik Ibsens gate 90, 0255 Oslo","normalizedName":"sumo solli plass","pattern":"^henrik ibsens gate 90(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"brand":"sumo","slug":"sumo-storo-oslo","name":"Sumo Storo","address":"Vitaminveien 31, 0485 Oslo","normalizedName":"sumo storo","pattern":"^vitaminveien 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"}],"defs":"const lettLogo = {\n  logo: \"/restaurants/lett/logo.svg\",\n  markerLogo: null,\n  cardBacking: \"light\",\n  exterior: null,\n  interior: null,\n  sourceUrl: \"https://lett.family/no\",\n  logoSourceUrl: \"https://lett.family/no#embedded-svg-0\",\n} as const;\n\nconst smoothieXchangeLogo = {\n  logo: \"/restaurants/smoothiexchange/logo.png\",\n  markerLogo: \"/restaurants/smoothiexchange/marker.png\",\n  cardBacking: \"dark\",\n  markerBacking: \"light\",\n  exterior: null,\n  interior: null,\n  sourceUrl: \"https://smoothiexchange.com/locations/\",\n  logoSourceUrl: \"https://smoothiexchange.com/wp-content/uploads/2022/09/SX_Wordmark_White_RGB-01-e1663163466422-1024x467.png\",\n} as const;\n\nconst sumoLogo = {\n  logo: \"/restaurants/sumo/logo.svg\",\n  markerLogo: null,\n  cardBacking: \"light\",\n  exterior: null,\n  interior: null,\n  sourceUrl: \"https://sumorestaurant.no/\",\n  logoSourceUrl: \"https://sumorestaurant.no/#embedded-svg-0\",\n} as const;\n\n","bindings":"  if (([\n    [\"lett bislett\", /^thereses gate 52 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"lett frogner\", /^frognerveien 8(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"lett grensen\", /^akersgata 45(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"lett hegdehaugsveien\", /^hegdehaugsveien 32(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"lett sjølyst\", /^karenslyst allé 9(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"lett steen strøm\", /^nedre slottsgate 8(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"lett valkyrien\", /^valkyriegata 3(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"lett wessels plass\", /^akersgata 18(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u]\n  ] as const).some(([branch, street]) => name === branch && street.test(address))) return lettLogo;\n  if (([\n    [\"smoothiexchange byporten\", /^jernbanetorget 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"smoothiexchange egertorget\", /^karl johans gate 20(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"smoothiexchange frogner\", /^niels juels gate 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u]\n  ] as const).some(([branch, street]) => name === branch && street.test(address))) return smoothieXchangeLogo;\n  if (([\n    [\"sumo bjørvika\", /^operagata 73 ?c(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"sumo hegdehaugsveien\", /^hegdehaugsveien 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"sumo karl johan\", /^karl johans gate 45(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"sumo solli plass\", /^henrik ibsens gate 90(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"sumo storo\", /^vitaminveien 31(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u]\n  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sumoLogo;","test":"\ntest(\"LETT, SmoothieXchange and Sumo match reviewed catalog locations\", () => {\n  const entries = [{\"name\":\"LETT Bislett\",\"address\":\"Thereses gate 52A, 0168 Oslo\",\"logo\":\"/restaurants/lett/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"LETT Frogner\",\"address\":\"Frognerveien 8, 0257 Oslo\",\"logo\":\"/restaurants/lett/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"LETT Grensen\",\"address\":\"Akersgata 45, 0158 Oslo\",\"logo\":\"/restaurants/lett/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"LETT Hegdehaugsveien\",\"address\":\"Hegdehaugsveien 32, 0352 Oslo\",\"logo\":\"/restaurants/lett/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"LETT Sjølyst\",\"address\":\"Karenslyst allé 9, 0278 Oslo\",\"logo\":\"/restaurants/lett/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"LETT Steen & Strøm\",\"address\":\"Nedre Slottsgate 8, 0157 Oslo\",\"logo\":\"/restaurants/lett/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"LETT Valkyrien\",\"address\":\"Valkyriegata 3, 0366 Oslo\",\"logo\":\"/restaurants/lett/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"LETT Wessels Plass\",\"address\":\"Akersgata 18, 0158 Oslo\",\"logo\":\"/restaurants/lett/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"SmoothieXchange Byporten\",\"address\":\"Jernbanetorget 6, 0154 Oslo\",\"logo\":\"/restaurants/smoothiexchange/logo.png\",\"marker\":\"/restaurants/smoothiexchange/marker.png\",\"backing\":\"dark\"},{\"name\":\"SmoothieXchange Egertorget\",\"address\":\"Karl Johans gate 20, 0159 Oslo\",\"logo\":\"/restaurants/smoothiexchange/logo.png\",\"marker\":\"/restaurants/smoothiexchange/marker.png\",\"backing\":\"dark\"},{\"name\":\"SmoothieXchange Frogner\",\"address\":\"Niels Juels gate 31, 0257 Oslo\",\"logo\":\"/restaurants/smoothiexchange/logo.png\",\"marker\":\"/restaurants/smoothiexchange/marker.png\",\"backing\":\"dark\"},{\"name\":\"Sumo Bjørvika\",\"address\":\"Operagata 73C, 0194 Oslo\",\"logo\":\"/restaurants/sumo/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"Sumo Hegdehaugsveien\",\"address\":\"Hegdehaugsveien 31, 0352 Oslo\",\"logo\":\"/restaurants/sumo/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"Sumo Karl Johan\",\"address\":\"Karl Johans gate 45, 0162 Oslo\",\"logo\":\"/restaurants/sumo/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"Sumo Solli Plass\",\"address\":\"Henrik Ibsens gate 90, 0255 Oslo\",\"logo\":\"/restaurants/sumo/logo.svg\",\"marker\":null,\"backing\":\"light\"},{\"name\":\"Sumo Storo\",\"address\":\"Vitaminveien 31, 0485 Oslo\",\"logo\":\"/restaurants/sumo/logo.svg\",\"marker\":null,\"backing\":\"light\"}];\n  for (const e of entries) {\n    const v = restaurantVisuals({name:e.name,address:e.address});\n    assert.equal(v?.logo,e.logo);\n    assert.equal(v.exterior,null);\n    assert.equal(v.interior,null);\n    assert.equal(restaurantCardLogoBackground(v),e.backing===\"dark\"?\"#242424\":\"#f5f2ec\");\n    assert.deepEqual(restaurantMarkerArtwork(v),e.marker?{logo:e.marker,backing:\"light\"}:null);\n    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(\",\")[0]+\"0\"}),null);\n    assert.equal(restaurantVisuals({name:\"Unrelated restaurant\",address:e.address}),null);\n  }\n});\n"}''')
+          for e in cfg['entries']:
+              r=json.loads(Path('apps/menu-worker/catalog/'+e['slug']+'.json').read_text())['restaurant']
+              assert r['name']==e['name'] and r['address']==e['address'],e['slug']
+          for a in cfg['assets']:
+              raw=(Path('originals')/a['archive']).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==a['sha256'],a['path']
+              if a['path'].endswith('.png'):
+                  assert raw.startswith(b'\x89PNG\r\n\x1a\n')
+              else:
+                  assert b'<!DOCTYPE' not in raw.upper() and b'<!ENTITY' not in raw.upper()
+                  root=ET.fromstring(raw)
+                  assert root.tag.split('}')[-1]=='svg'
+                  for e in root.iter():
+                      assert e.tag.split('}')[-1] not in {'script','foreignObject','image','animate','animateTransform','set'}
+                      for k,v in e.attrib.items():
+                          assert not k.lower().startswith('on')
+                          if k.split('}')[-1]=='href': assert v.startswith('#')
+                          for ref in re.findall(r'url\((.*?)\)',v,re.I): assert ref.strip().strip("'\"").startswith('#')
+                      if e.tag.split('}')[-1]=='style':
+                          assert '@import' not in (e.text or '').lower()
+                          for ref in re.findall(r'url\((.*?)\)',e.text or '',re.I): assert ref.strip().strip("'\"").startswith('#')
+              p=Path(a['path'])
+              assert not p.exists()
+              p.parent.mkdir(parents=True,exist_ok=True)
+              p.write_bytes(raw)
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==a['sha256']
+          p=Path('apps/web/lib/restaurant-visuals.ts')
+          src=p.read_text()
+          for n in ('lettLogo','smoothieXchangeLogo','sumoLogo'):
+              assert 'const '+n+' =' not in src
+          a='function normalized(value: string): string {'
+          assert src.count(a)==1
+          src=src.replace(a,cfg['defs']+a)
+          a='  const name = normalized(restaurant.name);'
+          assert src.count(a)==1
+          p.write_text(src.replace(a,a+'\n'+cfg['bindings']))
+          with Path('apps/web/tests/restaurant-visuals.test.mjs').open('a') as f:
+              f.write(cfg['test'])
+          Path('docs/restaurant-logo-lett-sx-sumo-candidate-20261203.json').write_text(json.dumps({'assets':cfg['assets'],'entries':cfg['entries'],'status':'candidate; separate copyright permission not established','originalPolicy':'Copy archived original bytes without resizing, re-encoding, cropping, recolouring or generating replacement. Keep authentic compact artwork separate. Verify SHA-256 after copying.','excluded':'JONK: active variant unresolved; other excluded addresses remain under review. No existing assets, menus or coordinates changed.'},ensure_ascii=False,indent=2)+'\n')
+          PY
+          node --experimental-strip-types --test apps/web/tests/restaurant-visuals.test.mjs
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/public/restaurants/lett apps/web/public/restaurants/smoothiexchange apps/web/public/restaurants/sumo apps/web/lib/restaurant-visuals.ts apps/web/tests/restaurant-visuals.test.mjs docs/restaurant-logo-lett-sx-sumo-candidate-20261203.json
+          git commit -m "Transfer four unchanged archived original logos for 16 locations"
+          git push origin HEAD:fysen-lett-sx-sumo-release-20261203
