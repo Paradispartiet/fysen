@@ -334,11 +334,11 @@ export const northernSamiArticleReview11 = {
           "1 rukses lávki",
           "chili",
           "koriander",
-          "1 agurka",
+          "1 gurká",
           "sálti"
         ],
         "steps": [
-          "Čuohpa lávkki ja agurka smávva bihtáide.",
+          "Čuohpa lávkki ja gurkká smávva bihtáide.",
           "Seagut limejuice, chili ja sáltti.",
           "Seagut galbma vuššon rekeriid ja ruotnasiid mielde.",
           "Doala galbmasin ja guossut dakkaviđe korianderin."
