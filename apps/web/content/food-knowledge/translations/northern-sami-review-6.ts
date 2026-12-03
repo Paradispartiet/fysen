@@ -403,7 +403,7 @@ export const northernSamiArticleReview6 = {
           "100 g riisanudelat",
           "saláhta",
           "mynte",
-          "agurka"
+          "gurká"
         ],
         "steps": [
           "Vuošša ja galmmet nudeliid.",
