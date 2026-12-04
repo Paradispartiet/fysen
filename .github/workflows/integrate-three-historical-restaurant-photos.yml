@@ -46,6 +46,14 @@ jobs:
           source=reg.read_text()
           test=pathlib.Path("apps/web/tests/restaurant-visuals.test.mjs")
           tests=test.read_text()
+          # Update only the existing logo-group expectation for the two newly photographed venues.
+          start=tests.index('test("Independent and smaller-chain logo originals match only reviewed restaurants"')
+          end=tests.index('test("Four additional branches use corroborated existing logo originals',start)
+          block=tests[start:end]
+          old="    assert.equal(v.exterior,null);"
+          assert block.count(old)==1
+          new='    const expectedExterior = e.name === "Brasserie France" ? "/restaurants/brasserie-france/exterior.jpg" : e.name === "Statholdergaarden" ? "/restaurants/statholdergaarden/exterior.jpg" : null;\n    assert.equal(v.exterior,expectedExterior);'
+          tests=tests[:start]+block.replace(old,new)+tests[end:]
           for folder,r,directory,digest,artifact in rows:
               data=(folder/r["file"]).read_bytes()
               assert hashlib.sha256(data).hexdigest()==r["sha256"]==digest and len(data)==r["bytes"]
