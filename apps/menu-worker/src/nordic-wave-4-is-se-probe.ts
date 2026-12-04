@@ -8,7 +8,7 @@ type Menu={service:string;source:string;sourcePage?:string;items:Row[]};
 type Restaurant={name:string;city:string;currency:string;restaurantSlugCandidate:string;menus:Menu[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[„“”"'’‘]/gu,"").replace(/\s+/gu," ").trim().toLowerCase();
 const esc=(s:string)=>s.replace(/[.*+?^$(){}|[\]\\]/g,"\\$&");
-const fail=(s:string):never=>{throw Error(s)};
+function fail(s:string):never { throw new Error(s); }
 function matCheck(text:string,menu:Menu){
  const lines=text.split(/\r?\n/u).map(norm).filter(Boolean);
  const headings=new Set(menu.items.map(r=>norm(r.section)));

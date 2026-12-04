@@ -8,7 +8,7 @@ type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:st
 type Review={status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;menus:Menu[]}[]};
 type Block={level:number;title:string;lines:string[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[’‘]/gu,"'").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
-const fail=(s:string):never=>{throw new Error(s)};
+function fail(s:string):never { throw new Error(s); }
 function blocks(html:string):Block[]{
  const $=load(html);
  $("h2,h3,h4").each((_,el)=>{

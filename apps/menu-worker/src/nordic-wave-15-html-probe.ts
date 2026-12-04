@@ -6,7 +6,7 @@ type Row={section:string;name:string;priceMinor:number;portion?:string;note?:str
 type Menu={service:string;source:string;validFrom?:string;validUntil?:string;localService?:string;items:Row[]};
 type Review={status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;menus:Menu[]}[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[‘’´]/gu,"'").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
-const fail=(s:string):never=>{throw new Error(s)};
+function fail(s:string):never { throw new Error(s); }
 function lines(html:string){return extractHtmlVisibleText(stripExplicitlyHiddenHtmlContent(html)).split("\n").map(norm).filter(Boolean);}
 function need(t:string,a:string){if(!t.includes(norm(a)))fail("Missing source evidence: "+a);}
 function validate(m:Menu,n:number){

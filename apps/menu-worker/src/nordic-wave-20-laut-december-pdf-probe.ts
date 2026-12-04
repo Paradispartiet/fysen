@@ -34,7 +34,7 @@ const knownSections = ["Smáréttir", "Brauð", "Forréttir", "Aðalréttir", "E
 
 async function readPages(bytes: Uint8Array) {
   assert(new TextDecoder().decode(bytes.slice(0, 5)) === "%PDF-", "Response is not a PDF");
-  const task = getDocument({ data: Uint8Array.from(bytes), isEvalSupported: false });
+  const task = getDocument({ data: Uint8Array.from(bytes), useSystemFonts: true });
   try {
     const doc = await task.promise;
     assert(doc.numPages === 4, "PDF page count changed");

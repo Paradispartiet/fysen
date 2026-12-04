@@ -40,7 +40,7 @@ async function main() {
   assert(new TextDecoder().decode(bytes.slice(0, 5)) === "%PDF-", "Response is not a PDF");
   const sha256 = hash(bytes);
   assert(sha256 === response.rawSha256, "PDF byte digest mismatch");
-  const task = getDocument({ data: Uint8Array.from(bytes), isEvalSupported: false });
+  const task = getDocument({ data: Uint8Array.from(bytes), useSystemFonts: true });
   let pageCount = 0;
   const pages: { page: number; width: number; height: number; textSha256: string; fragments: { text: string; x: number; y: number; width: number; hasEOL: boolean }[] }[] = [];
   try {
@@ -77,7 +77,7 @@ async function main() {
     sha256,
     byteLength: bytes.length,
     pageCount,
-    foodPages: pages.map(({ fragments: _fragments, ...p }) => p),
+    foodPages: pages.map(({page,width,height,textSha256}) => ({page,width,height,textSha256})),
     priorObservationCount: 74,
     promotedObservationCount: 0,
     reviewRequirements: [

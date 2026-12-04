@@ -19,7 +19,7 @@ const counts:Record<string,number>={"Piccolo":5,"Antipasti":6,"Secondi":8,"Pizza
 
 async function foodPage(bytes:Uint8Array){
  assert(new TextDecoder().decode(bytes.slice(0,5))==="%PDF-","Not a PDF");
- const task=getDocument({data:Uint8Array.from(bytes),isEvalSupported:false});
+ const task=getDocument({data:Uint8Array.from(bytes), useSystemFonts: true});
  try{
   const doc=await task.promise;assert(doc.numPages===2,"PDF page count changed");
   const page=await doc.getPage(1),text=await page.getTextContent();
@@ -79,7 +79,7 @@ function verify(ls:string[],rows:Row[]){
  for(const [i,v] of ls.entries()){
   if(used.has(i))continue;
   if(/^sgroppino\s+125$/u.test(v)||/^vinpaket\s+265\s*\/\s*pers\b/u.test(v))continue;
-  if(/^[\p{L}'\d\s,&.\/-]+\s+\d{2,4}(?:\s*\/\s*(?:pp|p\.p|pers\.?)(?:\s+min\s*2p)?)?$/u.test(v)){
+  if(/^[\p{L}'\d\s,&./-]+\s+\d{2,4}(?:\s*\/\s*(?:pp|p\.p|pers\.?)(?:\s+min\s*2p)?)?$/u.test(v)){
    // Known non-price labels, e.g. the venue's berth and cheese aging.
    if(/kajplats\s+464$|parmigiano reggiano 24$/u.test(v))continue;
    throw new Error("Unreviewed numeric food line: "+v);

@@ -7,7 +7,7 @@ type Row={section:string;name:string;priceMinor:number;portion?:string;note?:str
 type Menu={service:string;source:string;scope?:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
 type Review={status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;menus:Menu[]}[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[–—]/gu,"-").replace(/[“”"]/gu,"").replace(/\s+/gu," ").trim().toLowerCase();
-const fail=(s:string):never=>{throw new Error(s)};
+function fail(s:string):never { throw new Error(s); }
 function validate(m:Menu,n:number){
   if(m.items.length!==n||m.items.some(r=>r.publishEligible!==false||!Number.isSafeInteger(r.priceMinor)||r.priceMinor<=0))fail("Invalid reviewed scope");
   if(new Set(m.items.map(r=>[r.section,r.name,r.portion??""].join("|"))).size!==n)fail("Duplicate review identity");

@@ -5,7 +5,7 @@ type Row={section:string;name:string;priceMinor:number;portion?:string;note?:str
 type Menu={source:string;service:string;items:Row[]};
 type Restaurant={name:string;city:string;currency:string;restaurantSlugCandidate:string;menus:Menu[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[\u2018\u2019]/gu,"'").replace(/[“”"]/gu,"").replace(/\s+/gu," ").trim().toLowerCase();
-const fail=(s:string):never=>{throw Error(s)};
+function fail(s:string):never { throw new Error(s); }
 const anchors:Record<string,string>={
  "Bang bang broccoli":"crispy bang bang broccoli","Cod tacos":"hot cod tacos","Buffalo chicken wings":"bbq buffalo chicken wings",
  "Arctic char flatbread":"lighly cured arctic char flatbread","Tiger shrimps":"pan seared tiger shrimps","Horse tartare":"icelandic horse tartare",

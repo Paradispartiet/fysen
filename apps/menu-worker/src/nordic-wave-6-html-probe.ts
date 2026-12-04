@@ -7,7 +7,7 @@ type Menu={source:string;service:string;items:Row[]};
 type Restaurant={restaurantSlugCandidate:string;city:string;currency:string;menus:Menu[]};
 type Spec={slug:string;mode:"inline-isk"|"separate-eur";source:string;identity:string[];start:string;end:string;rows:Anchor[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[‘’“”"'´]/gu,"").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
-const fail=(s:string):never=>{throw Error(s)};
+function fail(s:string):never { throw new Error(s); }
 function verify(text:string,spec:Spec,menu:Menu){
  const lines=text.split(/\r?\n/u).map(norm).filter(Boolean);
  if(!spec.identity.every(x=>norm(text).includes(norm(x))))fail("Source identity missing");

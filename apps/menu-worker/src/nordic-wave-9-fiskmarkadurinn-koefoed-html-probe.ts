@@ -9,7 +9,7 @@ type Review={status:string;restaurants:Restaurant[]};
 type Entry={row:Row;anchor:string|null;conditions?:string[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[’‘´]/gu,"'").replace(/[“”¨]/gu,'"').replace(/[–—]/gu,"-").replace(/[\u200b-\u200d\ufeff]/gu,"").split(/\r?\n/u).map(l=>l.replace(/\s+/gu," ").trim().toLowerCase()).filter(Boolean).join("\n");
 const flat=(s:string)=>norm(s).replace(/\n/gu," ");
-const fail=(s:string):never=>{throw new Error(s)};
+function fail(s:string):never { throw new Error(s); }
 const dk=/\b(\d{1,4})\s*,\s*-/gu;
 const is=/\b(\d{1,3}(?:\.\d{3})+)\s*(?:kr\.?)?(?=\s*(?:per person\b|$|\n))/gmu;
 const fishSlug="fiskmarkadurinn-adalstraeti-reykjavik";
@@ -50,7 +50,7 @@ function checkPrices(text:string,entries:Entry[],currency:"DKK"|"ISK"){
 function entry(rows:Row[],section:string,name:string,anchor:string|null=name,portion?:string,conditions?:string[]):Entry{
  const r=rows.filter(x=>x.section===section&&x.name===name&&(portion===undefined||x.portion===portion));
  if(r.length!==1) throw new Error("Unresolved reviewed key: "+section+"/"+name);
- return {row:r[0]!,anchor,conditions};
+ return {row:r[0]!,anchor,...(conditions===undefined?{}:{conditions})};
 }
 function exactSet(items:Row[],expected:Row[]){
  const key=(r:Row)=>[r.section,r.name,r.portion??"",r.priceMinor].join("|");
