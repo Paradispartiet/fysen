@@ -1,6 +1,7 @@
 import { tastingMenuOfferSchema, type TastingMenuOffer } from "@fysen/contracts";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
+import { bassoChristmasActive, BASSO_CHRISTMAS_FROM, BASSO_CHRISTMAS_THROUGH } from "./basso-package-season.js";
 
 export const BASSO_PACKAGE_SOURCES = {
   ordinary:"https://bassosocial.no/meny/",
@@ -84,7 +85,7 @@ export function extractBassoPackages(source:Source,html:string,observedAt:string
     need(count===expected && /\b\d+\s+retter\s*\+/iu.test(part)===plus,"Christmas package structure");
     need(plus ? /1 velkomstcocktail/iu.test(part)&&/Kaffe\s*\/\s*te med Dessert/iu.test(part) : /1 glass velkomstbobler/iu.test(part),"included welcome drink");
     return make(source,observedAt,id,name,count,price(part),{
-      validFrom:"2026-11-02",validThrough:"2027-01-10",minimumGuests:9,wholeTable:true,advanceBooking:true,
+      validFrom:BASSO_CHRISTMAS_FROM,validThrough:BASSO_CHRISTMAS_THROUGH,minimumGuests:9,wholeTable:true,advanceBooking:true,
       additionalTerms:plus?"Velkomstcocktail og kaffe/te til dessert inkludert.":"Ett glass velkomstbobler inkludert.",
     },plus);
   });
@@ -92,13 +93,18 @@ export function extractBassoPackages(source:Source,html:string,observedAt:string
 
 /** Fetch all approved sources through existing robots-aware transport.
  * Partial failure cannot produce a publishable replacement bundle. */
-export async function fetchBassoPackageCandidate(client=new HttpMenuClient()):Promise<TastingMenuOffer[]> {
+export function bassoPackageSourceKeys(asOf:Date):Source[]{
+  return bassoChristmasActive(asOf)?["ordinary","sunday","christmas"]:["ordinary","sunday"];
+}
+export async function fetchBassoPackageCandidate(client=new HttpMenuClient(),asOf=new Date()):Promise<TastingMenuOffer[]> {
   const offers:TastingMenuOffer[]=[];
-  for(const source of Object.keys(BASSO_PACKAGE_SOURCES) as Source[]){
+  const sources=bassoPackageSourceKeys(asOf);
+  const expected=sources.includes("christmas")?6:3;
+  for(const source of sources){
     const response=await client.fetchSource({url:BASSO_PACKAGE_SOURCES[source],userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null});
     if(response.kind!=="content"||!response.contentType?.toLowerCase().includes("html")) throw new Error("Basso package HTML unavailable: "+source);
     offers.push(...extractBassoPackages(source,response.body,response.fetchedAt));
   }
-  need(offers.length===6&&new Set(offers.map(offer=>offer.id)).size===6,"complete package bundle");
+  need(offers.length===expected&&new Set(offers.map(offer=>offer.id)).size===expected,"complete package bundle");
   return offers;
 }

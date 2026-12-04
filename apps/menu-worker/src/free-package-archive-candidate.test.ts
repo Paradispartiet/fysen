@@ -1,7 +1,7 @@
 import { describe,it,expect } from "vitest";
 import { gzipSync,gunzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
-import { preparePackageArchiveCandidate,prepareBassoVenueCandidate,BASSO_REVIEW_PLAN } from "./free-package-archive-candidate.js";
+import { preparePackageArchiveCandidate,prepareBassoVenueCandidate,BASSO_REVIEW_PLAN,bassoReviewPlanAt } from "./free-package-archive-candidate.js";
 import type { FreeIndex,FreeManifest } from "./free-static-refresh-core.js";
 const index:FreeIndex={version:2,archiveDate:"2026-11-02",restaurants:[["Venue","venue-oslo","Oslo","Oslo",""]],
  sources:[[0,"https://example.org/dishes","2026-12-01T12:00:00Z"]],
@@ -47,6 +47,24 @@ describe("Basso package-only candidate admission",()=>{
   expect(out.proof.publication).toBe("none");
   expect(prepareBassoVenueCandidate(next,out.manifest,coordinate,now).index).toBe(next);
   expect(index.restaurants).toHaveLength(1);
+ });
+ it("retires only the expired seasonal offers, retaining positional sources and ordinary rows",()=>{
+  const initial=preparePackageArchiveCandidate(bytes,manifest,BASSO_REVIEW_PLAN,{status:"candidate",offers},now,coordinate);
+  const after=new Date("2027-01-10T23:00:00Z");
+  const offSeason=bassoReviewPlanAt(after);
+  const refreshed=offers.filter(o=>!o.id.startsWith("christmas-")).map(o=>({...o,observedAt:"2027-01-10T22:59:59Z",freshUntil:"2027-01-12T22:59:59Z"}));
+  const newerCoordinate={...coordinate,checkedAt:"2027-01-10T22:59:59Z"};
+  expect(offSeason.sources).toHaveLength(2);
+  const next=preparePackageArchiveCandidate(initial.compressed,initial.manifest,offSeason,{status:"candidate",offers:refreshed},after,newerCoordinate);
+  const result=JSON.parse(gunzipSync(next.compressed).toString("utf8")) as FreeIndex;
+  expect(next.manifest.tastingMenus).toBe(3);
+  expect(next.manifest.sources).toBe(initial.manifest.sources);
+  expect(next.manifest.restaurants).toBe(initial.manifest.restaurants);
+  expect(result.items).toEqual(index.items);
+  expect(result.tastingMenus?.map(o=>o.id)).toEqual(["experience","explore","sunday"]);
+  expect(()=>preparePackageArchiveCandidate(initial.compressed,initial.manifest,offSeason,{status:"candidate",offers:refreshed.slice(1)},after,newerCoordinate)).toThrow(/incomplete/u);
+  expect(()=>preparePackageArchiveCandidate(initial.compressed,initial.manifest,BASSO_REVIEW_PLAN,{status:"candidate",offers:refreshed},after,newerCoordinate)).toThrow(/season/u);
+  expect(()=>preparePackageArchiveCandidate(bytes,manifest,offSeason,{status:"candidate",offers:refreshed},now,coordinate)).toThrow(/season/u);
  });
  it("rejects absent, stale, wrong-address and quarantined proofs or competing identities",()=>{
   for(const bad of [undefined,{...coordinate,matchedAddress:"Storgata 10"},{...coordinate,checkedAt:"2026-11-30T12:00:00Z"},{...coordinate,longitude:0}])

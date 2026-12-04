@@ -1,6 +1,6 @@
 import { mkdir,readFile,writeFile,realpath } from "node:fs/promises";
 import { join,resolve,dirname } from "node:path";
-import { preparePackageArchiveCandidate,BASSO_REVIEW_PLAN } from "./free-package-archive-candidate.js";
+import { preparePackageArchiveCandidate,bassoReviewPlanAt } from "./free-package-archive-candidate.js";
 import type { FreeManifest } from "./free-static-refresh-core.js";
 
 async function main(){
@@ -13,7 +13,8 @@ async function main(){
  const [compressed,metadata,probe,coordinate]=await Promise.all([
   readFile(join(input,"index.json.gz")),readFile(join(input,"manifest.json"),"utf8"),readFile(probePath,"utf8"),readFile(coordinatePath,"utf8"),
  ]);
- const result=preparePackageArchiveCandidate(compressed,JSON.parse(metadata) as FreeManifest,BASSO_REVIEW_PLAN,JSON.parse(probe),new Date(),JSON.parse(coordinate));
+ const asOf=new Date();
+ const result=preparePackageArchiveCandidate(compressed,JSON.parse(metadata) as FreeManifest,bassoReviewPlanAt(asOf),JSON.parse(probe),asOf,JSON.parse(coordinate));
  // Exclusive new directory: never modify the checked-out public data branch.
  await mkdir(target,{recursive:false});
  await writeFile(join(target,"index.json.gz"),result.compressed,{flag:"wx"});
