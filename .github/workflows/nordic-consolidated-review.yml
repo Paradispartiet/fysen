@@ -52,7 +52,7 @@ jobs:
       - name: Stage approved subsets and verify actual readers
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         run: python3 scripts/stage-fysen-nordic-reviewed-subsets.py public-index "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging"
-      - name: Stage wave 7–18 historical menu candidates
+      - name: Stage wave 7–24 historical menu candidates
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         shell: bash
         run: |

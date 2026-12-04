@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an append-only, explicitly scoped historical archive candidate, waves 7–18.
+"""Build an append-only, explicitly scoped historical archive candidate, waves 7–24.
 
 Only whole reviewed service menus with exact source evidence are accepted.
 No release authorization, no network access, no writes to input archive.
@@ -57,8 +57,26 @@ SCOPE = [
  (18,"luzette-centralplan-stockholm","dinner",5),
  (18,"luzette-centralplan-stockholm","breakfast",13),
  (18,"kryp-in-prastgatan-stockholm","dinner",17),
+ (19,"muru-fredrikinkatu-helsinki","dinner-set-menu",1),
+ (19,"alsace-ny-ostergade-kobenhavn","a-la-carte",23),
+ (19,"agaton-vasterlanggatan-stockholm","a-la-carte",40),
+ (20,"laut-nordic-house-reykjavik","dinner-set-menu",2),
+ (20,"the-modern-sankt-annae-plads-kobenhavn","lunch",59),
+ (20,"bla-porten-djurgardsvagen-stockholm","a-la-carte",10),
+ (22,"matur-og-drykkur-myrargata-reykjavik","dinner-set-menu",1),
+ (22,"bistro-ego-korkeavuorenkatu-helsinki","a-la-carte",14),
+ (22,"bistro-ego-korkeavuorenkatu-helsinki","dinner-set-menu",3),
+ (22,"cafe-petersborg-bredgade-kobenhavn","lunch",29),
+ (22,"cafe-petersborg-bredgade-kobenhavn","ordinary-main-courses",16),
+ (22,"cafe-petersborg-bredgade-kobenhavn","desserts",8),
+ (22,"cafe-petersborg-bredgade-kobenhavn","lunch-platter",3),
+ (22,"trattorian-norr-malarstrand-stockholm","a-la-carte",45),
+ (23,"carelia-mannerheimintie-helsinki","a-la-carte",25),
+ (23,"emo-kasarmikatu-helsinki","dinner",16),
+ (23,"vita-store-kongensgade-kobenhavn","lunch",29),
+ (24,"fjallkonan-hafnarstraeti-reykjavik","lunch-and-dinner",39),
 ]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant"}
 MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource"}
@@ -166,6 +184,17 @@ def labels(menu,row,observed):
         result.append("Mulig inngangs-/serviceavgift 3 EUR per person")
     if observed.get("seasonalLunchException"):
         result.append("Sjekk særskilt julelunsj "+str(observed["seasonalLunchException"]))
+    if isinstance(local,dict) and isinstance(local.get("lunch"),dict) and isinstance(local.get("dinner"),dict):
+        lunch,dinner=local["lunch"],local["dinner"]
+        result.append("Lunsj "+lunch["start"]+"–"+lunch["end"])
+        result.append("Middag fra "+dinner["start"]+"; søn–tor til "+dinner["sunThuEnd"]+"; fre–lør til "+dinner["friSatEnd"])
+    if observed.get("declaredLunchHours"): result.append("Oppgitt lunsjtid: "+observed["declaredLunchHours"])
+    if observed.get("minimumPersons") is not None:
+        n=observed["minimumPersons"]
+        require(type(n) is int and n>0,"Invalid minimum group size")
+        result.append("Minst "+str(n)+" personer")
+    if observed.get("wholePartyRequired"): result.append("Hele bordet må bestille")
+    if observed.get("advanceOrder") or observed.get("advanceOrderRequired"): result.append("Forhåndsbestilling")
     if row.get("page"): result.append("Menyside "+str(row["page"]))
     if "validFrom" in menu: result.append("Meny fra "+menu["validFrom"])
     if "validUntil" in menu: result.append("Meny til "+menu["validUntil"])
@@ -180,7 +209,7 @@ def stage(base,target,reviewed,menus):
     require(not any(x[1]==slug or (x[3]==city and (norm(x[0])==norm(name) or (x[2] and norm(x[2])==norm(address)))) for x in old["restaurants"]),"Possible existing restaurant; no automatic replacement")
     ri=len(new["restaurants"])
     new["restaurants"].append([name,slug,address,city,""])
-    checks=[]; evidence=[]; sources={}
+    checks=[]; evidence=[]; sources={}; activation_holds=[]
     times=[]
     for menu,rows,q,p,review_name in menus:
         times.append(datetime.fromisoformat(q["observedAt"].replace("Z","+00:00")))
@@ -196,6 +225,8 @@ def stage(base,target,reviewed,menus):
         observed={row_key(row):row for row in q["items"]}
         for row in rows:
             proof_row=observed[row_key(row)]
+            if proof_row.get("activationBlocked"):
+                activation_holds.append({"service":menu["service"],"name":row["name"],"reason":proof_row["activationBlocked"]})
             note=labels(menu,row,proof_row)
             if menu.get("localService") and q.get("localService")==menu["localService"]:
                 note+="; Servering: "+menu["localService"]
@@ -213,7 +244,7 @@ def stage(base,target,reviewed,menus):
     target.mkdir()
     (target/"index.json.gz").write_bytes(raw)
     write(target/"manifest.json",meta)
-    write(target/"proof.json",{"status":"staged-not-published","publication":"none","baseArchiveSha256":prior,"sourceCount":len(sources),"evidence":evidence,"checks":checks})
+    write(target/"proof.json",{"status":"staged-not-published","publication":"none","baseArchiveSha256":prior,"sourceCount":len(sources),"evidence":evidence,"checks":checks,"activationAllowed":False,"activationHolds":activation_holds})
     proc=subprocess.run(["node",str(ROOT/"scripts/verify-fysen-nordic-staged-menu.mjs"),str(base),str(target)],cwd=ROOT,capture_output=True,text=True,timeout=300)
     require(proc.returncode==0,"Reader verification failed: "+(proc.stderr or proc.stdout)[-2000:])
 
@@ -241,7 +272,7 @@ def main():
                 menus.append((m,rows,q,path,review_name))
             stage(current,target,identity,menus)
             current=target; staged+=count
-            record.update(status="staged-reader-verified-not-published",candidate=target.name)
+            record.update(status="staged-reader-verified-not-published",candidate=target.name,activationHolds=len(load(target/"proof.json")["activationHolds"]))
         except (ValueError,KeyError,OSError,TypeError,subprocess.SubprocessError) as exc:
             record.update(status="held",reason=str(exc)[:2500])
             if target.exists(): target.rename(out/("rejected-"+slug))
