@@ -1,4 +1,4 @@
-// Nordic waves 11–24: one read-only validation entry point.
+// Nordic waves 3–25: one read-only validation entry point.
 // Default: inventory only, no network or subprocess. After the review PRs
 // are integrated, run from repository root with --run [--wave=N].
 // Never materializes, uploads, deploys or promotes a menu.
@@ -10,6 +10,14 @@ import { fileURLToPath } from "node:url";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const worker=resolve(root,"apps/menu-worker");
 const waves=[
+ [3,1473,160,["food"]],
+ [4,1474,140,["is-se","kolme"]],
+ [5,1477,173,["is-fi"]],
+ [6,1479,172,["html"]],
+ [7,1480,158,["messinn-pdf","sorgenfri-html"]],
+ [8,1484,132,["amalie-html","hantverket-html","kopar-zetor-html"]],
+ [9,1486,138,["fiskmarkadurinn-koefoed-html","knut-html","lasipalatsi-html"]],
+ [10,1488,188,["islenski-grodan-html","zinnkeller-montergade-html"]],
  [11,1490,110,["kol-html","kosmos-palaegade-freden-html"]],
  [12,1491,142,["bastard-kanalen-html","cella-bestick-html"]],
  [13,1493,139,["krua-told-html","vltava-konstnarsbaren-html"]],
@@ -24,38 +32,62 @@ const waves=[
  [22,1509,119,["html","trattorian-pdf"]],
  [23,1510,79,["html"]],
  [24,1512,59,["fjallkonan-html"]],
+ [25,1514,33,[]],
 ];
 const args=process.argv.slice(2);
 const selected=args.filter(a=>/^--wave=\d+$/u.test(a)).map(a=>Number(a.split("=")[1]));
 if(args.some(a=>a!=="--run"&&!/^--wave=\d+$/u.test(a))||selected.some(n=>!waves.some(w=>w[0]===n))){
- throw new Error("Usage: node scripts/nordic-wave-validation-index.mjs [--run] [--wave=11 ...]");
+ throw new Error("Usage: node scripts/nordic-wave-validation-index.mjs [--run] [--wave=3 ...]");
 }
 const run=args.includes("--run");
+const doc=(name)=>resolve(root,"docs",name);
 const plan=waves.filter(w=>!selected.length||selected.includes(w[0])).map(([wave,pr,expected,suffixes])=>({
- wave,pr,expected,review:resolve(root,"docs/nordic-wave-"+wave+"-food-review-2026-12-03.json"),
+ wave,pr,expected,
+ reviews:wave===3?["food","finnish","final"].map(s=>doc("nordic-wave-3-"+s+"-rows-2026-12-01.json")):
+ [doc("nordic-wave-"+wave+"-food-review-"+(wave<11?"2026-12-01":"2026-12-03")+".json"),
+ ...(wave===4?[doc("nordic-wave-4-corrected-subset-2026-12-03.json")]:wave===9?[doc("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json")]:[])],
  probes:suffixes.map(s=>"src/nordic-wave-"+wave+"-"+s+"-probe.ts"),
 }));
+const pilot=[
+ {wave:1,pr:1317,mergedReleasePr:1323,reviewed:124,files:["docs/nordic-pilot-reviewed-food-menus.json","scripts/verify-fysen-nordic-candidate.mjs"]},
+ {wave:2,pr:1332,reviewed:110,files:["docs/releases/nordic-wave2-2026-11-26.json","docs/nordic-wave-2-publication.md","scripts/verify-fysen-nordic-wave2.mjs"]},
+].map(p=>({...p,missing:p.files.filter(f=>!existsSync(resolve(root,f))),status:"prior-merged-release-candidate-not-counted-in-new-review-queue"}));
 const inventory=[];
 const errors=[];
 const reviews=new Map();
-const key=(slug,service,row)=>JSON.stringify([slug,service,row.section,row.name,row.portion??"",row.priceMinor]);
+const key=(slug,service,source,row)=>JSON.stringify([slug,service,source,row.section,row.name,row.portion??"",row.priceMinor]);
 for(const p of plan){
  const missing=p.probes.filter(s=>!existsSync(resolve(worker,s)));
- if(!existsSync(p.review))missing.push("review JSON");
+ missing.push(...p.reviews.filter(f=>!existsSync(f)));
  const record={wave:p.wave,pr:p.pr,reviewedExpected:p.expected,missing,reviewedActual:null,restaurants:null,probeCount:p.probes.length};
  inventory.push(record);
  if(missing.length){errors.push({wave:p.wave,reason:"Not integrated",missing});continue;}
  try{
-  const d=JSON.parse(readFileSync(p.review,"utf8"));
-  if(d.status!=="manual-source-review-only-not-production"||!Array.isArray(d.restaurants))throw new Error("Unexpected review status");
-  const rows=new Map();
-  for(const r of d.restaurants)for(const m of r.menus)for(const row of m.items){
-   if(row.publishEligible!==false||!Number.isSafeInteger(row.priceMinor)||row.priceMinor<=0)throw new Error("Invalid price or publication flag");
-   const k=key(r.restaurantSlugCandidate,m.service,row);
-   if(rows.has(k))throw new Error("Duplicate reviewed key");
-   rows.set(k,{restaurantSlug:r.restaurantSlugCandidate,service:m.service,currency:r.currency,sourceUrl:m.source,section:row.section,name:row.name,portion:row.portion??null,priceMinor:row.priceMinor});
+  const restaurants=new Map();
+  for(const path of p.reviews){
+   const d=JSON.parse(readFileSync(path,"utf8"));
+   if(d.status!=="manual-source-review-only-not-production"||!Array.isArray(d.restaurants))throw new Error("Unexpected review status");
+   for(const r of d.restaurants){
+    const slug=r.restaurantSlugCandidate??r.restaurantSlug;
+    if(!slug)throw new Error("Missing restaurant identity");
+    // Corrected wave 4 and refreshed wave 9 snapshots replace only matching
+    // restaurant records. Wave 3 files contain distinct restaurants.
+    if(restaurants.has(slug)&&p.wave!==4&&p.wave!==9)throw new Error("Duplicate restaurant");
+    restaurants.set(slug,r);
+   }
   }
-  record.reviewedActual=rows.size;record.restaurants=d.restaurants.length;
+  const rows=new Map();
+  for(const [slug,r] of restaurants)for(const m of r.menus??[{source:r.source,service:"a-la-carte",items:r.items}]){
+   for(const row of m.items){
+    const service=row.service??m.service;
+    if(row.publishEligible!==false||!Number.isSafeInteger(row.priceMinor)||row.priceMinor<=0||!service||!m.source)throw new Error("Invalid price or publication flag");
+    const k=key(slug,service,m.source,row);
+    if(rows.has(k))throw new Error("Duplicate reviewed key: "+k);
+    rows.set(k,{restaurantSlug:slug,service,currency:r.currency,sourceUrl:m.source,section:row.section,name:row.name,portion:row.portion??null,priceMinor:row.priceMinor});
+   }
+  }
+  record.reviewedActual=rows.size;record.restaurants=restaurants.size;
+  record.hold=p.wave===25?"No fresh-source adapter yet":null;
   if(rows.size!==p.expected)throw new Error("Review count changed; revise inventory before running");
   reviews.set(p.wave,rows);
  }catch(e){errors.push({wave:p.wave,reason:String(e)});}
@@ -69,34 +101,46 @@ if(run&&errors.length===0){
   const observed=new Set();
   const duplicates=[];
   const probeReports=[];
-  for(const probe of p.probes){
-   const child=spawnSync("pnpm",["exec","tsx",probe],{
+  const tasks=p.wave===3?["old-iceland","animo","kappeli","harald","aamanns","prinsen"].map(parser=>({probe:p.probes[0],args:[parser]})):p.probes.map(probe=>({probe,args:[]}));
+  for(const {probe,args:probeArgs} of tasks){
+   const child=spawnSync("pnpm",["exec","tsx",probe,...probeArgs],{
     cwd:worker,encoding:"utf8",timeout:180000,maxBuffer:32*1024*1024,
     // Restrict inherited credentials; no archive token or deployment secret
     // is needed to inspect first-party public menu sources.
     env:Object.fromEntries(Object.entries(process.env).filter(([k])=>["PATH","HOME","USERPROFILE","TMPDIR","TEMP","TMP","SYSTEMROOT","LANG","LC_ALL","CI"].includes(k))),
    });
-   const report={probe,exitCode:child.status,observed:0,held:[],errors:[]};
+   const report={probe,args:probeArgs,exitCode:child.status,observed:0,held:[],errors:[]};
    probeReports.push(report);
    try{
     if(child.error)throw child.error;
     const data=JSON.parse(child.stdout);
-    if(data.publication!=="none"||!Array.isArray(data.restaurants))throw new Error("Unexpected probe output; manual review required");
+    if(data.publication!=="none")throw new Error("Unexpected publication flag");
     report.held=data.held??[];
     report.errors=data.errors??[];
-    for(const r of data.restaurants){
-     if(!Array.isArray(r.items)||!/^[a-f0-9]{64}$/iu.test(r.rawSha256??""))throw new Error("Missing source digest or rows");
-     if(typeof r.observedAt!=="string"||!Number.isFinite(Date.parse(r.observedAt)))throw new Error("Missing observation time");
-     for(const row of r.items){
-      if(row.publishEligible!==false)throw new Error("Unexpected publication eligibility");
-      const k=key(r.restaurantSlug,r.service,row);
-      const baseline=expected.get(k);
-      if(!baseline||baseline.currency!==r.currency||baseline.sourceUrl!==r.sourceUrl)throw new Error("Source or reviewed key drift: "+k);
-      if(observed.has(k))duplicates.push(k);
-      else{observed.add(k);report.observed++;}
+    if(!Array.isArray(report.errors))throw new Error("Unexpected error schema");
+    const candidates=Array.isArray(data.restaurants)?data.restaurants:data.restaurantSlug?[data]:[];
+    if(!candidates.length)throw new Error("Missing source reports");
+    const pending=new Set();
+    for(const restaurant of candidates){
+     const menus=Array.isArray(restaurant.menus)?restaurant.menus.map(m=>({...restaurant,...m,menus:undefined})): [restaurant];
+     for(const r of menus){
+      if(!Array.isArray(r.items)||!/^[a-f0-9]{64}$/iu.test(r.rawSha256??""))throw new Error("Missing source digest or rows");
+      if(typeof r.observedAt!=="string"||!Number.isFinite(Date.parse(r.observedAt)))throw new Error("Missing observation time");
+      for(const row of r.items){
+       if(row.publishEligible!==false)throw new Error("Unexpected publication eligibility");
+       const k=key(r.restaurantSlug,row.service??r.service??"a-la-carte",r.sourceUrl,row);
+       const baseline=expected.get(k);
+       if(!baseline||baseline.currency!==r.currency)throw new Error("Source or reviewed key drift: "+k);
+       if(pending.has(k))throw new Error("Duplicate key within probe: "+k);
+       pending.add(k);
+      }
      }
     }
-    if(child.status!==0)throw new Error("Probe failed or partial result");
+    if(child.status!==0||report.errors.length)throw new Error("Probe failed or partial result");
+    for(const k of pending){
+     if(observed.has(k))duplicates.push(k);
+     else{observed.add(k);report.observed++;}
+    }
    }catch(e){
     errors.push({wave:p.wave,probe,reason:String(e)});
     report.errors=[...report.errors,String(e)];
@@ -112,6 +156,6 @@ console.log(JSON.stringify({
  status:errors.length?"incomplete-review":run?"source-observation-report":"inventory-only",
  publication:"none",activationAllowed:false,
  reviewedExpected:plan.reduce((n,w)=>n+w.expected,0),
- inventory,results,errors,
+ priorPilot:pilot,inventory,results,errors,
 },null,2));
 if(errors.length)process.exitCode=1;
