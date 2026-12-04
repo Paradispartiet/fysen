@@ -323,7 +323,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           {facts && !facts.identity && <section className={styles.profileInfo} aria-label="Om restauranten">
             <h3>Om restauranten</h3>{facts.description && <p>{facts.description}</p>}
             <div className={styles.sourceLinks}>{facts.phone && <a href={"tel:" + facts.phone}>Ring {facts.phone}</a>}{facts.email && <a href={"mailto:" + facts.email}>E-post</a>}{facts.galleryUrl && <a href={facts.galleryUrl} target="_blank" rel="noopener noreferrer">Restaurantens egne bilder ↗</a>}</div>
-            {facts.hours && <><h4>Åpningstider</h4><dl className={styles.profileHours}>{facts.hours.map(row => <div key={row.days}><dt>{row.days}</dt><dd>{row.time}</dd></div>)}</dl>{facts.hoursNote && <p>{facts.hoursNote}</p>}</>}
+            {facts.hours && <><h4>Åpningstider</h4><dl className={styles.profileHours}>{facts.hours.map(row => <div key={row.days}><dt>{row.days}</dt><dd>{row.time}</dd></div>)}</dl></>}{facts.hoursNote && <p>{facts.hoursNote}</p>}
             <p><small><a href={facts.source} target="_blank" rel="noopener noreferrer">Restaurantens opplysninger ↗</a> · Kontrollert <time dateTime={facts.checkedAt}>{facts.checkedAt}</time></small></p>
           </section>}
           <div className={styles.cardActions}>
