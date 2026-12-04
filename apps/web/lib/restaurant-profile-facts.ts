@@ -141,6 +141,293 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     hoursNote: "Kjøkkenet stenger én time før restauranten. Kontantfri.",
     website: "https://www.delicatessen.no/majorstuen", galleryUrl: "https://www.delicatessen.no/majorstuen",
   },
+  "olivia-aker-brygge-oslo": {
+    "name": "Olivia Aker Brygge",
+    "address": "Stranden 3",
+    "checkedAt": "2026-12-04",
+    "source": "https://oliviarestauranter.no/restauranter/aker-brygge/",
+    "cuisine": "Italiensk kjøkken",
+    "description": "Italiensk restaurant inspirert av Napoli, i de tidligere verkstedhallene ved fjorden.",
+    "phone": "+4721090253",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–23.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.00–00.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.30"
+      }
+    ],
+    "email": "akerbrygge@olivia.no",
+    "hoursNote": "Se avdelingens nettside for juleavvik.",
+    "website": "https://oliviarestauranter.no/restauranter/aker-brygge/",
+    "galleryUrl": "https://oliviarestauranter.no/restauranter/aker-brygge/"
+  },
+  "olivia-eger-oslo": {
+    "name": "Olivia Eger",
+    "address": "Karl Johans gate 23, 0159 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://oliviarestauranter.no/restauranter/eger/",
+    "cuisine": "Italiensk kjøkken",
+    "description": "Roma-inspirert restaurant over tre etasjer ved Egertorget.",
+    "phone": "+4721525319",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–23.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.00–00.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.00"
+      }
+    ],
+    "email": "eger@olivia.no",
+    "hoursNote": "Se avdelingens nettside for juleavvik.",
+    "website": "https://oliviarestauranter.no/restauranter/eger/",
+    "galleryUrl": "https://oliviarestauranter.no/restauranter/eger/"
+  },
+  "olivia-hegdehaugsveien-oslo": {
+    "name": "Olivia Hegdehaugsveien",
+    "address": "Hegdehaugsveien 34, 0352 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://oliviarestauranter.no/restauranter/hegdehaugsveien/",
+    "cuisine": "Italiensk kjøkken",
+    "description": "Parma-inspirert restaurant i Homansbyen med vinterhage og uteservering.",
+    "phone": "+4721525269",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–22.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.00–23.30"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.00"
+      }
+    ],
+    "email": "hegdehaugsveien@olivia.no",
+    "hoursNote": "Kjøkkenets tider avviker. Se avdelingens nettside for juleavvik.",
+    "website": "https://oliviarestauranter.no/restauranter/hegdehaugsveien/",
+    "galleryUrl": "https://oliviarestauranter.no/restauranter/hegdehaugsveien/"
+  },
+  "olivia-ostbanehallen-oslo": {
+    "name": "Olivia Østbanehallen",
+    "address": "Jernbanetorget 1, 0154 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://oliviarestauranter.no/restauranter/ostbanehallen/",
+    "cuisine": "Italiensk kjøkken",
+    "description": "Milano-inspirert restaurant i den historiske stasjonshallen, med uteservering mot Operahuset.",
+    "phone": "+4721090254",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–23.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.00–00.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.00"
+      }
+    ],
+    "hoursNote": "Se avdelingens nettside for juleavvik.",
+    "website": "https://oliviarestauranter.no/restauranter/ostbanehallen/",
+    "galleryUrl": "https://oliviarestauranter.no/restauranter/ostbanehallen/"
+  },
+  "olivia-tjuvholmen-oslo": {
+    "name": "Olivia Tjuvholmen",
+    "address": "Bryggegangen 4, 0252 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://oliviarestauranter.no/restauranter/tjuvholmen/",
+    "cuisine": "Italiensk kjøkken",
+    "description": "Venezia-inspirert restaurant ved vannet med eget område for private selskaper.",
+    "phone": "+4721090298",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–22.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.00"
+      }
+    ],
+    "email": "tjuvholmen@olivia.no",
+    "hoursNote": "Kjøkkenets tider avviker. Se avdelingens nettside for juleavvik.",
+    "website": "https://oliviarestauranter.no/restauranter/tjuvholmen/",
+    "galleryUrl": "https://oliviarestauranter.no/restauranter/tjuvholmen/"
+  },
+  "dognvill-bjorvika-oslo": {
+    "name": "Døgnvill Bjørvika",
+    "address": "Operagata 6, 0150 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.dognvillburger.no/kontakt",
+    "cuisine": "Burgere",
+    "description": "Burgerrestaurant i Bjørvika.",
+    "phone": "+4722176000",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.30–22.00"
+      },
+      {
+        "days": "Fredag",
+        "time": "11.30–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "12.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "13.00–22.00"
+      }
+    ],
+    "email": "post@dognvillbjorvika.no",
+    "hoursNote": "Kjøkkenet stenger én time før restauranten.",
+    "website": "https://www.dognvillburger.no/restaurant/bjorvika"
+  },
+  "dognvill-tjuvholmen-oslo": {
+    "name": "Døgnvill Tjuvholmen",
+    "address": "Lille Stranden 10, 0252 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.dognvillburger.no/kontakt",
+    "cuisine": "Burgere",
+    "description": "Burgerrestaurant ved sjøen på Tjuvholmen.",
+    "phone": "+4722830001",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.30–22.00"
+      },
+      {
+        "days": "Fredag",
+        "time": "11.30–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "12.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "13.00–22.00"
+      }
+    ],
+    "email": "post@dognvilltjuvholmen.no",
+    "hoursNote": "Kjøkkenet stenger én time før restauranten.",
+    "website": "https://www.dognvillburger.no/restaurant/tjuvholmen"
+  },
+  "dognvill-vulkan-oslo": {
+    "name": "Døgnvill Vulkan",
+    "address": "Vulkan 12, 0178 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.dognvillburger.no/kontakt",
+    "cuisine": "Burgere",
+    "description": "Burgerrestaurant i Vulkan-området.",
+    "phone": "+4721385010",
+    "hours": [
+      {
+        "days": "Mandag, onsdag–torsdag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Tirsdag og fredag",
+        "time": "15.00–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "12.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "13.00–22.00"
+      }
+    ],
+    "email": "post@dognvillburger.no",
+    "hoursNote": "Kjøkkenet stenger én time før restauranten.",
+    "website": "https://www.dognvillburger.no/restaurant/vulkan"
+  },
+  "tasty-thai-bislett-oslo": {
+    "name": "Tasty Thai Bislett",
+    "address": "Thereses gate 51E, 0354 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://tasty-thai.no/avdelinger/",
+    "cuisine": "Thailandsk kjøkken",
+    "description": "Thailandske wok-, karri- og nudelretter på Bislett.",
+    "phone": "+4722460400",
+    "hours": [
+      {
+        "days": "Mandag–søndag",
+        "time": "15.00–21.30"
+      }
+    ],
+    "hoursNote": "Telefonnummeret er felles for de tre avdelingene.",
+    "website": "https://tasty-thai.no/avdelinger/"
+  },
+  "tasty-thai-gronland-oslo": {
+    "name": "Tasty Thai Grønland",
+    "address": "Grønland 12B, 0188 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://tasty-thai.no/avdelinger/",
+    "cuisine": "Thailandsk kjøkken",
+    "description": "Thailandsk restaurant på Grønland med samme thai-meny som Bislett.",
+    "phone": "+4722460400",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "15.00–00.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "15.00–23.00"
+      }
+    ],
+    "hoursNote": "Telefonnummeret er felles for de tre avdelingene.",
+    "website": "https://tasty-thai.no/avdelinger/"
+  },
+  "tasty-thai-stovner-senter-oslo": {
+    "name": "Tasty Thai Stovner Senter",
+    "address": "Stovner Senter 3, 0985 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://tasty-thai.no/avdelinger/",
+    "cuisine": "Thai, sushi og grill",
+    "description": "Thailandske retter, grillretter og Sushi by Chef Edu med blant annet maki og sashimi.",
+    "phone": "+4722460400",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "13.00–21.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "15.00–21.00"
+      }
+    ],
+    "hoursNote": "Telefonnummeret er felles for de tre avdelingene.",
+    "website": "https://tasty-thai.no/avdelinger/"
+  },
 };
 
 export function findRestaurantProfileFacts(restaurant: { slug: string; name: string; address: string }): RestaurantProfileFacts | undefined {
