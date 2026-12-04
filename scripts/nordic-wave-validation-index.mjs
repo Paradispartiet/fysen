@@ -12,8 +12,8 @@ const worker=resolve(root,"apps/menu-worker");
 const waves=[
  [3,1473,160,["food"]],
  [4,1474,140,["is-se","kolme"]],
- [5,1477,173,["is-fi"]],
- [6,1479,172,["html"]],
+ [5,1477,173,["is-fi","seasonal-html"]],
+ [6,1479,172,["html","kronborg-html"]],
  [7,1480,158,["messinn-pdf","sorgenfri-html"]],
  [8,1484,132,["amalie-html","hantverket-html","kopar-zetor-html"]],
  [9,1486,138,["fiskmarkadurinn-koefoed-html","knut-html","lasipalatsi-html"]],

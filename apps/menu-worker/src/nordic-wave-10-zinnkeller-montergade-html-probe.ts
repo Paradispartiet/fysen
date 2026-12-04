@@ -71,6 +71,7 @@ function montergade(html:string,menu:Menu){
  const $=load(html);
  const text=norm(extractHtmlVisibleText(html));
  if(!text.includes("møntergade 19, 1116 københavn k"))fail("Restaurant identity changed");
+ if(!text.includes("11.30 til 15.00")||(!lunch&&!text.includes("18.00 til 21.00")))fail("Kitchen service hours changed");
  const rows=menu.items;
  const results:(Row&{sourceTitle:string;priceScope:string})[]=[];
  if(lunch){

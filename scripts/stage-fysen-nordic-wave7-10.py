@@ -97,11 +97,17 @@ SCOPE = [
  (21,"hermans-stockholm","weekday-lunch-buffet",1),
  (21,"hermans-stockholm","dinner-and-weekend-buffet",1),
  (21,"hermans-stockholm","desserts",3),
+ (5,"karla-dantes-plads-kobenhavn","lunch",38),
+ (5,"karla-dantes-plads-kobenhavn","dinner",30),
+ (5,"karla-dantes-plads-kobenhavn","children",6),
+ (5,"borgmastarn-stora-nygatan-stockholm","a-la-carte",20),
+ (6,"kronborg-brolaeggerstraede-kobenhavn","lunch",43),
+ (6,"kronborg-brolaeggerstraede-kobenhavn","christmas-lunch-package",2),
 ]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
-MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope"}
+MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope","serviceOverride","validIntervals"}
 def require(ok,message):
     if not ok: raise ValueError(message)
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
@@ -145,7 +151,12 @@ def review(wave,slug,service,source=None):
     r=matches[0]
     menus=[m for m in r["menus"] if m["service"]==service and (source is None or m["source"]==source)]
     require(len(menus)==1,"Reviewed service missing or ambiguous")
-    return r,menus[0],path.name
+    m=menus[0]
+    if slug=="borgmastarn-stora-nygatan-stockholm":
+        excluded=[x for x in m["items"] if x.get("portion")]
+        require(len(excluded)==4 and {x["name"] for x in excluded}=={"Toast Skagen","Chevre Chaud"} and {x["portion"] for x in excluded}=={"first listed price","second listed price"},"Unexpected held Borgmästar’n scope")
+        m=dict(m,items=[x for x in m["items"] if not x.get("portion")])
+    return r,m,path.name
 
 def evidence(directory,wave,slug,menu,currency,city):
     hits=[]
@@ -185,6 +196,14 @@ def evidence(directory,wave,slug,menu,currency,city):
     require(t.tzinfo is not None and timedelta(0)<=now-t<=timedelta(hours=2),"Stale or future source proof")
     day=now.astimezone(ZoneInfo(ZONES[currency])).date().isoformat()
     require(menu.get("validFrom","0001-01-01")<=day<=menu.get("validUntil","9999-12-31"),"Reviewed menu outside date range")
+    if "validIntervals" in menu:
+        require(menu["validIntervals"]==[["2026-10-23","2026-12-23"],["2026-12-27","2026-12-30"]] and "2026-10-23"<=day<="2026-12-23" and all(x.get("validFrom")=="2026-10-23" and x.get("validUntil")=="2026-12-23" for x in q["items"]),"Unverified holiday interval")
+    if "serviceOverride" in menu:
+        o=menu["serviceOverride"]; op=q.get("serviceOverrideProof",{})
+        require(o["from"]<=day<=o["through"] and op.get("url")==o["source"] and re.fullmatch(r"[0-9a-f]{64}",op.get("rawSha256","")),"Missing current service override")
+        ot=datetime.fromisoformat(op["observedAt"].replace("Z","+00:00"))
+        require(ot.tzinfo is not None and timedelta(0)<=now-ot<=timedelta(hours=2) and abs(ot-t)<=timedelta(minutes=10),"Service override proof stale")
+        require(all(x.get("validFrom")==o["from"] and x.get("validUntil")==o["through"] and x.get("localService",{}).get("start")=="11:00" and x.get("localService",{}).get("end")=="14:00" for x in q["items"]),"Service override mismatch")
     for k in ("validFrom","validUntil"):
         if k in menu:
             require(q.get(k)==menu[k] or (q.get(k) is None and q.get("items") and all(row.get(k)==menu[k] for row in q["items"])),"Proof validity mismatch: "+k)
@@ -205,7 +224,7 @@ def compare(menu,q,count):
         if menu["scope"]=="Up to 12 years old":
             require(all(x.get("maximumAge")==12 for x in actual),"Missing maximum age proof")
         else:
-            require(menu["scope"] in ("under 12 years","Under 12") and all(str(x.get("scope","")).lower() in ("under 12","under 12 years") for x in actual),"Unsupported or unverified age restriction")
+            require(menu["scope"] in ("under 12 years","Under 12","under 12; all day") and all(str(x.get("scope","")).lower() in ("under 12","under 12 years") for x in actual),"Unsupported or unverified age restriction")
     require(len(expected)==len(actual)==count,"Unexpected source count")
     require(all(set(row)<=ROW_FIELDS and row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0 for row in expected),"Invalid or unsupported reviewed row")
     bykey={row_key(r):r for r in actual}
@@ -258,7 +277,10 @@ def labels(menu,row,observed):
         result.append("Minst "+str(n)+" personer")
     if observed.get("wholePartyRequired"): result.append("Hele bordet må bestille")
     if observed.get("advanceOrder") or observed.get("advanceOrderRequired"): result.append("Forhåndsbestilling")
-    if menu.get("scope") in ("under 12 years","Under 12"): result.append("For barn under 12 år")
+    if menu.get("scope") in ("under 12 years","Under 12","under 12; all day"): result.append("For barn under 12 år")
+    if menu.get("scope")=="under 12; all day":
+        require(observed.get("allDay") is True,"All-day service not verified")
+        result.append("Serveres hele dagen")
     if menu.get("scope")=="Up to 12 years old": result.append("Barnemeny til 12-årsalderen")
     if row.get("number"): result.append("Rett nr. "+str(row["number"]))
     if row.get("condition"): result.append("Menyvilkår: "+row["condition"])
@@ -272,6 +294,9 @@ def labels(menu,row,observed):
     if observed.get("servingSize")=="starter-for-one": result.append("Forrett for én")
     if observed.get("includedSide") is True: result.append("Valgfritt tilbehør inkludert")
     if row.get("page"): result.append("Menyside "+str(row["page"]))
+    if "validIntervals" in menu or "serviceOverride" in menu:
+        result.append("Serveringsvilkår "+observed["validFrom"]+"–"+observed["validUntil"])
+    if observed.get("priceScope") in ("complete-menu","per-person-set-menu"): result.append("Samlet menypris"+(" per person" if observed["priceScope"]=="per-person-set-menu" else ""))
     if "validFrom" in menu: result.append("Meny fra "+menu["validFrom"])
     if "validUntil" in menu: result.append("Meny til "+menu["validUntil"])
     # All candidates are historical menu observations, not service guarantees.
@@ -314,7 +339,7 @@ def stage(base,target,reviewed,menus):
                 if isinstance(menu["localService"],str): note+="; Servering: "+menu["localService"]
             new["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,note,"",currency])
             checks.append({"restaurantSlug":slug,"city":city,"sourceUrl":source,"name":row["name"],"currency":currency,"priceMinor":row["priceMinor"],"priceNote":note})
-        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"corroboration":q.get("corroboration"),"identityProof":q.get("identityProof")})
+        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"corroboration":q.get("corroboration"),"identityProof":q.get("identityProof"),"serviceOverrideProof":q.get("serviceOverrideProof")})
     require(max(times)-min(times)<=timedelta(minutes=10),"Incoherent restaurant source snapshots")
     require(len({(x["sourceUrl"],x["name"],x["priceMinor"],x["priceNote"]) for x in checks})==len(checks),"Duplicate archive offer")
     for k,n in (("restaurants",1),("sources",len(sources)),("items",len(checks))):
