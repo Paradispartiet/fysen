@@ -144,6 +144,7 @@ async function main(){
           const m=r.menus.find(m=>m.service===service);
           if(!m||m.source!==s.source)throw new Error("Unexpected menu source");
           let items;
+          let corroboration:{url:string;observedAt:string;rawSha256:string}|undefined;
           if(s.currency==="ISK")items=thai(response.body,m);
           else if(service==="christmas-preorder")items=toldChristmas(response.body,m);
           else{
@@ -152,8 +153,9 @@ async function main(){
             const en=await fetch(url);
             if(en.kind!=="content")throw new Error("English corroboration unavailable");
             items=toldLunch(response.body,m,en.body);
+            corroboration={url,observedAt:en.fetchedAt,rawSha256:en.rawSha256};
           }
-          restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items});
+          restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...(corroboration?{corroboration}:{}),items});
         }catch(error:unknown){errors.push({restaurantSlug:s.slug,service,error:error instanceof Error?error.message:String(error)});}
       }
     }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:"all",error:error instanceof Error?error.message:String(error)});}

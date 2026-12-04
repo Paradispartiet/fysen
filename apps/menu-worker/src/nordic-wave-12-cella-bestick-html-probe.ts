@@ -139,11 +139,13 @@ async function main(){
     try{
       const r=review.restaurants.find(r=>r.restaurantSlugCandidate===s.slug);
       if(!r||r.currency!==s.currency)throw new Error("Unexpected restaurant identity");
+      let identityProof:{url:string;observedAt:string;rawSha256:string}|undefined;
       if(s.currency==="EUR"){
         const contact=await fetchSource("https://www.ravintolacella.fi/contact/");
         if(contact.kind!=="content")throw new Error("Cella address unavailable");
         const t=norm(extractHtmlVisibleText(contact.body));
         requireText(t,"Fleminginkatu 15");requireText(t,"00500 Helsinki");
+        identityProof={url:"https://www.ravintolacella.fi/contact/",observedAt:contact.fetchedAt,rawSha256:contact.rawSha256};
       }
       const response=await fetchSource(s.source);
       if(response.kind!=="content")throw new Error("Source unavailable");
@@ -152,7 +154,7 @@ async function main(){
           const m=r.menus.find(m=>m.service===service);
           if(!m||m.source!==s.source)throw new Error("Unexpected service source");
           const items=s.currency==="EUR"?cella(response.body,m):bestick(response.body,m,response.fetchedAt);
-          restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items});
+          restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...(identityProof?{identityProof}:{}),items});
         }catch(error:unknown){errors.push({restaurantSlug:s.slug,service,error:error instanceof Error?error.message:String(error)});}
       }
     }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:"all",error:error instanceof Error?error.message:String(error)});}

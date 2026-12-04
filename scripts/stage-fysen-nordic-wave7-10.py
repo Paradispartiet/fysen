@@ -77,11 +77,21 @@ SCOPE = [
  (24,"fjallkonan-hafnarstraeti-reykjavik","lunch-and-dinner",39),
  (25,"rioni-erottaja-helsinki","a-la-carte",29),
  (25,"rioni-erottaja-helsinki","set-menu",4),
+ (12,"cella-helsinki","a-la-carte",40),
+ (12,"cella-helsinki","children",5),
+ (13,"told-og-snaps-toldbodgade-kobenhavn","lunch",28),
+ (14,"manala-dagmarinkatu-helsinki","a-la-carte",10,"https://www.manala.fi/fi/menu/alkuruuat-ja-salaatit/"),
+ (14,"manala-dagmarinkatu-helsinki","a-la-carte",13,"https://www.manala.fi/menu/main-courses/"),
+ (14,"manala-dagmarinkatu-helsinki","pizza",22),
+ (14,"manala-dagmarinkatu-helsinki","dessert",3),
+ (14,"manala-dagmarinkatu-helsinki","children",6),
+ (14,"manala-dagmarinkatu-helsinki","set-menu",1),
+ (14,"zeleste-store-strandstraede-kobenhavn","lunch-and-dinner",16),
 ]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant"}
-MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource"}
+MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope"}
 def require(ok,message):
     if not ok: raise ValueError(message)
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
@@ -145,6 +155,8 @@ def row_key(row):
 def compare(menu,q,count):
     require(set(menu)<=MENU_FIELDS,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
+    if "scope" in menu:
+        require(menu["service"]=="children" and menu["scope"] in ("under 12 years","Under 12") and all(str(x.get("scope","")).lower() in ("under 12","under 12 years") for x in actual),"Unsupported or unverified age restriction")
     require(len(expected)==len(actual)==count,"Unexpected source count")
     require(all(set(row)<=ROW_FIELDS and row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0 for row in expected),"Invalid or unsupported reviewed row")
     bykey={row_key(r):r for r in actual}
@@ -197,6 +209,11 @@ def labels(menu,row,observed):
         result.append("Minst "+str(n)+" personer")
     if observed.get("wholePartyRequired"): result.append("Hele bordet må bestille")
     if observed.get("advanceOrder") or observed.get("advanceOrderRequired"): result.append("Forhåndsbestilling")
+    if menu.get("scope") in ("under 12 years","Under 12"): result.append("For barn under 12 år")
+    if isinstance(local,dict) and local.get("weekdaysStart") and local.get("weekends")=="all-day-during-service":
+        result.append("Hverdager fra "+local["weekdaysStart"]+"; helg i hele serveringstiden")
+    if isinstance(local,dict) and isinstance(local.get("sunThu"),dict) and isinstance(local.get("friSat"),dict):
+        result.append("Søn–tor "+local["sunThu"]["start"]+"–"+local["sunThu"]["kitchenEnd"]+"; fre–lør "+local["friSat"]["start"]+"–"+local["friSat"]["kitchenEnd"])
     if observed.get("servingSize")=="starter-for-one": result.append("Forrett for én")
     if observed.get("includedSide") is True: result.append("Valgfritt tilbehør inkludert")
     if row.get("page"): result.append("Menyside "+str(row["page"]))
@@ -229,8 +246,11 @@ def stage(base,target,reviewed,menus):
         observed={row_key(row):row for row in q["items"]}
         for row in rows:
             proof_row=observed[row_key(row)]
-            if proof_row.get("activationBlocked"):
-                activation_holds.append({"service":menu["service"],"name":row["name"],"reason":proof_row["activationBlocked"]})
+            reason=proof_row.get("activationBlocked")
+            if proof_row.get("portionEvidence")=="inferred-from-general-blini-rule-review-required":
+                reason="vegetarian-blini-portion-requires-explicit-confirmation"
+            if reason:
+                activation_holds.append({"service":menu["service"],"name":row["name"],"reason":reason})
             note=labels(menu,row,proof_row)
             if menu.get("localService") and q.get("localService")==menu["localService"]:
                 note+="; Servering: "+menu["localService"]

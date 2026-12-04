@@ -534,8 +534,11 @@
         }
       ],
       "notes": [
-        "Unlabeled double prices in starters section held; independently listed vegetarian borscht price retained. Explicit general blini portion rule used for vegetarian blini variants; reconfirm before import. No price inferred for daily dishes or included side options. Confirm canonical address."
-      ]
+        "Unlabeled double prices in starters section held; independently listed vegetarian borscht price retained. Explicit general blini portion rule used for vegetarian blini variants; reconfirm before import. No price inferred for daily dishes or included side options. Confirm canonical address.",
+        "Address candidate from existing contact-page probe; fresh exact address proof required before staging."
+      ],
+      "address": "Fleminginkatu 15, 00500 Helsinki, Finland",
+      "addressSource": "https://www.ravintolacella.fi/contact/"
     },
     {
       "restaurantSlugCandidate": "kanalen-wilders-plads-kobenhavn",
