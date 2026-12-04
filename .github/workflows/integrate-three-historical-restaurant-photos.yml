@@ -1,0 +1,110 @@
+name: Integrate three verified historical restaurant photos
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/integrate-three-historical-restaurant-photos.yml"
+permissions:
+  contents: write
+  actions: read
+jobs:
+  integrate:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'restaurant-photo-historic-batch-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3c88fb5eaf88da7d6cea40a942d176aec1b91617'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: punjab-tandoori-licensed-original
+          run-id: 47407548035
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/punjab
+      - uses: actions/download-artifact@v4
+        with:
+          name: brasserie-france-statholdergaarden-originals
+          run-id: 47415124703
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/two
+      - name: Verify pinned originals and bind historical photos to exact addresses
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          rows=[(root/"punjab",json.loads((root/"punjab/manifest.json").read_text()),"punjab-tandoori","fda2cc7bf24f5beba00d314ee80ca0d6496f69da4c6dcdd87ebe9fd6356e7062",15881668441)]
+          manifests=json.loads((root/"two/manifest.json").read_text())
+          pinned={"brasserie-france":"01d1edbf89e15ed5309136cf9c55e0fceaeab64449c06df4fa262d419e88bc61","statholdergaarden":"49be5690fafff51f3cd03343c804e1adf985317dbafa5de16581f7343fd6b8ca"}
+          assert {x["directory"] for x in manifests} == set(pinned) and len(manifests)==2
+          rows += [(root/"two",r,r["directory"],pinned[r["directory"]],15883734850) for r in manifests]
+          reg=pathlib.Path("apps/web/lib/restaurant-visuals.ts")
+          source=reg.read_text()
+          test=pathlib.Path("apps/web/tests/restaurant-visuals.test.mjs")
+          tests=test.read_text()
+          for folder,r,directory,digest,artifact in rows:
+              data=(folder/r["file"]).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==r["sha256"]==digest and len(data)==r["bytes"]
+              catalog=json.loads(pathlib.Path("apps/menu-worker/catalog",r["slug"]+".json").read_text())["restaurant"]
+              assert all(catalog[k]==r[k] for k in ("slug","name","address"))
+              dest=pathlib.Path("apps/web/public/restaurants",directory)
+              dest.mkdir(parents=True,exist_ok=True)
+              image=dest/"exterior.jpg"
+              assert not image.exists()
+              image.write_bytes(data)
+              (dest/"photo-source.json").write_text(json.dumps({**r,"status":"original unchanged; historical","artifactId":artifact},ensure_ascii=False,indent=2)+"\n")
+              label=r.get("exteriorLabel","Historisk fasade")
+              fields={"exterior":"/restaurants/"+directory+"/exterior.jpg","exteriorOriginal":"/restaurants/"+directory+"/exterior.jpg","exteriorLabel":label,"sourceUrl":r["sourceUrl"],"photoCredit":r["photoCredit"],"photoDate":r["photoDate"],"licenseUrl":r["licenseUrl"],"licenseLabel":r.get("licenseLabel","CC BY-SA 3.0")}
+              values="".join("  "+k+": "+json.dumps(v,ensure_ascii=False)+",\n" for k,v in fields.items())
+              if directory=="punjab-tandoori":
+                  anchor="function normalized(value: string): string {"
+                  assert source.count(anchor)==1 and "const punjabTandooriPhoto" not in source
+                  source=source.replace(anchor,"const punjabTandooriPhoto = {\n  logo: null,\n  interior: null,\n"+values+"} as const;\n\n"+anchor)
+                  anchor="  const name = normalized(restaurant.name);"
+                  assert source.count(anchor)==1
+                  source=source.replace(anchor,anchor+'\n  if (name === "punjab tandoori" && /^grønland 24(?:$| (?:0188(?: oslo)?|oslo)$)/u.test(address)) return punjabTandooriPhoto;')
+              else:
+                  import re
+                  key={"brasserie-france":"brasserieFranceLogo","statholdergaarden":"statholdergaardenLogo"}[directory]
+                  pattern=r"const "+key+r" = \{[\s\S]*?\} as const;"
+                  match=re.search(pattern,source)
+                  assert match and "exterior: null," in match[0]
+                  original=match[0]
+                  prior=re.search(r'  sourceUrl: ("[^"]+"),\n',original)
+                  assert prior
+                  revised=original.replace("  exterior: null,\n","").replace(prior[0],"  logoSourceUrl: "+prior[1]+",\n"+values)
+                  source=source.replace(original,revised,1)
+              name=json.dumps(r["name"],ensure_ascii=False); address=json.dumps(r["address"],ensure_ascii=False)
+              tests+="\ntest("+json.dumps(directory+" historical photo retains identity and attribution")+", () => {\n"
+              tests+="  const p=restaurantVisuals({name:"+name+",address:"+address+"});\n"
+              for k,v in fields.items(): tests+="  assert.equal(p?."+k+","+json.dumps(v,ensure_ascii=False)+");\n"
+              if directory!="punjab-tandoori": tests+="  assert.ok(p.logo);\n"
+              tests+="  assert.equal(restaurantVisuals({name:"+name+",address:\"Wrong address\"}),null);\n  assert.equal(restaurantVisuals({name:\"Wrong restaurant\",address:"+address+"}),null);\n});\n"
+          reg.write_text(source)
+          test.write_text(tests)
+          art=pathlib.Path("apps/web/components/map-restaurant-artwork.tsx")
+          source=art.read_text()
+          anchor=" · Nedskalert, uten beskjæring</span>"
+          assert source.count(anchor)==1
+          source=source.replace(anchor,' · {scene.original === scene.path ? "Originalfoto, uendret" : "Nedskalert, uten beskjæring"}</span>')
+          anchor='{licenseUrl.includes("/publicdomain/") ? "Public domain" : (licenseUrl.includes("/by-sa/") ? "CC BY-SA " : "CC BY ") + (licenseUrl.match(/\\/by(?:-sa)?\\/([\\d.]+)/u)?.[1] ?? "")}'
+          assert source.count(anchor)==1
+          source=source.replace(anchor,'{"licenseLabel" in scene.credit && scene.credit.licenseLabel ? scene.credit.licenseLabel : '+anchor[1:-1]+'}')
+          art.write_text(source)
+          PY
+          node --test apps/web/tests/restaurant-visuals.test.mjs
+          node --test apps/web/tests/restaurant-map-export.test.mjs
+      - name: Commit only three reviewed photos and bindings to isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/{punjab-tandoori,brasserie-france,statholdergaarden}/ apps/web/lib/restaurant-visuals.ts apps/web/components/map-restaurant-artwork.tsx apps/web/tests/restaurant-visuals.test.mjs
+          git diff --cached --stat
+          git commit -m 'Integrate three licensed historical restaurant originals, preserving logos and profiles'
+          git push origin HEAD:refs/heads/restaurant-photo-three-verified-20261204
