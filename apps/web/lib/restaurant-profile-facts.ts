@@ -977,6 +977,292 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "website": "https://sushidinner.no/",
     "galleryUrl": "https://sushidinner.no/"
   },
+  "sabi-sushi-frogner-oslo": {
+    "name": "Sabi Sushi Frogner",
+    "address": "Bygdøy allé 63B, 0265 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nettbutikk.sabi.no/places",
+    "cuisine": "Sushi",
+    "description": "Sabi Sushi-avdelingen på Frogner. Sushi kan bestilles via kjedens nettbutikk.",
+    "website": "https://sabi.no/restauranter/",
+    "orderUrl": "https://nettbutikk.sabi.no/places",
+    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+  },
+  "sabi-sushi-grunerlokka-oslo": {
+    "name": "Sabi Sushi Grünerløkka",
+    "address": "Korsgata 25A, 0551 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nettbutikk.sabi.no/places",
+    "cuisine": "Sushi",
+    "description": "Sabi Sushi-avdelingen på Grünerløkka. Sushi kan bestilles via kjedens nettbutikk.",
+    "website": "https://sabi.no/restauranter/",
+    "orderUrl": "https://nettbutikk.sabi.no/places",
+    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+  },
+  "sabi-sushi-holtet-oslo": {
+    "name": "Sabi Sushi Holtet",
+    "address": "Kongsveien 91, 1177 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nettbutikk.sabi.no/places",
+    "cuisine": "Sushi",
+    "description": "Sabi Sushi-avdelingen på Holtet. Sushi kan bestilles via kjedens nettbutikk.",
+    "website": "https://sabi.no/restauranter/",
+    "orderUrl": "https://nettbutikk.sabi.no/places",
+    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+  },
+  "sabi-sushi-manglerud-oslo": {
+    "name": "Sabi Sushi Manglerud",
+    "address": "Plogveien 6, 0679 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nettbutikk.sabi.no/places",
+    "cuisine": "Sushi",
+    "description": "Sabi Sushi-avdelingen på Manglerud. Sushi kan bestilles via kjedens nettbutikk.",
+    "website": "https://sabi.no/restauranter/",
+    "orderUrl": "https://nettbutikk.sabi.no/places",
+    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+  },
+  "sabi-sushi-skoyen-oslo": {
+    "name": "Sabi Sushi Skøyen",
+    "address": "Harbitzalléen 19, 0275 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nettbutikk.sabi.no/places",
+    "cuisine": "Sushi",
+    "description": "Sabi Sushi-avdelingen på Skøyen. Sushi kan bestilles via kjedens nettbutikk.",
+    "website": "https://sabi.no/restauranter/",
+    "orderUrl": "https://nettbutikk.sabi.no/places",
+    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+  },
+  "sabi-sushi-storo-oslo": {
+    "name": "Sabi Sushi Storo",
+    "address": "Nycoveien 2, 0483 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nettbutikk.sabi.no/places",
+    "cuisine": "Sushi",
+    "description": "Sabi Sushi-avdelingen på Storo. Sushi kan bestilles via kjedens nettbutikk.",
+    "website": "https://sabi.no/restauranter/",
+    "orderUrl": "https://nettbutikk.sabi.no/places",
+    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+  },
+  "sabi-sushi-vika-oslo": {
+    "name": "Sabi Sushi Vika",
+    "address": "Ruseløkkveien 3, 0251 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nettbutikk.sabi.no/places",
+    "cuisine": "Sushi",
+    "description": "Sabi Sushi-avdelingen på Vika. Sushi kan bestilles via kjedens nettbutikk.",
+    "website": "https://sabi.no/restauranter/",
+    "orderUrl": "https://nettbutikk.sabi.no/places",
+    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+  },
+  "sabi-sushi-vinderen-oslo": {
+    "name": "Sabi Sushi Vinderen",
+    "address": "Holmenveien 1, 0374 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nettbutikk.sabi.no/places",
+    "cuisine": "Sushi",
+    "description": "Sabi Sushi-avdelingen på Vinderen. Sushi kan bestilles via kjedens nettbutikk.",
+    "website": "https://sabi.no/restauranter/",
+    "orderUrl": "https://nettbutikk.sabi.no/places",
+    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+  },
+  "sumo-bjorvika-oslo": {
+    "name": "Sumo Bjørvika",
+    "address": "Operagata 73C, 0194 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://sumorestaurant.no/no/restaurants",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Asiatisk restaurant ved vannet i Bjørvika, med eget tatamirom.",
+    "phone": "+4740102070",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "15.00–21.00"
+      },
+      {
+        "days": "Fredag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "13.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenets ordinære serveringstider, ikke lokalets åpningstider. Jule- og nyttårsavvik finnes på restaurantens nettside.",
+    "website": "https://sumorestaurant.no/en/restaurants/bjorvika",
+    "galleryUrl": "https://sumorestaurant.no/en/restaurants/bjorvika"
+  },
+  "sumo-hegdehaugsveien-oslo": {
+    "name": "Sumo Hegdehaugsveien",
+    "address": "Hegdehaugsveien 31, 0352 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://sumorestaurant.no/no/restaurants",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Asiatisk restaurant i Hegdehaugsveien med stor uteservering.",
+    "phone": "+4790805090",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "15.00–21.30"
+      },
+      {
+        "days": "Fredag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "15.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenets ordinære serveringstider, ikke lokalets åpningstider. Jule- og nyttårsavvik finnes på restaurantens nettside.",
+    "website": "https://sumorestaurant.no/en/restaurants/hegdehaugsveien",
+    "galleryUrl": "https://sumorestaurant.no/en/restaurants/hegdehaugsveien"
+  },
+  "sumo-karl-johan-oslo": {
+    "name": "Sumo Karl Johan",
+    "address": "Karl Johans gate 45, 0162 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://sumorestaurant.no/no/restaurants",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Sushi og asiatisk mat i Oslo sentrum.",
+    "phone": "+4740001899",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–22.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenets ordinære serveringstider, ikke lokalets åpningstider. Jule- og nyttårsavvik finnes på restaurantens nettside.",
+    "website": "https://sumorestaurant.no/en/restaurants/karl-johan",
+    "galleryUrl": "https://sumorestaurant.no/en/restaurants/karl-johan"
+  },
+  "sumo-solli-plass-oslo": {
+    "name": "Sumo Solli Plass",
+    "address": "Henrik Ibsens gate 90, 0255 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://sumorestaurant.no/no/restaurants",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Restaurant på Solli plass med sushi, dumplings, poke bowls og varme asiatiske retter.",
+    "phone": "+4722547171",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–21.30"
+      },
+      {
+        "days": "Fredag",
+        "time": "11.00–22.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "14.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenets ordinære serveringstider, ikke lokalets åpningstider. Jule- og nyttårsavvik finnes på restaurantens nettside.",
+    "website": "https://sumorestaurant.no/en/restaurants/solli-plass",
+    "galleryUrl": "https://sumorestaurant.no/en/restaurants/solli-plass"
+  },
+  "sumo-storo-oslo": {
+    "name": "Sumo Storo",
+    "address": "Vitaminveien 31, 0485 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://sumorestaurant.no/no/restaurants",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Familievennlig restaurant ved Storo Storsenter med sushi og varme asiatiske retter.",
+    "phone": "+4740468600",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "15.00–21.00"
+      },
+      {
+        "days": "Fredag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "13.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenets ordinære serveringstider, ikke lokalets åpningstider. Jule- og nyttårsavvik finnes på restaurantens nettside.",
+    "website": "https://sumorestaurant.no/en/restaurants/storo",
+    "galleryUrl": "https://sumorestaurant.no/en/restaurants/storo"
+  },
+  "alex-sushi-oslo": {
+    "name": "Alex Sushi",
+    "address": "Cort Adelers gate 2, 0254 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://alexsushi.no/kontakt-oss",
+    "cuisine": "Sushi",
+    "description": "Sushirestaurant ved Solli plass, med egen takeaway.",
+    "phone": "+4722439999",
+    "email": "alex@alexsushi.no",
+    "hours": [
+      {
+        "days": "Mandag–lørdag, restaurant",
+        "time": "16.00–22.00"
+      },
+      {
+        "days": "Søndag, restaurant",
+        "time": "16.00–21.00"
+      }
+    ],
+    "hoursNote": "Siste bestilling 15 minutter før kjøkkenet stenger. Takeaway: mandag–fredag 11–21, lørdag–søndag 15–21.",
+    "website": "https://alexsushi.no/"
+  },
+  "basara-sushi-grensen-oslo": {
+    "name": "Basara Sushi Restaurant",
+    "address": "Grensen 4, 0159 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://semeny.no/sted/basarasushirestaurant1",
+    "cuisine": "Sushi",
+    "description": "Registrert meny med blant annet nigiri, uramaki, sashimi og tartar.",
+    "phone": "+4740454310",
+    "hoursNote": "Sekundær menykilde. Lokal åpningstid og egen nettside ikke verifisert. Menykilden oppgir samme gateadresse, men annet postnummer (0155)."
+  },
+  "kagayaki-oslo": {
+    "name": "Kagayaki",
+    "address": "Parkveien 1B, 0350 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://semeny.no/sted/kagayaki",
+    "cuisine": "Japansk og asiatisk mat",
+    "description": "Registrert meny med sushi, ramen, onigiri, donburi og karri.",
+    "phone": "+4791308248",
+    "hoursNote": "Telefon og utvalg fra SE MENY. Lokal åpningstid ikke verifisert."
+  },
+  "sushihjornet-adamstuen-oslo": {
+    "name": "Sushihjørnet Adamstuen",
+    "address": "Ullevålsveien 82A, 0454 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://meny.semeny.no/sted/310sushihjornetadamstuen",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Sushi og asiatiske retter i Ullevålsveien 82A på Adamstuen.",
+    "phone": "+4722114999",
+    "hoursNote": "Sekundær menykilde. Ikke koblet til Sushi Adamstuen i Ullevålsveien 95A. Lokal åpningstid og egen nettside ikke verifisert."
+  },
 };
 
 export function findRestaurantProfileFacts(restaurant: { slug: string; name: string; address: string }): RestaurantProfileFacts | undefined {
