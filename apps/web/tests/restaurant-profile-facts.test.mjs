@@ -76,3 +76,15 @@ test("fifth group preserves branch identities and distinguishes shared contact f
   assert.match(bambus[0].description, /ikke Byporten Noodles/);
   assert.match(egon[0].hoursNote, /Frokost serveres separat/);
 });
+
+test("sixth group separates verified restaurant hours from ordering service data", () => {
+  const bamboo = ["bjerke", "sagene", "skoyen"].map(id => restaurantProfileFacts["bamboo-" + id + "-oslo"]);
+  const bosu = ["carl-berner", "sannergata", "schweigaards"].map(id => restaurantProfileFacts["bosu-boba-sushi-" + id + "-oslo"]);
+  assert.equal(new Set(bamboo.map(f => f.phone)).size, 3);
+  assert.equal(new Set(bamboo.map(f => f.orderUrl)).size, 3);
+  assert.equal(new Set(bosu.map(f => f.phone)).size, 3);
+  assert.ok(bamboo.every(f => f.hours?.length && f.hoursNote.includes("20.45")));
+  assert.ok(bosu.every(f => !f.hours && f.hoursNote.includes("ikke bekreftet")));
+  assert.equal(restaurantProfileFacts["mr-fish-sandakerveien-oslo"].hours.find(row => row.days === "Søndag").time, "Stengt");
+  assert.equal(restaurantProfileFacts["mr-fish-colosseum-oslo"].hours.find(row => row.days === "Søndag").time, "14.00–19.45");
+});
