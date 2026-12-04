@@ -2,7 +2,7 @@
 // Default: inventory only, no network or subprocess. After the review PRs
 // are integrated, run from repository root with --run [--wave=N].
 // Never materializes, uploads, deploys or promotes a menu.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,6 +40,8 @@ if(args.some(a=>a!=="--run"&&!/^--wave=\d+$/u.test(a))||selected.some(n=>!waves.
  throw new Error("Usage: node scripts/nordic-wave-validation-index.mjs [--run] [--wave=3 ...]");
 }
 const run=args.includes("--run");
+const evidenceDir=process.env.NORDIC_EVIDENCE_DIR;
+if(run&&evidenceDir)mkdirSync(resolve(evidenceDir),{recursive:false});
 const doc=(name)=>resolve(root,"docs",name);
 const plan=waves.filter(w=>!selected.length||selected.includes(w[0])).map(([wave,pr,expected,suffixes])=>({
  wave,pr,expected,
@@ -102,7 +104,8 @@ if(run&&errors.length===0){
   const duplicates=[];
   const probeReports=[];
   const tasks=p.wave===3?["old-iceland","animo","kappeli","harald","aamanns","prinsen"].map(parser=>({probe:p.probes[0],args:[parser]})):p.probes.map(probe=>({probe,args:[]}));
-  for(const {probe,args:probeArgs} of tasks){
+  for(const [taskIndex,{probe,args:probeArgs}] of tasks.entries()){
+   console.error(`Wave ${p.wave}: ${probe} ${probeArgs.join(" ")}`);
    const child=spawnSync("pnpm",["exec","tsx",probe,...probeArgs],{
     cwd:worker,encoding:"utf8",timeout:180000,maxBuffer:32*1024*1024,
     // Restrict inherited credentials; no archive token or deployment secret
@@ -125,7 +128,8 @@ if(run&&errors.length===0){
      const menus=Array.isArray(restaurant.menus)?restaurant.menus.map(m=>({...restaurant,...m,menus:undefined})): [restaurant];
      for(const r of menus){
       if(!Array.isArray(r.items)||!/^[a-f0-9]{64}$/iu.test(r.rawSha256??""))throw new Error("Missing source digest or rows");
-      if(typeof r.observedAt!=="string"||!Number.isFinite(Date.parse(r.observedAt)))throw new Error("Missing observation time");
+      const age=Date.now()-Date.parse(r.observedAt??"");
+      if(!Number.isFinite(age)||age<0||age>7200000)throw new Error("Missing, stale or future observation time");
       for(const row of r.items){
        if(row.publishEligible!==false)throw new Error("Unexpected publication eligibility");
        const k=key(r.restaurantSlug,row.service??r.service??"a-la-carte",r.sourceUrl,row);
@@ -137,6 +141,11 @@ if(run&&errors.length===0){
      }
     }
     if(child.status!==0||report.errors.length)throw new Error("Probe failed or partial result");
+    if(evidenceDir){
+     const file=`wave-${p.wave}-probe-${taskIndex+1}.json`;
+     writeFileSync(resolve(evidenceDir,file),JSON.stringify(data,null,2)+"\n",{flag:"wx"});
+     report.evidenceFile=file;
+    }
     for(const k of pending){
      if(observed.has(k))duplicates.push(k);
      else{observed.add(k);report.observed++;}

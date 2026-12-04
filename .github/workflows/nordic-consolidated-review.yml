@@ -1,0 +1,46 @@
+name: Nordic consolidated review (read-only)
+
+on:
+  pull_request:
+    paths:
+      - "scripts/nordic-wave-validation-index.mjs"
+      - ".github/workflows/nordic-consolidated-review.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nordic-consolidated-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Reconcile review inventory
+        run: |
+          mkdir -p "$RUNNER_TEMP/nordic-review"
+          node scripts/nordic-wave-validation-index.mjs > "$RUNNER_TEMP/nordic-review/inventory.json"
+      - name: Build worker dependencies once
+        run: pnpm --filter @fysen/menu-worker... build
+      - name: Validate current sources and retain evidence
+        env:
+          NORDIC_EVIDENCE_DIR: ${{ runner.temp }}/nordic-review/evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/nordic-wave-validation-index.mjs --run > "$RUNNER_TEMP/nordic-review/report.json"
+      - name: Upload review-only evidence even when probes fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nordic-consolidated-review-not-published
+          path: ${{ runner.temp }}/nordic-review/
+          retention-days: 14
+          if-no-files-found: error
