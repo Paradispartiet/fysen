@@ -1,0 +1,108 @@
+name: Integrate verified Punjab Tandoori photo
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/integrate-punjab-tandoori-photo.yml"
+permissions:
+  contents: write
+  actions: read
+jobs:
+  integrate:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'restaurant-photo-punjab-original-20261204'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '8215bd47a0dc07fdb9acf2a9367e0f86fb688b42'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: punjab-tandoori-licensed-original
+          run-id: 47407548035
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/punjab
+      - name: Verify original and bind exact restaurant identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, shutil
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "punjab"
+          manifest = json.loads((root/"manifest.json").read_text())
+          original = root/"exterior.jpg"
+          digest = "fda2cc7bf24f5beba00d314ee80ca0d6496f69da4c6dcdd87ebe9fd6356e7062"
+          assert hashlib.sha256(original.read_bytes()).hexdigest() == digest == manifest["sha256"]
+          assert original.stat().st_size == manifest["bytes"] == 1297350
+          assert (manifest["width"],manifest["height"]) == (2455,1637)
+          assert manifest["photoCredit"] == "Kjetil Ree" and manifest["photoDate"] == "2017-02-12"
+          assert manifest["licenseUrl"] == "https://creativecommons.org/licenses/by-sa/3.0/"
+          catalog = json.loads(pathlib.Path("apps/menu-worker/catalog/punjab-tandoori-gronland-oslo.json").read_text())["restaurant"]
+          assert catalog["slug"] == manifest["slug"] == "punjab-tandoori-gronland-oslo"
+          assert catalog["name"] == manifest["name"] == "Punjab Tandoori"
+          assert catalog["address"] == manifest["address"] == "Grønland 24, 0188 Oslo"
+          dest = pathlib.Path("apps/web/public/restaurants/punjab-tandoori")
+          dest.mkdir(parents=True,exist_ok=True)
+          shutil.copyfile(original,dest/"exterior.jpg")
+          (dest/"source.json").write_text(json.dumps({**manifest,"status":"original, unmodified, historical exterior","artifactId":15881668441},ensure_ascii=False,indent=2)+"\n")
+          reg = pathlib.Path("apps/web/lib/restaurant-visuals.ts")
+          text = reg.read_text()
+          anchor = "function normalized(value: string): string {"
+          assert text.count(anchor) == 1 and "const punjabTandooriPhoto" not in text
+          declaration = '''const punjabTandooriPhoto = {
+            logo: null,
+            exterior: "/restaurants/punjab-tandoori/exterior.jpg",
+            exteriorOriginal: "/restaurants/punjab-tandoori/exterior.jpg",
+            exteriorLabel: "Historisk fasade",
+            interior: null,
+            sourceUrl: "https://commons.wikimedia.org/wiki/File:Punjab_Tandoori_-_2017-02-12.jpg",
+            photoCredit: "Kjetil Ree",
+            photoDate: "2017-02-12",
+            licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+          } as const;
+
+          '''
+          text = text.replace(anchor,declaration+anchor)
+          anchor = "  const name = normalized(restaurant.name);"
+          assert text.count(anchor) == 1
+          text = text.replace(anchor,anchor+'\n  if (name === "punjab tandoori" && /^grønland 24(?:$| (?:0188(?: oslo)?|oslo)$)/u.test(address)) return punjabTandooriPhoto;')
+          reg.write_text(text)
+          art = pathlib.Path("apps/web/components/map-restaurant-artwork.tsx")
+          text = art.read_text()
+          anchor = " · Nedskalert, uten beskjæring</span>"
+          assert text.count(anchor) == 1
+          art.write_text(text.replace(anchor,' · {scene.original === scene.path ? "Originalfoto, uendret" : "Nedskalert, uten beskjæring"}</span>'))
+          tests = pathlib.Path("apps/web/tests/restaurant-visuals.test.mjs")
+          text = tests.read_text()
+          text += '''
+          test("Punjab historical photo is scoped to its exact identity with CC attribution", () => {
+            const p = restaurantVisuals({name:"Punjab Tandoori",address:"Grønland 24, 0188 Oslo"});
+            assert.equal(p?.exterior,"/restaurants/punjab-tandoori/exterior.jpg");
+            assert.equal(p.exteriorOriginal,p.exterior);
+            assert.equal(p.exteriorLabel,"Historisk fasade");
+            assert.equal(p.photoCredit,"Kjetil Ree");
+            assert.equal(p.photoDate,"2017-02-12");
+            assert.equal(p.licenseUrl,"https://creativecommons.org/licenses/by-sa/3.0/");
+            assert.equal(p.logo,null);
+            assert.equal(p.interior,null);
+            assert.equal(restaurantVisuals({name:"Punjab Tandoori",address:"Grønland 240, Oslo"}),null);
+            assert.equal(restaurantVisuals({name:"Punjab Tandoori",address:"Grønland 24B, Oslo"}),null);
+            assert.equal(restaurantVisuals({name:"Other restaurant",address:"Grønland 24, 0188 Oslo"}),null);
+          });
+          '''
+          tests.write_text(text)
+          PY
+          node --test apps/web/tests/restaurant-visuals.test.mjs
+          sha256sum apps/web/public/restaurants/punjab-tandoori/exterior.jpg
+      - name: Commit only reviewed photo and exact binding to isolated branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/punjab-tandoori/ apps/web/lib/restaurant-visuals.ts apps/web/components/map-restaurant-artwork.tsx apps/web/tests/restaurant-visuals.test.mjs
+          git diff --cached --stat
+          git commit -m 'Add licensed historical Punjab Tandoori exterior with exact identity'
+          git push origin HEAD:refs/heads/restaurant-photo-punjab-verified-20261204
