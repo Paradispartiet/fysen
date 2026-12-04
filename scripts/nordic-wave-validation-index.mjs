@@ -47,7 +47,7 @@ const plan=waves.filter(w=>!selected.length||selected.includes(w[0])).map(([wave
  wave,pr,expected,
  reviews:wave===3?["food","finnish","final"].map(s=>doc("nordic-wave-3-"+s+"-rows-2026-12-01.json")):
  [doc("nordic-wave-"+wave+"-food-review-"+(wave<11?"2026-12-01":"2026-12-03")+".json"),
- ...(wave===4?[doc("nordic-wave-4-corrected-subset-2026-12-03.json")]:wave===9?[doc("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json")]:[])],
+ ...(wave===4?[doc("nordic-wave-4-corrected-subset-2026-12-03.json")]:wave===9?[doc("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json")]:wave===10?[doc("nordic-wave-10-montergade-review-2026-12-04.json")]:[])],
  probes:suffixes.map(s=>"src/nordic-wave-"+wave+"-"+s+"-probe.ts"),
 }));
 const pilot=[
@@ -80,7 +80,7 @@ for(const p of plan){
     if(!slug)throw new Error("Missing restaurant identity");
     // Corrected wave 4 and refreshed wave 9 snapshots replace only matching
     // restaurant records. Wave 3 files contain distinct restaurants.
-    if(restaurants.has(slug)&&p.wave!==4&&p.wave!==9)throw new Error("Duplicate restaurant");
+    if(restaurants.has(slug)&&p.wave!==4&&p.wave!==9&&p.wave!==10)throw new Error("Duplicate restaurant");
     restaurants.set(slug,r);
    }
   }

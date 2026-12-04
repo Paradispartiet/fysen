@@ -186,7 +186,13 @@ async function main(){
    const response=await fetch(s.url);
    let services;
    let corroboration;
-   if(s.currency==="ISK"){const m=unique(r.menus,m=>m.service==="a-la-carte"&&m.source===s.url,"Loki source");services=[{service:m.service,items:loki(response.body,m)}];}
+   let identityProof:{url:string;observedAt:string;rawSha256:string}|undefined;
+   if(s.currency==="ISK"){
+    const url="https://loki.is/";const page=await fetch(url);
+    const text=norm(extractHtmlVisibleText(page.body));requireText(text,"Lokastígur 28");requireText(text,"101 Reykjavik");
+    identityProof={url,observedAt:page.fetchedAt,rawSha256:page.rawSha256};
+    const m=unique(r.menus,m=>m.service==="a-la-carte"&&m.source===s.url,"Loki source");services=[{service:m.service,items:loki(response.body,m).map(row=>({...row,identityReview:"official-address-observed"}))}];
+   }
    else if(s.currency==="EUR"){if(r.menus.some(m=>m.source!==s.url))throw new Error("Unexpected Elite source");services=elite(response.body,r.menus,response.fetchedAt);}
    else{
     const url="https://www.cafeoscar.dk/aften-menu";
@@ -194,7 +200,7 @@ async function main(){
     const dinner=await fetch(url);corroboration={url,observedAt:dinner.fetchedAt,rawSha256:dinner.rawSha256};
     services=oscar(response.body,dinner.body,r.menus);
    }
-   for(const service of services)restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:service.service==="dinner"&&corroboration?corroboration.url:s.url,observedAt:service.service==="dinner"&&corroboration?corroboration.observedAt:response.fetchedAt,rawSha256:service.service==="dinner"&&corroboration?corroboration.rawSha256:response.rawSha256,...(service.service==="lunch-and-dinner"?{corroboration}:{}),availability:"service-calendar-unverified",...service});
+   for(const service of services)restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:service.service==="dinner"&&corroboration?corroboration.url:s.url,observedAt:service.service==="dinner"&&corroboration?corroboration.observedAt:response.fetchedAt,rawSha256:service.service==="dinner"&&corroboration?corroboration.rawSha256:response.rawSha256,...(service.service==="lunch-and-dinner"?{corroboration}:{}),availability:"service-calendar-unverified",...(identityProof?{identityProof}:{}),...service});
   }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
  }
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));

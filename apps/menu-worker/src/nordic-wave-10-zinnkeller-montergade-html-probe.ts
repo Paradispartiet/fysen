@@ -71,12 +71,12 @@ function montergade(html:string,menu:Menu){
  const $=load(html);
  const text=norm(extractHtmlVisibleText(html));
  if(!text.includes("møntergade 19, 1116 københavn k"))fail("Restaurant identity changed");
- const rows=menu.items.map(r=>!lunch&&r.section==="Starters"&&r.name==="Scallops"&&r.priceMinor===22500?{...r,name:"Halibut",note:"2026-12-04 official menu replaces scallops at same price; supersedes Dec 1 observation"}:r);
+ const rows=menu.items;
  const results:(Row&{sourceTitle:string;priceScope:string})[]=[];
  if(lunch){
   const packages=rows.filter(r=>r.section==="Set menus");
   if(!text.includes("small lunch menu 3 courses - 375 dkk per person")||!text.includes("grand christmas menu 7 courses, - 695 dkk per person")||!text.includes("ordered by the entire table")||!text.includes("before 3:00 pm"))fail("Lunch package or service conditions changed");
-  results.push(...packages.map(r=>({...r,sourceTitle:r.name,priceScope:"set-menu-per-person"})));
+  results.push(...packages.map(r=>({...r,sourceTitle:r.name,priceScope:"set-menu-per-person",...(r.name==="Grand Christmas Menu"?{activationBlocked:"seasonal-expiry-unverified"}:{})})));
  }
  const groups=lunch?["Herring","Fish & greens","Meat & Poultry","Warm dishes","Cheese & Sweets"]:["Starters","Main Courses","Desserts"];
  const tables=$("table").toArray().filter(t=>$(t).find("tr").toArray().some(tr=>norm($(tr).text()).includes("kr.")));
@@ -110,6 +110,8 @@ function montergade(html:string,menu:Menu){
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
+ const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-montergade-review-2026-12-04.json",import.meta.url),"utf8")) as Review;
+ if(revision.status!==review.status||revision.restaurants.length!==1||revision.restaurants[0]?.restaurantSlugCandidate!=="montergade-kobenhavn")throw new Error("Invalid revision");
  const specs=[
  {slug:"zinnkeller-meritullinkatu-helsinki",currency:"EUR",service:"a-la-carte",source:"https://www.zinnkeller.fi/our-menu/",parse:zinnkeller},
  {slug:"montergade-kobenhavn",currency:"DKK",service:"lunch",source:"https://montergade.dk/en/frokostkort",parse:montergade},
@@ -120,13 +122,13 @@ async function main(){
  const errors:{restaurantSlug:string;service:string;error:string}[]=[];
  for(const spec of specs){
   try{
-   const restaurant=review.restaurants.find(r=>r.restaurantSlugCandidate===spec.slug);
+   const restaurant=(spec.slug==="montergade-kobenhavn"?revision:review).restaurants.find(r=>r.restaurantSlugCandidate===spec.slug);
    const menu=restaurant?.menus.find(m=>m.service===spec.service);
    if(!restaurant||restaurant.currency!==spec.currency||!menu||menu.source!==spec.source)throw new Error("Unexpected source identity");
    const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    if(response.kind!=="content")throw new Error("Source unavailable");
    const items=spec.parse(response.body,menu);
-   restaurants.push({restaurantSlug:spec.slug,city:restaurant.city,currency:spec.currency,sourceUrl:spec.source,service:spec.service,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"seasonal-service-not-verified",items});
+   restaurants.push({restaurantSlug:spec.slug,city:restaurant.city,currency:spec.currency,sourceUrl:spec.source,service:spec.service,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"seasonal-service-not-verified",...(spec.slug==="montergade-kobenhavn"?{localService:spec.service==="lunch"?"11:30–15:00":"Monday–Saturday 18:00–21:00"}:{}),items});
   }catch(error:unknown){errors.push({restaurantSlug:spec.slug,service:spec.service,error:error instanceof Error?error.message:String(error)});}
  }
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));

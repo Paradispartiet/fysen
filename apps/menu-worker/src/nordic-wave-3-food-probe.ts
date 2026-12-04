@@ -6,7 +6,7 @@ import {extractHtmlVisibleText} from "./html-extractor.js";
 import {verifyWave3Food,type Wave3Parser,type Wave3Row} from "./nordic-wave-3-food-preview.js";
 import {verifyFinnishFood,type FinnishParser,type FinnishRow} from "./nordic-wave-3-food-finnish.js";
 type FinalReview={status:string;restaurants:{restaurantSlug:string;city:string;currency:"DKK"|"SEK";source:string;sourcePage?:string;parser:"aamanns"|"prinsen";items:FinalRow[];validFrom?:string;validUntil?:string}[]};
-type FinnishReview={status:string;restaurants:{restaurantSlug:string;city:string;currency:"EUR";source:string;parser:FinnishParser;items:FinnishRow[];validFrom?:string;validUntil?:string}[]};
+type FinnishReview={status:string;restaurants:{restaurantSlug:string;city:string;currency:"EUR";source:string;locationSource?:string;parser:FinnishParser;items:FinnishRow[];validFrom?:string;validUntil?:string}[]};
 type Review={status:string;restaurants:{restaurantSlug:string;city:string;currency:"ISK"|"SEK";source:string;parser:Wave3Parser;items:Wave3Row[]}[]};
 async function main(){
  const data=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-3-food-rows-2026-12-01.json",import.meta.url),"utf8")) as Review;
@@ -36,10 +36,22 @@ async function main(){
  if(finnish.status!==data.status)throw new Error("Invalid Finnish review status");
  const f=finnish.restaurants.find(row=>row.parser===key);
  if(f){
-  const response=await new HttpMenuClient().fetchSource({url:f.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null});
+  const client=new HttpMenuClient();const state={userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null};
+  let identityProof:{url:string;observedAt:string;rawSha256:string}|undefined;
+  if(f.parser==="harald"){
+   if(f.locationSource!=="https://www.ravintolaharald.fi/helsinki/")throw new Error("Unexpected location source");
+   const loc=await client.fetchSource({...state,url:f.locationSource});
+   if(loc.kind!=="content")throw new Error("Missing Harald branch source");
+   const text=extractHtmlVisibleText(loc.body).normalize("NFKC").replace(/\s+/gu," ").toLowerCase();
+   const $=load(loc.body);
+   if(!text.includes("aleksanterinkatu 21")||!text.includes("00100 helsinki")||!$("a[href]").toArray().some(el=>{try{return new URL($(el).attr("href")??"",f.locationSource).href===f.source;}catch{return false;}}))throw new Error("Harald branch identity or menu link changed");
+   identityProof={url:f.locationSource,observedAt:loc.fetchedAt,rawSha256:loc.rawSha256};
+  }
+  const response=await client.fetchSource({...state,url:f.source});
   if(response.kind!=="content")throw new Error("Expected complete Finnish source");
   const items=verifyFinnishFood(extractHtmlVisibleText(response.body),f.parser,f.items);
-  console.log(JSON.stringify({status:"reviewed-ordinary-menu-not-published",publication:"none",restaurantSlug:f.restaurantSlug,city:f.city,currency:f.currency,sourceUrl:f.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:f.validFrom,validUntil:f.validUntil,items},null,2));
+  if(f.parser==="kappeli"&&!extractHtmlVisibleText(response.body).normalize("NFKC").replace(/\s+/gu," ").toLowerCase().includes("eteläesplanadi 1"))throw new Error("Missing Kappeli address");
+  console.log(JSON.stringify({status:"reviewed-ordinary-menu-not-published",publication:"none",restaurantSlug:f.restaurantSlug,city:f.city,currency:f.currency,sourceUrl:f.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:f.validFrom,validUntil:f.validUntil,...(identityProof?{identityProof}:{}),items},null,2));
   return;
  }
  const r=data.restaurants.find(row=>row.parser===key);

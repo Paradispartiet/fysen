@@ -257,8 +257,11 @@
         }
       ],
       "notes": [
-        "Finnish and English sections on same page compared. Common unambiguous food prices retained. Confirm canonical address, seasonal expiry and current source. No drink prices."
-      ]
+        "Finnish and English sections on same page compared. Common unambiguous food prices retained. Confirm canonical address, seasonal expiry and current source. No drink prices.",
+        "2026-12-04 address candidate confirmed on official contact page; fresh hashed identity proof and archive deduplication required."
+      ],
+      "address": "Porthaninkatu 5, 00530 Helsinki, Finland",
+      "addressSource": "https://www.ravintolaoiva.fi/yhteystiedot"
     },
     {
       "restaurantSlugCandidate": "barr-strandgade-kobenhavn",
@@ -480,8 +483,11 @@
         }
       ],
       "notes": [
-        "Standard adult prices only; student/child discounts excluded. Check whether ordinary buffet is served during Christmas event. Holiday dates confirmed from page. Exclude catering and drinks. Confirm canonical address and dessert price freshness."
-      ]
+        "Standard adult prices only; student/child discounts excluded. Check whether ordinary buffet is served during Christmas event. Holiday dates confirmed from page. Exclude catering and drinks. Confirm canonical address and dessert price freshness.",
+        "2026-12-04 address candidate confirmed on official contact page; fresh hashed identity proof and archive deduplication required."
+      ],
+      "address": "Fjällgatan 23B, 116 28 Stockholm, Sweden",
+      "addressSource": "https://hermans.se/kontakt/"
     }
   ]
 }

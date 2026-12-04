@@ -207,8 +207,11 @@
         }
       ],
       "notes": [
-        "Official English menu reviewed directly. Alcohol-inclusive tasting offers excluded. Original heading Steamd Cod retained; sandwich titles factually expanded with bread type. Confirm address and canonical archive identity."
-      ]
+        "Official English menu reviewed directly. Alcohol-inclusive tasting offers excluded. Original heading Steamd Cod retained; sandwich titles factually expanded with bread type. Confirm address and canonical archive identity.",
+        "2026-12-04 address candidate confirmed on official contact page; fresh hashed identity proof and archive deduplication required."
+      ],
+      "address": "Lokastígur 28, 101 Reykjavík, Iceland",
+      "addressSource": "https://loki.is/"
     },
     {
       "restaurantSlugCandidate": "elite-etelainen-hesperiankatu-helsinki",

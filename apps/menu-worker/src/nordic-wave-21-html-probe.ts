@@ -91,7 +91,7 @@ function oiva(html:string,menus:Menu[]){
   exactEuro(se,meat?"With fish or meat main course":"With vegetarian main course",r.priceMinor);
  }
  exactEuro(af,"Menu",autumn.items[0]!.priceMinor);exactEuro(ae,"Menu",autumn.items[0]!.priceMinor);
- return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:m===season||m===autumn?"three-course-total":"individual",localService:{timezone:"Europe/Helsinki",tueThu:"15:00-21:00",friSat:"15:00-22:00"},...(m===kids?{maximumAge:12}:{}),activationBlocked:m===season||m===autumn?"seasonal-expiry-and-address-unverified":"canonical-address-and-service-review-required"}))}));
+ return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:m===season||m===autumn?"three-course-total":"individual",localService:{timezone:"Europe/Helsinki",tueThu:"15:00-21:00",friSat:"15:00-22:00"},...(m===kids?{maximumAge:12}:{}),activationBlocked:m===season||m===autumn?"seasonal-expiry-review-required":"service-calendar-review-required"}))}));
 }
 function barr(html:string,menus:Menu[],observedAt:string){
  const ls=lines(html,true),full=ls.join(" ");
@@ -173,7 +173,15 @@ async function main(){
   try{
    const r=unique(review.restaurants,r=>r.restaurantSlugCandidate===s.slug&&r.currency===s.currency,s.slug);
    assert(r.menus.length===s.menus&&r.menus.reduce((n,m)=>n+m.items.length,0)===s.count,"Unexpected review size");
-   const common={restaurantSlug:s.slug,city:r.city,currency:r.currency,availability:"service-calendar-unverified"};
+   let identityProof:{url:string;observedAt:string;rawSha256:string}|undefined;
+   if(s.slug==="oiva-kallio-helsinki"||s.slug==="hermans-stockholm"){
+    const url=s.currency==="EUR"?"https://www.ravintolaoiva.fi/yhteystiedot":"https://hermans.se/kontakt/";
+    const page=await get(url);const t=norm(extractHtmlVisibleText(page.body));
+    if(s.currency==="EUR"){need(t,"Porthaninkatu 5");need(t,"00530 Helsinki");}
+    else{need(t,"Fjällgatan 23B");need(t,"116 28 Stockholm");}
+    identityProof={url,observedAt:page.fetchedAt,rawSha256:page.rawSha256};
+   }
+   const common={restaurantSlug:s.slug,city:r.city,currency:r.currency,availability:"service-calendar-unverified",...(identityProof?{identityProof}:{})};
    if(s.currency==="EUR"||s.currency==="DKK"){
     const url=s.currency==="EUR"?"https://www.ravintolaoiva.fi/a-la-carte":"https://restaurantbarr.com/holiday-menu/";
     assert(r.menus.every(m=>m.source===url),"Unexpected menu source");
@@ -188,7 +196,7 @@ async function main(){
       const response=await get(url);
       const corroboration=m.service==="weekday-lunch-buffet"?await get("https://hermans.se/100-vegetarisk-lunchbuffe/"):undefined;
       const items=s.currency==="ISK"?publicHouse(response.body,m):hermans(response.body,m,corroboration?.body);
-      restaurants.push({...common,service:m.service,sourceUrl:url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...(corroboration?{corroborationSha256:corroboration.rawSha256}:{}),items});
+      restaurants.push({...common,service:m.service,sourceUrl:url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...(corroboration?{corroboration:{url:"https://hermans.se/100-vegetarisk-lunchbuffe/",observedAt:corroboration.fetchedAt,rawSha256:corroboration.rawSha256}}:{}),items});
      }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:m.service,error:error instanceof Error?error.message:String(error)});}
     }
    }

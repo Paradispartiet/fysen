@@ -87,10 +87,20 @@ SCOPE = [
  (14,"manala-dagmarinkatu-helsinki","children",6),
  (14,"manala-dagmarinkatu-helsinki","set-menu",1),
  (14,"zeleste-store-strandstraede-kobenhavn","lunch-and-dinner",16),
+ (3,"kappeli-etelaesplanadi-helsinki","a-la-carte",21),
+ (3,"harald-aleksanterinkatu-helsinki","a-la-carte",35),
+ (10,"montergade-kobenhavn","lunch",29),
+ (10,"montergade-kobenhavn","dinner",10),
+ (17,"kaffi-loki-reykjavik","a-la-carte",31),
+ (21,"oiva-kallio-helsinki","a-la-carte",15),
+ (21,"oiva-kallio-helsinki","children",4),
+ (21,"hermans-stockholm","weekday-lunch-buffet",1),
+ (21,"hermans-stockholm","dinner-and-weekend-buffet",1),
+ (21,"hermans-stockholm","desserts",3),
 ]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
-ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant"}
+ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
 MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope"}
 def require(ok,message):
     if not ok: raise ValueError(message)
@@ -111,7 +121,21 @@ def archive(path):
     return meta,index
 
 def review(wave,slug,service,source=None):
+    if wave==3:
+        path=ROOT/"docs/nordic-wave-3-finnish-rows-2026-12-01.json"
+        data=load(path); identities=load(ROOT/"docs/nordic-wave-3-source-review-2026-12-01.json")
+        require(data["status"]==identities["status"]=="manual-source-review-only-not-production","Invalid Finnish review")
+        rr=[x for x in data["restaurants"] if x["restaurantSlug"]==slug]; ii=[x for x in identities["restaurants"] if x["restaurantSlug"]==slug]
+        require(len(rr)==len(ii)==1 and service=="a-la-carte","Missing Finnish identity")
+        raw,identity=rr[0],ii[0]
+        require(identity["source"]==raw["source"] and identity["currency"]==raw["currency"]=="EUR" and identity["city"]==raw["city"] and identity["publishEligible"] is False,"Finnish identity mismatch")
+        r=dict(identity,restaurantSlugCandidate=slug)
+        if raw.get("locationSource"): r["addressSource"]=raw["locationSource"]
+        m={"service":service,"source":raw["source"],"items":raw["items"],**{k:raw[k] for k in ("validFrom","validUntil") if k in raw}}
+        return r,m,path.name
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
+    if slug=="montergade-kobenhavn":
+        path=ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json"
     if slug=="fiskmarkadurinn-adalstraeti-reykjavik":
         path=ROOT/"docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"
     data=load(path)
@@ -145,9 +169,12 @@ def evidence(directory,wave,slug,menu,currency,city):
                 continue
             if any(e["restaurantSlug"]==slug and e.get("service") in (None,"all",menu["service"]) for e in problems):
                 continue
-        elif data.get("status")!="reviewed-subset-not-published":
+        elif data.get("status")!="reviewed-subset-not-published" and not (wave==3 and data.get("status")=="reviewed-ordinary-menu-not-published"):
             continue
-        for r in data.get("restaurants",[]):
+        candidates=data.get("restaurants",[])
+        if wave==3 and data.get("restaurantSlug"):
+            candidates=[dict(data,service="a-la-carte")]
+        for r in candidates:
             if r.get("restaurantSlug")==slug and r.get("service")==menu["service"] and r.get("sourceUrl")==menu["source"]:
                 hits.append((p,r))
     require(len(hits)==1,"Missing or ambiguous successful source proof")
@@ -174,7 +201,11 @@ def compare(menu,q,count):
     require(set(menu)<=MENU_FIELDS,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
     if "scope" in menu:
-        require(menu["service"]=="children" and menu["scope"] in ("under 12 years","Under 12") and all(str(x.get("scope","")).lower() in ("under 12","under 12 years") for x in actual),"Unsupported or unverified age restriction")
+        require(menu["service"]=="children","Unsupported menu scope")
+        if menu["scope"]=="Up to 12 years old":
+            require(all(x.get("maximumAge")==12 for x in actual),"Missing maximum age proof")
+        else:
+            require(menu["scope"] in ("under 12 years","Under 12") and all(str(x.get("scope","")).lower() in ("under 12","under 12 years") for x in actual),"Unsupported or unverified age restriction")
     require(len(expected)==len(actual)==count,"Unexpected source count")
     require(all(set(row)<=ROW_FIELDS and row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0 for row in expected),"Invalid or unsupported reviewed row")
     bykey={row_key(r):r for r in actual}
@@ -228,6 +259,12 @@ def labels(menu,row,observed):
     if observed.get("wholePartyRequired"): result.append("Hele bordet må bestille")
     if observed.get("advanceOrder") or observed.get("advanceOrderRequired"): result.append("Forhåndsbestilling")
     if menu.get("scope") in ("under 12 years","Under 12"): result.append("For barn under 12 år")
+    if menu.get("scope")=="Up to 12 years old": result.append("Barnemeny til 12-årsalderen")
+    if row.get("number"): result.append("Rett nr. "+str(row["number"]))
+    if row.get("condition"): result.append("Menyvilkår: "+row["condition"])
+    if row["section"]=="Menut": result.append("Fast meny, samlet pris")
+    if isinstance(local,dict) and local.get("tueThu") and local.get("friSat"):
+        result.append("Tir–tor "+local["tueThu"]+"; fre–lør "+local["friSat"])
     if isinstance(local,dict) and local.get("weekdaysStart") and local.get("weekends")=="all-day-during-service":
         result.append("Hverdager fra "+local["weekdaysStart"]+"; helg i hele serveringstiden")
     if isinstance(local,dict) and isinstance(local.get("sunThu"),dict) and isinstance(local.get("friSat"),dict):
@@ -266,13 +303,15 @@ def stage(base,target,reviewed,menus):
         for row in rows:
             proof_row=observed[row_key(row)]
             reason=proof_row.get("activationBlocked")
+            if slug in ("kappeli-etelaesplanadi-helsinki","harald-aleksanterinkatu-helsinki"):
+                reason="holiday-service-calendar-review-required"
             if proof_row.get("portionEvidence")=="inferred-from-general-blini-rule-review-required":
                 reason="vegetarian-blini-portion-requires-explicit-confirmation"
             if reason:
                 activation_holds.append({"service":menu["service"],"name":row["name"],"reason":reason})
             note=labels(menu,row,proof_row)
             if menu.get("localService") and q.get("localService")==menu["localService"]:
-                note+="; Servering: "+menu["localService"]
+                if isinstance(menu["localService"],str): note+="; Servering: "+menu["localService"]
             new["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,note,"",currency])
             checks.append({"restaurantSlug":slug,"city":city,"sourceUrl":source,"name":row["name"],"currency":currency,"priceMinor":row["priceMinor"],"priceNote":note})
         evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"corroboration":q.get("corroboration"),"identityProof":q.get("identityProof")})
