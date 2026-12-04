@@ -1,4 +1,5 @@
 import {describe,it,expect} from "vitest";
+import {operaDiagnosticKey} from "./opera-menu-diagnostic.js";
 import {recoverParallelTrailingPriceMenu} from "./html-parallel-language-price.js";
 
 // Source-reviewed names and prices. Generic synthetic descriptions and
@@ -31,3 +32,14 @@ describe("Opera reviewed line structure, not a live source snapshot",()=>{
   expect(recoverParallelTrailingPriceMenu(html(child))).toBeNull();
  });
 });
+
+ describe("Opera diagnostic comparison keys",()=>{
+  it("distinguishes equal-price dishes and retains Norwegian letters",()=>{
+   expect(operaDiagnosticKey("ØRRET",43500)).not.toBe(operaDiagnosticKey("LAMMEMØRBRAD",43500));
+   expect(operaDiagnosticKey("BLOMKÅL-ARANCINIS",16900)).not.toBe(operaDiagnosticKey("3 STK ØSTERS FIN DE CLAIRE",16900));
+   expect(operaDiagnosticKey("BLOMKA\u030AL-ARANCINIS",16900)).toBe(operaDiagnosticKey("BLOMKÅL-ARANCINIS",16900));
+   expect(operaDiagnosticKey("GELATO, GELATO!",16500)).toBe(operaDiagnosticKey("Gelato Gelato",16500));
+   expect(operaDiagnosticKey("ØRRET",43500)).not.toBe(operaDiagnosticKey("ØRRET",44500));
+   expect(new Set([...expected].map(row=>{const at=row.lastIndexOf(":");return operaDiagnosticKey(row.slice(0,at),Number(row.slice(at+1)));})).size).toBe(21);
+  });
+ });

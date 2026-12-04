@@ -13,6 +13,8 @@ const noAllergen = /^\+?\s*allergener\s*:/iu;
 const enAllergen = /^\+?\s*allerg(?:enes|ens)\s*:/iu;
 const classify = (line:string) => noAllergen.test(line) ? "allergen-no" : enAllergen.test(line) ? "allergen-en" : price.test(line) ? "price" : "text";
 
+export const operaDiagnosticKey = (name:string, amount:number|null) => name.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu," ").trim()+"|"+amount;
+
 // Diagnostic only: use the identical already-fetched source and extraction.
 export function buildOperaMenuDiagnostic(
   response: Parameters<typeof extractMenuSource>[1],
@@ -47,7 +49,7 @@ export function buildOperaMenuDiagnostic(
   const discarded = runtime.items.filter(item=>!isCanonicalBatchIntakeMenuItem(item));
   // Review reference only, never supplied to the extraction runtime or archive.
   const reference = [["SNACKS","3 STK ØSTERS FIN DE CLAIRE",169],["SNACKS","BLOMKÅL-ARANCINIS",169],["SNACKS","OKSEHALEKROKETT",189],["SNACKS","KALIX LØYROM 30 g",385],["SNACKS","RØSTIPOTET",209],["LUNSJ","STOR TARTAR AV STORFE 120 g.",365],["LUNSJ","ENTRECÔTE FRA STRØM-LARSEN 200 g.",599],["LUNSJ","PARMASKINKE (24 MND)",269],["LUNSJ","BURRATA TOAST",255],["LUNSJ","FISKE- OG SKALLDYRSUPPE",319],["FORRETTER","KVEITE CEVICHE",285],["FORRETTER","TARTAR AV STORFE",275],["FORRETTER","BURRATA TOAST",255],["FORRETTER","SMØRSTEKT KAMSKJELL",295],["HOVEDRETTER","LAMMEMØRBRAD",435],["HOVEDRETTER","ØRRET",435],["HOVEDRETTER","STOR TARTAR AV STORFE 120 g.",365],["HOVEDRETTER","GRILLET SKATEVINGE",435],["HOVEDRETTER","ENTRECÔTE FRA STRØM-LARSEN 200 g.",599],["DESSERTER","SOLBÆR",195],["DESSERTER","RØMMEMOUSSE",195],["DESSERTER","GELATO, GELATO!",165],["DESSERTER","Utvalg av oster",255],["BARNEMENY","Pølser og pommes frites (barn under 12 år)",119]] as const;
-  const key = (name:string, amount:number|null) => name.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\\p{L}\\p{N}]+/gu," ").trim()+"|"+amount;
+  const key = operaDiagnosticKey;
   const expected = new Map(reference.map(([,name,nok])=>[key(name,nok*100),{name,priceMinor:nok*100}]));
   const actual = new Map(canonical.map(item=>[key(item.name,item.priceMinor),{name:item.name,priceMinor:item.priceMinor}]));
   const missing = [...expected].filter(([id])=>!actual.has(id)).map(([,item])=>item);
