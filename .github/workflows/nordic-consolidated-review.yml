@@ -6,6 +6,8 @@ on:
       - "scripts/nordic-wave-validation-index.mjs"
       - ".github/workflows/nordic-consolidated-review.yml"
       - "scripts/stage-fysen-nordic-reviewed-subsets.py"
+      - "scripts/stage-fysen-nordic-wave7-10.py"
+      - "scripts/verify-fysen-nordic-staged-menu.mjs"
   workflow_dispatch:
 
 permissions:
@@ -48,6 +50,18 @@ jobs:
       - name: Stage approved subsets and verify actual readers
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         run: python3 scripts/stage-fysen-nordic-reviewed-subsets.py public-index "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging"
+      - name: Stage wave 7–10 historical menu candidates
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=public-index
+          summary="$RUNNER_TEMP/nordic-review/staging/summary.json"
+          if [[ -f "$summary" ]]; then
+            candidate="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["finalCandidate"] or "")' "$summary")"
+            if [[ -n "$candidate" ]]; then base="$RUNNER_TEMP/nordic-review/staging/$candidate"; fi
+          fi
+          python3 scripts/stage-fysen-nordic-wave7-10.py "$base" "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging-wave7-10"
       - name: Upload review-only evidence even when probes fail
         if: always()
         uses: actions/upload-artifact@v4
