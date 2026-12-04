@@ -27,6 +27,14 @@ describe("parallel bilingual price bindings",()=>{
  const notice=rows.slice();notice.splice(notice.indexOf("LUNSJ")+1,0,"Snacks- og dessertmenyen er tilgjengelig hele dagen.","The snacks and dessert menu is available all day.");
  expect(recoverParallelTrailingPriceMenu(html(notice))?.length).toBe(21);
  expect(recoverParallelTrailingPriceMenu(html(notice))?.some(r=>r.name==="LUNCH 1")).toBe(true);
+ const joined=notice.slice();
+ const noticeIndex=joined.indexOf("Snacks- og dessertmenyen er tilgjengelig hele dagen.");
+ joined.splice(noticeIndex,2,"Snacks- og dessertmenyen er tilgjengelig hele dagen. The snacks and dessert menu is available all day.");
+ const joinedItems=recoverParallelTrailingPriceMenu(html(joined));
+ expect(joinedItems?.length).toBe(21);
+ expect(joinedItems?.find(r=>r.name==="LUNCH 1")?.priceMinor).toBe(15500);
+ expect(recoverParallelTrailingPriceMenu(html(joined.map(row=>row.replace("available all day.","available tomorrow."))))).toBeNull();
+
  });
 });
 

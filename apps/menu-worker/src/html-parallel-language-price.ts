@@ -2,7 +2,7 @@ import { createMenuItemSourceKey, normalizeDishName, type MenuObservedItem } fro
 import { load } from "cheerio";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
-export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v3";
+export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v4";
 const linesOf = (html: string) => extractHtmlVisibleText(html).split("\n").map(s => s.trim()).filter(Boolean);
 const price = (line: string) => {
   const m = /^(?:(?:kr\.?|nok)\s*)?([1-9]\d{1,3})\s*(?:,\s*-|kr\.?|nok)$/iu.exec(line);
@@ -83,9 +83,11 @@ export function recoverParallelTrailingPriceMenu(html: string): readonly MenuObs
       // A bilingual all-day notice is printed directly before the first
       // named lunch card, not separated by a price. Strip only this exact
       // leading pair, never an arbitrary preceding line.
-      const notice = block[0] === "Snacks- og dessertmenyen er tilgjengelig hele dagen." &&
-        block[1] === "The snacks and dessert menu is available all day.";
-      const name=block[notice?2:0]??"";
+      const noticeNo = "Snacks- og dessertmenyen er tilgjengelig hele dagen.";
+      const noticeEn = "The snacks and dessert menu is available all day.";
+      const joinedNotice = block[0] === noticeNo + " " + noticeEn;
+      const splitNotice = block[0] === noticeNo && block[1] === noticeEn;
+      const name=block[splitNotice?2:joinedNotice?1:0]??"";
       if(!title(name)||/^(?:fra\s+\d|snacks- og dessertmenyen)/iu.test(name))return null;
       result.push(item(name,amount,section,[...block,part[i]!],result.length));
     }
