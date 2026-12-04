@@ -1,6 +1,10 @@
 name: Collect three current-generation restaurant photo originals
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/collect-recent-restaurant-photos.yml'
+      - 'docs/restaurant-photo-recent-batch-20261204.json'
 permissions:
   contents: read
 jobs:
