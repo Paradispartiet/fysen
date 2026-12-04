@@ -17,3 +17,16 @@ test("curated profiles match exact catalog identity, not shared addresses", () =
   assert.equal(restaurantProfileFacts["viet-food-grunerlokka-oslo"].phone, undefined);
   assert.equal(restaurantProfileFacts["lai-zai-viet-street-food-oslo"].phone, "+4740344300");
 });
+
+test("second profile group has exact identities and documented contact and service hours", () => {
+  const slugs = ["brasserie-france-oslo", "den-glade-gris-oslo", "frognerseteren-finstua-oslo", "louise-restaurant-bar-oslo", "restaurant-schroder-oslo", "statholdergaarden-oslo"];
+  for (const slug of slugs) {
+    const facts = restaurantProfileFacts[slug];
+    assert.ok(facts.description && facts.hours?.length && facts.email && facts.phone);
+    assert.equal(facts.identity, undefined);
+    assert.match(facts.phone, /^\+47\d{8}$/);
+  }
+  assert.match(restaurantProfileFacts["brasserie-france-oslo"].hoursNote, /ikke fullstendige/);
+  assert.match(restaurantProfileFacts["frognerseteren-finstua-oslo"].hoursNote, /ikke Kafe Seterstua/);
+  assert.match(restaurantProfileFacts["statholdergaarden-oslo"].hoursNote, /Sluttid ikke oppgitt/);
+});
