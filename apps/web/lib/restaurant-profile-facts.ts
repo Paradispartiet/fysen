@@ -995,12 +995,15 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Sabi Sushi Grünerløkka",
     "address": "Korsgata 25A, 0551 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://sabi.no/restaurant/grunerlokka/",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Grünerløkka. Sushi kan bestilles via kjedens nettbutikk.",
-    "website": "https://sabi.no/restauranter/",
+    "website": "https://sabi.no/restaurant/grunerlokka/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4741128472",
+    "email": "grunerlokka@sabi.no",
+    "hours": [{"days":"Mandag–onsdag","time":"15.00–22.30"},{"days":"Torsdag–lørdag","time":"15.00–23.00"},{"days":"Søndag","time":"15.00–22.30"}],
+    "hoursNote": "Restaurantens egen ukeplan. Bestillingstidene i nettbutikken kan avvike."
   },
   "sabi-sushi-holtet-oslo": {
     "name": "Sabi Sushi Holtet",
@@ -1017,23 +1020,26 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Sabi Sushi Manglerud",
     "address": "Plogveien 6, 0679 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://www.manglerudsenter.no/butikker-og-tjenester/sabi-sushi",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Manglerud. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4740000386",
+    "email": "Manglerud@sabi.no",
+    "hoursNote": "Kontakt fra Manglerud Senter, første etasje. Senteret viser en ukeavhengig åpningstidsplan; følg kildelenken for gjeldende tider. Fast ukeplan er ikke verifisert."
   },
   "sabi-sushi-skoyen-oslo": {
     "name": "Sabi Sushi Skøyen",
     "address": "Harbitzalléen 19, 0275 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://harbitztorg.no/sabi-sushi/",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Skøyen. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "hours": [{"days":"Mandag–onsdag","time":"14.00–21.30"},{"days":"Torsdag–fredag","time":"11.30–21.30"},{"days":"Lørdag–søndag","time":"14.00–21.30"}],
+    "hoursNote": "Restaurantens åpningstider publisert av Harbitz Torg, som varsler at tidene kan endres ved lunsjservering. Bestillingstider kan avvike."
   },
   "sabi-sushi-storo-oslo": {
     "name": "Sabi Sushi Storo",
@@ -1050,12 +1056,15 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Sabi Sushi Vika",
     "address": "Ruseløkkveien 3, 0251 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://www.genki.no/",
     "cuisine": "Sushi",
-    "description": "Sabi Sushi-avdelingen på Vika. Sushi kan bestilles via kjedens nettbutikk.",
-    "website": "https://sabi.no/restauranter/",
+    "description": "Japansk bar og restaurant på Vikaterrassen, med sushi, varme retter, lunsj og middag.",
+    "website": "https://www.genki.no/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4745695022",
+    "email": "vika@sabi.no",
+    "hours": [{"days":"Mandag–fredag","time":"11.00–22.00"},{"days":"Lørdag","time":"13.00–22.00"},{"days":"Søndag","time":"13.00–21.00"}],
+    "hoursNote": "Restaurantens egen ukeplan. Kjøkkenet stenger 30 minutter før restauranten."
   },
   "sabi-sushi-vinderen-oslo": {
     "name": "Sabi Sushi Vinderen",
