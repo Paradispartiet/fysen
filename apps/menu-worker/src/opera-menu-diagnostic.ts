@@ -1,0 +1,45 @@
+import { HttpMenuClient } from "./http-client.js";
+import { extractMenuSource, normalizeHtmlPriceNotation } from "./menu-source-runtime.js";
+import { normalizeHtmlHeadingLineBreaks } from "./html-heading-normalizer.js";
+import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
+import { recoverParallelTrailingPriceMenu } from "./html-parallel-language-price.js";
+
+const url = "https://www.brasserieopera.no/meny";
+const headings = ["SNACKS","LUNSJ","OPERAMENY","FORRETTER","HOVEDRETTER","TILBEHØR / SIDES","DESSERTER","BARNEMENY"];
+const price = /^(?:(?:kr\.?|nok)\s*)?([1-9]\d{1,3})\s*(?:,\s*-|kr\.?|nok)$/iu;
+const noAllergen = /^\+?\s*allergener\s*:/iu;
+const enAllergen = /^\+?\s*allerg(?:enes|ens)\s*:/iu;
+const classify = (line:string) => noAllergen.test(line) ? "allergen-no" : enAllergen.test(line) ? "allergen-en" : price.test(line) ? "price" : "text";
+
+async function main() {
+  const response = await new HttpMenuClient().fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null});
+  if (response.kind !== "content" || !response.contentType?.toLowerCase().includes("html")) throw new Error("Opera HTML unavailable");
+  const normalized = normalizeHtmlPriceNotation(normalizeHtmlHeadingLineBreaks(response.body));
+  const visible = stripExplicitlyHiddenHtmlContent(normalized);
+  const lines = extractHtmlVisibleText(visible).split("\n").map(s=>s.trim()).filter(Boolean);
+  const starts = headings.map(h=>lines.flatMap((s,i)=>s.toLocaleUpperCase("nb-NO")===h?[i]:[]));
+  const exact = starts.map(indices=>indices[0]??-1);
+  const ordered = exact.every((n,i)=>n>=0&&(i===0||n>exact[i-1]!));
+  const end = lines.findIndex((line,i)=>i>exact[7]!&&/^barnemenyen er for barn under/iu.test(line));
+  const sections = ordered ? headings.map((heading,k)=>{
+    const start = exact[k]! + 1;
+    const stop = exact[k+1] ?? (end>=start?end:Math.min(lines.length,start+120));
+    let cursor = start;
+    const cards = [];
+    for (let i=start;i<stop;i++) {
+      const m = price.exec(lines[i]!);
+      if (!m) continue;
+      const block = lines.slice(cursor,i);
+      const no=block.filter(s=>noAllergen.test(s)).length;
+      const en=block.filter(s=>enAllergen.test(s)).length;
+      const held=no>0&&en===0;
+      cards.push({line:i,amount:Number(m[1])*100,blockStart:cursor,blockLength:block.length,allergenNo:no,allergenEn:en,heldForEnglish:held,firstLine:block[0]?.slice(0,120),structure:block.slice(0,24).map(classify)});
+      if(!held) cursor=i+1;
+    }
+    return {heading,start,stop,cards:cards.slice(0,40),unconsumedLines:stop-cursor};
+  }):[];
+  const recovered = recoverParallelTrailingPriceMenu(visible);
+  const runtime = await extractMenuSource("html",response);
+  console.log(JSON.stringify({publication:"none",source:url,observedAt:response.fetchedAt,headingMatches:headings.map((heading,i)=>({heading,indices:starts[i],nearMatches:lines.flatMap((s,n)=>s.toLocaleUpperCase("nb-NO").includes(heading)&&s.toLocaleUpperCase("nb-NO")!==heading?[{line:n,text:s.slice(0,120)}]:[]).slice(0,8)})),ordered,childBoundary:end,visibleLineCount:lines.length,sections,directRecoveryCount:recovered?.length??null,runtimeMethod:runtime.method,runtimeCount:runtime.items.length,expectedUniqueFoodChoices:21},null,2));
+}
+void main().catch(error=>{console.error(error instanceof Error?error.message:"Opera diagnostic failed");process.exitCode=1;});
