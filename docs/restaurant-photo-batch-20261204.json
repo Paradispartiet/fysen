@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "brasserie-france-oslo",
+    "name": "Brasserie France",
+    "address": "Øvre Slottsgate 16, 0157 Oslo",
+    "directory": "brasserie-france",
+    "width": 2148,
+    "height": 3821,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%98vre_Slottsgate_16.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/%C3%98vre_Slottsgate_16.jpg",
+    "photoCredit": "Jan-Tore Egge",
+    "photoDate": "2019-04-24",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseLabel": "CC BY-SA 4.0",
+    "exteriorLabel": "Historisk fasade",
+    "note": "Restaurantens skilt og fasade."
+  },
+  {
+    "slug": "statholdergaarden-oslo",
+    "name": "Statholdergaarden",
+    "address": "Rådhusgate 11, 0151 Oslo",
+    "directory": "statholdergaarden",
+    "width": 1152,
+    "height": 802,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Raadhusgata_11_Oslo.jpg",
+    "photoCredit": "Mahlum",
+    "photoDate": "2007-02-04",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg#Licensing",
+    "licenseLabel": "PD-self",
+    "exteriorLabel": "Historisk bygningsfoto",
+    "note": "Bygningen, ikke dokumentasjon av dagens restaurantinngang. Rettighetshaver har frigitt fotografiet."
+  }
+]
