@@ -1,0 +1,83 @@
+name: Archive wave 8 restaurant logo candidates
+on:
+  push:
+    branches: [fysen-logo-originals-wave8-20261204]
+    paths: ['.github/workflows/collect-logo-originals-wave8.yml']
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect exact source responses as inert review files
+        run: |
+          python - <<'PY'
+          import hashlib,json,re,urllib.request
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit,urljoin
+          rows=[["afghan-house-gronland-oslo","Afghan House","Grønland 18, 0188 Oslo","https://afghanhouse.winorder.no/",[],[],"Ordering site and Brreg address match; visually review artwork"],["biryani-express-barcode-oslo","Biryani Express","Dronning Eufemias gate 14, 0191 Oslo","https://biryaniexpress.no/",[],[],"Official address matches"],["fukuya-frogner-oslo","Fukuya","Frognerveien 58, 0266 Oslo","https://www.fukuya.no/",["images.squarespace-cdn.com","static.wixstatic.com"],[],"Official site confirms Frogner; verify street number separately"],["gregor-pizza-bislett-oslo","Gregor Pizza","Thereses gate 42, 0168 Oslo","https://gregorhus.no/gregorpizza/",[],[],"Official site confirms street and number; distinguish parent brand from pizza mark"],["haandtryk-skippergata-oslo","Haandtryk","Skippergata 3, 0152 Oslo","https://www.haandtryk.com/home",["images.squarespace-cdn.com"],["https://images.squarespace-cdn.com/content/v1/656ee01354de2a1a7498ed86/c4ced199-d258-4efe-b2b8-1e3f3cacaf41/Haandtryk%2B%28lys%29%2Bmed%2Bunderrubrikk%2B%281%29.png","https://images.squarespace-cdn.com/content/v1/656ee01354de2a1a7498ed86/197819b7-0d74-470c-bfcc-c5c8aa13d0f6/H%2B%282%29.png"],"Official address; visually inspected white full wordmark and dark H monogram"],["indique-flavours-oslo","Indique Flavours","Tore Hals Mejdells vei 5, 0751 Oslo","https://indiqueflavours.no/",[],[],"Official address matches; VisitOSLO also labels a logo image"],["injera-restaurant-oslo","Injera Restaurant","Calmeyers gate 9A, 0183 Oslo","https://injera-oslo.no/",[],[],"Official and Brreg address matches"],["kitchen-afrique-oslo","Kitchen Afrique","Deichmans gate 9A, 0178 Oslo","https://www.kitchen-afrique.com/",[],["https://www.kitchen-afrique.com/__l5e/assets-v1/102ad133-3991-412a-8455-a91bf5aa1959/africa-dove-logo.png"],"Official footer image explicitly labelled logo; visually inspected green Africa silhouette and white dove; address matches"],["oslo-sandwich-shop-maridalsveien-oslo","Oslo Sandwich Shop","Maridalsveien 21, 0178 Oslo","https://www.oslosandwichshop.no/",["cdn.prod.website-files.com"],["https://cdn.prod.website-files.com/696df98316bdcc4d229acf94/696df9dbee0ec68264c34654_OSS%20Logo.png"],"Brreg matches; official site links candidate OSS Logo.png, preview unavailable; site mentions Blondies so verify brand carefully"],["skaal-matbar-oslo","Skaal Matbar","Olaf Ryes plass 12, 0552 Oslo","https://www.skaalmatbar.no/",[],[],"Official site identified; exact street verification and artwork pending"],["rice-bowl-kirkegata-oslo","Rice Bowl Thai Café","Kirkegata 20, 0153 Oslo","https://www.ricebowl.no/",["static.wixstatic.com"],[],"Official site identified; exact street and artwork pending"],["way-down-south-oslo","Way Down South","Østre Elvebakke 7","https://www.waydownsouth.no/",["framerusercontent.com"],[],"Official street matches; artwork pending"],["kamay-sushi-oslo","Kamay Sushi","C. J. Hambros plass 2, 0164 Oslo","https://www.semeny.no/public/sted/kamaysushi",[],[],"Ordering page gives 2A at Cesar Bar & Cafe, Brreg business description gives 2; hold exact match"]]
+          class LogoParser(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag!='img': return
+                  a=dict(attrs)
+                  if 'logo' not in ' '.join(str(a.get(k,'')) for k in ('alt','class','id','src','data-src')).lower(): return
+                  for k in ('data-src','src'):
+                      if a.get(k): self.urls.append(a[k])
+          def read(url,hosts,limit):
+              def valid(u):
+                  p=urlsplit(u)
+                  return p.scheme=='https' and p.hostname in hosts and not p.username and not p.password and p.port in (None,443)
+              class Redirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self,req,fp,code,msg,headers,newurl):
+                      if not valid(newurl): raise ValueError('redirect outside allowlist')
+                      return super().redirect_request(req,fp,code,msg,headers,newurl)
+              if not valid(url): raise ValueError('URL outside allowlist')
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              with urllib.request.build_opener(Redirect()).open(req,timeout=8) as r:
+                  raw=r.read(limit+1)
+              if not 0<len(raw)<=limit: raise ValueError('invalid length')
+              return raw
+          def fmt(raw):
+              if raw.startswith(b'\x89PNG\r\n\x1a\n'): return 'png'
+              if raw.startswith(b'\xff\xd8\xff'): return 'jpg'
+              if raw[:4]==b'RIFF' and raw[8:12]==b'WEBP': return 'webp'
+              if re.match(br'\s*(?:<\?xml[^>]*>\s*)?<svg(?:\s|>)',raw[:4096],re.I): return 'svg'
+              raise ValueError('not supported image response')
+          out=Path('docs/restaurant-logo-originals/wave8-20261204');out.mkdir(parents=True,exist_ok=True)
+          manifest=[]
+          for slug,name,address,page,cdn,direct,note in rows:
+              host=urlsplit(page).hostname
+              hosts=set(cdn+[host,host.removeprefix('www.'),'www.'+host.removeprefix('www.')])
+              record=dict(slug=slug,name=name,catalog_address=address,source_page=page,note=note,activation=False,files=[],errors=[])
+              urls=list(direct)
+              if not direct:
+                  try:
+                      parser=LogoParser()
+                      parser.feed(read(page,hosts,2_000_000).decode('utf-8','replace'))
+                      urls.extend(urljoin(page,u) for u in parser.urls)
+                  except Exception as e: record['errors'].append(str(e)[:200])
+              for i,url in enumerate(dict.fromkeys(urls)):
+                  if i>=4: break
+                  try:
+                      raw=read(url,hosts,5_000_000);ext=fmt(raw)
+                      dest=out/f'{slug}-{i+1}.{ext}.bin';dest.write_bytes(raw)
+                      digest=hashlib.sha256(raw).hexdigest()
+                      assert hashlib.sha256(dest.read_bytes()).hexdigest()==digest
+                      record['files'].append(dict(file=dest.name,url=url,sha256=digest,bytes=len(raw),classification='source response; not approved for display'))
+                  except Exception as e: record['errors'].append(str(e)[:200])
+              manifest.append(record)
+          (out/'manifest.json').write_text(json.dumps(dict(activation=False,records=manifest),ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Preserve source files on review branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/restaurant-logo-originals/wave8-20261204
+          git rm -- .github/workflows/collect-logo-originals-wave8.yml
+          git commit -m "Archive wave 6 logo source responses for review"
+          git push origin HEAD:refs/heads/fysen-logo-originals-wave8-20261204
