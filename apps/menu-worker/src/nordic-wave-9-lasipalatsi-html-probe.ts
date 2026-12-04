@@ -74,7 +74,7 @@ async function main(){
  if(!r || review.status!=="manual-source-review-only-not-production" || r.currency!=="EUR" || r.menus.length!==2) throw new Error("Review identity changed");
  const client=new HttpMenuClient();
  const restaurants=[];
- const errors:{service:string;error:string}[]=[];
+ const errors:{restaurantSlug:string;service:string;error:string}[]=[];
  for(const spec of specs){
   try{
    const menu=r.menus.find(m=>m.service===spec.service);
@@ -84,7 +84,7 @@ async function main(){
    const items=reconcile(extractHtmlVisibleText(response.body),menu,spec,response.fetchedAt);
    const seasonal=spec.service==="christmas-lunch";
    restaurants.push({restaurantSlug:slug,city:r.city,currency:"EUR",service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:spec.from,validUntil:spec.until,items,serviceConditions:seasonal?{weekdays:[1,2,3,4,5],localStart:"11:00",localEnd:"15:00",lastReservation:"14:30",timeZone:"Europe/Helsinki",exclusiveLunchMenu:true,priceIncludesThreeCourses:true}:null,availability:"requires-service-calendar-reconciliation"});
-  } catch(error:unknown){errors.push({service:spec.service,error:error instanceof Error?error.message:String(error)});}
+  } catch(error:unknown){errors.push({restaurantSlug:slug,service:spec.service,error:error instanceof Error?error.message:String(error)});}
  }
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
  if(errors.length) process.exitCode=1;

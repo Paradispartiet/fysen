@@ -103,11 +103,25 @@ SCOPE = [
  (5,"borgmastarn-stora-nygatan-stockholm","a-la-carte",20),
  (6,"kronborg-brolaeggerstraede-kobenhavn","lunch",43),
  (6,"kronborg-brolaeggerstraede-kobenhavn","christmas-lunch-package",2),
+ (9,"koefoed-landgreven-kobenhavn","dinner",16),
+ (13,"krua-thai-skolavordustigur-reykjavik","children",4),
+ (13,"told-og-snaps-toldbodgade-kobenhavn","christmas-preorder",2),
+ (14,"zeleste-store-strandstraede-kobenhavn","theatre",3),
+ (15,"nokka-kanavaranta-helsinki","christmas-lunch",8),
+ (15,"frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder",1),
+ (19,"alsace-ny-ostergade-kobenhavn","christmas-dinner",1),
+ (19,"alsace-ny-ostergade-kobenhavn","theatre-preorder",1),
+ (20,"the-modern-sankt-annae-plads-kobenhavn","christmas-preorder",2),
+ (21,"public-house-laugavegur-reykjavik","thursday-food-package",1),
+ (21,"oiva-kallio-helsinki","seasonal-set-menu",2),
+ (23,"carelia-mannerheimintie-helsinki","christmas-group-menu",3),
 ]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny"}
+# These additional verified source scopes require explicit calendar/branch review before activation.
+HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"]]
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
-MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope","serviceOverride","validIntervals"}
+MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope","serviceOverride","validIntervals","sourceDeclaredPeriod"}
 def require(ok,message):
     if not ok: raise ValueError(message)
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
@@ -220,11 +234,15 @@ def compare(menu,q,count):
     require(set(menu)<=MENU_FIELDS,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
     if "scope" in menu:
-        require(menu["service"]=="children","Unsupported menu scope")
-        if menu["scope"]=="Up to 12 years old":
+        require(menu["service"] in ("children","christmas-group-menu"),"Unsupported menu scope")
+        if menu["service"]=="christmas-group-menu":
+            require(menu["scope"]=="Groups over six guests; exact date range of group menu not stated" and all(x.get("minimumGuests")==7 and x.get("activationBlocked")=="group-season-validity-unverified" for x in actual),"Unverified group scope")
+        elif menu["scope"]=="Up to 12 years old":
             require(all(x.get("maximumAge")==12 for x in actual),"Missing maximum age proof")
         else:
             require(menu["scope"] in ("under 12 years","Under 12","under 12; all day") and all(str(x.get("scope","")).lower() in ("under 12","under 12 years") for x in actual),"Unsupported or unverified age restriction")
+    if "sourceDeclaredPeriod" in menu:
+        require(menu["sourceDeclaredPeriod"]=="1 November–30 December; year not explicit in date heading" and all(x.get("seasonalPeriod")=={"startMonthDay":"11-01","endMonthDay":"12-30","year":"not-explicit"} and x.get("activationBlocked")=="confirm-season-year-and-service" for x in actual),"Unverified seasonal period")
     require(len(expected)==len(actual)==count,"Unexpected source count")
     require(all(set(row)<=ROW_FIELDS and row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0 for row in expected),"Invalid or unsupported reviewed row")
     bykey={row_key(r):r for r in actual}
@@ -269,8 +287,30 @@ def labels(menu,row,observed):
     if isinstance(local,dict) and isinstance(local.get("lunch"),dict) and isinstance(local.get("dinner"),dict):
         lunch,dinner=local["lunch"],local["dinner"]
         result.append("Lunsj "+lunch["start"]+"–"+lunch["end"])
-        result.append("Middag fra "+dinner["start"]+"; søn–tor til "+dinner["sunThuEnd"]+"; fre–lør til "+dinner["friSatEnd"])
+        if all(k in dinner for k in ("sunThuEnd","friSatEnd")):
+            result.append("Middag fra "+dinner["start"]+"; søn–tor til "+dinner["sunThuEnd"]+"; fre–lør til "+dinner["friSatEnd"])
+        elif dinner.get("end"):
+            result.append("Middag "+dinner["start"]+"–"+dinner["end"])
+        for service, schedule in (("Lunsj",lunch),("Middag",dinner)):
+            if schedule.get("days"):
+                require(all(type(d) is int and 1<=d<=7 for d in schedule["days"]),"Invalid nested service days")
+                result.append(service+" "+", ".join(["man","tir","ons","tor","fre","lør","søn"][d-1] for d in schedule["days"]))
     if observed.get("declaredLunchHours"): result.append("Oppgitt lunsjtid: "+observed["declaredLunchHours"])
+    if observed.get("minimumGuests") is not None:
+        require(type(observed["minimumGuests"]) is int and observed["minimumGuests"]>0,"Invalid minimum guests")
+        result.append("Minst "+str(observed["minimumGuests"])+" gjester")
+    if observed.get("eveningMinimumParty") is not None:
+        require(type(observed["eveningMinimumParty"]) is int and observed["eveningMinimumParty"]>0,"Invalid evening group size")
+        result.append("Kveldsservering minst "+str(observed["eveningMinimumParty"])+" personer")
+    if observed.get("preorder")=="email": result.append("Forhåndsbestilling på e-post")
+    if observed.get("deposit") is True: result.append("Depositum ved reservasjon")
+    if observed.get("branchApplicability"): result.append("Avdelingstilhørighet må bekreftes")
+    if observed.get("scope")=="children-age-not-stated": result.append("Aldersgrense ikke oppgitt")
+    if isinstance(local,dict) and local.get("firstArrival") and local.get("lastArrival"):
+        result.append("Ankomst "+local["firstArrival"]+"–"+local["lastArrival"])
+    if observed.get("tableDurationMinutes"): result.append("Bordtid "+str(observed["tableDurationMinutes"])+" min")
+    if observed.get("serviceCondition")=="online-prepay-arrival-16:30-17:30-duration-2h-max-10": result.append("Forhåndsbetaling på nett; ankomst 16:30–17:30; to timer; maks ti gjester")
+    if observed.get("seasonalPeriod"): result.append("Oppgitt sesong 1. november–30. desember; år ikke bekreftet")
     if observed.get("minimumPersons") is not None:
         n=observed["minimumPersons"]
         require(type(n) is int and n>0,"Invalid minimum group size")
@@ -303,7 +343,8 @@ def labels(menu,row,observed):
     result.append("Sjekk sesongmeny og tilgjengelighet med restauranten")
     return "; ".join(result)
 
-def stage(base,target,reviewed,menus):
+def stage(base,target,reviewed,menus,omitted=None):
+    omitted=omitted or []
     meta,old=archive(base); new=copy.deepcopy(old); slug=reviewed["restaurantSlugCandidate"]
     city=reviewed["city"]; address=reviewed["address"]; currency=reviewed["currency"]; name=reviewed["name"]
     require(all(isinstance(x,str) and x.strip() for x in (slug,name,city,address)),"Incomplete restaurant identity")
@@ -328,6 +369,10 @@ def stage(base,target,reviewed,menus):
         for row in rows:
             proof_row=observed[row_key(row)]
             reason=proof_row.get("activationBlocked")
+            if [slug,menu["service"]] in HISTORICAL_ONLY:
+                reason=reason or "special-service-and-calendar-review-required"
+            if omitted:
+                reason="incomplete-restaurant-candidate-not-eligible-for-activation"
             if slug in ("kappeli-etelaesplanadi-helsinki","harald-aleksanterinkatu-helsinki"):
                 reason="holiday-service-calendar-review-required"
             if proof_row.get("portionEvidence")=="inferred-from-general-blini-rule-review-required":
@@ -351,7 +396,7 @@ def stage(base,target,reviewed,menus):
     target.mkdir()
     (target/"index.json.gz").write_bytes(raw)
     write(target/"manifest.json",meta)
-    write(target/"proof.json",{"status":"staged-not-published","publication":"none","baseArchiveSha256":prior,"sourceCount":len(sources),"evidence":evidence,"checks":checks,"activationAllowed":False,"activationHolds":activation_holds})
+    write(target/"proof.json",{"status":"staged-not-published","publication":"none","baseArchiveSha256":prior,"sourceCount":len(sources),"evidence":evidence,"checks":checks,"activationAllowed":False,"activationHolds":activation_holds,"omittedServices":omitted})
     proc=subprocess.run(["node",str(ROOT/"scripts/verify-fysen-nordic-staged-menu.mjs"),str(base),str(target)],cwd=ROOT,capture_output=True,text=True,timeout=300)
     require(proc.returncode==0,"Reader verification failed: "+(proc.stderr or proc.stdout)[-2000:])
 
@@ -364,33 +409,47 @@ def main():
     grouped={}
     for wave,slug,service,count,*source in SCOPE:
         grouped.setdefault((wave,slug),[]).append((service,count,source[0] if source else None))
+    partial_staged=0
     for (wave,slug),services in grouped.items():
         count=sum(n for _,n,_ in services)
         record={"wave":wave,"restaurantSlug":slug,"services":[s for s,_,_ in services],"expectedOffers":count}
         target=out/slug
         try:
-            menus=[]; identity=None
+            menus=[]; identity=None; omitted=[]
             for service,n,source in services:
                 r,m,review_name=review(wave,slug,service,source)
                 require(identity is None or identity==r,"Inconsistent restaurant identity")
                 identity=r
-                path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])
-                if r.get("addressSource"):
-                    identity_proof=q.get("identityProof",{})
-                    require(identity_proof.get("url")==r["addressSource"] and re.fullmatch(r"[0-9a-f]{64}",identity_proof.get("rawSha256","")),"Missing address proof")
-                    observed=datetime.fromisoformat(identity_proof["observedAt"].replace("Z","+00:00"))
-                    require(observed.tzinfo is not None and timedelta(0)<=datetime.now(timezone.utc)-observed<=timedelta(hours=2),"Stale address proof")
-                rows=compare(m,q,n)
-                menus.append((m,rows,q,path,review_name))
-            stage(current,target,identity,menus)
-            current=target; staged+=count
-            record.update(status="staged-reader-verified-not-published",candidate=target.name,activationHolds=len(load(target/"proof.json")["activationHolds"]))
+                try:
+                    path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])
+                    if r.get("addressSource"):
+                        identity_proof=q.get("identityProof",{})
+                        require(identity_proof.get("url")==r["addressSource"] and re.fullmatch(r"[0-9a-f]{64}",identity_proof.get("rawSha256","")),"Missing address proof")
+                        observed=datetime.fromisoformat(identity_proof["observedAt"].replace("Z","+00:00"))
+                        require(observed.tzinfo is not None and timedelta(0)<=datetime.now(timezone.utc)-observed<=timedelta(hours=2),"Stale address proof")
+                    rows=compare(m,q,n)
+                    menus.append((m,rows,q,path,review_name))
+                except (ValueError,KeyError,OSError,TypeError) as exc:
+                    omitted.append({"service":service,"sourceUrl":m["source"],"offers":n,"reason":str(exc)[:800]})
+            require(menus,"No independently verified complete service: "+json.dumps(omitted,ensure_ascii=False)[:1800])
+            if omitted:
+                # Partial restaurant menus are separate diagnostic candidates.
+                # Never make them the base for the aggregate candidate.
+                target=out/("partial-"+slug)
+                stage(current,target,identity,menus,omitted)
+                n=sum(len(rows) for _,rows,_,_,_ in menus)
+                partial_staged+=n
+                record.update(status="partial-reader-verified-isolated-not-published",candidate=target.name,partialOffers=n,activationHolds=n,omittedServices=omitted)
+            else:
+                stage(current,target,identity,menus)
+                current=target; staged+=count
+                record.update(status="staged-reader-verified-not-published",candidate=target.name,activationHolds=len(load(target/"proof.json")["activationHolds"]))
         except (ValueError,KeyError,OSError,TypeError,subprocess.SubprocessError) as exc:
             record.update(status="held",reason=str(exc)[:2500])
             if target.exists(): target.rename(out/("rejected-"+slug))
         results.append(record)
     expected=sum(x[3] for x in SCOPE)
-    summary={"status":"staging-not-published" if staged==expected else "partial-staging-not-published","publication":"none","activationAllowed":False,"expectedOffers":expected,"stagedOffers":staged,"heldOffers":expected-staged,"baseArchiveSha256":meta["sha256"],"finalCandidate":current.name if current!=base else None,"groups":results}
+    summary={"status":"staging-not-published" if staged==expected else "partial-staging-not-published","publication":"none","activationAllowed":False,"expectedOffers":expected,"stagedOffers":staged,"isolatedPartialOffers":partial_staged,"heldOffers":expected-staged,"baseArchiveSha256":meta["sha256"],"finalCandidate":current.name if current!=base else None,"groups":results}
     write(out/"summary.json",summary)
     print(json.dumps(summary,ensure_ascii=False))
     if staged!=expected: raise SystemExit(1)

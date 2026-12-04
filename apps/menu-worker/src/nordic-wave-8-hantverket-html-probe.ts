@@ -66,7 +66,7 @@ async function main(){
   if(!restaurant || restaurant.currency!=="SEK" || review.status!=="manual-source-review-only-not-production" || restaurant.menus.length!==2) throw new Error("Invalid review identity");
   const client=new HttpMenuClient();
   const reports=[];
-  const errors: {service:string;error:string}[]=[];
+  const errors: {restaurantSlug:string;service:string;error:string}[]=[];
   for(const spec of specs){
     try {
       const menu=restaurant.menus.find(m=>m.service===spec.service);
@@ -76,7 +76,7 @@ async function main(){
       const staged=reconcile(extractHtmlVisibleText(response.body),menu,spec,response.fetchedAt);
       reports.push({restaurantSlug:slug,city:restaurant.city,currency:"SEK",service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...staged,sectionLabels:"editorial-not-source-headings",availability:"service-calendar-unverified"});
     } catch(error:unknown){
-      errors.push({service:spec.service,error:error instanceof Error?error.message:String(error)});
+      errors.push({restaurantSlug:slug,service:spec.service,error:error instanceof Error?error.message:String(error)});
     }
   }
   console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors},null,2));

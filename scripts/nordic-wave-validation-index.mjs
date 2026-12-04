@@ -122,7 +122,9 @@ if(run){
    probeReports.push(report);
    try{
     if(child.error)throw child.error;
-    const data=JSON.parse(child.stdout);
+    if(!child.stdout?.trim())throw new Error("Probe produced no JSON (exit "+child.status+"): "+(child.stderr??"").slice(-2000));
+    let data;
+    try{data=JSON.parse(child.stdout);}catch(e){throw new Error("Invalid probe JSON (exit "+child.status+"): "+String(e)+"; stderr: "+(child.stderr??"").slice(-1200));}
     if(data.publication!=="none")throw new Error("Unexpected publication flag");
     report.held=data.held??[];
     report.errors=data.errors??[];
@@ -134,7 +136,7 @@ if(run){
      throw new Error("Probe failed or unscoped partial result: "+JSON.stringify(report.errors).slice(0,1200)+" "+(child.stderr??"").slice(-1200));
     const candidates=partial?data.restaurants.filter(r=>!report.errors.some(e=>affects(e,r))):
      Array.isArray(data.restaurants)?data.restaurants:data.restaurantSlug?[data]:[];
-    if(!candidates.length)throw new Error("Missing independently successful source reports");
+    if(!candidates.length)throw new Error("Missing independently successful source reports: "+JSON.stringify(report.errors).slice(0,1600));
     const pending=new Set();
     for(const restaurant of candidates){
      const menus=Array.isArray(restaurant.menus)?restaurant.menus.map(m=>({...restaurant,...m,menus:undefined})): [restaurant];
@@ -173,7 +175,7 @@ if(run){
      else{observed.add(k);report.observed++;}
     }
    }catch(e){
-    errors.push({wave:p.wave,probe,reason:String(e)});
+    errors.push({wave:p.wave,probe,args:probeArgs,reason:String(e),details:report.errors,exitCode:child.status});
     report.errors=[...report.errors,String(e)];
     console.error(`Wave ${p.wave} ${probe}: ${String(e).slice(0,2000)}`);
    }
