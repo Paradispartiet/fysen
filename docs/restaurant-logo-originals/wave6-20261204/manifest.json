@@ -1,0 +1,173 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "madonna-oslo",
+      "name": "Madonna",
+      "catalog_address": "Operagata 17, 0194 Oslo",
+      "source_page": "https://www.madonnaoslo.no/",
+      "note": "Visually reviewed white logo; dark backing; use clearance pending",
+      "activation": false,
+      "files": [
+        {
+          "file": "madonna-oslo-1.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/6a96c397ee35694f6742f060/376f1c2b-86b0-46a6-b289-78c59c9eaf16/Madonna_oslo_restaurant_bjorvika_hvitlogo.webp",
+          "sha256": "a9ecc77349d0fff5b2fea16606c181fb530444358ffaad489ae248f723e81fc9",
+          "bytes": 4255,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "curry-ketchup-majorstuen-oslo",
+      "name": "Curry and Ketchup",
+      "catalog_address": "Kirkeveien 51, 0368 Oslo",
+      "source_page": "https://curryandketchup.no/contact-us",
+      "note": "Published resized reference only; suspicious site content; do not activate",
+      "activation": false,
+      "files": [
+        {
+          "file": "curry-ketchup-majorstuen-oslo-1.png.bin",
+          "url": "https://i0.wp.com/curryandketchup.no/wp-content/uploads/2020/03/logo-top-wbg.png?resize=150%2C150&ssl=1",
+          "sha256": "ca4f814453f78d1bf20a680529ee5ca26b731249625978ae34e4fc24ede07798",
+          "bytes": 8012,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "arakataka-oslo",
+      "name": "Arakataka",
+      "catalog_address": "Mariboes gate 7A, 0183 OSLO",
+      "source_page": "https://www.arakataka.no/",
+      "note": "Unverified artwork; source street number 7 vs catalog 7A; hold",
+      "activation": false,
+      "files": [
+        {
+          "file": "arakataka-oslo-1.png.bin",
+          "url": "https://static.wixstatic.com/media/ae3af9_7d8ac636a3f841fb94bd48de99e5a1f9~mv2.png",
+          "sha256": "c616ab5f49c32a899babe41685976c587f41180fda74a9d544a53c84b7047b87",
+          "bytes": 7986,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "brasserie-blanche-oslo",
+      "name": "Brasserie Blanche",
+      "catalog_address": "Josefines gate 23, 0351 Oslo",
+      "source_page": "https://blanche.no/",
+      "note": "Official page address agrees; artwork pending review",
+      "activation": false,
+      "files": [
+        {
+          "file": "brasserie-blanche-oslo-2.jpg.bin",
+          "url": "https://blanche.no/wp-content/uploads/2026/04/Godkjent-laerebedrift-logo.jpg",
+          "sha256": "9e56f495a0c98f9f6e2a34bf75b85aaf80638a77ae6904ce5b323d300ce92aef",
+          "bytes": 50140,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": [
+        "URL outside allowlist"
+      ]
+    },
+    {
+      "slug": "girotondo-youngs-gate-oslo",
+      "name": "Girotondo",
+      "catalog_address": "Youngs gate 19, 0181 Oslo",
+      "source_page": "https://www.girotondo.no/",
+      "note": "Official page address agrees; artwork pending review",
+      "activation": false,
+      "files": [
+        {
+          "file": "girotondo-youngs-gate-oslo-1.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/66df036aa3a2f26271b77155/2cb52c2a-ff89-42f8-93a5-546ec00d57e9/Girotondo_logo-01.png?format=1500w",
+          "sha256": "ec381d00139f77bfe352c6a9a1dea62eecd71f525d0d01456b1a6322e9effc6e",
+          "bytes": 27293,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "grisen-torshov-oslo",
+      "name": "Grisen",
+      "catalog_address": "Torshovgata 2A, 0476 Oslo",
+      "source_page": "https://www.oslogrisen.no/",
+      "note": "Official page gives 2 not 2A; hold exact binding",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "vintage-kitchen-oslo",
+      "name": "Vintage Kitchen",
+      "catalog_address": "Lakkegata 55, 0187 Oslo",
+      "source_page": "https://www.vintagekitchen.no/",
+      "note": "Official page address agrees; artwork pending review",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "fiskeriet-bjorvika-oslo",
+      "name": "Fiskeriet Bjørvika",
+      "catalog_address": "Operagata 69B, 0194 Oslo",
+      "source_page": "https://www.fiskeriet.net/bjorvika",
+      "note": "Official location page; verify exact address and artwork",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "URL outside allowlist"
+      ]
+    },
+    {
+      "slug": "tomodomo-oslo",
+      "name": "Tomodomo",
+      "catalog_address": "Pilestredet 24, 0165 Oslo",
+      "source_page": "https://tomodomo.no/locations/trekanten-oslo",
+      "note": "Official page address agrees; decorative food illustrations are not logos",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "mother-india-oslo",
+      "name": "Mother India",
+      "catalog_address": "Pilestredet 63, 0350 Oslo",
+      "source_page": "https://motherindiaoslo.no/",
+      "note": "Official chain page; verify exact branch and artwork",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'motherindiaoslo.no'. (_ssl.c:1081)>"
+      ]
+    },
+    {
+      "slug": "indian-club-house-oslo",
+      "name": "Indian Club House",
+      "catalog_address": "Tordenskiolds gate 7, 0160 Oslo",
+      "source_page": "https://indianclubhouse.com/",
+      "note": "Official events listing gives 7–9; hold exact binding",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "gorgonzo-oslo",
+      "name": "Gorgonzo",
+      "catalog_address": "Waldemar Thranes gate 32A, 0171 OSLO",
+      "source_page": "https://www.gorgonzo.no/",
+      "note": "Official site located; verify address and artwork",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "<urlopen error [Errno -5] No address associated with hostname>"
+      ]
+    }
+  ]
+}
