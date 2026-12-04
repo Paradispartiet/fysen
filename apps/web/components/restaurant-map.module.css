@@ -262,3 +262,29 @@
 
 .restaurantLogo[src$="/restaurants/frognerseteren/logo.png"],
 .selected .restaurantLogo[src$="/restaurants/frognerseteren/logo.png"] { background: #242424; }
+
+/* Restaurant profile: keep the map visible when a profile has little content. */
+.workspace .shell .layout[data-mode="map"] .selected {
+  top: auto; bottom: 10px; height: auto; max-height: calc(100% - 20px);
+  background: #111411; border: 1px solid #384537; padding: clamp(16px, 2.5vw, 28px);
+  gap: 18px; overscroll-behavior: contain;
+}
+.selected:focus { outline: none; }
+.selected :focus-visible { outline: 2px solid var(--map-accent); outline-offset: 3px; }
+.profileEyebrow { display: block; color: var(--map-accent); font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 6px; }
+.selected .cardIdentity h2 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+.selected .artwork { padding: 12px; border-radius: 12px; background: #181e17; }
+.selected .artwork:has(> .monogram:only-child) { display: none; }
+.selected .restaurantLogo { width: 144px; height: 64px; }
+.selected .scenes figure { padding: 8px; background: #101310; border-radius: 10px; }
+.selected .cardActions { gap: 8px; }
+.cardActions a, .cardActions button { background: #1b231a; border: 1px solid #3d4b39; }
+.selected .profileInfo { grid-column: 1 / -1; padding: 12px 14px; border: 1px solid var(--map-border); border-radius: 10px; }
+.profileInfo h3, .menuHeading h3 { font-size: 1.15rem; margin: 0; }
+.sourceLinks { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 8px; }
+.selected .menuHeading { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--map-border); padding-top: 14px; }
+.menuHeading button { min-height: 44px; }
+@media (max-width: 600px) {
+  .workspace .shell .layout[data-mode="map"] .selected { bottom: 6px; max-height: calc(100% - 12px); padding: 14px; gap: 14px; }
+  .selected .cardActions > * { flex-basis: 120px; }
+}
