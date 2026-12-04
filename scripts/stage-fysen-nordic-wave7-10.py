@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an append-only, explicitly scoped historical archive candidate, waves 7–10.
+"""Build an append-only, explicitly scoped historical archive candidate, waves 7–14.
 
 Only whole reviewed service menus with exact source evidence are accepted.
 No release authorization, no network access, no writes to input archive.
@@ -24,11 +24,22 @@ SCOPE = [
  (10,"islenski-barinn-ingolfsstraeti-reykjavik","a-la-carte",48),
  (10,"zinnkeller-meritullinkatu-helsinki","a-la-carte",40),
  (10,"grodan-grev-ture-stockholm","a-la-carte",53),
+ (11,"kol-skolavordustigur-reykjavik","dinner",41),
+ (11,"palaegade-kobenhavn","lunch",27),
+ (11,"den-gyldene-freden-osterlanggatan-stockholm","lunch",11),
+ (12,"bastard-brew-food-reykjavik","a-la-carte",29),
+ (12,"kanalen-wilders-plads-kobenhavn","lunch-and-dinner",32),
+ (12,"bistro-bestick-bryggargatan-stockholm","a-la-carte",21),
+ (12,"bistro-bestick-bryggargatan-stockholm","lunch-classics",12),
+ (13,"vltava-elielinaukio-helsinki","a-la-carte",36),
+ (13,"konstnarsbaren-smalandsgatan-stockholm","lunch",14),
+ (14,"snaps-bistro-thorsgata-reykjavik","dinner",29),
+ (14,"snaps-bistro-thorsgata-reykjavik","brunch",16),
 ]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
-ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page"}
-MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items"}
+ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant"}
+MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness"}
 def require(ok,message):
     if not ok: raise ValueError(message)
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
@@ -48,7 +59,7 @@ def archive(path):
     return meta,index
 
 def review(wave,slug,service):
-    path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-01.json"
+    path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
     if slug=="fiskmarkadurinn-adalstraeti-reykjavik":
         path=ROOT/"docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"
     data=load(path)
@@ -82,7 +93,7 @@ def evidence(directory,wave,slug,menu,currency,city):
     return p,q
 
 def row_key(row):
-    return (row["section"],row["name"],row["priceMinor"],row.get("portion"))
+    return (row["section"],row["name"],row["priceMinor"],row.get("portion"),row.get("variant"))
 def compare(menu,q,count):
     require(set(menu)<=MENU_FIELDS,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
@@ -95,31 +106,59 @@ def compare(menu,q,count):
         require(observed is not None and all(k in observed and observed[k]==v for k,v in row.items()),"Reviewed row changed: "+row["name"])
     return expected
 
-def labels(menu,row):
+def labels(menu,row,observed):
     result=[LABEL[menu["service"]],row["section"]]
     if row.get("portion"): result.append("Porsjon/variant: "+row["portion"])
+    if row.get("variant"): result.append("Variant: "+row["variant"])
     if row.get("note"): result.append("Menyvilkår: "+row["note"])
+    # Keep only freshly checked service information, not historical crawl claims.
+    local=observed.get("localService")
+    if isinstance(local,dict):
+        if local.get("start") and local.get("end") not in (None,"unverified"):
+            result.append("Servering: "+local["start"]+"–"+local["end"])
+        elif local.get("start"):
+            result.append("Servering fra "+local["start"])
+        if isinstance(local.get("weekdays"),dict) and isinstance(local.get("weekend"),dict):
+            result.append("Hverdager "+local["weekdays"]["start"]+"–"+local["weekdays"]["end"]+"; helg "+local["weekend"]["start"]+"–"+local["weekend"]["end"])
+    if row.get("page"): result.append("Menyside "+str(row["page"]))
     if "validFrom" in menu: result.append("Meny fra "+menu["validFrom"])
     if "validUntil" in menu: result.append("Meny til "+menu["validUntil"])
     # All candidates are historical menu observations, not service guarantees.
     result.append("Sjekk sesongmeny og tilgjengelighet med restauranten")
     return "; ".join(result)
 
-def stage(base,target,reviewed,menu,rows,q,p,review_name):
+def stage(base,target,reviewed,menus):
     meta,old=archive(base); new=copy.deepcopy(old); slug=reviewed["restaurantSlugCandidate"]
     city=reviewed["city"]; address=reviewed["address"]; currency=reviewed["currency"]; name=reviewed["name"]
     require(all(isinstance(x,str) and x.strip() for x in (slug,name,city,address)),"Incomplete restaurant identity")
     require(not any(x[1]==slug or (x[3]==city and (norm(x[0])==norm(name) or (x[2] and norm(x[2])==norm(address)))) for x in old["restaurants"]),"Possible existing restaurant; no automatic replacement")
-    require(not any(x[1]==menu["source"] for x in old["sources"]),"Existing source")
-    ri=len(new["restaurants"]); si=len(new["sources"])
+    ri=len(new["restaurants"])
     new["restaurants"].append([name,slug,address,city,""])
-    new["sources"].append([ri,menu["source"],q["observedAt"]])
-    checks=[]
-    for row in rows:
-        note=labels(menu,row)
-        new["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,note,"",currency])
-        checks.append({"restaurantSlug":slug,"city":city,"sourceUrl":menu["source"],"name":row["name"],"currency":currency,"priceMinor":row["priceMinor"],"priceNote":note})
-    for k,n in (("restaurants",1),("sources",1),("items",len(rows))):
+    checks=[]; evidence=[]; sources={}
+    times=[]
+    for menu,rows,q,p,review_name in menus:
+        times.append(datetime.fromisoformat(q["observedAt"].replace("Z","+00:00")))
+        source=menu["source"]
+        require(not any(x[1]==source for x in old["sources"]),"Existing source")
+        if source in sources:
+            si,previous_hash,previous_time=sources[source]
+            require(previous_hash==q["rawSha256"] and previous_time==q["observedAt"],"Conflicting shared source snapshots")
+        else:
+            si=len(new["sources"])
+            sources[source]=(si,q["rawSha256"],q["observedAt"])
+            new["sources"].append([ri,source,q["observedAt"]])
+        observed={row_key(row):row for row in q["items"]}
+        for row in rows:
+            proof_row=observed[row_key(row)]
+            note=labels(menu,row,proof_row)
+            if menu.get("localService") and q.get("localService")==menu["localService"]:
+                note+="; Servering: "+menu["localService"]
+            new["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,note,"",currency])
+            checks.append({"restaurantSlug":slug,"city":city,"sourceUrl":source,"name":row["name"],"currency":currency,"priceMinor":row["priceMinor"],"priceNote":note})
+        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"]})
+    require(max(times)-min(times)<=timedelta(minutes=10),"Incoherent restaurant source snapshots")
+    require(len({(x["sourceUrl"],x["name"],x["priceMinor"],x["priceNote"]) for x in checks})==len(checks),"Duplicate archive offer")
+    for k,n in (("restaurants",1),("sources",len(sources)),("items",len(checks))):
         require(len(new[k])==len(old[k])+n and new[k][:len(old[k])]==old[k],"Append invariant failed")
     raw=gzip.compress(json.dumps(new,ensure_ascii=False,separators=(",",":")).encode(),compresslevel=9,mtime=0)
     require(len(raw)<=4*1024*1024,"Archive reader limit")
@@ -128,7 +167,7 @@ def stage(base,target,reviewed,menu,rows,q,p,review_name):
     target.mkdir()
     (target/"index.json.gz").write_bytes(raw)
     write(target/"manifest.json",meta)
-    write(target/"proof.json",{"status":"staged-not-published","publication":"none","baseArchiveSha256":prior,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"checks":checks})
+    write(target/"proof.json",{"status":"staged-not-published","publication":"none","baseArchiveSha256":prior,"sourceCount":len(sources),"evidence":evidence,"checks":checks})
     proc=subprocess.run(["node",str(ROOT/"scripts/verify-fysen-nordic-staged-menu.mjs"),str(base),str(target)],cwd=ROOT,capture_output=True,text=True,timeout=300)
     require(proc.returncode==0,"Reader verification failed: "+(proc.stderr or proc.stdout)[-2000:])
 
@@ -138,14 +177,23 @@ def main():
     args=p.parse_args(); base,evidence_dir,out=(x.resolve() for x in (args.archive,args.evidence,args.output))
     require(out!=base and base not in out.parents and out!=evidence_dir and evidence_dir not in out.parents,"Do not write into input paths")
     out.mkdir(parents=True,exist_ok=False); current=base; meta,_=archive(base); results=[]; staged=0
+    grouped={}
     for wave,slug,service,count in SCOPE:
-        record={"wave":wave,"restaurantSlug":slug,"service":service,"expectedOffers":count}
+        grouped.setdefault((wave,slug),[]).append((service,count))
+    for (wave,slug),services in grouped.items():
+        count=sum(n for _,n in services)
+        record={"wave":wave,"restaurantSlug":slug,"services":[s for s,_ in services],"expectedOffers":count}
         target=out/slug
         try:
-            r,m,review_name=review(wave,slug,service)
-            path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])
-            rows=compare(m,q,count)
-            stage(current,target,r,m,rows,q,path,review_name)
+            menus=[]; identity=None
+            for service,n in services:
+                r,m,review_name=review(wave,slug,service)
+                require(identity is None or identity==r,"Inconsistent restaurant identity")
+                identity=r
+                path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])
+                rows=compare(m,q,n)
+                menus.append((m,rows,q,path,review_name))
+            stage(current,target,identity,menus)
             current=target; staged+=count
             record.update(status="staged-reader-verified-not-published",candidate=target.name)
         except (ValueError,KeyError,OSError,TypeError,subprocess.SubprocessError) as exc:

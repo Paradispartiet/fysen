@@ -14,7 +14,8 @@ function archive(dir){
 const old=archive(oldDir),next=archive(newDir),proof=read(newDir+"/proof.json");
 assert.equal(proof.publication,"none");assert.equal(proof.baseArchiveSha256,old.meta.sha256);
 assert.ok(Array.isArray(proof.checks)&&proof.checks.length);
-for(const [key,field,add] of [["restaurants","restaurants",1],["sources","sources",1],["items","dishes",proof.checks.length]]){
+assert.ok(Number.isSafeInteger(proof.sourceCount)&&proof.sourceCount>0);
+for(const [key,field,add] of [["restaurants","restaurants",1],["sources","sources",proof.sourceCount],["items","dishes",proof.checks.length]]){
  assert.equal(next.meta[field],old.meta[field]+add);
  assert.deepEqual(next.index[key].slice(0,old.index[key].length),old.index[key]);
 }

@@ -57,7 +57,7 @@ const pilot=[
 const inventory=[];
 const errors=[];
 const reviews=new Map();
-const key=(slug,service,source,row)=>JSON.stringify([slug,service,source,row.section,row.name,row.portion??"",row.priceMinor]);
+const key=(slug,service,source,row)=>JSON.stringify([slug,service,source,row.section,row.name,row.portion??"",row.variant??"",row.priceMinor]);
 for(const p of plan){
  const missing=p.probes.filter(s=>!existsSync(resolve(worker,s)));
  missing.push(...p.reviews.filter(f=>!existsSync(f)));
@@ -85,7 +85,7 @@ for(const p of plan){
     if(row.publishEligible!==false||!Number.isSafeInteger(row.priceMinor)||row.priceMinor<=0||!service||!m.source)throw new Error("Invalid price or publication flag");
     const k=key(slug,service,m.source,row);
     if(rows.has(k))throw new Error("Duplicate reviewed key: "+k);
-    rows.set(k,{restaurantSlug:slug,service,currency:r.currency,sourceUrl:m.source,section:row.section,name:row.name,portion:row.portion??null,priceMinor:row.priceMinor});
+    rows.set(k,{restaurantSlug:slug,service,currency:r.currency,sourceUrl:m.source,section:row.section,name:row.name,portion:row.portion??null,variant:row.variant??null,priceMinor:row.priceMinor});
    }
   }
   record.reviewedActual=rows.size;record.restaurants=restaurants.size;
