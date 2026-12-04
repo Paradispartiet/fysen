@@ -1,0 +1,2157 @@
+{
+  "version": 1,
+  "status": "normalized-review-only-not-production",
+  "reviewDate": "2026-12-04",
+  "source": {
+    "path": "docs/nordic-wave-2-menu-review.json",
+    "blobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15"
+  },
+  "counts": {
+    "sourceRows": 110,
+    "monetaryValues": 114,
+    "exactOfferRows": 112,
+    "splitSourceRows": 3,
+    "heldMultiAmountRows": 1,
+    "heldMonetaryValues": 2,
+    "duplicateCandidateKeys": 0
+  },
+  "restaurants": [
+    {
+      "restaurantSlug": "puk-vandkunsten-kobenhavn",
+      "name": "Restaurant PUK",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Vandkunsten 8, 1467 København K",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://www.restaurantpuk.dk/da/menus/",
+          "items": [
+            {
+              "section": "Herring",
+              "name": "House Signature Herring",
+              "priceField": "95",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 0
+              },
+              "currency": "DKK",
+              "priceMinor": 9500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"herring\",\"house signature herring\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Herring",
+              "name": "Karrysild",
+              "priceField": "95",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 1
+              },
+              "currency": "DKK",
+              "priceMinor": 9500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"herring\",\"karrysild\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Herring",
+              "name": "Christiansø Herring",
+              "priceField": "95",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 2
+              },
+              "currency": "DKK",
+              "priceMinor": 9500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"herring\",\"christiansø herring\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Herring",
+              "name": "Stegt sild",
+              "priceField": "115",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 3
+              },
+              "currency": "DKK",
+              "priceMinor": 11500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"herring\",\"stegt sild\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Herring",
+              "name": "Fried Herring",
+              "priceField": "115",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 4
+              },
+              "currency": "DKK",
+              "priceMinor": 11500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"herring\",\"fried herring\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "The Green One",
+              "name": "Deep-Fried Egg",
+              "priceField": "115",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 5
+              },
+              "currency": "DKK",
+              "priceMinor": 11500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"the green one\",\"deep-fried egg\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "The Green One",
+              "name": "Avocado",
+              "priceField": "115",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 6
+              },
+              "currency": "DKK",
+              "priceMinor": 11500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"the green one\",\"avocado\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Oste & desserter",
+              "name": "Extra lagret ost",
+              "priceField": "95",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 7
+              },
+              "currency": "DKK",
+              "priceMinor": 9500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"oste & desserter\",\"extra lagret ost\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Oste & desserter",
+              "name": "Camembert Frites",
+              "priceField": "110",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 8
+              },
+              "currency": "DKK",
+              "priceMinor": 11000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"oste & desserter\",\"camembert frites\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Oste & desserter",
+              "name": "Selection of Danish Cheese",
+              "priceField": "125",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 9
+              },
+              "currency": "DKK",
+              "priceMinor": 12500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"oste & desserter\",\"selection of danish cheese\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Oste & desserter",
+              "name": "Classic Crème Brûlée",
+              "priceField": "95",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 10
+              },
+              "currency": "DKK",
+              "priceMinor": 9500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"oste & desserter\",\"classic crème brûlée\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Oste & desserter",
+              "name": "Traditional Danish Lemon Pudding",
+              "priceField": "95",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 11
+              },
+              "currency": "DKK",
+              "priceMinor": 9500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"oste & desserter\",\"traditional danish lemon pudding\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Oste & desserter",
+              "name": "Classic Tarte Tatin",
+              "priceField": "95",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 12
+              },
+              "currency": "DKK",
+              "priceMinor": 9500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"oste & desserter\",\"classic tarte tatin\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Fish & Shellfish",
+              "name": "Egg & Shrimps",
+              "priceField": "125",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 13
+              },
+              "currency": "DKK",
+              "priceMinor": 12500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"fish & shellfish\",\"egg & shrimps\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Fish & Shellfish",
+              "name": "Hand-Peeled Cold Water Shrimps",
+              "priceField": "130",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 14
+              },
+              "currency": "DKK",
+              "priceMinor": 13000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"fish & shellfish\",\"hand-peeled cold water shrimps\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Fish & Shellfish",
+              "name": "Smoked Salmon",
+              "priceField": "145",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 15
+              },
+              "currency": "DKK",
+              "priceMinor": 14500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"fish & shellfish\",\"smoked salmon\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Fish & Shellfish",
+              "name": "Crab Meat",
+              "priceField": "145",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 16
+              },
+              "currency": "DKK",
+              "priceMinor": 14500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"fish & shellfish\",\"crab meat\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Fish & Shellfish",
+              "name": "Butter-Fried Fillet of Plaice",
+              "priceField": "120",
+              "note": "Remoulade variant",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 17
+              },
+              "currency": "DKK",
+              "priceMinor": 12000,
+              "priceKind": "exact",
+              "variant": "remoulade",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"fish & shellfish\",\"butter-fried fillet of plaice\",\"\",\"remoulade\",\"DKK\"]"
+            },
+            {
+              "section": "Fish & Shellfish",
+              "name": "Butter-Fried Fillet of Plaice",
+              "priceField": "135",
+              "note": "Shrimp variant",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 18
+              },
+              "currency": "DKK",
+              "priceMinor": 13500,
+              "priceKind": "exact",
+              "variant": "shrimp",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"fish & shellfish\",\"butter-fried fillet of plaice\",\"\",\"shrimp\",\"DKK\"]"
+            },
+            {
+              "section": "Fish & Shellfish",
+              "name": "Steamed and Fried Fillet of Plaice",
+              "priceField": "145",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 19
+              },
+              "currency": "DKK",
+              "priceMinor": 14500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"fish & shellfish\",\"steamed and fried fillet of plaice\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "Roastbeef",
+              "priceField": "110",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 20
+              },
+              "currency": "DKK",
+              "priceMinor": 11000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"roastbeef\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "Classic Roastbeef",
+              "priceField": "100",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 21
+              },
+              "currency": "DKK",
+              "priceMinor": 10000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"classic roastbeef\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "The Veterinarian’s Midnight Snack",
+              "priceField": "110",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 22
+              },
+              "currency": "DKK",
+              "priceMinor": 11000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"the veterinarian’s midnight snack\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "The House Signature",
+              "priceField": "125",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 23
+              },
+              "currency": "DKK",
+              "priceMinor": 12500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"the house signature\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "Creamy Chicken Salad",
+              "priceField": "100",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 24
+              },
+              "currency": "DKK",
+              "priceMinor": 10000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"creamy chicken salad\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "Pork Tenderloin",
+              "priceField": "120",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 25
+              },
+              "currency": "DKK",
+              "priceMinor": 12000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"pork tenderloin\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "Vol au Vent",
+              "priceField": "60",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 26
+              },
+              "currency": "DKK",
+              "priceMinor": 6000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"vol au vent\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "Classic Steak Tartare",
+              "priceField": "140",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 27
+              },
+              "currency": "DKK",
+              "priceMinor": 14000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"classic steak tartare\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "Stirred Tartare of Beef",
+              "priceField": "140",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 28
+              },
+              "currency": "DKK",
+              "priceMinor": 14000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"stirred tartare of beef\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Open Sandwich | Meat",
+              "name": "Seared Steak Tartare",
+              "priceField": "145",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "lunch",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/menus/",
+                "rowIndex": 29
+              },
+              "currency": "DKK",
+              "priceMinor": 14500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"lunch\",\"open sandwich | meat\",\"seared steak tartare\",\"\",\"\",\"DKK\"]"
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://www.restaurantpuk.dk/da/evening-menu/",
+          "items": [
+            {
+              "section": "Forretter",
+              "name": "Nordisk fiskesuppe",
+              "priceField": "145",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 0
+              },
+              "currency": "DKK",
+              "priceMinor": 14500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"forretter\",\"nordisk fiskesuppe\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Forretter",
+              "name": "Røget laks",
+              "priceField": "145",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 1
+              },
+              "currency": "DKK",
+              "priceMinor": 14500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"forretter\",\"røget laks\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Forretter",
+              "name": "Rørt tatar af okseinderlår",
+              "priceField": "145",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 2
+              },
+              "currency": "DKK",
+              "priceMinor": 14500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"forretter\",\"rørt tatar af okseinderlår\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Forretter",
+              "name": "PUK's Gravad laks",
+              "priceField": "125",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 3
+              },
+              "currency": "DKK",
+              "priceMinor": 12500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"forretter\",\"puk's gravad laks\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "De Grønne",
+              "name": "Salade de chèvre chaud",
+              "priceField": "145",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 4
+              },
+              "currency": "DKK",
+              "priceMinor": 14500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"de grønne\",\"salade de chèvre chaud\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "De Grønne",
+              "name": "Avocado",
+              "priceField": "135",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 5
+              },
+              "currency": "DKK",
+              "priceMinor": 13500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"de grønne\",\"avocado\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "De Grønne",
+              "name": "PUK's blomkål",
+              "priceField": "225",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 6
+              },
+              "currency": "DKK",
+              "priceMinor": 22500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"de grønne\",\"puk's blomkål\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Hovedretter | Fisk",
+              "name": "Moules frites",
+              "priceField": "245",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 7
+              },
+              "currency": "DKK",
+              "priceMinor": 24500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"hovedretter | fisk\",\"moules frites\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Hovedretter | Fisk",
+              "name": "Klassisk torsk",
+              "priceField": "395",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 8
+              },
+              "currency": "DKK",
+              "priceMinor": 39500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"hovedretter | fisk\",\"klassisk torsk\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Hovedretter | Fisk",
+              "name": "Søtunge à la meunière",
+              "priceField": "395",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 9
+              },
+              "currency": "DKK",
+              "priceMinor": 39500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"hovedretter | fisk\",\"søtunge à la meunière\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Hovedretter | Kød",
+              "name": "Klassisk plankebøf på oksefilet",
+              "priceField": "335",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 10
+              },
+              "currency": "DKK",
+              "priceMinor": 33500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"hovedretter | kød\",\"klassisk plankebøf på oksefilet\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Hovedretter | Kød",
+              "name": "Wienerschnitzel",
+              "priceField": "295",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 11
+              },
+              "currency": "DKK",
+              "priceMinor": 29500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"hovedretter | kød\",\"wienerschnitzel\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Hovedretter | Kød",
+              "name": "PUKs Biksemad",
+              "priceField": "295",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 12
+              },
+              "currency": "DKK",
+              "priceMinor": 29500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"hovedretter | kød\",\"puks biksemad\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Hovedretter | Kød",
+              "name": "Chateaubriand bearnaise",
+              "priceField": "395",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 13
+              },
+              "currency": "DKK",
+              "priceMinor": 39500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"hovedretter | kød\",\"chateaubriand bearnaise\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Hovedretter | Kød",
+              "name": "Steak au poivre",
+              "priceField": "395",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 14
+              },
+              "currency": "DKK",
+              "priceMinor": 39500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"hovedretter | kød\",\"steak au poivre\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Børnemenu",
+              "name": "Rødspættefilet",
+              "priceField": "125",
+              "note": "Under 12 years only",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 15
+              },
+              "currency": "DKK",
+              "priceMinor": 12500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"børnemenu\",\"rødspættefilet\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Oste",
+              "name": "Friteret camembert",
+              "priceField": "115",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 16
+              },
+              "currency": "DKK",
+              "priceMinor": 11500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"oste\",\"friteret camembert\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Oste",
+              "name": "PUKs udvalg af danske oste",
+              "priceField": "135",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 17
+              },
+              "currency": "DKK",
+              "priceMinor": 13500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"oste\",\"puks udvalg af danske oste\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème Brûlée",
+              "priceField": "115",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 18
+              },
+              "currency": "DKK",
+              "priceMinor": 11500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"desserter\",\"crème brûlée\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Desserter",
+              "name": "Citron fromage",
+              "priceField": "105",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 19
+              },
+              "currency": "DKK",
+              "priceMinor": 10500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"desserter\",\"citron fromage\",\"\",\"\",\"DKK\"]"
+            },
+            {
+              "section": "Desserter",
+              "name": "Risalamande",
+              "priceField": "120",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "puk-vandkunsten-kobenhavn",
+                "service": "dinner",
+                "sourceUrl": "https://www.restaurantpuk.dk/da/evening-menu/",
+                "rowIndex": 20
+              },
+              "currency": "DKK",
+              "priceMinor": 12000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"puk-vandkunsten-kobenhavn\",\"dinner\",\"desserter\",\"risalamande\",\"\",\"\",\"DKK\"]"
+            }
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "Exclude fixed-price group and holiday packages; distinct lunch and evening service, not successive versions.",
+        "Confirm holiday service restrictions for 2026. Older 2025 restriction page is not current evidence.",
+        "Duplicate plaice titles are distinct variants, not interchangeable prices."
+      ]
+    },
+    {
+      "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+      "name": "Kvarnen",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Tjärhovsgatan 4, 116 21 Stockholm",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.kvarnen.com/sv/meny",
+          "items": [
+            {
+              "section": "Förrätt",
+              "name": "Västerbottenpaj",
+              "priceField": "160",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 0
+              },
+              "currency": "SEK",
+              "priceMinor": 16000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"västerbottenpaj\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "Pumpasoppa",
+              "priceField": "165",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 1
+              },
+              "currency": "SEK",
+              "priceMinor": 16500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"pumpasoppa\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "SOS",
+              "priceField": "285",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 2
+              },
+              "currency": "SEK",
+              "priceMinor": 28500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"sos\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "Gubbröra",
+              "priceField": "185",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 3
+              },
+              "currency": "SEK",
+              "priceMinor": 18500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"gubbröra\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "Kalix Löjromstoast",
+              "priceField": "330",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 4
+              },
+              "currency": "SEK",
+              "priceMinor": 33000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"kalix löjromstoast\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "Toast Skagen",
+              "priceField": "280",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 5
+              },
+              "currency": "SEK",
+              "priceMinor": 28000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"toast skagen\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "Charkbricka",
+              "priceField": "195",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 6
+              },
+              "currency": "SEK",
+              "priceMinor": 19500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"charkbricka\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "Toast Pelle Janzon",
+              "priceField": "295",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 7
+              },
+              "currency": "SEK",
+              "priceMinor": 29500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"toast pelle janzon\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "Tomatsallad",
+              "priceField": "90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 9
+              },
+              "currency": "SEK",
+              "priceMinor": 9000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"tomatsallad\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Förrätt",
+              "name": "Mixsallad",
+              "priceField": "90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 10
+              },
+              "currency": "SEK",
+              "priceMinor": 9000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"förrätt\",\"mixsallad\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Kronhjort",
+              "priceField": "430",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 11
+              },
+              "currency": "SEK",
+              "priceMinor": 43000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"kronhjort\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Biff Rydberg",
+              "priceField": "425",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 12
+              },
+              "currency": "SEK",
+              "priceMinor": 42500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"biff rydberg\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Rödvinsbräserad oxkind",
+              "priceField": "345",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 13
+              },
+              "currency": "SEK",
+              "priceMinor": 34500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"rödvinsbräserad oxkind\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Kryddstekt ankbröst",
+              "priceField": "385",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 14
+              },
+              "currency": "SEK",
+              "priceMinor": 38500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"kryddstekt ankbröst\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Steak Hasse",
+              "priceField": "495",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 15
+              },
+              "currency": "SEK",
+              "priceMinor": 49500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"steak hasse\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Gödkalvlever Anglais",
+              "priceField": "295",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 16
+              },
+              "currency": "SEK",
+              "priceMinor": 29500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"gödkalvlever anglais\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Ångad torsk",
+              "priceField": "420",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 17
+              },
+              "currency": "SEK",
+              "priceMinor": 42000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"ångad torsk\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Smörstekt gösfilé",
+              "priceField": "420",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 18
+              },
+              "currency": "SEK",
+              "priceMinor": 42000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"smörstekt gösfilé\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Fisk- och skaldjursgryta",
+              "priceField": "345",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 19
+              },
+              "currency": "SEK",
+              "priceMinor": 34500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"fisk- och skaldjursgryta\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Huvudrätt",
+              "name": "Svampfyllda kroppkakor",
+              "priceField": "285",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 20
+              },
+              "currency": "SEK",
+              "priceMinor": 28500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"huvudrätt\",\"svampfyllda kroppkakor\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Kvarnens Klassiker",
+              "name": "Isterband från Vaggeryds Chark",
+              "priceField": "260",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 21
+              },
+              "currency": "SEK",
+              "priceMinor": 26000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"kvarnens klassiker\",\"isterband från vaggeryds chark\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Kvarnens Klassiker",
+              "name": "Pytt i panna",
+              "priceField": "270",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 22
+              },
+              "currency": "SEK",
+              "priceMinor": 27000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"kvarnens klassiker\",\"pytt i panna\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Kvarnens Klassiker",
+              "name": "Kvarnens köttbullar",
+              "priceField": "275",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 23
+              },
+              "currency": "SEK",
+              "priceMinor": 27500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"kvarnens klassiker\",\"kvarnens köttbullar\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Kvarnens Klassiker",
+              "name": "Stekt strömming",
+              "priceField": "270",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 24
+              },
+              "currency": "SEK",
+              "priceMinor": 27000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"kvarnens klassiker\",\"stekt strömming\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Kvarnens Klassiker",
+              "name": "Ren- och viltskavspanna",
+              "priceField": "320",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 25
+              },
+              "currency": "SEK",
+              "priceMinor": 32000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"kvarnens klassiker\",\"ren- och viltskavspanna\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Kvarnens Klassiker",
+              "name": "Kvarnens rimmade lax",
+              "priceField": "330",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 26
+              },
+              "currency": "SEK",
+              "priceMinor": 33000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"kvarnens klassiker\",\"kvarnens rimmade lax\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Dessertmeny",
+              "name": "Chokladfondant",
+              "priceField": "140",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 27
+              },
+              "currency": "SEK",
+              "priceMinor": 14000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"dessertmeny\",\"chokladfondant\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Dessertmeny",
+              "name": "Gårdsost från Paverås Gårdsmejeri",
+              "priceField": "95",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 28
+              },
+              "currency": "SEK",
+              "priceMinor": 9500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"dessertmeny\",\"gårdsost från paverås gårdsmejeri\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Dessertmeny",
+              "name": "Dagens sorbet",
+              "priceField": "90",
+              "note": "Selection varies",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 29
+              },
+              "currency": "SEK",
+              "priceMinor": 9000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"dessertmeny\",\"dagens sorbet\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Dessertmeny",
+              "name": "Äppelsmulpaj",
+              "priceField": "135",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 30
+              },
+              "currency": "SEK",
+              "priceMinor": 13500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"dessertmeny\",\"äppelsmulpaj\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Dessertmeny",
+              "name": "Crème Brûlée",
+              "priceField": "125",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 31
+              },
+              "currency": "SEK",
+              "priceMinor": 12500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"dessertmeny\",\"crème brûlée\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Dessertmeny",
+              "name": "Kvarnens chokladtryffel",
+              "priceField": "70",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 32
+              },
+              "currency": "SEK",
+              "priceMinor": 7000,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"dessertmeny\",\"kvarnens chokladtryffel\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Dessertmeny",
+              "name": "Småländsk ostkaka",
+              "priceField": "135",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 33
+              },
+              "currency": "SEK",
+              "priceMinor": 13500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"dessertmeny\",\"småländsk ostkaka\",\"\",\"\",\"SEK\"]"
+            },
+            {
+              "section": "Dessertmeny",
+              "name": "Björnbärskaka",
+              "priceField": "135",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+                "service": "a-la-carte",
+                "sourceUrl": "https://www.kvarnen.com/sv/meny",
+                "rowIndex": 34
+              },
+              "currency": "SEK",
+              "priceMinor": 13500,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"kvarnen-tjarhovsgatan-stockholm\",\"a-la-carte\",\"dessertmeny\",\"björnbärskaka\",\"\",\"\",\"SEK\"]"
+            }
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "Exclude beverages, fixed-price autumn menu and group Christmas menu.",
+        "Christmas menu advertised 23 Nov–23 Dec; verify ordinary à la carte service in that period."
+      ]
+    },
+    {
+      "restaurantSlug": "taulu-kaivokatu-helsinki",
+      "name": "Ravintola Taulu",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Kaivokatu 1, 00100 Helsinki",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://ravintolataulu.fi/en/menu/",
+          "sourceDeclaredPriceCheckDate": "2026-10-19",
+          "items": [
+            {
+              "section": "Starters and mains",
+              "name": "Salmon soup",
+              "priceField": "12,90/22,90",
+              "note": "Starter/main",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 0
+              },
+              "currency": "EUR",
+              "priceMinor": 1290,
+              "priceKind": "exact",
+              "portion": "starter",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"salmon soup\",\"starter\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Salmon soup",
+              "priceField": "12,90/22,90",
+              "note": "Starter/main",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 0
+              },
+              "currency": "EUR",
+              "priceMinor": 2290,
+              "priceKind": "exact",
+              "portion": "main",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"salmon soup\",\"main\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Sugar-cured salmon",
+              "priceField": "12,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 1
+              },
+              "currency": "EUR",
+              "priceMinor": 1290,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"sugar-cured salmon\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Beef tartare",
+              "priceField": "13,90/23,90",
+              "note": "70g/120g",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 2
+              },
+              "currency": "EUR",
+              "priceMinor": 1390,
+              "priceKind": "exact",
+              "portion": "70 g",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"beef tartare\",\"70 g\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Beef tartare",
+              "priceField": "13,90/23,90",
+              "note": "70g/120g",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 2
+              },
+              "currency": "EUR",
+              "priceMinor": 2390,
+              "priceKind": "exact",
+              "portion": "120 g",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"beef tartare\",\"120 g\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Skagen",
+              "priceField": "12,90",
+              "note": "Vegan variant available; confirm",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 3
+              },
+              "currency": "EUR",
+              "priceMinor": 1290,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"skagen\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Mozzarella",
+              "priceField": "12,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 4
+              },
+              "currency": "EUR",
+              "priceMinor": 1290,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"mozzarella\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Meatballs",
+              "priceField": "19,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 5
+              },
+              "currency": "EUR",
+              "priceMinor": 1990,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"meatballs\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Vegan vegetable balls",
+              "priceField": "19,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 6
+              },
+              "currency": "EUR",
+              "priceMinor": 1990,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"vegan vegetable balls\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Sautéed reindeer",
+              "priceField": "25,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 7
+              },
+              "currency": "EUR",
+              "priceMinor": 2590,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"sautéed reindeer\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Pepper steak à la Taulu",
+              "priceField": "35,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 8
+              },
+              "currency": "EUR",
+              "priceMinor": 3590,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"pepper steak à la taulu\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Oscar-style pork schnitzel",
+              "priceField": "25,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 9
+              },
+              "currency": "EUR",
+              "priceMinor": 2590,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"oscar-style pork schnitzel\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Fish of the day",
+              "priceField": "28,90",
+              "note": "Selection varies",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 10
+              },
+              "currency": "EUR",
+              "priceMinor": 2890,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"fish of the day\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Pan-fried farmhouse chicken breast",
+              "priceField": "24,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 11
+              },
+              "currency": "EUR",
+              "priceMinor": 2490,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"pan-fried farmhouse chicken breast\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Starters and mains",
+              "name": "Autumn salad",
+              "priceField": "21,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 12
+              },
+              "currency": "EUR",
+              "priceMinor": 2190,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"starters and mains\",\"autumn salad\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Desserts",
+              "name": "Chocolate Heaven",
+              "priceField": "11,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 13
+              },
+              "currency": "EUR",
+              "priceMinor": 1190,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"desserts\",\"chocolate heaven\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Desserts",
+              "name": "Blackcurrant panna cotta",
+              "priceField": "11,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 14
+              },
+              "currency": "EUR",
+              "priceMinor": 1190,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"desserts\",\"blackcurrant panna cotta\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Desserts",
+              "name": "Leipäjuusto (Finnish bread cheese)",
+              "priceField": "11,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 15
+              },
+              "currency": "EUR",
+              "priceMinor": 1190,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"desserts\",\"leipäjuusto (finnish bread cheese)\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Desserts",
+              "name": "Apple pie",
+              "priceField": "11,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 16
+              },
+              "currency": "EUR",
+              "priceMinor": 1190,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"desserts\",\"apple pie\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Desserts",
+              "name": "Slice of cake",
+              "priceField": "11,90",
+              "note": "Selection varies",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 17
+              },
+              "currency": "EUR",
+              "priceMinor": 1190,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"desserts\",\"slice of cake\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Desserts",
+              "name": "Artisan ice cream",
+              "priceField": "5,90/9,90",
+              "note": "One/two scoops",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 18
+              },
+              "currency": "EUR",
+              "priceMinor": 590,
+              "priceKind": "exact",
+              "portion": "1 scoop",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"desserts\",\"artisan ice cream\",\"1 scoop\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Desserts",
+              "name": "Artisan ice cream",
+              "priceField": "5,90/9,90",
+              "note": "One/two scoops",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 18
+              },
+              "currency": "EUR",
+              "priceMinor": 990,
+              "priceKind": "exact",
+              "portion": "2 scoops",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"desserts\",\"artisan ice cream\",\"2 scoops\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Extras",
+              "name": "Roasted potatoes",
+              "priceField": "4,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 19
+              },
+              "currency": "EUR",
+              "priceMinor": 490,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"extras\",\"roasted potatoes\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Extras",
+              "name": "House bread basket",
+              "priceField": "5,50",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 20
+              },
+              "currency": "EUR",
+              "priceMinor": 550,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"extras\",\"house bread basket\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Extras",
+              "name": "Marinated olives",
+              "priceField": "3,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 21
+              },
+              "currency": "EUR",
+              "priceMinor": 390,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"extras\",\"marinated olives\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Extras",
+              "name": "Side salad",
+              "priceField": "4,50",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 22
+              },
+              "currency": "EUR",
+              "priceMinor": 450,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"extras\",\"side salad\",\"\",\"\",\"EUR\"]"
+            },
+            {
+              "section": "Extras",
+              "name": "Extra sauce",
+              "priceField": "3,90",
+              "publishEligible": false,
+              "sourceRef": {
+                "sourcePath": "docs/nordic-wave-2-menu-review.json",
+                "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+                "restaurantSlug": "taulu-kaivokatu-helsinki",
+                "service": "a-la-carte",
+                "sourceUrl": "https://ravintolataulu.fi/en/menu/",
+                "rowIndex": 23
+              },
+              "currency": "EUR",
+              "priceMinor": 390,
+              "priceKind": "exact",
+              "candidateOfferKey": "[\"taulu-kaivokatu-helsinki\",\"a-la-carte\",\"extras\",\"extra sauce\",\"\",\"\",\"EUR\"]"
+            }
+          ]
+        }
+      ],
+      "reviewNotes": [
+        "Do not replace source-declared price-check date with browsing date.",
+        "Use first menu block, not repeated editorial summary tables.",
+        "Merge same dish portion variants; retain serving size, changing selection and extras."
+      ]
+    }
+  ],
+  "held": [
+    {
+      "section": "Förrätt",
+      "name": "Råbiff",
+      "priceField": "215/295",
+      "note": "Two portion sizes",
+      "publishEligible": false,
+      "sourceRef": {
+        "sourcePath": "docs/nordic-wave-2-menu-review.json",
+        "sourceBlobSha": "3b611a20feb237d38daa228f8d671ebb3d08dc15",
+        "restaurantSlug": "kvarnen-tjarhovsgatan-stockholm",
+        "service": "a-la-carte",
+        "sourceUrl": "https://www.kvarnen.com/sv/meny",
+        "rowIndex": 8
+      },
+      "currency": "SEK",
+      "priceAmountsMinor": [
+        21500,
+        29500
+      ],
+      "priceKind": "multiple-unresolved",
+      "activationBlocked": "Exact portion labels not documented; do not infer."
+    }
+  ],
+  "notes": [
+    "Normalized using decimal string arithmetic consistent with nordic-menu-price.ts. No currency conversion.",
+    "Retain original priceField and sourceRef. Taulu portions are directly supported by previous review notes; Kvarnen remains held because exact size labels are absent.",
+    "Candidate keys are not canonical identifiers. Section context retained to distinguish supplements and courses; canonical registry mapping required.",
+    "No current source fetch or live validation. No publication."
+  ],
+  "publication": "none"
+}
