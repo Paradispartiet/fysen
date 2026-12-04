@@ -27,3 +27,10 @@
 .packageIdentity strong { min-width: 0; overflow-wrap: anywhere; }
 .packageIdentity span { color: #d5edbf; font-weight: 600; }
 .packageConditions { display: grid; gap: 4px; padding-inline-start: 20px; font-size: .85rem; line-height: 1.4; }
+
+/* Compact illustrated menu cards in the shared restaurant profile. */
+.menu { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); align-items: stretch; }
+.menu .item { border-radius: 12px; gap: 8px; align-content: start; }
+.menu .identity { flex-wrap: wrap; }
+.menu .visual :global(.dishEditorialImage) { max-height: 145px; object-fit: contain; }
+@media (max-width: 480px) { .menu { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); } }

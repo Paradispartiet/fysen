@@ -1,0 +1,121 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { findRestaurantProfileFacts, restaurantProfileFacts } from "../lib/restaurant-profile-facts.ts";
+
+test("curated profiles match exact catalog identity, not shared addresses", () => {
+  for (const [slug, facts] of Object.entries(restaurantProfileFacts)) {
+    const manifest = JSON.parse(readFileSync(new URL("../../menu-worker/catalog/" + slug + ".json", import.meta.url), "utf8"));
+    assert.equal(findRestaurantProfileFacts(manifest.restaurant), facts);
+    assert.equal(findRestaurantProfileFacts({ ...manifest.restaurant, name: "Wrong restaurant" }), undefined);
+    assert.equal(findRestaurantProfileFacts({ ...manifest.restaurant, address: "Wrong address" }), undefined);
+    assert.match(facts.source, /^https:\/\//);
+    assert.match(facts.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
+  }
+  assert.equal(restaurantProfileFacts["miss-gin-grunerlokka-oslo"].identity.status, "former-name");
+  assert.equal(restaurantProfileFacts["viet-food-grunerlokka-oslo"].identity.status, "unresolved");
+  assert.equal(restaurantProfileFacts["viet-food-grunerlokka-oslo"].phone, undefined);
+  assert.equal(restaurantProfileFacts["lai-zai-viet-street-food-oslo"].phone, "+4740344300");
+});
+
+test("second profile group has exact identities and documented contact and service hours", () => {
+  const slugs = ["brasserie-france-oslo", "den-glade-gris-oslo", "frognerseteren-finstua-oslo", "louise-restaurant-bar-oslo", "restaurant-schroder-oslo", "statholdergaarden-oslo"];
+  for (const slug of slugs) {
+    const facts = restaurantProfileFacts[slug];
+    assert.ok(facts.description && facts.hours?.length && facts.email && facts.phone);
+    assert.equal(facts.identity, undefined);
+    assert.match(facts.phone, /^\+47\d{8}$/);
+  }
+  assert.match(restaurantProfileFacts["brasserie-france-oslo"].hoursNote, /ikke fullstendige/);
+  assert.match(restaurantProfileFacts["frognerseteren-finstua-oslo"].hoursNote, /ikke Kafe Seterstua/);
+  assert.match(restaurantProfileFacts["statholdergaarden-oslo"].hoursNote, /Sluttid ikke oppgitt/);
+});
+
+test("third group preserves distinct branch contact details and service hours", () => {
+  const slugs = ["hanami-tjuvholmen-oslo", "girotondo-youngs-gate-oslo", "delicatessen-aker-brygge-oslo", "delicatessen-grunerlokka-oslo", "delicatessen-majorstuen-oslo"];
+  const profiles = slugs.map(slug => restaurantProfileFacts[slug]);
+  for (const facts of profiles) {
+    assert.ok(facts.description && facts.hours?.length && facts.email && facts.phone);
+    assert.match(facts.phone, /^\+47\d{8}$/);
+    assert.equal(facts.identity, undefined);
+  }
+  assert.equal(new Set(profiles.map(facts => facts.phone)).size, slugs.length);
+  assert.equal(new Set(profiles.map(facts => facts.email)).size, slugs.length);
+  assert.match(profiles[0].hoursNote, /adventstiden/);
+  assert.match(profiles[1].hoursNote, /Kjøkkenets/);
+  assert.deepEqual(profiles.slice(2).map(facts => facts.hours.find(row => row.days.includes("søndag") || row.days === "Søndag").time), ["14.00–21.00", "12.00–22.00", "13.00–21.00"]);
+});
+
+test("fourth group records distinct branches and shared contact only where documented", () => {
+  const olivia = ["aker-brygge", "eger", "hegdehaugsveien", "ostbanehallen", "tjuvholmen"].map(id => restaurantProfileFacts["olivia-" + id + "-oslo"]);
+  const dognvill = ["bjorvika", "tjuvholmen", "vulkan"].map(id => restaurantProfileFacts["dognvill-" + id + "-oslo"]);
+  const thai = ["bislett", "gronland", "stovner-senter"].map(id => restaurantProfileFacts["tasty-thai-" + id + "-oslo"]);
+  for (const facts of [...olivia, ...dognvill, ...thai]) {
+    assert.ok(facts.description && facts.hours?.length && facts.website);
+    assert.match(facts.phone, /^\+47\d{8}$/);
+  }
+  assert.equal(new Set(olivia.map(facts => facts.phone)).size, 5);
+  assert.equal(new Set(dognvill.map(facts => facts.phone)).size, 3);
+  assert.equal(new Set(thai.map(facts => facts.phone)).size, 1);
+  assert.equal(olivia[0].hours.find(row => row.days === "Søndag").time, "12.00–22.30");
+  assert.equal(olivia[1].hours.find(row => row.days === "Søndag").time, "12.00–22.00");
+  assert.match(thai[2].description, /Sushi by Chef Edu/);
+  assert.match(dognvill[2].hoursNote, /én time før/);
+});
+
+test("fifth group preserves branch identities and distinguishes shared contact from local hours", () => {
+  const egon = ["byporten", "karl-johan", "nordstrand", "storo", "ulleval"].map(id => restaurantProfileFacts["egon-" + id + "-oslo"]);
+  const bambus = ["byporten", "frogner", "lambertseter", "storo"].map(id => restaurantProfileFacts["bambus-" + id + "-oslo"]);
+  const peppes = ["ensjo", "grorud", "hauketo", "lambertseter", "loren", "nydalen", "oslo-s", "roa", "skoyen", "solli-plass", "stortingsgata", "tasen"].map(id => restaurantProfileFacts["peppes-pizza-" + id + "-oslo"]);
+  assert.equal(new Set(egon.map(f => f.phone)).size, 5);
+  assert.equal(new Set(bambus.map(f => f.phone)).size, 4);
+  assert.equal(new Set(peppes.map(f => f.phone)).size, 1);
+  assert.ok([...egon, ...bambus].every(f => f.hours?.length && f.email));
+  assert.equal(peppes.filter(f => f.hours?.length).length, 1);
+  assert.ok(peppes.every(f => f.hoursNote.includes("felles kontakt")));
+  assert.match(bambus[0].description, /ikke Byporten Noodles/);
+  assert.match(egon[0].hoursNote, /Frokost serveres separat/);
+});
+
+test("sixth group separates verified restaurant hours from ordering service data", () => {
+  const bamboo = ["bjerke", "sagene", "skoyen"].map(id => restaurantProfileFacts["bamboo-" + id + "-oslo"]);
+  const bosu = ["carl-berner", "sannergata", "schweigaards"].map(id => restaurantProfileFacts["bosu-boba-sushi-" + id + "-oslo"]);
+  assert.equal(new Set(bamboo.map(f => f.phone)).size, 3);
+  assert.equal(new Set(bamboo.map(f => f.orderUrl)).size, 3);
+  assert.equal(new Set(bosu.map(f => f.phone)).size, 3);
+  assert.ok(bamboo.every(f => f.hours?.length && f.hoursNote.includes("20.45")));
+  assert.ok(bosu.every(f => !f.hours && f.hoursNote.includes("ikke bekreftet")));
+  assert.equal(restaurantProfileFacts["mr-fish-sandakerveien-oslo"].hours.find(row => row.days === "Søndag").time, "Stengt");
+  assert.equal(restaurantProfileFacts["mr-fish-colosseum-oslo"].hours.find(row => row.days === "Søndag").time, "14.00–19.45");
+});
+
+test("seventh group distinguishes kitchen times, order times and secondary sources", () => {
+  const sabi = ["frogner", "grunerlokka", "holtet", "manglerud", "skoyen", "storo", "vika", "vinderen"].map(id => restaurantProfileFacts["sabi-sushi-" + id + "-oslo"]);
+  const sumo = ["bjorvika", "hegdehaugsveien", "karl-johan", "solli-plass", "storo"].map(id => restaurantProfileFacts["sumo-" + id + "-oslo"]);
+  assert.ok(sabi.every(f => f.orderUrl && !f.hours && !f.phone));
+  assert.ok(sumo.every(f => f.hours?.length && f.hoursNote.includes("Kjøkkenets")));
+  assert.equal(new Set(sumo.map(f => f.phone)).size, 5);
+  assert.match(restaurantProfileFacts["alex-sushi-oslo"].hoursNote, /Takeaway/);
+  for (const slug of ["basara-sushi-grensen-oslo", "sushihjornet-adamstuen-oslo"]) {
+    assert.ok(restaurantProfileFacts[slug].phone);
+    assert.equal(restaurantProfileFacts[slug].hours, undefined);
+  }
+  assert.match(restaurantProfileFacts["sushihjornet-adamstuen-oslo"].hoursNote, /95A/);
+});
+
+test("eighth group preserves migrated IDs and avoids unverified identity or venue hours", () => {
+  const moved = restaurantProfileFacts["der-peppern-gror-bogstadveien-oslo"];
+  assert.equal(moved.name, "Der Peppern Gror Aker Brygge");
+  assert.equal(moved.hours, undefined);
+  const via = restaurantProfileFacts["der-peppern-gror-via-village-oslo"];
+  assert.equal(via.phone, undefined);
+  assert.equal(via.hours, undefined);
+  assert.match(via.hoursNote, /Rådhusplassens adresse/);
+  const himalayan = restaurantProfileFacts["himalayan-nepalese-restaurant-oslo"];
+  assert.equal(himalayan.identity.status, "unresolved");
+  assert.equal(himalayan.phone, undefined);
+  assert.equal(restaurantProfileFacts["aandaz-pakistani-fine-dine-oslo"].hours, undefined);
+  assert.match(restaurantProfileFacts["karachi-street-food-stovner-oslo"].hoursNote, /neste kalenderdag/);
+});
+
+test("quarantined Kagayaki profile is not published", () => { assert.equal(restaurantProfileFacts["kagayaki-oslo"], undefined); });
