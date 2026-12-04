@@ -406,3 +406,25 @@ test("optional archive package extension is separate, identity-bound and count-c
   assert.equal(archiveModule.parsePublicMenuArchive({...meta,tastingMenus:2},{...index,tastingMenus:[offer]}).tastingMenus,undefined);
   assert.equal(archiveModule.parsePublicMenuArchive({...meta,tastingMenus:2},{...index,tastingMenus:[offer,offer]}).tastingMenus,undefined);
 });
+
+test("v2 Nordic search preserves same-price service offers and collapses identical repeats", () => {
+  const mixed = JSON.parse(JSON.stringify(index));
+  mixed.version = 2;
+  mixed.items = mixed.items.map((row) => [...row, "NOK"]);
+  const ri = mixed.restaurants.length;
+  const si = mixed.sources.length;
+  mixed.restaurants.push(["Fixture Bistro", "fixture-bistro-dk", "Test 1", "København", ""]);
+  const date = "2026-11-25T12:00:00Z";
+  mixed.sources.push([ri, "https://example.org/danish", date], [ri, "https://example.org/danish", date]);
+  const lunch = [si, "Tre danske oste", "tre danske oste", 15000, "exact", null, "Lunsjmeny", "", "DKK"];
+  mixed.items.push(lunch, [...lunch],
+    [si + 1, "Tre danske oste", "tre danske oste", 15000, "exact", null, "Middagsmeny", "", "DKK"]);
+  const manifest = { ...metadata, version: 2, restaurants: mixed.restaurants.length,
+    sources: mixed.sources.length, dishes: mixed.items.length };
+  const parsed = archiveModule.reconcileMenuVersions(archiveModule.parsePublicMenuArchive(manifest, mixed), []).archive;
+  const rows = archiveModule.searchPublicMenuArchive(parsed, "tre danske oste", "København", Infinity);
+  assert.equal(rows.length, 2);
+  assert.deepEqual(rows.map((row) => row.priceNote).sort(), ["Lunsjmeny", "Middagsmeny"]);
+  assert.ok(rows.every((row) => row.currency === "DKK" && row.priceMinor === 15000));
+  assert.equal(archiveModule.searchPublicMenuArchive(parsed, "tre danske oste", "Oslo", Infinity).length, 0);
+});

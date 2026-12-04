@@ -301,8 +301,12 @@ export function searchPublicMenuArchive(
   const perRestaurant = new Map<string, number>();
   const seen = new Set<string>();
   for (const { result } of candidates) {
-    const seenKey = result.restaurantSlug + ":" + normalizeArchiveQuery(result.name) +
-      ":" + (result.priceMinor ?? "unknown");
+    // Keep distinct Nordic service and portion offers at identical prices.
+    const seenKey = result.currency !== "NOK"
+      ? JSON.stringify([result.restaurantSlug, normalizeArchiveQuery(result.name), result.priceMinor,
+          result.priceKind, result.priceMaxMinor, result.priceNote ?? "", result.currency])
+      : result.restaurantSlug + ":" + normalizeArchiveQuery(result.name) +
+        ":" + (result.priceMinor ?? "unknown");
     if (seen.has(seenKey) || (Number.isFinite(limit) && (perRestaurant.get(result.restaurantSlug) ?? 0) >= 2)) continue;
     seen.add(seenKey);
     perRestaurant.set(result.restaurantSlug, (perRestaurant.get(result.restaurantSlug) ?? 0) + 1);

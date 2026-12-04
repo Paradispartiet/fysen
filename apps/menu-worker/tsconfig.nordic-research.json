@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true
+  },
+  "include": [
+    "research-tools/nordic-wave-3-food-*.ts"
+  ],
+  "exclude": [
+    "research-tools/**/*.test.ts"
+  ]
+}
