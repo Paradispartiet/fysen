@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "outputDirectory": "candidates",
+  "concurrency": 3,
+  "allowPartialIntake": true,
+  "restaurants": [
+    {
+      "version": 1,
+      "restaurant": {
+        "slug": "brasserie-opera-oslo",
+        "name": "Brasserie Opera",
+        "websiteUrl": "https://www.brasserieopera.no/",
+        "address": "Kirsten Flagstads plass 1, 0150 Oslo",
+        "city": "Oslo",
+        "countryCode": "NO"
+      },
+      "menuSource": {
+        "url": "https://www.brasserieopera.no/meny",
+        "sourceType": "html",
+        "fetchMode": "http",
+        "userAgent": "FysenMenuBot/0.1",
+        "checkIntervalMinutes": 720,
+        "sourceSupport": {
+          "redirectOrigins": [],
+          "browserDataOrigins": [],
+          "browserBlockedOrigins": []
+        }
+      },
+      "verification": {
+        "hours": {
+          "status": "unverified",
+          "checkedAt": "2026-12-01",
+          "note": "Official venue site and Oslo Opera House food page identify a distinct foyer restaurant from Havsmak at same street address. Official bilingual menu reviewed 2026-12-01: at least 21 distinct named priced food items excluding variable daily dishes, set-menu packages, sides and duplicate translations. Preserve lunch/dinner duplicates only once per identical offer; children-only rows must retain context. Venue hours depend on performances, kitchen hours not confirmed."
+        }
+      },
+      "actions": [],
+      "assertionCount": 9,
+      "minimumSourceItems": 21,
+      "requiredDishVariants": [
+        {
+          "name": "BLOMKÅL-ARANCINIS",
+          "priceMinor": 16900
+        },
+        {
+          "name": "OKSEHALEKROKETT",
+          "priceMinor": 18900
+        },
+        {
+          "name": "RØSTIPOTET",
+          "priceMinor": 20900
+        },
+        {
+          "name": "BURRATA TOAST",
+          "priceMinor": 25500
+        },
+        {
+          "name": "FISKE- OG SKALLDYRSUPPE",
+          "priceMinor": 31900
+        },
+        {
+          "name": "KVEITE CEVICHE",
+          "priceMinor": 28500
+        },
+        {
+          "name": "LAMMEMØRBRAD",
+          "priceMinor": 43500
+        },
+        {
+          "name": "GRILLET SKATEVINGE",
+          "priceMinor": 43500
+        },
+        {
+          "name": "RØMMEMOUSSE",
+          "priceMinor": 19500
+        }
+      ],
+      "forbiddenDishNames": [
+        "Dagens vinpakke",
+        "Today´s wine pairing",
+        "Allergenes: molluscs",
+        "This menu is presented by the waiter",
+        "LUNSJ",
+        "HOVEDRETTER",
+        "DESSERTER",
+        "BARNEMENY"
+      ]
+    },
+    {
+      "version": 1,
+      "restaurant": {
+        "slug": "ekebergrestauranten-oslo",
+        "name": "Ekebergrestauranten",
+        "websiteUrl": "https://www.ekebergrestauranten.com/",
+        "address": "Kongsveien 15, 0193 Oslo",
+        "city": "Oslo",
+        "countryCode": "NO"
+      },
+      "menuSource": {
+        "url": "https://www.ekebergrestauranten.com/middagsmeny",
+        "sourceType": "html",
+        "fetchMode": "http",
+        "userAgent": "FysenMenuBot/0.1",
+        "checkIntervalMinutes": 720,
+        "sourceSupport": {
+          "redirectOrigins": [],
+          "browserDataOrigins": [],
+          "browserBlockedOrigins": []
+        }
+      },
+      "verification": {
+        "hours": {
+          "status": "unverified",
+          "checkedAt": "2026-12-01",
+          "note": "Official site confirms Kongsveien 15 and current holiday schedule. Dinner menu inspected 2026-12-01: 14 distinct named priced items (four starters, five main courses, five desserts), excluding variable daily dishes and unspecified chef's set menu. Norwegian/English parallel blocks repeat prices; deduplicate only identical offers. Lunch menu is separate and not covered by this source. Kitchen hours unverified."
+        }
+      },
+      "actions": [],
+      "assertionCount": 9,
+      "minimumSourceItems": 14,
+      "requiredDishVariants": [
+        {
+          "name": "RØKT ANDEBRYST",
+          "priceMinor": 28500
+        },
+        {
+          "name": "KASTANJESUPPE",
+          "priceMinor": 24500
+        },
+        {
+          "name": "MARMORERT BREIFLABB",
+          "priceMinor": 30500
+        },
+        {
+          "name": "PANNESTEKT VILLKVEITE",
+          "priceMinor": 42500
+        },
+        {
+          "name": "JORDSKOKKRISOTTO",
+          "priceMinor": 36500
+        },
+        {
+          "name": "PINNEKJØTT",
+          "priceMinor": 69500
+        },
+        {
+          "name": "PÆREMOUSSE",
+          "priceMinor": 22500
+        },
+        {
+          "name": "BRUNOSTGANACHE",
+          "priceMinor": 22500
+        },
+        {
+          "name": "PETITS FOURS",
+          "priceMinor": 12500
+        }
+      ],
+      "forbiddenDishNames": [
+        "Vinpakke",
+        "Wine pairing",
+        "Spør din servitør",
+        "Ask your waiter",
+        "3-retter",
+        "4-retter",
+        "5-retter",
+        "3 scoops",
+        "3 pieces"
+      ]
+    },
+    {
+      "version": 1,
+      "restaurant": {
+        "slug": "keyser-social-oslo",
+        "name": "Keyser Social",
+        "websiteUrl": "https://keysersocial.no/",
+        "address": "Frognerveien 9C, 0257 Oslo",
+        "city": "Oslo",
+        "countryCode": "NO"
+      },
+      "menuSource": {
+        "url": "https://keysersocial.no/meny",
+        "sourceType": "html",
+        "fetchMode": "http",
+        "userAgent": "FysenMenuBot/0.1",
+        "checkIntervalMinutes": 720,
+        "sourceSupport": {
+          "redirectOrigins": [],
+          "browserDataOrigins": [],
+          "browserBlockedOrigins": []
+        }
+      },
+      "verification": {
+        "hours": {
+          "status": "unverified",
+          "checkedAt": "2026-12-01",
+          "note": "Official /meny (no trailing slash) current bilingual food cards reviewed 2026-12-01; /meny/ is also indexed as an older menu summary. Ten individually priced named courses, plus shared snacks and packages not counted in this floor. À la carte Mon–Wed only; Thu–Sat tasting menus, Sun omakase. Do not promote until ordering restrictions can be communicated in the public dish view. Kitchen hours unverified."
+        }
+      },
+      "actions": [],
+      "assertionCount": 7,
+      "minimumSourceItems": 10,
+      "requiredDishVariants": [
+        {
+          "name": "Grønn Curry · Risnudler · Thaibasilikum",
+          "priceMinor": 18500
+        },
+        {
+          "name": "Laks · Mango-Ponzu · Ajaad",
+          "priceMinor": 19500
+        },
+        {
+          "name": "Yakitori · Adobo · Kokos",
+          "priceMinor": 16500
+        },
+        {
+          "name": "Sticky ribbe · Keyser's BBQ-saus · Sitrongressolje",
+          "priceMinor": 23500
+        },
+        {
+          "name": "Fritert Bao · Reker · Keysers Hussaus",
+          "priceMinor": 16500
+        },
+        {
+          "name": "And · Massaman Curry · Svartkål",
+          "priceMinor": 25500
+        },
+        {
+          "name": "Asiatisk Risotto · Lagret ost · Sopp",
+          "priceMinor": 18500
+        }
+      ],
+      "forbiddenDishNames": [
+        "Vinmeny",
+        "Cocktailmeny",
+        "Alkoholfri meny",
+        "Singha",
+        "Coca-Cola",
+        "Americano",
+        "Keyser sake-smaking",
+        "Drikkemenyer"
+      ]
+    }
+  ]
+}

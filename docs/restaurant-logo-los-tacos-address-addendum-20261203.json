@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-03",
+  "candidatePR": 1492,
+  "verifiedCandidateLocations": 18,
+  "assets": [
+    {
+      "file": "los-tacos-horizontal.svg",
+      "bytes": 24789,
+      "sha256": "43d82b943b664f296c97d09c5cd1ed18037b9f1f175d9c683f4928283f794724",
+      "source": "https://cdn.sanity.io/images/0jdvgpij/production/6a55e5260a5a09c78015e0cf1e3a18de24e933b9-114x20.svg"
+    },
+    {
+      "file": "los-tacos-compact.svg",
+      "bytes": 21835,
+      "sha256": "9152d1ad5400190414180953b3f816d52421b7e853a6984b0f3eca4446637bcb",
+      "source": "https://cdn.sanity.io/images/0jdvgpij/production/cd7b9a3174450997664497d94e5d724af8ad9534-68x43.svg"
+    }
+  ],
+  "additionalBindings": [
+    {
+      "slug": "los-tacos-alexander-kiellands-plass-oslo",
+      "name": "Los Tacos Alexander Kiellands Plass",
+      "address": "Darres gate 1A, 0175 Oslo",
+      "official": "https://www.lostacos.no/restaurant/alexander-kiellands-plass",
+      "officialStreet": "Darres gate 1",
+      "catalogStreet": "Darres gate 1A",
+      "sources": [
+        "https://order.ninito.com/group/los-tacos/ak",
+        "https://wolt.com/nb/nor/oslo/restaurant/los-tacos-alexander-kiellands-plass"
+      ],
+      "status": "both address forms corroborated for exact branch; retain catalog address"
+    },
+    {
+      "slug": "los-tacos-majorstua-oslo",
+      "name": "Los Tacos Majorstua",
+      "address": "Bogstadveien 64A, 0366 OSLO",
+      "official": "https://www.lostacos.no/restaurant/majorstuen",
+      "officialStreet": "Bogstadveien 64",
+      "catalogStreet": "Bogstadveien 64A",
+      "sources": [
+        "https://virksomhet.brreg.no/nb/oppslag/underenheter/921137117"
+      ],
+      "status": "both address forms corroborated for exact branch; retain catalog address"
+    },
+    {
+      "slug": "los-tacos-torshov-oslo",
+      "name": "Los Tacos Torshov",
+      "address": "Vogts gate 60A, 0477 OSLO",
+      "official": "https://www.lostacos.no/restaurant/torshov",
+      "officialStreet": "Vogts gate 60",
+      "catalogStreet": "Vogts gate 60A",
+      "sources": [
+        "https://booking.fronttable.no/lostacos-torshov",
+        "https://wolt.com/nb/nor/oslo/restaurant/los-tacos-torshov"
+      ],
+      "status": "both address forms corroborated for exact branch; retain catalog address"
+    }
+  ],
+  "matchRules": "Exact normalized name; only reviewed street and house number, optional A suffix (joined or separated), followed by end or postcode/city. Reject B, extra digits and unrelated branch names.",
+  "rights": "Originals from official websites. No explicit external directory-use licence located in targeted search. Release decision pending. Los Tacos contact https://www.lostacos.no/contact; Sabi corporate site https://sabi.no/om-oss/. No messages sent.",
+  "status": "review documentation only; do not alter in-flight preparation branch until its first commit arrives."
+}

@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-core";
+import { checkRestaurantProfiles } from "./restaurant-profile-browser-proof.mjs";
 
 const webRoot = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const manifest = JSON.parse(readFileSync(path.join(webRoot, "public/dish-images/manifest.json"), "utf8"));
@@ -147,7 +148,15 @@ try {
         }
         for (const link of await preview.locator("a.cuisineExploreRestaurantName").all()) {
           const href = await link.getAttribute("href");
-          assert.ok(/^https?:\/\//u.test(href ?? ""), "Names only link to actual menu sources");
+          assert.ok(href, "Restaurant name links have a destination");
+          if (href.startsWith("/")) {
+            const profile = new URL(href, page.url());
+            assert.equal(profile.origin, new URL(page.url()).origin);
+            assert.match(profile.pathname, /\/restauranter\/?$/u);
+            assert.match(profile.searchParams.get("restaurant") ?? "", /^[a-z0-9]+(?:-[a-z0-9]+)*$/u);
+          } else {
+            assert.match(href, /^https?:\/\//u, "Unmatched restaurants can link to their menu source");
+          }
         }
       }
       await context.grantPermissions(["geolocation"]);
@@ -358,6 +367,7 @@ try {
       await checkKnowledgePhoto(knowledge, dal);
       await knowledge.getByRole("button", { name: "Lukk kunnskap om Dal makhani" }).click();
       await knowledge.waitFor({ state: "hidden" });
+      await checkRestaurantProfiles({ page, base, output, viewport });
       process.stdout.write(`PASS ${viewport.name} ${viewport.width}x${viewport.height}: gallery, Dal makhani image and Matleksikon, no overflow\n`);
     } finally {
       await context.close();

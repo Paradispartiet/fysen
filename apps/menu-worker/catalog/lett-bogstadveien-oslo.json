@@ -3,8 +3,8 @@
   "restaurant": {
     "slug": "lett-bogstadveien-oslo",
     "name": "LETT Bogstadveien",
-    "websiteUrl": null,
-    "address": "Bogstadveien 39D, 0365 OSLO",
+    "websiteUrl": "https://lett.family/no/om",
+    "address": "Bogstadveien 39, 0365 Oslo",
     "city": "Oslo",
     "countryCode": "NO",
     "latitude": 59.92716698154689,

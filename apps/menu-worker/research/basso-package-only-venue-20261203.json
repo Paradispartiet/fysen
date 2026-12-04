@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "kind": "tasting_menu_only",
+  "status": "pending_coordinate_and_live_proof",
+  "restaurant": {
+    "slug": "basso-social-oslo",
+    "name": "Basso Social Oslo",
+    "address": "Storgata 10B, 0155 Oslo",
+    "visitorAddress": "Storgata 10, 0155 Oslo",
+    "city": "Oslo",
+    "countryCode": "NO",
+    "websiteUrl": "https://bassosocial.no/basso-social-oslo/"
+  },
+  "identity": {
+    "organisationNumber": "925120863",
+    "subunitNumber": "925252530",
+    "sourceUrls": [
+      "https://bassosocial.no/basso-social-oslo/",
+      "https://virksomhet.brreg.no/nb/oppslag/enheter/925120863",
+      "https://virksomhet.brreg.no/nb/oppslag/underenheter/925252530",
+      "https://smilefjes.mattilsynet.no/spisested/Z2105031300091060127JJIPG/"
+    ],
+    "checkedDate": "2026-12-03"
+  },
+  "menuSource": {
+    "url": "https://bassosocial.no/meny/"
+  },
+  "sources": [
+    {
+      "sourceUrl": "https://bassosocial.no/meny/",
+      "expectedIds": [
+        "experience",
+        "explore"
+      ]
+    },
+    {
+      "sourceUrl": "https://bassosocial.no/sunday-tasting/",
+      "expectedIds": [
+        "sunday"
+      ]
+    },
+    {
+      "sourceUrl": "https://bassosocial.no/julemeny/",
+      "expectedIds": [
+        "christmas-all-in",
+        "christmas-experience",
+        "christmas-explore"
+      ]
+    }
+  ]
+}

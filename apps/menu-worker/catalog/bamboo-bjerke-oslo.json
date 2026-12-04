@@ -3,8 +3,8 @@
   "restaurant": {
     "slug": "bamboo-bjerke-oslo",
     "name": "Bamboo Bjerke",
-    "websiteUrl": null,
-    "address": "Brobekkveien 31A, 0598 OSLO",
+    "websiteUrl": "https://bamboorestaurant.no/",
+    "address": "Brobekkveien 31B, 0598 Oslo",
     "city": "Oslo",
     "countryCode": "NO",
     "latitude": 59.939740789250536,

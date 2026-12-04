@@ -1,0 +1,79 @@
+/* global URL, document, process */
+import assert from "node:assert/strict";
+import path from "node:path";
+
+// Deterministic UI fixture only. Does not modify or verify the live menu archive.
+export async function checkRestaurantProfiles({ page, base, output, viewport }) {
+  const pattern = "**/api/restaurants/menu?*";
+  const handle = async route => {
+    const slug = new URL(route.request().url()).searchParams.get("restaurant");
+    const items = slug === "lorry-restaurant-oslo" ? [
+      {name:"Grillet laks",price:"123 kr",sourceUrl:"https://example.org/test-menu",date:"2026-12-01"},
+      {name:"Testrett uten bilde",price:"Pris ikke oppgitt",sourceUrl:"https://example.org/test-menu",date:"2026-12-01"}
+    ] : [];
+    await route.fulfill({json:{restaurant:slug,items,tastingMenus:[],realtime:false}});
+  };
+  await page.route(pattern, handle);
+  try {
+    const open = async (route, slug, title) => {
+      const response = await page.goto(base + route + "?restaurant=" + slug, {waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(), 200);
+      const card = page.locator("article[aria-labelledby=restaurant-page-title]");
+      await card.getByRole("heading", {name:title,exact:true}).waitFor({state:"visible"});
+      return card;
+    };
+    const overflow = async card => {
+      const size = await card.evaluate(el => ({width:el.clientWidth,scroll:el.scrollWidth,page:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
+      assert.ok(size.scroll <= size.width + 2, "Profile overflows: " + JSON.stringify(size));
+      assert.ok(size.page <= size.viewport + 2, "Page overflows: " + JSON.stringify(size));
+    };
+    const lorry = await open("/restauranter","lorry-restaurant-oslo","Lorry Restaurant");
+    const about = lorry.getByRole("region",{name:"Om restauranten"});
+    await about.getByRole("heading",{name:"Åpningstider"}).waitFor({state:"visible"});
+    assert.ok(await about.locator('a[href^="tel:"]').count());
+    assert.ok(await about.locator('a[href^="mailto:"]').count());
+    const logo = lorry.getByRole("img",{name:"Lorry Restaurant – logo"});
+    await logo.waitFor({state:"visible"});
+    assert.ok(await logo.evaluate(async image => {await image.decode(); return image.naturalWidth > 0;}));
+    assert.ok(await lorry.getByRole("region",{name:"Restaurantens visuelle identitet"}).locator("figcaption").count());
+    const menu = lorry.getByRole("region",{name:"Registrert meny"});
+    await menu.getByText("Grillet laks",{exact:true}).waitFor({state:"visible"});
+    assert.equal(await menu.getByText("123 kr",{exact:true}).count(),1);
+    assert.equal(await menu.getByText("Pris ikke oppgitt",{exact:true}).count(),1);
+    assert.equal(await menu.getByText("Eksempelbilde · ikke restaurantfoto",{exact:true}).count(),1);
+    await menu.getByRole("button",{name:"Med bilder",exact:true}).click();
+    assert.equal(await menu.getByText("Testrett uten bilde",{exact:true}).count(),0);
+    await menu.getByRole("button",{name:"Alle retter",exact:true}).click();
+    await menu.getByRole("searchbox",{name:"Finn i menyen"}).fill("Testrett");
+    assert.equal(await menu.getByText("Grillet laks",{exact:true}).count(),0);
+    await menu.getByRole("searchbox",{name:"Finn i menyen"}).fill("");
+    await menu.getByRole("button",{name:"Skjul registrert meny"}).click();
+    assert.equal(await menu.getByText("Grillet laks",{exact:true}).count(),0);
+    await menu.getByRole("button",{name:"Vis registrert meny"}).click();
+    await menu.getByText("Grillet laks",{exact:true}).waitFor({state:"visible"});
+    await overflow(lorry);
+    if(output) await page.screenshot({path:path.join(output,viewport.name+"-restaurant-profile-fixture.png"),animations:"disabled"});
+    await lorry.getByRole("button",{name:"Til alle restauranter"}).click();
+    await lorry.waitFor({state:"hidden"});
+
+    const viet = await open("/restauranter","viet-food-grunerlokka-oslo","Viet Food");
+    await viet.getByRole("heading",{name:"Restaurantidentitet ikke avklart"}).waitFor({state:"visible"});
+    assert.equal(await viet.locator('a[href^="tel:"]').count(),0);
+    assert.equal(await viet.getByRole("link",{name:"Nettside ↗",exact:true}).count(),0);
+    assert.equal(await viet.getByRole("region",{name:"Om restauranten"}).count(),0);
+    assert.equal(await viet.getByRole("region",{name:"Restaurantens visuelle identitet"}).locator("img").count(),0);
+    assert.ok(await viet.getByText(/ikke bekreftet som meny for et aktivt fysisk spisested/).count());
+    await overflow(viet);
+    if(output) await page.screenshot({path:path.join(output,viewport.name+"-restaurant-identity.png"),animations:"disabled"});
+
+    const mapCard = await open("/kart","lorry-restaurant-oslo","Lorry Restaurant");
+    await mapCard.getByRole("heading",{name:"Om restauranten"}).waitFor({state:"visible"});
+    await overflow(mapCard);
+    if(output) await page.screenshot({path:path.join(output,viewport.name+"-restaurant-map-fixture.png"),animations:"disabled"});
+    await mapCard.getByRole("button",{name:"Lukk restaurantsiden"}).click();
+    await mapCard.waitFor({state:"hidden"});
+    process.stdout.write("PASS " + viewport.name + ": restaurant directory and map, real logo, identity warning, fixture menu and controls, no overflow\n");
+  } finally {
+    await page.unroute(pattern,handle);
+  }
+}

@@ -1,4 +1,4 @@
-import {parseNordicMenuPrice} from "./nordic-menu-price.js";
+import {parseNordicMenuPrice} from "../src/nordic-menu-price.js";
 export type FinnishParser = "kappeli"|"harald";
 export interface FinnishRow {readonly section:string;readonly name:string;readonly priceMinor:number;readonly number?:number;readonly portion?:string;readonly note?:string;readonly condition?:string;readonly publishEligible:false}
 const norm=(s:string)=>s.normalize("NFKC").replace(/[\u200b-\u200f\ufeff]/gu,"").replace(/\s+/gu," ").trim().toLowerCase();

@@ -12,9 +12,12 @@ test("map export contains only public catalog identity and coordinates", () => {
   assert.equal(new Set(data.restaurants.map(row => row.slug)).size, data.restaurants.length);
   for (const row of data.restaurants) {
     assert.deepEqual(Object.keys(row), ["slug", "name", "address", "latitude", "longitude", ...(row.logoPath ? ["logoPath"] : [])]);
-    if (row.logoPath) assert.match(row.logoPath, /^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp)$/u);
+    if (row.logoPath) assert.match(row.logoPath, /^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp|jpe?g)$/u);
     assert.ok(row.latitude >= 59.7 && row.latitude <= 60.2 && row.longitude >= 10.4 && row.longitude <= 11.1);
   }
+  assert.ok(!data.restaurants.some(row => row.slug === "kagayaki-oslo"));
+  assert.ok(data.restaurants.some(row => row.slug === "kanpai-izakaya-oslo"));
+  assert.ok(data.restaurants.some(row => row.slug === "ekebergrestauranten-oslo"));
   assert.throws(() => buildRestaurantMap("main"));
 });
 
@@ -27,4 +30,11 @@ test("map reuses the exact restaurant visual identity and never guesses", () => 
   assert.equal(data.restaurants[0].logoPath, "/restaurants/egon-byporten/logo.svg");
   assert.equal(data.restaurants[1].logoPath, undefined);
   assert.equal(data.restaurants[2].logoPath, undefined);
+});
+
+test("map exports the existing Dinner Sushi JPEG without changing its identity", () => {
+  const data = buildRestaurantMap("a".repeat(40));
+  const dinner = data.restaurants.find(row => row.slug === "dinner-sushi-hegdehaugsveien-oslo");
+  assert.ok(dinner);
+  assert.equal(dinner.logoPath, "/restaurants/sushi-dinner/logo.jpg");
 });

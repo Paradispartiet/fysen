@@ -1,4 +1,4 @@
-import { parseNordicMenuPrice } from "./nordic-menu-price.js";
+import { parseNordicMenuPrice } from "../src/nordic-menu-price.js";
 export interface Wave3Row { readonly section:string; readonly name:string; readonly priceMinor:number; readonly note?:string; readonly publishEligible:false }
 export type Wave3Parser = "old-iceland" | "animo";
 const norm = (s:string) => s.normalize("NFKC").replace(/[\u200b-\u200f\ufeff]/gu,"").replace(/[\u2018\u2019]/gu,"'").replace(/\s+/gu," ").trim().toLowerCase();

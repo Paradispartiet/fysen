@@ -1,0 +1,222 @@
+{
+  "assets": [
+    {
+      "path": "apps/web/public/restaurants/digg/logo.png",
+      "url": "https://images.squarespace-cdn.com/content/v1/5e9d8dc90d780c124198c4a8/4f66f6ea-5abf-40b4-b9a5-b1c7f5385bcb/DIGG+LOGO+GOOGLE.png",
+      "sha256": "49100488c2c4ef614a54a6388681c601b092519e6886e55ccb05a8165a164744"
+    },
+    {
+      "path": "apps/web/public/restaurants/pizzabakeren/logo.png",
+      "url": "https://static.pizzabakeren.com/resources/img/logo.png",
+      "sha256": "ac10505bf7b332c7bdec0f3e588a24b451af1f1b32a41dc54ed7a669e281f475"
+    },
+    {
+      "path": "apps/web/public/restaurants/pizzabakeren/marker.png",
+      "url": "https://static.pizzabakeren.com/resources/img/logo_bubble.png",
+      "sha256": "f3975aa50a8d53f8609f41b41a8c94f43835e9701778d23fa5345b9762fd4316"
+    },
+    {
+      "path": "apps/web/public/restaurants/big-bite/logo.svg",
+      "url": "https://www.bitastad.no/wp-content/uploads/2026/01/Big-Bite-logo-red.svg",
+      "sha256": "2c9be8d4043443674976ed1f935487a5365a455b911db07fd93b9efb3b63bab8"
+    },
+    {
+      "path": "apps/web/public/restaurants/jordbarpikene/logo.svg",
+      "url": "https://www.bitastad.no/wp-content/uploads/2026/01/jordbarpikene-logo-ren.svg",
+      "sha256": "5ba1ff93b9b1872dd286f594b6f9fa394df15a4976b71d5079d2d552158cee5d"
+    }
+  ],
+  "entries": [
+    {
+      "brand": "digg",
+      "slug": "digg-bislett-oslo",
+      "name": "DIGG Bislett",
+      "address": "Pilestredet 65A, 0350 OSLO",
+      "street": "pilestredet 65a",
+      "normalizedName": "digg bislett",
+      "pattern": "^pilestredet 65 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-grunerlokka-oslo",
+      "name": "DIGG Grünerløkka",
+      "address": "Thorvald Meyers gate 40A, 0555 Oslo",
+      "street": "thorvald meyers gate 40a",
+      "normalizedName": "digg grünerløkka",
+      "pattern": "^thorvald meyers gate 40 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-majorstuen-oslo",
+      "name": "DIGG Majorstuen",
+      "address": "Bogstadveien 62A, 0366 OSLO",
+      "street": "bogstadveien 62a",
+      "normalizedName": "digg majorstuen",
+      "pattern": "^bogstadveien 62 ?a(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-pizza-gronland-oslo",
+      "name": "Digg Pizza Grønland",
+      "address": "Grønlandsleiret 1, 0190 Oslo",
+      "street": "grønlandsleiret 1",
+      "normalizedName": "digg pizza grønland",
+      "pattern": "^grønlandsleiret 1(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-pizza-manglerud-oslo",
+      "name": "DIGG Pizza Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "street": "plogveien 6",
+      "normalizedName": "digg pizza manglerud",
+      "pattern": "^plogveien 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-storo-oslo",
+      "name": "DIGG Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "street": "vitaminveien 7 9",
+      "normalizedName": "digg storo",
+      "pattern": "^vitaminveien 7 9(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "digg",
+      "slug": "digg-torggata-oslo",
+      "name": "DIGG Torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "street": "torggata 18",
+      "normalizedName": "digg torggata",
+      "pattern": "^torggata 18(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-ensjo-oslo",
+      "name": "Pizzabakeren Ensjø",
+      "address": "Gladengveien 24, 0661 Oslo",
+      "street": "gladengveien 24",
+      "normalizedName": "pizzabakeren ensjø",
+      "pattern": "^gladengveien 24(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-lambertseter-oslo",
+      "name": "Pizzabakeren Lambertseter",
+      "address": "Raschs vei 40, 1153 Oslo",
+      "street": "raschs vei 40",
+      "normalizedName": "pizzabakeren lambertseter",
+      "pattern": "^raschs vei 40(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-pilestredet-oslo",
+      "name": "Pizzabakeren Pilestredet",
+      "address": "Tullins gate 6, 0166 Oslo",
+      "street": "tullins gate 6",
+      "normalizedName": "pizzabakeren pilestredet",
+      "pattern": "^tullins gate 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-tasen-oslo",
+      "name": "Pizzabakeren Tåsen",
+      "address": "Tåsenveien 26, 0853 Oslo",
+      "street": "tåsenveien 26",
+      "normalizedName": "pizzabakeren tåsen",
+      "pattern": "^tåsenveien 26(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "pizzabakeren",
+      "slug": "pizzabakeren-ulsrud-oslo",
+      "name": "Pizzabakeren Ulsrud",
+      "address": "Østmarkveien 27, 0687 Oslo",
+      "street": "østmarkveien 27",
+      "normalizedName": "pizzabakeren ulsrud",
+      "pattern": "^østmarkveien 27(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "big-bite",
+      "slug": "big-bite-byporten-oslo",
+      "name": "Big Bite Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "street": "jernbanetorget 6",
+      "normalizedName": "big bite byporten",
+      "pattern": "^jernbanetorget 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "big-bite",
+      "slug": "big-bite-manglerud-oslo",
+      "name": "Big Bite Manglerud",
+      "address": "Plogveien 6, 0679 Oslo",
+      "street": "plogveien 6",
+      "normalizedName": "big bite manglerud",
+      "pattern": "^plogveien 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "big-bite",
+      "slug": "big-bite-oslo-city-oslo",
+      "name": "Big Bite Oslo City",
+      "address": "Stenersgata 1E, 0050 Oslo",
+      "street": "stenersgata 1e",
+      "normalizedName": "big bite oslo city",
+      "pattern": "^stenersgata 1 ?e(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "big-bite",
+      "slug": "big-bite-storo-oslo",
+      "name": "Big Bite Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "street": "vitaminveien 7 9",
+      "normalizedName": "big bite storo",
+      "pattern": "^vitaminveien 7 9(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "jordbarpikene",
+      "slug": "jordbaerpikene-lambertseter-oslo",
+      "name": "Jordbærpikene Lambertseter",
+      "address": "Cecilie Thoresens vei 17-21, 1153 Oslo",
+      "street": "cecilie thoresens vei 17 21",
+      "normalizedName": "jordbærpikene lambertseter",
+      "pattern": "^cecilie thoresens vei 17 21(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "jordbarpikene",
+      "slug": "jordbaerpikene-storo-oslo",
+      "name": "Jordbærpikene Storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "street": "vitaminveien 7 9",
+      "normalizedName": "jordbærpikene storo",
+      "pattern": "^vitaminveien 7 9(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "jordbarpikene",
+      "slug": "jordbaerpikene-tveita-oslo",
+      "name": "Jordbærpikene Tveita",
+      "address": "Tvetenveien 150, 0671 Oslo",
+      "street": "tvetenveien 150",
+      "normalizedName": "jordbærpikene tveita",
+      "pattern": "^tvetenveien 150(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    },
+    {
+      "brand": "jordbarpikene",
+      "slug": "jordbarpikene-byporten-oslo",
+      "name": "Jordbærpikene Byporten",
+      "address": "Jernbanetorget 6, 0154 Oslo",
+      "street": "jernbanetorget 6",
+      "normalizedName": "jordbærpikene byporten",
+      "pattern": "^jernbanetorget 6(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"
+    }
+  ],
+  "status": "Integrated in GitHub main; production verification pending",
+  "excluded": "Digg Pizza Torggata duplicate menu-source record; preserve archive and menus",
+  "note": "All five exact originals from previously reviewed archives; use only confirmed catalog address forms, no new entrance suffix inference. Original PB marker 32x30 px. Jordbarpikene uses plain dot. No coordinate or photo changes.",
+  "decision": "Use unmodified marks only for identifying their respective restaurants, without implied affiliation or sponsorship. Trademark referential use under Norwegian Trademark Act section 5 is conditional on good business practice. Separate copyright permission is not conclusively established; no blanket licence or individual consent asserted. Review/remove if proprietor objects.",
+  "preparation": {
+    "run": 47184602811,
+    "tests": 45,
+    "passed": 45,
+    "failed": 0,
+    "fullCI": "Final preparation head action_required; no full production certification."
+  }
+}

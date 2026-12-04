@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { MenuObservedItem } from "@fysen/menu-core";
 import { assertFreeIndexCurrencies, classifyFreeSourceFailure, findMatchingFreeSourceIndex, prioritizeEditedFreeSources, readRecentCatalogEdits, prioritizeOneRecoverableFreeQualityFailure, prioritizeUnpublishedMenuMigrations, quarantineUnverifiedFreeSource, recordFreeSourceFailure, replaceOneSource, publishedFreeObservationTime, retainPublishableFreeMenuObservations, selectBoundedFreeRefreshEntries, type FreeIndex, type FreeSourceFailure } from "./free-static-refresh-core.js";
+import { appendReviewedFreeAdmission, approvedFreeAdmission, admissionRetryDue } from "./free-static-refresh-admission.js";
+import type { RestaurantOnboardingManifest } from "./onboarding-manifest.js";
 const baseline: FreeIndex = {
   version: 1, archiveDate: "2026-11-02",
   restaurants: [["Restaurant A", "restaurant-a", "Oslo", "Oslo", ""],
@@ -419,5 +421,52 @@ describe("Nordic v2 compatibility of existing Oslo refresh", () => {
     missing.items[2]!.pop();
     expect(() => assertFreeIndexCurrencies(missing)).toThrow(/currency/u);
     expect(() => assertFreeIndexCurrencies({ ...mixed, version: 1 })).toThrow(/currency/u);
+  });
+});
+
+describe("Reviewed new Oslo public archive admission", () => {
+  const entry = {
+    restaurant: { slug: "kanpai-izakaya-oslo", name: "Kanpai Izakaya", address: "Parkveien 1B, 0350 Oslo", city: "Oslo", countryCode: "NO", websiteUrl: "https://www.kanpai.no/", latitude: 59.92238, longitude: 10.73167 },
+    menuSource: { url: "https://www.kanpai.no/s/Kanpai-Norsk-211025-New.pdf", fetchMode: "http", minimumExpectedItems: 60 },
+  } as RestaurantOnboardingManifest;
+  const observations = Array.from({ length: 60 }, (_, n) => ({ ...item, sourceKey: String(n), name: "Rett " + n, normalizedName: "rett " + n }));
+  const old: FreeIndex = {
+    ...baseline, version: 2,
+    restaurants: [...baseline.restaurants, ["Kagayaki", "kagayaki-oslo", "Parkveien 1 B, 0350 Oslo", "Oslo", ""]],
+    sources: [...baseline.sources, [2, "https://semeny.no/sted/kagayaki", "2026-11-02T09:00:00Z"]],
+    items: baseline.items.map(row => [...row, "NOK"] as FreeIndex["items"][number]),
+  };
+  const quarantine = { "2": { code: "identity-unverified" as const, slug: "kagayaki-oslo", issue: "https://github.com/Paradispartiet/fysen/issues/1464", quarantinedAt: "2026-12-01", hiddenDishes: 139 } };
+  const observedAt = "2026-12-03T23:00:00Z";
+  it("appends a reviewed distinct identity without changing old positional IDs", () => {
+    expect(approvedFreeAdmission(entry)).toBe(true);
+    const next = appendReviewedFreeAdmission(old, entry, observedAt, observations, quarantine);
+    expect(next.restaurants.slice(0, 3)).toEqual(old.restaurants);
+    expect(next.sources.slice(0, 3)).toEqual(old.sources);
+    expect(next.items.slice(0, 2)).toEqual(old.items);
+    expect(next.restaurants[3]?.[1]).toBe(entry.restaurant.slug);
+    expect(next.sources[3]).toEqual([3, entry.menuSource.url, observedAt]);
+    expect(next.items.filter(row => row[0] === 3)).toHaveLength(60);
+    expect(next.items.some(row => row[0] === 2)).toBe(false);
+    expect(old.restaurants).toHaveLength(3);
+    expect(() => appendReviewedFreeAdmission(next, entry, observedAt, observations, quarantine)).toThrow();
+  });
+  it("rejects unapproved, incomplete, foreign or conflicting admissions", () => {
+    expect(() => appendReviewedFreeAdmission(old, entry, observedAt, observations, {})).toThrow();
+    expect(() => appendReviewedFreeAdmission(old, entry, observedAt, observations.slice(1), quarantine)).toThrow();
+    expect(() => appendReviewedFreeAdmission(old, entry, observedAt, [{ ...observations[0]!, currency: "DKK" }, ...observations.slice(1)], quarantine)).toThrow();
+    expect(approvedFreeAdmission({ ...entry, restaurant: { ...entry.restaurant, slug: "basso-social-oslo" } })).toBe(false);
+    expect(() => appendReviewedFreeAdmission({ ...old, sources: [...old.sources, [0, entry.menuSource.url, observedAt]] }, entry, observedAt, observations, quarantine)).toThrow();
+  });
+});
+
+describe("Free admission retry budget", () => {
+  it("does not repeat failed new-venue requests at every scheduled refresh", () => {
+    const now = Date.parse("2026-12-04T12:00:00Z");
+    expect(admissionRetryDue(undefined, now)).toBe(true);
+    expect(admissionRetryDue("2026-12-04T00:00:00Z", now)).toBe(true);
+    expect(admissionRetryDue("2026-12-04T04:00:00Z", now)).toBe(false);
+    expect(admissionRetryDue("2026-12-04T13:00:00Z", now)).toBe(false);
+    expect(admissionRetryDue("invalid", now)).toBe(false);
   });
 });

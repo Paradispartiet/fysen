@@ -1,8 +1,8 @@
 import {load} from "cheerio";
 import {verifyAamanns,verifyPrinsenPdf,type FinalRow} from "./nordic-wave-3-food-final.js";
 import {readFileSync} from "node:fs";
-import {HttpMenuClient} from "./http-client.js";
-import {extractHtmlVisibleText} from "./html-extractor.js";
+import {HttpMenuClient} from "../src/http-client.js";
+import {extractHtmlVisibleText} from "../src/html-extractor.js";
 import {verifyWave3Food,type Wave3Parser,type Wave3Row} from "./nordic-wave-3-food-preview.js";
 import {verifyFinnishFood,type FinnishParser,type FinnishRow} from "./nordic-wave-3-food-finnish.js";
 type FinalReview={status:string;restaurants:{restaurantSlug:string;city:string;currency:"DKK"|"SEK";source:string;sourcePage?:string;parser:"aamanns"|"prinsen";items:FinalRow[];validFrom?:string;validUntil?:string}[]};

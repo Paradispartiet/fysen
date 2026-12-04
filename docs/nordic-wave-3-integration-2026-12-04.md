@@ -1,0 +1,5 @@
+# Wave 3 integration – 2026-12-04
+
+The source branch is synchronized with main at 3c88fb5eaf88da7d6cea40a942d176aec1b91617. The seven stand-alone Nordic probe/parser/test files are moved from `apps/menu-worker/src` to `apps/menu-worker/research-tools`; the existing read-only third-wave workflow runs explicit TypeScript checks, all three parser test files, four fresh source probes, the existing strict staging builder and both reader checks. Runtime imports still point to the unchanged canonical worker modules. There is no Oslo batch intake seed or catalog manifest for this standalone archive proof; no mandatory live proof is replaced by an unrelated Oslo seed. The original branch history is preserved in the merge commit. Generic repository CI remains unchanged.
+
+The previous run staged 104 rows but failed on Aamanns lunch/dinner same-price offers. The web/API search fix and regressions are retained while preserving main's newer package/archive changes. The 56 Finnish rows remain held; no release flag or archive write is added. All new checks require execution on the integrated head before approval.

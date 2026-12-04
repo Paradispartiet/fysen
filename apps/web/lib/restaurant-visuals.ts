@@ -607,6 +607,243 @@ const dovrehallen = {
   licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
 } as const;
 
+const jafs = {
+  logo: "/restaurants/jafs/logo.png",
+  markerLogo: "/restaurants/jafs/logo.png",
+  markerBacking: "light",
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.norgesgruppen.no/presse/logoarkiv/",
+  logoSourceUrl: "https://www.norgesgruppen.no/globalassets/logoer/ny_jafs_logo_orig.png",
+} as const;
+
+const bastardBurgers = {
+  logo: "/restaurants/bastard-burgers/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://bastardburgers.com/no/media/",
+  logoSourceUrl: "https://bastardburgers.com/wp-content/uploads/sites/5/2021/04/BB_original-1.png",
+} as const;
+
+const sabiSushi = {
+  logo: "/restaurants/sabi-sushi/logo.svg",
+  markerLogo: null,
+  cardBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://nettbutikk.sabi.no/places",
+  logoSourceUrl: "https://sabi.no/wp-content/uploads/2017/07/LOGO.svg",
+} as const;
+
+const losTacos = {
+  logo: "/restaurants/los-tacos/logo.svg",
+  markerLogo: "/restaurants/los-tacos/marker.svg",
+  cardBacking: "dark",
+  markerBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.lostacos.no/",
+} as const;
+
+const diggLogo = {
+  logo: "/restaurants/digg/logo.png",
+  markerLogo: "/restaurants/digg/logo.png",
+  cardBacking: "light",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://digg.no/",
+  logoSourceUrl: "https://images.squarespace-cdn.com/content/v1/5e9d8dc90d780c124198c4a8/4f66f6ea-5abf-40b4-b9a5-b1c7f5385bcb/DIGG+LOGO+GOOGLE.png",
+} as const;
+
+const pizzabakerenLogo = {
+  logo: "/restaurants/pizzabakeren/logo.png",
+  markerLogo: "/restaurants/pizzabakeren/marker.png",
+  cardBacking: "light",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.pizzabakeren.no/",
+  logoSourceUrl: "https://static.pizzabakeren.com/resources/img/logo.png",
+} as const;
+
+const bigBiteLogo = {
+  logo: "/restaurants/big-bite/logo.svg",
+  markerLogo: "/restaurants/big-bite/logo.svg",
+  cardBacking: "light",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.bitastad.no/",
+  logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/Big-Bite-logo-red.svg",
+} as const;
+
+const jordbarpikeneLogo = {
+  logo: "/restaurants/jordbarpikene/logo.svg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.bitastad.no/",
+  logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/jordbarpikene-logo-ren.svg",
+} as const;
+
+const bislettKebabLogo = {
+  logo: "/restaurants/bislett-kebab-house/logo.png",
+  markerLogo: "/restaurants/bislett-kebab-house/logo.png",
+  cardBacking: "dark",
+  markerBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.bislettkebabhouse.no/",
+  logoSourceUrl: "https://static.wixstatic.com/media/6b3973_b04a684840ae4c1bb0bd8d70d5406253~mv2.png",
+} as const;
+
+const sabruraLogo = {
+  logo: "/restaurants/sabrura/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.bitastad.no/",
+  logoSourceUrl: "https://www.bitastad.no/wp-content/uploads/2026/01/Liggende_Sabrura_logo_sort-tekst.png",
+} as const;
+
+const lettLogo = {
+  logo: "/restaurants/lett/logo.svg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://lett.family/no",
+  logoSourceUrl: "https://lett.family/no#embedded-svg-0",
+} as const;
+
+const smoothieXchangeLogo = {
+  logo: "/restaurants/smoothiexchange/logo.png",
+  markerLogo: "/restaurants/smoothiexchange/marker.png",
+  cardBacking: "dark",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://smoothiexchange.com/locations/",
+  logoSourceUrl: "https://smoothiexchange.com/wp-content/uploads/2022/09/SX_Wordmark_White_RGB-01-e1663163466422-1024x467.png",
+} as const;
+
+const sumoLogo = {
+  logo: "/restaurants/sumo/logo.svg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://sumorestaurant.no/",
+  logoSourceUrl: "https://sumorestaurant.no/#embedded-svg-0",
+} as const;
+
+const tastyThaiLogo = {
+  logo: "/restaurants/tasty-thai/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://tasty-thai.no/avdelinger/",
+} as const;
+
+const bambooLogo = {
+  logo: "/restaurants/bamboo/logo.webp",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://bamboorestaurant.no/",
+} as const;
+
+const brasserieFranceLogo = {
+  logo: "/restaurants/brasserie-france/logo.svg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.brasseriefrance.no/",
+} as const;
+
+const denGladeGrisLogo = {
+  logo: "/restaurants/den-glade-gris/logo.png",
+  markerLogo: "/restaurants/den-glade-gris/marker.png",
+  cardBacking: "dark",
+  markerBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.dengladegris.no/finn-oss",
+} as const;
+
+const statholdergaardenLogo = {
+  logo: "/restaurants/statholdergaarden/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://statholdergaarden.no/kontakt",
+} as const;
+
+const hanamiLogo = {
+  logo: "/restaurants/hanami/logo.png",
+  markerLogo: null,
+  cardBacking: "dark",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://hanami.no/",
+} as const;
+
+const girotondoLogo = {
+  logo: "/restaurants/girotondo/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://www.girotondo.no/",
+} as const;
+
+const bosuLogo = {
+  logo: "/restaurants/bosu/logo.webp",
+  markerLogo: "/restaurants/bosu/logo.webp",
+  cardBacking: "light",
+  markerBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://bosu.winorder.no/shops",
+} as const;
+
+const mrFishLogo = {
+  logo: "/restaurants/mr-fish/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://mrfish.no/contact",
+} as const;
+
+const grytelokketLogo = {
+  logo: "/restaurants/grytelokket/logo.png",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://grytelokket.no/",
+} as const;
+
+const sushiDinnerLogo = {
+  logo: "/restaurants/sushi-dinner/logo.jpg",
+  markerLogo: null,
+  cardBacking: "light",
+  exterior: null,
+  interior: null,
+  sourceUrl: "https://sushidinner.no/",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -623,6 +860,149 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (([
+    ["tasty thai bislett", /^thereses gate 51 ?e(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["tasty thai grønland", /^grønland 12 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["tasty thai stovner senter", /^stovner senter 3(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return tastyThaiLogo;
+  if (([
+    ["bamboo sagene", /^stockfleths gate 53 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bamboo skøyen", /^karenslyst allé 30(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bamboo bjerke", /^brobekkveien 31(?: ?[ab])?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return bambooLogo;
+  if (([
+    ["brasserie france", /^øvre slottsgate 16(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return brasserieFranceLogo;
+  if (([
+    ["den glade gris", /^st olavs gate 33(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return denGladeGrisLogo;
+  if (([
+    ["statholdergaarden", /^rådhusgate 11(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return statholdergaardenLogo;
+  if (([
+    ["hanami", /^kanalen 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return hanamiLogo;
+  if (([
+    ["girotondo", /^youngs gate 19(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return girotondoLogo;
+  if (([
+    ["bosu boba sushi carl berner", /^trondheimsveien 111 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bosu boba sushi sannergata", /^sannergata 5 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bosu boba sushi schweigaards", /^schweigaards gate 17(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return bosuLogo;
+  if (([
+    ["mr fish colosseum", /^sørkedalsveien 10(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["mr fish", /^sandakerveien 22 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return mrFishLogo;
+  if (([
+    ["grytelokket klemetsrud", /^enebakkveien 393(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["grytelokket torshov", /^vogts gate 39(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["grytelokket storgata", /^storgata 45(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return grytelokketLogo;
+  if (([
+    ["dinner sushi", /^hegdehaugsveien 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sushiDinnerLogo;
+  if (([
+    ["lett bislett", /^thereses gate 52 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett frogner", /^frognerveien 8(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett grensen", /^akersgata 45(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett hegdehaugsveien", /^hegdehaugsveien 32(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett sjølyst", /^karenslyst allé 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett steen strøm", /^nedre slottsgate 8(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett valkyrien", /^valkyriegata 3(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett wessels plass", /^akersgata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett storo", /^vitaminveien (?:7 9|11)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett aker brygge", /^grundingen (?:1|3)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["lett bogstadveien", /^bogstadveien 39(?: ?[dg])?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return lettLogo;
+  if (([
+    ["smoothiexchange byporten", /^jernbanetorget 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange egertorget", /^karl johans gate 20(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange frogner", /^niels juels gate 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange bogstadveien", /^bogstadveien 46(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange klingeberg", /^olav vs gate (?:4|6)(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["smoothiexchange oslo city", /^stenersgata 1(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return smoothieXchangeLogo;
+  if (([
+    ["sumo bjørvika", /^operagata 73 ?c(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sumo hegdehaugsveien", /^hegdehaugsveien 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sumo karl johan", /^karl johans gate 45(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sumo solli plass", /^henrik ibsens gate 90(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sumo storo", /^vitaminveien 31(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sumoLogo;
+  if (([
+    ["bislett kebab house bislett", /^hegdehaugsveien 2(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house carl berner", /^trondheimsveien 139 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house grünerløkka", /^thorvald meyers gate 83 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house kalbakken", /^trondheimsveien 391(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house linderud", /^trondheimsveien 320(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house majorstuen", /^bogstadveien 62 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house manglerud", /^plogveien 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house pilestredet", /^pilestredet 55 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house prinsdal", /^nedre prinsdals vei 77(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house sandaker", /^sandakerveien 72 ?c(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["bislett kebab house tveita", /^tvetenveien 150(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return bislettKebabLogo;
+  if (([
+    ["sabrura markveien", /^markveien 67 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabrura stortorvet", /^grensen 4(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabrura valkyrien", /^valkyriegata 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sabruraLogo;
+  if (([
+    ["digg bislett", /^pilestredet 65 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg grünerløkka", /^thorvald meyers gate 40 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg majorstuen", /^bogstadveien 62 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg pizza grønland", /^grønlandsleiret 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg pizza manglerud", /^plogveien 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg storo", /^vitaminveien 7 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["digg torggata", /^torggata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return diggLogo;
+  if (([
+    ["pizzabakeren ensjø", /^gladengveien 24(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["pizzabakeren lambertseter", /^raschs vei 40(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["pizzabakeren pilestredet", /^tullins gate 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["pizzabakeren tåsen", /^tåsenveien 26(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["pizzabakeren ulsrud", /^østmarkveien 27(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return pizzabakerenLogo;
+  if (([
+    ["big bite byporten", /^jernbanetorget 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["big bite manglerud", /^plogveien 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["big bite oslo city", /^stenersgata 1 ?e(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["big bite storo", /^vitaminveien 7 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return bigBiteLogo;
+  if (([
+    ["jordbærpikene lambertseter", /^cecilie thoresens vei 17 21(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["jordbærpikene storo", /^vitaminveien 7 9(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["jordbærpikene tveita", /^tvetenveien 150(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["jordbærpikene byporten", /^jernbanetorget 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return jordbarpikeneLogo;
+  if (([
+    ["sabi sushi frogner", /^bygdøy allé 63 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi grünerløkka", /^korsgata 25 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi holtet", /^kongsveien 91(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi manglerud", /^plogveien 6(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi skøyen", /^harbitzalléen 19(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi storo", /^nycoveien 2(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi vika", /^ruseløkkveien 3(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["sabi sushi vinderen", /^holmenveien 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return sabiSushi;
+  if (([
+    ["los tacos aker brygge", /^bryggetorget 14(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos bjørvika", /^operagata 35(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos jernbanetorget", /^europarådets plass 1(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos løkka", /^seilduksgata 17(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos smestad", /^hoffsveien 92(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos steen strøm", /^nedre slottsgate 8(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos storo", /^vitaminveien 11(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos alexander kiellands plass", /^darres gate 1(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos majorstua", /^bogstadveien 64(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
+    ["los tacos torshov", /^vogts gate 60(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u]
+  ] as const).some(([branch, street]) => name === branch && street.test(address))) return losTacos;
+  if ((name === "bastard burgers torggata" && /^torggata 18(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address)) ||
+      (name === "bastard burgers solli" && /^frognerveien 1 ?a(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address))) return bastardBurgers;
+  if ((name === "jafs oppsal" && /^haakon tveters vei 67(?: |$)/u.test(address)) ||
+      (name === "jafs stovner" && /^stovner senter 3(?: |$)/u.test(address)) ||
+      (name === "jafs tøyen" && /^tøyengata 45(?: ?a)?(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u.test(address))) return jafs;
   if (["kafe asylet", "kafé asylet", "asylet"].includes(name) && /^grønland 28(?: |$)/u.test(address)) return asylet;
   if (name === "dovrehallen" && /^storgata 22(?: |$)/u.test(address)) return dovrehallen;
   if (["frognerseteren finstua", "frognerseteren"].includes(name) && /^holmenkollveien 200(?: |$)/u.test(address)) return frognerseteren;
