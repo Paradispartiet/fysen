@@ -57,7 +57,13 @@ const pilot=[
 const inventory=[];
 const errors=[];
 const reviews=new Map();
-const key=(slug,service,source,row)=>JSON.stringify([slug,service,source,row.section,row.name,row.portion??"",row.variant??"",row.priceMinor]);
+// Preserve separate dated buffet offers, not repeated dish prices.
+const key=(slug,service,source,row)=>JSON.stringify([slug,service,source,row.section,row.name,row.portion??"",row.variant??"",row.priceMinor,
+ ...(slug==="stadshuskallaren-hantverkargatan-stockholm"?[row.validFrom??"",row.validUntil??""]:[])]);
+const scopedError=e=>e&&typeof e.restaurantSlug==="string"&&e.restaurantSlug.length>0&&typeof e.error==="string"&&
+ (e.service===undefined||typeof e.service==="string");
+const affects=(e,r)=>e.restaurantSlug===r.restaurantSlug&&
+ (e.service===undefined||e.service==="all"||e.service===r.service);
 for(const p of plan){
  const missing=p.probes.filter(s=>!existsSync(resolve(worker,s)));
  missing.push(...p.reviews.filter(f=>!existsSync(f)));
@@ -85,7 +91,7 @@ for(const p of plan){
     if(row.publishEligible!==false||!Number.isSafeInteger(row.priceMinor)||row.priceMinor<=0||!service||!m.source)throw new Error("Invalid price or publication flag");
     const k=key(slug,service,m.source,row);
     if(rows.has(k))throw new Error("Duplicate reviewed key: "+k);
-    rows.set(k,{restaurantSlug:slug,service,currency:r.currency,sourceUrl:m.source,section:row.section,name:row.name,portion:row.portion??null,variant:row.variant??null,priceMinor:row.priceMinor});
+    rows.set(k,{restaurantSlug:slug,service,currency:r.currency,sourceUrl:m.source,section:row.section,name:row.name,portion:row.portion??null,variant:row.variant??null,priceMinor:row.priceMinor,...(row.validFrom?{validFrom:row.validFrom}:{}),...(row.validUntil?{validUntil:row.validUntil}:{})});
    }
   }
   record.reviewedActual=rows.size;record.restaurants=restaurants.size;
@@ -94,8 +100,7 @@ for(const p of plan){
   reviews.set(p.wave,rows);
  }catch(e){errors.push({wave:p.wave,reason:String(e)});console.error(`Inventory wave ${p.wave}: ${String(e).slice(0,1000)}`);}
 }
-// Running is explicit. Missing review branches prevent the entire requested
-// batch from starting, rather than yielding a misleading partial baseline.
+// Running is explicit. Invalid inventory waves remain held independently.
 const results=[];
 if(run){
  for(const p of plan){
@@ -122,8 +127,14 @@ if(run){
     report.held=data.held??[];
     report.errors=data.errors??[];
     if(!Array.isArray(report.errors))throw new Error("Unexpected error schema");
-    const candidates=Array.isArray(data.restaurants)?data.restaurants:data.restaurantSlug?[data]:[];
-    if(!candidates.length)throw new Error("Missing source reports");
+    const partial=child.status===1&&data.status==="partial-review-not-published"&&
+     Array.isArray(data.restaurants)&&report.errors.length>0&&report.errors.every(scopedError)&&
+     data.restaurants.every(r=>!Array.isArray(r.menus)&&typeof r.restaurantSlug==="string"&&typeof r.service==="string");
+    if((child.status!==0||report.errors.length)&&!partial)
+     throw new Error("Probe failed or unscoped partial result: "+JSON.stringify(report.errors).slice(0,1200)+" "+(child.stderr??"").slice(-1200));
+    const candidates=partial?data.restaurants.filter(r=>!report.errors.some(e=>affects(e,r))):
+     Array.isArray(data.restaurants)?data.restaurants:data.restaurantSlug?[data]:[];
+    if(!candidates.length)throw new Error("Missing independently successful source reports");
     const pending=new Set();
     for(const restaurant of candidates){
      const menus=Array.isArray(restaurant.menus)?restaurant.menus.map(m=>({...restaurant,...m,menus:undefined})): [restaurant];
@@ -141,11 +152,21 @@ if(run){
       }
      }
     }
-    if(child.status!==0||report.errors.length)throw new Error("Probe failed or partial result: "+JSON.stringify(report.errors).slice(0,1200)+" "+(child.stderr??"").slice(-1200));
     if(evidenceDir){
-     const file=`wave-${p.wave}-probe-${taskIndex+1}.json`;
-     writeFileSync(resolve(evidenceDir,file),JSON.stringify(data,null,2)+"\n",{flag:"wx"});
+     const file=`wave-${p.wave}-probe-${taskIndex+1}${partial?"-scoped":""}.json`;
+     let retained=data;
+     if(partial){
+      const originalFile=`diagnostic-wave-${p.wave}-probe-${taskIndex+1}.json`;
+      writeFileSync(resolve(evidenceDir,originalFile),JSON.stringify(data,null,2)+"\n",{flag:"wx"});
+      retained={status:"scoped-review-not-published",publication:"none",activationAllowed:false,
+       restaurants:candidates,errors:[],originalErrors:report.errors,sourceReport:originalFile,held:data.held??[]};
+     }
+     writeFileSync(resolve(evidenceDir,file),JSON.stringify(retained,null,2)+"\n",{flag:"wx"});
      report.evidenceFile=file;
+    }
+    if(partial){
+     errors.push({wave:p.wave,probe,reason:"Partial probe: only independently successful services retained",details:report.errors});
+     console.error(`Wave ${p.wave} ${probe}: retained ${candidates.length} successful service reports; ${report.errors.length} scoped errors remain`);
     }
     for(const k of pending){
      if(observed.has(k))duplicates.push(k);

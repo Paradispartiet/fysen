@@ -127,7 +127,25 @@ def evidence(directory,wave,slug,menu,currency,city):
     hits=[]
     for p in sorted(directory.glob(f"wave-{wave}-probe-*.json")):
         data=load(p)
-        if data.get("status")!="reviewed-subset-not-published" or data.get("publication")!="none" or data.get("errors"):
+        if data.get("publication")!="none" or data.get("errors"):
+            continue
+        if data.get("status")=="scoped-review-not-published":
+            original_name=data.get("sourceReport","")
+            if not re.fullmatch(r"diagnostic-wave-\d+-probe-\d+\.json",original_name):
+                continue
+            original=load(directory/original_name)
+            problems=data.get("originalErrors")
+            if (original.get("status")!="partial-review-not-published" or original.get("publication")!="none"
+                or not isinstance(problems,list) or not problems or problems!=original.get("errors")
+                or not all(isinstance(e,dict) and isinstance(e.get("restaurantSlug"),str) and e["restaurantSlug"]
+                           and isinstance(e.get("error"),str) and ("service" not in e or isinstance(e["service"],str)) for e in problems)):
+                continue
+            retained=data.get("restaurants",[])
+            if not isinstance(retained,list) or not all(r in original.get("restaurants",[]) for r in retained):
+                continue
+            if any(e["restaurantSlug"]==slug and e.get("service") in (None,"all",menu["service"]) for e in problems):
+                continue
+        elif data.get("status")!="reviewed-subset-not-published":
             continue
         for r in data.get("restaurants",[]):
             if r.get("restaurantSlug")==slug and r.get("service")==menu["service"] and r.get("sourceUrl")==menu["source"]:
