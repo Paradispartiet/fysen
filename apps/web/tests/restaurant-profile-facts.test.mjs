@@ -45,3 +45,20 @@ test("third group preserves distinct branch contact details and service hours", 
   assert.match(profiles[1].hoursNote, /Kjøkkenets/);
   assert.deepEqual(profiles.slice(2).map(facts => facts.hours.find(row => row.days.includes("søndag") || row.days === "Søndag").time), ["14.00–21.00", "12.00–22.00", "13.00–21.00"]);
 });
+
+test("fourth group records distinct branches and shared contact only where documented", () => {
+  const olivia = ["aker-brygge", "eger", "hegdehaugsveien", "ostbanehallen", "tjuvholmen"].map(id => restaurantProfileFacts["olivia-" + id + "-oslo"]);
+  const dognvill = ["bjorvika", "tjuvholmen", "vulkan"].map(id => restaurantProfileFacts["dognvill-" + id + "-oslo"]);
+  const thai = ["bislett", "gronland", "stovner-senter"].map(id => restaurantProfileFacts["tasty-thai-" + id + "-oslo"]);
+  for (const facts of [...olivia, ...dognvill, ...thai]) {
+    assert.ok(facts.description && facts.hours?.length && facts.website);
+    assert.match(facts.phone, /^\+47\d{8}$/);
+  }
+  assert.equal(new Set(olivia.map(facts => facts.phone)).size, 5);
+  assert.equal(new Set(dognvill.map(facts => facts.phone)).size, 3);
+  assert.equal(new Set(thai.map(facts => facts.phone)).size, 1);
+  assert.equal(olivia[0].hours.find(row => row.days === "Søndag").time, "12.00–22.30");
+  assert.equal(olivia[1].hours.find(row => row.days === "Søndag").time, "12.00–22.00");
+  assert.match(thai[2].description, /Sushi by Chef Edu/);
+  assert.match(dognvill[2].hoursNote, /én time før/);
+});
