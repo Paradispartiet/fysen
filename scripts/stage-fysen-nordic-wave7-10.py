@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an append-only, explicitly scoped historical archive candidate, waves 7–14.
+"""Build an append-only, explicitly scoped historical archive candidate, waves 7–18.
 
 Only whole reviewed service menus with exact source evidence are accepted.
 No release authorization, no network access, no writes to input archive.
@@ -35,11 +35,33 @@ SCOPE = [
  (13,"konstnarsbaren-smalandsgatan-stockholm","lunch",14),
  (14,"snaps-bistro-thorsgata-reykjavik","dinner",29),
  (14,"snaps-bistro-thorsgata-reykjavik","brunch",16),
+ (15,"nokka-kanavaranta-helsinki","a-la-carte",11),
+ (15,"nokka-kanavaranta-helsinki","set-menu",2),
+ (16,"lappi-annankatu-helsinki","a-la-carte",5,"https://lappires.com/fi/a-la-carte/alkuruoat/"),
+ (16,"lappi-annankatu-helsinki","a-la-carte",2,"https://lappires.com/fi/keitto/"),
+ (16,"lappi-annankatu-helsinki","a-la-carte",8,"https://lappires.com/fi/paaruoka/"),
+ (16,"lappi-annankatu-helsinki","a-la-carte",4,"https://lappires.com/fi/a-la-carte/jalkiruoat/"),
+ (16,"1733-nybrogade-kobenhavn","lunch",37),
+ (16,"1733-nybrogade-kobenhavn","dinner",21),
+ (16,"1733-nybrogade-kobenhavn","lunch-and-dinner",17),
+ (17,"elite-etelainen-hesperiankatu-helsinki","a-la-carte",25),
+ (17,"elite-etelainen-hesperiankatu-helsinki","children",6),
+ (17,"cafe-oscar-bredgade-kobenhavn","lunch-and-dinner",36),
+ (17,"cafe-oscar-bredgade-kobenhavn","lunch",4),
+ (17,"cafe-oscar-bredgade-kobenhavn","dinner",5),
+ (18,"bar-blasieholmsgatan-stockholm","lunch-and-dinner",37),
+ (18,"bar-blasieholmsgatan-stockholm","dinner",24),
+ (18,"bar-blasieholmsgatan-stockholm","lunch",8),
+ (18,"luzette-centralplan-stockholm","lunch-and-dinner",21),
+ (18,"luzette-centralplan-stockholm","lunch",3),
+ (18,"luzette-centralplan-stockholm","dinner",5),
+ (18,"luzette-centralplan-stockholm","breakfast",13),
+ (18,"kryp-in-prastgatan-stockholm","dinner",17),
 ]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant"}
-MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness"}
+MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource"}
 def require(ok,message):
     if not ok: raise ValueError(message)
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
@@ -58,7 +80,7 @@ def archive(path):
     require(all(len(x)==9 for x in index["items"]),"Invalid archive items")
     return meta,index
 
-def review(wave,slug,service):
+def review(wave,slug,service,source=None):
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
     if slug=="fiskmarkadurinn-adalstraeti-reykjavik":
         path=ROOT/"docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"
@@ -67,7 +89,7 @@ def review(wave,slug,service):
     matches=[r for r in data["restaurants"] if r["restaurantSlugCandidate"]==slug]
     require(len(matches)==1,"Restaurant identity missing or ambiguous")
     r=matches[0]
-    menus=[m for m in r["menus"] if m["service"]==service]
+    menus=[m for m in r["menus"] if m["service"]==service and (source is None or m["source"]==source)]
     require(len(menus)==1,"Reviewed service missing or ambiguous")
     return r,menus[0],path.name
 
@@ -78,7 +100,7 @@ def evidence(directory,wave,slug,menu,currency,city):
         if data.get("status")!="reviewed-subset-not-published" or data.get("publication")!="none" or data.get("errors"):
             continue
         for r in data.get("restaurants",[]):
-            if r.get("restaurantSlug")==slug and r.get("service")==menu["service"]:
+            if r.get("restaurantSlug")==slug and r.get("service")==menu["service"] and r.get("sourceUrl")==menu["source"]:
                 hits.append((p,r))
     require(len(hits)==1,"Missing or ambiguous successful source proof")
     p,q=hits[0]
@@ -89,7 +111,13 @@ def evidence(directory,wave,slug,menu,currency,city):
     day=now.astimezone(ZoneInfo(ZONES[currency])).date().isoformat()
     require(menu.get("validFrom","0001-01-01")<=day<=menu.get("validUntil","9999-12-31"),"Reviewed menu outside date range")
     for k in ("validFrom","validUntil"):
-        if k in menu: require(q.get(k)==menu[k],"Proof validity mismatch: "+k)
+        if k in menu:
+            require(q.get(k)==menu[k] or (q.get(k) is None and q.get("items") and all(row.get(k)==menu[k] for row in q["items"])),"Proof validity mismatch: "+k)
+    if menu.get("corroboratingSource"):
+        c=q.get("corroboration",{})
+        require(c.get("url")==menu["corroboratingSource"] and re.fullmatch(r"[0-9a-f]{64}",c.get("rawSha256","")),"Missing corroborating proof")
+        ct=datetime.fromisoformat(c["observedAt"].replace("Z","+00:00"))
+        require(ct.tzinfo is not None and timedelta(0)<=now-ct<=timedelta(hours=2) and abs(ct-t)<=timedelta(minutes=10),"Corroborating proof stale or incoherent")
     return p,q
 
 def row_key(row):
@@ -120,6 +148,24 @@ def labels(menu,row,observed):
             result.append("Servering fra "+local["start"])
         if isinstance(local.get("weekdays"),dict) and isinstance(local.get("weekend"),dict):
             result.append("Hverdager "+local["weekdays"]["start"]+"–"+local["weekdays"]["end"]+"; helg "+local["weekend"]["start"]+"–"+local["weekend"]["end"])
+    for field in ("localService","lunchService"):
+        schedule=observed.get(field)
+        if not isinstance(schedule,dict): continue
+        days=schedule.get("days")
+        if days:
+            require(all(type(d) is int and 1<=d<=7 for d in days),"Unsupported service days")
+            result.append(("Lunsj: " if field=="lunchService" else "Serveringsdager: ")+", ".join(["man","tir","ons","tor","fre","lør","søn"][d-1] for d in days))
+        if field=="lunchService" and schedule.get("start"): result.append("Lunsj fra "+schedule["start"])
+        if schedule.get("lunchStart") and schedule.get("dinnerStart") and schedule.get("dinnerEnd"):
+            result.append("Lunsj fra "+schedule["lunchStart"]+"; middag "+schedule["dinnerStart"]+"–"+schedule["dinnerEnd"])
+    closure=observed.get("seasonalClosure")
+    if closure:
+        result.append("Oppgitt stengt "+closure["from"]+"–"+closure["through"])
+    if observed.get("possibleEntranceServiceFeeMinor") is not None:
+        require(observed["possibleEntranceServiceFeeMinor"]==300,"Unreviewed entrance fee")
+        result.append("Mulig inngangs-/serviceavgift 3 EUR per person")
+    if observed.get("seasonalLunchException"):
+        result.append("Sjekk særskilt julelunsj "+str(observed["seasonalLunchException"]))
     if row.get("page"): result.append("Menyside "+str(row["page"]))
     if "validFrom" in menu: result.append("Meny fra "+menu["validFrom"])
     if "validUntil" in menu: result.append("Meny til "+menu["validUntil"])
@@ -155,7 +201,7 @@ def stage(base,target,reviewed,menus):
                 note+="; Servering: "+menu["localService"]
             new["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,note,"",currency])
             checks.append({"restaurantSlug":slug,"city":city,"sourceUrl":source,"name":row["name"],"currency":currency,"priceMinor":row["priceMinor"],"priceNote":note})
-        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"]})
+        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"corroboration":q.get("corroboration")})
     require(max(times)-min(times)<=timedelta(minutes=10),"Incoherent restaurant source snapshots")
     require(len({(x["sourceUrl"],x["name"],x["priceMinor"],x["priceNote"]) for x in checks})==len(checks),"Duplicate archive offer")
     for k,n in (("restaurants",1),("sources",len(sources)),("items",len(checks))):
@@ -178,16 +224,16 @@ def main():
     require(out!=base and base not in out.parents and out!=evidence_dir and evidence_dir not in out.parents,"Do not write into input paths")
     out.mkdir(parents=True,exist_ok=False); current=base; meta,_=archive(base); results=[]; staged=0
     grouped={}
-    for wave,slug,service,count in SCOPE:
-        grouped.setdefault((wave,slug),[]).append((service,count))
+    for wave,slug,service,count,*source in SCOPE:
+        grouped.setdefault((wave,slug),[]).append((service,count,source[0] if source else None))
     for (wave,slug),services in grouped.items():
-        count=sum(n for _,n in services)
-        record={"wave":wave,"restaurantSlug":slug,"services":[s for s,_ in services],"expectedOffers":count}
+        count=sum(n for _,n,_ in services)
+        record={"wave":wave,"restaurantSlug":slug,"services":[s for s,_,_ in services],"expectedOffers":count}
         target=out/slug
         try:
             menus=[]; identity=None
-            for service,n in services:
-                r,m,review_name=review(wave,slug,service)
+            for service,n,source in services:
+                r,m,review_name=review(wave,slug,service,source)
                 require(identity is None or identity==r,"Inconsistent restaurant identity")
                 identity=r
                 path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])

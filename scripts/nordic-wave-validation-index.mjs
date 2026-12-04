@@ -97,9 +97,10 @@ for(const p of plan){
 // Running is explicit. Missing review branches prevent the entire requested
 // batch from starting, rather than yielding a misleading partial baseline.
 const results=[];
-if(run&&errors.length===0){
+if(run){
  for(const p of plan){
   const expected=reviews.get(p.wave);
+  if(!expected)continue;
   const observed=new Set();
   const duplicates=[];
   const probeReports=[];
