@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
+import { tastingMenuOfferSchema, tastingMenuListingState, type TastingMenuOffer } from "@fysen/contracts";
 import { matchesNordicDishAlternative, resolveNordicDishQuery } from "./nordic-dish-search.ts";
 
 const publicIndexBase =
@@ -47,6 +48,7 @@ export interface PublicMenuArchive {
   readonly restaurants: readonly RestaurantRow[];
   readonly sources: readonly SourceRow[];
   readonly items: readonly ItemRow[];
+  readonly tastingMenus?: readonly TastingMenuOffer[];
   readonly quarantinedSourceIndices: ReadonlySet<number>;
   readonly quarantinedSlugs: ReadonlySet<string>;
 }
@@ -175,6 +177,44 @@ export function parsePublicMenuArchive(manifestValue: unknown, indexValue: unkno
     slugs.add(record.slug);
   }
 
+  // Optional extension inside the same digest-protected index. The count
+  // is independent of dishes. An invalid package field fails closed without
+  // suppressing otherwise valid individual dish data.
+  const tastingMenus: TastingMenuOffer[] = [];
+  if (index.tastingMenus !== undefined || manifest.tastingMenus !== undefined) {
+    const records = index.tastingMenus;
+    if (Array.isArray(records) && records.length <= 10000 &&
+        Number.isSafeInteger(manifest.tastingMenus) && manifest.tastingMenus === records.length) {
+      const ids = new Set<string>();
+      let valid = true;
+      for (const raw of records) {
+        const parsed = tastingMenuOfferSchema.safeParse(raw);
+        if (!parsed.success) { valid = false; break; }
+        const offer = parsed.data;
+        const key = offer.restaurantSlug + ":" + offer.id;
+        const venueIndices = restaurantRows.flatMap((row, i) =>
+          (row as RestaurantRow)[1] === offer.restaurantSlug ? [i] : []);
+        const venueIndex = venueIndices[0];
+        const venue = venueIndex === undefined ? undefined : restaurantRows[venueIndex] as RestaurantRow;
+        // Package source must belong to this exact venue and observation.
+        // A package-only source is allowed to have zero ordinary item rows.
+        const matched = sourceRows.some((rawSource,i) => {
+          const source = rawSource as SourceRow;
+          return source[0] === venueIndex && source[1] === offer.sourceUrl &&
+            Date.parse(source[2]) === Date.parse(offer.observedAt) && !indices.has(i);
+        });
+        if (ids.has(key) || venueIndices.length !== 1 || !venue ||
+            archiveCityCurrency(venue[3]) !== offer.currency || slugs.has(offer.restaurantSlug) ||
+            !matched || (manifest.version === 1 && archiveCity(venue[3]) !== "oslo") ||
+            (offer.currency === "ISK" && offer.priceMinor % 100 !== 0)) {
+          valid = false; break;
+        }
+        ids.add(key);
+        tastingMenus.push(offer);
+      }
+      if (!valid) tastingMenus.length = 0;
+    }
+  }
   return {
     version: manifest.version,
     archiveDate: manifest.archiveDate,
@@ -182,9 +222,15 @@ export function parsePublicMenuArchive(manifestValue: unknown, indexValue: unkno
     restaurants: restaurantRows as RestaurantRow[],
     sources: sourceRows as SourceRow[],
     items: itemRows as ItemRow[],
+    ...(tastingMenus.length ? { tastingMenus } : {}),
     quarantinedSourceIndices: indices,
     quarantinedSlugs: slugs,
   };
+}
+
+export function archivedRestaurantTastingMenus(archive: PublicMenuArchive, slug: string, asOf = new Date()): TastingMenuOffer[] {
+  if (archive.quarantinedSlugs.has(slug)) return [];
+  return (archive.tastingMenus ?? []).filter(offer => offer.restaurantSlug === slug && tastingMenuListingState(offer, asOf) === "listable");
 }
 
 export function archiveHasCity(archive: PublicMenuArchive, city: string): boolean {
@@ -504,5 +550,6 @@ export function archivedOsloMapIndex(archive: PublicMenuArchive, catalogSlugs: R
     }
     group.items.push([row[1], normalizeArchiveQuery(row[2]), row[3], row[4], row[5]]);
   }
-  return { version: 1, source: "verified-menu-archive", realtime: false, archiveDate: selected.archiveDate, groups: [...bySource.values()] };
+  const tastingMenus = (archive.tastingMenus ?? []).filter(offer => catalogSlugs.has(offer.restaurantSlug) && !archive.quarantinedSlugs.has(offer.restaurantSlug) && offer.currency === "NOK" && archive.restaurants.some(row => row[1] === offer.restaurantSlug && archiveCity(row[3]) === "oslo"));
+  return { version: 1, source: "verified-menu-archive", realtime: false, archiveDate: selected.archiveDate, groups: [...bySource.values()], ...(tastingMenus.length ? { tastingMenus } : {}) };
 }

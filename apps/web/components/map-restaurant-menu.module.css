@@ -20,3 +20,10 @@
 .menu[data-view="photos"] .item { padding: 8px; gap: 6px; }
 .menu[data-view="photos"] .identity { flex-direction: column; gap: 3px; align-items: flex-start; }
 .menu[data-view="photos"] .visual :global(.dishEditorialImage) { max-height: 128px; object-fit: contain; }
+
+/* Separate package rows: never share an individual dish price layout. */
+.packages { display: grid; gap: 8px; margin: 12px 0; }
+.packageIdentity { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; }
+.packageIdentity strong { min-width: 0; overflow-wrap: anywhere; }
+.packageIdentity span { color: #d5edbf; font-weight: 600; }
+.packageConditions { display: grid; gap: 4px; padding-inline-start: 20px; font-size: .85rem; line-height: 1.4; }

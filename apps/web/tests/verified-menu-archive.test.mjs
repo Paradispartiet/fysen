@@ -380,3 +380,29 @@ test("verified Benares aliases use the newest complete menu without merging unre
   assert.ok(!archiveModule.searchPublicMenuArchive(live.archive, "butter chicken", "Oslo", Infinity)
     .some((match) => match.restaurantSlug.startsWith("benares-")));
 });
+
+test("optional archive package extension is separate, identity-bound and count-checked",()=>{
+  const offer={id:"tasting",restaurantSlug:"king-falafel-brugata-oslo",kind:"tasting_menu",name:"Example tasting menu",courseCount:3,priceMinor:50000,currency:"NOK",priceUnit:"per_person",sourceUrl:index.sources[1][1],observedAt:index.sources[1][2],freshUntil:"2026-11-09T11:00:00Z",timeZone:"Europe/Oslo",conditions:{weekdays:[7]},courses:[{name:"Ramen"}]};
+  const meta={...metadata,tastingMenus:1};
+  const archive=archiveModule.parsePublicMenuArchive(meta,{...index,tastingMenus:[offer]});
+  const now=new Date("2026-11-05T12:00:00Z");
+  assert.equal(archiveModule.archivedRestaurantTastingMenus(archive,offer.restaurantSlug,now).length,1);
+  assert.equal(archiveModule.archivedRestaurantTastingMenus(archive,offer.restaurantSlug,new Date("2026-11-10T12:00:00Z")).length,0);
+  assert.equal(archiveModule.searchPublicMenuArchive(archive,"ramen").length,3);
+  assert.deepEqual(archiveModule.searchPublicMenuArchive(archive,"Example tasting menu"),[]);
+  const staticIndex=archiveModule.archivedOsloMapIndex(archive,new Set([offer.restaurantSlug]));
+  assert.equal(staticIndex.tastingMenus?.length,1);
+  assert.equal(archiveModule.archivedOsloMapIndex(archive,new Set()).tastingMenus,undefined);
+  for (const variant of [
+    {...offer,sourceUrl:"https://example.org/other"},
+    {...offer,observedAt:"2026-11-03T11:00:00Z"},
+    {...offer,currency:"DKK"},
+    {...offer,restaurantSlug:"falafel-station-brugata-oslo",sourceUrl:index.sources[0][1],observedAt:index.sources[0][2]},
+  ]) {
+    const invalid=archiveModule.parsePublicMenuArchive(meta,{...index,tastingMenus:[variant]});
+    assert.equal(invalid.tastingMenus,undefined);
+    assert.equal(archiveModule.searchPublicMenuArchive(invalid,"ramen").length,3);
+  }
+  assert.equal(archiveModule.parsePublicMenuArchive({...meta,tastingMenus:2},{...index,tastingMenus:[offer]}).tastingMenus,undefined);
+  assert.equal(archiveModule.parsePublicMenuArchive({...meta,tastingMenus:2},{...index,tastingMenus:[offer,offer]}).tastingMenus,undefined);
+});

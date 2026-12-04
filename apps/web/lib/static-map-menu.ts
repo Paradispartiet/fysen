@@ -2,10 +2,11 @@ import { priceWithinCeiling } from "./map-explore-price.mjs";
 import { archivedMenuPriceLabel } from "./archived-menu-price";
 import { safeMapMenuUrl, type MapEvidenceBySlug, type MapMenuEvidence } from "./map-menu-evidence";
 import { withPublicBasePath } from "./public-path";
+import { parseRestaurantTastingMenus } from "./restaurant-tasting-menus";
 
 type Row = [string, string, number | null, string, number | null];
 type Group = { slug: string; source: string; date: string; items: Row[] };
-type Index = { version: 1; source: "verified-menu-archive"; realtime: false; archiveDate: string; groups: Group[] };
+type Index = { version: 1; source: "verified-menu-archive"; realtime: false; archiveDate: string; groups: Group[]; tastingMenus?: unknown };
 
 export function normalizeStaticMapQuery(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/gu, " ");
@@ -68,4 +69,10 @@ export function staticRestaurantMenu(index: Index, slug: string) {
   return index.groups.filter(group => group.slug === slug).flatMap(group => group.items.map(row => ({
     ...evidence(group, row), price: archivedMenuPriceLabel(row[2], row[4], row[3], "NOK"),
   })));
+}
+
+export function staticRestaurantTastingMenus(index: Index, slug: string) {
+  if (!Array.isArray(index.tastingMenus) || index.tastingMenus.length > 10000) return [];
+  const scoped = index.tastingMenus.filter(row => row && typeof row === "object" && (row as Record<string, unknown>).restaurantSlug === slug);
+  return parseRestaurantTastingMenus(scoped, slug);
 }
