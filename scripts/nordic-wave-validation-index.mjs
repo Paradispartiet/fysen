@@ -92,7 +92,7 @@ for(const p of plan){
   record.hold=null;
   if(rows.size!==p.expected)throw new Error("Review count changed; revise inventory before running");
   reviews.set(p.wave,rows);
- }catch(e){errors.push({wave:p.wave,reason:String(e)});}
+ }catch(e){errors.push({wave:p.wave,reason:String(e)});console.error(`Inventory wave ${p.wave}: ${String(e).slice(0,1000)}`);}
 }
 // Running is explicit. Missing review branches prevent the entire requested
 // batch from starting, rather than yielding a misleading partial baseline.
@@ -141,7 +141,7 @@ if(run){
       }
      }
     }
-    if(child.status!==0||report.errors.length)throw new Error("Probe failed or partial result");
+    if(child.status!==0||report.errors.length)throw new Error("Probe failed or partial result: "+JSON.stringify(report.errors).slice(0,1200)+" "+(child.stderr??"").slice(-1200));
     if(evidenceDir){
      const file=`wave-${p.wave}-probe-${taskIndex+1}.json`;
      writeFileSync(resolve(evidenceDir,file),JSON.stringify(data,null,2)+"\n",{flag:"wx"});
@@ -154,6 +154,7 @@ if(run){
    }catch(e){
     errors.push({wave:p.wave,probe,reason:String(e)});
     report.errors=[...report.errors,String(e)];
+    console.error(`Wave ${p.wave} ${probe}: ${String(e).slice(0,2000)}`);
    }
   }
   const unresolved=[...expected].filter(([k])=>!observed.has(k)).map(([,r])=>r);

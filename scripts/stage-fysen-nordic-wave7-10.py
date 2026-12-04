@@ -232,6 +232,7 @@ def stage(base,target,reviewed,menus):
     new["restaurants"].append([name,slug,address,city,""])
     checks=[]; evidence=[]; sources={}; activation_holds=[]
     times=[]
+    snapshot=sha(json.dumps([slug,sorted((m["source"],q["rawSha256"],q["observedAt"]) for m,_,q,_,_ in menus)],ensure_ascii=False,separators=(",",":")).encode())
     for menu,rows,q,p,review_name in menus:
         times.append(datetime.fromisoformat(q["observedAt"].replace("Z","+00:00")))
         source=menu["source"]
@@ -242,7 +243,7 @@ def stage(base,target,reviewed,menus):
         else:
             si=len(new["sources"])
             sources[source]=(si,q["rawSha256"],q["observedAt"])
-            new["sources"].append([ri,source,q["observedAt"]])
+            new["sources"].append([ri,source,q["observedAt"],snapshot])
         observed={row_key(row):row for row in q["items"]}
         for row in rows:
             proof_row=observed[row_key(row)]

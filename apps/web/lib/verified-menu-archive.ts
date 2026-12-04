@@ -9,7 +9,7 @@ const maxCompressedBytes = 4 * 1024 * 1024;
 const maxUncompressedBytes = 32 * 1024 * 1024;
 
 type RestaurantRow = readonly [string, string, string, string, string];
-type SourceRow = readonly [number, string, string];
+type SourceRow = readonly [number, string, string, string?];
 type ItemRow = readonly [number, string, string, number | null, string, number | null, string, string, NordicCurrency?];
 
 type NordicCurrency = "NOK" | "DKK" | "SEK" | "EUR" | "ISK";
@@ -121,7 +121,8 @@ export function parsePublicMenuArchive(manifestValue: unknown, indexValue: unkno
   if (!sourceRows.every((row: unknown) =>
     Array.isArray(row) && row.length >= 3 &&
     Number.isInteger(row[0]) && row[0] >= 0 && row[0] < restaurantRows.length &&
-    validHttpUrl(row[1]) && validDate(row[2])
+    validHttpUrl(row[1]) && validDate(row[2]) &&
+    (row.length === 3 || (manifest.version === 2 && row.length === 4 && typeof row[3] === "string" && /^[a-f0-9]{64}$/u.test(row[3])))
   )) {
     throw new Error("Invalid archived source provenance");
   }
@@ -301,8 +302,8 @@ export function searchPublicMenuArchive(
   const perRestaurant = new Map<string, number>();
   const seen = new Set<string>();
   for (const { result } of candidates) {
-    const seenKey = result.restaurantSlug + ":" + normalizeArchiveQuery(result.name) +
-      ":" + (result.priceMinor ?? "unknown");
+    const seenKey = JSON.stringify([result.restaurantSlug, normalizeArchiveQuery(result.name), result.priceMinor,
+      ...(result.currency !== "NOK" ? [result.priceKind, result.priceMaxMinor, result.priceNote ?? ""] : [])]);
     if (seen.has(seenKey) || (Number.isFinite(limit) && (perRestaurant.get(result.restaurantSlug) ?? 0) >= 2)) continue;
     seen.add(seenKey);
     perRestaurant.set(result.restaurantSlug, (perRestaurant.get(result.restaurantSlug) ?? 0) + 1);
@@ -444,10 +445,31 @@ export function reconcileMenuVersions(archive: PublicMenuArchive, live: readonly
     [restaurant[1], archiveRestaurantIdentity(restaurant)] as const));
   const identityFor = (slug: string) => identities.get(slug) ?? slug;
   const latest = new Map<string, { indices: number[]; at: number }>();
+  // Only explicitly grouped Nordic source snapshots may span fetch times.
+  // Never infer grouping from a time window, and never rewrite observedAt.
+  const snapshots = new Map<string, { indices: number[]; at: number; firstAt: number }>();
+  archive.sources.forEach((source, index) => {
+    const restaurant = archive.restaurants[source[0]];
+    if (!source[3] || !restaurant || archive.version !== 2 ||
+        archiveCity(restaurant[3]) === "oslo" || archive.quarantinedSourceIndices.has(index) ||
+        archive.quarantinedSlugs.has(restaurant[1])) return;
+    const key = JSON.stringify([source[0], source[3]]);
+    const at = Date.parse(source[2]);
+    const group = snapshots.get(key);
+    if (group) {
+      group.indices.push(index);
+      group.at = Math.max(group.at, at);
+      group.firstAt = Math.min(group.firstAt, at);
+    } else snapshots.set(key, { indices: [index], at, firstAt: at });
+  });
   archive.sources.forEach((source, index) => {
     const restaurant = archive.restaurants[source[0]];
     if (!restaurant || archive.quarantinedSourceIndices.has(index) || archive.quarantinedSlugs.has(restaurant[1])) return;
-    const at = Date.parse(source[2]);
+    const group = source[3] && archive.version === 2 && archiveCity(restaurant[3]) !== "oslo"
+      ? snapshots.get(JSON.stringify([source[0], source[3]])) : undefined;
+    if (group && (group.indices[0] !== index || group.at - group.firstAt > 600_000)) return;
+    const at = group?.at ?? Date.parse(source[2]);
+    const indices = group?.indices ?? [index];
     const identity = identityFor(restaurant[1]);
     const previous = latest.get(identity);
     // Prefer the official menu when both verified alias sources have
@@ -456,8 +478,8 @@ export function reconcileMenuVersions(archive: PublicMenuArchive, live: readonly
       at === previous.at && new URL(source[1]).hostname.replace(/^www\./u, "") === "benares.no" &&
       archive.sources[previous.indices[0]!] !== undefined &&
       new URL(archive.sources[previous.indices[0]!]![1]).hostname.replace(/^www\./u, "") !== "benares.no";
-    if (!previous || at > previous.at || officialTie) latest.set(identity, { indices: [index], at });
-    else if (archive.version === 2 && !identity.startsWith("verified:") && at === previous.at) previous.indices.push(index);
+    if (!previous || at > previous.at || officialTie) latest.set(identity, { indices, at });
+    else if (archive.version === 2 && !identity.startsWith("verified:") && at === previous.at) previous.indices.push(...indices);
   });
   const liveByIdentity = new Map<string, MenuVersion>();
   for (const version of live) {

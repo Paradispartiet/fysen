@@ -33,6 +33,7 @@ def main():
         need(r["city"]==rr["city"] and r["currency"]==rr["currency"] and len(r["menus"])==len(rr["menus"]),"Identity mismatch")
         need(not any(x[1]==slug or (x[3]==r["city"] and (norm(x[0])==norm(r["name"]) or (x[2] and norm(x[2])==norm(r["address"])))) for x in new["restaurants"]),"Possible restaurant duplicate")
         ri=len(new["restaurants"]);new["restaurants"].append([r["name"],slug,r["address"],r["city"],""])
+        snapshot=sha(json.dumps([slug,rr["menus"]],ensure_ascii=False,sort_keys=True,separators=(",",":")).encode())
         for menu in r["menus"]:
             matches=[x for x in rr["menus"] if x["sourceUrl"]==menu["source"] and x["service"]==menu["service"]]
             need(len(matches)==1,"Missing or duplicate menu")
@@ -40,7 +41,7 @@ def main():
             need(re.fullmatch(r"[0-9a-f]{64}",proof["rawSha256"]),"Invalid source hash")
             t=datetime.fromisoformat(proof["observedAt"].replace("Z","+00:00"));need(t.tzinfo is not None and timedelta(0)<=now-t<=timedelta(hours=2),"Stale or future proof");times.append(t)
             need(not any(x[1]==menu["source"] for x in new["sources"]),"Duplicate source")
-            si=len(new["sources"]);new["sources"].append([ri,menu["source"],proof["observedAt"]])
+            si=len(new["sources"]);new["sources"].append([ri,menu["source"],proof["observedAt"],snapshot])
             seen=set()
             for row in menu["items"]:
                 need(row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0,"Invalid review price")
