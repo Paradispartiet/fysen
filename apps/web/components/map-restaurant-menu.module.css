@@ -20,3 +20,12 @@
 .menu[data-view="photos"] .item { padding: 8px; gap: 6px; }
 .menu[data-view="photos"] .identity { flex-direction: column; gap: 3px; align-items: flex-start; }
 .menu[data-view="photos"] .visual :global(.dishEditorialImage) { max-height: 128px; object-fit: contain; }
+
+/* Compact illustrated menu cards in the shared restaurant profile. */
+.menu { grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); align-items: stretch; }
+.menu .item { border-radius: 12px; gap: 8px; align-content: start; }
+.menu .identity { flex-wrap: wrap; }
+.menu .visual :global(.dishEditorialImage) { max-height: 145px; object-fit: contain; }
+@media (max-width: 480px) {
+  .menu { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
+}
