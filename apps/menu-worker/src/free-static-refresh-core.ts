@@ -1,4 +1,5 @@
 import type { MenuObservedItem } from "@fysen/menu-core";
+import type { TastingMenuOffer } from "@fysen/contracts";
 
 export type FreeCurrency = "NOK" | "DKK" | "SEK" | "EUR" | "ISK";
 export type FreeMenu = [number, string, string, number | null, string, number | null, string, string, FreeCurrency?];
@@ -20,6 +21,7 @@ export interface FreeIndex {
   restaurants: FreeRestaurant[];
   sources: FreeSource[];
   items: FreeMenu[];
+  tastingMenus?: TastingMenuOffer[];
 }
 /** Validate local currency and stable source/restaurant references before any refresh. */
 export function assertFreeIndexCurrencies(index: FreeIndex): void {
@@ -300,6 +302,7 @@ export interface FreeManifest {
   restaurants: number;
   sources: number;
   dishes: number;
+  tastingMenus?: number;
   bytes: number;
   sha256: string;
   disclaimer: string;
@@ -324,8 +327,11 @@ export function quarantineUnverifiedFreeSource(
     throw new Error("Cannot quarantine missing published source");
   }
   const hiddenDishes = index.items.filter((row) => row[0] === sourceIndex).length;
+  const slug = index.restaurants[index.sources[sourceIndex]![0]]?.[1];
+  const remainingPackages = index.tastingMenus?.filter(offer => offer.restaurantSlug !== slug);
+  const packagesChanged = remainingPackages !== undefined && remainingPackages.length !== index.tastingMenus?.length;
   return {
-    index: hiddenDishes === 0
+    index: hiddenDishes === 0 && !packagesChanged
       ? index
       : {
           ...index,
@@ -333,6 +339,7 @@ export function quarantineUnverifiedFreeSource(
           // Only search-facing menu rows are removed. Previous full contents
           // remain recoverable from the isolated public-index Git history.
           items: index.items.filter((row) => row[0] !== sourceIndex),
+          ...(packagesChanged ? { tastingMenus: remainingPackages } : {}),
         },
     hiddenDishes,
   };
@@ -377,6 +384,10 @@ export function replaceOneSource(
     }
   }
   const old = index.sources[sourceIndex]!;
+  const packageSlug = index.restaurants[old[0]]?.[1];
+  if (index.tastingMenus?.some(offer => offer.restaurantSlug === packageSlug && offer.sourceUrl === old[1])) {
+    throw new Error("Ordinary refresh cannot replace a tasting-menu source independently");
+  }
   // The legacy parser is Norwegian only. Multi-source foreign snapshots
   // must be refreshed together by the dedicated Nordic producer.
   const restaurant = index.restaurants[old[0]];

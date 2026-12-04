@@ -20,12 +20,12 @@
         "matchedAddress": "Storgata 10B",
         "kommunenummer": "0301",
         "postnummer": "0155",
-        "checkedAt": "2026-12-04T07:16:31.878Z",
+        "checkedAt": "2026-12-04T19:54:06.070Z",
         "latitude": 59.91320161912801,
         "longitude": 10.74933898879958,
-        "artifactUrl": "https://github.com/Paradispartiet/fysen/actions/runs/47286141404/artifacts/15818373941"
+        "artifactUrl": "https://github.com/Paradispartiet/fysen/actions/runs/47408522019/artifacts/15880864573"
       },
-      "archiveSha256": "02b920f3de93fbcdd8ddc02f02403e0d09de0d813a59f30d36fbc8c737b7ab75"
+      "archiveSha256": "6820211dce637bd0dd3e7e46b4c2fdef641d65332edd3074dfcb61fb9f09e214"
     }
   ]
 }
