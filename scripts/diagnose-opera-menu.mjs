@@ -1,0 +1,26 @@
+// Read-only source diagnosis. Run after building the menu-worker.
+import { writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
+import { HttpMenuClient } from "../apps/menu-worker/dist/http-client.js";
+import { extractMenuSource, normalizeHtmlPriceNotation } from "../apps/menu-worker/dist/menu-source-runtime.js";
+import { normalizeHtmlHeadingLineBreaks } from "../apps/menu-worker/dist/html-heading-normalizer.js";
+import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "../apps/menu-worker/dist/html-extractor.js";
+import { extractScopedHtmlMenu } from "../apps/menu-worker/dist/html-source-extractor.js";
+import { recoverParallelTrailingPriceMenu } from "../apps/menu-worker/dist/html-parallel-language-price.js";
+const output = process.argv[2];
+if (!output) throw new Error("Diagnostic output path required");
+const url = "https://www.brasserieopera.no/meny";
+const fetched = await new HttpMenuClient().fetchSource({url, userAgent:"FysenMenuBot/0.1", etag:null,lastModified:null});
+if (fetched.kind !== "content") throw new Error("No HTML content");
+const normalized = normalizeHtmlPriceNotation(normalizeHtmlHeadingLineBreaks(fetched.body));
+const scoped = extractScopedHtmlMenu(normalized, fetched.body);
+const recovery = scoped.method === "html_heuristic" ? stripExplicitlyHiddenHtmlContent(normalized) : normalized;
+const lines = extractHtmlVisibleText(recovery).split("\n").map(s=>s.trim()).filter(Boolean);
+const headings = ["SNACKS","LUNSJ","OPERAMENY","FORRETTER","HOVEDRETTER","TILBEHØR / SIDES","DESSERTER","BARNEMENY"];
+const summary = headings.map(heading=>({heading,exactIndices:lines.flatMap((s,i)=>s.toLocaleUpperCase("nb-NO")===heading?[i]:[]),substringIndices:lines.flatMap((s,i)=>s.toLocaleUpperCase("nb-NO").includes(heading)?[i]:[]).slice(0,30)}));
+const recovered = recoverParallelTrailingPriceMenu(recovery);
+const runtime = await extractMenuSource("html", fetched);
+const prices = lines.flatMap((s,i)=>/^(?:(?:kr\\.?|nok)\\s*)?([1-9]\\d{1,3})\\s*(?:,\\s*-|kr\\.?|nok)$/iu.test(s)?[i]:[]);
+const report={url,observedAt:fetched.fetchedAt,bodySha256:createHash("sha256").update(fetched.body).digest("hex"),method:scoped.method,scopedCount:scoped.items.length,parallelCount:recovered?.length??null,runtimeCount:runtime.items.length,headings:summary,childrenEndIndices:lines.flatMap((s,i)=>/^barnemenyen er for barn under/iu.test(s)?[i]:[]),priceLineIndices:prices,visibleLineCount:lines.length,visibleLines:lines.slice(0,800),runtimeItems:runtime.items.map(({name,priceMinor,sectionName})=>({name,priceMinor,sectionName})),publication:"none"};
+await writeFile(output,JSON.stringify(report,null,2)+"\n",{flag:"wx"});
+console.log("Opera diagnostic: scoped="+report.scopedCount+", parallel="+report.parallelCount+", runtime="+report.runtimeCount);

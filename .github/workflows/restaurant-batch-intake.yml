@@ -525,6 +525,18 @@ jobs:
           cd apps/menu-worker
           pnpm validate:batch candidates
 
+      - name: Diagnose incomplete Opera menu without publishing
+        if: always() && steps.resolve.outputs.resolved != ''
+        continue-on-error: true
+        shell: bash
+        env:
+          RESOLVED_PLAN: ${{ steps.resolve.outputs.resolved }}
+        run: |
+          set -euo pipefail
+          if node -e 'const fs=require("node:fs"); const x=JSON.parse(fs.readFileSync(process.argv[1],"utf8")); process.exit(x.restaurants.some(r=>r.restaurant.slug==="brasserie-opera-oslo") ? 0 : 1)' "$RESOLVED_PLAN" && [[ ! -f apps/menu-worker/candidates/brasserie-opera-oslo.json ]]; then
+            node scripts/diagnose-opera-menu.mjs "$RUNNER_TEMP/opera-menu-diagnostic.json"
+          fi
+
       - name: Upload exact-head intake artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -537,3 +549,4 @@ jobs:
             ${{ steps.resolve.outputs.resolved }}
             ${{ steps.resolve.outputs.report }}
             ${{ runner.temp }}/restaurant-batch-intake-summary.json
+            ${{ runner.temp }}/opera-menu-diagnostic.json
