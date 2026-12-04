@@ -1,0 +1,185 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "afghan-house-gronland-oslo",
+      "name": "Afghan House",
+      "catalog_address": "Grønland 18, 0188 Oslo",
+      "source_page": "https://afghanhouse.winorder.no/",
+      "note": "Ordering site and Brreg address match; visually review artwork",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "biryani-express-barcode-oslo",
+      "name": "Biryani Express",
+      "catalog_address": "Dronning Eufemias gate 14, 0191 Oslo",
+      "source_page": "https://biryaniexpress.no/",
+      "note": "Official address matches",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "fukuya-frogner-oslo",
+      "name": "Fukuya",
+      "catalog_address": "Frognerveien 58, 0266 Oslo",
+      "source_page": "https://www.fukuya.no/",
+      "note": "Official site confirms Frogner; verify street number separately",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "URL outside allowlist"
+      ]
+    },
+    {
+      "slug": "gregor-pizza-bislett-oslo",
+      "name": "Gregor Pizza",
+      "catalog_address": "Thereses gate 42, 0168 Oslo",
+      "source_page": "https://gregorhus.no/gregorpizza/",
+      "note": "Official site confirms street and number; distinguish parent brand from pizza mark",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "The read operation timed out"
+      ]
+    },
+    {
+      "slug": "haandtryk-skippergata-oslo",
+      "name": "Haandtryk",
+      "catalog_address": "Skippergata 3, 0152 Oslo",
+      "source_page": "https://www.haandtryk.com/home",
+      "note": "Official address; visually inspected white full wordmark and dark H monogram",
+      "activation": false,
+      "files": [
+        {
+          "file": "haandtryk-skippergata-oslo-1.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/656ee01354de2a1a7498ed86/c4ced199-d258-4efe-b2b8-1e3f3cacaf41/Haandtryk%2B%28lys%29%2Bmed%2Bunderrubrikk%2B%281%29.png",
+          "sha256": "941de6a7d2d02ffb0eaebeecaf727b64e7258a2842f4bc427e7c34ae2e027e14",
+          "bytes": 50646,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "haandtryk-skippergata-oslo-2.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/656ee01354de2a1a7498ed86/197819b7-0d74-470c-bfcc-c5c8aa13d0f6/H%2B%282%29.png",
+          "sha256": "31a2f89f5738c3dc4e1bba8d784257387e0ef36f2ebf97de7bd2a81500cdc17a",
+          "bytes": 14705,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "indique-flavours-oslo",
+      "name": "Indique Flavours",
+      "catalog_address": "Tore Hals Mejdells vei 5, 0751 Oslo",
+      "source_page": "https://indiqueflavours.no/",
+      "note": "Official address matches; VisitOSLO also labels a logo image",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "injera-restaurant-oslo",
+      "name": "Injera Restaurant",
+      "catalog_address": "Calmeyers gate 9A, 0183 Oslo",
+      "source_page": "https://injera-oslo.no/",
+      "note": "Official and Brreg address matches",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "kitchen-afrique-oslo",
+      "name": "Kitchen Afrique",
+      "catalog_address": "Deichmans gate 9A, 0178 Oslo",
+      "source_page": "https://www.kitchen-afrique.com/",
+      "note": "Official footer image explicitly labelled logo; visually inspected green Africa silhouette and white dove; address matches",
+      "activation": false,
+      "files": [
+        {
+          "file": "kitchen-afrique-oslo-1.png.bin",
+          "url": "https://www.kitchen-afrique.com/__l5e/assets-v1/102ad133-3991-412a-8455-a91bf5aa1959/africa-dove-logo.png",
+          "sha256": "772826ab8d2ce23faba31ed8fe3e171067601d046362ba6295b302a8a6f46a9a",
+          "bytes": 176220,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "oslo-sandwich-shop-maridalsveien-oslo",
+      "name": "Oslo Sandwich Shop",
+      "catalog_address": "Maridalsveien 21, 0178 Oslo",
+      "source_page": "https://www.oslosandwichshop.no/",
+      "note": "Brreg matches; official site links candidate OSS Logo.png, preview unavailable; site mentions Blondies so verify brand carefully",
+      "activation": false,
+      "files": [
+        {
+          "file": "oslo-sandwich-shop-maridalsveien-oslo-1.png.bin",
+          "url": "https://cdn.prod.website-files.com/696df98316bdcc4d229acf94/696df9dbee0ec68264c34654_OSS%20Logo.png",
+          "sha256": "7ce736ac33528e3fdf6e49764bf52028a9437ed041e976caf0343425d5a70e8a",
+          "bytes": 382511,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "skaal-matbar-oslo",
+      "name": "Skaal Matbar",
+      "catalog_address": "Olaf Ryes plass 12, 0552 Oslo",
+      "source_page": "https://www.skaalmatbar.no/",
+      "note": "Official site identified; exact street verification and artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "rice-bowl-kirkegata-oslo",
+      "name": "Rice Bowl Thai Café",
+      "catalog_address": "Kirkegata 20, 0153 Oslo",
+      "source_page": "https://www.ricebowl.no/",
+      "note": "Official site identified; exact street and artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "way-down-south-oslo",
+      "name": "Way Down South",
+      "catalog_address": "Østre Elvebakke 7",
+      "source_page": "https://www.waydownsouth.no/",
+      "note": "Official street matches; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "kamay-sushi-oslo",
+      "name": "Kamay Sushi",
+      "catalog_address": "C. J. Hambros plass 2, 0164 Oslo",
+      "source_page": "https://www.semeny.no/public/sted/kamaysushi",
+      "note": "Ordering page gives 2A at Cesar Bar & Cafe, Brreg business description gives 2; hold exact match",
+      "activation": false,
+      "files": [
+        {
+          "file": "kamay-sushi-oslo-1.png.bin",
+          "url": "https://www.semeny.no/uploads/settings/8ceac25d-60de-41e0-aeaa-c47186e9f7bf_logo.jpg",
+          "sha256": "d26242d08bfc34e77fb3794e3fa8b1cbf0b302fe61c28d7b43f87d9234744ad9",
+          "bytes": 16141,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "kamay-sushi-oslo-2.jpg.bin",
+          "url": "https://www.semeny.no/uploads/restorants/gp_69dea3057518e_large.jpg?v=1796369220",
+          "sha256": "41ebf1d474d877364f999e60c8711b785b682d9b65f0860bd7ce42163d69a3ca",
+          "bytes": 68437,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

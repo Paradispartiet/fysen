@@ -1,0 +1,59 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "mega-sushi-grefsenveien-oslo",
+      "name": "Mega Sushi",
+      "catalog_address": "Grefsenveien 6A, 0482 Oslo",
+      "source_page": "https://www.megasushi.no/",
+      "note": "Official address matches; visually confirmed MEGA SUSHI wordmark and red sushi disc. Published 70px-height rendition, not master; untransformed URL unavailable in preview.",
+      "activation": false,
+      "files": [
+        {
+          "file": "mega-sushi-grefsenveien-oslo-1.png.bin",
+          "url": "https://primary.jwwb.nl/public/y/x/m/temp-wvwvjdogkssjdbpcsgrn/mega-sushi-high.png?enable=upscale&enable-io=true&height=70",
+          "sha256": "8ff1c02a0a6a166417897a349e8deb327b426579b3e74898ed2b2f7ab3d9e1a6",
+          "bytes": 24807,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "zio-pizza-marienlyst-oslo",
+      "name": "Zio Pizza Marienlyst",
+      "catalog_address": "Wilhelm Færdens vei 1A, 0361 Oslo",
+      "source_page": "https://www.ziopizza.no/marienlyst/",
+      "note": "Official address and white ZP/ZIOPIZZA mark verified; preserve exact response. Main website publishes visually identical logo; collect one file, not duplicate.",
+      "activation": false,
+      "files": [
+        {
+          "file": "zio-pizza-marienlyst-oslo-1.png.bin",
+          "url": "https://www.ziopizza.no/marienlyst/wp-content/uploads/sites/2/2025/03/logo.png",
+          "sha256": "a9717eb2b16283a61363fb5f9f5f33473b8165cdf3ed8059fe91653d8d1b0dd3",
+          "bytes": 28135,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "jonathan-sushi-bryn-oslo",
+      "name": "Jonathan Sushi Bryn",
+      "catalog_address": "Østensjøveien 79, 0667 Oslo",
+      "source_page": "https://www.brynsenter.no/store/jonathan-sushi",
+      "note": "Official shopping centre directory confirms branch and address; black JONATHAN wordmark and gold JR emblem visually verified. Published transformed WebP rendition, not master; Steen & Strøm listing confirms branch but exact Kongens gate 23 not independently established by official page.",
+      "activation": false,
+      "files": [
+        {
+          "file": "jonathan-sushi-bryn-oslo-1.webp.bin",
+          "url": "https://cdn-files.eu.placewise.com/f/CLcGGgpzdG9yZV9sb2dvIgcxMDAyMTMxOKC-ozbqGXvy5SDxFzK19u51L1LB?transform=output%3Dformat%3Awebp%2Cquality%3A80%2Cdensity%3A200%2Fresize%3Dwidth%3A450%2Cheight%3A450%2Cfit%3Aclip",
+          "sha256": "8806567442f82239d482d4fca5f494e6550c248d6843b035785e1c584222532c",
+          "bytes": 11788,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
