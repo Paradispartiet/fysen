@@ -803,6 +803,180 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
     "website": "https://live.peppes.no/about/restaurants"
   },
+  "bamboo-bjerke-oslo": {
+    "name": "Bamboo Bjerke",
+    "address": "Brobekkveien 31B, 0598 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://bamboorestaurant.no/",
+    "cuisine": "Asiatisk kjøkken",
+    "description": "Takeaway-avdeling med sushi og varme asiatiske retter.",
+    "phone": "+4792266989",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.00–21.00"
+      },
+      {
+        "days": "Lørdag–søndag",
+        "time": "13.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger 20.45. Se nettsiden for avvik.",
+    "website": "https://bamboorestaurant.no/",
+    "orderUrl": "https://bamboobjerke.winorder.no/"
+  },
+  "bamboo-sagene-oslo": {
+    "name": "Bamboo Sagene",
+    "address": "Stockfleths gate 53B",
+    "checkedAt": "2026-12-04",
+    "source": "https://bamboorestaurant.no/",
+    "cuisine": "Asiatisk kjøkken",
+    "description": "Takeaway-avdeling med blant annet sushi og wokretter.",
+    "phone": "+4792268588",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.00–21.00"
+      },
+      {
+        "days": "Lørdag–søndag",
+        "time": "13.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger 20.45. Se nettsiden for avvik.",
+    "website": "https://bamboorestaurant.no/",
+    "orderUrl": "https://bamboosagene.winorder.no/"
+  },
+  "bamboo-skoyen-oslo": {
+    "name": "Bamboo Skøyen",
+    "address": "Karenslyst allé 30, 0278 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://bamboorestaurant.no/",
+    "cuisine": "Asiatisk kjøkken",
+    "description": "Asiatisk restaurant med takeaway og rundt 50 sitteplasser.",
+    "phone": "+4792279588",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.00–21.00"
+      },
+      {
+        "days": "Lørdag–søndag",
+        "time": "13.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger 20.45. Se nettsiden for avvik.",
+    "website": "https://bamboorestaurant.no/",
+    "orderUrl": "https://bambooskoyen.winorder.no/"
+  },
+  "bosu-boba-sushi-carl-berner-oslo": {
+    "name": "BoSu Boba & Sushi Carl Berner",
+    "address": "Trondheimsveien 111B, 0565 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://meny.semeny.no/sted/527bosubobasushicarlberner",
+    "cuisine": "Sushi og bubble tea",
+    "description": "Sushimeny med klassiske og spesialkomponerte makiruller, nigiri og andre asiatiske retter.",
+    "phone": "+4793018489",
+    "hoursNote": "Telefon og meny fra SE MENY. Bestillingsplattformens tider er ikke bekreftet som lokalets åpningstider.",
+    "website": "https://bosu.winorder.no/shops"
+  },
+  "bosu-boba-sushi-sannergata-oslo": {
+    "name": "BoSu Boba & Sushi Sannergata",
+    "address": "Sannergata 5A, 0557 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://meny.semeny.no/sted/509bosubobasushisannergata",
+    "cuisine": "Sushi og bubble tea",
+    "description": "Sushimeny med klassiske og spesialkomponerte makiruller, nigiri og andre asiatiske retter.",
+    "phone": "+4793082889",
+    "hoursNote": "Telefon og meny fra SE MENY. Bestillingsplattformens tider er ikke bekreftet som lokalets åpningstider.",
+    "website": "https://bosu.winorder.no/shops"
+  },
+  "bosu-boba-sushi-schweigaards-oslo": {
+    "name": "BoSu Boba & Sushi Schweigaards",
+    "address": "Schweigaards gate 17, 0191 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://meny.semeny.no/sted/bosubobasushischweigaards",
+    "cuisine": "Sushi og bubble tea",
+    "description": "Sushimeny med klassiske og spesialkomponerte makiruller, nigiri og andre asiatiske retter.",
+    "phone": "+4793071688",
+    "hoursNote": "Telefon og meny fra SE MENY. Bestillingsplattformens tider er ikke bekreftet som lokalets åpningstider.",
+    "website": "https://bosu.winorder.no/shops"
+  },
+  "mr-fish-colosseum-oslo": {
+    "name": "Mr. Fish Colosseum",
+    "address": "Sørkedalsveien 10, 0369 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://mrfish.no/contact",
+    "cuisine": "Sushi",
+    "description": "Sushi og takeaway ved Colosseum Senter på Majorstuen.",
+    "email": "post@mrfish.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.00–19.45"
+      },
+      {
+        "days": "Lørdag",
+        "time": "12.00–19.45"
+      },
+      {
+        "days": "Søndag",
+        "time": "14.00–19.45"
+      }
+    ],
+    "hoursNote": "Felles e-post for kjeden. Se nettsiden for avvik.",
+    "website": "https://mrfish.no/"
+  },
+  "mr-fish-sandakerveien-oslo": {
+    "name": "Mr. Fish",
+    "address": "Sandakerveien 22A, 0473 OSLO",
+    "checkedAt": "2026-12-04",
+    "source": "https://mrfish.no/contact",
+    "cuisine": "Sushi",
+    "description": "Sushikjøkken ved Torshov Torg, med takeaway og cateringtilbud.",
+    "email": "post@mrfish.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.00–20.45"
+      },
+      {
+        "days": "Lørdag",
+        "time": "12.00–20.45"
+      },
+      {
+        "days": "Søndag",
+        "time": "Stengt"
+      }
+    ],
+    "hoursNote": "Felles e-post for kjeden. Se nettsiden for avvik.",
+    "website": "https://mrfish.no/"
+  },
+  "dinner-sushi-hegdehaugsveien-oslo": {
+    "name": "Dinner Sushi",
+    "address": "Hegdehaugsveien 1, 0352 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://sushidinner.no/",
+    "cuisine": "Sushi",
+    "description": "Sushi og asiatiske retter med mulighet for henting eller levering.",
+    "phone": "+4722592600",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "12.00–21.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–21.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "14.00–21.00"
+      }
+    ],
+    "website": "https://sushidinner.no/",
+    "galleryUrl": "https://sushidinner.no/"
+  },
 };
 
 export function findRestaurantProfileFacts(restaurant: { slug: string; name: string; address: string }): RestaurantProfileFacts | undefined {
