@@ -15,6 +15,9 @@ test("map export contains only public catalog identity and coordinates", () => {
     if (row.logoPath) assert.match(row.logoPath, /^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp|jpe?g)$/u);
     assert.ok(row.latitude >= 59.7 && row.latitude <= 60.2 && row.longitude >= 10.4 && row.longitude <= 11.1);
   }
+  assert.ok(!data.restaurants.some(row => row.slug === "kagayaki-oslo"));
+  assert.ok(data.restaurants.some(row => row.slug === "kanpai-izakaya-oslo"));
+  assert.ok(data.restaurants.some(row => row.slug === "ekebergrestauranten-oslo"));
   assert.throws(() => buildRestaurantMap("main"));
 });
 
