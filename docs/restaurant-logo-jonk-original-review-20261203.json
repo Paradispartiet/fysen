@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-03",
+  "artworkReview": {
+    "archive": 15486846405,
+    "files": [
+      {
+        "name": "jonk-1.png",
+        "dimensions": [
+          1084,
+          1013
+        ],
+        "sha256": "f5f9629e3e05127fbfe6ad0b08dae40f992f37e7714b020c1e238603612a664f",
+        "visual": "neon burger and white lettering"
+      },
+      {
+        "name": "jonk-2.png",
+        "dimensions": [
+          1369,
+          1149
+        ],
+        "sha256": "a313481b978ae8db35578085ab8673abbf83d3b946e410c18dbaa115609cf879",
+        "visual": "green three-dimensional JØNK letters",
+        "preferred": true
+      }
+    ],
+    "evidence": [
+      "https://www.jonkburger.no/",
+      "https://www.jonkburger.no/blank"
+    ],
+    "decision": "Both archived originals independently SHA-256 verified and visually inspected. Current indexed pages name a footer image 'jønk 3d logo.png', consistent with jonk-2.png. Exact current media ID not yet verified; PR #1508 retains strict ID validation. No activation or new asset transfer in this commit."
+  },
+  "addresses": [
+    {
+      "slug": "jonk-fredensborg-oslo",
+      "old": "Fredensborgveien 27, 0177 Oslo",
+      "address": "Fredensborgveien 27A, 0177 Oslo",
+      "sources": [
+        "https://virksomhet.brreg.no/nb/oppslag/underenheter/929439341",
+        "https://www.proff.no/selskap/j%C3%B8nk-fredensborg-as/oslo/serveringssteder/IFD86WI0DRM"
+      ]
+    },
+    {
+      "slug": "jonk-frysja-oslo",
+      "old": "Frysjaveien 40A, 0884 OSLO",
+      "address": "Frysjaveien 40J, 0884 Oslo",
+      "sources": [
+        "https://virksomhet.brreg.no/nb/oppslag/underenheter/929643984",
+        "https://www.livetpafrysja.no/artikler/jonk-burger-har-apnet-i-frysjaparken"
+      ],
+      "note": "Operating unit and property owner agree on 40J; third-party Junkie lists 42J, so preserve existing coordinates until exact entrance verified."
+    },
+    {
+      "slug": "jonk-grorud-oslo",
+      "old": "Bergensveien 2H, 0963 Oslo",
+      "address": "Bergensveien 2, 0963 Oslo",
+      "sources": [
+        "https://www.jonkburger.no/grorud"
+      ],
+      "website": "https://www.jonkburger.no/grorud",
+      "note": "Official visitor address at Grorud Senter is number 2; do not infer an entrance suffix."
+    }
+  ],
+  "coordinatePolicy": "Keep coordinates and menu sources unchanged. Exact entrance coordinates not verified.",
+  "release": "Four locations in existing PR #1508; three additional corrected locations can be evaluated when original selected. Separate copyright permission unresolved."
+}
