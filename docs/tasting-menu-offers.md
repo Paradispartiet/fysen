@@ -22,3 +22,6 @@ The Basso probe output can be passed to `node dist/basso-package-archive-candida
 
 ## Stage 3d: isolated package-only venue candidate
 The candidate-only Basso path can append one reviewed venue with exact Storgata 10B identity, a fresh coordinate evidence file and the complete six-offer bundle. It refuses competing identities, existing ordinary dishes, source collisions and quarantine; no empty dish rows or guessed coordinates. The coordinate file's shape and freshness are checked, but its provenance must be established from the actual #1515 workflow artifact. Candidate creation does not change the map, production catalog or public branch. Map admission and serialized publication still require a separate reviewed integration; no real offers activated.
+
+## Stage 4: serialized Basso publication
+The dedicated workflow runs live proof on PRs without writing the archive, and only main may publish the candidate using the shared public-index concurrency lock and a non-force push. It uses current archive bytes, not a historical artifact. The reviewed source probe and tests are included verbatim from #1511. Six offers are required; any changed source fails closed and existing verified offers expire in the reader. Seasonal review is required before 2027-01-10; map registration remains a separate reviewed step after successful public archive admission.
