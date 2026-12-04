@@ -15,7 +15,7 @@ export function buildRestaurantMap(sourceCommit, catalog = collectCoordinateRows
     catalogCount: catalog.catalogCount,
     restaurants: catalog.rows.map(([slug, name, address, latitude, longitude]) => {
       const logoPath = restaurantVisuals({ name, address })?.logo;
-      if (logoPath && (!/^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp)$/u.test(logoPath) ||
+      if (logoPath && (!/^\/restaurants\/[a-z0-9-]+\/logo\.(svg|png|webp|jpe?g)$/u.test(logoPath) ||
           !existsSync(new URL("../public" + logoPath, import.meta.url)))) {
         throw new Error("Missing or invalid public restaurant logo: " + slug);
       }
