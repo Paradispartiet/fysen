@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { collectCoordinateRows, coordinateRow, renderCoordinateModule, reviewedPackageCoordinateRows } from "../scripts/generate-restaurant-coordinates.mjs";
+import { collectCoordinateRows, coordinateRow, renderCoordinateModule, reviewedPackageCoordinateRows, restaurantProfile } from "../scripts/generate-restaurant-coordinates.mjs";
 
 test("all eligible catalog coordinates are collected with stable identities", () => {
   const { rows, catalogCount } = collectCoordinateRows();
@@ -40,4 +40,19 @@ test("package-only coordinates require explicit reviewed registry evidence", () 
   assert.throws(()=>reviewedPackageCoordinateRows(registry,[[restaurant.slug,"Other","Other 1",59.91,10.75]],new Set()));
   assert.throws(()=>reviewedPackageCoordinateRows({version:1,venues:[{...entry,status:"pending"}]},[],new Set()));
   assert.throws(()=>reviewedPackageCoordinateRows({version:1,venues:[{...entry,coordinateProof:{...entry.coordinateProof,longitude:0}}]},[],new Set()));
+});
+
+test("restaurant profiles only expose eligible catalog identities and safe URLs", () => {
+  const { profiles, rows } = collectCoordinateRows(undefined, true);
+  const bySlug = new Map(profiles);
+  assert.ok(profiles.every(([slug]) => rows.some(row => row[0] === slug)));
+  assert.equal(bySlug.has("kagayaki-oslo"), false);
+  assert.equal(bySlug.get("kaffistova-oslo").website, "https://www.bondeheimen.no/kaffistova/heim");
+  assert.deepEqual(bySlug.get("viet-food-grunerlokka-oslo"), { website: null, actions: [] });
+  const restaurant = { slug: "example", name: "Example", address: "Example 1", city: "Oslo", countryCode: "NO", latitude: 59.9, longitude: 10.7, websiteUrl: "javascript:alert(1)" };
+  assert.deepEqual(restaurantProfile({restaurant, actions: [
+    {type:"booking", url:"https://example.org/book", sourceUrl:"https://example.org/"},
+    {type:"order", url:"https://user:secret@example.org/order", sourceUrl:"https://example.org/"},
+    {type:"order", url:"https://example.org/order", sourceUrl:null}
+  ]}), ["example", {website:null, actions:[{type:"booking", url:"https://example.org/book", sourceUrl:"https://example.org/"}]}]);
 });
