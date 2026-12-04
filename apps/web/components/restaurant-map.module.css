@@ -288,3 +288,11 @@
   .workspace .shell .layout[data-mode="map"] .selected { bottom: 6px; max-height: calc(100% - 12px); padding: 14px; gap: 14px; }
   .selected .cardActions > * { flex-basis: 120px; }
 }
+
+/* Source-backed restaurant profile information */
+.profileInfo h4 { margin: 16px 0 8px; font-size: .95rem; }
+.profileInfo p { line-height: 1.5; }
+.profileHours { display: grid; gap: 6px; margin: 0; }
+.selected .profileHours > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 5px 0; border-bottom: 1px solid var(--map-border); }
+.profileHours dd { margin: 0; font-variant-numeric: tabular-nums; }
+.profileInfo small { font-size: .75rem; }
