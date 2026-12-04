@@ -115,6 +115,7 @@ SCOPE = [
  (21,"public-house-laugavegur-reykjavik","thursday-food-package",1),
  (21,"oiva-kallio-helsinki","seasonal-set-menu",2),
  (23,"carelia-mannerheimintie-helsinki","christmas-group-menu",3),
+ (11,"kosmos-kalevankatu-helsinki","a-la-carte",31),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
 HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"]]

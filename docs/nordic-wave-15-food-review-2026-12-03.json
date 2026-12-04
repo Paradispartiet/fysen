@@ -87,8 +87,22 @@
         }
       ],
       "notes": [
-        "Official location page confirms Old Harbour; exact street address and canonical identity still require verification. Soup-and-beer package excluded. Source labels daily cake and soup; do not infer a specific flavor."
-      ]
+        "Official location page confirms Old Harbour; exact street address and canonical identity still require verification. Soup-and-beer package excluded. Source labels daily cake and soup; do not infer a specific flavor.",
+        "2026-12-04: first-party location page names Old Harbour and embeds its map; street-level listings disagree on Geirsgata 5/5c. Location page says 08–18; homepage says 10–18. Preserve hold on exact canonical address and service; do not infer opening hours."
+      ],
+      "identityReview": {
+        "status": "hold",
+        "candidateStreet": "Geirsgata 5, 101 Reykjavík",
+        "officialLocationSource": "https://reykjavikrost.is/location/",
+        "secondarySources": [
+          "https://visitorsguide.is/reykjavik-rost",
+          "https://guidetoiceland.is/travel-iceland/drive/reykjavik-rost"
+        ],
+        "reasons": [
+          "unit-address-reconciliation",
+          "conflicting-official-hours"
+        ]
+      }
     },
     {
       "restaurantSlugCandidate": "nokka-kanavaranta-helsinki",

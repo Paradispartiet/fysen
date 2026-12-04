@@ -58,6 +58,36 @@ function kosmos(html:string,menu:Menu) {
   }
   return result;
 }
+
+function kosmosEnglish(html:string,menu:Menu) {
+  const lines=linesOf(html);
+  requireText(lines,["Kalevankatu 3","00100 Helsinki","24.-27.12.","1.-7.1."]);
+  const groups: [string,string,...[string,string][]][] = [["Alkuruokia","Starters",["Mätiä, smetanaa ja sipulia","Roe, Smetana and chopped Onion"],["Paistettua kampasimpukkaa","Fried Scallops"],["Lohipastramia","Salmon Pastrami"],["Juustolla kuorrutettuja etanoita","Escargots with Garlic au Gratin"],["Suomalainen antipasto","Finnish Antipasto"],["Silliä à la Kosmos","Herring à la Kosmos"],["Korvasienikeittoa","Creamy False Morel Soup"],["Graaviporoa","Slightly salted Reindeer"],["Hummerikeittoa","Lobster Bisque"]],["Kalaruokia","Fish dishes",["Paistettuja silakoita","Fried Baltic Herrings"],["Paistettuja ahvenfileitä","Fried Fillets of Perch"],["Paahdettua taimenta","Roasted Trout"]],["Liharuokia","Meat dishes",["Munuaisia sherrykastikkeessa","Lamb Kidneys in Sherry Sauce"],["Kateenkorvaa ja kermakastiketta","Sweetbreads with Cream Sauce"],["Savustettua poronkieltä","Smoked Tongue of Reindeer"],["Täytetty lehtipihvi","Minute Steak filled with Capers"],["Poronfileetä ja porowallenberg","Fillet and Wallenberger of Reindeer"],["Châteaubriand ja paistettua ankanmaksaa","Châteaubriand and fried Duck Liver"],["Coeur de filet provençale","Coeur de filet provençale"],["Wieninleike","Wiener Schnitzel"]],["Vihannesruokia","Vegetable dishes",["Kasvispyttipannua","Vegetable Hash"],["Sienipihvejä","Mushroom Patties"]],["Klassikoita","Classics",["Tartarleipä Kosmos","Steak Tartare à la Kosmos on a Toast"],["Kuorrutettu Sylvesterleipä","Sylvester Sandwich au Gratin"]],["Jälkiruokia","Desserts",["Juustopala","A Piece of Cheese"],["Vaniljajäätelöä","Vanilla Ice Cream"],["Ohukkaita","Small Pancakes"],["Jäädytettyä suklaa-juustokakkua","Chilled Chocolate Cheesecake"],["Tiristettyä Camembertiä","Camembert Fritter"],["Lakkavacherin","Cloudberry Vacherin"],["Savuviskillä maustettu crème brûlée","Crème Brûlée flavoured with Single Malt Whisky"]]];
+  const matched=new Set<Row>();
+  let cursor=0;
+  for(const [i,[section,heading,...entries]] of groups.entries()){
+    const start=lines.flatMap((v,j)=>j>=cursor&&v===norm(heading)&&startsWithName(lines[j+1]??"",entries[0]![1])?[j]:[]);
+    if(start.length!==1)throw new Error("Ambiguous English Kosmos section: "+heading);
+    const from=start[0]!+1;
+    const end=uniqueIndex(lines,groups[i+1]?.[1]??"Country of origin of our meat:",from);
+    const scope=lines.slice(from,end);
+    let j=0;
+    for(let k=0;k<scope.length;k+=2){
+      const title=scope[k]??"",price=scope[k+1]??"";
+      if(section==="Klassikoita"&&startsWithName(title,"Vorschmack")&&/^18\s*\/\s*26\s*€$/u.test(price))continue;
+      const entry=entries[j++];
+      const row=entry&&menu.items.find(r=>r.section===section&&r.name===entry[0]);
+      const amount=/^(?:à\s+)?(\d+)\s*€$/u.exec(price);
+      if(!entry||!row||matched.has(row)||!startsWithName(title,entry[1])||!amount||Number(amount[1])*100!==row.priceMinor)throw new Error("English Kosmos price/identity drift: "+heading+" "+title);
+      if(row.name==="Mätiä, smetanaa ja sipulia"&&(!title.includes("blini or toast")||!title.includes("+7€")))throw new Error("English roe supplement changed");
+      if(row.name==="Coeur de filet provençale"&&(!title.includes("minimum two orders")||!price.startsWith("à ")))throw new Error("English serving condition changed");
+      matched.add(row);
+    }
+    if(j!==entries.length)throw new Error("Incomplete English Kosmos section: "+heading);
+    cursor=end;
+  }
+  if(matched.size!==31||menu.items.some(r=>!matched.has(r)))throw new Error("Incomplete English corroboration");
+}
 function palaegade(html:string,menu:Menu) {
   verify(menu,27);
   const lines=linesOf(html);
@@ -141,7 +171,15 @@ async function main() {
       const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
       if(response.kind!=="content") throw new Error("Source unavailable");
       const items=spec.parse(response.body,menu);
-      restaurants.push({restaurantSlug:spec.slug,city:r.city,currency:spec.currency,service:spec.service,localService:menu.localService??null,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items});
+      let corroboration:{url:string;observedAt:string;rawSha256:string}|undefined;
+      if(spec.slug==="kosmos-kalevankatu-helsinki"){
+        const url="https://kosmos.fi/en/our-food/";
+        const english=await client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
+        if(english.kind!=="content")throw new Error("English corroborating source unavailable");
+        kosmosEnglish(english.body,menu);
+        corroboration={url,observedAt:english.fetchedAt,rawSha256:english.rawSha256};
+      }
+      restaurants.push({restaurantSlug:spec.slug,city:r.city,currency:spec.currency,service:spec.service,localService:menu.localService??null,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...(corroboration?{corroboration}:{}),items:items.map(row=>spec.slug==="kosmos-kalevankatu-helsinki"?{...row,activationBlocked:"holiday-service-calendar-review-required"}:row)});
     } catch(error:unknown) {
       errors.push({restaurantSlug:spec.slug,error:error instanceof Error?error.message:String(error)});
     }
