@@ -4,7 +4,8 @@ import { distanceMeters, rankRestaurantsByDistance, restaurantCoordinates, resta
 import { restaurantCoordinateRows } from "../lib/restaurant-coordinate-data.ts";
 
 const first = restaurantCoordinateRows.find(row => row[0] === "ki-sushi-ramen-oslo");
-const second = restaurantCoordinateRows.find(row => row[0] === "kagayaki-oslo");
+const second = restaurantCoordinateRows.find(row => row[0] === "kanpai-izakaya-oslo");
+assert.ok(!restaurantCoordinateRows.some(row => row[0] === "kagayaki-oslo"), "Quarantined Kagayaki must not be used as a distance fixture");
 assert.ok(first && second, "Known catalog fixtures must be available");
 const identity = ([id, name, address]) => ({ id, name, address });
 const a = identity(first), b = identity(second);

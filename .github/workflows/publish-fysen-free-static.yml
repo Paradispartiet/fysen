@@ -1,10 +1,6 @@
-name: Publish Fysen Free read-only menu search index
+name: Bootstrap Fysen Free read-only menu archive (empty branch only)
+# Historical recovery is not an incremental refresh. Never run on code pushes.
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/publish-fysen-free-static.yml"
-      - "scripts/build-fysen-free-static.py"
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,6 +15,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Refuse bootstrap over an existing public archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          existing="$(git ls-remote origin refs/heads/fysen-free-public-index)"
+          if [[ -n "$existing" ]]; then
+            echo "Public archive already exists. Use the audited incremental refresh; historical bootstrap refused." >&2
+            exit 1
+          fi
       - name: Download compact verified private archive
         uses: actions/download-artifact@v4
         with:
@@ -36,7 +41,7 @@ jobs:
           test "$(wc -l < recovery/menu_snapshots.jsonl)" -eq 3096
           test "$(wc -l < recovery/menu_items.jsonl)" -eq 151408
           python3 scripts/build-fysen-free-static.py recovery "$RUNNER_TEMP/free-index"
-      - name: Publish only current public menu index to isolated branch
+      - name: Create initial archive only if public branch is still absent
         shell: bash
         run: |
           set -euo pipefail
@@ -49,4 +54,11 @@ jobs:
           cp "$RUNNER_TEMP/free-index/manifest.json" manifest.json
           git add index.json.gz manifest.json
           git commit -m 'data: static last-verified public restaurant menus'
-          git push origin HEAD:refs/heads/fysen-free-public-index --force
+          # Recheck immediately before push. A normal push cannot replace an
+          # independently created branch with this unrelated orphan commit.
+          existing="$(git ls-remote origin refs/heads/fysen-free-public-index)"
+          if [[ -n "$existing" ]]; then
+            echo "Public archive was created during bootstrap; refusing publication." >&2
+            exit 1
+          fi
+          git push origin HEAD:refs/heads/fysen-free-public-index
