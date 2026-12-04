@@ -1,0 +1,54 @@
+name: Collect Punjab Tandoori licensed photo original
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/collect-punjab-tandoori-photo.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Preserve original JPEG and record provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p review
+          curl --fail --show-error --location --max-time 60 --max-filesize 5000000 \
+            --proto '=https' --proto-redir '=https' \
+            --user-agent 'Fysen restaurant directory image review (github.com/Paradispartiet/fysen)' \
+            'https://upload.wikimedia.org/wikipedia/commons/1/10/Punjab_Tandoori_-_2017-02-12.jpg' \
+            -o review/exterior.jpg
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          p = pathlib.Path("review/exterior.jpg")
+          b = p.read_bytes()
+          assert b[:3] == b"\xff\xd8\xff" and b[-2:] == b"\xff\xd9", "Expected complete JPEG"
+          # Parse JPEG SOF dimensions without decoding or modifying source bytes.
+          i = 2
+          size = None
+          while i < len(b):
+              assert b[i] == 255
+              while b[i] == 255: i += 1
+              marker = b[i]; i += 1
+              if marker == 0xda: break
+              if marker in (0xd8, 0xd9, 0x01) or 0xd0 <= marker <= 0xd7: continue
+              n = int.from_bytes(b[i:i+2], "big")
+              assert n >= 2 and i+n <= len(b)
+              if marker in (0xc0, 0xc1, 0xc2):
+                  size = (int.from_bytes(b[i+5:i+7],"big"), int.from_bytes(b[i+3:i+5],"big"))
+                  break
+              i += n
+          assert size == (2455,1637), size
+          record = {"slug":"punjab-tandoori-gronland-oslo","name":"Punjab Tandoori","address":"Grønland 24, 0188 Oslo","file":p.name,"sha256":hashlib.sha256(b).hexdigest(),"bytes":len(b),"width":size[0],"height":size[1],"sourceUrl":"https://commons.wikimedia.org/wiki/File:Punjab_Tandoori_-_2017-02-12.jpg","originalUrl":"https://upload.wikimedia.org/wikipedia/commons/1/10/Punjab_Tandoori_-_2017-02-12.jpg","photoCredit":"Kjetil Ree","photoDate":"2017-02-12","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","licenseLabel":"CC BY-SA 3.0","status":"historical exterior; unchanged original; review before activation"}
+          pathlib.Path("review/manifest.json").write_text(json.dumps(record,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps(record,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: punjab-tandoori-licensed-original
+          path: review/
+          retention-days: 30
+          if-no-files-found: error
