@@ -9,6 +9,7 @@ type Admission = Pick<RestaurantOnboardingManifest, "restaurant" | "menuSource">
 const approved = [
   { slug: "kanpai-izakaya-oslo", name: "Kanpai Izakaya", address: "Parkveien 1B, 0350 Oslo", website: "https://www.kanpai.no/", url: "https://www.kanpai.no/s/Kanpai-Norsk-211025-New.pdf", minimum: 60, predecessor: "kagayaki-oslo" },
   { slug: "ekebergrestauranten-oslo", name: "Ekebergrestauranten", address: "Kongsveien 15, 0193 Oslo", website: "https://www.ekebergrestauranten.com/", url: "https://www.ekebergrestauranten.com/middagsmeny", minimum: 14, predecessor: null },
+  {"slug":"keyser-social-oslo","name":"Keyser Social","address":"Frognerveien 9C, 0257 Oslo","website":"https://keysersocial.no/","url":"https://keysersocial.no/meny","minimum":10,"predecessor":null},
 ] as const;
 
 export function approvedFreeAdmission(entry: Admission): boolean {
@@ -49,6 +50,11 @@ export function appendReviewedFreeAdmission(
       observations.some(item => item.currency !== "NOK" || item.priceMinor === null ||
         !Number.isSafeInteger(item.priceMinor) || item.priceMinor < 0)) {
     throw new Error("Admission requires a complete priced NOK menu");
+  }
+  // Keyser's ordering restrictions must be retained in every observed dish.
+  if (r.slug === "keyser-social-oslo" && observations.some(item =>
+    item.description !== "À la carte mandag–onsdag. Torsdag–lørdag kun smaksmenyer; søndag omakase.")) {
+    throw new Error("Keyser admission requires the source-backed ordering restriction");
   }
   if (index.sources.some(source => urlKey(source[1]) === urlKey(m.url))) {
     throw new Error("Admission source already belongs to a public identity");

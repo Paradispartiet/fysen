@@ -470,3 +470,20 @@ describe("Free admission retry budget", () => {
     expect(admissionRetryDue("invalid", now)).toBe(false);
   });
 });
+
+
+describe("Reviewed Keyser admission", () => {
+  const entry = { restaurant: {"slug":"keyser-social-oslo","name":"Keyser Social","websiteUrl":"https://keysersocial.no/","address":"Frognerveien 9C, 0257 Oslo","city":"Oslo","countryCode":"NO","latitude":59.916527948415386,"longitude":10.715331326795768}, menuSource: {"url":"https://keysersocial.no/meny","sourceType":"html","fetchMode":"http","userAgent":"FysenMenuBot/0.1","checkIntervalMinutes":720,"minimumExpectedItems":10,"sourceSupport":{"redirectOrigins":[],"browserDataOrigins":[],"browserBlockedOrigins":[]}} } as RestaurantOnboardingManifest;
+  const description = "À la carte mandag–onsdag. Torsdag–lørdag kun smaksmenyer; søndag omakase.";
+  const observations = Array.from({length: 10}, (_, n) => ({ ...item, sourceKey: "keyser-" + n, name: "Testrett " + n, normalizedName: "testrett " + n, currency: "NOK" as const, description }));
+  const observedAt = "2026-12-04T08:00:00Z";
+  it("admits the exact reviewed identity and retains ordering restrictions", () => {
+    expect(approvedFreeAdmission(entry)).toBe(true);
+    const next = appendReviewedFreeAdmission(baseline, entry, observedAt, observations, {});
+    expect(next.restaurants.at(-1)?.[1]).toBe("keyser-social-oslo");
+    expect(next.items.filter(row => row[0] === baseline.sources.length)).toHaveLength(10);
+    expect(next.items.filter(row => row[0] === baseline.sources.length).every(row => row[6] === description)).toBe(true);
+    expect(() => appendReviewedFreeAdmission(baseline, entry, observedAt, observations.map(row => ({...row, description: null})), {})).toThrow(/ordering restriction/u);
+    expect(approvedFreeAdmission({...entry, menuSource:{...entry.menuSource,url:"https://keysersocial.no/meny/"}})).toBe(false);
+  });
+});
