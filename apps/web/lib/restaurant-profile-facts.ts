@@ -1263,6 +1263,292 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "phone": "+4722114999",
     "hoursNote": "Sekundær menykilde. Ikke koblet til Sushi Adamstuen i Ullevålsveien 95A. Lokal åpningstid og egen nettside ikke verifisert."
   },
+  "der-peppern-gror-bogstadveien-oslo": {
+    "name": "Der Peppern Gror Aker Brygge",
+    "address": "Bryggetorget 6, 0250 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://derpepperngror.no/kontakt/",
+    "cuisine": "Indisk kjøkken",
+    "description": "Indisk restaurant på Aker Brygge, som erstatter den tidligere avdelingen i Bogstadveien.",
+    "phone": "+4740007470",
+    "email": "post@derpepperngror.no",
+    "website": "https://derpepperngror.no/aker-brygge/",
+    "hoursNote": "Katalog-ID-en er beholdt etter flytting. Kontaktopplysningene gjelder Aker Brygge. Avdelingens egne åpningstider er ikke bekreftet."
+  },
+  "der-peppern-gror-radhusplassen-oslo": {
+    "name": "Der Peppern Gror Rådhusplassen",
+    "address": "Fridtjof Nansens plass 7, 0160 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://derpepperngror.no/kontakt/",
+    "cuisine": "Indisk kjøkken",
+    "description": "Indisk restaurant med klassiske curryer, gatemat og husmannskost ved Rådhusplassen.",
+    "phone": "+4740007470",
+    "email": "post@derpepperngror.no",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "16.00–21.00"
+      },
+      {
+        "days": "Fredag",
+        "time": "15.30–22.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "15.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenets og takeawayens tider. Telefonnummer og e-post deles med Aker Brygge.",
+    "website": "https://radhusplassen.derpepperngror.no/"
+  },
+  "der-peppern-gror-bryn-oslo": {
+    "name": "Der Peppern Gror Bryn",
+    "address": "Østensjøveien 79, 0667 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.brynsenter.no/store/der-peppern-gror",
+    "cuisine": "Indisk kjøkken",
+    "description": "Indisk takeaway og gatemat ved Bryn Senter.",
+    "phone": "+4740630011",
+    "email": "post@derpepperngror.no",
+    "hours": [
+      {
+        "days": "Mandag–søndag",
+        "time": "15.00–21.00"
+      }
+    ],
+    "hoursNote": "Tider oppgitt av Bryn Senter for selve spisestedet.",
+    "website": "https://derpepperngror.no/take-away/"
+  },
+  "der-peppern-gror-via-village-oslo": {
+    "name": "Der Peppern Gror - VIA Village",
+    "address": "Munkedamsveien 29, 0251 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://viavillage.no/",
+    "cuisine": "Indisk gatemat",
+    "description": "Matbod i VIA Village med indisk husmannskost, gatemat og curryer.",
+    "website": "https://viavillage.no/",
+    "hoursNote": "Mathallen oppgir felles stengetider for matbodene: 20.30 mandag–fredag, 20.00 lørdag, stengt søndag. Bodens egne åpningstider og telefon er ikke bekreftet; SE MENY oppgir Rådhusplassens adresse, og brukes derfor ikke som kontaktkilde."
+  },
+  "new-delhi-tjuvholmen-oslo": {
+    "name": "New Delhi Oslo",
+    "address": "Tjuvholmen allé 2, 0252 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://newdelhi.no/kontakt/",
+    "cuisine": "Indisk kjøkken",
+    "description": "Indisk restaurant på Tjuvholmen med selskapsservering, catering og takeaway.",
+    "phone": "+4747652724",
+    "email": "post@newdelhi.no",
+    "hours": [
+      {
+        "days": "Mandag–tirsdag",
+        "time": "15.00–23.00"
+      },
+      {
+        "days": "Onsdag–lørdag",
+        "time": "14.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "14.00–22.00"
+      }
+    ],
+    "website": "https://newdelhi.no/"
+  },
+  "mehfel-kirkegata-oslo": {
+    "name": "Mehfel",
+    "address": "Kirkegata 15, 0153 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.mehfel.no/kontakt-oss",
+    "cuisine": "Indisk kjøkken",
+    "description": "Indisk restaurant i Kvadraturen, åpnet i 2004.",
+    "phone": "+4722423777",
+    "email": "info@mehfel.no",
+    "hours": [
+      {
+        "days": "Mandag",
+        "time": "Stengt"
+      },
+      {
+        "days": "Tirsdag–lørdag",
+        "time": "16.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "16.00–22.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger én time før restauranten.",
+    "website": "https://www.mehfel.no/"
+  },
+  "nepal-house-grunerlokka-oslo": {
+    "name": "Nepal House",
+    "address": "Toftes gate 19B, 0556 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://nepalhouse.no/",
+    "cuisine": "Nepalsk og indisk kjøkken",
+    "description": "Nepalsk restaurant med momo, nepalsk gatemat, curry og grillretter.",
+    "phone": "+4722718888",
+    "email": "info@nepalhouse.no",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "15.00–22.30"
+      },
+      {
+        "days": "Søndag",
+        "time": "15.00–21.30"
+      }
+    ],
+    "website": "https://nepalhouse.no/"
+  },
+  "himalayan-nepalese-restaurant-oslo": {
+    "name": "Himalayan Nepalese Restaurant",
+    "address": "Oslo gate 14, 0192 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.semeny.no/public/sted/439himalayannepaleserestaurant",
+    "cuisine": "Nepalsk og indisk kjøkken",
+    "description": "Registrert meny med nepalske retter, tandoori og indiske curryer.",
+    "identity": {
+      "status": "unresolved",
+      "note": "Guras Nepali Restaurant har samme adresse og telefon i SE MENY. Det er ikke bekreftet om dette er et nytt navn eller et annet konsept. Menyhistorikken beholdes separat.",
+      "source": "https://www.semeny.no/public/cy/sted/gurasnepalirestaurant"
+    }
+  },
+  "punjab-tandoori-gronland-oslo": {
+    "name": "Punjab Tandoori",
+    "address": "Grønland 24, 0188 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://punjabtandoori.no/",
+    "cuisine": "Punjabi og indisk kjøkken",
+    "description": "Familierestaurant etablert i 1990 som Punjab Sweet House, med tradisjonell indisk mat.",
+    "phone": "+4722172086",
+    "email": "info@punjabtandoori.no",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "11.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–23.00"
+      }
+    ],
+    "website": "https://punjabtandoori.no/",
+    "orderUrl": "https://order.punjabtandoori.no/no/menu"
+  },
+  "jaipur-karl-johans-gate-oslo": {
+    "name": "Jaipur Indian Restaurant",
+    "address": "Karl Johans gate 18C, 0159 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://jaipur.no/no/contact-us",
+    "cuisine": "Indisk kjøkken",
+    "description": "Indisk restaurant med utsikt over Egertorget, i drift siden 1996.",
+    "phone": "+4722425311",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.30–22.30"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.30–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.30"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger én time før restauranten.",
+    "website": "https://jaipur.no/no/"
+  },
+  "ricksha-pakistani-street-food-oslo": {
+    "name": "Ricksha Pakistani Street Food",
+    "address": "Kjeld Stubs gate 3, 0160 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://ricksha.no/",
+    "cuisine": "Pakistansk gatemat",
+    "description": "Startet som matvogn i 2019 og åpnet fast restaurant i 2021, inspirert av gatematen i Lahore.",
+    "phone": "+4793619200",
+    "hours": [
+      {
+        "days": "Mandag",
+        "time": "Stengt"
+      },
+      {
+        "days": "Tirsdag–torsdag",
+        "time": "16.00–22.30"
+      },
+      {
+        "days": "Fredag",
+        "time": "16.00–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "15.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "15.00–22.00"
+      }
+    ],
+    "website": "https://ricksha.no/"
+  },
+  "karachi-street-food-stovner-oslo": {
+    "name": "Karachi Street Food",
+    "address": "Stovner Senter 3, 0985 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.stovnersenter.no/store/karachi-streetfood/",
+    "cuisine": "Pakistansk gatemat",
+    "description": "Pakistansk gatemat i andre etasje på Stovner Senter.",
+    "phone": "+4748386248",
+    "email": "karachistretfood@gmail.com",
+    "hours": [
+      {
+        "days": "Mandag–onsdag",
+        "time": "10.00–22.00"
+      },
+      {
+        "days": "Torsdag–lørdag",
+        "time": "10.00–02.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–24.00"
+      }
+    ],
+    "hoursNote": "Tider fra senterets restaurantoppføring. Stengetid 02.00 gjelder neste kalenderdag.",
+    "website": "https://www.stovnersenter.no/store/karachi-streetfood/",
+    "orderUrl": "https://order.ninito.com/en/group/karachi-street-food/oslo-stovner"
+  },
+  "lahori-dera-gronland-oslo": {
+    "name": "Lahori Dera Tandoori",
+    "address": "Norbygata 56, 0190 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://meny.semeny.no/sted/285lahoridera",
+    "cuisine": "Pakistansk kjøkken",
+    "description": "Pakistanske curryer og tandooriretter i Norbygata.",
+    "phone": "+4722671515",
+    "website": "https://lahoridera.no/",
+    "hoursNote": "Telefon og adresse fra SE MENY. Fast ukeplan er ikke verifisert."
+  },
+  "aandaz-pakistani-fine-dine-oslo": {
+    "name": "Aandaz Pakistani Fine Dine",
+    "address": "Bygdøy allé 63C, 0265 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://wolt.com/nb/nor/oslo/restaurant/aandaz-pakistani-street-food",
+    "cuisine": "Pakistansk kjøkken",
+    "description": "Pakistansk restaurant på Frogner med blant annet biryani, grillretter og flere typer naan.",
+    "website": "https://aandaz.no/",
+    "hoursNote": "Meny og adresse fra Wolt, som lenker til restaurantens nettside. Leveringstider brukes ikke som restaurantens åpningstider."
+  },
 };
 
 export function findRestaurantProfileFacts(restaurant: { slug: string; name: string; address: string }): RestaurantProfileFacts | undefined {
