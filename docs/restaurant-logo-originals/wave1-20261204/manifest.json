@@ -1,0 +1,248 @@
+{
+  "artifact_id": 15784492134,
+  "source_run": 47222441210,
+  "records": [
+    {
+      "brand": "pizza-baronen",
+      "source": "https://www.pizzabaronen.no/forside/docs/logo-ver-new.png",
+      "file": "pizza-baronen-1.png.bin",
+      "sha256": "558ee784335463b0065432d305b5c6c3c4078f4ef41c264cce2479c4fdaf571f",
+      "bytes": 15788,
+      "format": "png",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "pizza-baronen-furuset-oslo",
+          "name": "Pizza Baronen Furuset",
+          "address": "Professor Birkelands vei 32B, 1081 Oslo",
+          "status": "branch listed; verify street"
+        },
+        {
+          "slug": "pizza-baronen-hauketo-oslo",
+          "name": "Pizza Baronen Hauketo",
+          "address": "Ljabruveien 92, 1266 Oslo",
+          "status": "branch listed; verify street"
+        },
+        {
+          "slug": "pizza-baronen-lilleaker-oslo",
+          "name": "Pizza Baronen Lilleaker",
+          "address": "Lilleakerveien 47A, 0284 OSLO",
+          "status": "branch listed; verify street"
+        },
+        {
+          "slug": "pizza-baronen-nydalen-oslo",
+          "name": "Pizza Baronen Nydalen",
+          "address": "Maridalsveien 256, 0872 Oslo",
+          "status": "branch listed; verify street"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "japo-sushi",
+      "source": "https://japosushi.no/wp-content/uploads/2023/11/japo_web_sortbg.png",
+      "file": "japo-sushi-1.png.bin",
+      "sha256": "db662f108092faa619b6fb60454fa0bfd5f274a322898579c7761404ba29c50b",
+      "bytes": 12422,
+      "format": "png",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "japo-sushi-skoyen-oslo",
+          "name": "Japo Sushi Skøyen",
+          "address": "Karenslyst Allé 9, 0278 Oslo",
+          "status": "street and number confirmed; spelling variation"
+        },
+        {
+          "slug": "japo-sushi-ulleval-oslo",
+          "name": "Japo Sushi Ullevål",
+          "address": "Sognsveien 70, 0855 Oslo",
+          "status": "hold: official 70B vs catalog 70"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "alex-sushi",
+      "source": "https://alexsushi.no/kontakt-oss#embedded-svg-0",
+      "file": "alex-sushi-1.svg.bin",
+      "sha256": "e4baae818fa5f0b10929b0ca400f755a344e6caddc0a0f6af06e766f4d697fee",
+      "bytes": 5130,
+      "format": "svg",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "alex-sushi-oslo",
+          "name": "Alex Sushi",
+          "address": "Cort Adelers gate 2, 0254 Oslo",
+          "status": "exact"
+        }
+      ],
+      "embedded_fragment": true
+    },
+    {
+      "brand": "asia",
+      "source": "https://www.asiaakerbrygge.no/brand/logo-hvit.svg",
+      "file": "asia-1.svg.bin",
+      "sha256": "3d5c4adc66238425e88efbda9911558450f69dc15dc116103084e71534f15702",
+      "bytes": 9047,
+      "format": "svg",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "asia-aker-brygge-oslo",
+          "name": "Asia Aker Brygge",
+          "address": "Stranden 1, 0250 Oslo",
+          "status": "exact"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "asia",
+      "source": "https://www.asiaakerbrygge.no/brand/logo-turkis.svg",
+      "file": "asia-2.svg.bin",
+      "sha256": "09a9274654102bb8bc303ae18d18c977f621bc48ecca7cab74532d8519234990",
+      "bytes": 9063,
+      "format": "svg",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "asia-aker-brygge-oslo",
+          "name": "Asia Aker Brygge",
+          "address": "Stranden 1, 0250 Oslo",
+          "status": "exact"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "festningen",
+      "source": "https://images.squarespace-cdn.com/content/v1/5e281af6c32f9955f5152ffe/f107908d-f0af-4eaa-9c8f-1f07f1e46625/festningen-lys-logo-2025-transparent-v2.png?format=1500w",
+      "file": "festningen-1.png.bin",
+      "sha256": "441f8514bfb8a6bb56e1371a5529d95c7e2dbc71b923321d698dfe252ac40810",
+      "bytes": 112964,
+      "format": "png",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "festningen-restaurant-oslo",
+          "name": "Festningen Restaurant",
+          "address": "Myntgata 9, 0151 Oslo",
+          "status": "official restaurant identified; verify street"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "lofoten",
+      "source": "https://images.squarespace-cdn.com/content/v1/5d64da7e63361300018b58d3/1566907311088-FYN54XEDSSHUQ6EGWCAA/logo.png?format=1500w",
+      "file": "lofoten-1.png.bin",
+      "sha256": "230984db3e2d3c91c0c44de29d482aea4f2b8511eeeb1e71f8b2e2b3e0823055",
+      "bytes": 11173,
+      "format": "png",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "lofoten-fiskerestaurant-oslo",
+          "name": "Lofoten Fiskerestaurant",
+          "address": "Stranden 75, 0250 Oslo",
+          "status": "exact"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "lofoten",
+      "source": "https://images.squarespace-cdn.com/content/v1/5d64da7e63361300018b58d3/1566911087678-IF1J4OZUS12P8QBSI9BB/logo.png",
+      "file": "lofoten-2.png.bin",
+      "sha256": "e4c09c89d09e040c39307d969d6f45c8288ac400e38c3222ad120cf130e2f2e3",
+      "bytes": 21806,
+      "format": "png",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "lofoten-fiskerestaurant-oslo",
+          "name": "Lofoten Fiskerestaurant",
+          "address": "Stranden 75, 0250 Oslo",
+          "status": "exact"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "the-salmon",
+      "source": "https://www.thesalmon.com/#embedded-svg-0",
+      "file": "the-salmon-1.svg.bin",
+      "sha256": "a863e051e7974ae327bac4ee65db30ae9eec73e4d014591442a76eb75f5e9565",
+      "bytes": 4081,
+      "format": "svg",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "the-salmon-oslo",
+          "name": "The Salmon",
+          "address": "Strandpromenaden 11, 0252 Oslo",
+          "status": "Norwegian homepage matches; English postcode differs"
+        }
+      ],
+      "embedded_fragment": true
+    },
+    {
+      "brand": "the-salmon",
+      "source": "https://www.thesalmon.com/wp-content/themes/thesalmon/images/the_salmon_logo.svg",
+      "file": "the-salmon-2.svg.bin",
+      "sha256": "fb67603adeaf321ef63adead903fa9d23593d55926db6c056f9d143ed0ba71f2",
+      "bytes": 3854,
+      "format": "svg",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "the-salmon-oslo",
+          "name": "The Salmon",
+          "address": "Strandpromenaden 11, 0252 Oslo",
+          "status": "Norwegian homepage matches; English postcode differs"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "sjomagasinet",
+      "source": "https://images.squarespace-cdn.com/content/v1/69a81872861b9b4751f925c8/1772624051984-D6O3SW6ZYII6Y5DFMMKX/logo.png?format=1500w",
+      "file": "sjomagasinet-1.png.bin",
+      "sha256": "9741ca1cba6fdb015d75b8f99ecf8eb9ef71889c4a5abd03836cc9745c29624e",
+      "bytes": 18492,
+      "format": "png",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "sjomagasinet-oslo",
+          "name": "Sjømagasinet",
+          "address": "Tjuvholmen Allé 14, 0252 Oslo",
+          "status": "exact"
+        }
+      ],
+      "embedded_fragment": false
+    },
+    {
+      "brand": "sjomagasinet",
+      "source": "https://images.squarespace-cdn.com/content/v1/69a81872861b9b4751f925c8/1772624038006-JJFEYTAHCL6VBRWFJJAF/logo-nav.png",
+      "file": "sjomagasinet-2.png.bin",
+      "sha256": "5c0c772dc0dd4c9e9f5a20f12abfbf15d14b64b70050e94be54ad0137b9741df",
+      "bytes": 9862,
+      "format": "png",
+      "status": "visual identity reviewed, source bytes preserved; not approved for public display",
+      "catalog_rows": [
+        {
+          "slug": "sjomagasinet-oslo",
+          "name": "Sjømagasinet",
+          "address": "Tjuvholmen Allé 14, 0252 Oslo",
+          "status": "exact"
+        }
+      ],
+      "embedded_fragment": false
+    }
+  ],
+  "rights": "No license or permission inferred. Public activation pending identity/address and use review. CDN renditions and embedded fragments are not asserted to be design master files.",
+  "excluded": "Six Michelin badges and eight smaller responsive copies, no public activation."
+}
