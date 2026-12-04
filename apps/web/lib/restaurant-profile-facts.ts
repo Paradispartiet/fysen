@@ -984,12 +984,13 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Sabi Sushi Frogner",
     "address": "Bygdøy allé 63B, 0265 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://meny.semeny.no/sted/sabisushifrogner",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Frogner. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4721393960",
+    "hoursNote": "Lokal telefon fra SE MENY. Avdeling og gateadresse bekreftet i Sabis nettbutikk. Fast ukeplan for restaurantbesøk er ikke verifisert; bestillingstider kan avvike."
   },
   "sabi-sushi-grunerlokka-oslo": {
     "name": "Sabi Sushi Grünerløkka",
@@ -1009,12 +1010,13 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Sabi Sushi Holtet",
     "address": "Kongsveien 91, 1177 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://meny.semeny.no/sted/sabisushiholtet",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Holtet. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4746898902",
+    "hoursNote": "Lokal telefon fra SE MENY. Avdeling og gateadresse bekreftet i Sabis nettbutikk. Fast ukeplan for restaurantbesøk er ikke verifisert; bestillingstider kan avvike."
   },
   "sabi-sushi-manglerud-oslo": {
     "name": "Sabi Sushi Manglerud",
@@ -1039,18 +1041,20 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
     "hours": [{"days":"Mandag–onsdag","time":"14.00–21.30"},{"days":"Torsdag–fredag","time":"11.30–21.30"},{"days":"Lørdag–søndag","time":"14.00–21.30"}],
-    "hoursNote": "Restaurantens åpningstider publisert av Harbitz Torg, som varsler at tidene kan endres ved lunsjservering. Bestillingstider kan avvike."
+    "phone": "+4792970785",
+    "hoursNote": "Restaurantens åpningstider publisert av Harbitz Torg, som varsler at tidene kan endres ved lunsjservering. Bestillingstider kan avvike. Lokal telefon fra SE MENY: https://www.semeny.no/public/sted/575sabisushiskoyen"
   },
   "sabi-sushi-storo-oslo": {
     "name": "Sabi Sushi Storo",
     "address": "Nycoveien 2, 0483 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://meny.semeny.no/sted/573sabisushistoro",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Storo. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4793004659",
+    "hoursNote": "Lokal telefon fra SE MENY. Avdeling og gateadresse bekreftet i Sabis nettbutikk. SE MENY oppgir postnummer 0485, mens kjedens nettbutikk og katalogen oppgir 0483. Fast ukeplan for restaurantbesøk er ikke verifisert; bestillingstider kan avvike."
   },
   "sabi-sushi-vika-oslo": {
     "name": "Sabi Sushi Vika",
@@ -1070,12 +1074,13 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Sabi Sushi Vinderen",
     "address": "Holmenveien 1, 0374 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://www.semeny.no/public/sted/574sabisushivinderen",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Vinderen. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4722499300",
+    "hoursNote": "Lokal telefon fra SE MENY. Avdeling og gateadresse bekreftet i Sabis nettbutikk. Fast ukeplan for restaurantbesøk er ikke verifisert; bestillingstider kan avvike."
   },
   "sumo-bjorvika-oslo": {
     "name": "Sumo Bjørvika",
