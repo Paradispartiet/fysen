@@ -7,6 +7,7 @@ on:
       - ".github/workflows/nordic-consolidated-review.yml"
       - "scripts/stage-fysen-nordic-reviewed-subsets.py"
       - "scripts/stage-fysen-nordic-wave7-10.py"
+      - "scripts/audit-fysen-nordic-stage-plan.py"
       - "scripts/verify-fysen-nordic-staged-menu.mjs"
   workflow_dispatch:
 
@@ -32,6 +33,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/nordic-review"
           node scripts/nordic-wave-validation-index.mjs > "$RUNNER_TEMP/nordic-review/inventory.json"
+          python3 scripts/audit-fysen-nordic-stage-plan.py > "$RUNNER_TEMP/nordic-review/stage-plan-inventory.json"
       - name: Build worker dependencies once
         run: pnpm --filter @fysen/menu-worker... build
       - name: Validate current sources and retain evidence
@@ -52,7 +54,7 @@ jobs:
       - name: Stage approved subsets and verify actual readers
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         run: python3 scripts/stage-fysen-nordic-reviewed-subsets.py public-index "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging"
-      - name: Stage wave 7–25 historical menu candidates
+      - name: Stage explicitly scoped historical menu candidates
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         shell: bash
         run: |

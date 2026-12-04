@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an append-only, explicitly scoped historical archive candidate, waves 7–25.
+"""Build append-only, explicitly scoped historical archive candidates, waves 3–25.
 
 Only whole reviewed service menus with exact source evidence are accepted.
 No release authorization, no network access, no writes to input archive.
@@ -181,7 +181,8 @@ def evidence(directory,wave,slug,menu,currency,city):
             continue
         if data.get("status")=="scoped-review-not-published":
             original_name=data.get("sourceReport","")
-            if not re.fullmatch(r"diagnostic-wave-\d+-probe-\d+\.json",original_name):
+            expected_original="diagnostic-"+p.name.replace("-scoped.json",".json")
+            if original_name!=expected_original or not re.fullmatch(r"diagnostic-wave-\d+-probe-\d+\.json",original_name):
                 continue
             original=load(directory/original_name)
             problems=data.get("originalErrors")
@@ -427,7 +428,8 @@ def main():
                         identity_proof=q.get("identityProof",{})
                         require(identity_proof.get("url")==r["addressSource"] and re.fullmatch(r"[0-9a-f]{64}",identity_proof.get("rawSha256","")),"Missing address proof")
                         observed=datetime.fromisoformat(identity_proof["observedAt"].replace("Z","+00:00"))
-                        require(observed.tzinfo is not None and timedelta(0)<=datetime.now(timezone.utc)-observed<=timedelta(hours=2),"Stale address proof")
+                        menu_observed=datetime.fromisoformat(q["observedAt"].replace("Z","+00:00"))
+                        require(observed.tzinfo is not None and timedelta(0)<=datetime.now(timezone.utc)-observed<=timedelta(hours=2) and abs(observed-menu_observed)<=timedelta(minutes=10),"Stale or incoherent address proof")
                     rows=compare(m,q,n)
                     menus.append((m,rows,q,path,review_name))
                 except (ValueError,KeyError,OSError,TypeError) as exc:

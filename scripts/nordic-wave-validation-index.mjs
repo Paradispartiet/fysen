@@ -126,13 +126,14 @@ if(run){
     let data;
     try{data=JSON.parse(child.stdout);}catch(e){throw new Error("Invalid probe JSON (exit "+child.status+"): "+String(e)+"; stderr: "+(child.stderr??"").slice(-1200));}
     if(data.publication!=="none")throw new Error("Unexpected publication flag");
+    if(!["reviewed-ordinary-menu-not-published","reviewed-subset-not-published","partial-review-not-published"].includes(data.status))throw new Error("Unexpected probe status: "+String(data.status));
     report.held=data.held??[];
     report.errors=data.errors??[];
     if(!Array.isArray(report.errors))throw new Error("Unexpected error schema");
     const partial=child.status===1&&data.status==="partial-review-not-published"&&
      Array.isArray(data.restaurants)&&report.errors.length>0&&report.errors.every(scopedError)&&
      data.restaurants.every(r=>!Array.isArray(r.menus)&&typeof r.restaurantSlug==="string"&&typeof r.service==="string");
-    if((child.status!==0||report.errors.length)&&!partial)
+    if((child.status!==0||report.errors.length||data.status==="partial-review-not-published")&&!partial)
      throw new Error("Probe failed or unscoped partial result: "+JSON.stringify(report.errors).slice(0,1200)+" "+(child.stderr??"").slice(-1200));
     const candidates=partial?data.restaurants.filter(r=>!report.errors.some(e=>affects(e,r))):
      Array.isArray(data.restaurants)?data.restaurants:data.restaurantSlug?[data]:[];
