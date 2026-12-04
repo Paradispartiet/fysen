@@ -1,0 +1,66 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "lillys-sushi-wok-oslo",
+      "name": "Lilly's Sushi & Wok",
+      "catalog_address": "Gladengveien 15B, 0661 Oslo",
+      "source_page": "https://www.lillysushi.no/",
+      "note": "Official address matches; footer logo visually verified, white wordmark and red sushi. Preserve exact published PNG.",
+      "activation": false,
+      "files": [
+        {
+          "file": "lillys-sushi-wok-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/lilly/logo.png",
+          "sha256": "2b82b8d0c6ea6f610e9ba6db2eacaf5d480923bacc1309acbf3835642084d4d9",
+          "bytes": 67390,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "roll-sushi-majorstuen-oslo",
+      "name": "Roll Sushi",
+      "catalog_address": "Sørkedalsveien 5C, 0369 Oslo",
+      "source_page": "https://rollsushi.no/",
+      "note": "Official header gold logo visually verified; published 150x150 rendition only. Official homepage and contact page now give 5B, while Wolt and catalogue give 5C. Two catalogue records at 5C, hold both; no automatic deduplication.",
+      "activation": false,
+      "files": [
+        {
+          "file": "roll-sushi-majorstuen-oslo-1.png.bin",
+          "url": "https://rollsushi.no/wp-content/uploads/2026/06/roll-sushi-logo-transparent-150x150.png",
+          "sha256": "92b7994730ba36ac3d40492ccc64bdbeefcb23d56f266b277a950af023915110",
+          "bytes": 15504,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "sushi-thai-st-hanshaugen-oslo",
+      "name": "Sushi & Thai St. Hanshaugen",
+      "catalog_address": "Ullevålsveien 39, 0171 Oslo",
+      "source_page": "https://www.sushi-thai.no/",
+      "note": "Official exact address, two images explicitly named logo. Preview unavailable; published transformed renditions, not masters. Do not associate unrelated Torshov outlet. Supported response only; no access bypass.",
+      "activation": false,
+      "files": [
+        {
+          "file": "sushi-thai-st-hanshaugen-oslo-1.png.bin",
+          "url": "https://static.wixstatic.com/media/0ad60f_4517be42d78e468d9ff370c41160b940~mv2.png/v1/fill/w_142%2Ch_58%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Logo_SushiThai.png",
+          "sha256": "4a294516f5dd881c8f23b4e2794f0e5e2d2f2e949fd610c7bde6031b75bc4c4c",
+          "bytes": 7278,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "sushi-thai-st-hanshaugen-oslo-2.png.bin",
+          "url": "https://static.wixstatic.com/media/0ad60f_e4e5269587634cf78eb074aaef999976~mv2.png/v1/fill/w_261%2Ch_80%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Logo_SushiThai_png.png",
+          "sha256": "e395ceea1007bec1ca56a3c631aed1c57b28de80a8747ba30ad8297c78c1da39",
+          "bytes": 14650,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
