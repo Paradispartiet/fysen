@@ -23,11 +23,16 @@ assert.equal(next.meta.restaurants, original.meta.restaurants + 3);
 assert.equal(next.meta.sources, original.meta.sources + 15);
 assert.equal(next.meta.dishes, original.meta.dishes + 124);
 assert.deepEqual(next.meta.sourceQuarantines, original.meta.sourceQuarantines);
+assert.deepEqual(next.meta.tastingMenus, original.meta.tastingMenus);
+assert.deepEqual(next.index.tastingMenus, original.index.tastingMenus);
 for (const key of ["restaurants","sources"]) {
   assert.deepEqual(next.index[key].slice(0, original.index[key].length), original.index[key]);
 }
 assert.deepEqual(next.index.items.slice(0, original.index.items.length), original.index.items.map((r) => [...r, "NOK"]));
 const webArchive = web.parsePublicMenuArchive(next.meta, next.index);
+const originalWebArchive = web.parsePublicMenuArchive(original.meta, original.index);
+assert.equal(originalWebArchive.tastingMenus?.length ?? 0, original.meta.tastingMenus ?? 0);
+assert.deepEqual(webArchive.tastingMenus, originalWebArchive.tastingMenus);
 const apiArchive = api.parseVerifiedPublicArchive(next.meta, next.index);
 const selected = web.reconcileMenuVersions(webArchive, []).archive;
 let checked = 0;

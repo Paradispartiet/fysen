@@ -125,11 +125,46 @@ def stage_report(key, report, review, identity, source_map):
     provenance[key] = {"slug": slug, "snapshotAt": snapshot, "evidence": evidence, "flags": flags}
     return out, provenance[key]
 
+def assert_package_extension(manifest, index):
+    """Check preserved source linkage without interpreting new package offers."""
+    if "tastingMenus" not in manifest and "tastingMenus" not in index:
+        return set()
+    offers = index.get("tastingMenus")
+    require(isinstance(offers, list) and type(manifest.get("tastingMenus")) is int
+            and manifest["tastingMenus"] == len(offers), "Package count mismatch")
+    city_currency = {"oslo": "NOK", "københavn": "DKK", "stockholm": "SEK",
+                     "helsinki": "EUR", "reykjavík": "ISK"}
+    quarantines = manifest.get("sourceQuarantines", {})
+    blocked = {q["slug"] for q in quarantines.values()}
+    seen, source_ids = set(), set()
+    for offer in offers:
+        require(isinstance(offer, dict), "Invalid package record")
+        slug, offer_id = offer.get("restaurantSlug"), offer.get("id")
+        require(isinstance(slug, str) and isinstance(offer_id, str) and
+                (slug, offer_id) not in seen, "Duplicate or invalid package identity")
+        seen.add((slug, offer_id))
+        venues = [n for n, row in enumerate(index["restaurants"]) if row[1] == slug]
+        require(len(venues) == 1 and slug not in blocked, "Package venue identity mismatch")
+        ri = venues[0]
+        currency = city_currency.get(index["restaurants"][ri][3].strip().lower())
+        require(currency is not None and offer.get("currency") == currency
+                and (index["version"] != 1 or currency == "NOK"), "Package currency mismatch")
+        matches = [n for n, row in enumerate(index["sources"])
+                   if row[0] == ri and row[1] == offer.get("sourceUrl")]
+        require(len(matches) == 1, "Package source identity mismatch")
+        si = matches[0]
+        observed = offer.get("observedAt")
+        require(str(si) not in quarantines and isinstance(observed, str) and
+                when(index["sources"][si][2]) == when(observed), "Package source observation mismatch")
+        source_ids.add(si)
+    return source_ids
+
 def make_candidate(manifest, index, reports, review, identity, source_map):
     require(manifest["version"] == index["version"] == 1, "Expected untouched v1 Oslo archive")
     require(manifest["archiveDate"] == index["archiveDate"], "Archive date mismatch")
     for key, count_key in (("restaurants", "restaurants"), ("sources", "sources"), ("items", "dishes")):
         require(len(index[key]) == manifest[count_key], "Archive count mismatch: " + key)
+    assert_package_extension(manifest, index)
     require(bool(manifest.get("sourceQuarantines")), "Missing quarantine metadata")
     for key, record in manifest["sourceQuarantines"].items():
         source = index["sources"][int(key)]
@@ -155,6 +190,9 @@ def make_candidate(manifest, index, reports, review, identity, source_map):
         out["items"].extend([[row[0] + si, *row[1:]] for row in staged["items"]])
         provenance[key] = proof
     meta.update(restaurants=len(out["restaurants"]), sources=len(out["sources"]), dishes=len(out["items"]))
+    assert_package_extension(meta, out)
+    require(out.get("tastingMenus") == index.get("tastingMenus") and
+            meta.get("tastingMenus") == manifest.get("tastingMenus"), "Package extension changed")
     return meta, out, {"status": "candidate-not-published", "publication": "none", "sources": provenance}
 
 def load(path):
