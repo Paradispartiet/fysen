@@ -738,3 +738,31 @@ test("LETT and SmoothieXchange use documented address variants for four addition
     assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
   }
 });
+
+test("Independent and smaller-chain logo originals match only reviewed restaurants", () => {
+  const entries = [{"name":"Tasty Thai Bislett","address":"Thereses gate 51E, 0354 Oslo","logo":"/restaurants/tasty-thai/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Tasty Thai Grønland","address":"Grønland 12B, 0188 Oslo","logo":"/restaurants/tasty-thai/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Tasty Thai Stovner Senter","address":"Stovner Senter 3, 0985 Oslo","logo":"/restaurants/tasty-thai/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Bamboo Sagene","address":"Stockfleths gate 53B","logo":"/restaurants/bamboo/logo.webp","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Bamboo Skøyen","address":"Karenslyst allé 30, 0278 Oslo","logo":"/restaurants/bamboo/logo.webp","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Brasserie France","address":"Øvre Slottsgate 16, 0157 Oslo","logo":"/restaurants/brasserie-france/logo.svg","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Den Glade Gris","address":"St. Olavs gate 33, 0166 Oslo","logo":"/restaurants/den-glade-gris/logo.png","markerLogo":"/restaurants/den-glade-gris/marker.png","markerBacking":"dark","backing":"dark"},{"name":"Statholdergaarden","address":"Rådhusgate 11, 0151 Oslo","logo":"/restaurants/statholdergaarden/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Hanami","address":"Kanalen 1, 0252 Oslo","logo":"/restaurants/hanami/logo.png","markerLogo":null,"markerBacking":null,"backing":"dark"},{"name":"Girotondo","address":"Youngs gate 19, 0181 Oslo","logo":"/restaurants/girotondo/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"BoSu Boba & Sushi Carl Berner","address":"Trondheimsveien 111B, 0565 Oslo","logo":"/restaurants/bosu/logo.webp","markerLogo":"/restaurants/bosu/logo.webp","markerBacking":"light","backing":"light"},{"name":"BoSu Boba & Sushi Sannergata","address":"Sannergata 5A, 0557 Oslo","logo":"/restaurants/bosu/logo.webp","markerLogo":"/restaurants/bosu/logo.webp","markerBacking":"light","backing":"light"},{"name":"BoSu Boba & Sushi Schweigaards","address":"Schweigaards gate 17, 0191 Oslo","logo":"/restaurants/bosu/logo.webp","markerLogo":"/restaurants/bosu/logo.webp","markerBacking":"light","backing":"light"},{"name":"Mr. Fish Colosseum","address":"Sørkedalsveien 10, 0369 Oslo","logo":"/restaurants/mr-fish/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Mr. Fish","address":"Sandakerveien 22A, 0473 OSLO","logo":"/restaurants/mr-fish/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Grytelokket Klemetsrud","address":"Enebakkveien 393, 1279 Oslo","logo":"/restaurants/grytelokket/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Grytelokket Torshov","address":"Vogts gate 39, 0474 Oslo","logo":"/restaurants/grytelokket/logo.png","markerLogo":null,"markerBacking":null,"backing":"light"},{"name":"Dinner Sushi","address":"Hegdehaugsveien 1, 0352 Oslo","logo":"/restaurants/sushi-dinner/logo.jpg","markerLogo":null,"markerBacking":null,"backing":"light"}];
+  for(const e of entries) {
+    const v=restaurantVisuals({name:e.name,address:e.address});
+    assert.equal(v?.logo,e.logo);
+    assert.equal(v.exterior,null);
+    assert.equal(v.interior,null);
+    assert.equal(restaurantCardLogoBackground(v),e.backing==="dark"?"#242424":"#f5f2ec");
+    assert.deepEqual(restaurantMarkerArtwork(v),e.markerLogo?{logo:e.markerLogo,backing:e.markerBacking}:null);
+    assert.equal(restaurantVisuals({name:"Unrelated restaurant",address:e.address}),null);
+    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
+  }
+});
+
+test("Four additional branches use corroborated existing logo originals and scoped address aliases", () => {
+  for (const e of [{"name":"LETT Bogstadveien","old":"Bogstadveien 39D, 0365 OSLO","address":"Bogstadveien 39, 0365 Oslo","aliases":["Bogstadveien 39","Bogstadveien 39D","Bogstadveien 39G"],"logo":"/restaurants/lett/logo.svg"},{"name":"Bamboo Bjerke","old":"Brobekkveien 31A, 0598 OSLO","address":"Brobekkveien 31B, 0598 Oslo","aliases":["Brobekkveien 31","Brobekkveien 31A","Brobekkveien 31B"],"logo":"/restaurants/bamboo/logo.webp"},{"name":"Grytelokket Storgata","old":"Storgata 45A, 0182 OSLO","address":"Storgata 45, 0182 Oslo","aliases":["Storgata 45","Storgata 45A"],"logo":"/restaurants/grytelokket/logo.png"},{"name":"SmoothieXchange Oslo City","old":"Stenersgata 1A, 0050 OSLO","address":"Stenersgata 1A, 0050 OSLO","aliases":["Stenersgata 1","Stenersgata 1A"],"logo":"/restaurants/smoothiexchange/logo.png"}]) {
+    for(const address of [e.old,e.address,...e.aliases]) {
+      const v=restaurantVisuals({name:e.name,address});
+      assert.equal(v?.logo,e.logo);
+      assert.equal(v.exterior,null);
+      assert.equal(v.interior,null);
+      assert.equal(restaurantVisuals({name:"Unrelated restaurant",address}),null);
+    }
+    assert.equal(restaurantVisuals({name:e.name,address:"Unknown street 99"}),null);
+    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
+  }
+});
