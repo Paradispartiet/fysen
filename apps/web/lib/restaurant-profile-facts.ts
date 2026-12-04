@@ -670,11 +670,12 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Peppes Pizza Grorud",
     "address": "Bergensveien 2A, 0963 OSLO",
     "checkedAt": "2026-12-04",
-    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "source": "https://www.grorudsenter.no/store/peppes-pizza",
     "cuisine": "Pizza",
     "description": "Peppes-avdelingen på Grorud.",
     "phone": "+4722225555",
-    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "hours": [{"days":"Mandag–fredag","time":"11.00–22.00"},{"days":"Lørdag","time":"10.00–22.00"},{"days":"Søndag","time":"13.00–22.00"}],
+    "hoursNote": "Åpningstider fra Grorud Senters restaurantoppføring. Senteret og Enhetsregisteret oppgir Bergensveien 2; katalogens 2A er bevart. Telefonen er kjedens felles kontakt. Se kilden for helligdagsavvik.",
     "website": "https://live.peppes.no/about/restaurants"
   },
   "peppes-pizza-hauketo-oslo": {
@@ -763,11 +764,13 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Peppes Pizza Skøyen",
     "address": "Karenslyst Allé 18, 0278 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "source": "https://www.karenslysthandel.no/butikker/peppes-pizza-skoyen",
     "cuisine": "Pizza",
     "description": "Peppes-avdelingen på Skøyen.",
     "phone": "+4722225555",
-    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "email": "peppes@peppes.no",
+    "hours": [{"days":"Mandag–fredag","time":"11.00–23.00"},{"days":"Lørdag","time":"12.00–23.00"},{"days":"Søndag","time":"13.00–23.00"}],
+    "hoursNote": "Restaurantens åpningstider fra Karenslyst Allés lokale handelsoversikt. Telefonen er kjedens felles kontakt. Se kilden for helligdagsavvik.",
     "website": "https://live.peppes.no/about/restaurants"
   },
   "peppes-pizza-solli-plass-oslo": {
