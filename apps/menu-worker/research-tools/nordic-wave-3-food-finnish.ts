@@ -12,7 +12,7 @@ function verifyKappeli(lines:string[],rows:readonly FinnishRow[]){
  if(start<0||end<0)fail("Kappeli menu validity or end marker missing");
  const headings=[...new Set(rows.map(r=>norm(r.section)))];
  let section="",next=0,pending=false;
- for(const line of lines.slice(start+1,end)){
+ for(const [offset,line] of lines.slice(start+1,end).entries()){
   if(headings.includes(line)){
    if(pending)fail("Section changed before public price");
    section=line;continue;
@@ -25,7 +25,11 @@ function verifyKappeli(lines:string[],rows:readonly FinnishRow[]){
   // Only explicit ordinary prices; the member-price prefix is deliberately excluded.
   const price=new RegExp("^hinta:\\s*"+euro+"$","u").exec(line);
   if(price){
-   if(!row||!pending||minor(price[1]!)!==row.priceMinor)fail("Unexpected public price in Kappeli");
+   if(!row||!pending||minor(price[1]!)!==row.priceMinor)fail("Unexpected public price in Kappeli: "+JSON.stringify({
+    rowIndex:next,section,expectedTitle:row?.name??null,expectedPriceMinor:row?.priceMinor??null,
+    actualPriceMinor:minor(price[1]!)??null,matchedTitle:pending,
+    nearby:lines.slice(Math.max(start+1,start+offset-4),start+offset+2).map(v=>v.slice(0,250))
+   }));
    next++;pending=false;
   }
  }
@@ -59,7 +63,10 @@ function verifyHarald(lines:string[],rows:readonly FinnishRow[]){
   const inline=[header[2],header[4]].filter((s):s is string=>Boolean(s)).map(minor);
   if(group.some(r=>r.condition&&!entry.fields.some(l=>l.includes(norm(r.condition!)))))fail("Changed serving condition: "+n);
   if(group.length===1&&!first.portion){
-   if(inline.length!==1||inline[0]!==first.priceMinor)fail("Changed Harald public price: "+n);
+   if(inline.length!==1||inline[0]!==first.priceMinor)fail("Changed Harald public price: "+JSON.stringify({
+    number:n,expectedPriceMinor:first.priceMinor,inlinePrices:inline,
+    title:entry.title.slice(0,250),nearbyPriceFields:entry.fields.filter(v=>v.includes("€")).slice(0,5).map(v=>v.slice(0,250))
+   }));
   }else{
    if(group.length!==2||group.some(r=>!r.portion))fail("Unexpected Harald portion review");
    if(inline.length&&(inline.length!==group.length||inline.some((price,i)=>price!==group[i]!.priceMinor)))fail("Changed inline portion prices: "+n);

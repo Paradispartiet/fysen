@@ -35,6 +35,17 @@ jobs:
             pnpm --filter @fysen/menu-worker exec tsx research-tools/nordic-wave-3-food-probe.ts "$source" > "$RUNNER_TEMP/wave3/$source.json"
             python3 -m json.tool "$RUNNER_TEMP/wave3/$source.json" >/dev/null
           done
+      - name: Collect diagnostics for held Finnish menus (not staging input)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for source in kappeli harald; do
+            if pnpm --filter @fysen/menu-worker exec tsx research-tools/nordic-wave-3-food-probe.ts "$source" > "$RUNNER_TEMP/wave3/$source.json" 2> "$RUNNER_TEMP/wave3/$source.stderr.txt"; then
+              echo "$source: probe succeeded; still held outside 104-row release subset"
+            else
+              echo "$source: held; inspect diagnostic artifact before changing reviewed rows"
+            fi
+          done
       - uses: actions/checkout@v4
         with:
           ref: fysen-free-public-index

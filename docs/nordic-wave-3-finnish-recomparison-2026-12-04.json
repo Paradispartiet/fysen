@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "status": "rendered-menu-price-comparison-not-runtime-proof",
+  "reviewDate": "2026-12-04",
+  "reviewFile": "docs/nordic-wave-3-finnish-rows-2026-12-01.json",
+  "reviewBlobSha": "365143c5923bf682791808d2002f1df95d2acea4",
+  "sources": [
+    {
+      "restaurant": "Kappeli",
+      "url": "https://www.raflaamo.fi/fi/ravintola/helsinki/kappeli/menu/14648/kappelin-a-la-carte-1692026-1342027",
+      "reviewedRows": 21,
+      "matchingAmounts": 21,
+      "validFrom": "2026-09-16",
+      "validUntil": "2027-04-13",
+      "notes": "Ordinary public prices; member discounts excluded."
+    },
+    {
+      "restaurant": "Harald",
+      "url": "https://www.ravintolaharald.fi/menut/",
+      "reviewedRows": 35,
+      "matchingAmounts": 35,
+      "notes": "Thirty numbered dishes, five additional portion prices; shared-plate conditions preserved; supplements and drinks excluded."
+    }
+  ],
+  "counts": {
+    "compared": 56,
+    "matching": 56,
+    "changed": 0,
+    "activated": 0
+  },
+  "limitations": [
+    "Manual comparison of current rendered official menu pages with saved JSON; raw HTTP bytes and automated extraction may differ.",
+    "Previous probe errors remain unresolved until fresh diagnostic output is inspected.",
+    "No review price changes, no staging or publication of these 56 rows. The 104-row staging subset remains unchanged."
+  ],
+  "publication": "none"
+}

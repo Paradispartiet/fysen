@@ -38,7 +38,14 @@ async function main(){
  if(f){
   const response=await new HttpMenuClient().fetchSource({url:f.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null});
   if(response.kind!=="content")throw new Error("Expected complete Finnish source");
-  const items=verifyFinnishFood(extractHtmlVisibleText(response.body),f.parser,f.items);
+  const visible=extractHtmlVisibleText(response.body);
+  let items:ReturnType<typeof verifyFinnishFood>;
+  try{items=verifyFinnishFood(visible,f.parser,f.items);}
+  catch(e:unknown){
+   console.log(JSON.stringify({status:"held-source-parser-reconciliation",publication:"none",restaurantSlug:f.restaurantSlug,sourceUrl:f.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,reviewedRows:f.items.length,error:e instanceof Error?e.message:String(e)},null,2));
+   process.exitCode=1;
+   return;
+  }
   console.log(JSON.stringify({status:"reviewed-ordinary-menu-not-published",publication:"none",restaurantSlug:f.restaurantSlug,city:f.city,currency:f.currency,sourceUrl:f.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:f.validFrom,validUntil:f.validUntil,items},null,2));
   return;
  }
