@@ -8,6 +8,12 @@ Next stages: source-backed package validation (exact count/price/unit/conditions
 
 Related source research #1485. Research JSON is intentionally not consumed by runtime.
 
+## Stage 2: separate profile presentation
+The map restaurant menu accepts an optional verified `tastingMenus` response array. It validates the strict contract, restaurant identity and unique ids; hides stale, future or expired offers; shows package price/unit, count and every structured restriction beside the source. A missing or invalid array displays no packages, without affecting ordinary dishes. No research JSON is read. The public archive producer, API field production, static preview transport and package-only restaurant admission are still future work; no Basso package is activated by this change. Existing map and list dish search semantics remain unchanged.
+
+## Stage 3a: public archive read and transport
+The digest-protected index may contain `tastingMenus` alongside ordinary items, with a separately matching manifest count. Each offer must validate, bind to a unique restaurant and exact source URL/observation timestamp, match venue currency and pass the quarantine checks. Invalid package extensions are suppressed without dropping ordinary dish data. API and static map projection carry the verified packages separately. No manual research data or new live prices are injected. A source can have zero ordinary items, but still needs approved identity and catalog admission. Remaining: reviewed writer/refresh pipeline, source-specific evidence and package-only venue onboarding, then verified Basso activation. Existing archive without the field is unchanged.
+
 ## Stage 3b: guarded package archive writer
 `replaceFreePackageBundle` prepares an immutable index/manifest pair for an already admitted restaurant, with a separately approved source/ID plan. It requires a complete live bundle, correct venue/currency, bounded freshness, one exact observation per source, and no identity quarantine. It appends dedicated source slots without altering existing ordinary dish rows, rejects shared ordinary sources, and maintains a separate offer count. Existing ordinary refresh now validates the optional extension and removes packages when their venue is quarantined. The function does not write files or deploy; the caller must recompute compressed length and digest before publishing. Reviewed venue admission, live probe, workflow wiring and Nordic writer compatibility remain prerequisites. No real Basso offers are activated here.
 

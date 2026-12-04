@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { fileURLToPath, pathToFileURL, URL } from "node:url";
 
 export const catalogDir = fileURLToPath(new URL("../../menu-worker/catalog/", import.meta.url));
+const policyPath = fileURLToPath(new URL("../../menu-worker/free-identity-quarantines.json", import.meta.url));
+const packageRegistryPath = fileURLToPath(new URL("../../menu-worker/approved-package-venues.json", import.meta.url));
 const output = fileURLToPath(new URL("../lib/restaurant-coordinate-data.ts", import.meta.url));
 const menuOutput = fileURLToPath(new URL("../lib/restaurant-menu-source-data.ts", import.meta.url));
 
@@ -29,15 +31,57 @@ export function registeredMenuSource(manifest) {
   } catch { return null; }
 }
 
+export function reviewedPackageCoordinateRows(registry, existingRows, blockedSlugs) {
+  if (registry?.version !== 1 || !Array.isArray(registry.venues) || registry.venues.length > 1)
+    throw new Error("Invalid reviewed package-only venue registry");
+  const result = [];
+  const key = value => value.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  for (const entry of registry.venues) {
+    const r = entry.restaurant;
+    const row = coordinateRow(r);
+    const proof = entry.coordinateProof;
+    if (entry.kind !== "tasting_menu_only" || entry.status !== "approved" ||
+        !row || r.slug !== "basso-social-oslo" || r.name !== "Basso Social Oslo" ||
+        r.address !== "Storgata 10B, 0155 Oslo" ||
+        entry.menuSourceUrl !== "https://bassosocial.no/meny/" ||
+        proof?.provider !== "Kartverket Adresser API v1" ||
+        proof.matchedAddress !== "Storgata 10B" || proof.kommunenummer !== "0301" ||
+        proof.postnummer !== "0155" || proof.latitude !== r.latitude || proof.longitude !== r.longitude ||
+        typeof proof.checkedAt !== "string" || !Number.isFinite(Date.parse(proof.checkedAt)) ||
+        !/^https:\/\/github\.com\/Paradispartiet\/fysen\/actions\/runs\/\d+\/artifacts\/\d+$/u.test(proof.artifactUrl ?? "") ||
+        !/^[a-f0-9]{64}$/u.test(entry.archiveSha256 ?? "") ||
+        blockedSlugs.has(r.slug))
+      throw new Error("Unapproved package-only map identity");
+    if (existingRows.some(old => old[0] === r.slug ||
+      ["bassosocial", "bassosocialoslo"].includes(key(old[1])) ||
+      ["storgata10", "storgata10b"].includes(key(old[2].split(",")[0]))))
+      throw new Error("Competing package-only map identity");
+    result.push({row, menuSource: [r.slug, entry.menuSourceUrl]});
+  }
+  return result;
+}
+
 export function collectCoordinateRows(directory = catalogDir, includeMenuSources = false) {
   const files = readdirSync(directory).filter(name => name.endsWith(".json")).sort();
   if (!files.length) throw new Error("Fysen restaurant catalog is empty");
   const rows = [];
   const menuSources = [];
   const seen = new Set();
+  const policy = directory === catalogDir ? JSON.parse(readFileSync(policyPath, "utf8")) : {version: 1, quarantines: []};
+  if (policy.version !== 1 || !Array.isArray(policy.quarantines)) throw new Error("Invalid map quarantine policy");
+  const blocked = new Map();
+  for (const q of policy.quarantines) {
+    if (q.code !== "identity-unverified" || typeof q.slug !== "string" || typeof q.expectedSourceUrl !== "string" || blocked.has(q.slug))
+      throw new Error("Invalid map quarantine entry");
+    blocked.set(q.slug, q.expectedSourceUrl);
+  }
   for (const file of files) {
     const manifest = JSON.parse(readFileSync(join(directory, file), "utf8"));
     const { restaurant } = manifest;
+    if (blocked.has(restaurant?.slug)) {
+      if (manifest.menuSource?.url !== blocked.get(restaurant.slug)) throw new Error("Quarantined map identity changed: " + restaurant.slug);
+      continue;
+    }
     const row = coordinateRow(restaurant);
     if (!row) continue;
     if (seen.has(row[0])) throw new Error("Duplicate restaurant coordinate identity: " + row[0]);
@@ -48,8 +92,15 @@ export function collectCoordinateRows(directory = catalogDir, includeMenuSources
       if (menuSource) menuSources.push(menuSource);
     }
   }
+  const registry = directory === catalogDir ? JSON.parse(readFileSync(packageRegistryPath, "utf8")) : {version: 1, venues: []};
+  const packages = reviewedPackageCoordinateRows(registry, rows, new Set(blocked.keys()));
+  for (const entry of packages) {
+    rows.push(entry.row);
+    if (includeMenuSources) menuSources.push(entry.menuSource);
+  }
   rows.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
-  return includeMenuSources ? { rows, catalogCount: files.length, menuSources } : { rows, catalogCount: files.length };
+  const catalogCount = files.length + packages.length;
+  return includeMenuSources ? { rows, catalogCount, menuSources } : { rows, catalogCount };
 }
 
 export function renderCoordinateModule(rows) {

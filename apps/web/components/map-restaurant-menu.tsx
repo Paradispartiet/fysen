@@ -5,7 +5,10 @@ import { withPublicBasePath } from "../lib/public-path";
 import styles from "./restaurant-map.module.css";
 import visualStyles from "./map-restaurant-menu.module.css";
 import { DishEditorialImage, findDishImage } from "./dish-editorial-image";
-import { loadStaticMapIndex, staticRestaurantMenu } from "../lib/static-map-menu";
+import { loadStaticMapIndex, staticRestaurantMenu, staticRestaurantTastingMenus } from "../lib/static-map-menu";
+import type { TastingMenuOffer } from "@fysen/contracts";
+import { parseRestaurantTastingMenus } from "../lib/restaurant-tasting-menus";
+import { RestaurantTastingMenus } from "./restaurant-tasting-menus";
 
 type Item = { name: string; price: string; sourceUrl: string; date: string };
 function isItem(value: unknown): value is Item {
@@ -19,6 +22,8 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<Item[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [offers, setOffers] = useState<TastingMenuOffer[]>([]);
+  const [now, setNow] = useState(() => new Date());
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"all" | "photos">("all");
   const [attempt, setAttempt] = useState(0);
@@ -27,8 +32,9 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
+    setOffers([]);
     if (staticPreview) {
-      loadStaticMapIndex().then(index => { if (!controller.signal.aborted) setItems(staticRestaurantMenu(index, slug)); })
+      loadStaticMapIndex().then(index => { if (!controller.signal.aborted) { setItems(staticRestaurantMenu(index, slug)); setOffers(staticRestaurantTastingMenus(index, slug)); setNow(new Date()); } })
         .catch(() => { if (!controller.signal.aborted) setFailed(true); });
       return () => controller.abort();
     }
@@ -40,16 +46,26 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
       if (!payload || typeof payload !== "object") throw new Error("Invalid menu response");
       const value = payload as Record<string, unknown>;
       if (value.restaurant !== slug || value.realtime !== false || !Array.isArray(value.items) || !value.items.every(isItem)) throw new Error("Invalid menu response");
-      if (!controller.signal.aborted) setItems(value.items);
+      if (!controller.signal.aborted) {
+        setItems(value.items);
+        setOffers(parseRestaurantTastingMenus(value.tastingMenus, slug));
+        setNow(new Date());
+      }
     }).catch(() => { if (!controller.signal.aborted) setFailed(true); });
     return () => controller.abort();
   }, [open, slug, staticPreview, attempt]);
+  useEffect(() => {
+    if (!open) return;
+    const timer = window.setInterval(() => setNow(new Date()), 60_000);
+    return () => window.clearInterval(timer);
+  }, [open]);
   const matches = items?.filter(item => item.name.toLocaleLowerCase("nb-NO").includes(query.trim().toLocaleLowerCase("nb-NO")));
   const photoCount = matches?.filter(item => Boolean(findDishImage(null, item.name))).length ?? 0;
   const filtered = view === "photos" ? matches?.filter(item => Boolean(findDishImage(null, item.name))) : matches;
-  return <section className={styles.fullMenu} aria-label="Registrerte retter">
+  return <section className={styles.fullMenu} aria-label="Registrert meny">
     <button className={styles.more} type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? "Skjul registrert meny" : "Vis registrert meny"}</button>
     {open && <>
+      <RestaurantTastingMenus offers={offers} now={now} />
       {failed ? <p role="status">Kunne ikke hente menyen. Bruk menykilden eller <button type="button" onClick={() => { setFailed(false); setItems(null); setAttempt(n => n + 1); }}>prøv igjen</button>.</p> : items === null ? <p role="status">Henter meny…</p> : items.length === 0 ? <p>Ingen registrerte retter for dette spisestedet. Se menykilden hvis tilgjengelig.</p> : <>
         <p>{items.length} registrerte retter. Kontroller aktuell meny hos restauranten.</p>
         <label className={styles.search}>Finn i menyen<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Søk etter rett" /></label>

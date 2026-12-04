@@ -29,6 +29,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup existing Node and pnpm
         uses: ./.github/actions/setup-node-pnpm
+      - name: Build shared contracts required by archive reader
+        run: pnpm --filter @fysen/contracts build
       - name: Verify current published archive fingerprint and quarantine
         env:
           FYSEN_ARCHIVE_LIVE_PROOF: "1"

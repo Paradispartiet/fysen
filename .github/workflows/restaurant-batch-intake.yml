@@ -7,6 +7,10 @@ on:
       - "apps/menu-worker/research/*.seed.json"
       - "apps/menu-worker/src/**"
       - "!apps/menu-worker/src/free-static-refresh*.ts"
+      # Archive-only writers have their own CI and package-admission proof.
+      - "!apps/menu-worker/src/free-package-archive.ts"
+      - "!apps/menu-worker/src/free-package-archive-candidate.ts"
+      - "!apps/menu-worker/src/basso-package-archive-candidate.ts"
       - "!apps/menu-worker/src/**/*.test.ts"
       - "packages/menu-core/src/**"
       - "!packages/menu-core/src/**/*.test.ts"
