@@ -744,7 +744,8 @@ test("Independent and smaller-chain logo originals match only reviewed restauran
   for(const e of entries) {
     const v=restaurantVisuals({name:e.name,address:e.address});
     assert.equal(v?.logo,e.logo);
-    assert.equal(v.exterior,null);
+    const expectedExterior = e.name === "Brasserie France" ? "/restaurants/brasserie-france/exterior.jpg" : e.name === "Statholdergaarden" ? "/restaurants/statholdergaarden/exterior.jpg" : null;
+    assert.equal(v.exterior,expectedExterior);
     assert.equal(v.interior,null);
     assert.equal(restaurantCardLogoBackground(v),e.backing==="dark"?"#242424":"#f5f2ec");
     assert.deepEqual(restaurantMarkerArtwork(v),e.markerLogo?{logo:e.markerLogo,backing:e.markerBacking}:null);
@@ -765,4 +766,48 @@ test("Four additional branches use corroborated existing logo originals and scop
     assert.equal(restaurantVisuals({name:e.name,address:"Unknown street 99"}),null);
     assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
   }
+});
+
+test("punjab-tandoori historical photo retains identity and attribution", () => {
+  const p=restaurantVisuals({name:"Punjab Tandoori",address:"Grønland 24, 0188 Oslo"});
+  assert.equal(p?.exterior,"/restaurants/punjab-tandoori/exterior.jpg");
+  assert.equal(p?.exteriorOriginal,"/restaurants/punjab-tandoori/exterior.jpg");
+  assert.equal(p?.exteriorLabel,"Historisk fasade");
+  assert.equal(p?.sourceUrl,"https://commons.wikimedia.org/wiki/File:Punjab_Tandoori_-_2017-02-12.jpg");
+  assert.equal(p?.photoCredit,"Kjetil Ree");
+  assert.equal(p?.photoDate,"2017-02-12");
+  assert.equal(p?.licenseUrl,"https://creativecommons.org/licenses/by-sa/3.0/");
+  assert.equal(p?.licenseLabel,"CC BY-SA 3.0");
+  assert.equal(restaurantVisuals({name:"Punjab Tandoori",address:"Wrong address"}),null);
+  assert.equal(restaurantVisuals({name:"Wrong restaurant",address:"Grønland 24, 0188 Oslo"}),null);
+});
+
+test("brasserie-france historical photo retains identity and attribution", () => {
+  const p=restaurantVisuals({name:"Brasserie France",address:"Øvre Slottsgate 16, 0157 Oslo"});
+  assert.equal(p?.exterior,"/restaurants/brasserie-france/exterior.jpg");
+  assert.equal(p?.exteriorOriginal,"/restaurants/brasserie-france/exterior.jpg");
+  assert.equal(p?.exteriorLabel,"Historisk fasade");
+  assert.equal(p?.sourceUrl,"https://commons.wikimedia.org/wiki/File:%C3%98vre_Slottsgate_16.jpg");
+  assert.equal(p?.photoCredit,"Jan-Tore Egge");
+  assert.equal(p?.photoDate,"2019-04-24");
+  assert.equal(p?.licenseUrl,"https://creativecommons.org/licenses/by-sa/4.0/");
+  assert.equal(p?.licenseLabel,"CC BY-SA 4.0");
+  assert.ok(p.logo);
+  assert.equal(restaurantVisuals({name:"Brasserie France",address:"Wrong address"}),null);
+  assert.equal(restaurantVisuals({name:"Wrong restaurant",address:"Øvre Slottsgate 16, 0157 Oslo"}),null);
+});
+
+test("statholdergaarden historical photo retains identity and attribution", () => {
+  const p=restaurantVisuals({name:"Statholdergaarden",address:"Rådhusgate 11, 0151 Oslo"});
+  assert.equal(p?.exterior,"/restaurants/statholdergaarden/exterior.jpg");
+  assert.equal(p?.exteriorOriginal,"/restaurants/statholdergaarden/exterior.jpg");
+  assert.equal(p?.exteriorLabel,"Historisk bygningsfoto");
+  assert.equal(p?.sourceUrl,"https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg");
+  assert.equal(p?.photoCredit,"Mahlum");
+  assert.equal(p?.photoDate,"2007-02-04");
+  assert.equal(p?.licenseUrl,"https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg#Licensing");
+  assert.equal(p?.licenseLabel,"PD-self");
+  assert.ok(p.logo);
+  assert.equal(restaurantVisuals({name:"Statholdergaarden",address:"Wrong address"}),null);
+  assert.equal(restaurantVisuals({name:"Wrong restaurant",address:"Rådhusgate 11, 0151 Oslo"}),null);
 });

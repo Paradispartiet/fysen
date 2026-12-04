@@ -1,0 +1,21 @@
+{
+  "slug": "brasserie-france-oslo",
+  "name": "Brasserie France",
+  "address": "Øvre Slottsgate 16, 0157 Oslo",
+  "directory": "brasserie-france",
+  "width": 2148,
+  "height": 3821,
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C3%98vre_Slottsgate_16.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/%C3%98vre_Slottsgate_16.jpg",
+  "photoCredit": "Jan-Tore Egge",
+  "photoDate": "2019-04-24",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenseLabel": "CC BY-SA 4.0",
+  "exteriorLabel": "Historisk fasade",
+  "note": "Restaurantens skilt og fasade.",
+  "file": "brasserie-france-exterior.jpg",
+  "sha256": "01d1edbf89e15ed5309136cf9c55e0fceaeab64449c06df4fa262d419e88bc61",
+  "bytes": 2578844,
+  "status": "original unchanged; historical",
+  "artifactId": 15883734850
+}
