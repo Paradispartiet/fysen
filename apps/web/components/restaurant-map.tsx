@@ -13,14 +13,18 @@ import { GlobalHeader } from "./global-header";
 import { restaurantVisuals, restaurantMarkerArtwork } from "../lib/restaurant-visuals";
 import { ExploreRestaurantPhoto, restaurantExplorePhoto } from "./explore-restaurant-photo";
 import { MapRestaurantArtwork } from "./map-restaurant-artwork";
-import { MenuOrderingNotice } from "./menu-ordering-notice";
 import { MapRestaurantMenu } from "./map-restaurant-menu";
+import { MenuOrderingNotice } from "./menu-ordering-notice";
+import { restaurantProfiles } from "../lib/restaurant-menu-source-data";
+import { findRestaurantProfileFacts } from "../lib/restaurant-profile-facts";
 import { ahaMinMatPilotEnabled } from "../lib/aha-min-mat-pilot";
 import { SaveMinMatButton } from "./save-min-mat-button";
 import { ShareRestaurantList, ImportRestaurantList } from "./share-restaurant-list";
 import { MapRestaurantLists } from "./map-restaurant-lists";
 import { restaurantListsKey, parseRestaurantLists, removeRestaurantList, importSharedRestaurantList, type RestaurantList } from "../lib/map-restaurant-lists.mjs";
 import { restaurantFavoritesKey, parseRestaurantFavorites, toggleRestaurantFavorite } from "../lib/map-favorites.mjs";
+
+const profileBySlug = new Map(restaurantProfiles);
 
 export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode = "map", standalone = false, directory = false }: { rows: readonly CoordinateRow[]; dishQuery?: string; evidence?: MapEvidenceBySlug; initialMode?: "map" | "list"; standalone?: boolean; directory?: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
@@ -146,6 +150,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const current = filtered.features.find(f => f.id === selected);
   const effectiveEvidence = hasMenuFilter && filterIndex ? filterIndex : evidence;
   const currentEvidence = current && Object.hasOwn(effectiveEvidence, current.id) ? effectiveEvidence[current.id] ?? [] : [];
+  const profile = current ? profileBySlug.get(current.id) : undefined;
+  const facts = current ? findRestaurantProfileFacts({ ...current.properties, slug: current.id }) : undefined;
+  const website = facts?.website ?? profile?.website;
+  const menuSources = [...new Set(currentEvidence.map(entry => entry.sourceUrl))];
 
   useEffect(() => {
     if (!mapActivated) return;
@@ -309,22 +317,30 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
         {mapActivated && <iframe key={mapAttempt} ref={frame} title="Fysens restaurantkart" sandbox="allow-scripts" srcDoc={fysenMapFrame} className={styles.map} hidden={mode === "list"} />}
         {mode === "map" && status === "error" && <p className={styles.notice} role="status">Bakgrunnskartet er ikke tilgjengelig akkurat nå. Restaurantlisten fungerer fortsatt. <button type="button" className={styles.more} onClick={retryMap}>Prøv kartet igjen</button> <button type="button" className={styles.more} onClick={() => { setImmersive(false); setMode("list"); }}>Vis liste</button></p>}
         {current && <article ref={restaurantPage} tabIndex={-1} className={styles.selected} aria-labelledby="restaurant-page-title">
-          <div className={styles.cardIdentity}><h2 id="restaurant-page-title">{current.properties.name}</h2><p>{current.properties.address}</p></div>
+          <div className={styles.cardIdentity}><span className={styles.profileEyebrow}>{facts?.cuisine ?? "Restaurant"} · Oslo</span><h2 id="restaurant-page-title">{current.properties.name}</h2><p>{current.properties.address}</p></div>
           <button className={styles.cardClose} type="button" onClick={closeRestaurant} aria-label={directory ? "Til alle restauranter" : "Lukk restaurantsiden"}>{directory ? "Alle restauranter" : "Lukk"}</button>
+          {facts?.identity && <section className={styles.profileInfo} aria-label="Restaurantidentitet"><h3>{facts.identity.status === "former-name" ? "Tidligere restaurantnavn" : "Restaurantidentitet ikke avklart"}</h3><p>{facts.identity.note}</p><a href={facts.identity.source} target="_blank" rel="noopener noreferrer">Kilde ↗</a>{facts.identity.relatedSlug && <p><a href={withPublicBasePath("/restauranter") + "?" + new URLSearchParams({ restaurant: facts.identity.relatedSlug })}>Se Lai Zai →</a></p>}</section>}
           <MapRestaurantArtwork key={current.id} restaurant={current.properties} />
+          {facts && !facts.identity && <section className={styles.profileInfo} aria-label="Om restauranten">
+            <h3>Om restauranten</h3>{facts.description && <p>{facts.description}</p>}
+            <div className={styles.sourceLinks}>{facts.phone && <a href={"tel:" + facts.phone}>Ring {facts.phone}</a>}{facts.email && <a href={"mailto:" + facts.email}>E-post</a>}{facts.galleryUrl && <a href={facts.galleryUrl} target="_blank" rel="noopener noreferrer">Restaurantens egne bilder ↗</a>}</div>
+            {facts.hours && <><h4>Åpningstider</h4><dl className={styles.profileHours}>{facts.hours.map(row => <div key={row.days}><dt>{row.days}</dt><dd>{row.time}</dd></div>)}</dl></>}{facts.hoursNote && <p>{facts.hoursNote}</p>}
+            <p><small><a href={facts.source} target="_blank" rel="noopener noreferrer">Kilde til restaurantopplysninger ↗</a> · Kontrollert <time dateTime={facts.checkedAt}>{facts.checkedAt}</time></small></p>
+          </section>}
           <div className={styles.cardActions}>
-          {current.id === "kaffistova-oslo" && <>
-            <a href="https://www.bondeheimen.no/kaffistova/heim" target="_blank" rel="noopener noreferrer">Nettside ↗</a>
-            <a href="https://www.bondeheimen.no/kaffistova/menyar" target="_blank" rel="noopener noreferrer">Restaurantens meny ↗</a>
-          </>}
+          {website && !facts?.identity && <a href={website} target="_blank" rel="noopener noreferrer">Nettside ↗</a>}
+          {facts?.orderUrl && <a href={facts.orderUrl} target="_blank" rel="noopener noreferrer">Bestill mat ↗</a>}
+          {!facts?.identity && profile?.actions.filter(action => action.url !== facts?.orderUrl).map(action => <a key={action.type + action.url} href={action.url} target="_blank" rel="noopener noreferrer">{action.type === "booking" ? "Bordbestilling ↗" : "Bestill mat ↗"}</a>)}
           <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Fjern favoritt" : "♡ Lagre restaurant"}</button>
           <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
           <a href={withPublicBasePath(directory ? "/kart" : "/restauranter") + "?" + new URLSearchParams({ restaurant: current.id })}>{directory ? "Vis på kartet" : "Åpne restaurantens side"}</a>
           </div>
+          {menuSources.length > 0 && <section className={styles.profileInfo} aria-label="Restaurantinformasjon"><h3>Menykilder</h3><div className={styles.sourceLinks}>{menuSources.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">Se meny hos kilden{menuSources.length > 1 ? " " + (index + 1) : ""} ↗</a>)}</div></section>}
+          {facts?.identity && <p className={styles.profileInfo}>Menyarkiv for {current.properties.name} – ikke bekreftet som meny for et aktivt fysisk spisested.</p>}
           <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />
-          {currentEvidence.length > 0 && <MenuOrderingNotice slug={current.id} />}
-          {currentEvidence.length > 0 && <ul className={styles.evidence}>
-            {currentEvidence.map((entry, index) => <li key={entry.sourceUrl + entry.name + index}>
+          {currentEvidence.some(entry => entry.origin !== "catalog") && <MenuOrderingNotice slug={current.id} />}
+          {currentEvidence.some(entry => entry.origin !== "catalog") && <ul className={styles.evidence}>
+            {currentEvidence.filter(entry => entry.origin !== "catalog").map((entry, index) => <li key={entry.sourceUrl + entry.name + index}>
               {entry.origin !== "catalog" && <strong>{entry.name}{entry.price ? " · " + entry.price : ""}</strong>}
               {entry.date && <span>{entry.origin === "archive" ? "Meny sist registrert" : "Meny sist kontrollert"} <time dateTime={entry.date}>{entry.date.slice(0, 10)}</time></span>}
               <a href={entry.sourceUrl} target="_blank" rel="noreferrer">Se meny ↗</a>

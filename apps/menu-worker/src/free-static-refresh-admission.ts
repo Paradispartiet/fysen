@@ -35,6 +35,19 @@ function urlKey(value: string): string {
   catch { return value; }
 }
 
+// Do not allow subsequent generic recovery to silently remove Keyser's
+// source-backed ordering restrictions after initial admission.
+export function assertReviewedFreeOrderingConditions(
+  entry: Admission, observations: readonly MenuObservedItem[],
+): void {
+  if (entry.restaurant.slug !== "keyser-social-oslo") return;
+  if (entry.menuSource.url !== "https://keysersocial.no/meny" ||
+      observations.length === 0 || observations.some(item =>
+        item.description !== "À la carte mandag–onsdag. Torsdag–lørdag kun smaksmenyer; søndag omakase.")) {
+    throw new Error("Quality check rejected updated menu: Keyser requires the source-backed ordering restriction");
+  }
+}
+
 // Only called after fresh extraction and quality checks. Preserve every
 // existing positional ID and all quarantine records; never reuse predecessor IDs.
 export function appendReviewedFreeAdmission(
@@ -51,11 +64,7 @@ export function appendReviewedFreeAdmission(
         !Number.isSafeInteger(item.priceMinor) || item.priceMinor < 0)) {
     throw new Error("Admission requires a complete priced NOK menu");
   }
-  // Keyser's ordering restrictions must be retained in every observed dish.
-  if (r.slug === "keyser-social-oslo" && observations.some(item =>
-    item.description !== "À la carte mandag–onsdag. Torsdag–lørdag kun smaksmenyer; søndag omakase.")) {
-    throw new Error("Keyser admission requires the source-backed ordering restriction");
-  }
+  assertReviewedFreeOrderingConditions(entry, observations);
   if (index.sources.some(source => urlKey(source[1]) === urlKey(m.url))) {
     throw new Error("Admission source already belongs to a public identity");
   }

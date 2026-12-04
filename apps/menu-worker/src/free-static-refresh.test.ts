@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MenuObservedItem } from "@fysen/menu-core";
 import { assertFreeIndexCurrencies, classifyFreeSourceFailure, findMatchingFreeSourceIndex, prioritizeEditedFreeSources, readRecentCatalogEdits, prioritizeOneRecoverableFreeQualityFailure, prioritizeUnpublishedMenuMigrations, quarantineUnverifiedFreeSource, recordFreeSourceFailure, replaceOneSource, publishedFreeObservationTime, retainPublishableFreeMenuObservations, selectBoundedFreeRefreshEntries, type FreeIndex, type FreeSourceFailure } from "./free-static-refresh-core.js";
-import { appendReviewedFreeAdmission, approvedFreeAdmission, admissionRetryDue } from "./free-static-refresh-admission.js";
+import { appendReviewedFreeAdmission, approvedFreeAdmission, admissionRetryDue, assertReviewedFreeOrderingConditions } from "./free-static-refresh-admission.js";
 import type { RestaurantOnboardingManifest } from "./onboarding-manifest.js";
 const baseline: FreeIndex = {
   version: 1, archiveDate: "2026-11-02",
@@ -485,5 +485,10 @@ describe("Reviewed Keyser admission", () => {
     expect(next.items.filter(row => row[0] === baseline.sources.length).every(row => row[6] === description)).toBe(true);
     expect(() => appendReviewedFreeAdmission(baseline, entry, observedAt, observations.map(row => ({...row, description: null})), {})).toThrow(/ordering restriction/u);
     expect(approvedFreeAdmission({...entry, menuSource:{...entry.menuSource,url:"https://keysersocial.no/meny/"}})).toBe(false);
+    expect(() => assertReviewedFreeOrderingConditions(entry, observations)).not.toThrow();
+    expect(() => assertReviewedFreeOrderingConditions(entry, observations.map(row => ({...row,description:null})))).toThrow(/ordering restriction/u);
+    expect(() => assertReviewedFreeOrderingConditions(entry, [])).toThrow(/ordering restriction/u);
+    expect(() => assertReviewedFreeOrderingConditions({...entry,menuSource:{...entry.menuSource,url:"https://keysersocial.no/meny/"}},observations)).toThrow(/ordering restriction/u);
+    expect(() => assertReviewedFreeOrderingConditions({...entry,restaurant:{...entry.restaurant,slug:"other-oslo"}},[])).not.toThrow();
   });
 });

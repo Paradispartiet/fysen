@@ -176,7 +176,6 @@ export const restaurantCoordinateRows: readonly (readonly [string, string, strin
   ["jordal-haveli-oslo","Jordal Haveli","Strømsveien 22A, 0657 Oslo",59.90887796488801,10.786434157120249],
   ["jordbarpikene-byporten-oslo","Jordbærpikene Byporten","Jernbanetorget 6, 0154 Oslo",59.911771086559426,10.7515529777059],
   ["kaffistova-oslo","Kaffistova","Rosenkrantz' gate 8, 0159 Oslo",59.9146066632061,10.739877708926098],
-  ["kagayaki-oslo","Kagayaki","Parkveien 1B, 0350 Oslo",59.92238570256358,10.73167429316301],
   ["kai-sushi-hasle-oslo","Kai Sushi","Hasleveien 10, 0571 Oslo",59.927894,10.7792551],
   ["kain-neo-filipino-bistro-oslo","Kain Neo-Filipino Bistro","Hammersborggata 9, 0181 Oslo",59.91503,10.75209],
   ["kamay-sushi-oslo","Kamay Sushi","C. J. Hambros plass 2, 0164 Oslo",59.9160025849053,10.741086611182531],
