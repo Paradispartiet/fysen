@@ -102,3 +102,18 @@ test("seventh group distinguishes kitchen times, order times and secondary sourc
   }
   assert.match(restaurantProfileFacts["sushihjornet-adamstuen-oslo"].hoursNote, /95A/);
 });
+
+test("eighth group preserves migrated IDs and avoids unverified identity or venue hours", () => {
+  const moved = restaurantProfileFacts["der-peppern-gror-bogstadveien-oslo"];
+  assert.equal(moved.name, "Der Peppern Gror Aker Brygge");
+  assert.equal(moved.hours, undefined);
+  const via = restaurantProfileFacts["der-peppern-gror-via-village-oslo"];
+  assert.equal(via.phone, undefined);
+  assert.equal(via.hours, undefined);
+  assert.match(via.hoursNote, /Rådhusplassens adresse/);
+  const himalayan = restaurantProfileFacts["himalayan-nepalese-restaurant-oslo"];
+  assert.equal(himalayan.identity.status, "unresolved");
+  assert.equal(himalayan.phone, undefined);
+  assert.equal(restaurantProfileFacts["aandaz-pakistani-fine-dine-oslo"].hours, undefined);
+  assert.match(restaurantProfileFacts["karachi-street-food-stovner-oslo"].hoursNote, /neste kalenderdag/);
+});
