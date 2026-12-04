@@ -63,6 +63,7 @@ export function reviewedPackageCoordinateRows(registry, existingRows, blockedSlu
     if (entry.kind !== "tasting_menu_only" || entry.status !== "approved" ||
         !row || r.slug !== "basso-social-oslo" || r.name !== "Basso Social Oslo" ||
         r.address !== "Storgata 10B, 0155 Oslo" ||
+        r.websiteUrl !== "https://bassosocial.no/basso-social-oslo/" ||
         entry.menuSourceUrl !== "https://bassosocial.no/meny/" ||
         proof?.provider !== "Kartverket Adresser API v1" ||
         proof.matchedAddress !== "Storgata 10B" || proof.kommunenummer !== "0301" ||
@@ -76,7 +77,9 @@ export function reviewedPackageCoordinateRows(registry, existingRows, blockedSlu
       ["bassosocial", "bassosocialoslo"].includes(key(old[1])) ||
       ["storgata10", "storgata10b"].includes(key(old[2].split(",")[0]))))
       throw new Error("Competing package-only map identity");
-    result.push({row, menuSource: [r.slug, entry.menuSourceUrl]});
+    const profile = restaurantProfile({restaurant:r,actions:[]});
+    if (!profile || profile[0] !== r.slug || !profile[1].website) throw new Error("Invalid package-only restaurant profile");
+    result.push({row, menuSource: [r.slug, entry.menuSourceUrl], profile});
   }
   return result;
 }
@@ -118,7 +121,10 @@ export function collectCoordinateRows(directory = catalogDir, includeMenuSources
   const packages = reviewedPackageCoordinateRows(registry, rows, new Set(blocked.keys()));
   for (const entry of packages) {
     rows.push(entry.row);
-    if (includeMenuSources) menuSources.push(entry.menuSource);
+    if (includeMenuSources) {
+      menuSources.push(entry.menuSource);
+      profiles.push(entry.profile);
+    }
   }
   rows.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
   const catalogCount = files.length + packages.length;

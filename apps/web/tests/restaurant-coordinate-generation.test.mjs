@@ -32,10 +32,16 @@ test("reviewed identity quarantine removes Kagayaki from both map and menu-sourc
 });
 test("package-only coordinates require explicit reviewed registry evidence", () => {
   // Synthetic fixture only, not coordinates for publication.
-  const restaurant={slug:"basso-social-oslo",name:"Basso Social Oslo",address:"Storgata 10B, 0155 Oslo",city:"Oslo",countryCode:"NO",latitude:59.91,longitude:10.75};
+  const restaurant={slug:"basso-social-oslo",name:"Basso Social Oslo",address:"Storgata 10B, 0155 Oslo",city:"Oslo",countryCode:"NO",latitude:59.91,longitude:10.75,websiteUrl:"https://bassosocial.no/basso-social-oslo/"};
   const entry={kind:"tasting_menu_only",status:"approved",restaurant,menuSourceUrl:"https://bassosocial.no/meny/",archiveSha256:"a".repeat(64),coordinateProof:{provider:"Kartverket Adresser API v1",matchedAddress:"Storgata 10B",kommunenummer:"0301",postnummer:"0155",latitude:59.91,longitude:10.75,checkedAt:"2026-12-03T12:00:00Z",artifactUrl:"https://github.com/Paradispartiet/fysen/actions/runs/1/artifacts/2"}};
   const registry={version:1,venues:[entry]};
-  assert.equal(reviewedPackageCoordinateRows(registry,[],new Set())[0].row[0],restaurant.slug);
+  const [verified] = reviewedPackageCoordinateRows(registry,[],new Set());
+  assert.equal(verified.row[0],restaurant.slug);
+  assert.deepEqual(verified.profile,[restaurant.slug,{website:restaurant.websiteUrl,actions:[]}]);
+  assert.deepEqual(verified.menuSource,[restaurant.slug,entry.menuSourceUrl]);
+  for (const websiteUrl of [undefined,"javascript:alert(1)","https://example.org/","https://bassosocial.no/"]) {
+    assert.throws(()=>reviewedPackageCoordinateRows({version:1,venues:[{...entry,restaurant:{...restaurant,websiteUrl}}]},[],new Set()));
+  }
   assert.throws(()=>reviewedPackageCoordinateRows(registry,[],new Set([restaurant.slug])));
   assert.throws(()=>reviewedPackageCoordinateRows(registry,[[restaurant.slug,"Other","Other 1",59.91,10.75]],new Set()));
   assert.throws(()=>reviewedPackageCoordinateRows({version:1,venues:[{...entry,status:"pending"}]},[],new Set()));
@@ -46,6 +52,8 @@ test("restaurant profiles only expose eligible catalog identities and safe URLs"
   const { profiles, rows } = collectCoordinateRows(undefined, true);
   const bySlug = new Map(profiles);
   assert.ok(profiles.every(([slug]) => rows.some(row => row[0] === slug)));
+  assert.equal(profiles.length, rows.length, "Every eligible restaurant, including reviewed package-only venues, has a profile");
+  assert.equal(new Set(profiles.map(([slug]) => slug)).size, profiles.length);
   assert.equal(bySlug.has("kagayaki-oslo"), false);
   assert.equal(bySlug.get("kaffistova-oslo").website, "https://www.bondeheimen.no/kaffistova/heim");
   assert.deepEqual(bySlug.get("viet-food-grunerlokka-oslo"), { website: null, actions: [] });
