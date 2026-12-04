@@ -428,6 +428,381 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "hoursNote": "Telefonnummeret er felles for de tre avdelingene.",
     "website": "https://tasty-thai.no/avdelinger/"
   },
+  "egon-byporten-oslo": {
+    "name": "Egon Byporten",
+    "address": "Jernbanetorget 6, 0154 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://ordering.egon.no/restaurant/?id=4676",
+    "cuisine": "Familierestaurant",
+    "description": "Familierestaurant ved Oslo S og Byporten, med eget frokosttilbud.",
+    "phone": "+4723362046",
+    "email": "byporten@egon.no",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "10.00–23.00"
+      },
+      {
+        "days": "Fredag",
+        "time": "10.00–23.30"
+      },
+      {
+        "days": "Lørdag",
+        "time": "11.00–23.30"
+      },
+      {
+        "days": "Søndag",
+        "time": "11.00–23.00"
+      }
+    ],
+    "hoursNote": "Frokost serveres separat mandag–fredag 06.30–10.00 og lørdag–søndag 07.00–11.00. Se nettsiden for avvik.",
+    "website": "https://egon.no/restauranter/oslo/egon-byporten",
+    "galleryUrl": "https://egon.no/restauranter/oslo/egon-byporten"
+  },
+  "egon-karl-johan-oslo": {
+    "name": "Egon Karl Johan",
+    "address": "Karl Johans gate 37, 0162 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://ordering.egon.no/restaurant/?id=4680",
+    "cuisine": "Familierestaurant",
+    "description": "Sentral restaurant ved Spikersuppa, med uteservering.",
+    "phone": "+4722417790",
+    "email": "karljohan@egon.no",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "10.00–23.30"
+      },
+      {
+        "days": "Søndag",
+        "time": "11.00–23.00"
+      }
+    ],
+    "hoursNote": "Ordinære åpningstider. Se avdelingens nettside for avvik.",
+    "website": "https://egon.no/restauranter/oslo/egon-karl-johan",
+    "galleryUrl": "https://egon.no/restauranter/oslo/egon-karl-johan"
+  },
+  "egon-nordstrand-oslo": {
+    "name": "Egon Nordstrand",
+    "address": "Ekebergveien 228B, 1162 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://ordering.egon.no/restaurant/?id=3106",
+    "cuisine": "Familierestaurant",
+    "description": "Kjedens første restaurant, åpnet i 1984 på Sæter. To uteserveringer.",
+    "phone": "+4722295588",
+    "email": "nordstrand@egon.no",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "10.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "11.00–23.00"
+      }
+    ],
+    "hoursNote": "Ordinære åpningstider. Se avdelingens nettside for avvik.",
+    "website": "https://egon.no/restauranter/oslo/egon-nordstrand",
+    "galleryUrl": "https://egon.no/restauranter/oslo/egon-nordstrand"
+  },
+  "egon-storo-oslo": {
+    "name": "Egon Storo",
+    "address": "Vitaminveien 9-11, 0485 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://ordering.egon.no/restaurant/?id=4521",
+    "cuisine": "Familierestaurant",
+    "description": "Familierestaurant ved Storo Storsenter, med egen barnekrok.",
+    "phone": "+4721420230",
+    "email": "storo@egon.no",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "10.00–23.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "10.00–00.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "11.00–23.00"
+      }
+    ],
+    "hoursNote": "Ordinære åpningstider. Se avdelingens nettside for avvik.",
+    "website": "https://egon.no/restauranter/oslo/egon-storo",
+    "galleryUrl": "https://egon.no/restauranter/oslo/egon-storo"
+  },
+  "egon-ulleval-oslo": {
+    "name": "Egon Ullevål",
+    "address": "Sognsveien 77C, 0855 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://ordering.egon.no/restaurant/?id=4523",
+    "cuisine": "Familierestaurant",
+    "description": "Restaurant ved Ullevaal stadion med pizzabuffet, barnekrok og uteservering.",
+    "phone": "+4792022777",
+    "email": "ullevaal@egon.no",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "10.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "11.00–23.00"
+      }
+    ],
+    "hoursNote": "Ordinære åpningstider. Se avdelingens nettside for avvik.",
+    "website": "https://egon.no/restauranter/oslo/egon-ullevaal",
+    "galleryUrl": "https://egon.no/restauranter/oslo/egon-ullevaal"
+  },
+  "bambus-byporten-oslo": {
+    "name": "Bambus Byporten",
+    "address": "Biskop Gunnerus' gate 6, 0155 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.bambussushi.no/restauranter/byporten-sushi/",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Sushi og takeaway på Byporten. Denne profilen gjelder sushiavdelingen, ikke Byporten Noodles.",
+    "phone": "+4747478568",
+    "email": "byporten@bambussushi.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "10.00–21.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "10.00–20.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "Normalt stengt"
+      }
+    ],
+    "hoursNote": "Særskilte juleåpningstider i desember 2026 er publisert på nettsiden.",
+    "website": "https://www.bambussushi.no/restauranter/byporten-sushi/",
+    "galleryUrl": "https://www.bambussushi.no/restauranter/byporten-sushi/"
+  },
+  "bambus-frogner-oslo": {
+    "name": "Bambus Frogner",
+    "address": "Niels Juels gate 29, 0257 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.bambussushi.no/restauranter/frognerveien/",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Sushi og varme retter på gateplan i Frognerveien-området.",
+    "phone": "+4795558071",
+    "email": "frogner@bambussushi.no",
+    "hours": [
+      {
+        "days": "Mandag–søndag",
+        "time": "15.00–22.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger 21.30. Stengt 24.–25. desember og 1. januar; 31. desember 15–21.",
+    "website": "https://www.bambussushi.no/restauranter/frognerveien/",
+    "galleryUrl": "https://www.bambussushi.no/restauranter/frognerveien/"
+  },
+  "bambus-lambertseter-oslo": {
+    "name": "Bambus Sushi Lambertseter Senter",
+    "address": "Cecilie Thoresens vei 21, 1153 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.bambussushi.no/restauranter/lambertseter-senter/",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Sushi og varme retter på gateplan ved Symra på Lambertseter senter.",
+    "phone": "+4748298942",
+    "email": "lambertseter@bambussushi.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "10.00–21.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "09.00–19.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "13.00–19.00"
+      }
+    ],
+    "hoursNote": "Se nettsiden for avvik.",
+    "website": "https://www.bambussushi.no/restauranter/lambertseter-senter/",
+    "galleryUrl": "https://www.bambussushi.no/restauranter/lambertseter-senter/"
+  },
+  "bambus-storo-oslo": {
+    "name": "Bambus Storo",
+    "address": "Vitaminveien 7, 0485 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.bambussushi.no/restauranter/thon-senter-storo/",
+    "cuisine": "Sushi og asiatisk mat",
+    "description": "Sushi og varme retter på Storo Storsenter, ved siden av BIT.",
+    "phone": "+4794893924",
+    "email": "storobutikk@bambussushi.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "10.00–21.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "10.00–19.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "Normalt stengt"
+      }
+    ],
+    "hoursNote": "Særskilte juleåpningstider i desember 2026 er publisert på nettsiden.",
+    "website": "https://www.bambussushi.no/restauranter/thon-senter-storo/",
+    "galleryUrl": "https://www.bambussushi.no/restauranter/thon-senter-storo/"
+  },
+  "peppes-pizza-ensjo-oslo": {
+    "name": "Peppes Pizza - Ensjø",
+    "address": "Rolf Hofmos gate 34, 0655 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen på Ensjø.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-grorud-oslo": {
+    "name": "Peppes Pizza Grorud",
+    "address": "Bergensveien 2A, 0963 OSLO",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen på Grorud.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-hauketo-oslo": {
+    "name": "Peppes Pizza Hauketo",
+    "address": "Nedre Prinsdals vei 1, 1266 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen på Hauketo.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-lambertseter-oslo": {
+    "name": "Peppes Pizza Lambertseter",
+    "address": "Oberst Rodes vei 42, 1152 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen på Lambertseter.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-loren-oslo": {
+    "name": "Peppes Pizza Løren",
+    "address": "Lørenveien 42, 0585 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen på Løren.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-nydalen-oslo": {
+    "name": "Peppes Pizza Nydalen",
+    "address": "Nydalsveien 36A, 0484 OSLO",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen i Nydalen.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-oslo-s-oslo": {
+    "name": "Peppes Pizza Oslo S",
+    "address": "Jernbanetorget 1, 0154 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://oslo-s.no/spisesteder/peppes-pizza/",
+    "cuisine": "Pizza",
+    "description": "Pizzeria i hovedhallen på Oslo S med tykkbunnet pizza, italiensk pizza og småretter.",
+    "phone": "+4722225555",
+    "email": "peppes@peppes.no",
+    "hours": [
+      {
+        "days": "Mandag–onsdag",
+        "time": "10.00–22.00"
+      },
+      {
+        "days": "Torsdag–lørdag",
+        "time": "10.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–21.00"
+      }
+    ],
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Se Oslo S for avvik.",
+    "galleryUrl": "https://oslo-s.no/spisesteder/peppes-pizza/",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-roa-oslo": {
+    "name": "Peppes Pizza Røa",
+    "address": "Griniveien 1, 0756 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen på Røa.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-skoyen-oslo": {
+    "name": "Peppes Pizza Skøyen",
+    "address": "Karenslyst Allé 18, 0278 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen på Skøyen.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-solli-plass-oslo": {
+    "name": "Peppes Pizza Solli plass",
+    "address": "Henrik Ibsens gate 100, 0255 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes startet sin norske restaurantvirksomhet på Solli i 1970.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-stortingsgata-oslo": {
+    "name": "Peppes Pizza Stortingsgata",
+    "address": "Stortingsgata 4, 0158 Oslo",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen i Stortingsgata.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
+  "peppes-pizza-tasen-oslo": {
+    "name": "Peppes Pizza Tåsen",
+    "address": "Tåsenveien 31A, 0870 OSLO",
+    "checkedAt": "2026-12-04",
+    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "cuisine": "Pizza",
+    "description": "Peppes-avdelingen på Tåsen.",
+    "phone": "+4722225555",
+    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "website": "https://live.peppes.no/about/restaurants"
+  },
 };
 
 export function findRestaurantProfileFacts(restaurant: { slug: string; name: string; address: string }): RestaurantProfileFacts | undefined {
