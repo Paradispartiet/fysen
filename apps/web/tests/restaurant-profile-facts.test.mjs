@@ -30,3 +30,18 @@ test("second profile group has exact identities and documented contact and servi
   assert.match(restaurantProfileFacts["frognerseteren-finstua-oslo"].hoursNote, /ikke Kafe Seterstua/);
   assert.match(restaurantProfileFacts["statholdergaarden-oslo"].hoursNote, /Sluttid ikke oppgitt/);
 });
+
+test("third group preserves distinct branch contact details and service hours", () => {
+  const slugs = ["hanami-tjuvholmen-oslo", "girotondo-youngs-gate-oslo", "delicatessen-aker-brygge-oslo", "delicatessen-grunerlokka-oslo", "delicatessen-majorstuen-oslo"];
+  const profiles = slugs.map(slug => restaurantProfileFacts[slug]);
+  for (const facts of profiles) {
+    assert.ok(facts.description && facts.hours?.length && facts.email && facts.phone);
+    assert.match(facts.phone, /^\+47\d{8}$/);
+    assert.equal(facts.identity, undefined);
+  }
+  assert.equal(new Set(profiles.map(facts => facts.phone)).size, slugs.length);
+  assert.equal(new Set(profiles.map(facts => facts.email)).size, slugs.length);
+  assert.match(profiles[0].hoursNote, /adventstiden/);
+  assert.match(profiles[1].hoursNote, /Kjøkkenets/);
+  assert.deepEqual(profiles.slice(2).map(facts => facts.hours.find(row => row.days.includes("søndag") || row.days === "Søndag").time), ["14.00–21.00", "12.00–22.00", "13.00–21.00"]);
+});
