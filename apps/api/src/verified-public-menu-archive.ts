@@ -287,7 +287,10 @@ export function archivedPublicSearch(
   const perRestaurant = new Map<string, number>();
   const seen = new Set<string>();
   for (const { row, source, restaurant } of matches) {
-    const key = restaurant[1] + ":" + row[2] + ":" + (row[3] ?? "unknown");
+    // Keep distinct Nordic service and portion offers at identical prices.
+    const key = archive.version === 2 && row[8] !== "NOK"
+      ? JSON.stringify([restaurant[1], row[2], row[3], row[4], row[5], row[6] ?? "", row[8]])
+      : restaurant[1] + ":" + row[2] + ":" + (row[3] ?? "unknown");
     if (seen.has(key) || (offset === undefined && (perRestaurant.get(restaurant[1]) ?? 0) >= 2)) continue;
     seen.add(key);
     perRestaurant.set(restaurant[1], (perRestaurant.get(restaurant[1]) ?? 0) + 1);

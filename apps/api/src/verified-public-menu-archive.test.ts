@@ -227,3 +227,25 @@ describe("Archive Matlyst pagination",()=>{
     expect(archivedPublicBrowse(archive,"Helsinki",0).dishes).toEqual([]);
   });
 });
+
+it("preserves distinct Nordic service offers at the same price while removing identical duplicates", () => {
+  const mixed = structuredClone(rawIndex);
+  mixed.version = 2;
+  mixed.items = mixed.items.map((row) => [...row, "NOK"]);
+  const ri = mixed.restaurants.length;
+  const si = mixed.sources.length;
+  mixed.restaurants.push(["Fixture Bistro", "fixture-bistro-dk", "Test 1", "København", ""]);
+  const date = "2026-11-25T12:00:00Z";
+  mixed.sources.push([ri, "https://example.org/danish", date], [ri, "https://example.org/danish", date]);
+  const lunch = [si, "Tre danske oste", "tre danske oste", 15000, "exact", null, "Lunsjmeny", "", "DKK"];
+  mixed.items.push(lunch, [...lunch],
+    [si + 1, "Tre danske oste", "tre danske oste", 15000, "exact", null, "Middagsmeny", "", "DKK"]);
+  const manifest = { ...metadata, version: 2, restaurants: mixed.restaurants.length,
+    sources: mixed.sources.length, dishes: mixed.items.length };
+  const parsed = parseVerifiedPublicArchive(manifest, mixed);
+  const rows = archivedPublicSearch(parsed, "tre danske oste", "København", 50, 0).results;
+  expect(rows).toHaveLength(2);
+  expect(rows.map((row) => row.priceNote).sort()).toEqual(["Lunsjmeny", "Middagsmeny"]);
+  expect(rows.every((row) => row.currency === "DKK" && row.priceMinor === 15000)).toBe(true);
+  expect(archivedPublicSearch(parsed, "tre danske oste", "Oslo").results).toHaveLength(0);
+});
