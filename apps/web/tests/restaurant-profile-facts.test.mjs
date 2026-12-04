@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { URL } from "node:url";
 import { findRestaurantProfileFacts, restaurantProfileFacts } from "../lib/restaurant-profile-facts.ts";
 
 test("curated profiles match exact catalog identity, not shared addresses", () => {
