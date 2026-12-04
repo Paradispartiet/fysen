@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths:
       - "apps/menu-worker/catalog/**"
+      - "apps/menu-worker/free-identity-quarantines.json"
+      - "apps/menu-worker/approved-package-venues.json"
+      - "apps/web/tests/restaurant-coordinate-generation.test.mjs"
       - "apps/web/scripts/generate-restaurant-coordinates.mjs"
       - "apps/web/scripts/export-restaurant-map.mjs"
       - "apps/web/lib/restaurant-visuals.ts"
@@ -28,7 +31,7 @@ jobs:
           node-version: "24"
       - name: Test and export public catalog coordinates
         run: |
-          node --test apps/web/tests/restaurant-map-export.test.mjs
+          node --test apps/web/tests/restaurant-map-export.test.mjs apps/web/tests/restaurant-coordinate-generation.test.mjs
           node apps/web/scripts/export-restaurant-map.mjs "$GITHUB_SHA" "$RUNNER_TEMP/restaurants.json"
       - name: Publish isolated map-data branch without deployment
         shell: bash
