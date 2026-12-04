@@ -62,3 +62,17 @@ test("fourth group records distinct branches and shared contact only where docum
   assert.match(thai[2].description, /Sushi by Chef Edu/);
   assert.match(dognvill[2].hoursNote, /én time før/);
 });
+
+test("fifth group preserves branch identities and distinguishes shared contact from local hours", () => {
+  const egon = ["byporten", "karl-johan", "nordstrand", "storo", "ulleval"].map(id => restaurantProfileFacts["egon-" + id + "-oslo"]);
+  const bambus = ["byporten", "frogner", "lambertseter", "storo"].map(id => restaurantProfileFacts["bambus-" + id + "-oslo"]);
+  const peppes = ["ensjo", "grorud", "hauketo", "lambertseter", "loren", "nydalen", "oslo-s", "roa", "skoyen", "solli-plass", "stortingsgata", "tasen"].map(id => restaurantProfileFacts["peppes-pizza-" + id + "-oslo"]);
+  assert.equal(new Set(egon.map(f => f.phone)).size, 5);
+  assert.equal(new Set(bambus.map(f => f.phone)).size, 4);
+  assert.equal(new Set(peppes.map(f => f.phone)).size, 1);
+  assert.ok([...egon, ...bambus].every(f => f.hours?.length && f.email));
+  assert.equal(peppes.filter(f => f.hours?.length).length, 1);
+  assert.ok(peppes.every(f => f.hoursNote.includes("felles kontakt")));
+  assert.match(bambus[0].description, /ikke Byporten Noodles/);
+  assert.match(egon[0].hoursNote, /Frokost serveres separat/);
+});
