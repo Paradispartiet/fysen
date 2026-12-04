@@ -1,0 +1,59 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "american-burgers-kiellands-plass-oslo",
+      "name": "American Burgers Kiellands Plass",
+      "catalog_address": "Waldemar Thranes gate 65B, 0173 Oslo",
+      "source_page": "https://www.americanburgers.no/",
+      "note": "Official footer visually confirms round red/blue logo; published 150x150 cropped rendition, not design master. Official site gives 65B; Brreg and Foodora give 65A. Hold address binding.",
+      "activation": false,
+      "files": [
+        {
+          "file": "american-burgers-kiellands-plass-oslo-1.png.bin",
+          "url": "https://www-static.americanburgers.no/wp-content/uploads/2023/06/cropped-Logo-American-burger-150x150.png",
+          "sha256": "196abe8427c5084a9e8bd02f90cfba94a931d41840a31a9dbb383f09d28cdc40",
+          "bytes": 17816,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "dumpling-as-oslo",
+      "name": "Dumpling AS",
+      "catalog_address": "Thorvald Meyers gate 26, 0555 Oslo",
+      "source_page": "https://www.dumplingas.no/om-oss",
+      "note": "Official page confirms exact address; visually verified handwritten wordmark. Eco Concepts design portfolio confirms identity; third-party listings give 26A. Preserve exact served bytes; card contrast and marker review pending.",
+      "activation": false,
+      "files": [
+        {
+          "file": "dumpling-as-oslo-1.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/65bd88de93ff06464acf2489/ef6063fc-419f-4759-877e-36a17c70d03a/Untitled-13.png",
+          "sha256": "b833e19683b2835510f100710c878699cb08a13a6aa9e554ec96bf73fbcb40ed",
+          "bytes": 143813,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "cru-oslo",
+      "name": "Cru",
+      "catalog_address": "Dronning Eufemias gate 6A, 0191 OSLO",
+      "source_page": "https://www.cru.no/",
+      "note": "Official page links CRU_LOGO.png; preview black on black, motif unconfirmed. Official contact text and Sixa give 6A, footer gives 6. Review alpha on light background. No activation.",
+      "activation": false,
+      "files": [
+        {
+          "file": "cru-oslo-1.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/698b72e0b80d9e42b325c0af/36af4860-3dda-4ed0-bd1c-f1cf8639bcc1/CRU_LOGO.png",
+          "sha256": "a263eead721717bba27cd8fb1bb5eba2f5b2b068b21e34109c05c33d74f5baa8",
+          "bytes": 93711,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
