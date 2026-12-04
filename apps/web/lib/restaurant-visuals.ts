@@ -844,6 +844,18 @@ const sushiDinnerLogo = {
   sourceUrl: "https://sushidinner.no/",
 } as const;
 
+const punjabTandooriPhoto = {
+  logo: null,
+  exterior: "/restaurants/punjab-tandoori/exterior.jpg",
+  exteriorOriginal: "/restaurants/punjab-tandoori/exterior.jpg",
+  exteriorLabel: "Historisk fasade",
+  interior: null,
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Punjab_Tandoori_-_2017-02-12.jpg",
+  photoCredit: "Kjetil Ree",
+  photoDate: "2017-02-12",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -860,6 +872,7 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (name === "punjab tandoori" && /^grønland 24(?:$| (?:0188(?: oslo)?|oslo)$)/u.test(address)) return punjabTandooriPhoto;
   if (([
     ["tasty thai bislett", /^thereses gate 51 ?e(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["tasty thai grønland", /^grønland 12 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],

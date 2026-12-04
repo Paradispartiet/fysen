@@ -36,7 +36,7 @@ export function MapRestaurantArtwork({ restaurant }: { restaurant: { name: strin
           </a>
           <figcaption>
             {scene.label} · {scene.credit ? (scene.credit.photoDate ? "Foto fra " + scene.credit.photoDate.slice(0, 4) : "Foto") : "Illustrasjon"}
-            {scene.credit ? <span><a href={scene.credit.sourceUrl} target="_blank" rel="noopener noreferrer">{scene.credit.photoCredit} · {sourceName}</a>{licenseUrl ? <> · <a href={licenseUrl} target="_blank" rel="noopener noreferrer">{licenseUrl.includes("/publicdomain/") ? "Public domain" : (licenseUrl.includes("/by-sa/") ? "CC BY-SA " : "CC BY ") + (licenseUrl.match(/\/by(?:-sa)?\/([\d.]+)/u)?.[1] ?? "")}</a></> : null} · Nedskalert, uten beskjæring</span> : scene.source ? <span><a href={scene.source} target="_blank" rel="noopener noreferrer">Basert på restaurantens egne bilder</a></span> : null}
+            {scene.credit ? <span><a href={scene.credit.sourceUrl} target="_blank" rel="noopener noreferrer">{scene.credit.photoCredit} · {sourceName}</a>{licenseUrl ? <> · <a href={licenseUrl} target="_blank" rel="noopener noreferrer">{licenseUrl.includes("/publicdomain/") ? "Public domain" : (licenseUrl.includes("/by-sa/") ? "CC BY-SA " : "CC BY ") + (licenseUrl.match(/\/by(?:-sa)?\/([\d.]+)/u)?.[1] ?? "")}</a></> : null} · {scene.original === scene.path ? "Originalfoto, uendret" : "Nedskalert, uten beskjæring"}</span> : scene.source ? <span><a href={scene.source} target="_blank" rel="noopener noreferrer">Basert på restaurantens egne bilder</a></span> : null}
           </figcaption>
         </figure>;
       })}

@@ -766,3 +766,18 @@ test("Four additional branches use corroborated existing logo originals and scop
     assert.equal(restaurantVisuals({name:e.name,address:e.address.split(",")[0]+"0"}),null);
   }
 });
+
+test("Punjab historical photo is scoped to its exact identity with CC attribution", () => {
+  const p = restaurantVisuals({name:"Punjab Tandoori",address:"Grønland 24, 0188 Oslo"});
+  assert.equal(p?.exterior,"/restaurants/punjab-tandoori/exterior.jpg");
+  assert.equal(p.exteriorOriginal,p.exterior);
+  assert.equal(p.exteriorLabel,"Historisk fasade");
+  assert.equal(p.photoCredit,"Kjetil Ree");
+  assert.equal(p.photoDate,"2017-02-12");
+  assert.equal(p.licenseUrl,"https://creativecommons.org/licenses/by-sa/3.0/");
+  assert.equal(p.logo,null);
+  assert.equal(p.interior,null);
+  assert.equal(restaurantVisuals({name:"Punjab Tandoori",address:"Grønland 240, Oslo"}),null);
+  assert.equal(restaurantVisuals({name:"Punjab Tandoori",address:"Grønland 24B, Oslo"}),null);
+  assert.equal(restaurantVisuals({name:"Other restaurant",address:"Grønland 24, 0188 Oslo"}),null);
+});
