@@ -1,0 +1,74 @@
+name: Publish reviewed Basso tasting menus
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-basso-tasting-menus.yml"
+      - "apps/menu-worker/src/basso-package-*.ts"
+      - "apps/menu-worker/src/free-package-archive*.ts"
+      - "apps/menu-worker/src/free-static-refresh*.ts"
+      - "scripts/probe-basso-package-coordinate.mjs"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-basso-tasting-menus.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "11 5,17 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('basso-publish-proof-{0}', github.event.pull_request.number) || 'fysen-free-public-index' }}
+  cancel-in-progress: false
+jobs:
+  package-proof:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-free-public-index
+          path: public-index
+          persist-credentials: ${{ github.event_name != 'pull_request' }}
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Build and run focused package tests
+        run: |
+          pnpm --filter @fysen/menu-worker... build
+          pnpm --filter @fysen/menu-worker exec vitest run src/basso-package-intake.test.ts src/free-package-archive.test.ts src/free-package-archive-candidate.test.ts
+      - name: Prepare candidate against latest serialized archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/basso-publish"
+          git -C public-index rev-parse HEAD > "$RUNNER_TEMP/basso-publish/input-archive-commit.txt"
+          node scripts/probe-basso-package-coordinate.mjs "$RUNNER_TEMP/basso-publish/coordinate.json"
+          node apps/menu-worker/dist/basso-package-probe.js "$RUNNER_TEMP/basso-publish/packages.json"
+          node apps/menu-worker/dist/basso-package-archive-candidate.js public-index "$RUNNER_TEMP/basso-publish/packages.json" "$RUNNER_TEMP/basso-publish/coordinate.json" "$RUNNER_TEMP/basso-publish/candidate"
+      - name: Preserve live proofs
+        uses: actions/upload-artifact@v4
+        with:
+          name: basso-publication-proof-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/basso-publish/
+          retention-days: 14
+      - name: Publish only from main, without force
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        shell: bash
+        working-directory: public-index
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$(cat "$RUNNER_TEMP/basso-publish/input-archive-commit.txt")"
+          cp "$RUNNER_TEMP/basso-publish/candidate/index.json.gz" index.json.gz
+          cp "$RUNNER_TEMP/basso-publish/candidate/manifest.json" manifest.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.json.gz manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'data: reviewed Basso tasting menu refresh'
+            git push origin HEAD:refs/heads/fysen-free-public-index
+          fi
