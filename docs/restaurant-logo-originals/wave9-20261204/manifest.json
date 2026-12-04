@@ -1,0 +1,178 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "baba-sushi-bubble-tea-holmlia-oslo",
+      "name": "Baba Sushi & Bubble Tea Holmlia",
+      "catalog_address": "Holmliaveien 75, 1255 Oslo",
+      "source_page": "https://www.babasushi.no/",
+      "note": "Official page links same image asset in cropped rendition; untransformed URL candidate, visual review pending; select-shop confirms address",
+      "activation": false,
+      "files": [
+        {
+          "file": "baba-sushi-bubble-tea-holmlia-oslo-1.png.bin",
+          "url": "https://static.wixstatic.com/media/aacd59_c01c1b2be8fb4869931887fa33049ef2~mv2_d_3508_2480_s_4_2.png",
+          "sha256": "896b1a4cde287ef31f3d249fb9ac391bf70a2168ec7006919bb8cf24e6abd376",
+          "bytes": 566282,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "beibei-helgesens-gate-oslo",
+      "name": "BeiBei",
+      "catalog_address": "Helgesens gate 12, 0553 Oslo",
+      "source_page": "https://www.beibei.no/beibeioslo",
+      "note": "Official address confirmed; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "dr-crunchy-kiellands-oslo",
+      "name": "Dr. Crunchy Kiellands",
+      "catalog_address": "Waldemar Thranes gate 63A, 0173 Oslo",
+      "source_page": "https://drcrunchy.no/",
+      "note": "Official site found; exact location and logo pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "eathappy-vegan-rosenhoff-oslo",
+      "name": "EatHappy Vegan Rosenhoff",
+      "catalog_address": "Trondheimsveien 139, 0570 Oslo",
+      "source_page": "https://www.eathappyvegan.no/",
+      "note": "Official address confirmed; visually inspected wordmark with chopsticks and leaves",
+      "activation": false,
+      "files": [
+        {
+          "file": "eathappy-vegan-rosenhoff-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/eathappyvegan/logo.png",
+          "sha256": "597d64a0379ff58d71eeef0436a4ea9f84e81d88ae4c814d56f4b3971fe1f5d8",
+          "bytes": 69186,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "el-greco-byporten-oslo",
+      "name": "EL GRECO Byporten",
+      "catalog_address": "Jernbanetorget 6, 0154 Oslo",
+      "source_page": "https://order.ninito.com/no/group/el-greco/oslo",
+      "note": "Official mall directory and ordering page confirm identity; distinguish platform logo",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "ela-gyros-oslo",
+      "name": "Ela Gyros",
+      "catalog_address": "Marienlundveien 3A, 1178 Oslo",
+      "source_page": "https://www.elagyros.no/",
+      "note": "Official exact address and visually verified round navy logo",
+      "activation": false,
+      "files": [
+        {
+          "file": "ela-gyros-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/elagyros/logo.png",
+          "sha256": "11a6307f5b81b7828386db3e286a1dd86352c1765bb8890b8d6c4331fb143d0a",
+          "bytes": 208717,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "emmas-bagels-oslo",
+      "name": "Emmas Bagels",
+      "catalog_address": "Waldemar Thranes gate 84B, 0175 Oslo",
+      "source_page": "https://www.emmasbagels.no/",
+      "note": "Official address; bagel icon candidate only, full wordmark and contrast need review",
+      "activation": false,
+      "files": [
+        {
+          "file": "emmas-bagels-oslo-1.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/68029c2df12bfe6cd5c8f6f1/fca317d9-6492-4127-80b4-123c0651d58a/bagel-icon%2B%281%29.png",
+          "sha256": "e4e7f4f1cf10a75e71a5139370c3843af18cf167d7bc9a2cc0e088f8bbb10fed",
+          "bytes": 171933,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "estar-sushi-oslo",
+      "name": "Estar Sushi",
+      "catalog_address": "Kirkeveien 48A, 0368 Oslo",
+      "source_page": "https://estarsushi.no/",
+      "note": "Official page lists 48, not 48A; hold exact match",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "happy-sushi-rosteds-gate-oslo",
+      "name": "Happy Sushi",
+      "catalog_address": "Rosteds gate 16B, 0178 Oslo",
+      "source_page": "https://www.happysushi.no/",
+      "note": "Official exact address and visually verified smiling sushi artwork; contrast review pending",
+      "activation": false,
+      "files": [
+        {
+          "file": "happy-sushi-rosteds-gate-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/happysushi/logo.png",
+          "sha256": "14566b3a63ad4109abb0645a63c05043a6278f891b89391dde36cee5ad9cb5c3",
+          "bytes": 240407,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "ikigai-japanese-food-oslo",
+      "name": "Ikigai Japanese Food",
+      "catalog_address": "Torggata 16B, 0181 Oslo",
+      "source_page": "https://www.oslo-streetfood.no/ikigai",
+      "note": "Venue official page and ordering page support identity; reject food and stall photos as logos",
+      "activation": false,
+      "files": [
+        {
+          "file": "ikigai-japanese-food-oslo-1.webp.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/6038204a6bf989551704f5c2/b48e68b9-ce76-4f9f-815e-8c8a7c781a0d/Logo+white.png?format=1500w",
+          "sha256": "c20e2d5163e332b1e4973f80f8e901cc22d1e1e50e060cdd288b85d559fff56e",
+          "bytes": 23866,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "korndokki-mathallen-oslo",
+      "name": "KornDoKKi",
+      "catalog_address": "Vulkan 5, 0178 Oslo",
+      "source_page": "https://mathallenoslo.no/butikk/korndokki/",
+      "note": "Venue official listing confirms identity; inspected image 10 is food photo not logo; no direct logo yet",
+      "activation": false,
+      "files": [
+        {
+          "file": "korndokki-mathallen-oslo-1.png.bin",
+          "url": "https://mathallenoslo.no/wp-content/uploads/2025/02/Mathallen_logo_all-black.png",
+          "sha256": "4576c975347aa2eb6c63250ea2ecadd154530269ad81ad65a2945bf2c6c7f635",
+          "bytes": 22897,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "korndokki-mathallen-oslo-2.jpg.bin",
+          "url": "https://mathallenoslo.no/wp-content/uploads/2015/09/espen-med-logo--600x800.jpg",
+          "sha256": "1c84c43ff35163cbc6bdb3337beed7350a5a20b4262117fbdb278f66e95220ba",
+          "bytes": 70258,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
