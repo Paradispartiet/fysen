@@ -51,6 +51,8 @@ for key in ("savotta", "pelikan", "schonnemann"):
     assert len(i["items"]) == len(index["items"])
     assert i["restaurants"] == index["restaurants"]
     assert m["sourceQuarantines"] == meta["sourceQuarantines"]
+    assert m.get("tastingMenus") == meta.get("tastingMenus")
+    assert i.get("tastingMenus") == index.get("tastingMenus")
     assert all(i["sources"][n] == r for n, r in enumerate(index["sources"]) if n not in ids)
     assert all(i["sources"][n][2] == proof["proof"]["snapshotAt"] for n in ids)
     assert [r for r in i["items"] if r[0] not in ids] == [r for r in index["items"] if r[0] not in ids]
@@ -71,4 +73,13 @@ for key in ("savotta", "pelikan", "schonnemann"):
         reject(lambda: apply(key, incomplete), "Incomplete category proof")
     assert apply(key, newer, m, i)[2]["status"] == "unchanged"
     print("Atomic refresh, replay, stale/partial/price/currency rejection: " + key)
+if index.get("tastingMenus"):
+    # A bad package extension must be rejected, not silently removed.
+    invalid = copy.deepcopy(meta)
+    invalid["tastingMenus"] += 1
+    reject(lambda: apply("savotta", load(reports / "savotta.json"), invalid, index), "Package count mismatch")
+    invalid_index = copy.deepcopy(index)
+    invalid_index["tastingMenus"][0]["observedAt"] = "2000-01-01T00:00:00Z"
+    reject(lambda: apply("savotta", load(reports / "savotta.json"), meta, invalid_index), "Package source observation mismatch")
+    print("Package preservation and invalid extension rejection verified.")
 print("3/3 restaurant snapshots tested; no synthetic output written.")

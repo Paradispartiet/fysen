@@ -1,0 +1,3 @@
+# Nordic archive package preservation
+
+Basso now has a separate public package extension. The Nordic v1-to-v2 candidate and v2 refresh already deep-copy it, but previously did not explicitly verify its count, venue/source identity, source observation or currency. This staged patch validates the existing extension on input and output, refuses ordinary refresh of a shared package source until there is a combined producer, and asserts exact package preservation at the actual web reader boundary. Legacy archives without the extension remain supported. No Nordic sources, review counts, prices or import workflow schedules changed. No live writes or workflow dispatch. Review with the active Nordic import effort before merging to avoid duplicate implementation.
