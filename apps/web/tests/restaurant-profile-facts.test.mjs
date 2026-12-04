@@ -88,3 +88,17 @@ test("sixth group separates verified restaurant hours from ordering service data
   assert.equal(restaurantProfileFacts["mr-fish-sandakerveien-oslo"].hours.find(row => row.days === "Søndag").time, "Stengt");
   assert.equal(restaurantProfileFacts["mr-fish-colosseum-oslo"].hours.find(row => row.days === "Søndag").time, "14.00–19.45");
 });
+
+test("seventh group distinguishes kitchen times, order times and secondary sources", () => {
+  const sabi = ["frogner", "grunerlokka", "holtet", "manglerud", "skoyen", "storo", "vika", "vinderen"].map(id => restaurantProfileFacts["sabi-sushi-" + id + "-oslo"]);
+  const sumo = ["bjorvika", "hegdehaugsveien", "karl-johan", "solli-plass", "storo"].map(id => restaurantProfileFacts["sumo-" + id + "-oslo"]);
+  assert.ok(sabi.every(f => f.orderUrl && !f.hours && !f.phone));
+  assert.ok(sumo.every(f => f.hours?.length && f.hoursNote.includes("Kjøkkenets")));
+  assert.equal(new Set(sumo.map(f => f.phone)).size, 5);
+  assert.match(restaurantProfileFacts["alex-sushi-oslo"].hoursNote, /Takeaway/);
+  for (const slug of ["basara-sushi-grensen-oslo", "kagayaki-oslo", "sushihjornet-adamstuen-oslo"]) {
+    assert.ok(restaurantProfileFacts[slug].phone);
+    assert.equal(restaurantProfileFacts[slug].hours, undefined);
+  }
+  assert.match(restaurantProfileFacts["sushihjornet-adamstuen-oslo"].hoursNote, /95A/);
+});
