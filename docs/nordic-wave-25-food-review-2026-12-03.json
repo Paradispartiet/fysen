@@ -227,8 +227,12 @@
         }
       ],
       "notes": [
-        "Only Erottaja-specific Finnish menu used. Generic English Helsinki page contains differing menu blocks and prices; do not combine them. Address and canonical archive identity still require verification. No inferred individual package component prices."
-      ]
+        "Only Erottaja-specific Finnish menu used. Generic English Helsinki page contains differing menu blocks and prices; do not combine them. Address and canonical archive identity still require verification. No inferred individual package component prices.",
+        "Official branch page confirms Erottajankatu 2; postcode omitted pending reconciliation. 2026-12-04 branch-specific Finnish menu agrees with all 33 prior prices. Archive duplicate check still required."
+      ],
+      "address": "Erottajankatu 2, Helsinki, Finland",
+      "addressSource": "https://www.rioni.fi/ravintolaErottaja",
+      "addressReviewDate": "2026-12-04"
     }
   ],
   "heldSources": [

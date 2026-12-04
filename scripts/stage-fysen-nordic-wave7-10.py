@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an append-only, explicitly scoped historical archive candidate, waves 7–24.
+"""Build an append-only, explicitly scoped historical archive candidate, waves 7–25.
 
 Only whole reviewed service menus with exact source evidence are accepted.
 No release authorization, no network access, no writes to input archive.
@@ -75,6 +75,8 @@ SCOPE = [
  (23,"emo-kasarmikatu-helsinki","dinner",16),
  (23,"vita-store-kongensgade-kobenhavn","lunch",29),
  (24,"fjallkonan-hafnarstraeti-reykjavik","lunch-and-dinner",39),
+ (25,"rioni-erottaja-helsinki","a-la-carte",29),
+ (25,"rioni-erottaja-helsinki","set-menu",4),
 ]
 LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
@@ -195,6 +197,8 @@ def labels(menu,row,observed):
         result.append("Minst "+str(n)+" personer")
     if observed.get("wholePartyRequired"): result.append("Hele bordet må bestille")
     if observed.get("advanceOrder") or observed.get("advanceOrderRequired"): result.append("Forhåndsbestilling")
+    if observed.get("servingSize")=="starter-for-one": result.append("Forrett for én")
+    if observed.get("includedSide") is True: result.append("Valgfritt tilbehør inkludert")
     if row.get("page"): result.append("Menyside "+str(row["page"]))
     if "validFrom" in menu: result.append("Meny fra "+menu["validFrom"])
     if "validUntil" in menu: result.append("Meny til "+menu["validUntil"])
@@ -232,7 +236,7 @@ def stage(base,target,reviewed,menus):
                 note+="; Servering: "+menu["localService"]
             new["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,note,"",currency])
             checks.append({"restaurantSlug":slug,"city":city,"sourceUrl":source,"name":row["name"],"currency":currency,"priceMinor":row["priceMinor"],"priceNote":note})
-        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"corroboration":q.get("corroboration")})
+        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"corroboration":q.get("corroboration"),"identityProof":q.get("identityProof")})
     require(max(times)-min(times)<=timedelta(minutes=10),"Incoherent restaurant source snapshots")
     require(len({(x["sourceUrl"],x["name"],x["priceMinor"],x["priceNote"]) for x in checks})==len(checks),"Duplicate archive offer")
     for k,n in (("restaurants",1),("sources",len(sources)),("items",len(checks))):
@@ -268,6 +272,11 @@ def main():
                 require(identity is None or identity==r,"Inconsistent restaurant identity")
                 identity=r
                 path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])
+                if r.get("addressSource"):
+                    identity_proof=q.get("identityProof",{})
+                    require(identity_proof.get("url")==r["addressSource"] and re.fullmatch(r"[0-9a-f]{64}",identity_proof.get("rawSha256","")),"Missing address proof")
+                    observed=datetime.fromisoformat(identity_proof["observedAt"].replace("Z","+00:00"))
+                    require(observed.tzinfo is not None and timedelta(0)<=datetime.now(timezone.utc)-observed<=timedelta(hours=2),"Stale address proof")
                 rows=compare(m,q,n)
                 menus.append((m,rows,q,path,review_name))
             stage(current,target,identity,menus)

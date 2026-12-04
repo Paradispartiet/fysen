@@ -32,7 +32,7 @@ const waves=[
  [22,1509,119,["html","trattorian-pdf"]],
  [23,1510,79,["html"]],
  [24,1512,59,["fjallkonan-html"]],
- [25,1514,33,[]],
+ [25,1514,33,["rioni-html"]],
 ];
 const args=process.argv.slice(2);
 const selected=args.filter(a=>/^--wave=\d+$/u.test(a)).map(a=>Number(a.split("=")[1]));
@@ -89,7 +89,7 @@ for(const p of plan){
    }
   }
   record.reviewedActual=rows.size;record.restaurants=restaurants.size;
-  record.hold=p.wave===25?"No fresh-source adapter yet":null;
+  record.hold=null;
   if(rows.size!==p.expected)throw new Error("Review count changed; revise inventory before running");
   reviews.set(p.wave,rows);
  }catch(e){errors.push({wave:p.wave,reason:String(e)});}
