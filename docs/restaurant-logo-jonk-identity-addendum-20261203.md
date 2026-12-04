@@ -1,0 +1,9 @@
+# JØNK identity addendum — 2026-12-03
+
+Official current branch overview: https://www.jonkburger.no/blank-1 (nine branches, including Mortensrud and Triaden, which remain separate intake candidates). Current homepage and club page identify a footer image named jønk 3d logo.png: https://www.jonkburger.no/ and https://www.jonkburger.no/blank . The current search-indexed homepage and the older fetched homepage differ. The file name alone does not establish which previously collected image hash is current.
+
+Røa: corrected postcode 0751 to 0752 in the catalog and added the official branch page https://www.jonkburger.no/roa . Same street, house number and coordinates; menu data unchanged.
+
+Fredensborg: registered operating location Fredensborgveien 27A (catalog 27), https://virksomhet.brreg.no/nb/oppslag/underenheter/929439341 . Frysja: registered operating location Frysjaveien 40J (catalog 40A), https://virksomhet.brreg.no/nb/oppslag/underenheter/929643984 . Grorud: official branch and centre list Bergensveien 2, https://www.jonkburger.no/grorud and https://www.grorudsenter.no/store/jonk ; official ordering portal and business register use 2A, https://order.ninito.com/no/group/jonk/grorud and https://virksomhet.brreg.no/nb/oppslag/enheter/933030660 ; catalog 2H. Retain these three addresses until visitor entrances and map coordinates are reconciled.
+
+Original review archive: https://github.com/Paradispartiet/fysen/actions/runs/46643353852/artifacts/15486846405 . Preserve both candidate original files unchanged: jonk-1.png (SHA-256 f5f9629e3e05127fbfe6ad0b08dae40f992f37e7714b020c1e238603612a664f) and jonk-2.png (SHA-256 a313481b978ae8db35578085ab8673abbf83d3b946e410c18dbaa115609cf879). No new logo activation; active artwork still unresolved. Do not generate a replacement or treat filename evidence as a verified hash.

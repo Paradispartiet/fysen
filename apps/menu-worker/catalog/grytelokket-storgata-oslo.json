@@ -3,8 +3,8 @@
   "restaurant": {
     "slug": "grytelokket-storgata-oslo",
     "name": "Grytelokket Storgata",
-    "websiteUrl": null,
-    "address": "Storgata 45A, 0182 OSLO",
+    "websiteUrl": "https://grytelokket.no/storgata/",
+    "address": "Storgata 45, 0182 Oslo",
     "city": "Oslo",
     "countryCode": "NO",
     "latitude": 59.91559629172078,
