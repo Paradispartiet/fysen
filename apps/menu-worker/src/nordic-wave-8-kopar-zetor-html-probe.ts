@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
+import { matchesRaflaamoDishTitle } from "./nordic-wave-3-food-finnish.js";
 
 type Row = { section: string; name: string; priceMinor: number; portion?: string; note?: string; publishEligible: false };
 type Menu = { service: string; source: string; items: Row[] };
@@ -41,21 +42,21 @@ function reconcileRows(scope: string[], rows: Row[], currency: "ISK"|"EUR") {
   const title = (r: Row) => norm((aliases[r.name] ?? r.name) + (currency==="EUR" && r.name==="Traktorimiehen pihvi" ? " "+r.portion : ""));
   const key = currency==="ISK" ? heading : norm;
   const amount = currency==="ISK" ? isk : eur;
-  const expected = new Set(rows.map(title));
   const result: (Row & { sourceTitle: string })[] = [];
   let pending: Row|undefined;
   let sourceTitle = "";
   for(const line of scope){
-    if(expected.has(key(line))){
+    const matching=currency==="EUR"?rows.filter(r=>matchesRaflaamoDishTitle(line,title(r))):rows.filter(r=>title(r)===key(line));
+    if(matching.length){
       const row = rows[result.length];
-      if(pending || !row || title(row)!==key(line)) fail("Unexpected title or order: "+line);
+      if(matching.length!==1||pending || !row || matching[0]!==row) fail("Unexpected or ambiguous title or order: "+line);
       pending=row;
       sourceTitle=line;
       continue;
     }
     const p=amount(line);
     if(p!==null){
-      if(!pending || pending.priceMinor!==p) throw new Error("Unbound or changed price: "+line);
+      if(!pending || pending.priceMinor!==p) throw new Error("Unbound or changed price: "+line+" / expected "+(rows[result.length]?.name??"end")+" / title "+sourceTitle);
       result.push({...pending,sourceTitle});
       pending=undefined;
     } else if(currency==="EUR" && /^hinta:/u.test(line)) fail("Unknown public price format");

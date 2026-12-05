@@ -1,6 +1,8 @@
 import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
+import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
+import {splitIskPriceLine} from "./nordic-visible-price-layout.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={source:string;service:string;items:Row[]};
 type Restaurant={name:string;city:string;currency:string;restaurantSlugCandidate:string;menus:Menu[]};
@@ -20,17 +22,19 @@ function verifySaeta(lines:string[],rows:Row[]){
  let section="",cursor=0;let pending:string[]=[];let addons=0;
  for(const line of lines.slice(start,end)){
   if(["snacks","small courses","main courses","desserts"].includes(line)){if(pending.length)fail("Unpaired menu text before "+line+": "+pending.slice(-3).join(" | "));section=line;continue;}
-  const price=/^(\d{1,3}(?:\.\d{3})*|\d{1,3})\s*kr\.?$/u.exec(line);
+  const price=splitIskPriceLine(line);
   if(!price){pending.push(line);continue;}
+  if(price.heading)pending.push(price.heading);
   const heading=pending.join(" ");pending=[];
-  const minor=Number(price[1]!.replace(/\./gu,""))*100;
+  const minor=price.priceMinor;
+  if(/\d[\d.]*\s*kr\.?/u.test(heading))fail("Multiple prices in one dish block");
   if(section==="main courses"&&cursor===27&&addons<3){
    const add=[["- go crazy and add: bacon",79000],["oyster mushrooms in whiskey sauce",69000],["foie gras",199000]][addons]!;
    if(heading===add[0]&&minor===add[1]){addons++;continue;}
    fail("Changed burger add-on boundary");
   }
   const row=rows[cursor];
-  if(!row||norm(row.section)!==section||row.priceMinor!==minor)fail("Unexpected or changed Sæta price at "+cursor);
+  if(!row||norm(row.section)!==section||row.priceMinor!==minor)fail("Unexpected or changed Sæta price at "+cursor+": "+(row?.name??"end")+" expected "+row?.priceMinor+" observed "+minor+" / "+heading.slice(0,180));
   const title=row.name==="Cream puff"?({raspberry:"gourmet cream puff - 3 kinds raspberry","Nóa Kropp":"nóa kropp",caramel:"caramel with dulche"}[row.portion??""]??""):anchors[row.name]??norm(row.name);
   if(!title||!heading.startsWith(title))fail("Changed heading: "+row.name);
   const conditions:Record<string,RegExp>={"1 pc":/\/\s*1\s*pcs?\b/u,"2 pcs":/\b2\s*pcs\b/u,"3 pcs":/\/\s*3\s*pcs\b/u,"800–900 g":/800[–-]900\s*g/u,"approx. 400 g":/about 400\s*g/u,"200 g":/200\s*g/u,"approx. 1.2 kg":/1[,.]2\s*kg/u};
@@ -50,9 +54,13 @@ function verifySalve(lines:string[],rows:Row[]){
   if(headings.has(line)){section=line;active="";context=[];continue;}
   const row=rows[cursor];
   const exact=row?norm(row.name):"";
-  if(row&&section===norm(row.section)&&(line===exact||line===exact+", "+norm(row.portion??""))){active=line;context=[];continue;}
+  if(row&&section===norm(row.section)){
+   const portionTitle=row.portion?exact+", "+norm(row.portion):null;
+   if(portionTitle&&matchesRaflaamoDishTitle(line,portionTitle)){active=portionTitle;context=[];continue;}
+   if(matchesRaflaamoDishTitle(line,exact)){active=exact;context=[];continue;}
+  }
   const price=/^hinta:\s*(\d{1,4}),(\d{2})\s*€$/u.exec(line);
-  if(!price){context.push(line);continue;}
+  if(!price){if(line.startsWith("hinta:"))fail("Unrecognized Salve price format");context.push(line);continue;}
   if(!row||!active||section!==norm(row.section)||Number(price[1])*100+Number(price[2])!==row.priceMinor)fail("Unexpected Salve public price at "+cursor+": "+(row?.name??"end")+" / "+line+" / active "+active);
   if(row.portion&&active===exact){
    let j=i+1;while(j<end&&lines[j]!.startsWith("asiakasomistajahinta:"))j++;

@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
+import {sameReviewedEnglishHeading} from "./nordic-visible-price-layout.js";
 type Row={name:string;section:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Anchor={name:string;section:string;anchor:string;conditions?:string[];headingPortion?:string};
 type Menu={source:string;service:string;items:Row[]};
@@ -13,7 +14,18 @@ function verify(text:string,spec:Spec,menu:Menu){
  if(!spec.identity.every(x=>norm(text).includes(norm(x))))fail("Source identity missing");
  const start=lines.indexOf(norm(spec.start)),end=lines.findIndex((l,i)=>i>start&&l.startsWith(norm(spec.end)));
  if(start<0||end<=start)fail("Source boundaries changed");
- const scope=lines.slice(start,end),sections=new Set(menu.items.map(x=>norm(x.section)));
+ const sections=new Set(menu.items.map(x=>norm(x.section)));
+ let scope=lines.slice(start,end);
+ if(spec.mode==="inline-isk"){
+  // Use the full food-card boundaries, including reordered sauces, but never
+  // include a heading from a navigation copy or an ambiguous second card.
+  const heads=lines.slice(0,end).flatMap((v,i)=>sections.has(v)?[{v,i}]:[]);
+  if(heads.length!==sections.size||new Set(heads.map(h=>h.v)).size!==sections.size)fail("Ambiguous or incomplete section inventory");
+  const first=heads[0]!.i;
+  const parts=new Map(heads.map((h,i)=>[h.v,lines.slice(h.i,heads[i+1]?.i??end)]));
+  if(first>start||heads.some(h=>h.i>=end))fail("Unexpected section boundaries");
+  scope=[...sections].flatMap(k=>parts.get(k)??[]);
+ }
  let section="",cursor=0,heading="";
  const priced:{row:Row;heading:string;description:string[]}[]=[];
  for(let i=0;i<scope.length;i++){
@@ -30,7 +42,7 @@ function verify(text:string,spec:Spec,menu:Menu){
   if(!row||!a||a.name!==row.name||a.section!==row.section||section!==norm(row.section))fail("Unrecognized price scope at "+cursor+": "+section+" / "+l+" / expected "+(row?.section??"end"));
   const title=match[1]!.trim()||heading;
   const minor=Number(match[2]!.replace(/\./gu,""))*100;
-  if(minor!==row.priceMinor||!title.startsWith(norm(a.anchor)))fail("Changed title or price: "+row.name);
+  if(minor!==row.priceMinor||!sameReviewedEnglishHeading(title,norm(a.anchor)))fail("Changed title or price: "+row.name+" / "+title+" / expected "+row.priceMinor+" observed "+minor);
   if(a.headingPortion&&!title.includes(norm(a.headingPortion)))fail("Changed portion: "+row.name);
   priced.push({row,heading:title,description:[]});
   cursor++;heading="";

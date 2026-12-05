@@ -17,6 +17,7 @@ on:
       - "apps/menu-worker/src/nordic-reviewed-menu-continuation.ts"
       - "apps/menu-worker/src/nordic-kolme-tab.ts"
       - "apps/menu-worker/src/nordic-price-layout*.ts"
+      - "apps/menu-worker/src/nordic-visible-price-layout*.ts"
       - "apps/menu-worker/src/nordic-riche-layout*.ts"
       - "apps/menu-worker/src/nordic-nyhavn-menu*.ts"
       - "docs/nordic-wave-*.json"

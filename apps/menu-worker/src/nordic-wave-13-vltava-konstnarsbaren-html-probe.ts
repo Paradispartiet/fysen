@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
+import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
 
 type Row={section:string;name:string;priceMinor:number;variant?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;scope?:string;validFrom?:string;validUntil?:string;items:Row[]};
@@ -32,14 +33,18 @@ function vltava(html:string,m:Menu){
     if(end<start)fail("Missing section boundary: "+section);
     const scope=ls.slice(start,end);
     const rows=m.items.filter(r=>r.section===section);
-    const positions=rows.map(r=>one(scope,r.name));
+    const positions=rows.map(r=>{
+      const hits=scope.flatMap((v,i)=>matchesRaflaamoDishTitle(v,r.name)?[i]:[]);
+      if(hits.length!==1)fail("Missing or ambiguous reviewed dish heading: "+r.name+"; matches "+hits.length);
+      return hits[0]!;
+    });
     if(positions.some((p,j)=>j>0&&p<=positions[j-1]!))fail("Dish order changed");
     const prices=scope.filter(v=>/^hinta:\s*\d+,\d{2}\s*€$/u.test(v));
     if(prices.length!==rows.length)fail("Unexpected regular price count: "+section);
     for(const [j,r] of rows.entries()){
       const block=scope.slice(positions[j]!,positions[j+1]??scope.length);
       const p=block.flatMap(v=>{const q=/^hinta:\s*(\d+),(\d{2})\s*€$/u.exec(v);return q?[Number(q[1])*100+Number(q[2])]:[];});
-      if(p.length!==1||p[0]!==r.priceMinor)fail("Regular price changed: "+r.name);
+      if(p.length!==1||p[0]!==r.priceMinor)fail("Regular price changed: "+r.name+" expected "+r.priceMinor+" observed "+p.join(","));
       if(r.name==="Vltavan alkupalalautanen"){need(block.join(" "),"liha");need(block.join(" "),"kala");}
       out.push(r);
     }
