@@ -819,6 +819,7 @@ test("bigHornAkerBryggePhoto exact branch and original attribution", () => {
   assert.equal(p?.exterior,null);
   assert.equal(p?.interiorPhoto.sourceUrl,"https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg");
   assert.equal(p?.interiorPhoto.photoCredit,"Ssu");
+  assert.equal(p?.interiorPhoto.sourceName,"Wikimedia Commons");
   assert.equal(p?.interiorPhoto.photoDate,"2024-05-06");
   assert.equal(p?.interiorPhoto.licenseUrl,"https://creativecommons.org/licenses/by-sa/4.0/");
   assert.equal(p?.interiorPhoto.licenseLabel,"CC BY-SA 4.0");
