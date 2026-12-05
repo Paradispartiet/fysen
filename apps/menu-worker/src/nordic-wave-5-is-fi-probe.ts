@@ -19,7 +19,7 @@ function verifySaeta(lines:string[],rows:Row[]){
  if(start<0||end<=start||!lines.some(l=>l.includes("dinner menu is served from 17.00"))||!lines.some(l=>l.includes("hafnarstræti 1-3")))fail("Dinner boundaries, service or identity missing");
  let section="",cursor=0;let pending:string[]=[];let addons=0;
  for(const line of lines.slice(start,end)){
-  if(["snacks","small courses","main courses","desserts"].includes(line)){if(pending.length)fail("Unpaired menu text");section=line;continue;}
+  if(["snacks","small courses","main courses","desserts"].includes(line)){if(pending.length)fail("Unpaired menu text before "+line+": "+pending.slice(-3).join(" | "));section=line;continue;}
   const price=/^(\d{1,3}(?:\.\d{3})*|\d{1,3})\s*kr\.?$/u.exec(line);
   if(!price){pending.push(line);continue;}
   const heading=pending.join(" ");pending=[];
@@ -53,7 +53,7 @@ function verifySalve(lines:string[],rows:Row[]){
   if(row&&section===norm(row.section)&&(line===exact||line===exact+", "+norm(row.portion??""))){active=line;context=[];continue;}
   const price=/^hinta:\s*(\d{1,4}),(\d{2})\s*€$/u.exec(line);
   if(!price){context.push(line);continue;}
-  if(!row||!active||section!==norm(row.section)||Number(price[1])*100+Number(price[2])!==row.priceMinor)fail("Unexpected Salve public price at "+cursor);
+  if(!row||!active||section!==norm(row.section)||Number(price[1])*100+Number(price[2])!==row.priceMinor)fail("Unexpected Salve public price at "+cursor+": "+(row?.name??"end")+" / "+line+" / active "+active);
   if(row.portion&&active===exact){
    let j=i+1;while(j<end&&lines[j]!.startsWith("asiakasomistajahinta:"))j++;
    if(lines[j]!=="/ "+norm(row.portion))fail("Missing Salve portion label: "+row.name);
@@ -68,8 +68,9 @@ function verifySalve(lines:string[],rows:Row[]){
 async function main(){
  const d=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-5-food-review-2026-12-01.json",import.meta.url),"utf8")) as {status:string;restaurants:Restaurant[]};
  if(d.status!=="manual-source-review-only-not-production")fail("Invalid review state");
- const client=new HttpMenuClient(),reports=[];
+ const client=new HttpMenuClient(),reports=[],errors:{restaurantSlug:string;error:string}[]=[];
  for(const [slug,count] of [["saeta-svinid-hafnarstraeti-reykjavik",45],["salve-hietalahdenranta-helsinki",30]] as const){
+  try{
   const r=d.restaurants.find(x=>x.restaurantSlugCandidate===slug);
   if(!r||r.menus.length!==1)fail("Missing reviewed identity");
   const menu=r.menus[0]!;
@@ -79,7 +80,9 @@ async function main(){
   const lines=extractHtmlVisibleText(response.body).split(/\r?\n/u).map(norm).filter(Boolean);
   if(slug.startsWith("saeta"))verifySaeta(lines,menu.items);else verifySalve(lines,menu.items);
   reports.push({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:menu.source,service:menu.service,observedAt:response.fetchedAt,rawSha256:response.rawSha256,items:menu.items});
+  }catch(error:unknown){errors.push({restaurantSlug:slug,error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:reports},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors},null,2));
+ if(errors.length)process.exitCode=1;
 }
 void main().catch((e:unknown)=>{console.error(e instanceof Error?e.message:String(e));process.exitCode=1});

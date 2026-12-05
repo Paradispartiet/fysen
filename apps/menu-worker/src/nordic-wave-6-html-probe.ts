@@ -27,7 +27,7 @@ function verify(text:string,spec:Spec,menu:Menu){
   const match=spec.mode==="inline-isk"?/^(.*?)\s*(\d{1,3}(?:\.\d{3})+|\d{2,3})\s*kr\.?$/u.exec(l):/^(.*?)\s*(\d{1,4})\s*€$/u.exec(l);
   if(!match){heading=l;if(priced.length)priced[priced.length-1]!.description.push(l);continue;}
   const row=menu.items[cursor],a=spec.rows[cursor];
-  if(!row||!a||a.name!==row.name||a.section!==row.section||section!==norm(row.section))fail("Unrecognized price scope at "+cursor);
+  if(!row||!a||a.name!==row.name||a.section!==row.section||section!==norm(row.section))fail("Unrecognized price scope at "+cursor+": "+section+" / "+l+" / expected "+(row?.section??"end"));
   const title=match[1]!.trim()||heading;
   const minor=Number(match[2]!.replace(/\./gu,""))*100;
   if(minor!==row.priceMinor||!title.startsWith(norm(a.anchor)))fail("Changed title or price: "+row.name);
@@ -47,8 +47,9 @@ async function main(){
  const config=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-6-html-validation.json",import.meta.url),"utf8")) as {status:string;restaurants:Spec[]};
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-6-food-review-2026-12-01.json",import.meta.url),"utf8")) as {status:string;restaurants:Restaurant[]};
  if(config.status!=="review-configuration-not-release"||review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
- const client=new HttpMenuClient(),reports=[];
+ const client=new HttpMenuClient(),reports=[],errors:{restaurantSlug:string;error:string}[]=[];
  for(const s of config.restaurants){
+  try{
   const r=review.restaurants.find(r=>r.restaurantSlugCandidate===s.slug);
   if(!r||r.menus.length!==1)fail("Invalid identity or menu scope");
   const menu=r.menus[0]!;
@@ -57,7 +58,9 @@ async function main(){
   if(response.kind!=="content")fail("No complete source");
   const items=verify(extractHtmlVisibleText(response.body),s,menu);
   reports.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:menu.source,service:menu.service,observedAt:response.fetchedAt,rawSha256:response.rawSha256,items});
+  }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:reports},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors},null,2));
+ if(errors.length)process.exitCode=1;
 }
 void main().catch((e:unknown)=>{console.error(e instanceof Error?e.message:String(e));process.exitCode=1});

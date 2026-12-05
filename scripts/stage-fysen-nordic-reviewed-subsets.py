@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage only the five explicitly reviewed legacy subsets. No archive writes.
+"""Stage the three remaining explicitly reviewed legacy subsets. No archive writes.
 
 Reuse the existing builders and real web/API reader verification. Each group
 has a separate gate; failed or missing groups never advance the candidate.
@@ -56,9 +56,8 @@ def main():
         ("wave3",104,"build-fysen-nordic-wave3-subset.py","verify-fysen-nordic-wave3-subset.mjs"),
         ("wave4-is-se",65,"build-fysen-nordic-wave4-is-se.py","verify-fysen-nordic-wave4-is-se.mjs"),
         ("wave4-kolme",39,"build-fysen-nordic-wave4-kolme.py","verify-fysen-nordic-wave4-kolme.mjs"),
-        ("wave5-is-fi",75,"build-fysen-nordic-wave5-is-fi.py","verify-fysen-nordic-wave5-is-fi.mjs"),
-        ("wave6-html",77,"build-fysen-nordic-html-subset.py","verify-fysen-nordic-html-subset.mjs"),
     ]
+    expected=sum(count for _,count,_,_ in groups)
     results = []
     staged = 0
     for group,count,builder,verifier in groups:
@@ -103,16 +102,16 @@ def main():
         results.append(record)
 
     summary = {
-        "status":"partial-staging-not-published" if staged < 360 else "staging-not-published",
+        "status":"partial-staging-not-published" if staged < expected else "staging-not-published",
         "publication":"none","activationAllowed":False,
-        "expectedOffers":360,"stagedOffers":staged,"heldOffers":360-staged,
+        "expectedOffers":expected,"stagedOffers":staged,"heldOffers":expected-staged,
         "baseArchiveSha256":manifest["sha256"],
         "finalCandidate":current.name if current != base else None,
         "groups":results,
     }
     write(out / "summary.json",summary)
     print(json.dumps(summary,ensure_ascii=False))
-    if staged < 360:
+    if staged < expected:
         sys.exit(1)
 
 if __name__ == "__main__":

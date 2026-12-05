@@ -119,6 +119,10 @@ SCOPE = [
  (20,"laut-nordic-house-reykjavik","bistro",13),
  (20,"laut-nordic-house-reykjavik","children",2),
  (20,"laut-nordic-house-reykjavik","dinner-a-la-carte",12),
+ (5,"saeta-svinid-hafnarstraeti-reykjavik","dinner",45),
+ (5,"salve-hietalahdenranta-helsinki","a-la-carte",30),
+ (6,"grillmarkadurinn-laekjargata-reykjavik","dinner",55),
+ (6,"kuu-toolonkatu-helsinki","a-la-carte",22),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
 HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"]]
@@ -259,6 +263,27 @@ def compare(menu,q,count):
         require(observed is not None and all(k in observed and observed[k]==v for k,v in row.items()),"Reviewed row changed: "+row["name"])
     return expected
 
+# Preserve the exact consumer labels of the previously reviewed wave 5/6 builders.
+LEGACY_WAVE5_PORTIONS={"1 pc":"1 stk.","2 pcs":"2 stk.","3 pcs":"3 stk.","800–900 g":"800–900 g","approx. 400 g":"Ca. 400 g","200 g":"200 g","approx. 1.2 kg":"Ca. 1,2 kg","raspberry":"Bringebær","Nóa Kropp":"Nóa Kropp","caramel":"Karamell","pieni":"Liten porsjon","iso":"Stor porsjon","suuri":"Stor porsjon"}
+LEGACY_WAVE5_NOTES={"May be shared by two":"Kan deles av to","Choice of three toppings at same price":"Tre valgbare varianter til samme pris","Three-course set, not separately priced components":"Treretters meny, samlet pris"}
+LEGACY_WAVE5_SLUGS={"saeta-svinid-hafnarstraeti-reykjavik","salve-hietalahdenranta-helsinki"}
+LEGACY_WAVE6_SLUGS={"grillmarkadurinn-laekjargata-reykjavik","kuu-toolonkatu-helsinki"}
+def legacy_labels(slug,menu,row):
+    if slug in LEGACY_WAVE5_SLUGS:
+        labels=["Middagsmeny fra kl. 17.00" if menu["service"]=="dinner" else "À la carte","Sjekk servering i juleperioden"]
+        if row.get("portion"): labels.append(LEGACY_WAVE5_PORTIONS[row["portion"]])
+        if row.get("note"): labels.append(LEGACY_WAVE5_NOTES[row["note"]])
+        return "; ".join(labels)
+    if slug not in LEGACY_WAVE6_SLUGS: return None
+    policy=load(ROOT/"docs/nordic-wave-6-stage-policy.json")
+    require(policy["status"]=="staging-policy-not-release","Unexpected legacy staging policy")
+    p=policy["restaurants"][slug]
+    require(len(menu["items"])==p["count"],"Legacy policy count changed")
+    labels=[p["serviceLabel"],policy["sectionLabels"][row["section"]],"Sjekk sesongmeny og tilgjengelighet med restauranten"]
+    if row.get("portion"): labels.append(policy["portionLabels"][row["portion"]])
+    if row.get("note"): labels.append(policy["noteLabels"][row["note"]])
+    return "; ".join(labels)
+
 def labels(menu,row,observed):
     result=[LABEL[menu["service"]],row["section"]]
     if row.get("portion"): result.append("Porsjon/variant: "+row["portion"])
@@ -390,7 +415,7 @@ def stage(base,target,reviewed,menus,omitted=None):
                 reason="vegetarian-blini-portion-requires-explicit-confirmation"
             if reason:
                 activation_holds.append({"service":menu["service"],"name":row["name"],"reason":reason})
-            note=labels(menu,row,proof_row)
+            note=legacy_labels(slug,menu,row) or labels(menu,row,proof_row)
             if menu.get("localService") and q.get("localService")==menu["localService"]:
                 if isinstance(menu["localService"],str): note+="; Servering: "+menu["localService"]
             new["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,note,"",currency])

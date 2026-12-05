@@ -9,6 +9,10 @@ on:
       - "scripts/stage-fysen-nordic-wave7-10.py"
       - "scripts/audit-fysen-nordic-stage-plan.py"
       - "scripts/verify-fysen-nordic-staged-menu.mjs"
+      - "apps/menu-worker/src/nordic-wave-*-probe.ts"
+      - "apps/menu-worker/src/nordic-wave-3-food-finnish.ts"
+      - "apps/menu-worker/src/nordic-reviewed-menu-continuation.ts"
+      - "docs/nordic-wave-*.json"
   workflow_dispatch:
 
 permissions:
