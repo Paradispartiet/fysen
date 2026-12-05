@@ -14,9 +14,10 @@ export function MapRestaurantArtwork({ restaurant }: { restaurant: { name: strin
   const initials = (restaurant.name.match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 2).map(word => Array.from(word)[0]).join("").toLocaleUpperCase("nb-NO") || "R";
   const logo = visuals?.logo;
   const exteriorOriginal = visuals && "exteriorOriginal" in visuals ? visuals.exteriorOriginal : null;
+  const interiorOriginal = visuals && "interiorOriginal" in visuals ? visuals.interiorOriginal : null;
   const scenes = [
     { path: visuals?.exterior, label: visuals && "exteriorLabel" in visuals ? visuals.exteriorLabel : "Fasade", original: exteriorOriginal, credit: photo, source: visuals?.sourceUrl },
-    { path: visuals?.interior, label: "Interiør", original: null, credit: interiorPhoto, source: interiorSource },
+    { path: visuals?.interior, label: "Interiør", original: interiorOriginal, credit: interiorPhoto, source: interiorSource },
   ].filter(scene => scene.path && !failed.includes(scene.path));
 
   return <section className={styles.artwork} aria-label="Restaurantens visuelle identitet">
