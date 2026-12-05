@@ -13,7 +13,14 @@
       "width": 1995,
       "height": 1710,
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "status": "identity matched; historical building photo; visual inspection and checksum pending"
+      "status": "source and motif verified; original byte import and checksum pending",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Josefines_gate_23_Brasserie_Blanche.jpg",
+      "visualReview": "Facade shows Brasserie Blanche signage and number 23; entire source framing retained.",
+      "label": "Historisk fasade",
+      "identityEvidence": [
+        "https://blanche.no/",
+        "https://guide.michelin.com/no/en/oslo-region/oslo/restaurant/brasserie-blanche"
+      ]
     },
     {
       "slug": "arakataka-oslo",
@@ -21,13 +28,18 @@
       "catalogAddress": "Mariboes gate 7A, 0183 OSLO",
       "official": "https://www.arakataka.no/",
       "source": "https://commons.wikimedia.org/wiki/File:Restaurant_Arakataka,_Mariboes_gate_7B,_Oslo.jpg",
-      "identityEvidence": "https://virksomhet.brreg.no/nn/oppslag/underenheter/981688007",
+      "identityEvidence": [
+        "https://virksomhet.brreg.no/nn/oppslag/underenheter/981688007",
+        "https://www.arakataka.no/",
+        "https://guide.michelin.com/no/en/oslo-region/oslo/restaurant/arakataka"
+      ],
       "author": "Ssu",
       "date": "2020-01-15",
       "width": 4032,
       "height": 3024,
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "status": "hold: catalog 7A, official site 7, photo and business register 7B; resolve alias before activation"
+      "status": "hold: register confirms 7B, own website and Michelin use 7; catalog uses 7A; original image retrieval failed, no visual approval",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Restaurant_Arakataka%2C_Mariboes_gate_7B%2C_Oslo.jpg"
     },
     {
       "slug": null,
