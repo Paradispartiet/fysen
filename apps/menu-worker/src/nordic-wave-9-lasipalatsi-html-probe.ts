@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
+import { matchesRaflaamoDishTitle } from "./nordic-wave-3-food-finnish.js";
 
 type Row = { section:string; name:string; priceMinor:number; portion?:string; note?:string; publishEligible:false };
 type Menu = { service:string; source:string; items:Row[] };
@@ -45,21 +46,22 @@ function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
  const result:(Row & {sourceTitle:string;priceScope:"set-menu"|"individual"})[]=[];
  let currentSection="";
  let pending:Row|undefined;
- let sourceTitle="";
+ let sourceTitle="";const recent:string[]=[];
  for(const line of scope){
+  recent.push(line);if(recent.length>5)recent.shift();
   if(sections.has(line)){
    if(pending) throw new Error("Missing price before section boundary");
    currentSection=line;continue;
   }
   const row=menu.items[result.length];
   const wantedSection=seasonal?"pääruoat":norm(row?.section??"");
-  if(row && line===norm(aliases[row.name]??row.name) && currentSection===wantedSection){
+  if(row && matchesRaflaamoDishTitle(line,aliases[row.name]??row.name) && currentSection===wantedSection){
    if(pending) throw new Error("Duplicate or unpriced title");
    pending=row;sourceTitle=line;continue;
   }
   if(line.startsWith("hinta:")){
    const m=/^hinta:\s*(\d{1,4}),(\d{2})\s*€$/u.exec(line);
-   if(!m || !pending || currentSection!==wantedSection || Number(m[1])*100+Number(m[2])!==pending.priceMinor) throw new Error("Unbound or changed public price: "+line);
+   if(!m || !pending || currentSection!==wantedSection || Number(m[1])*100+Number(m[2])!==pending.priceMinor) throw new Error("Unbound or changed public price: "+line+" / expected "+(row?.name??"end")+" / "+recent.join(" | ").slice(-600));
    result.push({...pending,sourceTitle,priceScope:seasonal||currentSection==="menut"?"set-menu":"individual"});
    pending=undefined;
   }

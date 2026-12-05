@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {readFileSync} from "node:fs";
-import {verifyFinnishFood,type FinnishRow,type FinnishParser} from "./nordic-wave-3-food-finnish.js";
+import {verifyFinnishFood,matchesRaflaamoDishTitle,type FinnishRow,type FinnishParser} from "./nordic-wave-3-food-finnish.js";
 const data=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-3-finnish-rows-2026-12-01.json",import.meta.url),"utf8")) as {restaurants:{parser:FinnishParser;items:FinnishRow[]}[]};
 const eur=(n:number)=>(n/100).toFixed(2).replace(".",",")+" €";
 function kappeli(rows:FinnishRow[]){
@@ -20,6 +20,14 @@ function harald(rows:FinnishRow[]){
  return [...lines,"Perhepaketti","1. Unrelated 99,00 €"].join("\n");
 }
 describe("Finnish wave 3 review",()=>{
+ it("accepts only exact Raflaamo titles with optional dietary badge suffixes",()=>{
+  const name="Kappelin kalalajitelma";
+  for(const suffix of ["","GL"," G L"," (L, G)","PÄGL"," VE"])expect(matchesRaflaamoDishTitle(name+suffix,name)).toBe(true);
+  for(const suffix of [" and bread"," GL 21,90 €"," (L, G) extra"," new dish"," GPX"])expect(matchesRaflaamoDishTitle(name+suffix,name)).toBe(false);
+  const r=data.restaurants[0]!,source=kappeli(r.items);
+  expect(verifyFinnishFood(source.replace(name,name+"GL"),r.parser,r.items)).toHaveLength(21);
+  expect(()=>verifyFinnishFood(source.replace(name,name+"GL").replace("Hinta: 21,90","Hinta: 22,90"),r.parser,r.items)).toThrow();
+ });
  it("keeps public price rather than member price",()=>{
   const r=data.restaurants[0]!,text=kappeli(r.items);
   expect(verifyFinnishFood(text,r.parser,r.items)).toHaveLength(21);

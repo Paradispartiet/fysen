@@ -6,31 +6,41 @@ const euro=String.raw`(\d{1,4},\d{2})\s*€`;
 const minor=(s:string)=>parseNordicMenuPrice(s,"EUR")?.priceMinor;
 const escapeRx=(s:string)=>s.replace(/[.*+?^$\x7b\x7d()|[\]\\]/gu,"\\$&");
 function fail(message:string):never{throw new Error(message);}
+// Raflaamo renders dietary badges as adjacent spans. The visible text
+// extractor may join them directly to the exact dish title (e.g. "GL").
+// Accept only a full title followed exclusively by declared dietary codes.
+export function matchesRaflaamoDishTitle(raw:string,expected:string):boolean{
+ const line=norm(raw).replace(/[–—]/gu,"-"),title=norm(expected).replace(/[–—]/gu,"-");
+ if(line===title)return true;
+ if(!line.startsWith(title))return false;
+ const suffix=line.slice(title.length).trim();
+ if(!suffix)return false;
+ const parenthesized=suffix.startsWith("(")&&suffix.endsWith(")");
+ const codes=parenthesized?suffix.slice(1,-1).trim():suffix;
+ return /^(?:pä|vep|ven|gp|vl|ve|l|g|m|t|k)(?:[ ,]*(?:pä|vep|ven|gp|vl|ve|l|g|m|t|k))*$/u.test(codes);
+}
 function verifyKappeli(lines:string[],rows:readonly FinnishRow[]){
  const start=lines.findIndex(l=>/^kappelin à la carte 16\.9\.2026\s*[–-]\s*13\.4\.2027$/u.test(l));
  const end=lines.findIndex((l,i)=>i>start&&l.startsWith("vl = vähälaktoosinen"));
  if(start<0||end<0)fail("Kappeli menu validity or end marker missing");
  const headings=[...new Set(rows.map(r=>norm(r.section)))];
- const aliases:Record<string,string>={"Kurpitsaa ja salviaa":"Kurpitsaa ja salviaa"};
- const titleMatches=(line:string,row:FinnishRow)=>{
-  const title=norm(aliases[row.name]??row.name);
-  return line===title||(line.startsWith(title+" ")&&/^(?:pä|l|g|ve|m|gp|vep|t|k)(?:[ ,]+(?:pä|l|g|ve|m|gp|vep|t|k))*$/u.test(line.slice(title.length+1)));
- };
- let section="",next=0,pending=false;
+
+ let section="",next=0,pending=false;const recent:string[]=[];
  for(const line of lines.slice(start+1,end)){
+  recent.push(line);if(recent.length>5)recent.shift();
   if(headings.includes(line)){
    if(pending)fail("Section changed before public price");
    section=line;continue;
   }
   const row=rows[next];
-  if(row&&section===norm(row.section)&&titleMatches(line,row)){
+  if(row&&section===norm(row.section)&&matchesRaflaamoDishTitle(line,row.name)){
    if(pending)fail("Repeated title before price");
    pending=true;continue;
   }
   // Only explicit ordinary prices; the member-price prefix is deliberately excluded.
   const price=new RegExp("^hinta:\\s*"+euro+"$","u").exec(line);
   if(price){
-   if(!row||!pending||minor(price[1]!)!==row.priceMinor)fail("Unexpected public price in Kappeli: "+section+" / "+(row?.name??"end")+" / "+line+"; previous title matched="+pending);
+   if(!row||!pending||minor(price[1]!)!==row.priceMinor)fail("Unexpected public price in Kappeli: "+section+" / "+(row?.name??"end")+" / "+line+"; previous title matched="+pending+"; recent lines: "+recent.join(" | ").slice(-600));
    next++;pending=false;
   }
  }
