@@ -16,27 +16,6 @@ function validate(m:Menu,n:number){
  if(m.items.length!==n||m.items.some(r=>r.publishEligible!==false||!Number.isSafeInteger(r.priceMinor)||r.priceMinor<=0))fail("Invalid review scope");
  if(new Set(m.items.map(r=>[r.section,r.name,r.portion??""].join("|"))).size!==n)fail("Duplicate review identity");
 }
-function updatedMenus(menus:Menu[]):Menu[]{
- const a=menus.find(m=>m.service==="a-la-carte"),l=menus.find(m=>m.service==="weekday-lunch-special"),b=menus.find(m=>m.service==="weekend-brunch");
- if(!a||!l||!b)throw new Error("Missing review services");
- validate(a,63);validate(l,2);validate(b,29);
- const row=(section:string,name:string,priceMinor:number):Row=>({section,name,priceMinor,publishEligible:false});
- const replace=(r:Row):Row=>{
-  if(r.name==="Richeburgare")return row("Varmrätter","Ostburgare",26500);
-  if(r.name==="Fish sandwich")return row("Varmrätter","Räksmörgås",24500);
-  if(r.name==="Frasig våffla")return row("Desserter","French toast",14500);
-  if(r.name==="Sallad med varmrökt lax")return {...r,name:"Sallad med Riche-rökt lax",section:"Sallader"};
-  if(r.name==="Räksallad")return {...r,section:"Sallader"};
-  return r;
- };
- const brunch=b.items.map(replace);
- brunch.push(row("Varmrätter","Chicken melt",22500));
- brunch.push(...a.items.filter(r=>r.section==="Kaviar"||r.name==="Parmesan- och vitlöksgratinerad hummer").map(r=>({...r,section:r.section==="Kaviar"?"Kaviar":"Varmrätter"})));
- const lunch=l.items.map(r=>r.name==="Kycklingfricassé"?row("Plat du jour","Fläskschnitzel",27000):r);
- const result=[a,{...l,items:lunch},{...b,items:brunch}];
- result.forEach((m,i)=>validate(m,[63,2,38][i]!));
- return result;
-}
 function groups(m:Menu,section?:string){
  const rows=section?m.items.filter(r=>r.section===section):m.items;
  const result:Group[]=[];
@@ -116,21 +95,48 @@ function parse(html:string,menus:Menu[]){
  const first=entries.findIndex(t=>t.startsWith("fransk löksoppa"));
  const ends=entries.flatMap((t,i)=>t==="dammsugare 65"&&i>=first?[i]:[]);
  if(first<0||ends.length!==2)fail("Menu boundaries changed");
- const items=entries.slice(first,ends[1]!+1).filter(t=>!(/^\*?ostron är så kallade/u.test(t)||t.startsWith("serveras med smörstekt toast, ägg, syrad lök och syrad grädde")));
+ const clean=(items:string[])=>items.filter(t=>!(/^\*?ostron är så kallade/u.test(t)||t.startsWith("serveras med smörstekt toast, ägg, syrad lök och syrad grädde")));
+ const ordinary=clean(entries.slice(first,ends[0]!+1));
+ const brunch=clean(entries.slice(ends[0]!+1,ends[1]!+1));
  const expected=ordered(menus);
- if(items.length!==expected.length)fail("Menu group count changed: "+items.length+" vs "+expected.length);
- for(const [i,g] of expected.entries())amounts(g,items[i]!);
- return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.note==="Total for two"?"total-for-two":r.section==="Sides"?"supplement":r.portion?"portion-specific":"individual",...(m.service==="weekday-lunch-special"?{localService:{days:[1,2,3,4,5],start:"11:30",end:"14:00",timezone:"Europe/Stockholm"},activationBlocked:"daily-menu-recheck-required"}:m.service==="weekend-brunch"?{localService:{days:[6,7],end:"16:00",start:"unverified",timezone:"Europe/Stockholm"}}:{})}))}));
+ const successful:Menu[]=[];
+ const errors:{restaurantSlug:string;service:string;error:string}[]=[];
+ // The stable ordinary card and the daily lunch share a food block.
+ // The daily lunch is bounded by the final Tilltugg entry and first salad,
+ // then validated separately; do not use its expected count to find its end.
+ const lastSnack=ordinary.findIndex(t=>t.startsWith("spanska gröna gordaloliver"));
+ const salad=ordinary.findIndex(t=>t.startsWith("räksallad"));
+ const verify=(service:string,items:string[])=>{
+  try{
+   const groups=expected.filter(g=>g.service===service);
+   if(items.length!==groups.length)fail("Menu group count changed: "+items.length+" vs "+groups.length);
+   for(const [i,g] of groups.entries())amounts(g,items[i]!);
+   const m=menus.find(m=>m.service===service);
+   if(!m)throw new Error("Missing reviewed service");
+   successful.push(m);
+  }catch(error:unknown){errors.push({restaurantSlug:slug,service,error:error instanceof Error?error.message:String(error)});}
+ };
+ if(lastSnack>=0&&salad>lastSnack&&ordinary.filter(t=>t.startsWith("spanska gröna gordaloliver")).length===1&&ordinary.filter(t=>t.startsWith("räksallad")).length===1){
+  verify("a-la-carte",[...ordinary.slice(0,lastSnack+1),...ordinary.slice(salad)]);
+  verify("weekday-lunch-special",ordinary.slice(lastSnack+1,salad));
+ }else{
+  for(const service of ["a-la-carte","weekday-lunch-special"])errors.push({restaurantSlug:slug,service,error:"Missing or ambiguous daily lunch boundaries"});
+ }
+ verify("weekend-brunch",brunch);
+ return {errors,menus:successful.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.note==="Total for two"?"total-for-two":r.section==="Sides"?"supplement":r.portion?"portion-specific":"individual",...(m.service==="weekday-lunch-special"?{localService:{days:[1,2,3,4,5],start:"11:30",end:"14:00",timezone:"Europe/Stockholm"},activationBlocked:"daily-menu-recheck-required"}:m.service==="weekend-brunch"?{localService:{days:[6,7],end:"16:00",start:"unverified",timezone:"Europe/Stockholm"},activationBlocked:"weekend-service-calendar-review-required"}:{})}))}))};
 }
 async function main(){
- const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-riche-review-2026-12-04.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
  const r=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
  if(!r||r.currency!=="SEK"||r.menus.some(m=>m.source!==source))throw new Error("Unexpected Riche identity");
- const menus=updatedMenus(r.menus);
+ const menus=r.menus;
+ if(menus.length!==3)fail("Invalid revision scope");
+ menus.forEach((m,i)=>validate(m,[63,2,38][i]!));
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
  if(response.kind!=="content")throw new Error("Source unavailable");
  const parsed=parse(response.body,menus);
- console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-04",supersedesReviewDate:"2026-12-03",restaurants:parsed.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Kycklingfricassé"},{service:"weekend-brunch",name:"Richeburgare"},{service:"weekend-brunch",name:"Fish sandwich"},{service:"weekend-brunch",name:"Frasig våffla"}],errors:[]},null,2));
+ console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-04",supersedesReviewDate:"2026-12-03",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Kycklingfricassé"},{service:"weekend-brunch",name:"Richeburgare"},{service:"weekend-brunch",name:"Fish sandwich"},{service:"weekend-brunch",name:"Frasig våffla"}],errors:parsed.errors},null,2));
+ if(parsed.errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});

@@ -126,10 +126,13 @@ SCOPE = [
  (13,"krua-thai-skolavordustigur-reykjavik","a-la-carte",49),
  (15,"kajsas-fisk-hotorgshallen-stockholm","a-la-carte",13),
  (9,"lasipalatsi-mannerheimintie-helsinki","christmas-lunch",4),
+ (16,"riche-birger-jarlsgatan-stockholm","a-la-carte",63),
+ (16,"riche-birger-jarlsgatan-stockholm","weekday-lunch-special",2),
+ (16,"riche-birger-jarlsgatan-stockholm","weekend-brunch",38),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
 HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag","weekday-lunch-special":"Dagens lunsj","weekend-brunch":"Helgebrunsj"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
 MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope","serviceOverride","validIntervals","sourceDeclaredPeriod"}
@@ -165,6 +168,8 @@ def review(wave,slug,service,source=None):
         m={"service":service,"source":raw["source"],"items":raw["items"],**{k:raw[k] for k in ("validFrom","validUntil") if k in raw}}
         return r,m,path.name
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
+    if slug=="riche-birger-jarlsgatan-stockholm":
+        path=ROOT/"docs/nordic-wave-16-riche-review-2026-12-04.json"
     if slug=="laut-nordic-house-reykjavik":
         path=ROOT/"docs/nordic-wave-20-laut-review-2026-12-05.json"
     if slug=="montergade-kobenhavn":
@@ -344,6 +349,8 @@ def labels(menu,row,observed):
     if observed.get("preorder")=="email": result.append("Forhåndsbestilling på e-post")
     if observed.get("deposit") is True: result.append("Depositum ved reservasjon")
     if observed.get("branchApplicability"): result.append("Avdelingstilhørighet må bekreftes")
+    if observed.get("priceScope")=="total-for-two": result.append("Samlet pris for to personer")
+    if observed.get("priceScope")=="supplement": result.append("Tilbehør")
     if observed.get("priceScope")=="per-piece": result.append("Pris per stykk")
     if observed.get("activationBlocked")=="holiday-service-and-last-reservation-review-required":
         result.append("Treretters julelunsj, samlet pris; man–fre 11:00–15:00; ordinær lunsj erstattes; siste reservasjon må bekreftes")
@@ -439,6 +446,8 @@ def stage(base,target,reviewed,menus,omitted=None):
             reason=proof_row.get("activationBlocked")
             if slug in BRANCH_REVIEW_HOLDS:
                 reason=BRANCH_REVIEW_HOLDS[slug]
+            if slug=="riche-birger-jarlsgatan-stockholm" and menu["service"] in ("weekday-lunch-special","weekend-brunch"):
+                reason=reason or "daily-or-weekend-service-calendar-review-required"
             if [slug,menu["service"]] in HISTORICAL_ONLY:
                 reason=reason or "special-service-and-calendar-review-required"
             if omitted:

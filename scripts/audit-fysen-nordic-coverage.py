@@ -21,6 +21,7 @@ OVERLAYS = {
     4: "nordic-wave-4-corrected-subset-2026-12-03.json",
     9: "nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",
     10: "nordic-wave-10-montergade-review-2026-12-04.json",
+    16: "nordic-wave-16-riche-review-2026-12-04.json",
     20: "nordic-wave-20-laut-review-2026-12-05.json",
 }
 REVISIONS = {"sturehof-stureplan-stockholm", "riche-birger-jarlsgatan-stockholm",
