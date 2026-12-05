@@ -2,7 +2,7 @@ import { createMenuItemSourceKey, normalizeDishName, type MenuObservedItem } fro
 import { load } from "cheerio";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
-export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v2";
+export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v4";
 const linesOf = (html: string) => extractHtmlVisibleText(html).split("\n").map(s => s.trim()).filter(Boolean);
 const price = (line: string) => {
   const m = /^(?:(?:kr\.?|nok)\s*)?([1-9]\d{1,3})\s*(?:,\s*-|kr\.?|nok)$/iu.exec(line);
@@ -80,7 +80,14 @@ export function recoverParallelTrailingPriceMenu(html: string): readonly MenuObs
       if(!block.some(norwegianAllergen)||!block.some(englishAllergen))continue;
       const embedded=block.map(price).filter(x=>x!==null);
       if(embedded.some(x=>x!==amount))return null;
-      const name=block[0]??"";
+      // A bilingual all-day notice is printed directly before the first
+      // named lunch card, not separated by a price. Strip only this exact
+      // leading pair, never an arbitrary preceding line.
+      const noticeNo = "Snacks- og dessertmenyen er tilgjengelig hele dagen.";
+      const noticeEn = "The snacks and dessert menu is available all day.";
+      const joinedNotice = block[0] === noticeNo + " " + noticeEn;
+      const splitNotice = block[0] === noticeNo && block[1] === noticeEn;
+      const name=block[splitNotice?2:joinedNotice?1:0]??"";
       if(!title(name)||/^(?:fra\s+\d|snacks- og dessertmenyen)/iu.test(name))return null;
       result.push(item(name,amount,section,[...block,part[i]!],result.length));
     }
@@ -108,27 +115,36 @@ export function recoverParallelInlineTitleMenu(html: string): readonly MenuObser
   const end = lines.findIndex((s,i)=>i>starts[3]! && /^Keyser Experience$/iu.test(s));
   if (starts.some((s,i)=>s<0||(i>0&&s<=starts[i-1]!)) || end<0) return null;
   const headingTitles = new Map<string,string>();
+  const compact = (s:string) => s.normalize("NFKC").replace(/\s/gu,"");
   $("h5").each((_, el) => {
     const h = $(el);
     // Prefer two complete inline translations; reject nested ambiguous
     // candidates and incomplete title fragments.
-    const parts = h.children().toArray().map(e=>$(e).text().normalize("NFKC").replace(/\s+/gu," ").trim()).filter(Boolean);
-    if (parts.length !== 2 || !parts.every(s=>s.split("·").length===3 && title(s))) return;
+    const parts = h.contents().toArray().map(e=>$(e).text().normalize("NFKC").replace(/\s+/gu," ").trim()).filter(Boolean);
+    // Norwegian "And" means duck; the generic English conjunction
+    // guard must not reject this complete three-part Norwegian title.
+    const fullTitle = (s:string, i:number) => s.split("·").every(part=>part.trim().length>0) &&
+      s.split("·").length===3 && (title(s) || (i===0 && /^And\s*·/u.test(s)));
+    if (parts.length !== 2 || !parts.every(fullTitle)) return;
     const whole = h.text().normalize("NFKC").replace(/\s+/gu," ").trim();
     if (whole.replace(/\s/gu,"")!==parts.join("").replace(/\s/gu,"")) return;
-    headingTitles.set(whole,parts[0]!);
+    headingTitles.set(compact(whole),parts[0]!);
   });
   const result: MenuObservedItem[]=[];
   for (let k=0;k<4;k++){
     const part=lines.slice(starts[k]!+1,starts[k+1]??end);
     for(let i=0;i<part.length;i++){
       const row=part[i]!;
-      const name=headingTitles.get(row);
+      const single=headingTitles.get(compact(row));
+      const split=single?undefined:headingTitles.get(compact(row+(part[i+1]??"")));
+      const name=single??split;
       if(!name)continue;
-      const amount=/^([1-9]\d{1,3})(?:\s*(?:,-|kr\.?|nok))?$/iu.exec(part[i+1]??"");
+      const priceIndex=i+(single?1:2);
+      const amount=/^([1-9]\d{1,3})(?:\s*(?:,-|kr\.?|nok))?$/iu.exec(part[priceIndex]??"");
       if(!amount)return null;
-      const next=part.slice(i+2).findIndex(s=>headingTitles.has(s));
-      const block=part.slice(i,next<0?part.length:i+2+next);
+      const next=part.slice(priceIndex+1).findIndex((s,j)=>headingTitles.has(compact(s))||
+        headingTitles.has(compact(s+(part[priceIndex+2+j]??""))));
+      const block=part.slice(i,next<0?part.length:priceIndex+1+next);
       if(block.length<4)return null;
       const observed=item(name,Number(amount[1])*100,["Forrett","Mellomrett","Hovedrett","Dessert"][k]!,block,result.length);
       result.push({...observed,description:"À la carte mandag–onsdag. Torsdag–lørdag kun smaksmenyer; søndag omakase."});
