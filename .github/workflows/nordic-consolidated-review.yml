@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "scripts/nordic-wave-validation-index.mjs"
+      - "scripts/nordic-scoped-evidence*.mjs"
       - ".github/workflows/nordic-consolidated-review.yml"
       - "scripts/stage-fysen-nordic-reviewed-subsets.py"
       - "scripts/stage-fysen-nordic-wave7-10.py"
@@ -49,6 +50,7 @@ jobs:
           python3 scripts/audit-fysen-nordic-stage-plan.py > "$RUNNER_TEMP/nordic-review/stage-plan-inventory.json"
           python3 scripts/audit-fysen-nordic-coverage.py > "$RUNNER_TEMP/nordic-review/coverage.json"
           python3 scripts/test-fysen-nordic-dated-schedules.py
+          node --test scripts/nordic-scoped-evidence.test.mjs
       - name: Build worker dependencies once
         run: pnpm --filter @fysen/menu-worker... build
       - name: Validate current sources and retain evidence

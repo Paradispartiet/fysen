@@ -6,6 +6,7 @@ import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { retainScopedServices } from "./nordic-scoped-evidence.mjs";
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const worker=resolve(root,"apps/menu-worker");
@@ -60,10 +61,6 @@ const reviews=new Map();
 // Preserve separate dated buffet offers, not repeated dish prices.
 const key=(slug,service,source,row)=>JSON.stringify([slug,service,source,row.section,row.name,row.portion??"",row.variant??"",row.priceMinor,
  ...(slug==="stadshuskallaren-hantverkargatan-stockholm"?[row.validFrom??"",row.validUntil??""]:[])]);
-const scopedError=e=>e&&typeof e.restaurantSlug==="string"&&e.restaurantSlug.length>0&&typeof e.error==="string"&&
- (e.service===undefined||typeof e.service==="string");
-const affects=(e,r)=>e.restaurantSlug===r.restaurantSlug&&
- (e.service===undefined||e.service==="all"||e.service===r.service);
 for(const p of plan){
  const missing=p.probes.filter(s=>!existsSync(resolve(worker,s)));
  missing.push(...p.reviews.filter(f=>!existsSync(f)));
@@ -130,12 +127,11 @@ if(run){
     report.held=data.held??[];
     report.errors=data.errors??[];
     if(!Array.isArray(report.errors))throw new Error("Unexpected error schema");
-    const partial=child.status===1&&data.status==="partial-review-not-published"&&
-     Array.isArray(data.restaurants)&&report.errors.length>0&&report.errors.every(scopedError)&&
-     data.restaurants.every(r=>!Array.isArray(r.menus)&&typeof r.restaurantSlug==="string"&&typeof r.service==="string");
+    const partial=child.status===1&&data.status==="partial-review-not-published";
+    const retainedServices=partial?retainScopedServices(data,child.status,expected.values()):null;
     if((child.status!==0||report.errors.length||data.status==="partial-review-not-published")&&!partial)
      throw new Error("Probe failed or unscoped partial result: "+JSON.stringify(report.errors).slice(0,1200)+" "+(child.stderr??"").slice(-1200));
-    const candidates=partial?data.restaurants.filter(r=>!report.errors.some(e=>affects(e,r))):
+    const candidates=partial?retainedServices:
      Array.isArray(data.restaurants)?data.restaurants:data.restaurantSlug?[data]:[];
     if(!candidates.length)throw new Error("Missing independently successful source reports: "+JSON.stringify(report.errors).slice(0,1600));
     const pending=new Set();
@@ -170,6 +166,7 @@ if(run){
     if(partial){
      errors.push({wave:p.wave,probe,reason:"Partial probe: only independently successful services retained",details:report.errors});
      console.error(`Wave ${p.wave} ${probe}: retained ${candidates.length} successful service reports; ${report.errors.length} scoped errors remain`);
+     for(const e of report.errors)console.error(`  ${e.restaurantSlug} / ${e.service??"all"}: ${e.error.slice(0,800)}`);
     }
     for(const k of pending){
      if(observed.has(k))duplicates.push(k);
