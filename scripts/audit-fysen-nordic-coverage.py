@@ -99,8 +99,17 @@ def main():
         need(len(m["items"])==count,"Scope count changed: "+slug)
         for row in m["items"]:
             mark(wave,slug,m,row)
+    calendar=set()
+    calendar_slug="stadshuskallaren-hantverkargatan-stockholm"
+    _,calendar_menu,_=stage["review"](14,calendar_slug,"christmas-buffet")
+    need(len(calendar_menu["items"])==33,"Dated schedule count changed")
+    for row in calendar_menu["items"]:
+        k=fingerprint(14,calendar_slug,calendar_menu,row)
+        need(k in all_rows and k not in planned and k not in calendar,"Invalid separate calendar scope")
+        calendar.add(k)
     by_wave=defaultdict(Counter)
     holds=Counter()
+    calendar_holds=Counter()
     groups=Counter()
     for k,(m,row) in all_rows.items():
         wave,slug,service,source,_=k
@@ -112,13 +121,21 @@ def main():
             by_wave[wave]["outsidePlan"]+=1
             holds[why]+=1
             groups[(wave,slug,service,source,why)]+=1
+            if k in calendar:
+                by_wave[wave]["calendarOnly"]+=1
+                calendar_holds[why]+=1
     need(len(planned)+sum(holds.values())==len(all_rows),"Coverage reconciliation failed")
+    need(sum(calendar_holds.values())==len(calendar),"Calendar coverage mismatch")
+    outside_both=holds-calendar_holds
+    need(len(planned)+len(calendar)+sum(outside_both.values())==len(all_rows),"Combined coverage mismatch")
     print(json.dumps({
         "status":"static-coverage-not-publication","publication":"none","activationAllowed":False,
         "reviewed":len(all_rows),"planned":len(planned),"legacy":legacy_count,
         "expanded":len(planned)-legacy_count,"outsidePlan":sum(holds.values()),
         "outsidePlanByReason":dict(holds),
-        "waves":[{"wave":w,**{k:v.get(k,0) for k in ("reviewed","planned","outsidePlan")}} for w,v in sorted(by_wave.items())],
+        "calendarOnly":len(calendar),"plannedIncludingCalendar":len(planned)+len(calendar),
+        "outsideBothPlans":sum(outside_both.values()),"outsideBothPlansByReason":dict(outside_both),
+        "waves":[{"wave":w,**{k:v.get(k,0) for k in ("reviewed","planned","outsidePlan","calendarOnly")}} for w,v in sorted(by_wave.items())],
         "outsidePlanGroups":[{"wave":w,"slug":s,"service":v,"source":u,"reason":r,"offers":n} for (w,s,v,u,r),n in sorted(groups.items())]
     },ensure_ascii=False,indent=2))
 if __name__=="__main__":

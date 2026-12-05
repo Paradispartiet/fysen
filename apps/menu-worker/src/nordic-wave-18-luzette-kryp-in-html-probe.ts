@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements} from "./nordic-service-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -99,14 +100,27 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   for(const x of scope)if(!used.has(x)&&/\d(?:\s*kr)?(?:\/st)?$/u.test(x.text))throw new Error("Unreviewed priced Luzette entry: "+x.text.slice(0,80));
   return out;
  }
- matchRows(l,[...shared.items,...lunch.items,...weekly.items]);
- matchRows(e,[...shared.items,...dinner.items]);
- matchRows(f,breakfast.items);
+ const {ordinary,weekly:weeklyEntries}=splitLuzetteLunch(l);
  assert(weekly.sourceDeclaredWeek===49&&weekly.validFrom==="2026-11-30"&&weekly.validUntil==="2026-12-06","Invalid weekly scope");
  const now=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
+ const currentWeek=now>=weekly.validFrom&&now<=weekly.validUntil;
+ const checks=[
+  {id:"lunch",run:()=>matchRows(ordinary,[...shared.items,...lunch.items])},
+  {id:"dinner",run:()=>matchRows(e,[...shared.items,...dinner.items])},
+  {id:"breakfast",run:()=>matchRows(f,breakfast.items)},
+  ...(currentWeek?[{id:"weekly-lunch",run:()=>matchRows(weeklyEntries,weekly.items)}]:[])
+ ];
+ const {passed,failed}=independentServiceResults(checks);
  const held:object[]=[];
+ const errors:{service:string;error:string}[]=[];
+ const verified=menus.filter(m=>{
+  if(m===weekly&&!currentWeek){held.push({service:m.service,reason:"Reviewed week outside validity",count:m.items.length});return false;}
+  const missing=luzetteRequirements(m.service).filter(id=>!passed.has(id));
+  if(missing.length){errors.push({service:m.service,error:missing.map(id=>id+": "+(failed.get(id)??"not verified")).join("; ")});return false;}
+  return true;
+ });
  const dayNames=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
- const services=menus.map(m=>({service:m.service,items:m.items.flatMap(r=>{
+ const services=verified.map(m=>({service:m.service,items:m.items.flatMap(r=>{
   let validity:{validFrom:string;validUntil:string}|undefined;
   if(m===weekly){
    const i=dayNames.indexOf(r.portion??"");
@@ -116,7 +130,7 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   }
   return [{...r,...validity,priceScope:r.name==="Tryffel"?"supplement":r.portion==="per piece"?"per-piece":r.portion==="1 piece"||r.portion==="3 pieces"?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===breakfast?{localService:{days:[1,2,3,4,5],start:"07:30",end:"10:00",timezone:"Europe/Stockholm"}}:{})}];
  })}));
- return {services,held};
+ return {services,held,errors};
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
@@ -131,7 +145,7 @@ async function main(){
    const common={restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:s.url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified"};
    if(s.slug.startsWith("luzette")){
     const result=luzette(response.body,r.menus,response.fetchedAt);
-    restaurants.push(...result.services.map(m=>({...common,...m})));held.push(...result.held.map(x=>({restaurantSlug:s.slug,...x})));
+    restaurants.push(...result.services.filter(m=>m.items.length>0).map(m=>({...common,...m})));held.push(...result.held.map(x=>({restaurantSlug:s.slug,...x})));errors.push(...result.errors.map(x=>({restaurantSlug:s.slug,...x})));
    }else{
     const m=unique(r.menus,m=>m.service==="dinner","dinner");
     restaurants.push({...common,service:m.service,items:kryp(response.body,m).items});

@@ -40,7 +40,7 @@ function reconcileBlock(lines:string[],rows:Row[]){
    title=line;context=[];continue;
   }
   if(/^\d{2,3}$/u.test(current)){
-   if(!row||!title||Number(current)*100!==row.priceMinor)throw new Error("Unbound or changed SEK price: "+line);
+   if(!row||!title||Number(current)*100!==row.priceMinor)throw new Error("Unbound or changed SEK price: "+line+" / expected "+(row?.name??"end")+" / observed title "+title);
    if(row.name==="Tunnbrödstacos – Vedträet"&&!context.some(x=>norm(x).includes("tre sorters taco")))throw new Error("Taco quantity changed");
    out.push({...row,sourceTitle:title});title="";context=[];
   }else if(title)context.push(line);
@@ -67,23 +67,30 @@ function reconcile(text:string,menus:Menu[],observedAt:string){
  if(lunchIndex<0)throw new Error("Missing lunch boundary");
  const ordinaryLines=lines.slice(0,lunchIndex+1);
  const sections=["Förrätter","Varmrätter","Tunnbrödspizzor","Desserter"];
- const items=sections.flatMap((s,i)=>reconcileBlock(scope(ordinaryLines,s+".",i===3?lines[lunchIndex]!:sections[i+1]!+"."),ordinary.items.filter(r=>r.section===s)));
- if(items.length!==20)throw new Error("Incomplete ordinary menu");
- const reports:{service:string;items:unknown[];validFrom?:string;validUntil?:string;priceScope?:string}[]=[{service:"a-la-carte",items}];
+ const reports:{service:string;items:unknown[];validFrom?:string;validUntil?:string;priceScope?:string}[]=[];
  const held:{service:string;reason:string}[]=[];
+ const errors:{restaurantSlug:string;service:string;error:string}[]=[];
+ const failed=(service:string,e:unknown)=>errors.push({restaurantSlug:slug,service,error:e instanceof Error?e.message:String(e)});
+ try{
+  const items=sections.flatMap((s,i)=>reconcileBlock(scope(ordinaryLines,s+".",i===3?lines[lunchIndex]!:sections[i+1]!+"."),ordinary.items.filter(r=>r.section===s)));
+  if(items.length!==20)throw new Error("Incomplete ordinary menu");
+  reports.push({service:"a-la-carte",items});
+ }catch(e:unknown){failed("a-la-carte",e);}
  const day=dateAt(observedAt);
  if(lunch.sourceDeclaredWeek!==49||lunch.validFrom!=="2026-11-30"||lunch.validUntil!=="2026-12-06")throw new Error("Unexpected review validity");
  if(day>=lunch.validFrom&&day<=lunch.validUntil&&heading(lines[lunchIndex]!)==="lunch v. 49"){
   try{
    reports.push({service:"lunch",items:reconcileBlock(scope(lines.slice(lunchIndex),"Lunch v. 49.","Brunch."),lunch.items),validFrom:lunch.validFrom,validUntil:lunch.validUntil});
-  }catch(e:unknown){held.push({service:"lunch",reason:e instanceof Error?e.message:String(e)});}
+  }catch(e:unknown){failed("lunch",e);}
  }else held.push({service:"lunch",reason:"Week 49 expired or replaced"});
- const brunchLines=scope(lines.slice(lunchIndex),"Brunch.","Regeringsgatan 77");
- const priceLines=brunchLines.filter(l=>/\d+\s*:-/u.test(l));
- const p=/^(\d{2,3}):-\/person ink bryggkaffe\/te$/u.exec(priceLines[0]??"");
- if(priceLines.length!==1||!p||Number(p[1])*100!==brunch.items[0]!.priceMinor)held.push({service:"brunch",reason:"Buffet price or inclusions changed"});
- else reports.push({service:"brunch",items:brunch.items,priceScope:"per-person-buffet"});
- return {reports,held};
+ try{
+  const brunchLines=scope(lines.slice(lunchIndex),"Brunch.","Regeringsgatan 77");
+  const priceLines=brunchLines.filter(l=>/\d+\s*:-/u.test(l));
+  const p=/^(\d{2,3}):-\/person ink bryggkaffe\/te$/u.exec(priceLines[0]??"");
+  if(priceLines.length!==1||!p||Number(p[1])*100!==brunch.items[0]!.priceMinor)throw new Error("Buffet price or inclusions changed");
+  reports.push({service:"brunch",items:brunch.items,priceScope:"per-person-buffet"});
+ }catch(e:unknown){failed("brunch",e);}
+ return {reports,held,errors};
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
@@ -92,7 +99,7 @@ async function main(){
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:5*1024*1024});
  if(response.kind!=="content")throw new Error("Source unavailable");
  const result=reconcile(extractHtmlVisibleText(response.body),restaurant.menus,response.fetchedAt);
- console.log(JSON.stringify({status:result.held.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:result.reports.map(r=>({restaurantSlug:slug,city:restaurant.city,currency:"SEK",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...r})),held:result.held},null,2));
- if(result.held.length)process.exitCode=1;
+ console.log(JSON.stringify({status:result.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:result.reports.map(r=>({restaurantSlug:slug,city:restaurant.city,currency:"SEK",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...r})),held:result.held,errors:result.errors},null,2));
+ if(result.errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
