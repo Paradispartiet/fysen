@@ -703,10 +703,10 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "peppes-pizza-loren-oslo": {
     "name": "Peppes Pizza Løren",
     "address": "Lørenveien 42, 0585 Oslo",
-    "checkedAt": "2026-12-04",
-    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "checkedAt": "2026-12-05",
+    "source": "https://loren.no/guide/peppes-pizza",
     "cuisine": "Pizza",
-    "description": "Peppes-avdelingen på Løren.",
+    "description": "Pizzarestaurant på Løren med både amerikansk pizza med tykk bunn og italiensk pizza med tynn bunn, småretter og desserter.",
     "phone": "+4722225555",
     "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
     "website": "https://live.peppes.no/about/restaurants"
@@ -714,11 +714,12 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "peppes-pizza-nydalen-oslo": {
     "name": "Peppes Pizza Nydalen",
     "address": "Nydalsveien 36A, 0484 OSLO",
-    "checkedAt": "2026-12-04",
-    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "checkedAt": "2026-12-05",
+    "source": "https://www.nydalen.no/facility/peppes-pizza/",
     "cuisine": "Pizza",
-    "description": "Peppes-avdelingen i Nydalen.",
+    "description": "Pizzarestaurant i Nydalen med uteservering og egne rom for grupper. Den lokale gårdeierforeningens presentasjon beskriver også tilbud for selskaper og møter.",
     "phone": "+4722225555",
+    "phoneSource": "https://www.visitoslo.com/no/servering/peppes-pizza",
     "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
     "website": "https://live.peppes.no/about/restaurants"
   },
@@ -1278,14 +1279,15 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "der-peppern-gror-bogstadveien-oslo": {
     "name": "Der Peppern Gror Aker Brygge",
     "address": "Bryggetorget 6, 0250 Oslo",
-    "checkedAt": "2026-12-04",
-    "source": "https://derpepperngror.no/kontakt/",
+    "checkedAt": "2026-12-05",
+    "source": "https://www.akerbrygge.no/restaurant/derpepperngror",
     "cuisine": "Indisk kjøkken",
     "description": "Indisk restaurant på Aker Brygge, som erstatter den tidligere avdelingen i Bogstadveien.",
     "phone": "+4740007470",
     "email": "post@derpepperngror.no",
     "website": "https://derpepperngror.no/aker-brygge/",
-    "hoursNote": "Katalog-ID-en er beholdt etter flytting. Kontaktopplysningene gjelder Aker Brygge. Avdelingens egne åpningstider er ikke bekreftet."
+    "hours": [{"days":"Mandag–søndag","time":"16.00–21.00"}],
+    "hoursNote": "Katalog-ID-en er beholdt etter flytting. Kontakt og ukeplan gjelder Aker Brygge og er oppgitt i Aker Brygges egen restaurantguide, ikke den tidligere Bogstadveien-avdelingen."
   },
   "der-peppern-gror-radhusplassen-oslo": {
     "name": "Der Peppern Gror Rådhusplassen",
@@ -1545,13 +1547,15 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "lahori-dera-gronland-oslo": {
     "name": "Lahori Dera Tandoori",
     "address": "Norbygata 56, 0190 Oslo",
-    "checkedAt": "2026-12-04",
-    "source": "https://meny.semeny.no/sted/285lahoridera",
+    "checkedAt": "2026-12-05",
+    "source": "https://lahoridera.no/shop/",
     "cuisine": "Pakistansk kjøkken",
     "description": "Pakistanske curryer og tandooriretter i Norbygata.",
     "phone": "+4722671515",
     "website": "https://lahoridera.no/",
-    "hoursNote": "Telefon og adresse fra SE MENY. Fast ukeplan er ikke verifisert."
+    "email": "contact@lahoridera.no",
+    "hours": [{"days":"Mandag–søndag","time":"12.00–23.00"}],
+    "hoursNote": "Restaurantens egen spesifiserte ukeplan og adresse. Forsidens korte sammendrag oppgir 12 am, men den detaljerte planen oppgir 12 pm alle dager. E-post fra forsiden. Se nettsiden for avvik."
   },
   "aandaz-pakistani-fine-dine-oslo": {
     "name": "Aandaz Pakistani Fine Dine",
