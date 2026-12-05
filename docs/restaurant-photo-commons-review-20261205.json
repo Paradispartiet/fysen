@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-12-05",
+  "status": "source review only; original bytes not imported",
+  "photos": [
+    {
+      "slug": "brasserie-blanche-oslo",
+      "name": "Brasserie Blanche",
+      "catalogAddress": "Josefines gate 23, 0351 Oslo",
+      "official": "https://blanche.no/",
+      "source": "https://commons.wikimedia.org/wiki/File:Josefines_gate_23_Brasserie_Blanche.jpg",
+      "author": "Jan-Tore Egge",
+      "date": "2016-03-30",
+      "width": 1995,
+      "height": 1710,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "status": "identity matched; historical building photo; visual inspection and checksum pending"
+    },
+    {
+      "slug": "arakataka-oslo",
+      "name": "Arakataka",
+      "catalogAddress": "Mariboes gate 7A, 0183 OSLO",
+      "official": "https://www.arakataka.no/",
+      "source": "https://commons.wikimedia.org/wiki/File:Restaurant_Arakataka,_Mariboes_gate_7B,_Oslo.jpg",
+      "identityEvidence": "https://virksomhet.brreg.no/nn/oppslag/underenheter/981688007",
+      "author": "Ssu",
+      "date": "2020-01-15",
+      "width": 4032,
+      "height": 3024,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "status": "hold: catalog 7A, official site 7, photo and business register 7B; resolve alias before activation"
+    },
+    {
+      "slug": null,
+      "name": "KöD Posthallen",
+      "address": "Tollbugata 15, 0152 Oslo",
+      "official": "https://restaurantkoed.no/kod-posthallen/",
+      "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6d_restaurant,_Oslo_(2).jpg",
+      "author": "Ssu",
+      "date": "2022-03-07",
+      "width": 4032,
+      "height": 3024,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "status": "hold: exact catalog slug not located; verify motif and branch"
+    },
+    {
+      "slug": null,
+      "name": "Bambus Sushi",
+      "source": "https://commons.wikimedia.org/wiki/File:Bambus_Sushi,_Oslo_(3).jpg",
+      "category": "https://commons.wikimedia.org/wiki/Category:Bambus_Sushi,_Oslo",
+      "author": "Ssu",
+      "date": "2020-02-27",
+      "width": 4032,
+      "height": 3024,
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "cameraCoordinates": [
+        59.90815,
+        10.7576
+      ],
+      "status": "hold: photo category Dronning Eufemias gate and GPS indicate Bjørvika area; do not assign to Byporten or other branches without evidence"
+    }
+  ],
+  "rules": [
+    "Verify exact catalog identity and photo motif before activation.",
+    "Preserve dated originals and credit/license links; compute SHA-256 on downloaded bytes.",
+    "Do not represent historical photos as current appearance.",
+    "No app or production changes."
+  ]
+}
