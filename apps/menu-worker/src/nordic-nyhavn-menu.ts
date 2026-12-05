@@ -22,7 +22,7 @@ function unique<T>(xs:T[],test:(x:T)=>boolean,label:string):T{const hits=xs.filt
 export const overrides=["2026-11-27/2026-11-29","2026-12-04/2026-12-06","2026-12-11/2026-12-13"] as const;
 export const hold="nyhavn-christmas-override-and-calendar-review-required";
 const counts:Record<string,number>={lunch:14,"lunch-buffet":1,dinner:14,"christmas-lunch-package":2,"christmas-weekend":2,theatre:2};
-export function parseNyhavn(html:string,menus:Menu[]){
+export function parseNyhavnReport(html:string,menus:Menu[]){
  const full=lines(html).join(" "),bs=blocks(html);
  for(const term of ["Nyhavn 5","1051 København K","Frokost serveres indtil 17.00, aftenmenu fra 17.00","Alle dage: 11.00 - 21.00","Julefrokost 2026"])has(full,term);
  const top=["Julemenu fredag–søndag+","Frokostmenu+","Julefrokost på et sølvfad+","Sildebordet+","Aftenmenu+","Teatermenu+","Vin+"];
@@ -62,7 +62,7 @@ export function parseNyhavn(html:string,menus:Menu[]){
   need(actual.length===expected.length&&actual.every(x=>expected.includes(x)), "Unexpected ordinary food price");
  }
  need(menus.length===6&&new Set(menus.map(m=>m.service)).size===6,"Unexpected review services");
- const results=menus.map(m=>{
+ const parseService=(m:Menu)=>{
   need(m.items.length===counts[m.service]&&m.items.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid reviewed rows");
   need(new Set(m.items.map(r=>JSON.stringify([r.section,r.name,r.portion??"",r.priceMinor]))).size===m.items.length,"Duplicate reviewed row");
   if(m.service==="lunch")ordinaryRows(m,lunch);
@@ -71,8 +71,15 @@ export function parseNyhavn(html:string,menus:Menu[]){
   const items=m.items.map(r=>{
    let priceScope="individual";
    if(m.service==="lunch-buffet"){
-    const b=unique(buffet,b=>b.level===4&&b.title==="sildebord","Sildebord");
-    need(b.body.trim()===r.priceMinor/100+" kr pr. person","Changed buffet price");
+    // The buffet accordion may put the title and per-person price in
+    // adjacent blocks or in the same heading. Bind only the exact title
+    // within this accordion, never the similarly named weekend offer.
+    const label="sildebord",price=norm(r.priceMinor/100+" kr pr. person");
+    const heads=buffet.filter(b=>(b.level===4||b.level===5)&&
+      (b.title===label||b.title.startsWith(label+" ")||b.title.startsWith(label+":")));
+    const b=unique(heads,b=>b.title===label||b.title===label+" "+price||b.title===label+": "+price,"Sildebord title; observed "+heads.map(b=>b.title).join(" | ").slice(0,300));
+    need(heads.length===1,"Ambiguous buffet title");
+    need(b.title===label?b.body.trim()===price:b.body.trim()==="","Changed or ambiguous buffet price: "+b.title+" / "+b.body.slice(0,200));
     priceScope="per-person-buffet";
    }else if(m.service==="dinner"&&r.section==="Fast menu"){
     priced(dinner,r.name,r.priceMinor,4," pr. person");priceScope="per-person-set-menu";
@@ -100,6 +107,18 @@ export function parseNyhavn(html:string,menus:Menu[]){
     ...(m.service==="theatre"?{serviceCondition:"online-prepay-arrival-16:30-17:30-duration-2h-max-10",cancellationHours:24}:{})};
   });
   return {service:m.service,items};
- });
- return results;
+ };
+ const services:ReturnType<typeof parseService>[]=[];
+ const errors:{service:string;error:string}[]=[];
+ for(const m of menus){
+  try{services.push(parseService(m));}
+  catch(error:unknown){errors.push({service:m.service,error:error instanceof Error?error.message:String(error)});}
+ }
+ return {services,errors};
+}
+// Strict caller for fixtures and complete menu checks.
+export function parseNyhavn(html:string,menus:Menu[]){
+ const report=parseNyhavnReport(html,menus);
+ need(!report.errors.length,"Incomplete Nyhavn review: "+JSON.stringify(report.errors));
+ return report.services;
 }

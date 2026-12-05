@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {readFileSync} from "node:fs";
-import {parseNyhavn,hold,overrides,type Menu} from "./nordic-nyhavn-menu.js";
+import {parseNyhavn,parseNyhavnReport,hold,overrides,type Menu} from "./nordic-nyhavn-menu.js";
 
 const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-4-food-review-2026-12-01.json",import.meta.url),"utf8")) as {restaurants:{restaurantSlugCandidate:string;menus:Menu[]}[]};
 const menus=review.restaurants.find(r=>r.restaurantSlugCandidate==="nyhavns-faergekro-kobenhavn")!.menus;
@@ -45,6 +45,32 @@ describe("Nyhavns Færgekro reviewed menu scopes",()=>{
   expect(services.find(m=>m.service==="christmas-weekend")?.items[0]?.serviceDates).toEqual(overrides);
   expect(services.find(m=>m.service==="christmas-lunch-package")?.items[0]).toMatchObject({minimumPersons:2,wholePartyRequired:true,allDay:true});
   expect(services.find(m=>m.service==="theatre")?.items[1]?.priceScope).toBe("theatre-only-supplement");
+ });
+ it("accepts the alternative exact buffet heading layout",()=>{
+  const full=fixture();
+  for(const changed of [
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h5>Sildebord</h5><p>195 kr pr. person</p>"),
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord 195 kr pr. person</h4>"),
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord: 195 kr pr. person</h4>")
+  ]){
+   expect(changed).not.toBe(full);
+   expect(parseNyhavn(changed,menus).flatMap(m=>m.items)).toHaveLength(35);
+  }
+ });
+ it("isolates a failed buffet without treating its price as verified",()=>{
+  const full=fixture();
+  for(const altered of [
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord</h4><p>205 kr pr. person</p>"),
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord 195 kr pr. person</h4><h4>Sildebord 205 kr pr. person</h4>"),
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord 195 kr pr. person</h4><p>205 kr pr. person</p>")
+  ]){
+   expect(altered).not.toBe(full);
+   const report=parseNyhavnReport(altered,menus);
+   expect(report.errors.map(e=>e.service)).toEqual(["lunch-buffet"]);
+   expect(report.services.flatMap(m=>m.items)).toHaveLength(34);
+   expect(report.services.flatMap(m=>m.items).every(r=>r.activationBlocked===hold)).toBe(true);
+   expect(()=>parseNyhavn(altered,menus)).toThrow();
+  }
  });
  it("rejects changed prices, new ordinary dishes and an ambiguous heading",()=>{
   for(const html of [
