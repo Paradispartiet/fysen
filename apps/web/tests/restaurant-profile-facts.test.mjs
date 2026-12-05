@@ -11,6 +11,10 @@ test("curated profiles match exact catalog identity, not shared addresses", () =
     assert.equal(findRestaurantProfileFacts({ ...manifest.restaurant, name: "Wrong restaurant" }), undefined);
     assert.equal(findRestaurantProfileFacts({ ...manifest.restaurant, address: "Wrong address" }), undefined);
     assert.match(facts.source, /^https:\/\//);
+    if (facts.phoneSource) {
+      assert.ok(facts.phone);
+      assert.match(facts.phoneSource, /^https:\/\//);
+    }
     assert.match(facts.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
   }
   assert.equal(restaurantProfileFacts["miss-gin-grunerlokka-oslo"].identity.status, "former-name");
@@ -118,7 +122,8 @@ test("eighth group preserves migrated IDs and avoids unverified identity or venu
   assert.equal(moved.name, "Der Peppern Gror Aker Brygge");
   assert.equal(moved.hours, undefined);
   const via = restaurantProfileFacts["der-peppern-gror-via-village-oslo"];
-  assert.equal(via.phone, undefined);
+  assert.equal(via.phone, "+4792808336");
+  assert.equal(via.phoneSource, "https://wolt.com/nb/nor/oslo/restaurant/der-peppern-gror-via-village");
   assert.equal(via.hours, undefined);
   assert.match(via.hoursNote, /Rådhusplassens adresse/);
   const himalayan = restaurantProfileFacts["himalayan-nepalese-restaurant-oslo"];
@@ -141,6 +146,25 @@ test("Mr. Fish branch phones use address-matched sources while venue hours remai
   assert.equal(t.phone, "+4721093599");
   assert.equal(c.source, "https://mrfish.no/contact");
   assert.equal(t.source, c.source);
-  assert.match(c.hoursNote, /wolt\.com\/nb\/nor\/oslo\/restaurant\/mr-fish-colosseum/);
-  assert.match(t.hoursNote, /wolt\.com\/nb\/nor\/oslo\/restaurant\/mr-fish\./);
+  assert.equal(c.phoneSource, "https://wolt.com/nb/nor/oslo/restaurant/mr-fish-colosseum");
+  assert.equal(t.phoneSource, "https://wolt.com/nb/nor/oslo/restaurant/mr-fish");
+});
+
+test("Grünerløkka source schedule and holiday exceptions are current", () => {
+  const f = restaurantProfileFacts["sabi-sushi-grunerlokka-oslo"];
+  assert.equal(f.hours.find(row => row.days === "Mandag–onsdag").time, "14.00–21.30");
+  assert.equal(f.hours.find(row => row.days === "Torsdag–lørdag").time, "14.00–22.30");
+  assert.match(f.hoursNote, /31\. desember kun takeaway/);
+});
+
+test("Three newly photographed venues have source-specific profile facts", () => {
+  for (const slug of ["big-horn-steakhouse-aker-brygge-oslo","feniqia-oslo","indi-spice-welhavens-gate-oslo"]) {
+    const f = restaurantProfileFacts[slug];
+    assert.ok(f.description && f.phone && f.email && f.hours?.length && f.website);
+    assert.equal(f.checkedAt, "2026-12-05");
+    assert.equal(f.identity, undefined);
+  }
+  assert.match(restaurantProfileFacts["feniqia-oslo"].hoursNote, /Telefon deles med Lillestrøm/);
+  assert.equal(restaurantProfileFacts["feniqia-oslo"].hours.find(row => row.days === "Søndag").time, "Stengt");
+  assert.match(restaurantProfileFacts["big-horn-steakhouse-aker-brygge-oslo"].hoursNote, /Kjøkkenet stenger/);
 });

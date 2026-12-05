@@ -1,7 +1,7 @@
 // Curated first-party profile facts. Never infer a different branch from a shared address.
 export type RestaurantProfileFacts = {
   name: string; address: string; checkedAt: string; source: string;
-  cuisine?: string; description?: string; phone?: string; email?: string;
+  cuisine?: string; description?: string; phone?: string; email?: string; phoneSource?: string;
   hours?: readonly { days: string; time: string }[];
   hoursNote?: string; website?: string; orderUrl?: string; galleryUrl?: string;
   identity?: { status: "former-name" | "unresolved"; note: string; source: string; relatedSlug?: string };
@@ -928,7 +928,8 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
         "time": "14.00–19.45"
       }
     ],
-    "hoursNote": "Åpningstider og felles e-post fra restaurantens egen nettside. Lokal telefon fra Wolt med samme gateadresse: https://wolt.com/nb/nor/oslo/restaurant/mr-fish-colosseum. Leveringstider er ikke brukt som åpningstider.",
+    "phoneSource": "https://wolt.com/nb/nor/oslo/restaurant/mr-fish-colosseum",
+    "hoursNote": "Åpningstider og felles e-post fra restaurantens egen nettside. Lokal telefon oppgitt av Wolt for samme gateadresse. Leveringstider er ikke brukt som åpningstider.",
     "website": "https://mrfish.no/"
   },
   "mr-fish-sandakerveien-oslo": {
@@ -954,7 +955,8 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
         "time": "Stengt"
       }
     ],
-    "hoursNote": "Åpningstider og felles e-post fra restaurantens egen nettside. Lokal telefon fra Wolt med samme gateadresse: https://wolt.com/nb/nor/oslo/restaurant/mr-fish. Leveringstider er ikke brukt som åpningstider.",
+    "phoneSource": "https://wolt.com/nb/nor/oslo/restaurant/mr-fish",
+    "hoursNote": "Åpningstider og felles e-post fra restaurantens egen nettside. Lokal telefon oppgitt av Wolt for samme gateadresse. Leveringstider er ikke brukt som åpningstider.",
     "website": "https://mrfish.no/"
   },
   "dinner-sushi-hegdehaugsveien-oslo": {
@@ -997,7 +999,7 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "sabi-sushi-grunerlokka-oslo": {
     "name": "Sabi Sushi Grünerløkka",
     "address": "Korsgata 25A, 0551 Oslo",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
     "source": "https://sabi.no/restaurant/grunerlokka/",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Grünerløkka. Sushi kan bestilles via kjedens nettbutikk.",
@@ -1005,8 +1007,8 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "orderUrl": "https://nettbutikk.sabi.no/places",
     "phone": "+4741128472",
     "email": "grunerlokka@sabi.no",
-    "hours": [{"days":"Mandag–onsdag","time":"15.00–22.30"},{"days":"Torsdag–lørdag","time":"15.00–23.00"},{"days":"Søndag","time":"15.00–22.30"}],
-    "hoursNote": "Restaurantens egen ukeplan. Bestillingstidene i nettbutikken kan avvike."
+    "hours": [{"days":"Mandag–onsdag","time":"14.00–21.30"},{"days":"Torsdag–lørdag","time":"14.00–22.30"},{"days":"Søndag","time":"14.00–21.30"}],
+    "hoursNote": "Restaurantens egen ukeplan. 24.–26. desember stengt; 31. desember kun takeaway kl. 14–18; 1. januar stengt. Bestillingstider kan avvike."
   },
   "sabi-sushi-holtet-oslo": {
     "name": "Sabi Sushi Holtet",
@@ -1044,7 +1046,8 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "orderUrl": "https://nettbutikk.sabi.no/places",
     "hours": [{"days":"Mandag–onsdag","time":"14.00–21.30"},{"days":"Torsdag–fredag","time":"11.30–21.30"},{"days":"Lørdag–søndag","time":"14.00–21.30"}],
     "phone": "+4792970785",
-    "hoursNote": "Restaurantens åpningstider publisert av Harbitz Torg, som varsler at tidene kan endres ved lunsjservering. Bestillingstider kan avvike. Lokal telefon fra SE MENY: https://www.semeny.no/public/sted/575sabisushiskoyen"
+    "phoneSource": "https://www.semeny.no/public/sted/575sabisushiskoyen",
+    "hoursNote": "Restaurantens åpningstider fra Harbitz Torg, som varsler mulige endringer ved lunsjservering. Lokal telefon fra SE MENY. Bestillingstider kan avvike."
   },
   "sabi-sushi-storo-oslo": {
     "name": "Sabi Sushi Storo",
@@ -1335,12 +1338,14 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "der-peppern-gror-via-village-oslo": {
     "name": "Der Peppern Gror - VIA Village",
     "address": "Munkedamsveien 29, 0251 Oslo",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
     "source": "https://viavillage.no/",
     "cuisine": "Indisk gatemat",
     "description": "Matbod i VIA Village med indisk husmannskost, gatemat og curryer.",
     "website": "https://viavillage.no/",
-    "hoursNote": "Mathallen oppgir felles stengetider for matbodene: 20.30 mandag–fredag, 20.00 lørdag, stengt søndag. Bodens egne åpningstider og telefon er ikke bekreftet; SE MENY oppgir Rådhusplassens adresse, og brukes derfor ikke som kontaktkilde."
+    "phone": "+4792808336",
+    "phoneSource": "https://wolt.com/nb/nor/oslo/restaurant/der-peppern-gror-via-village",
+    "hoursNote": "Mathallen oppgir felles stengetider for matbodene: 20.30 mandag–fredag, 20.00 lørdag, stengt søndag. Bodens egen ukeplan er ikke bekreftet. Telefon oppgitt av Wolt for Munkedamsveien 29; SE MENY oppgir Rådhusplassens adresse og brukes ikke som kontaktkilde."
   },
   "new-delhi-tjuvholmen-oslo": {
     "name": "New Delhi Oslo",
@@ -1560,6 +1565,85 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "email": "aandaz@hotmail.com",
     "hours": [{"days":"Mandag","time":"Stengt"},{"days":"Tirsdag–torsdag","time":"16.00–22.30"},{"days":"Fredag","time":"16.00–23.00"},{"days":"Lørdag","time":"15.00–23.00"},{"days":"Søndag","time":"15.00–22.00"}],
     "hoursNote": "Restaurantens egne åpningstider og kontaktopplysninger. Se nettsiden for helligdagsavvik."
+  },
+  "big-horn-steakhouse-aker-brygge-oslo": {
+    "name": "Big Horn Steakhouse Aker Brygge",
+    "address": "Fjordalléen 2, 0250 Oslo",
+    "source": "https://bighorn.no/restauranter/aker-brygge/",
+    "cuisine": "Steakhouse",
+    "description": "Biffrestaurant med utsikt mot bryggepromenaden og Akershus festning, med overbygd terrasse i sommersesongen.",
+    "phone": "+4722838363",
+    "email": "akerbrygge@bighorn.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "13.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger kl. 21.30, søndag kl. 20.30. Se avdelingens nettside for avvik.",
+    "website": "https://bighorn.no/restauranter/aker-brygge/",
+    "checkedAt": "2026-12-05"
+  },
+  "feniqia-oslo": {
+    "name": "Feniqia Oslo",
+    "address": "Rostockgata 66, 0194 Oslo",
+    "source": "https://www.feniqia.no/oslo",
+    "cuisine": "Libanesisk kjøkken",
+    "description": "Libanesisk restaurant i Barcode med meze, hummus, baba ghanoush, tabbouleh og falafel.",
+    "phone": "+4740004074",
+    "email": "oslo@feniqia.no",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "16.00–22.00"
+      },
+      {
+        "days": "Fredag",
+        "time": "16.00–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "15.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "Stengt"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger kl. 21 mandag–torsdag, kl. 22 fredag–lørdag. Telefon deles med Lillestrøm; e-posten er avdelingsspesifikk.",
+    "website": "https://www.feniqia.no/oslo",
+    "checkedAt": "2026-12-05"
+  },
+  "indi-spice-welhavens-gate-oslo": {
+    "name": "IndiSpice Oslo",
+    "address": "Welhavens gate 2, 0166 Oslo",
+    "source": "https://indispiceoslo.no/",
+    "cuisine": "Indisk kjøkken",
+    "description": "Indisk restaurant ved Bislett med tradisjonelle krydder og moderne tilberedning, blant annet tikka, lam og curryer.",
+    "phone": "+4722209608",
+    "email": "kevinchatha@outlook.com",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "16.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "15.00–21.00"
+      }
+    ],
+    "hoursNote": "Åpningstider fra restaurantens egen nettside. Se kilden for avvik.",
+    "website": "https://indispiceoslo.no/",
+    "galleryUrl": "https://indispiceoslo.no/om-oss/",
+    "checkedAt": "2026-12-05"
   },
 };
 
