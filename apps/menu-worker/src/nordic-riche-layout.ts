@@ -1,0 +1,16 @@
+// Normalized list items from the Swedish food page. Never infer boundaries
+// using expected price counts. Retain unknown lines for strict reconciliation.
+export function splitRicheFoodBlocks(entries:readonly string[]){
+ const first=entries.findIndex(t=>t.startsWith("fransk löksoppa"));
+ const ends=entries.flatMap((t,i)=>t==="dammsugare 65"&&i>=first?[i]:[]);
+ if(first<0||ends.length!==2||entries.filter(t=>t.startsWith("fransk löksoppa")).length!==1)
+  throw new Error("Menu boundaries changed");
+ const clean=(items:readonly string[])=>items.filter(t=>!(/^\*?ostron är så kallade/u.test(t)||t.startsWith("serveras med smörstekt toast, ägg, syrad lök och syrad grädde")));
+ return {ordinary:clean(entries.slice(first,ends[0]!+1)),brunch:clean(entries.slice(ends[0]!+1,ends[1]!+1))};
+}
+export function splitRicheDailyLunch(ordinary:readonly string[]){
+ const lastSnack=ordinary.flatMap((t,i)=>t.startsWith("spanska gröna gordaloliver")?[i]:[]);
+ const salad=ordinary.flatMap((t,i)=>t.startsWith("räksallad")?[i]:[]);
+ if(lastSnack.length!==1||salad.length!==1||salad[0]!<=lastSnack[0]!)return null;
+ return {ordinary:[...ordinary.slice(0,lastSnack[0]!+1),...ordinary.slice(salad[0]!)],dailyLunch:ordinary.slice(lastSnack[0]!+1,salad[0]!)};
+}

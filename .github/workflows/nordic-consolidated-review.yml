@@ -1,0 +1,96 @@
+name: Nordic consolidated review (read-only)
+
+on:
+  pull_request:
+    paths:
+      - "scripts/nordic-wave-validation-index.mjs"
+      - "scripts/nordic-scoped-evidence*.mjs"
+      - ".github/workflows/nordic-consolidated-review.yml"
+      - "scripts/stage-fysen-nordic-reviewed-subsets.py"
+      - "scripts/stage-fysen-nordic-wave7-10.py"
+      - "scripts/audit-fysen-nordic-stage-plan.py"
+      - "scripts/audit-fysen-nordic-coverage.py"
+      - "scripts/audit-fysen-nordic-dated-schedules.py"
+      - "scripts/test-fysen-nordic-dated-schedules.py"
+      - "scripts/verify-fysen-nordic-staged-menu.mjs"
+      - "apps/menu-worker/src/nordic-wave-*-probe.ts"
+      - "apps/menu-worker/src/nordic-wave-3-food-finnish.ts"
+      - "apps/menu-worker/src/nordic-reviewed-menu-continuation.ts"
+      - "apps/menu-worker/src/nordic-kolme-tab.ts"
+      - "apps/menu-worker/src/nordic-price-layout*.ts"
+      - "apps/menu-worker/src/nordic-visible-price-layout*.ts"
+      - "apps/menu-worker/src/nordic-service-layout*.ts"
+      - "apps/menu-worker/src/nordic-riche-layout*.ts"
+      - "apps/menu-worker/src/nordic-nyhavn-menu*.ts"
+      - "docs/nordic-wave-*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nordic-consolidated-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Reconcile review inventory
+        id: inventory
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/nordic-review"
+          node scripts/nordic-wave-validation-index.mjs > "$RUNNER_TEMP/nordic-review/inventory.json"
+          python3 scripts/audit-fysen-nordic-stage-plan.py > "$RUNNER_TEMP/nordic-review/stage-plan-inventory.json"
+          python3 scripts/audit-fysen-nordic-coverage.py > "$RUNNER_TEMP/nordic-review/coverage.json"
+          python3 scripts/test-fysen-nordic-dated-schedules.py
+          node --test scripts/nordic-scoped-evidence.test.mjs
+      - name: Build worker dependencies once
+        run: pnpm --filter @fysen/menu-worker... build
+      - name: Validate current sources and retain evidence
+        id: sources
+        env:
+          NORDIC_EVIDENCE_DIR: ${{ runner.temp }}/nordic-review/evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/nordic-wave-validation-index.mjs --run > "$RUNNER_TEMP/nordic-review/report.json"
+      - name: Reconcile dated price schedules separately from ordinary offers
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: python3 scripts/audit-fysen-nordic-dated-schedules.py "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/dated-schedules.json"
+      - name: Checkout public archive read-only
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        uses: actions/checkout@v4
+        with:
+          ref: fysen-free-public-index
+          path: public-index
+          persist-credentials: false
+      - name: Stage approved subsets and verify actual readers
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: python3 scripts/stage-fysen-nordic-reviewed-subsets.py public-index "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging"
+      - name: Stage explicitly scoped historical menu candidates
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=public-index
+          summary="$RUNNER_TEMP/nordic-review/staging/summary.json"
+          if [[ -f "$summary" ]]; then
+            candidate="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["finalCandidate"] or "")' "$summary")"
+            if [[ -n "$candidate" ]]; then base="$RUNNER_TEMP/nordic-review/staging/$candidate"; fi
+          fi
+          python3 scripts/stage-fysen-nordic-wave7-10.py "$base" "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging-wave7-10"
+      - name: Upload review-only evidence even when probes fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nordic-consolidated-review-not-published
+          path: ${{ runner.temp }}/nordic-review/
+          retention-days: 14
+          if-no-files-found: error
