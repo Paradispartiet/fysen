@@ -123,6 +123,8 @@ SCOPE = [
  (5,"salve-hietalahdenranta-helsinki","a-la-carte",30),
  (6,"grillmarkadurinn-laekjargata-reykjavik","dinner",55),
  (6,"kuu-toolonkatu-helsinki","a-la-carte",22),
+ (13,"krua-thai-skolavordustigur-reykjavik","a-la-carte",49),
+ (15,"kajsas-fisk-hotorgshallen-stockholm","a-la-carte",13),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
 HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"]]
@@ -337,6 +339,10 @@ def labels(menu,row,observed):
     if observed.get("preorder")=="email": result.append("Forhåndsbestilling på e-post")
     if observed.get("deposit") is True: result.append("Depositum ved reservasjon")
     if observed.get("branchApplicability"): result.append("Avdelingstilhørighet må bekreftes")
+    if observed.get("priceScope")=="per-piece": result.append("Pris per stykk")
+    if observed.get("minimumQuantity") is not None:
+        require(type(observed["minimumQuantity"]) is int and observed["minimumQuantity"]>0,"Invalid minimum quantity")
+        result.append("Minst "+str(observed["minimumQuantity"])+" stk.")
     if observed.get("scope")=="children-age-not-stated": result.append("Aldersgrense ikke oppgitt")
     if isinstance(local,dict) and local.get("firstArrival") and local.get("lastArrival"):
         result.append("Ankomst "+local["firstArrival"]+"–"+local["lastArrival"])
@@ -379,6 +385,25 @@ def labels(menu,row,observed):
     result.append("Sjekk sesongmeny og tilgjengelighet med restauranten")
     return "; ".join(result)
 
+# Shared chain menus cannot establish branch-specific availability.
+# Require the explicit source review condition and retain an activation hold.
+BRANCH_REVIEW_HOLDS={
+    "krua-thai-skolavordustigur-reykjavik":"shared-menu-location-review-required",
+    "kajsas-fisk-hotorgshallen-stockholm":"Hötorgshallen-shared-source-review-required",
+}
+def check_branch_scope(slug,menu,q):
+    expected=BRANCH_REVIEW_HOLDS[slug]
+    require(all(row.get("branchApplicability")==expected for row in q["items"]),"Missing branch-specific review hold")
+    if slug=="krua-thai-skolavordustigur-reykjavik":
+        for row in q["items"]:
+            require(row.get("sourceNumber")==row["name"].split(" ")[0],"Dish number changed")
+            if menu["service"]=="children":
+                require(row.get("scope")=="children-age-not-stated","Missing child menu scope")
+    else:
+        for row in q["items"]:
+            if row["name"]=="Ostron":
+                require(row.get("priceScope")=="per-piece" and row.get("minimumQuantity")==3,"Missing oyster price unit or minimum quantity")
+
 def stage(base,target,reviewed,menus,omitted=None):
     omitted=omitted or []
     meta,old=archive(base); new=copy.deepcopy(old); slug=reviewed["restaurantSlugCandidate"]
@@ -405,6 +430,8 @@ def stage(base,target,reviewed,menus,omitted=None):
         for row in rows:
             proof_row=observed[row_key(row)]
             reason=proof_row.get("activationBlocked")
+            if slug in BRANCH_REVIEW_HOLDS:
+                reason=BRANCH_REVIEW_HOLDS[slug]
             if [slug,menu["service"]] in HISTORICAL_ONLY:
                 reason=reason or "special-service-and-calendar-review-required"
             if omitted:
@@ -465,6 +492,8 @@ def main():
                         menu_observed=datetime.fromisoformat(q["observedAt"].replace("Z","+00:00"))
                         require(observed.tzinfo is not None and timedelta(0)<=datetime.now(timezone.utc)-observed<=timedelta(hours=2) and abs(observed-menu_observed)<=timedelta(minutes=10),"Stale or incoherent address proof")
                     rows=compare(m,q,n)
+                    if slug in BRANCH_REVIEW_HOLDS:
+                        check_branch_scope(slug,m,q)
                     menus.append((m,rows,q,path,review_name))
                 except (ValueError,KeyError,OSError,TypeError) as exc:
                     omitted.append({"service":service,"sourceUrl":m["source"],"offers":n,"reason":str(exc)[:800]})
