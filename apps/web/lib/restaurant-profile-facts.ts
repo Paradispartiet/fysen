@@ -1,7 +1,7 @@
 // Curated first-party profile facts. Never infer a different branch from a shared address.
 export type RestaurantProfileFacts = {
   name: string; address: string; checkedAt: string; source: string;
-  cuisine?: string; description?: string; phone?: string; email?: string;
+  cuisine?: string; description?: string; phone?: string; email?: string; phoneSource?: string;
   hours?: readonly { days: string; time: string }[];
   hoursNote?: string; website?: string; orderUrl?: string; galleryUrl?: string;
   identity?: { status: "former-name" | "unresolved"; note: string; source: string; relatedSlug?: string };
@@ -670,11 +670,12 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Peppes Pizza Grorud",
     "address": "Bergensveien 2A, 0963 OSLO",
     "checkedAt": "2026-12-04",
-    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "source": "https://www.grorudsenter.no/store/peppes-pizza",
     "cuisine": "Pizza",
     "description": "Peppes-avdelingen på Grorud.",
     "phone": "+4722225555",
-    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "hours": [{"days":"Mandag–fredag","time":"11.00–22.00"},{"days":"Lørdag","time":"10.00–22.00"},{"days":"Søndag","time":"13.00–22.00"}],
+    "hoursNote": "Åpningstider fra Grorud Senters restaurantoppføring. Senteret og Enhetsregisteret oppgir Bergensveien 2; katalogens 2A er bevart. Telefonen er kjedens felles kontakt. Se kilden for helligdagsavvik.",
     "website": "https://live.peppes.no/about/restaurants"
   },
   "peppes-pizza-hauketo-oslo": {
@@ -763,11 +764,13 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Peppes Pizza Skøyen",
     "address": "Karenslyst Allé 18, 0278 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://www.visitoslo.com/no/servering/peppes-pizza",
+    "source": "https://www.karenslysthandel.no/butikker/peppes-pizza-skoyen",
     "cuisine": "Pizza",
     "description": "Peppes-avdelingen på Skøyen.",
     "phone": "+4722225555",
-    "hoursNote": "Telefonnummeret er kjedens felles kontakt. Lokale åpningstider er ikke verifisert; se restaurantoversikten.",
+    "email": "peppes@peppes.no",
+    "hours": [{"days":"Mandag–fredag","time":"11.00–23.00"},{"days":"Lørdag","time":"12.00–23.00"},{"days":"Søndag","time":"13.00–23.00"}],
+    "hoursNote": "Restaurantens åpningstider fra Karenslyst Allés lokale handelsoversikt. Telefonen er kjedens felles kontakt. Se kilden for helligdagsavvik.",
     "website": "https://live.peppes.no/about/restaurants"
   },
   "peppes-pizza-solli-plass-oslo": {
@@ -905,10 +908,11 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "mr-fish-colosseum-oslo": {
     "name": "Mr. Fish Colosseum",
     "address": "Sørkedalsveien 10, 0369 Oslo",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
     "source": "https://mrfish.no/contact",
     "cuisine": "Sushi",
     "description": "Sushi og takeaway ved Colosseum Senter på Majorstuen.",
+    "phone": "+4798651399",
     "email": "post@mrfish.no",
     "hours": [
       {
@@ -924,16 +928,18 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
         "time": "14.00–19.45"
       }
     ],
-    "hoursNote": "Felles e-post for kjeden. Se nettsiden for avvik.",
+    "phoneSource": "https://wolt.com/nb/nor/oslo/restaurant/mr-fish-colosseum",
+    "hoursNote": "Åpningstider og felles e-post fra restaurantens egen nettside. Lokal telefon oppgitt av Wolt for samme gateadresse. Leveringstider er ikke brukt som åpningstider.",
     "website": "https://mrfish.no/"
   },
   "mr-fish-sandakerveien-oslo": {
     "name": "Mr. Fish",
     "address": "Sandakerveien 22A, 0473 OSLO",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
     "source": "https://mrfish.no/contact",
     "cuisine": "Sushi",
     "description": "Sushikjøkken ved Torshov Torg, med takeaway og cateringtilbud.",
+    "phone": "+4721093599",
     "email": "post@mrfish.no",
     "hours": [
       {
@@ -949,7 +955,8 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
         "time": "Stengt"
       }
     ],
-    "hoursNote": "Felles e-post for kjeden. Se nettsiden for avvik.",
+    "phoneSource": "https://wolt.com/nb/nor/oslo/restaurant/mr-fish",
+    "hoursNote": "Åpningstider og felles e-post fra restaurantens egen nettside. Lokal telefon oppgitt av Wolt for samme gateadresse. Leveringstider er ikke brukt som åpningstider.",
     "website": "https://mrfish.no/"
   },
   "dinner-sushi-hegdehaugsveien-oslo": {
@@ -981,89 +988,104 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "name": "Sabi Sushi Frogner",
     "address": "Bygdøy allé 63B, 0265 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://meny.semeny.no/sted/sabisushifrogner",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Frogner. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4721393960",
+    "hoursNote": "Lokal telefon fra SE MENY. Avdeling og gateadresse bekreftet i Sabis nettbutikk. Fast ukeplan for restaurantbesøk er ikke verifisert; bestillingstider kan avvike."
   },
   "sabi-sushi-grunerlokka-oslo": {
     "name": "Sabi Sushi Grünerløkka",
     "address": "Korsgata 25A, 0551 Oslo",
-    "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "checkedAt": "2026-12-05",
+    "source": "https://sabi.no/restaurant/grunerlokka/",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Grünerløkka. Sushi kan bestilles via kjedens nettbutikk.",
-    "website": "https://sabi.no/restauranter/",
+    "website": "https://sabi.no/restaurant/grunerlokka/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4741128472",
+    "email": "grunerlokka@sabi.no",
+    "hours": [{"days":"Mandag–onsdag","time":"14.00–21.30"},{"days":"Torsdag–lørdag","time":"14.00–22.30"},{"days":"Søndag","time":"14.00–21.30"}],
+    "hoursNote": "Restaurantens egen ukeplan. 24.–26. desember stengt; 31. desember kun takeaway kl. 14–18; 1. januar stengt. Bestillingstider kan avvike."
   },
   "sabi-sushi-holtet-oslo": {
     "name": "Sabi Sushi Holtet",
     "address": "Kongsveien 91, 1177 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://meny.semeny.no/sted/sabisushiholtet",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Holtet. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4746898902",
+    "hoursNote": "Lokal telefon fra SE MENY. Avdeling og gateadresse bekreftet i Sabis nettbutikk. Fast ukeplan for restaurantbesøk er ikke verifisert; bestillingstider kan avvike."
   },
   "sabi-sushi-manglerud-oslo": {
     "name": "Sabi Sushi Manglerud",
     "address": "Plogveien 6, 0679 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://www.manglerudsenter.no/butikker-og-tjenester/sabi-sushi",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Manglerud. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4740000386",
+    "email": "Manglerud@sabi.no",
+    "hoursNote": "Kontakt fra Manglerud Senter, første etasje. Senteret viser en ukeavhengig åpningstidsplan; følg kildelenken for gjeldende tider. Fast ukeplan er ikke verifisert."
   },
   "sabi-sushi-skoyen-oslo": {
     "name": "Sabi Sushi Skøyen",
     "address": "Harbitzalléen 19, 0275 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://harbitztorg.no/sabi-sushi/",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Skøyen. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "hours": [{"days":"Mandag–onsdag","time":"14.00–21.30"},{"days":"Torsdag–fredag","time":"11.30–21.30"},{"days":"Lørdag–søndag","time":"14.00–21.30"}],
+    "phone": "+4792970785",
+    "phoneSource": "https://www.semeny.no/public/sted/575sabisushiskoyen",
+    "hoursNote": "Restaurantens åpningstider fra Harbitz Torg, som varsler mulige endringer ved lunsjservering. Lokal telefon fra SE MENY. Bestillingstider kan avvike."
   },
   "sabi-sushi-storo-oslo": {
     "name": "Sabi Sushi Storo",
     "address": "Nycoveien 2, 0483 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://meny.semeny.no/sted/573sabisushistoro",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Storo. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4793004659",
+    "hoursNote": "Lokal telefon fra SE MENY. Avdeling og gateadresse bekreftet i Sabis nettbutikk. SE MENY oppgir postnummer 0485, mens kjedens nettbutikk og katalogen oppgir 0483. Fast ukeplan for restaurantbesøk er ikke verifisert; bestillingstider kan avvike."
   },
   "sabi-sushi-vika-oslo": {
     "name": "Sabi Sushi Vika",
     "address": "Ruseløkkveien 3, 0251 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://www.genki.no/",
     "cuisine": "Sushi",
-    "description": "Sabi Sushi-avdelingen på Vika. Sushi kan bestilles via kjedens nettbutikk.",
-    "website": "https://sabi.no/restauranter/",
+    "description": "Japansk bar og restaurant på Vikaterrassen, med sushi, varme retter, lunsj og middag.",
+    "website": "https://www.genki.no/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4745695022",
+    "email": "vika@sabi.no",
+    "hours": [{"days":"Mandag–fredag","time":"11.00–22.00"},{"days":"Lørdag","time":"13.00–22.00"},{"days":"Søndag","time":"13.00–21.00"}],
+    "hoursNote": "Restaurantens egen ukeplan. Kjøkkenet stenger 30 minutter før restauranten."
   },
   "sabi-sushi-vinderen-oslo": {
     "name": "Sabi Sushi Vinderen",
     "address": "Holmenveien 1, 0374 Oslo",
     "checkedAt": "2026-12-04",
-    "source": "https://nettbutikk.sabi.no/places",
+    "source": "https://www.semeny.no/public/sted/574sabisushivinderen",
     "cuisine": "Sushi",
     "description": "Sabi Sushi-avdelingen på Vinderen. Sushi kan bestilles via kjedens nettbutikk.",
     "website": "https://sabi.no/restauranter/",
     "orderUrl": "https://nettbutikk.sabi.no/places",
-    "hoursNote": "Velg avdelingen i nettbutikken for oppdaterte bestillingstider. Fast ukeplan og lokal telefon er ikke verifisert."
+    "phone": "+4722499300",
+    "hoursNote": "Lokal telefon fra SE MENY. Avdeling og gateadresse bekreftet i Sabis nettbutikk. Fast ukeplan for restaurantbesøk er ikke verifisert; bestillingstider kan avvike."
   },
   "sumo-bjorvika-oslo": {
     "name": "Sumo Bjørvika",
@@ -1316,12 +1338,14 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "der-peppern-gror-via-village-oslo": {
     "name": "Der Peppern Gror - VIA Village",
     "address": "Munkedamsveien 29, 0251 Oslo",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
     "source": "https://viavillage.no/",
     "cuisine": "Indisk gatemat",
     "description": "Matbod i VIA Village med indisk husmannskost, gatemat og curryer.",
     "website": "https://viavillage.no/",
-    "hoursNote": "Mathallen oppgir felles stengetider for matbodene: 20.30 mandag–fredag, 20.00 lørdag, stengt søndag. Bodens egne åpningstider og telefon er ikke bekreftet; SE MENY oppgir Rådhusplassens adresse, og brukes derfor ikke som kontaktkilde."
+    "phone": "+4792808336",
+    "phoneSource": "https://wolt.com/nb/nor/oslo/restaurant/der-peppern-gror-via-village",
+    "hoursNote": "Mathallen oppgir felles stengetider for matbodene: 20.30 mandag–fredag, 20.00 lørdag, stengt søndag. Bodens egen ukeplan er ikke bekreftet. Telefon oppgitt av Wolt for Munkedamsveien 29; SE MENY oppgir Rådhusplassens adresse og brukes ikke som kontaktkilde."
   },
   "new-delhi-tjuvholmen-oslo": {
     "name": "New Delhi Oslo",
@@ -1532,12 +1556,94 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "aandaz-pakistani-fine-dine-oslo": {
     "name": "Aandaz Pakistani Fine Dine",
     "address": "Bygdøy allé 63C, 0265 Oslo",
-    "checkedAt": "2026-12-04",
-    "source": "https://wolt.com/nb/nor/oslo/restaurant/aandaz-pakistani-street-food",
+    "checkedAt": "2026-12-05",
+    "source": "https://aandaz.no/contact/",
     "cuisine": "Pakistansk kjøkken",
     "description": "Pakistansk restaurant på Frogner med blant annet biryani, grillretter og flere typer naan.",
     "website": "https://aandaz.no/",
-    "hoursNote": "Meny og adresse fra Wolt, som lenker til restaurantens nettside. Leveringstider brukes ikke som restaurantens åpningstider."
+    "phone": "+4740000924",
+    "email": "aandaz@hotmail.com",
+    "hours": [{"days":"Mandag","time":"Stengt"},{"days":"Tirsdag–torsdag","time":"16.00–22.30"},{"days":"Fredag","time":"16.00–23.00"},{"days":"Lørdag","time":"15.00–23.00"},{"days":"Søndag","time":"15.00–22.00"}],
+    "hoursNote": "Restaurantens egne åpningstider og kontaktopplysninger. Se nettsiden for helligdagsavvik."
+  },
+  "big-horn-steakhouse-aker-brygge-oslo": {
+    "name": "Big Horn Steakhouse Aker Brygge",
+    "address": "Fjordalléen 2, 0250 Oslo",
+    "source": "https://bighorn.no/restauranter/aker-brygge/",
+    "cuisine": "Steakhouse",
+    "description": "Biffrestaurant med utsikt mot bryggepromenaden og Akershus festning, med overbygd terrasse i sommersesongen.",
+    "phone": "+4722838363",
+    "email": "akerbrygge@bighorn.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "15.00–22.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "13.00–21.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger kl. 21.30, søndag kl. 20.30. Se avdelingens nettside for avvik.",
+    "website": "https://bighorn.no/restauranter/aker-brygge/",
+    "checkedAt": "2026-12-05"
+  },
+  "feniqia-oslo": {
+    "name": "Feniqia Oslo",
+    "address": "Rostockgata 66, 0194 Oslo",
+    "source": "https://www.feniqia.no/oslo",
+    "cuisine": "Libanesisk kjøkken",
+    "description": "Libanesisk restaurant i Barcode med meze, hummus, baba ghanoush, tabbouleh og falafel.",
+    "phone": "+4740004074",
+    "email": "oslo@feniqia.no",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "16.00–22.00"
+      },
+      {
+        "days": "Fredag",
+        "time": "16.00–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "15.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "Stengt"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger kl. 21 mandag–torsdag, kl. 22 fredag–lørdag. Telefon deles med Lillestrøm; e-posten er avdelingsspesifikk.",
+    "website": "https://www.feniqia.no/oslo",
+    "checkedAt": "2026-12-05"
+  },
+  "indi-spice-welhavens-gate-oslo": {
+    "name": "IndiSpice Oslo",
+    "address": "Welhavens gate 2, 0166 Oslo",
+    "source": "https://indispiceoslo.no/",
+    "cuisine": "Indisk kjøkken",
+    "description": "Indisk restaurant ved Bislett med tradisjonelle krydder og moderne tilberedning, blant annet tikka, lam og curryer.",
+    "phone": "+4722209608",
+    "email": "kevinchatha@outlook.com",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "16.00–22.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "15.00–21.00"
+      }
+    ],
+    "hoursNote": "Åpningstider fra restaurantens egen nettside. Se kilden for avvik.",
+    "website": "https://indispiceoslo.no/",
+    "galleryUrl": "https://indispiceoslo.no/om-oss/",
+    "checkedAt": "2026-12-05"
   },
 };
 
