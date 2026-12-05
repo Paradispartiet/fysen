@@ -72,7 +72,11 @@ test("fifth group preserves branch identities and distinguishes shared contact f
   assert.equal(new Set(bambus.map(f => f.phone)).size, 4);
   assert.equal(new Set(peppes.map(f => f.phone)).size, 1);
   assert.ok([...egon, ...bambus].every(f => f.hours?.length && f.email));
-  assert.equal(peppes.filter(f => f.hours?.length).length, 1);
+  assert.equal(peppes.filter(f => f.hours?.length).length, 3);
+  for (const id of ["grorud", "oslo-s", "skoyen"]) assert.ok(restaurantProfileFacts["peppes-pizza-" + id + "-oslo"].hours?.length);
+  for (const id of ["ensjo", "hauketo", "lambertseter", "loren", "nydalen", "roa", "solli-plass", "stortingsgata", "tasen"]) assert.equal(restaurantProfileFacts["peppes-pizza-" + id + "-oslo"].hours, undefined);
+  assert.equal(restaurantProfileFacts["peppes-pizza-grorud-oslo"].hours.find(row => row.days === "Lørdag").time, "10.00–22.00");
+  assert.equal(restaurantProfileFacts["peppes-pizza-skoyen-oslo"].hours.find(row => row.days === "Søndag").time, "13.00–23.00");
   assert.ok(peppes.every(f => f.hoursNote.includes("felles kontakt")));
   assert.match(bambus[0].description, /ikke Byporten Noodles/);
   assert.match(egon[0].hoursNote, /Frokost serveres separat/);
@@ -93,7 +97,12 @@ test("sixth group separates verified restaurant hours from ordering service data
 test("seventh group distinguishes kitchen times, order times and secondary sources", () => {
   const sabi = ["frogner", "grunerlokka", "holtet", "manglerud", "skoyen", "storo", "vika", "vinderen"].map(id => restaurantProfileFacts["sabi-sushi-" + id + "-oslo"]);
   const sumo = ["bjorvika", "hegdehaugsveien", "karl-johan", "solli-plass", "storo"].map(id => restaurantProfileFacts["sumo-" + id + "-oslo"]);
-  assert.ok(sabi.every(f => f.orderUrl && !f.hours && !f.phone));
+  assert.ok(sabi.every(f => f.orderUrl && /^\+47\d{8}$/u.test(f.phone)));
+  assert.equal(new Set(sabi.map(f => f.phone)).size, 8);
+  for (const id of ["grunerlokka", "skoyen", "vika"]) assert.ok(restaurantProfileFacts["sabi-sushi-" + id + "-oslo"].hours?.length);
+  for (const id of ["frogner", "holtet", "manglerud", "storo", "vinderen"]) assert.equal(restaurantProfileFacts["sabi-sushi-" + id + "-oslo"].hours, undefined);
+  assert.match(restaurantProfileFacts["sabi-sushi-manglerud-oslo"].hoursNote, /ukeavhengig/);
+  assert.equal(restaurantProfileFacts["sabi-sushi-vika-oslo"].hours.find(row => row.days === "Søndag").time, "13.00–21.00");
   assert.ok(sumo.every(f => f.hours?.length && f.hoursNote.includes("Kjøkkenets")));
   assert.equal(new Set(sumo.map(f => f.phone)).size, 5);
   assert.match(restaurantProfileFacts["alex-sushi-oslo"].hoursNote, /Takeaway/);
