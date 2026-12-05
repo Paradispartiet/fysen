@@ -19,15 +19,27 @@ const original = readArchive(originalDir);
 const next = readArchive(candidateDir);
 assert.equal(next.meta.version, 2);
 assert.equal(next.index.version, 2);
-assert.equal(next.meta.restaurants, original.meta.restaurants + 3);
-assert.equal(next.meta.sources, original.meta.sources + 15);
-assert.equal(next.meta.dishes, original.meta.dishes + 124);
+const pilot = [["savotta","savotta-aleksanterinkatu-helsinki",1,22],
+  ["pelikan","pelikan-blekingegatan-stockholm",1,33],
+  ["schonnemann","schonnemann-hauser-plads-kobenhavn",13,69]];
+const missing = pilot.filter(([,slug])=>!original.index.restaurants.some(r=>r[1]===slug));
+assert.equal(next.meta.restaurants, original.meta.restaurants + missing.length);
+assert.equal(next.meta.sources, original.meta.sources + missing.reduce((n,p)=>n+p[2],0));
+assert.equal(next.meta.dishes, original.meta.dishes + missing.reduce((n,p)=>n+p[3],0));
+const proof=readJson(candidateDir + "/nordic-preview-proof.json");
+assert.deepEqual(proof.added,missing.map(p=>p[0]));
+assert.deepEqual(proof.replayed,pilot.filter(p=>!missing.includes(p)).map(p=>p[0]));
 assert.deepEqual(next.meta.sourceQuarantines, original.meta.sourceQuarantines);
+assert.deepEqual(next.meta.tastingMenus, original.meta.tastingMenus);
+assert.deepEqual(next.index.tastingMenus, original.index.tastingMenus);
 for (const key of ["restaurants","sources"]) {
   assert.deepEqual(next.index[key].slice(0, original.index[key].length), original.index[key]);
 }
-assert.deepEqual(next.index.items.slice(0, original.index.items.length), original.index.items.map((r) => [...r, "NOK"]));
+assert.deepEqual(next.index.items.slice(0, original.index.items.length), original.index.items.map((r) => original.index.version === 1 ? [...r, "NOK"] : r));
 const webArchive = web.parsePublicMenuArchive(next.meta, next.index);
+const originalWebArchive = web.parsePublicMenuArchive(original.meta, original.index);
+assert.equal(originalWebArchive.tastingMenus?.length ?? 0, original.meta.tastingMenus ?? 0);
+assert.deepEqual(webArchive.tastingMenus, originalWebArchive.tastingMenus);
 const apiArchive = api.parseVerifiedPublicArchive(next.meta, next.index);
 const selected = web.reconcileMenuVersions(webArchive, []).archive;
 let checked = 0;
@@ -65,4 +77,4 @@ for (const [key, city, currency, slug, count] of [
   }
 }
 assert.equal(checked, 124);
-console.log(JSON.stringify({status:"candidate-verified-not-published",preservedOsloRestaurants:original.meta.restaurants,preservedOsloDishes:original.meta.dishes,restaurants:next.meta.restaurants,dishes:next.meta.dishes,sourceQuarantines:Object.keys(next.meta.sourceQuarantines).length,webAndApiVerified:checked},null,2));
+console.log(JSON.stringify({status:"candidate-verified-not-published",preservedRestaurants:original.meta.restaurants,preservedDishes:original.meta.dishes,added:proof.added,replayed:proof.replayed,restaurants:next.meta.restaurants,dishes:next.meta.dishes,sourceQuarantines:Object.keys(next.meta.sourceQuarantines).length,webAndApiVerified:checked},null,2));

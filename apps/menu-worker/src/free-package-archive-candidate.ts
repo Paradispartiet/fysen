@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { gzipSync, gunzipSync } from "node:zlib";
 import { assertFreeIndexCurrencies, type FreeIndex, type FreeManifest } from "./free-static-refresh-core.js";
 import { replaceFreePackageBundle, type ApprovedPackagePlan } from "./free-package-archive.js";
+import { bassoChristmasActive } from "./basso-package-season.js";
 
 const MAX_COMPRESSED=4*1024*1024;
 const MAX_RAW=32*1024*1024;
@@ -15,6 +16,14 @@ export const BASSO_REVIEW_PLAN:ApprovedPackagePlan={
   {sourceUrl:"https://bassosocial.no/julemeny/",expectedIds:["christmas-all-in","christmas-experience","christmas-explore"]},
  ],
 };
+
+const BASSO_OFF_SEASON_PLAN:ApprovedPackagePlan={
+ restaurantSlug:BASSO_REVIEW_PLAN.restaurantSlug,
+ sources:BASSO_REVIEW_PLAN.sources.filter(source=>source.sourceUrl!=="https://bassosocial.no/julemeny/"),
+};
+export function bassoReviewPlanAt(asOf:Date):ApprovedPackagePlan{
+ return bassoChristmasActive(asOf)?BASSO_REVIEW_PLAN:BASSO_OFF_SEASON_PLAN;
+}
 
 // Candidate-only identity gate. The coordinate JSON must come from the
 // independently reviewed #1515 Kartverket proof, not from a guessed point.
@@ -78,7 +87,9 @@ export function preparePackageArchiveCandidate(compressed:Buffer,manifest:FreeMa
  if(!candidate||typeof candidate!=="object"||Array.isArray(candidate))throw new Error("Invalid probe result");
  const value=candidate as Record<string,unknown>;
  if(value.status!=="candidate")throw new Error("Expected separate probe candidate");
- const admission=plan===BASSO_REVIEW_PLAN
+ const isBasso=plan.restaurantSlug===BASSO_REVIEW_PLAN.restaurantSlug;
+ if(isBasso&&plan!==bassoReviewPlanAt(asOf))throw new Error("Basso package plan does not match reviewed local season");
+ const admission=isBasso
    ? prepareBassoVenueCandidate(index,manifest,coordinate,asOf)
    : {index,manifest};
  const next=replaceFreePackageBundle(admission.index,admission.manifest,plan,value.offers,asOf);

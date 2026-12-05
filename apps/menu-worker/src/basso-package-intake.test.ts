@@ -1,5 +1,5 @@
 import { describe,it,expect } from "vitest";
-import { extractBassoPackages } from "./basso-package-intake.js";
+import { extractBassoPackages, bassoPackageSourceKeys } from "./basso-package-intake.js";
 const time="2026-12-03T12:00:00Z";
 const footer="<footer>Basso Social Oslo <p>Storgata 10</p><p>0155 Oslo</p><p>Org.nr. 925 120 863</p></footer>";
 const html=(body:string)=>"<html><body>"+body+footer+"</body></html>";
@@ -25,3 +25,11 @@ describe("Basso first-party package probe",()=>{
   expect(()=>extractBassoPackages("christmas",christmas.replace("9 personer","8 personer"),time)).toThrow();
  });
 });
+
+ it("limits source fetching to the reviewed Oslo-local Christmas interval",()=>{
+  expect(bassoPackageSourceKeys(new Date("2026-11-01T22:59:59Z"))).toEqual(["ordinary","sunday"]);
+  expect(bassoPackageSourceKeys(new Date("2026-11-01T23:00:00Z"))).toEqual(["ordinary","sunday","christmas"]);
+  expect(bassoPackageSourceKeys(new Date("2027-01-10T22:59:59Z"))).toHaveLength(3);
+  expect(bassoPackageSourceKeys(new Date("2027-01-10T23:00:00Z"))).toEqual(["ordinary","sunday"]);
+  expect(bassoPackageSourceKeys(new Date("2027-12-04T12:00:00Z"))).toEqual(["ordinary","sunday"]);
+ });
