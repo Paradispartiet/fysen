@@ -811,3 +811,46 @@ test("statholdergaarden historical photo retains identity and attribution", () =
   assert.equal(restaurantVisuals({name:"Statholdergaarden",address:"Wrong address"}),null);
   assert.equal(restaurantVisuals({name:"Wrong restaurant",address:"Rådhusgate 11, 0151 Oslo"}),null);
 });
+
+test("bigHornAkerBryggePhoto exact branch and original attribution", () => {
+  const p=restaurantVisuals({name:"Big Horn Steakhouse Aker Brygge",address:"Fjordalléen 2, 0250 Oslo"});
+  assert.equal(p?.interior,"/restaurants/big-horn-aker-brygge/interior.jpg");
+  assert.equal(p?.interiorOriginal,"/restaurants/big-horn-aker-brygge/interior.jpg");
+  assert.equal(p?.exterior,null);
+  assert.equal(p?.interiorPhoto.sourceUrl,"https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg");
+  assert.equal(p?.interiorPhoto.photoCredit,"Ssu");
+  assert.equal(p?.interiorPhoto.sourceName,"Wikimedia Commons");
+  assert.equal(p?.interiorPhoto.photoDate,"2024-05-06");
+  assert.equal(p?.interiorPhoto.licenseUrl,"https://creativecommons.org/licenses/by-sa/4.0/");
+  assert.equal(p?.interiorPhoto.licenseLabel,"CC BY-SA 4.0");
+  assert.equal(restaurantVisuals({name:"Big Horn Steakhouse Aker Brygge",address:"Wrong address"}),null);
+  assert.equal(restaurantVisuals({name:"Wrong restaurant",address:"Fjordalléen 2, 0250 Oslo"}),null);
+});
+
+test("feniqiaPhoto exact branch and original attribution", () => {
+  const p=restaurantVisuals({name:"Feniqia Oslo",address:"Rostockgata 66, 0194 Oslo"});
+  assert.equal(p?.exterior,"/restaurants/feniqia/exterior.jpg");
+  assert.equal(p?.exteriorOriginal,"/restaurants/feniqia/exterior.jpg");
+  assert.equal(p?.interior,null);
+  assert.equal(p?.sourceUrl,"https://commons.wikimedia.org/wiki/File:Feniqia_restaurant,_Rostockgata_66,_Oslo_2025.jpg");
+  assert.equal(p?.photoCredit,"Ssu");
+  assert.equal(p?.photoDate,"2025-11-05");
+  assert.equal(p?.licenseUrl,"https://creativecommons.org/licenses/by-sa/4.0/");
+  assert.equal(p?.licenseLabel,"CC BY-SA 4.0");
+  assert.equal(restaurantVisuals({name:"Feniqia Oslo",address:"Wrong address"}),null);
+  assert.equal(restaurantVisuals({name:"Wrong restaurant",address:"Rostockgata 66, 0194 Oslo"}),null);
+});
+
+test("indiSpicePhoto exact branch and original attribution", () => {
+  const p=restaurantVisuals({name:"IndiSpice Oslo",address:"Welhavens gate 2, 0166 Oslo"});
+  assert.equal(p?.exterior,"/restaurants/indi-spice/exterior.jpg");
+  assert.equal(p?.exteriorOriginal,"/restaurants/indi-spice/exterior.jpg");
+  assert.equal(p?.interior,null);
+  assert.equal(p?.sourceUrl,"https://commons.wikimedia.org/wiki/File:Indi_Spice_Oslo_(restaurant),_Welhavens_gate_2,_Oslo.jpg");
+  assert.equal(p?.photoCredit,"Ssu");
+  assert.equal(p?.photoDate,"2024-11-04");
+  assert.equal(p?.licenseUrl,"https://creativecommons.org/licenses/by-sa/4.0/");
+  assert.equal(p?.licenseLabel,"CC BY-SA 4.0");
+  assert.equal(restaurantVisuals({name:"IndiSpice Oslo",address:"Wrong address"}),null);
+  assert.equal(restaurantVisuals({name:"Wrong restaurant",address:"Welhavens gate 2, 0166 Oslo"}),null);
+});
