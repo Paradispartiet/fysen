@@ -1,4 +1,5 @@
 "use client";
+import { MenuOrderingNotice } from "./menu-ordering-notice";
 import { useState, useEffect } from "react";
 import { safeMapMenuUrl } from "../lib/map-menu-evidence";
 import { withPublicBasePath } from "../lib/public-path";
@@ -65,6 +66,7 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
   return <section className={styles.fullMenu} aria-label="Registrert meny">
     <div className={styles.menuHeading}><h3>Meny</h3><button className={styles.more} type="button" aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? "Skjul registrert meny" : "Vis registrert meny"}</button></div>
     {open && <>
+      <MenuOrderingNotice slug={slug} />
       <RestaurantTastingMenus offers={offers} now={now} />
       {failed ? <p role="status">Kunne ikke hente menyen. Bruk menykilden eller <button type="button" onClick={() => { setFailed(false); setItems(null); setAttempt(n => n + 1); }}>prøv igjen</button>.</p> : items === null ? <p role="status">Henter meny…</p> : items.length === 0 ? <p>Ingen registrerte retter for dette spisestedet. Se menykilden hvis tilgjengelig.</p> : <>
         <p>{items.length} registrerte retter. Kontroller aktuell meny hos restauranten.</p>
