@@ -1,3 +1,7 @@
 # Nordic archive package preservation
 
 Basso now has a separate public package extension. The Nordic v1-to-v2 candidate and v2 refresh already deep-copy it, but previously did not explicitly verify its count, venue/source identity, source observation or currency. This staged patch validates the existing extension on input and output, refuses ordinary refresh of a shared package source until there is a combined producer, and asserts exact package preservation at the actual web reader boundary. Legacy archives without the extension remain supported. No Nordic sources, review counts, prices or import workflow schedules changed. No live writes or workflow dispatch. Review with the active Nordic import effort before merging to avoid duplicate implementation.
+
+
+## Archive version/replay correction (2026-12-05)
+Failed proof 47429410732 assumed an obsolete v1 archive. Public v2 archive already has the three pilot venues. Historical reports replay against immutable archive commit `3d7830f70ed017ea069750ee793b5ad7bd89b80e` (compressed SHA-256 `6820211dce637bd0dd3e7e46b4c2fdef641d65332edd3074dfcb61fb9f09e214`), containing 124 pilot rows and six Basso offers. Exact identity, source, timestamp and row equality is required for replay; newer or changed snapshots require current review. The workflow separately checks current archive digest, currency and package linkage. No prices or production data changed. Full domain proof remains required.

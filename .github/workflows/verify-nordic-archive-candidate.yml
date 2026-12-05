@@ -27,13 +27,35 @@ jobs:
           ref: fysen-free-public-index
           path: public-index
           persist-credentials: false
+      # Fixed evidence must not overwrite newer prices or duplicate venues.
+      - uses: actions/checkout@v4
+        with:
+          ref: 3d7830f70ed017ea069750ee793b5ad7bd89b80e
+          path: historical-index
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24.18.0
-      - name: Build local candidate from successful source reports
-        run: python3 scripts/build-fysen-nordic-candidate.py public-index docs/nordic-live-proof-2026-11-25 "${RUNNER_TEMP}/nordic-candidate"
+      - name: Verify the current public archive without writes
+        run: |
+          python3 - <<'PY'
+          import gzip, json, runpy
+          from pathlib import Path
+          mod = runpy.run_path("scripts/build-fysen-nordic-candidate.py")
+          meta = mod["load"](Path("public-index/manifest.json"))
+          raw = Path("public-index/index.json.gz").read_bytes()
+          assert len(raw) == meta["bytes"] and mod["digest"](raw) == meta["sha256"]
+          index = json.loads(gzip.decompress(raw))
+          assert meta["version"] == index["version"] and meta["archiveDate"] == index["archiveDate"]
+          assert all(len(index[k]) == meta[c] for k, c in (("restaurants","restaurants"),("sources","sources"),("items","dishes")))
+          mod["assert_archive_rows"](index)
+          mod["assert_package_extension"](meta, index)
+          print("Current archive: verified digest, row references, currency and package linkage; no writes.")
+          PY
+      - name: Replay reviewed reports against immutable historical snapshot
+        run: python3 scripts/build-fysen-nordic-candidate.py historical-index docs/nordic-live-proof-2026-11-25 "${RUNNER_TEMP}/nordic-candidate"
       - name: Verify original rows, quarantines and actual web/API search
-        run: node scripts/verify-fysen-nordic-candidate.mjs public-index "${RUNNER_TEMP}/nordic-candidate" docs/nordic-live-proof-2026-11-25
+        run: node scripts/verify-fysen-nordic-candidate.mjs historical-index "${RUNNER_TEMP}/nordic-candidate" docs/nordic-live-proof-2026-11-25
       - name: Test whole-menu updates on the real candidate (simulation only)
         run: python3 scripts/test-fysen-nordic-refresh.py "${RUNNER_TEMP}/nordic-candidate" docs/nordic-live-proof-2026-11-25
       - uses: actions/upload-artifact@v4
