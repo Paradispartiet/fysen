@@ -120,7 +120,8 @@ test("seventh group distinguishes kitchen times, order times and secondary sourc
 test("eighth group preserves migrated IDs and avoids unverified identity or venue hours", () => {
   const moved = restaurantProfileFacts["der-peppern-gror-bogstadveien-oslo"];
   assert.equal(moved.name, "Der Peppern Gror Aker Brygge");
-  assert.equal(moved.hours, undefined);
+  assert.deepEqual(moved.hours, [{ days: "Mandag–søndag", time: "16.00–21.00" }]);
+  assert.equal(moved.source, "https://www.akerbrygge.no/restaurant/derpepperngror");
   const via = restaurantProfileFacts["der-peppern-gror-via-village-oslo"];
   assert.equal(via.phone, "+4792808336");
   assert.equal(via.phoneSource, "https://wolt.com/nb/nor/oslo/restaurant/der-peppern-gror-via-village");
@@ -167,4 +168,19 @@ test("Three newly photographed venues have source-specific profile facts", () =>
   assert.match(restaurantProfileFacts["feniqia-oslo"].hoursNote, /Telefon deles med Lillestrøm/);
   assert.equal(restaurantProfileFacts["feniqia-oslo"].hours.find(row => row.days === "Søndag").time, "Stengt");
   assert.match(restaurantProfileFacts["big-horn-steakhouse-aker-brygge-oslo"].hoursNote, /Kjøkkenet stenger/);
+});
+
+
+test("follow-up local sources preserve verified weekly hours and avoid guessing missing Peppes hours", () => {
+  const lahori = restaurantProfileFacts["lahori-dera-gronland-oslo"];
+  assert.deepEqual(lahori.hours, [{ days: "Mandag–søndag", time: "12.00–23.00" }]);
+  assert.equal(lahori.email, "contact@lahoridera.no");
+  assert.equal(lahori.source, "https://lahoridera.no/shop/");
+  assert.match(lahori.hoursNote, /12 am.*12 pm/);
+  const loren = restaurantProfileFacts["peppes-pizza-loren-oslo"];
+  const nydalen = restaurantProfileFacts["peppes-pizza-nydalen-oslo"];
+  assert.equal(loren.source, "https://loren.no/guide/peppes-pizza");
+  assert.equal(nydalen.source, "https://www.nydalen.no/facility/peppes-pizza/");
+  for (const f of [loren, nydalen]) assert.equal(f.hours, undefined);
+  assert.match(nydalen.description, /uteservering/);
 });
