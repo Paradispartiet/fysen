@@ -765,9 +765,16 @@ const brasserieFranceLogo = {
   logo: "/restaurants/brasserie-france/logo.svg",
   markerLogo: null,
   cardBacking: "light",
-  exterior: null,
   interior: null,
-  sourceUrl: "https://www.brasseriefrance.no/",
+  logoSourceUrl: "https://www.brasseriefrance.no/",
+  exterior: "/restaurants/brasserie-france/exterior.jpg",
+  exteriorOriginal: "/restaurants/brasserie-france/exterior.jpg",
+  exteriorLabel: "Historisk fasade",
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:%C3%98vre_Slottsgate_16.jpg",
+  photoCredit: "Jan-Tore Egge",
+  photoDate: "2019-04-24",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  licenseLabel: "CC BY-SA 4.0",
 } as const;
 
 const denGladeGrisLogo = {
@@ -784,9 +791,16 @@ const statholdergaardenLogo = {
   logo: "/restaurants/statholdergaarden/logo.png",
   markerLogo: null,
   cardBacking: "light",
-  exterior: null,
   interior: null,
-  sourceUrl: "https://statholdergaarden.no/kontakt",
+  logoSourceUrl: "https://statholdergaarden.no/kontakt",
+  exterior: "/restaurants/statholdergaarden/exterior.jpg",
+  exteriorOriginal: "/restaurants/statholdergaarden/exterior.jpg",
+  exteriorLabel: "Historisk bygningsfoto",
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg",
+  photoCredit: "Mahlum",
+  photoDate: "2007-02-04",
+  licenseUrl: "https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg#Licensing",
+  licenseLabel: "PD-self",
 } as const;
 
 const hanamiLogo = {
@@ -844,6 +858,19 @@ const sushiDinnerLogo = {
   sourceUrl: "https://sushidinner.no/",
 } as const;
 
+const punjabTandooriPhoto = {
+  logo: null,
+  interior: null,
+  exterior: "/restaurants/punjab-tandoori/exterior.jpg",
+  exteriorOriginal: "/restaurants/punjab-tandoori/exterior.jpg",
+  exteriorLabel: "Historisk fasade",
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Punjab_Tandoori_-_2017-02-12.jpg",
+  photoCredit: "Kjetil Ree",
+  photoDate: "2017-02-12",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+  licenseLabel: "CC BY-SA 3.0",
+} as const;
+
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
@@ -860,6 +887,7 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
+  if (name === "punjab tandoori" && /^grønland 24(?:$| (?:0188(?: oslo)?|oslo)$)/u.test(address)) return punjabTandooriPhoto;
   if (([
     ["tasty thai bislett", /^thereses gate 51 ?e(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["tasty thai grønland", /^grønland 12 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
