@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
+import {barPanelBounds,barServiceResults,type PanelResult} from "./nordic-bar-layout.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -42,7 +43,7 @@ const aliases:Record<string,string[]>={
  "Fine de claire Dousset nr 3":["fine de claire dousset nr 3","fines de claire d'ousset n.3"],
  "Laugier spéciale nr 2":["laugier spéciale nr 2","laugier speciale n.2"],
  "Royale nr 3":["royale nr 3","royale n.3"],
- "Smögenräkor":["smögen räkor kokta","räkor kokta"],
+ "Smögenräkor":["smögen räkor","smögenräkor"],
  "B.A.R:s egenrökta räkor":["b.a.r:s egenrökta räkor","b.a.r.s egenrökta räkor"],
  "Krabba":["1/2 krabba"],"Hummer":["1/2 hummer"],
  "B.A.R:s skaldjursfat royal":["b.a.r.s skaldjursfat royal"],
@@ -94,7 +95,7 @@ function verifyGroup(text:string,rows:Row[],service:"lunch"|"dinner"){
    const price=String(r.priceMinor/100);
    assert(new RegExp("(?:^|[^\\d])"+escape(price)+"(?![\\d]|\\s*g\\b)","u").test(body),"Changed price: "+r.name);
    if(r.portion==="200 g")assert(/200\s*g/u.test(body),"Changed weight");
-   if(r.portion==="per piece")need(body,"styckpris");
+   if(r.portion==="per piece")assert(/styckpris|pris per st\./u.test(body),"Changed per-piece price unit");
    if(r.portion==="half")assert(g.label.startsWith("1/2 "),"Changed half portion");
    if(r.name==="Frasfriterade lökringar")need(body,service==="dinner"?"persiljekräm":"västerbottensost");
   }
@@ -108,15 +109,17 @@ function parse(html:string,menus:Menu[]){
  need(text,"Blasieholmsgatan 4A");need(text,"111 48 Stockholm");
  need(text,"onsdag till fredag från 11:30");need(text,"21 dec.-5 jan.");need(text,"stängt");
  const bs=getBlocks(html);
- const lunchStart=one(bs,"Veckans rätter"),drinkStart=one(bs,"B.A.R.s husvin");
- assert(lunchStart>0&&drinkStart>lunchStart,"Missing meal panel boundaries");
- const start=bs.findIndex(b=>b.heading==="skaldjur");
- assert(start>=0&&start<lunchStart,"Missing dinner panel");
- const dinner=bs.slice(start,lunchStart),lunch=bs.slice(lunchStart,drinkStart);
+ const bounds=barPanelBounds(bs.map(b=>b.heading));
+ const dinner=bs.slice(bounds.dinnerStart,bounds.lunchStart);
+ const weekly=bs.slice(bounds.weeklyStart,bounds.weeklyEnd).flatMap(b=>b.lines).join(" ");
+ // Exclude the weekly card from the ordinary lunch panel, even when it follows mains.
+ const ordinaryLunch=bs.slice(bounds.lunchStart,bounds.drinks).filter((_,i)=>i+bounds.lunchStart<bounds.weeklyStart||i+bounds.lunchStart>=bounds.weeklyEnd);
  const allDinner=[...shared.items,...d.items],allLunch=[...shared.items,...l.items];
  // Prestige platter sits outside the main shellfish section on both panels.
  const prestige=shared.items.filter(r=>r.name==="Ostronfat prestige");
  const select=(rows:Row[],sections:string[])=>rows.filter(r=>sections.includes(r.section)&&r.name!=="Ostronfat prestige");
+ const check=(fn:()=>void):PanelResult=>{try{fn();return {ok:true};}catch(error:unknown){return {ok:false,error:error instanceof Error?error.message:String(error)};}};
+ const dinnerProof=check(()=>{
  verifyGroup(scope(dinner,"Skaldjur","Förrätter"),select(allDinner,["Skaldjur"]),"dinner");
  verifyGroup(scope(dinner,"Förrätter","Huvudrätter"),select(allDinner,["Förrätter"]),"dinner");
  verifyGroup(scope(dinner,"Förrätter","Huvudrätter"),prestige,"dinner");
@@ -126,14 +129,25 @@ function parse(html:string,menus:Menu[]){
  verifyGroup(ds,select(allDinner,["Såser"]),"dinner");
  verifyGroup(ds,allDinner.filter(r=>r.section==="Huvudrätter"&&r.name!=="Fisk och skaldjurs mixed grill"),"dinner");
  verifyGroup(dinner.slice(one(dinner,"Efterrätter")).flatMap(b=>b.lines).join(" "),select(allDinner,["Efterrätter"]),"dinner");
- verifyGroup(scope(lunch,"Skaldjur & förrätter","Från grillen"),select(allLunch,["Skaldjur","Förrätter"]),"lunch");
- verifyGroup(scope(lunch,"Tillbehör till grillat","Såser"),select(allLunch,["Tillbehör"]),"lunch");
- verifyGroup(scope(lunch,"Såser","Varmrätter"),select(allLunch,["Såser"]),"lunch");
- verifyGroup(scope(lunch,"Såser","Varmrätter"),prestige,"lunch");
- verifyGroup(scope(lunch,"Varmrätter","Efterrätter"),select(allLunch,["Varmrätter"]),"lunch");
- verifyGroup(lunch.slice(one(lunch,"Efterrätter")).flatMap(b=>b.lines).join(" "),select(allLunch,["Efterrätter"]),"lunch");
- verifyGroup(scope(lunch,"Veckans rätter","Skaldjur & förrätter"),w.items,"lunch");
- return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.section==="Såser"||r.section==="Tillbehör"||r.name==="Chokladsås"?"supplement":r.portion==="per piece"?"per-piece":r.portion?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===l||m===w||m===shared?{lunchService:{days:[3,4,5],start:"11:30",end:"unverified",timezone:"Europe/Stockholm"}}:{}),seasonalClosure:{from:"2026-12-21",through:"2027-01-05"},activationBlocked:m===w?"weekly-validity-not-stated":"holiday-service-reconciliation-required"}))}));
+ });
+ const lunchProof=check(()=>{
+ verifyGroup(scope(ordinaryLunch,"Skaldjur & förrätter","Från grillen"),select(allLunch,["Skaldjur","Förrätter"]),"lunch");
+ verifyGroup(scope(ordinaryLunch,"Tillbehör till grillat","Såser"),select(allLunch,["Tillbehör"]),"lunch");
+ verifyGroup(scope(ordinaryLunch,"Såser","Varmrätter"),select(allLunch,["Såser"]),"lunch");
+ verifyGroup(scope(ordinaryLunch,"Såser","Varmrätter"),prestige,"lunch");
+ verifyGroup(scope(ordinaryLunch,"Varmrätter","Efterrätter"),select(allLunch,["Varmrätter"]),"lunch");
+ verifyGroup(ordinaryLunch.slice(one(ordinaryLunch,"Efterrätter")).flatMap(b=>b.lines).join(" "),select(allLunch,["Efterrätter"]),"lunch");
+ });
+ const weeklyProof=check(()=>verifyGroup(weekly,w.items,"lunch"));
+ const outcomes=barServiceResults(dinnerProof,lunchProof,weeklyProof);
+ const errors:{restaurantSlug:string;service:string;error:string}[]=[];
+ const approved=menus.filter(m=>{
+  const result=outcomes[m.service as keyof typeof outcomes];
+  assert(result,"Unknown service");
+  if(!result.ok)errors.push({restaurantSlug:slug,service:m.service,error:result.error});
+  return result.ok;
+ });
+ return {errors,services:approved.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.section==="Såser"||r.section==="Tillbehör"||r.name==="Chokladsås"?"supplement":r.portion==="per piece"?"per-piece":r.portion?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===l||m===w||m===shared?{lunchService:{days:[3,4,5],start:"11:30",end:"unverified",timezone:"Europe/Stockholm"}}:{}),seasonalClosure:{from:"2026-12-21",through:"2027-01-05"},activationBlocked:m===w?"weekly-validity-not-stated":"holiday-service-reconciliation-required"}))}))};
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
@@ -142,7 +156,8 @@ async function main(){
  assert(r&&r.currency==="SEK"&&r.menus.length===4,"Unexpected restaurant identity");
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
  assert(response.kind==="content","Source unavailable");
- const services=parse(response.body,r.menus);
- console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:services.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...m})),errors:[]},null,2));
+ const report=parse(response.body,r.menus);
+ console.log(JSON.stringify({status:report.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:report.services.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...m})),errors:report.errors},null,2));
+ if(report.errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
