@@ -129,13 +129,21 @@ SCOPE = [
  (16,"riche-birger-jarlsgatan-stockholm","a-la-carte",63),
  (16,"riche-birger-jarlsgatan-stockholm","weekday-lunch-special",2),
  (16,"riche-birger-jarlsgatan-stockholm","weekend-brunch",38),
+ (4,"nyhavns-faergekro-kobenhavn","lunch",14),
+ (4,"nyhavns-faergekro-kobenhavn","lunch-buffet",1),
+ (4,"nyhavns-faergekro-kobenhavn","dinner",14),
+ (4,"nyhavns-faergekro-kobenhavn","christmas-lunch-package",2),
+ (4,"nyhavns-faergekro-kobenhavn","christmas-weekend",2),
+ (4,"nyhavns-faergekro-kobenhavn","theatre",2),
+ (14,"zeleste-store-strandstraede-kobenhavn","lunch",11),
+ (14,"zeleste-store-strandstraede-kobenhavn","dinner",15),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
 HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag","weekday-lunch-special":"Dagens lunsj","weekend-brunch":"Helgebrunsj"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag","lunch-buffet":"Lunsjbuffé","christmas-weekend":"Julehelgmeny","weekday-lunch-special":"Dagens lunsj","weekend-brunch":"Helgebrunsj"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
-MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope","serviceOverride","validIntervals","sourceDeclaredPeriod"}
+MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope","serviceOverride","validIntervals","sourceDeclaredPeriod","serviceDates"}
 def require(ok,message):
     if not ok: raise ValueError(message)
 def load(p): return json.loads(p.read_text(encoding="utf-8"))
@@ -253,10 +261,31 @@ def evidence(directory,wave,slug,menu,currency,city):
 
 def row_key(row):
     return (row["section"],row["name"],row["priceMinor"],row.get("portion"),row.get("variant"))
+NYHAVN_OVERRIDES=["2026-11-27/2026-11-29","2026-12-04/2026-12-06","2026-12-11/2026-12-13"]
+NYHAVN_HOLD="nyhavn-christmas-override-and-calendar-review-required"
+def check_nyhavn(menu,q):
+    require(menu["source"]=="https://tholstrup.dk/nyhavns-faergekro/" and menu["service"] in ("lunch","lunch-buffet","dinner","christmas-lunch-package","christmas-weekend","theatre"),"Unexpected Nyhavn review")
+    for row in q["items"]:
+        require(row.get("activationBlocked")==NYHAVN_HOLD and row.get("christmasOverrideDates")==NYHAVN_OVERRIDES,"Missing Christmas override hold")
+        service=menu["service"]
+        if service in ("lunch","lunch-buffet","dinner"):
+            expected={"start":"17:00" if service=="dinner" else "11:00","end":"21:00" if service=="dinner" else "17:00","timezone":"Europe/Copenhagen"}
+            require(row.get("localService")==expected,"Missing ordinary service hours")
+        if service=="lunch-buffet": require(row.get("priceScope")=="per-person-buffet","Missing buffet unit")
+        if service=="dinner" and row["section"]=="Fast menu": require(row.get("priceScope")=="per-person-set-menu","Missing package unit")
+        if service=="christmas-lunch-package":
+            require(row.get("priceScope")=="per-person-set-menu" and row.get("minimumPersons")==2 and row.get("wholePartyRequired") is True and row.get("allDay") is True,"Missing shared package conditions")
+        if service=="christmas-weekend":
+            require(menu.get("serviceDates")==NYHAVN_OVERRIDES and row.get("serviceDates")==NYHAVN_OVERRIDES and row.get("priceScope") in ("per-person-set-menu","per-person"),"Missing dated weekend scope")
+        if service=="theatre":
+            require(row.get("serviceCondition")=="online-prepay-arrival-16:30-17:30-duration-2h-max-10" and row.get("cancellationHours")==24 and row.get("priceScope")==("per-person-two-course" if row["name"]=="To retter" else "theatre-only-supplement"),"Missing theatre conditions")
+
 def compare(menu,q,count):
     require(set(menu)<=MENU_FIELDS,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
-    if "scope" in menu:
+    if q.get("restaurantSlug")=="nyhavns-faergekro-kobenhavn":
+        check_nyhavn(menu,q)
+    elif "scope" in menu:
         require(menu["service"] in ("children","christmas-group-menu"),"Unsupported menu scope")
         if menu["service"]=="christmas-group-menu":
             require(menu["scope"]=="Groups over six guests; exact date range of group menu not stated" and all(x.get("minimumGuests")==7 and x.get("activationBlocked")=="group-season-validity-unverified" for x in actual),"Unverified group scope")
@@ -351,6 +380,17 @@ def labels(menu,row,observed):
     if observed.get("branchApplicability"): result.append("Avdelingstilhørighet må bekreftes")
     if observed.get("priceScope")=="total-for-two": result.append("Samlet pris for to personer")
     if observed.get("priceScope")=="supplement": result.append("Tilbehør")
+    if observed.get("priceScope") in ("per-person","per-person-buffet","per-person-two-course"): result.append("Pris per person")
+    if observed.get("priceScope")=="three-piece-package": result.append("Samlet pris for tre smørrebrød")
+    if observed.get("priceScope")=="theatre-only-supplement": result.append("Tillegg kun til teatermeny")
+    if observed.get("christmasOverrideDates"):
+        require(observed["christmasOverrideDates"]==NYHAVN_OVERRIDES,"Unreviewed Christmas override")
+        result.append("Julehelgmeny erstatter ordinært tilbud 27.–29.11., 4.–6.12. og 11.–13.12.2026; kun dokumentert menyhistorikk")
+    if observed.get("serviceDates"):
+        require(observed["serviceDates"]==NYHAVN_OVERRIDES,"Unreviewed service dates")
+        result.append("Kun angitte julehelger; ingen bekreftet reservasjon")
+    if observed.get("allDay") is True: result.append("Oppgitt servering hele dagen, med sesongforbehold")
+    if observed.get("cancellationHours")==24: result.append("Avbestilling senest 24 timer før")
     if observed.get("priceScope")=="per-piece": result.append("Pris per stykk")
     if observed.get("activationBlocked")=="holiday-service-and-last-reservation-review-required":
         result.append("Treretters julelunsj, samlet pris; man–fre 11:00–15:00; ordinær lunsj erstattes; siste reservasjon må bekreftes")
@@ -448,6 +488,8 @@ def stage(base,target,reviewed,menus,omitted=None):
                 reason=BRANCH_REVIEW_HOLDS[slug]
             if slug=="riche-birger-jarlsgatan-stockholm" and menu["service"] in ("weekday-lunch-special","weekend-brunch"):
                 reason=reason or "daily-or-weekend-service-calendar-review-required"
+            if slug=="zeleste-store-strandstraede-kobenhavn" and menu["service"] in ("lunch","dinner"):
+                reason=reason or "seasonal-service-calendar-review-required"
             if [slug,menu["service"]] in HISTORICAL_ONLY:
                 reason=reason or "special-service-and-calendar-review-required"
             if omitted:

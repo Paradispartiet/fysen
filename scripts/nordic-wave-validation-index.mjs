@@ -11,7 +11,7 @@ const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const worker=resolve(root,"apps/menu-worker");
 const waves=[
  [3,1473,160,["food"]],
- [4,1474,140,["is-se","kolme"]],
+ [4,1474,140,["is-se","kolme","nyhavn-html"]],
  [5,1477,173,["is-fi","seasonal-html"]],
  [6,1479,172,["html","kronborg-html"]],
  [7,1480,158,["messinn-pdf","sorgenfri-html"]],

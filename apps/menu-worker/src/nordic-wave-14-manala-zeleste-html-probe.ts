@@ -133,7 +133,7 @@ function zeleste(html:string,m:Menu){
    }else{priced(r,section(theatre,"Tilkøb"));priceScope="theatre-only-supplement";}
    serviceCondition="online-prepay-arrival-16:30-17:30-duration-2h-max-10";
   }else fail("Unexpected service");
-  return {...r,priceScope,...(serviceCondition?{serviceCondition}:{}),...(m.service==="lunch-and-dinner"?{services:["lunch","dinner"]}:{})};
+  return {...r,priceScope,...(m.service==="lunch"||m.service==="dinner"?{activationBlocked:"seasonal-service-calendar-review-required"}:{}),...(serviceCondition?{serviceCondition}:{}),...(m.service==="lunch-and-dinner"?{services:["lunch","dinner"]}:{})};
  });
  return output;
 }
