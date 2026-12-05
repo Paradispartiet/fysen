@@ -12,6 +12,8 @@ on:
       - "apps/menu-worker/src/nordic-wave-*-probe.ts"
       - "apps/menu-worker/src/nordic-wave-3-food-finnish.ts"
       - "apps/menu-worker/src/nordic-reviewed-menu-continuation.ts"
+      - "apps/menu-worker/src/nordic-kolme-tab.ts"
+      - "apps/menu-worker/src/nordic-price-layout*.ts"
       - "docs/nordic-wave-*.json"
   workflow_dispatch:
 

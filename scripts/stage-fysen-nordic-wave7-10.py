@@ -125,9 +125,10 @@ SCOPE = [
  (6,"kuu-toolonkatu-helsinki","a-la-carte",22),
  (13,"krua-thai-skolavordustigur-reykjavik","a-la-carte",49),
  (15,"kajsas-fisk-hotorgshallen-stockholm","a-la-carte",13),
+ (9,"lasipalatsi-mannerheimintie-helsinki","christmas-lunch",4),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
-HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"]]
+HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
 LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
@@ -239,6 +240,10 @@ def evidence(directory,wave,slug,menu,currency,city):
         require(c.get("url")==menu["corroboratingSource"] and re.fullmatch(r"[0-9a-f]{64}",c.get("rawSha256","")),"Missing corroborating proof")
         ct=datetime.fromisoformat(c["observedAt"].replace("Z","+00:00"))
         require(ct.tzinfo is not None and timedelta(0)<=now-ct<=timedelta(hours=2) and abs(ct-t)<=timedelta(minutes=10),"Corroborating proof stale or incoherent")
+    if slug=="lasipalatsi-mannerheimintie-helsinki" and menu["service"]=="christmas-lunch":
+        condition=q.get("serviceConditions",{})
+        require(condition.get("weekdays")==[1,2,3,4,5] and condition.get("localStart")=="11:00" and condition.get("localEnd")=="15:00" and condition.get("timeZone")=="Europe/Helsinki" and condition.get("exclusiveLunchMenu") is True and condition.get("priceIncludesThreeCourses") is True,"Christmas lunch service proof missing")
+        require(all(row.get("priceScope")=="set-menu" and row.get("activationBlocked")=="holiday-service-and-last-reservation-review-required" for row in q["items"]),"Christmas lunch package proof missing")
     return p,q
 
 def row_key(row):
@@ -340,6 +345,8 @@ def labels(menu,row,observed):
     if observed.get("deposit") is True: result.append("Depositum ved reservasjon")
     if observed.get("branchApplicability"): result.append("Avdelingstilhørighet må bekreftes")
     if observed.get("priceScope")=="per-piece": result.append("Pris per stykk")
+    if observed.get("activationBlocked")=="holiday-service-and-last-reservation-review-required":
+        result.append("Treretters julelunsj, samlet pris; man–fre 11:00–15:00; ordinær lunsj erstattes; siste reservasjon må bekreftes")
     if observed.get("minimumQuantity") is not None:
         require(type(observed["minimumQuantity"]) is int and observed["minimumQuantity"]>0,"Invalid minimum quantity")
         result.append("Minst "+str(observed["minimumQuantity"])+" stk.")

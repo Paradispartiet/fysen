@@ -83,9 +83,9 @@ async function main(){
    if(!menu) throw new Error("Missing reviewed menu");
    const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    if(response.kind!=="content") throw new Error("Source unavailable");
-   const items=reconcile(extractHtmlVisibleText(response.body),menu,spec,response.fetchedAt);
    const seasonal=spec.service==="christmas-lunch";
-   restaurants.push({restaurantSlug:slug,city:r.city,currency:"EUR",service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:spec.from,validUntil:spec.until,items,serviceConditions:seasonal?{weekdays:[1,2,3,4,5],localStart:"11:00",localEnd:"15:00",lastReservation:"14:30",timeZone:"Europe/Helsinki",exclusiveLunchMenu:true,priceIncludesThreeCourses:true}:null,availability:"requires-service-calendar-reconciliation"});
+   const items=reconcile(extractHtmlVisibleText(response.body),menu,spec,response.fetchedAt).map(row=>seasonal?{...row,activationBlocked:"holiday-service-and-last-reservation-review-required"}:row);
+   restaurants.push({restaurantSlug:slug,city:r.city,currency:"EUR",service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:spec.from,validUntil:spec.until,items,serviceConditions:seasonal?{weekdays:[1,2,3,4,5],localStart:"11:00",localEnd:"15:00",timeZone:"Europe/Helsinki",exclusiveLunchMenu:true,priceIncludesThreeCourses:true}:null,availability:"requires-service-calendar-reconciliation"});
   } catch(error:unknown){errors.push({restaurantSlug:slug,service:spec.service,error:error instanceof Error?error.message:String(error)});}
  }
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));

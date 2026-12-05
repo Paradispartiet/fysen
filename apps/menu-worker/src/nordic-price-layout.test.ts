@@ -1,4 +1,5 @@
 import {describe,it,expect} from "vitest";
+import {readFileSync} from "node:fs";
 import {matchIcelandicPriceLabels,readNamedEuroRows} from "./nordic-price-layout.js";
 import {verifyKolmeTab} from "./nordic-kolme-tab.js";
 describe("strict Nordic source layouts",()=>{
@@ -30,5 +31,41 @@ describe("strict Nordic source layouts",()=>{
   expect(()=>verifyKolmeTab(text.replace("10,80","9,80"),menu)).toThrow();
   expect(()=>verifyKolmeTab(text.replace("Kaksi palloa","Yksi pallo"),menu)).toThrow();
   expect(()=>verifyKolmeTab(text.replace("10,80 €\n",""),menu)).toThrow();
+ });
+});
+
+describe("Kolme Kruunua complete reviewed fixture",()=>{
+ it("reconciles all five tabs and rejects an individual changed price in every row",()=>{
+  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-4-food-review-2026-12-01.json",import.meta.url),"utf8")) as {restaurants:{restaurantSlugCandidate:string;menus:Parameters<typeof verifyKolmeTab>[1][]}[]};
+  const restaurant=review.restaurants.find(r=>r.restaurantSlugCandidate==="kolme-kruunua-liisankatu-helsinki")!;
+  expect(restaurant.menus).toHaveLength(5);
+  let total=0;
+  for(const m of restaurant.menus){
+   const lines:string[]=[];
+   let section="",previous="";
+   for(const row of m.items){
+    if(row.section!==section){lines.push(row.section);section=row.section;previous="";}
+    if(row.name!==previous){
+     lines.push(row.name+" (L)");
+     if(row.name==="Mustikkapiirakka")lines.push("Vanhanajan vaniljajäätelöä");
+     if(row.portion==="2 scoops")lines.push("Kaksi palloa");
+     if(row.note==="Vegan option available")lines.push("Saatavana vegaanisena");
+     if(row.note==="Ask staff for flavors")lines.push("Kysy makuvaihtoehdot");
+    }
+    if(row.portion==="Pieni"||row.portion==="Iso")lines.push(row.portion);
+    lines.push((row.priceMinor/100).toFixed(2).replace(".",",")+" €");
+    previous=row.name;
+   }
+   lines.push("Lyhenteet");
+   expect(verifyKolmeTab(lines.join("\n"),m)).toHaveLength(m.items.length);
+   total+=m.items.length;
+   for(const [i,line] of lines.entries()){
+    if(!/^\d+,\d\d €$/u.test(line))continue;
+    const altered=[...lines];
+    altered[i]=(Number(line.split(" ")[0]!.replace(",","."))+0.01).toFixed(2).replace(".",",")+" €";
+    expect(()=>verifyKolmeTab(altered.join("\n"),m)).toThrow();
+   }
+  }
+  expect(total).toBe(39);
  });
 });
