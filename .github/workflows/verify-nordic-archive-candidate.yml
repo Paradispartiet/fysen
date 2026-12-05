@@ -17,7 +17,7 @@ permissions:
 jobs:
   verify-nordic-archive-candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,9 +34,6 @@ jobs:
           ref: a89cda66957b34617b1c363ceb8999b85c88fe1c
           path: historical-index
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24.18.0
       - name: Verify the current public archive without writes
         run: |
           python3 - <<'PY'
@@ -59,6 +56,23 @@ jobs:
           PY
       - name: Replay reviewed reports against immutable historical snapshot
         run: python3 scripts/build-fysen-nordic-candidate.py historical-index docs/nordic-live-proof-2026-11-25 "${RUNNER_TEMP}/nordic-candidate"
+      - name: Setup Fysen workspace for actual archive readers
+        uses: ./.github/actions/setup-node-pnpm
+      - name: Build the contracts consumed by the web archive reader
+        run: pnpm --filter @fysen/contracts build
+      - name: Check the current public archive in the actual web reader
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          import { gunzipSync } from "node:zlib";
+          import { parsePublicMenuArchive } from "./apps/web/lib/verified-menu-archive.ts";
+          const meta = JSON.parse(readFileSync("public-index/manifest.json", "utf8"));
+          const index = JSON.parse(gunzipSync(readFileSync("public-index/index.json.gz")).toString("utf8"));
+          const archive = parsePublicMenuArchive(meta, index);
+          assert.equal(archive.tastingMenus?.length ?? 0, meta.tastingMenus ?? 0);
+          console.log("Current web reader accepted all " + (meta.tastingMenus ?? 0) + " published package offers.");
+          JS
       - name: Verify original rows, quarantines and actual web/API search
         run: node scripts/verify-fysen-nordic-candidate.mjs historical-index "${RUNNER_TEMP}/nordic-candidate" docs/nordic-live-proof-2026-11-25
       - name: Test whole-menu updates on the real candidate (simulation only)
