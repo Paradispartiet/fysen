@@ -27,10 +27,11 @@ jobs:
           ref: fysen-free-public-index
           path: public-index
           persist-credentials: false
-      # Fixed evidence must not overwrite newer prices or duplicate venues.
+      # Last v1 archive immediately before the initial three-venue Nordic import.
+      # Keep historical replay separate from today's independently checked archive.
       - uses: actions/checkout@v4
         with:
-          ref: 3d7830f70ed017ea069750ee793b5ad7bd89b80e
+          ref: a89cda66957b34617b1c363ceb8999b85c88fe1c
           path: historical-index
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -51,6 +52,10 @@ jobs:
           mod["assert_archive_rows"](index)
           mod["assert_package_extension"](meta, index)
           print("Current archive: verified digest, row references, currency and package linkage; no writes.")
+          historical = mod["load"](Path("historical-index/manifest.json"))
+          assert historical["version"] == 1
+          assert historical["sha256"] == "758c4586c6c9d0dc372ba4ca4fcf06cf5d27ce2c53f8559df4dbf38560238060"
+          assert (historical["restaurants"], historical["sources"], historical["dishes"]) == (973, 973, 47357)
           PY
       - name: Replay reviewed reports against immutable historical snapshot
         run: python3 scripts/build-fysen-nordic-candidate.py historical-index docs/nordic-live-proof-2026-11-25 "${RUNNER_TEMP}/nordic-candidate"
