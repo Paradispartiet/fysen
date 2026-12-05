@@ -57,16 +57,18 @@ function parse(html:string,menu:Menu,observedAt:string){
  }
  if([...Array(19)].some((_,i)=>!dates.has("2026-12-"+String(i+4).padStart(2,"0")))||seen.size!==33||menu.items.some(r=>seen.get(key(r))!==r.priceMinor))fail("Price schedule changed; review required");
  const now=localClock(observedAt);
- const items=[],held=[];
+ const items=[],held=[],schedule=[];
  for(const r of menu.items){
   const day=new Date(r.validFrom+"T12:00:00Z").getUTCDay();
   const [start,end]=r.service==="brunch"?["13:30","15:00"]:r.service==="lunch"?day===6?["13:00","14:30"]:["12:00","13:00"]:day===6?["18:00","19:30"]:["17:00","19:00"];
+  const offer={...r,priceScope:"adult-buffet-per-person",minimumAdultAge:13,childPricing:{freeThroughAge:3,fromAge:4,throughAge:12,priceMinorPerYearOfAge:4000},localService:{timezone:"Europe/Stockholm",firstStart:start,lastStart:end,durationMinutes:150},availability:"booking-availability-not-verified",activationBlocked:"dated-price-schedule-not-ordinary-offer"};
+  schedule.push(offer);
   if(r.validFrom<now.date||(r.validFrom===now.date&&now.time>end)){
    held.push({date:r.validFrom,service:r.service,reason:"All scheduled start times elapsed"});continue;
   }
-  items.push({...r,priceScope:"adult-buffet-per-person",minimumAdultAge:13,childPricing:{freeThroughAge:3,fromAge:4,throughAge:12,priceMinorPerYearOfAge:4000},localService:{timezone:"Europe/Stockholm",firstStart:start,lastStart:end,durationMinutes:150},availability:"booking-availability-not-verified"});
+  items.push(offer);
  }
- return {items,held};
+ return {items,held,schedule};
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-14-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
@@ -76,7 +78,7 @@ async function main(){
  if(!r||r.currency!=="SEK"||!m)throw new Error("Unexpected restaurant identity");
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
  if(response.kind!=="content")throw new Error("Source unavailable");
- const {items,held}=parse(response.body,m,response.fetchedAt);
- console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,items}],held,errors:[]},null,2));
+ const {items,held,schedule}=parse(response.body,m,response.fetchedAt);
+ console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,items,datedSchedule:schedule}],held,errors:[]},null,2));
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});

@@ -9,6 +9,7 @@ on:
       - "scripts/stage-fysen-nordic-wave7-10.py"
       - "scripts/audit-fysen-nordic-stage-plan.py"
       - "scripts/audit-fysen-nordic-coverage.py"
+      - "scripts/audit-fysen-nordic-dated-schedules.py"
       - "scripts/verify-fysen-nordic-staged-menu.mjs"
       - "apps/menu-worker/src/nordic-wave-*-probe.ts"
       - "apps/menu-worker/src/nordic-wave-3-food-finnish.ts"
@@ -54,6 +55,9 @@ jobs:
         run: |
           set -euo pipefail
           node scripts/nordic-wave-validation-index.mjs --run > "$RUNNER_TEMP/nordic-review/report.json"
+      - name: Reconcile dated price schedules separately from ordinary offers
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: python3 scripts/audit-fysen-nordic-dated-schedules.py "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/dated-schedules.json"
       - name: Checkout public archive read-only
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         uses: actions/checkout@v4
