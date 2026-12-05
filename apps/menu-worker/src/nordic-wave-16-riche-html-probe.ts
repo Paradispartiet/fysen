@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
+import {splitRicheFoodBlocks,splitRicheDailyLunch} from "./nordic-riche-layout.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -92,20 +93,14 @@ function parse(html:string,menus:Menu[]){
   const c=$(e).clone();c.find("h1,h2,h3,h4,h5,h6").remove();
   c.find("br").replaceWith(" ");return norm(c.text());
  }).filter(Boolean);
- const first=entries.findIndex(t=>t.startsWith("fransk löksoppa"));
- const ends=entries.flatMap((t,i)=>t==="dammsugare 65"&&i>=first?[i]:[]);
- if(first<0||ends.length!==2)fail("Menu boundaries changed");
- const clean=(items:string[])=>items.filter(t=>!(/^\*?ostron är så kallade/u.test(t)||t.startsWith("serveras med smörstekt toast, ägg, syrad lök och syrad grädde")));
- const ordinary=clean(entries.slice(first,ends[0]!+1));
- const brunch=clean(entries.slice(ends[0]!+1,ends[1]!+1));
+ const {ordinary,brunch}=splitRicheFoodBlocks(entries);
+ const split=splitRicheDailyLunch(ordinary);
  const expected=ordered(menus);
  const successful:Menu[]=[];
  const errors:{restaurantSlug:string;service:string;error:string}[]=[];
  // The stable ordinary card and the daily lunch share a food block.
  // The daily lunch is bounded by the final Tilltugg entry and first salad,
  // then validated separately; do not use its expected count to find its end.
- const lastSnack=ordinary.findIndex(t=>t.startsWith("spanska gröna gordaloliver"));
- const salad=ordinary.findIndex(t=>t.startsWith("räksallad"));
  const verify=(service:string,items:string[])=>{
   try{
    const groups=expected.filter(g=>g.service===service);
@@ -116,9 +111,9 @@ function parse(html:string,menus:Menu[]){
    successful.push(m);
   }catch(error:unknown){errors.push({restaurantSlug:slug,service,error:error instanceof Error?error.message:String(error)});}
  };
- if(lastSnack>=0&&salad>lastSnack&&ordinary.filter(t=>t.startsWith("spanska gröna gordaloliver")).length===1&&ordinary.filter(t=>t.startsWith("räksallad")).length===1){
-  verify("a-la-carte",[...ordinary.slice(0,lastSnack+1),...ordinary.slice(salad)]);
-  verify("weekday-lunch-special",ordinary.slice(lastSnack+1,salad));
+ if(split){
+  verify("a-la-carte",split.ordinary);
+  verify("weekday-lunch-special",split.dailyLunch);
  }else{
   for(const service of ["a-la-carte","weekday-lunch-special"])errors.push({restaurantSlug:slug,service,error:"Missing or ambiguous daily lunch boundaries"});
  }
