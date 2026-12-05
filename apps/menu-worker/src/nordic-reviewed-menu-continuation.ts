@@ -105,7 +105,7 @@ export function kronborg(lunchHtml:string,holidayHtml:string,menus:Menu[],observ
   const prices=[...scope.matchAll(/(\d{2,4})\s*dkk|(\d{2,4}),-/gu)];
   // An explicit from-price precedes exactly four fully priced variants.
   if(section==="Fisk & rejer"){
-   assert(prices[0]?.[1]==="165"&&scope.slice(0,prices[0].index).includes("pandestegte rødspættefileter fra"),"Changed plaice headline");
+   assert(prices[0]?.[1]==="165"&&/pandestegte rødspættefileter\s*(?:[-:]\s*)?fra\s*$/u.test(scope.slice(0,prices[0].index)),"Changed plaice headline: "+scope.slice(0,Math.min(scope.length,180)));
    const p=prices.shift()!;const rest=scope.slice(p.index+p[0].length);
    need(rest,"med remoulade - 165,-");need(rest,"med friskpillede rejer og remoulade - 175,-");need(rest,"med friskpillede rejer og dildnaise - 175,-");need(rest,"med rejesalat - 185,-");
   }

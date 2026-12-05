@@ -11,6 +11,11 @@ function verifyKappeli(lines:string[],rows:readonly FinnishRow[]){
  const end=lines.findIndex((l,i)=>i>start&&l.startsWith("vl = vähälaktoosinen"));
  if(start<0||end<0)fail("Kappeli menu validity or end marker missing");
  const headings=[...new Set(rows.map(r=>norm(r.section)))];
+ const aliases:Record<string,string>={"Kurpitsaa ja salviaa":"Kurpitsaa ja salviaa"};
+ const titleMatches=(line:string,row:FinnishRow)=>{
+  const title=norm(aliases[row.name]??row.name);
+  return line===title||(line.startsWith(title+" ")&&/^(?:pä|l|g|ve|m|gp|vep|t|k)(?:[ ,]+(?:pä|l|g|ve|m|gp|vep|t|k))*$/u.test(line.slice(title.length+1)));
+ };
  let section="",next=0,pending=false;
  for(const line of lines.slice(start+1,end)){
   if(headings.includes(line)){
@@ -18,14 +23,14 @@ function verifyKappeli(lines:string[],rows:readonly FinnishRow[]){
    section=line;continue;
   }
   const row=rows[next];
-  if(row&&section===norm(row.section)&&line===norm(row.name)){
+  if(row&&section===norm(row.section)&&titleMatches(line,row)){
    if(pending)fail("Repeated title before price");
    pending=true;continue;
   }
   // Only explicit ordinary prices; the member-price prefix is deliberately excluded.
   const price=new RegExp("^hinta:\\s*"+euro+"$","u").exec(line);
   if(price){
-   if(!row||!pending||minor(price[1]!)!==row.priceMinor)fail("Unexpected public price in Kappeli");
+   if(!row||!pending||minor(price[1]!)!==row.priceMinor)fail("Unexpected public price in Kappeli: "+section+" / "+(row?.name??"end")+" / "+line+"; previous title matched="+pending);
    next++;pending=false;
   }
  }
@@ -57,9 +62,17 @@ function verifyHarald(lines:string[],rows:readonly FinnishRow[]){
   const header=new RegExp("^"+escapeRx(title)+"(?::)?(?:\\s+(?:l|g|ve|m)(?:,?\\s+(?:l|g|ve|m))*)?(?:\\s+("+euro+")(?:\\s*/\\s*("+euro+"))?)?$","u").exec(entry.title);
   if(!header)fail("Changed Harald title or layout: "+n);
   const inline=[header[2],header[4]].filter((s):s is string=>Boolean(s)).map(minor);
+  // The visible-text extractor can split the price span from the numbered title.
+  // Only consume a price-only line at the start of this numbered entry, after
+  // optional dietary markers. Never search descriptions or supplement rows.
+  if(!inline.length&&group.length===1&&!first.portion){
+   const lead=entry.fields.findIndex(l=>!/^(?:l|g|ve|m)(?:[ ,]+(?:l|g|ve|m))*$/u.test(l));
+   const price=lead>=0?new RegExp("^"+euro+"$","u").exec(entry.fields[lead]!):null;
+   if(price)inline.push(minor(price[1]!));
+  }
   if(group.some(r=>r.condition&&!entry.fields.some(l=>l.includes(norm(r.condition!)))))fail("Changed serving condition: "+n);
   if(group.length===1&&!first.portion){
-   if(inline.length!==1||inline[0]!==first.priceMinor)fail("Changed Harald public price: "+n);
+   if(inline.length!==1||inline[0]!==first.priceMinor)fail("Changed Harald public price: "+n+" / "+entry.title+" / first fields "+entry.fields.slice(0,3).join(" | "));
   }else{
    if(group.length!==2||group.some(r=>!r.portion))fail("Unexpected Harald portion review");
    if(inline.length&&(inline.length!==group.length||inline.some((price,i)=>price!==group[i]!.priceMinor)))fail("Changed inline portion prices: "+n);

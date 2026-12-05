@@ -116,10 +116,13 @@ SCOPE = [
  (21,"oiva-kallio-helsinki","seasonal-set-menu",2),
  (23,"carelia-mannerheimintie-helsinki","christmas-group-menu",3),
  (11,"kosmos-kalevankatu-helsinki","a-la-carte",31),
+ (20,"laut-nordic-house-reykjavik","bistro",13),
+ (20,"laut-nordic-house-reykjavik","children",2),
+ (20,"laut-nordic-house-reykjavik","dinner-a-la-carte",12),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
 HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"]]
-LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper"}
+LABEL = {"a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
 MENU_FIELDS = {"service","source","sourcePage","validFrom","validUntil","items","localService","sourceFreshness","corroboratingSource","scope","serviceOverride","validIntervals","sourceDeclaredPeriod"}
@@ -155,6 +158,8 @@ def review(wave,slug,service,source=None):
         m={"service":service,"source":raw["source"],"items":raw["items"],**{k:raw[k] for k in ("validFrom","validUntil") if k in raw}}
         return r,m,path.name
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
+    if slug=="laut-nordic-house-reykjavik":
+        path=ROOT/"docs/nordic-wave-20-laut-review-2026-12-05.json"
     if slug=="montergade-kobenhavn":
         path=ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json"
     if slug=="fiskmarkadurinn-adalstraeti-reykjavik":
@@ -333,6 +338,10 @@ def labels(menu,row,observed):
         result.append("Hverdager fra "+local["weekdaysStart"]+"; helg i hele serveringstiden")
     if isinstance(local,dict) and isinstance(local.get("sunThu"),dict) and isinstance(local.get("friSat"),dict):
         result.append("Søn–tor "+local["sunThu"]["start"]+"–"+local["sunThu"]["kitchenEnd"]+"; fre–lør "+local["friSat"]["start"]+"–"+local["friSat"]["kitchenEnd"])
+    if observed.get("changingSelection"): result.append("Utvalget varierer")
+    if observed.get("priceScope")=="combined-three-small-bites": result.append("Samlet pris for tre småretter")
+    if observed.get("priceScope")=="combined-petit-fours": result.append("Samlet pris for småbiter")
+    if observed.get("ageLimit")=="not-stated": result.append("Aldersgrense ikke oppgitt")
     if observed.get("servingSize")=="starter-for-one": result.append("Forrett for én")
     if observed.get("includedSide") is True: result.append("Valgfritt tilbehør inkludert")
     if row.get("page"): result.append("Menyside "+str(row["page"]))

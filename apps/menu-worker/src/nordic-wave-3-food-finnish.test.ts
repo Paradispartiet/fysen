@@ -26,6 +26,14 @@ describe("Finnish wave 3 review",()=>{
   expect(()=>verifyFinnishFood(text.replace("Hinta: 21,90","Hinta: 20,90"),r.parser,r.items)).toThrow();
   expect(()=>verifyFinnishFood(text.replace("13.4.2027","13.5.2027"),r.parser,r.items)).toThrow();
  });
+ it("accepts only an exact standalone price directly after a numbered title",()=>{
+  const r=data.restaurants[1]!,text=harald(r.items);
+  const split=text.replace("L, G 7,90 €","L, G\n7,90 €");
+  expect(split).not.toBe(text);
+  expect(verifyFinnishFood(split,r.parser,r.items)).toHaveLength(35);
+  expect(()=>verifyFinnishFood(split.replace("7,90 €","8,90 €"),r.parser,r.items)).toThrow();
+  expect(()=>verifyFinnishFood(split.replace("7,90 €","description\n7,90 €"),r.parser,r.items)).toThrow();
+ });
  it("preserves numbered portions and shared-price conditions",()=>{
   const r=data.restaurants[1]!,text=harald(r.items);
   expect(verifyFinnishFood(text,r.parser,r.items)).toHaveLength(35);

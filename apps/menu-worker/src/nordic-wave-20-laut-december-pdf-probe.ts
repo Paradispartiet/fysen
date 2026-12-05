@@ -101,14 +101,16 @@ function verifyRows(lines: string[], rows: Row[], page: number) {
 }
 
 async function main() {
-  const review = JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-20-food-review-2026-12-03.json", import.meta.url), "utf8")) as Review;
+  const review = JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-20-laut-review-2026-12-05.json", import.meta.url), "utf8")) as Review;
   assert(review.status === "manual-source-review-only-not-production", "Invalid review status");
   const r = review.restaurants.find(r => r.restaurantSlugCandidate === slug);
   assert(r && r.currency === "ISK", "Unexpected restaurant identity");
-  const bistro = r.menus.find(m => m.service === "bistro" && m.source === oldPdf);
-  const children = r.menus.find(m => m.service === "children" && m.source === oldPdf);
+  const bistro = r.menus.find(m => m.service === "bistro" && m.source === pdf);
+  const children = r.menus.find(m => m.service === "children" && m.source === pdf);
   assert(bistro?.items.length === 13 && children?.items.length === 2, "Unexpected old review scope");
-  const rows = [...bistro.items, ...children.items, ...dinner];
+  const reviewedDinner=r.menus.find(m=>m.service==="dinner-a-la-carte"&&m.source===pdf);
+  assert(reviewedDinner?.items.length===12&&JSON.stringify(reviewedDinner.items)===JSON.stringify(dinner),"December dinner review drift");
+  const rows = [...bistro.items, ...children.items, ...reviewedDinner.items];
   assert(rows.length === 27 && rows.every(r => r.publishEligible === false && Number.isSafeInteger(r.priceMinor) && r.priceMinor > 0), "Invalid review rows");
   const client = new HttpMenuClient();
   const fetchSource = (url: string) => client.fetchSource({ url, userAgent: "FysenMenuBot/0.1", etag: null, lastModified: null }, { maxResponseBytes: 10 * 1024 * 1024 });
@@ -137,6 +139,7 @@ async function main() {
   const restaurants = services.map(s => ({
     restaurantSlug: slug, city: r.city, currency: r.currency, service: s.service,
     sourceUrl: pdf, sourcePage: landing, observedAt: response.fetchedAt,
+    ...(s.page===3?{validFrom:"2026-12-01",validUntil:"2026-12-31"}:{}),
     rawSha256: response.rawSha256, landingRawSha256: page.rawSha256,
     items: s.items.map(r => ({
       ...r, page: s.page,
