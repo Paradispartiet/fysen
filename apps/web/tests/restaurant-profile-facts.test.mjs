@@ -124,8 +124,23 @@ test("eighth group preserves migrated IDs and avoids unverified identity or venu
   const himalayan = restaurantProfileFacts["himalayan-nepalese-restaurant-oslo"];
   assert.equal(himalayan.identity.status, "unresolved");
   assert.equal(himalayan.phone, undefined);
-  assert.equal(restaurantProfileFacts["aandaz-pakistani-fine-dine-oslo"].hours, undefined);
+  const aandaz = restaurantProfileFacts["aandaz-pakistani-fine-dine-oslo"];
+  assert.equal(aandaz.phone, "+4740000924");
+  assert.equal(aandaz.source, "https://aandaz.no/contact/");
+  assert.equal(aandaz.hours.find(row => row.days === "Mandag").time, "Stengt");
+  assert.equal(aandaz.hours.find(row => row.days === "Lørdag").time, "15.00–23.00");
   assert.match(restaurantProfileFacts["karachi-street-food-stovner-oslo"].hoursNote, /neste kalenderdag/);
 });
 
 test("quarantined Kagayaki profile is not published", () => { assert.equal(restaurantProfileFacts["kagayaki-oslo"], undefined); });
+
+test("Mr. Fish branch phones use address-matched sources while venue hours remain first-party", () => {
+  const c = restaurantProfileFacts["mr-fish-colosseum-oslo"];
+  const t = restaurantProfileFacts["mr-fish-sandakerveien-oslo"];
+  assert.equal(c.phone, "+4798651399");
+  assert.equal(t.phone, "+4721093599");
+  assert.equal(c.source, "https://mrfish.no/contact");
+  assert.equal(t.source, c.source);
+  assert.match(c.hoursNote, /wolt\.com\/nb\/nor\/oslo\/restaurant\/mr-fish-colosseum/);
+  assert.match(t.hoursNote, /wolt\.com\/nb\/nor\/oslo\/restaurant\/mr-fish\./);
+});

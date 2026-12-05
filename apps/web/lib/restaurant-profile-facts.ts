@@ -908,10 +908,11 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "mr-fish-colosseum-oslo": {
     "name": "Mr. Fish Colosseum",
     "address": "Sørkedalsveien 10, 0369 Oslo",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
     "source": "https://mrfish.no/contact",
     "cuisine": "Sushi",
     "description": "Sushi og takeaway ved Colosseum Senter på Majorstuen.",
+    "phone": "+4798651399",
     "email": "post@mrfish.no",
     "hours": [
       {
@@ -927,16 +928,17 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
         "time": "14.00–19.45"
       }
     ],
-    "hoursNote": "Felles e-post for kjeden. Se nettsiden for avvik.",
+    "hoursNote": "Åpningstider og felles e-post fra restaurantens egen nettside. Lokal telefon fra Wolt med samme gateadresse: https://wolt.com/nb/nor/oslo/restaurant/mr-fish-colosseum. Leveringstider er ikke brukt som åpningstider.",
     "website": "https://mrfish.no/"
   },
   "mr-fish-sandakerveien-oslo": {
     "name": "Mr. Fish",
     "address": "Sandakerveien 22A, 0473 OSLO",
-    "checkedAt": "2026-12-04",
+    "checkedAt": "2026-12-05",
     "source": "https://mrfish.no/contact",
     "cuisine": "Sushi",
     "description": "Sushikjøkken ved Torshov Torg, med takeaway og cateringtilbud.",
+    "phone": "+4721093599",
     "email": "post@mrfish.no",
     "hours": [
       {
@@ -952,7 +954,7 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
         "time": "Stengt"
       }
     ],
-    "hoursNote": "Felles e-post for kjeden. Se nettsiden for avvik.",
+    "hoursNote": "Åpningstider og felles e-post fra restaurantens egen nettside. Lokal telefon fra Wolt med samme gateadresse: https://wolt.com/nb/nor/oslo/restaurant/mr-fish. Leveringstider er ikke brukt som åpningstider.",
     "website": "https://mrfish.no/"
   },
   "dinner-sushi-hegdehaugsveien-oslo": {
@@ -1549,12 +1551,15 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
   "aandaz-pakistani-fine-dine-oslo": {
     "name": "Aandaz Pakistani Fine Dine",
     "address": "Bygdøy allé 63C, 0265 Oslo",
-    "checkedAt": "2026-12-04",
-    "source": "https://wolt.com/nb/nor/oslo/restaurant/aandaz-pakistani-street-food",
+    "checkedAt": "2026-12-05",
+    "source": "https://aandaz.no/contact/",
     "cuisine": "Pakistansk kjøkken",
     "description": "Pakistansk restaurant på Frogner med blant annet biryani, grillretter og flere typer naan.",
     "website": "https://aandaz.no/",
-    "hoursNote": "Meny og adresse fra Wolt, som lenker til restaurantens nettside. Leveringstider brukes ikke som restaurantens åpningstider."
+    "phone": "+4740000924",
+    "email": "aandaz@hotmail.com",
+    "hours": [{"days":"Mandag","time":"Stengt"},{"days":"Tirsdag–torsdag","time":"16.00–22.30"},{"days":"Fredag","time":"16.00–23.00"},{"days":"Lørdag","time":"15.00–23.00"},{"days":"Søndag","time":"15.00–22.00"}],
+    "hoursNote": "Restaurantens egne åpningstider og kontaktopplysninger. Se nettsiden for helligdagsavvik."
   },
 };
 
