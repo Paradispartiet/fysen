@@ -871,7 +871,7 @@ const punjabTandooriPhoto = {
   licenseLabel: "CC BY-SA 3.0",
 } as const;
 
-const bigHornAkerBryggePhoto = {"logo": null, "exterior": null, "interior": "/restaurants/big-horn-aker-brygge/interior.jpg", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg", "interiorOriginal": "/restaurants/big-horn-aker-brygge/interior.jpg", "interiorPhoto": {"sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg", "photoCredit": "Ssu", "photoDate": "2024-05-06", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseLabel": "CC BY-SA 4.0"}} as const;
+const bigHornAkerBryggePhoto = {"logo": null, "exterior": null, "interior": "/restaurants/big-horn-aker-brygge/interior.jpg", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg", "interiorOriginal": "/restaurants/big-horn-aker-brygge/interior.jpg", "interiorPhoto": {"sourceName": "Wikimedia Commons", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg", "photoCredit": "Ssu", "photoDate": "2024-05-06", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseLabel": "CC BY-SA 4.0"}} as const;
 
 const feniqiaPhoto = {"logo": null, "exterior": "/restaurants/feniqia/exterior.jpg", "interior": null, "sourceUrl": "https://commons.wikimedia.org/wiki/File:Feniqia_restaurant,_Rostockgata_66,_Oslo_2025.jpg", "exteriorOriginal": "/restaurants/feniqia/exterior.jpg", "photoCredit": "Ssu", "photoDate": "2025-11-05", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseLabel": "CC BY-SA 4.0", "exteriorLabel": "Fasade"} as const;
 
