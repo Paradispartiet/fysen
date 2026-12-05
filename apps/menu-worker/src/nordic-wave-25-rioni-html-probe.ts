@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
+import {readNamedEuroRows} from "./nordic-price-layout.js";
 const slug="rioni-erottaja-helsinki";
 const source="https://www.rioni.fi/helsinki/rionierottajamenu";
 const identity="https://www.rioni.fi/ravintolaErottaja";
@@ -27,8 +28,8 @@ function parse(html:string,menus:Menu[]){
  assert([...starts,...packages].every((n,i,all)=>i===0||n>all[i-1]!),"Menu order changed");
  for(const [i,s] of sections.entries()){
   const scope=ls.slice(starts[i]!+1,starts[i+1]??packages[0]);
-  const priced=scope.flatMap(l=>{const m=/^(.+?)\s+(\d{1,4}(?:[,.]\d{2})?\s*€)$/u.exec(l);return m?[{name:m[1]!,price:euro(m[2]!)}]:[];});
   const expected=a.items.filter(r=>r.section===s);
+  const priced=readNamedEuroRows(scope,expected.map(r=>norm(r.name)));
   assert(priced.length===expected.length,"Price count changed: "+s);
   expected.forEach((r,j)=>assert(priced[j]?.name===norm(r.name)&&priced[j]?.price===r.priceMinor,"Changed dish: "+r.name));
   if(s==="KYLMÄT PIENET ANNOKSET")assert(scope.includes("(alkupala yhdelle)"),"Starter portion changed");

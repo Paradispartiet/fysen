@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
+import {matchIcelandicPriceLabels} from "./nordic-price-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;corroboratingSource?:string;items:Row[]};
@@ -9,7 +10,6 @@ type Review={status:string;restaurants:{restaurantSlugCandidate:string;city:stri
 const slug="fjallkonan-hafnarstraeti-reykjavik";
 const dinner="https://fjallkona.is/matsedill/",lunch="https://fjallkona.is/hadegissedill/";
 const norm=(s:string)=>s.normalize("NFKC").replace(/[“”"]/gu,"").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
-const esc=(s:string)=>s.replace(/[.*+?^$(){}|[\]\\]/gu,"\\$&");
 function assert(v:unknown,m:string):asserts v{if(!v)throw new Error(m);}
 function need(t:string,s:string){assert(t.includes(norm(s)),"Missing source evidence: "+s);}
 const sections=[["Snakk",8],["Smáréttir",6],["Grænmeti",3],["Sjávarréttir",4],["Kjötréttir",9],["Eftirréttur",9]] as const;
@@ -38,15 +38,16 @@ function parse(html:string,rows:Row[],service:"lunch"|"dinner"){
   assert(selected.length===count,"Unexpected reviewed section count");
   const amounts=[...body.matchAll(/(?<!\d)(\d{1,3}(?:\.\d{3})+|\d{3,5})\s*kr\.?(?!\p{L})/gu)];
   assert(amounts.length===count,"Changed price count in "+section);
+  const labels=selected.map(r=>norm(aliases[r.name]??r.name));
+  const candidates=matchIcelandicPriceLabels(body,labels);
+  assert(candidates.length===count,"Changed distinct price evidence in "+section);
   const hits:{row:Row;start:number;end:number;amount:number}[]=[];
   for(const r of selected){
-   const label=norm(aliases[r.name]??r.name);
-   const re=new RegExp("(?<![\\p{L}\\p{N}])"+esc(label)+"\\s+(\\d{1,3}(?:\\.\\d{3})+|\\d{3,5})\\s*kr\\.?(?!\\p{L})","gu");
-   const found=[...body.matchAll(re)];
+   const found=candidates.filter(m=>m.label===norm(aliases[r.name]??r.name));
    assert(found.length===1,"Missing or ambiguous exact name/price: "+r.name);
-   const m=found[0]!,price=Number(m[1]!.replace(/\./gu,""))*100;
-   assert(price===r.priceMinor,"Changed price: "+r.name);
-   hits.push({row:r,start:m.index!,end:m.index!+m[0].length,amount:price});
+   const m=found[0]!;
+   assert(m.priceMinor===r.priceMinor,"Changed price: "+r.name);
+   hits.push({row:r,start:m.start,end:m.end,amount:m.priceMinor});
   }
   hits.sort((a,b)=>a.start-b.start);
   assert(hits.every((h,i)=>i===0||h.start>=hits[i-1]!.end),"Overlapping price evidence");
