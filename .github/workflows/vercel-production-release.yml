@@ -4,10 +4,13 @@ on:
   push:
     branches: [main]
     # The Free Fysen menu index is built by its own GitHub Actions pipeline.
-    # Only Vercel app/shared-runtime changes need a Vercel release request.
+    # Web builds also generate map coordinates and profiles from reviewed catalog inputs.
     paths:
       - ".github/workflows/vercel-production-release.yml"
       - "apps/web/**"
+      - "apps/menu-worker/catalog/**"
+      - "apps/menu-worker/approved-package-venues.json"
+      - "apps/menu-worker/free-identity-quarantines.json"
       - "apps/api/**"
       - "packages/contracts/**"
       - "packages/database/**"
@@ -189,7 +192,7 @@ jobs:
 
           path_requires_web() {
             case "$1" in
-              apps/web/*|packages/contracts/*|package.json|pnpm-lock.yaml|pnpm-workspace.yaml|turbo.json|tsconfig.json|tsconfig.*.json|.npmrc) return 0 ;;
+              apps/web/*|apps/menu-worker/catalog/*|apps/menu-worker/approved-package-venues.json|apps/menu-worker/free-identity-quarantines.json|packages/contracts/*|package.json|pnpm-lock.yaml|pnpm-workspace.yaml|turbo.json|tsconfig.json|tsconfig.*.json|.npmrc) return 0 ;;
               *) return 1 ;;
             esac
           }
