@@ -8,6 +8,7 @@ on:
       - "scripts/stage-fysen-nordic-reviewed-subsets.py"
       - "scripts/stage-fysen-nordic-wave7-10.py"
       - "scripts/audit-fysen-nordic-stage-plan.py"
+      - "scripts/audit-fysen-nordic-coverage.py"
       - "scripts/verify-fysen-nordic-staged-menu.mjs"
       - "apps/menu-worker/src/nordic-wave-*-probe.ts"
       - "apps/menu-worker/src/nordic-wave-3-food-finnish.ts"
@@ -40,6 +41,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/nordic-review"
           node scripts/nordic-wave-validation-index.mjs > "$RUNNER_TEMP/nordic-review/inventory.json"
           python3 scripts/audit-fysen-nordic-stage-plan.py > "$RUNNER_TEMP/nordic-review/stage-plan-inventory.json"
+          python3 scripts/audit-fysen-nordic-coverage.py > "$RUNNER_TEMP/nordic-review/coverage.json"
       - name: Build worker dependencies once
         run: pnpm --filter @fysen/menu-worker... build
       - name: Validate current sources and retain evidence
