@@ -231,3 +231,16 @@ test("Dovrehallen, Ekebergrestauranten and Fiskeriet retain distinct local sched
   assert.equal(f.address, "Youngstorget 2, 0181 Oslo");
   for (const p of [d,e,f]) assert.ok(p.description && p.email && p.website);
 });
+
+test("Asylet keeps a separate phone source and does not guess exact opening hours", () => {
+  const a = restaurantProfileFacts["kafe-asylet-gronland-oslo"];
+  assert.equal(a.phone, "+4722170939");
+  assert.equal(a.phoneSource, "https://www.visitoslo.com/no/servering/asylet");
+  assert.equal(a.email, "bestilling@asylet.no");
+  assert.equal(a.website, "https://asylet.no/");
+  assert.equal(a.hours, undefined);
+  assert.match(a.hoursNote, /ikke bekreftet/);
+  const e = restaurantProfileFacts["engebret-cafe-oslo"];
+  assert.match(e.hoursNote, /16.30–19.15 og 20.15–23.15/);
+  assert.match(e.hoursNote, /kun via e-post/);
+});
