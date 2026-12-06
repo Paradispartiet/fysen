@@ -13,6 +13,7 @@ on:
       - "!apps/menu-worker/src/basso-package-archive-candidate.ts"
       - "!apps/menu-worker/src/basso-package-intake.ts"
       - "!apps/menu-worker/src/basso-package-probe.ts"
+      - "!apps/menu-worker/src/basso-package-season.ts"
       - "!apps/menu-worker/src/**/*.test.ts"
       - "packages/menu-core/src/**"
       - "!packages/menu-core/src/**/*.test.ts"

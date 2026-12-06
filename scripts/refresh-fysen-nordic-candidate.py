@@ -10,6 +10,7 @@ from pathlib import Path
 BUILD = runpy.run_path(str(Path(__file__).with_name("build-fysen-nordic-candidate.py")))
 require, when, digest = (BUILD[name] for name in ("require", "when", "digest"))
 stage_report, load, SOURCES, ROOT = (BUILD[name] for name in ("stage_report", "load", "SOURCES", "ROOT"))
+assert_package_extension = BUILD["assert_package_extension"]
 
 def refresh_one(manifest, index, key, report, review, identity, source_map):
     """Validate first; then replace all rows and timestamps of one complete menu.
@@ -22,6 +23,7 @@ def refresh_one(manifest, index, key, report, review, identity, source_map):
     require(manifest["archiveDate"] == index["archiveDate"], "Archive date mismatch")
     for key_name, count_key in (("restaurants", "restaurants"), ("sources", "sources"), ("items", "dishes")):
         require(len(index[key_name]) == manifest[count_key], "Archive count mismatch")
+    package_sources = assert_package_extension(manifest, index)
     staged, proof = stage_report(key, report, review, identity, source_map)
     restaurant = staged["restaurants"][0]
     matches = [i for i, row in enumerate(index["restaurants"]) if row[1] == restaurant[1]]
@@ -33,6 +35,7 @@ def refresh_one(manifest, index, key, report, review, identity, source_map):
     require(len(existing_urls) == len(existing) == len(staged["sources"]), "Ambiguous source set")
     require(set(existing_urls) == {row[1] for row in staged["sources"]}, "Source set changed; review migration")
     source_ids = set(existing_urls.values())
+    require(not source_ids & package_sources, "Package source requires combined producer")
     quarantines = manifest.get("sourceQuarantines")
     require(bool(quarantines), "Missing quarantine metadata")
     require(not any(int(i) in source_ids or entry["slug"] == restaurant[1]
@@ -53,6 +56,9 @@ def refresh_one(manifest, index, key, report, review, identity, source_map):
         out["sources"][i][2] = proof["snapshotAt"]
     out["items"] = [row for row in out["items"] if row[0] not in source_ids] + remapped
     meta["dishes"] = len(out["items"])
+    assert_package_extension(meta, out)
+    require(out.get("tastingMenus") == index.get("tastingMenus") and
+            meta.get("tastingMenus") == manifest.get("tastingMenus"), "Package extension changed")
     # Preserve global archive refresh date; exact per-source observation time
     # is authoritative. Do not advance other restaurants' dates.
     return meta, out, {"status": "refreshed", "source": key, "proof": proof}
