@@ -106,7 +106,12 @@ if(run){
   const observed=new Set();
   const duplicates=[];
   const probeReports=[];
-  const tasks=p.wave===3?["old-iceland","animo","kappeli","harald","aamanns","prinsen"].map(parser=>({probe:p.probes[0],args:[parser]})):p.probes.map(probe=>({probe,args:[]}));
+  const tasks=p.wave===3?["old-iceland","animo","kappeli","harald","aamanns","prinsen"].map(parser=>({probe:p.probes[0],args:[parser]})):p.wave===4?[
+   {probe:p.probes[0],args:["matarkjallarinn"]},
+   {probe:p.probes[1],args:[]},
+   {probe:p.probes[2],args:[]},
+   {probe:p.probes[0],args:["tennstopet"]},
+  ]:p.probes.map(probe=>({probe,args:[]}));
   for(const [taskIndex,{probe,args:probeArgs}] of tasks.entries()){
    console.error(`Wave ${p.wave}: ${probe} ${probeArgs.join(" ")}`);
    const child=spawnSync("pnpm",["exec","tsx",probe,...probeArgs],{
