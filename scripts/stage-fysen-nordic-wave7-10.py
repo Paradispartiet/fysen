@@ -143,9 +143,11 @@ SCOPE = [
  (21,"barr-strandgade-kobenhavn","christmas-dinner",2),
  (21,"barr-strandgade-kobenhavn","holiday-a-la-carte",9),
  (21,"oiva-kallio-helsinki","autumn-theatre-menu",1),
+ (9,"koefoed-landgreven-kobenhavn","lunch",22),
+ (9,"knut-regeringsgatan-stockholm","brunch",1),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
-HISTORICAL_ONLY = [["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
+HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","lunch"],["knut-regeringsgatan-stockholm","brunch"],["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
 LABEL = {"holiday-a-la-carte":"À la carte – juleperiode","autumn-theatre-menu":"Høst- og teatermeny","sunday-set-menu":"Søndagsmeny","a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag","lunch-buffet":"Lunsjbuffé","christmas-weekend":"Julehelgmeny","weekday-lunch-special":"Dagens lunsj","weekend-brunch":"Helgebrunsj"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
@@ -289,6 +291,15 @@ def check_nyhavn(menu,q):
 def compare(menu,q,count):
     require(set(menu)<=MENU_FIELDS,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
+    if q.get("restaurantSlug")=="koefoed-landgreven-kobenhavn" and menu["service"]=="lunch":
+        require(menu.get("localService")=="11:30–15:00","Unexpected Koefoed lunch hours")
+        for x in actual:
+            unit="add-on" if x["section"]=="Package supplements" else "set-menu" if x["section"]=="Christmas packages" else "individual"
+            require(x.get("priceScope")==unit and x.get("localService")=={"start":"11:30","end":"15:00","timezone":"Europe/Copenhagen"} and x.get("activationBlocked")=="christmas-lunch-expiry-and-service-review-required","Missing Koefoed service proof")
+            if x["section"]=="Package supplements": require(x.get("packageOnly") is True,"Missing supplement restriction")
+            if x.get("note")=="Whole table": require(x.get("wholePartyRequired") is True,"Missing whole-table restriction")
+    if q.get("restaurantSlug")=="knut-regeringsgatan-stockholm" and menu["service"]=="brunch":
+        require(all(x.get("priceScope")=="per-person-buffet" and x.get("activationBlocked")=="brunch-and-holiday-service-review-required" for x in actual),"Missing Knut brunch scope")
     if q.get("restaurantSlug")=="barr-strandgade-kobenhavn":
         service=menu["service"]
         require(service in ("christmas-lunch","christmas-dinner","holiday-a-la-carte") and menu["validFrom"]=="2026-11-16" and menu["validUntil"]=="2026-12-23","Unexpected Barr holiday scope")
@@ -397,6 +408,8 @@ def labels(menu,row,observed):
     if observed.get("preorder")=="email": result.append("Forhåndsbestilling på e-post")
     if observed.get("deposit") is True: result.append("Depositum ved reservasjon")
     if observed.get("branchApplicability"): result.append("Avdelingstilhørighet må bekreftes")
+    if observed.get("packageOnly") is True: result.append("Kun tillegg til meny")
+    if observed.get("wholePartyRequired") is True: result.append("Må bestilles av hele bordet")
     if observed.get("priceScope")=="per-person-package-addon": result.append("Tillegg til meny, pris per person")
     if observed.get("priceScope")=="three-course-total": result.append("Samlet pris for tre retter")
     if observed.get("priceScope")=="two-course-combined": result.append("Samlet pris for to retter")
