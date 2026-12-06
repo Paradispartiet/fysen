@@ -198,7 +198,7 @@ jobs:
           }
           path_requires_api() {
             case "$1" in
-              apps/api/*|packages/contracts/*|packages/database/*|packages/menu-core/*|package.json|pnpm-lock.yaml|pnpm-workspace.yaml|turbo.json|tsconfig.json|tsconfig.*.json|.npmrc) return 0 ;;
+              .github/workflows/vercel-production-release.yml|apps/api/*|packages/contracts/*|packages/database/*|packages/menu-core/*|package.json|pnpm-lock.yaml|pnpm-workspace.yaml|turbo.json|tsconfig.json|tsconfig.*.json|.npmrc) return 0 ;;
               *) return 1 ;;
             esac
           }
@@ -352,15 +352,18 @@ jobs:
           pnpm --filter @fysen/contracts build
           pnpm --filter @fysen/menu-core build
           pnpm --filter @fysen/database build
+      # Reproduce the last successful API packaging toolchain (2026-11-26).
+      # 68.0.0 built successfully but produced FUNCTION_INVOCATION_FAILED.
+      # Keep the current source and identity quarantine policy intact.
       - name: Deploy API explicitly to production
         id: deploy
         shell: bash
         run: |
           set -euo pipefail
           rm -rf .vercel
-          pnpm dlx vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
-          pnpm dlx vercel@latest build --prod --token="$VERCEL_TOKEN"
-          deployment_url="$(pnpm dlx vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN" \
+          pnpm dlx vercel@66.6.0 pull --yes --environment=production --token="$VERCEL_TOKEN"
+          pnpm dlx vercel@66.6.0 build --prod --token="$VERCEL_TOKEN"
+          deployment_url="$(pnpm dlx vercel@66.6.0 deploy --prebuilt --prod --token="$VERCEL_TOKEN" \
             --meta "fysenSourceSha=$SOURCE_SHA" --meta "fysenReleaseMode=$RELEASE_MODE" \
             --meta "fysenReleaseBatch=$GITHUB_RUN_ID")"
           echo "deployment_url=$deployment_url" >> "$GITHUB_OUTPUT"
