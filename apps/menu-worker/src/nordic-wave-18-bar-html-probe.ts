@@ -138,7 +138,21 @@ function parse(html:string,menus:Menu[]){
  verifyGroup(scope(ordinaryLunch,"Varmrätter","Efterrätter"),select(allLunch,["Varmrätter"]),"lunch");
  verifyGroup(ordinaryLunch.slice(one(ordinaryLunch,"Efterrätter")).flatMap(b=>b.lines).join(" "),select(allLunch,["Efterrätter"]),"lunch");
  });
- const weeklyProof=check(()=>verifyGroup(weekly,w.items,"lunch"));
+ const weeklyProof=check(()=>{
+  // The weekly card contains exactly three standalone dish totals.
+  // Do not allow an equal number within another dish's description to count.
+  const prices=[...weekly.matchAll(/(?<![\p{L}\d])(\d{2,4})(?![\p{L}\d])/gu)];
+  assert(prices.length===w.items.length,"Unexpected weekly price count");
+  let start=0;
+  for(const [i,row] of w.items.entries()){
+   const p=prices[i]!;
+   const title=norm(row.name);
+   const preceding=weekly.slice(start,p.index).trim();
+   assert(preceding.startsWith(title+" ")&&Number(p[1])*100===row.priceMinor,"Changed weekly dish or price: "+row.name);
+   start=p.index+p[0].length;
+  }
+  assert(!weekly.slice(start).trim(),"Unexpected trailing weekly card content");
+ });
  const outcomes=barServiceResults(dinnerProof,lunchProof,weeklyProof);
  const errors:{restaurantSlug:string;service:string;error:string}[]=[];
  const approved=menus.filter(m=>{
