@@ -184,3 +184,13 @@ test("follow-up local sources preserve verified weekly hours and avoid guessing 
   for (const f of [loren, nydalen]) assert.equal(f.hours, undefined);
   assert.match(nydalen.description, /uteservering/);
 });
+
+test("Brasserie Blanche is not confused with Brasserie France", () => {
+  const facts = restaurantProfileFacts["brasserie-blanche-oslo"];
+  assert.equal(facts.phone, "+4723201310");
+  assert.equal(facts.email, "bestilling@blanche.no");
+  assert.equal(facts.source, "https://blanche.no/");
+  assert.deepEqual(facts.hours, [{ days: "Mandag", time: "Stengt" }, { days: "Tirsdag–lørdag", time: "17.00–22.00" }, { days: "Søndag", time: "16.00–21.00" }]);
+  assert.equal(findRestaurantProfileFacts({ slug: "brasserie-blanche-oslo", name: "Brasserie France", address: facts.address }), undefined);
+  assert.equal(findRestaurantProfileFacts({ slug: "brasserie-blanche-oslo", name: facts.name, address: "Øvre Slottsgate 16, 0157 Oslo" }), undefined);
+});
