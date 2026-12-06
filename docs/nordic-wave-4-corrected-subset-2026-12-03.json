@@ -284,7 +284,7 @@
       "menus": [
         {
           "service": "a-la-carte",
-          "source": "https://tennstopet.se/themes/user/site/default/asset/img/common/2026_Jul_Matsal_SWE_1.pdf",
+          "source": "https://tennstopet.se/themes/user/site/default/asset/img/common/2026_Jul_Matsal_SWE_2.pdf",
           "sourcePage": "https://tennstopet.se/var-meny",
           "scope": "Swedish ordinary menu, both pages visually reviewed; seasonal filename does not establish expiry",
           "items": [
@@ -444,28 +444,28 @@
               "name": "Saffrans- och vitchokladmousse",
               "priceMinor": 13500,
               "publishEligible": false,
-              "page": 2
+              "page": 1
             },
             {
               "section": "Dessert",
               "name": "Chokladbrownie",
               "priceMinor": 14500,
               "publishEligible": false,
-              "page": 2
+              "page": 1
             },
             {
               "section": "Dessert",
               "name": "Crème Brûlée",
               "priceMinor": 12000,
               "publishEligible": false,
-              "page": 2
+              "page": 1
             },
             {
               "section": "Dessert",
               "name": "Tre sorters ost",
               "priceMinor": 18500,
               "publishEligible": false,
-              "page": 2
+              "page": 1
             },
             {
               "section": "Dessert",
@@ -473,14 +473,14 @@
               "priceMinor": 6500,
               "portion": "one scoop",
               "publishEligible": false,
-              "page": 2
+              "page": 1
             },
             {
               "section": "Dessert",
               "name": "Chokladtryffel",
               "priceMinor": 4500,
               "publishEligible": false,
-              "page": 2
+              "page": 1
             }
           ]
         }
@@ -488,7 +488,8 @@
       "notes": [
         "Revalidate exact currently linked PDF before importing. Titles shortened to dish identifiers; retain original full source headings during extraction.",
         "Preserve half/full toast prices and per-person minimum-two herring platter. Exclude separate Christmas buffet, group menus and weekly offers.",
-        "2026-12-03: official landing page still links same Swedish PDF; both pages visually inspected and all 27 prices match. À la carte from opening all day; closed Dec 24–25; opens noon Dec 26–Jan 1. No explicit menu expiry; verify continued linkage before staging."
+        "2026-12-03: official landing page still links same Swedish PDF; both pages visually inspected and all 27 prices match. À la carte from opening all day; closed Dec 24–25; opens noon Dec 26–Jan 1. No explicit menu expiry; verify continued linkage before staging.",
+        "2026-12-06: official page links Swedish version 2 (previous version 1: https://tennstopet.se/themes/user/site/default/asset/img/common/2026_Jul_Matsal_SWE_1.pdf). Both pages visually reviewed with extracted text. All 27 prices, titles, portions and conditions preserved. Six dessert rows move from page 2 to page 1; page 2 is now an unpriced seated Christmas menu. Exact current source linkage, byte hash and both reader proofs required."
       ]
     }
   ],
