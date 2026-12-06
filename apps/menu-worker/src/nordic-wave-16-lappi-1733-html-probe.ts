@@ -67,7 +67,7 @@ function lappi(html:string,m:Menu,n:number){
  return out;
 }
 const dkPrice=/(\d+)\s*,\s*-/gu;
-const canonical=(s:string)=>norm(s).replace(/\*+$/u,"").replace(/^1733'?s\b/u,"1733s").replace(/^pariserbøf - medium stegt$/u,"pariserbøf");
+const canonical=(s:string)=>norm(s).replace(/\*+$/u,"").replace(/^1733(?:\s*['\u0301])?s\b/u,"1733s").replace(/^pariserbøf - medium stegt$/u,"pariserbøf");
 function restaurant1733(html:string,menus:Menu[]){
  const full=norm(extractHtmlVisibleText(html));need(full,"Nybrogade 14");need(full,"1203 København");
  const lunch=menus.find(m=>m.service==="lunch"),dinner=menus.find(m=>m.service==="dinner"),shared=menus.find(m=>m.service==="lunch-and-dinner");
