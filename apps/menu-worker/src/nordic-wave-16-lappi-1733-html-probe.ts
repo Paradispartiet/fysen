@@ -77,7 +77,8 @@ function restaurant1733(html:string,menus:Menu[]){
  const a=exact(bs,b=>b.level===5&&b.title==="frokost"),b=exact(bs,b=>b.level===5&&b.title==="aften"),z=exact(bs,b=>b.level===5&&b.title==="drikkekort");
  if(!(a<b&&b<z))fail("Changed menu service order");
  const scopes=[bs.slice(a+1,b),bs.slice(b+1,z)];
- need(scopes[1]!.map(x=>x.title+" "+x.body).join(" "),"Serveres fra 16:30 - 20:30");
+ // The service announcement belongs to the Aften heading body, before the first food heading.
+ const dinnerAnnouncement=[bs[b]!.body,...scopes[1]!.map(x=>x.title+" "+x.body)].join(" ");
  function parseService(scope:Block[],m:Menu){
   const sections=[...new Set([...m.items,...shared!.items].map(r=>r.section))].filter(s=>s!=="Anretning");
   let section="";
@@ -103,14 +104,21 @@ function restaurant1733(html:string,menus:Menu[]){
   if(seen.size!==m.items.length+shared!.items.length)fail("Incomplete service: "+m.service);
   return out;
  }
- const l=parseService(scopes[0]!,lunch),d=parseService(scopes[1]!,dinner);
- if(shared.items.some(r=>!l.some(x=>x.row===r)||!d.some(x=>x.row===r)))fail("Shared service price changed");
- return [lunch,dinner,shared].map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.section==="Anretning"?"combined-two-service-menu":r.note==="Ad libitum"?"unlimited-serving":r.portion==="3 pcs"?"three-piece-serving":"individual",...(m.service==="lunch-and-dinner"?{services:["lunch","dinner"]}:m.service==="dinner"?{localService:{start:"16:30",end:"20:30",timezone:"Europe/Copenhagen"}}:{})}))}));
+ const errors:{restaurantSlug:string;service:string;error:string}[]=[];
+ const check=(m:Menu,fn:()=>ReturnType<typeof parseService>)=>{
+  try{return fn();}catch(error:unknown){errors.push({restaurantSlug:"1733-nybrogade-kobenhavn",service:m.service,error:error instanceof Error?error.message:String(error)});return null;}
+ };
+ const l=check(lunch,()=>parseService(scopes[0]!,lunch));
+ const d=check(dinner,()=>{need(dinnerAnnouncement,"Serveres fra 16:30 - 20:30");return parseService(scopes[1]!,dinner);});
+ const both=l!==null&&d!==null&&shared.items.every(r=>l.some(x=>x.row===r)&&d.some(x=>x.row===r));
+ if(!both)errors.push({restaurantSlug:"1733-nybrogade-kobenhavn",service:shared.service,error:"Shared service requires complete matching proof from both panels"});
+ const approved=[...(l?[lunch]:[]),...(d?[dinner]:[]),...(both?[shared]:[])];
+ return {errors,menus:approved.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.section==="Anretning"?"combined-two-service-menu":r.note==="Ad libitum"?"unlimited-serving":r.portion==="3 pcs"?"three-piece-serving":"individual",...(m.service==="lunch-and-dinner"?{services:["lunch","dinner"]}:m.service==="dinner"?{localService:{start:"16:30",end:"20:30",timezone:"Europe/Copenhagen"}}:{})}))}))};
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
- const client=new HttpMenuClient(),restaurants=[],errors:{restaurantSlug:string;source:string;error:string}[]=[];
+ const client=new HttpMenuClient(),restaurants=[],errors:{restaurantSlug:string;source:string;service?:string;error:string}[]=[];
  const fetch=(url:string)=>client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
  const lappiSlug="lappi-annankatu-helsinki",danishSlug="1733-nybrogade-kobenhavn";
  const r=review.restaurants.find(r=>r.restaurantSlugCandidate===lappiSlug);
@@ -128,7 +136,9 @@ async function main(){
   const r=review.restaurants.find(r=>r.restaurantSlugCandidate===danishSlug);
   if(!r||r.currency!=="DKK"||r.menus.some(m=>m.source!==source))throw new Error("Unexpected 1733 review");
   const response=await fetch(source);if(response.kind!=="content")throw new Error("Source unavailable");
-  for(const m of restaurant1733(response.body,r.menus))restaurants.push({restaurantSlug:danishSlug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m});
+  const report=restaurant1733(response.body,r.menus);
+  errors.push(...report.errors.map(e=>({...e,source})));
+  for(const m of report.menus)restaurants.push({restaurantSlug:danishSlug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m});
  }catch(error:unknown){errors.push({restaurantSlug:danishSlug,source,error:error instanceof Error?error.message:String(error)});}
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
  if(errors.length)process.exitCode=1;
