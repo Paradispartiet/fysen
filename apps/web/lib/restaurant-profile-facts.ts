@@ -43,6 +43,16 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     hoursNote: "Kjøkkenet stenger kl. 21. Førjulssøndager 6., 13. og 20. desember 2026: 11.30–19.00, kjøkken til 18. Stengt 23. desember–4. januar. Se nettsiden for avvik.",
     website: "https://www.bondeheimen.no/kaffistova/heim", galleryUrl: "https://www.bondeheimen.no/kaffistova/heim",
   },
+  "brasserie-blanche-oslo": {
+    name: "Brasserie Blanche", address: "Josefines gate 23, 0351 Oslo",
+    checkedAt: "2026-12-06", source: "https://blanche.no/",
+    cuisine: "Fransk brasserie",
+    description: "Fransk brasserie i et tidligere stallbygg, med klassiske retter og sesongråvarer. Restauranten har to etasjer og egne lokaler for selskaper.",
+    phone: "+4723201310", email: "bestilling@blanche.no",
+    hours: [{ days: "Mandag", time: "Stengt" }, { days: "Tirsdag–lørdag", time: "17.00–22.00" }, { days: "Søndag", time: "16.00–21.00" }],
+    hoursNote: "Ordinære åpningstider fra restaurantens egen nettside. Se kilden for avvik.",
+    website: "https://blanche.no/",
+  },
   "brasserie-france-oslo": {
     name: "Brasserie France", address: "Øvre Slottsgate 16, 0157 Oslo",
     checkedAt: "2026-12-04", source: "https://www.brasseriefrance.no/kontakt-oss",
