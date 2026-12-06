@@ -116,6 +116,78 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "website": "https://www.theatercafeen.no/",
     "galleryUrl": "https://www.theatercafeen.no/"
   },
+  "dovrehallen-oslo": {
+    "name": "Dovrehallen",
+    "address": "Storgata 22, 0184 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://dovrehallen.no/",
+    "cuisine": "Norsk tradisjonskjøkken",
+    "description": "Tradisjonsrik brun restaurant i andre etasje i Storgata, med hjemmelaget norsk mat og dansekvelder.",
+    "phone": "+4722172101",
+    "email": "post@dovrehallen.no",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–22.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.00–02.30"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger kl. 22 fredag og lørdag; senere åpningstid gjelder lokalet.",
+    "website": "https://dovrehallen.no/"
+  },
+  "ekebergrestauranten-oslo": {
+    "name": "Ekebergrestauranten",
+    "address": "Kongsveien 15, 0193 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.ekebergrestauranten.com/kontakt/",
+    "cuisine": "Sesongbasert restaurantkjøkken",
+    "description": "Historisk restaurant ved Ekebergparken med utsikt over byen og fjorden. À la carte-restaurant med sesongbaserte retter.",
+    "phone": "+4723242300",
+    "email": "post@ekebergrestauranten.com",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "12.00–24.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–23.00"
+      }
+    ],
+    "hoursNote": "Siste ankomst kl. 21 mandag–lørdag og kl. 20 søndag. Julen 2026: stengt fra 20. desember kl. 15 til og med 4. januar 2027, med unntak av nyttårsaften (forhåndsbestilling).",
+    "website": "https://www.ekebergrestauranten.com/",
+    "galleryUrl": "https://www.ekebergrestauranten.com/"
+  },
+  "fiskeriet-youngstorget-oslo": {
+    "name": "Fiskeriet Youngstorget",
+    "address": "Youngstorget 2, 0181 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.fiskeriet.net/youngstorget",
+    "cuisine": "Fisk og skalldyr",
+    "description": "Sjømatrestaurant ved inngangen til Folketeaterpassasjen, kombinert med fiskebutikk. Menyen omfatter blant annet fiskesuppe, bacalao, østers og dagens fisk.",
+    "phone": "+4722424540",
+    "email": "youngstorget@fiskeriet.com",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.00–22.30"
+      },
+      {
+        "days": "Lørdag–søndag",
+        "time": "12.00–22.30"
+      }
+    ],
+    "hoursNote": "Restaurantens åpningstider, ikke fiskediskens. Kjøkkenet stenger kl. 21.30. Egen nettside oppgir Youngstorget 2B; katalogens adresse 2 beholdes for identitetskobling.",
+    "website": "https://www.fiskeriet.net/youngstorget",
+    "galleryUrl": "https://www.fiskeriet.net/youngstorget"
+  },
   "brasserie-blanche-oslo": {
     name: "Brasserie Blanche", address: "Josefines gate 23, 0351 Oslo",
     checkedAt: "2026-12-06", source: "https://blanche.no/",
