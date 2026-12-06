@@ -43,6 +43,79 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     hoursNote: "Kjøkkenet stenger kl. 21. Førjulssøndager 6., 13. og 20. desember 2026: 11.30–19.00, kjøkken til 18. Stengt 23. desember–4. januar. Se nettsiden for avvik.",
     website: "https://www.bondeheimen.no/kaffistova/heim", galleryUrl: "https://www.bondeheimen.no/kaffistova/heim",
   },
+  "brasserie-hansken-oslo": {
+    "name": "Brasserie Hansken",
+    "address": "Christiania Torv 4, 0158 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://brasseriehansken.no/",
+    "cuisine": "Fransk og nordisk brasserie",
+    "description": "Brasserie ved Christiania torv siden 1997, med franske klassikere, nordiske innslag, sjømat og sesongbasert uteservering.",
+    "phone": "+4722426088",
+    "email": "post@brasseriehansken.no",
+    "hours": [
+      {
+        "days": "Tirsdag–fredag",
+        "time": "11.30–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–23.00"
+      }
+    ],
+    "hoursNote": "Søndag og mandag er ikke oppgitt på restaurantens nettside. Se kilden for avvik.",
+    "website": "https://brasseriehansken.no/",
+    "galleryUrl": "https://brasseriehansken.no/chambre-separee"
+  },
+  "engebret-cafe-oslo": {
+    "name": "Engebret Café",
+    "address": "Bankplassen 1, 0151 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.engebret-cafe.no/",
+    "cuisine": "Norsk tradisjonskjøkken",
+    "description": "Historisk spisested ved Bankplassen med tilknytning til Oslos teater- og kunstmiljø. Serverer tradisjonsmat, sesongmenyer og julelunsj.",
+    "phone": "+4722822525",
+    "email": "post@engebret-cafe.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.30–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "17.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "Stengt"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger kl. 21.30 mandag–lørdag. Se nettsiden for sesong- og helligdagsavvik.",
+    "website": "https://www.engebret-cafe.no/",
+    "galleryUrl": "https://www.engebret-cafe.no/"
+  },
+  "theatercafeen-oslo": {
+    "name": "Theatercaféen",
+    "address": "Stortingsgata 24, 0161 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.theatercafeen.no/om-oss/mer-informasjon/",
+    "cuisine": "Franskinspirert restaurant",
+    "description": "Klassisk restaurant i Hotel Continental, åpnet i 1900. Sesongbasert franskinspirert kjøkken og en portrettsamling knyttet til norsk kulturliv.",
+    "phone": "+4722824050",
+    "email": "bord@theatercafeen.no",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "11.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "16.00–22.00"
+      }
+    ],
+    "hoursNote": "Restaurantens nettside oppgir Stortingsgata 24–26; katalogens nummer 24 beholdes. Adventssøndager har egen brunsj. 24. desember 11.00–13.30, stengt 25. desember 2026–3. januar 2027, åpner 4. januar kl. 16. Se https://www.theatercafeen.no/jul/ for detaljert juleprogram.",
+    "website": "https://www.theatercafeen.no/",
+    "galleryUrl": "https://www.theatercafeen.no/"
+  },
   "brasserie-blanche-oslo": {
     name: "Brasserie Blanche", address: "Josefines gate 23, 0351 Oslo",
     checkedAt: "2026-12-06", source: "https://blanche.no/",
