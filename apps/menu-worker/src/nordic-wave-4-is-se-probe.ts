@@ -84,7 +84,8 @@ async function main(){
     if(page.kind!=="content")fail("Missing official menu page");
     const $=load(page.body);
     const urls=$("a[href]").toArray().map(a=>new URL($(a).attr("href")!,menu.sourcePage).href);
-    if(!urls.includes(menu.source)||!norm(extractHtmlVisibleText(page.body)).includes("dalagatan 50"))fail("Official PDF link or address changed");
+    if(!norm(extractHtmlVisibleText(page.body)).includes("dalagatan 50"))fail("Official Tennstopet address missing: Dalagatan 50");
+    if(!urls.includes(menu.source))fail("Reviewed Tennstopet PDF URL no longer linked by the official menu page");
    }
    const response=await client.fetchSource({...state,url:menu.source},{maxResponseBytes:8*1024*1024});
    if(response.kind!=="content")fail("Missing fresh source");
