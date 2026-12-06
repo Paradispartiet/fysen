@@ -54,7 +54,8 @@ def main():
 
     groups = [
         ("wave3",104,"build-fysen-nordic-wave3-subset.py","verify-fysen-nordic-wave3-subset.mjs"),
-        ("wave4-is-se",65,"build-fysen-nordic-wave4-is-se.py","verify-fysen-nordic-wave4-is-se.mjs"),
+        ("wave4-matarkjallarinn",38,"build-fysen-nordic-wave4-is-se.py","verify-fysen-nordic-wave4-is-se.mjs"),
+        ("wave4-tennstopet",27,"build-fysen-nordic-wave4-is-se.py","verify-fysen-nordic-wave4-is-se.mjs"),
         ("wave4-kolme",39,"build-fysen-nordic-wave4-kolme.py","verify-fysen-nordic-wave4-kolme.mjs"),
     ]
     expected=sum(count for _,count,_,_ in groups)
@@ -72,6 +73,11 @@ def main():
                     write(reports / (name + ".json"), data)
                 build_args = [current,reports,target]
                 verify_args = [current,target,reports]
+            elif group in ("wave4-matarkjallarinn","wave4-tennstopet"):
+                task,slug = {"wave4-matarkjallarinn":(1,"matarkjallarinn-adalstraeti-reykjavik"),"wave4-tennstopet":(4,"tennstopet-dalagatan-stockholm")}[group]
+                report,_ = proof(4,task)
+                build_args = [current,report,target,slug]
+                verify_args = [current,target,report,slug]
             elif group == "wave6-html":
                 report,_ = proof(6,1)
                 review = DOCS / "nordic-wave-6-food-review-2026-12-01.json"
@@ -79,7 +85,7 @@ def main():
                 build_args = [current,review,policy,report,target]
                 verify_args = [current,target,policy,report]
             else:
-                wave, task = {"wave4-is-se":(4,1),"wave4-kolme":(4,2),"wave5-is-fi":(5,1)}[group]
+                wave, task = {"wave4-kolme":(4,2),"wave5-is-fi":(5,1)}[group]
                 report,_ = proof(wave,task)
                 build_args = [current,report,target]
                 verify_args = [current,target,report]
