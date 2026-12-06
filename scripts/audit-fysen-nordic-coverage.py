@@ -107,9 +107,19 @@ def main():
         k=fingerprint(14,calendar_slug,calendar_menu,row)
         need(k in all_rows and k not in planned and k not in calendar,"Invalid separate calendar scope")
         calendar.add(k)
+    order_only=set()
+    order_slug="taverna-zorbas-brahenkatu-helsinki"
+    _,order_menu,_=stage["review"](20,order_slug,"online-order")
+    need(order_menu["source"]=="https://zorbas.fi/order/" and len(order_menu["items"])==50,"Order-channel scope changed")
+    for row in order_menu["items"]:
+        k=fingerprint(20,order_slug,order_menu,row)
+        need(k in all_rows and k not in planned and k not in calendar and k not in order_only,"Invalid separate order-channel scope")
+        order_only.add(k)
+    need(len(order_only)==50,"Order-channel count changed")
     by_wave=defaultdict(Counter)
     holds=Counter()
     calendar_holds=Counter()
+    order_holds=Counter()
     groups=Counter()
     for k,(m,row) in all_rows.items():
         wave,slug,service,source,_=k
@@ -124,10 +134,17 @@ def main():
             if k in calendar:
                 by_wave[wave]["calendarOnly"]+=1
                 calendar_holds[why]+=1
+            if k in order_only:
+                need(why=="order-channel-not-dine-in","Order classification changed")
+                by_wave[wave]["orderChannelOnly"]+=1
+                order_holds[why]+=1
     need(len(planned)+sum(holds.values())==len(all_rows),"Coverage reconciliation failed")
     need(sum(calendar_holds.values())==len(calendar),"Calendar coverage mismatch")
     outside_both=holds-calendar_holds
     need(len(planned)+len(calendar)+sum(outside_both.values())==len(all_rows),"Combined coverage mismatch")
+    need(sum(order_holds.values())==len(order_only),"Order-channel coverage mismatch")
+    outside_all=outside_both-order_holds
+    need(len(planned)+len(calendar)+len(order_only)+sum(outside_all.values())==len(all_rows),"Three-way coverage reconciliation failed")
     print(json.dumps({
         "status":"static-coverage-not-publication","publication":"none","activationAllowed":False,
         "reviewed":len(all_rows),"planned":len(planned),"legacy":legacy_count,
@@ -135,7 +152,9 @@ def main():
         "outsidePlanByReason":dict(holds),
         "calendarOnly":len(calendar),"plannedIncludingCalendar":len(planned)+len(calendar),
         "outsideBothPlans":sum(outside_both.values()),"outsideBothPlansByReason":dict(outside_both),
-        "waves":[{"wave":w,**{k:v.get(k,0) for k in ("reviewed","planned","outsidePlan","calendarOnly")}} for w,v in sorted(by_wave.items())],
+        "orderChannelOnly":len(order_only),"plannedIncludingCalendarAndOrderChannel":len(planned)+len(calendar)+len(order_only),
+        "outsideAllThreePlans":sum(outside_all.values()),"outsideAllThreePlansByReason":dict(outside_all),
+        "waves":[{"wave":w,**{k:v.get(k,0) for k in ("reviewed","planned","outsidePlan","calendarOnly","orderChannelOnly")}} for w,v in sorted(by_wave.items())],
         "outsidePlanGroups":[{"wave":w,"slug":s,"service":v,"source":u,"reason":r,"offers":n} for (w,s,v,u,r),n in sorted(groups.items())]
     },ensure_ascii=False,indent=2))
 if __name__=="__main__":
