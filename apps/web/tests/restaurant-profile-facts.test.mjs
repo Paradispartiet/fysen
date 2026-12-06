@@ -244,3 +244,20 @@ test("Asylet keeps a separate phone source and does not guess exact opening hour
   assert.match(e.hoursNote, /16.30–19.15 og 20.15–23.15/);
   assert.match(e.hoursNote, /kun via e-post/);
 });
+
+test("BKH local schedules and shared contacts do not imply distinct branch numbers", () => {
+  const a = ["manglerud", "tveita", "bislett", "linderud"].map(id => restaurantProfileFacts["bislett-kebab-house-" + id + "-oslo"]);
+  for (const p of a) {
+    assert.equal(p.phone, "+4722468044");
+    assert.equal(p.email, "kontakt@bkh.no");
+    assert.match(p.hoursNote, /felles kontaktopplysninger/);
+  }
+  for (const p of a.slice(0, 2)) assert.deepEqual(p.hours, [{days: "Mandag–søndag", time: "10.00–23.00"}]);
+  for (const p of a.slice(2)) assert.equal(p.hours, undefined);
+  assert.ok(a[0].phoneSource && a[2].phoneSource && a[3].phoneSource);
+  const illegal = restaurantProfileFacts["illegal-burger-mollergata-oslo"];
+  assert.equal(illegal.phone, "+4722203302");
+  assert.equal(illegal.website, undefined);
+  assert.equal(illegal.hours, undefined);
+  assert.match(illegal.hoursNote, /hosting-side/);
+});
