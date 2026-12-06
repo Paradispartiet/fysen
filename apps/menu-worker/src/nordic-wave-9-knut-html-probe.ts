@@ -88,7 +88,7 @@ function reconcile(text:string,menus:Menu[],observedAt:string){
   const priceLines=brunchLines.filter(l=>/\d+\s*:-/u.test(l));
   const p=/^(\d{2,3}):-\/person ink bryggkaffe\/te$/u.exec(priceLines[0]??"");
   if(priceLines.length!==1||!p||Number(p[1])*100!==brunch.items[0]!.priceMinor)throw new Error("Buffet price or inclusions changed");
-  reports.push({service:"brunch",items:brunch.items,priceScope:"per-person-buffet"});
+  reports.push({service:"brunch",items:brunch.items.map(r=>({...r,priceScope:"per-person-buffet",activationBlocked:"brunch-and-holiday-service-review-required"})),priceScope:"per-person-buffet"});
  }catch(e:unknown){failed("brunch",e);}
  return {reports,held,errors};
 }
