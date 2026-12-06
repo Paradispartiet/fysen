@@ -245,7 +245,9 @@
 }
 .selected .cardIdentity h2 { font-size: clamp(1.6rem, 4vw, 2.7rem); }
 .selected .cardClose { position: sticky; top: 0; z-index: 2; background: #111411; }
-.selected .artwork .scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.selected .artwork .scenes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+/* A single authentic photo should not occupy half an otherwise empty gallery. */
+.selected .scenes figure:only-child { width: 100%; max-width: 680px; justify-self: center; box-sizing: border-box; }
 .selected .scenes img { max-height: 520px; object-fit: contain; }
 .workspace[data-directory="true"] .shell { max-width: 1200px; padding: 24px clamp(12px, 3vw, 32px); }
 .workspace[data-directory="true"] .heading { margin-bottom: 20px; }
@@ -276,7 +278,10 @@
 .selected .artwork { padding: 12px; border-radius: 12px; background: #181e17; }
 .selected .artwork:has(> .monogram:only-child) { display: none; }
 .selected .restaurantLogo { width: 144px; height: 64px; }
-.selected .scenes figure { padding: 8px; background: #101310; border-radius: 10px; }
+.selected .scenes figure { padding: 8px; background: #101310; border-radius: 10px; box-sizing: border-box; }
+.selected .scenes figure > a { border-radius: 8px; }
+.selected .scenes figcaption { overflow-wrap: anywhere; }
+.selected .scenes figcaption a { text-underline-offset: 3px; }
 .selected .cardActions { gap: 8px; }
 .cardActions a, .cardActions button { background: #1b231a; border: 1px solid #3d4b39; }
 .selected .profileInfo { grid-column: 1 / -1; padding: 12px 14px; border: 1px solid var(--map-border); border-radius: 10px; }
