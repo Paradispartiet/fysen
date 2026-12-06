@@ -9,6 +9,9 @@ type Review={status:string;restaurants:Restaurant[]};
 type Entry={row:Row;anchor:string|null;conditions?:string[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[’‘´]/gu,"'").replace(/[“”¨]/gu,'"').replace(/[–—]/gu,"-").replace(/[\u200b-\u200d\ufeff]/gu,"").split(/\r?\n/u).map(l=>l.replace(/\s+/gu," ").trim().toLowerCase()).filter(Boolean).join("\n");
 const flat=(s:string)=>norm(s).replace(/\n/gu," ");
+// NFKC can decompose a spacing acute accent into whitespace plus U+0301.
+// Normalize only the restaurant possessive in a menu heading.
+const koeHeading=(s:string)=>flat(s).replace(/^koefoed\s*[\u0301\x27]s\b/u,"koefoed\x27s");
 function fail(s:string):never { throw new Error(s); }
 const dk=/\b(\d{1,4})\s*,\s*-/gu;
 const is=/\b(\d{1,3}(?:\.\d{3})+)\s*(?:kr\.?)?(?=\s*(?:per person\b|$|\n))/gmu;
@@ -25,8 +28,8 @@ function validate(menu:Menu,count:number){
 }
 function block(text:string,start:string,end:string,offset=0){
  const lines=text.split("\n");
- const a=lines.findIndex((l,i)=>i>=offset&&l===flat(start));
- const b=lines.findIndex((l,i)=>i>a&&l===flat(end));
+ const a=lines.findIndex((l,i)=>i>=offset&&koeHeading(l)===koeHeading(start));
+ const b=lines.findIndex((l,i)=>i>a&&koeHeading(l)===koeHeading(end));
  if(a<0||b<=a) fail("Changed section boundaries: "+start+" / "+end);
  return {text:lines.slice(a+1,b).join("\n"),end:b};
 }
@@ -92,7 +95,7 @@ function koefoed(text:string,menu:Menu){
     ["Paneret fiskefilet","paneret fiskefilet, mayonnaise, håndpillede rejer","rejer"],
     "Hønsesalat","Mørbrad a la crème","Ribbensteg",["Roastbeef","klassisk roastbeef"]
    ]),
-   ...list("Cheese and dessert",["Danske oste","Mørk chokolade","Ris a la mande"])
+   ...list("Cheese and dessert",[["Danske oste","bornholmsk & andre danske oste"],"Mørk chokolade","Ris a la mande"])
   ]);
  } else {
   validate(menu,16);
@@ -110,7 +113,7 @@ function koefoed(text:string,menu:Menu){
   take(block(t,"desserter","gå til vores søsterrestaurant.",mains.end),list("Desserter",["Danske oste","Mørk chokolade","Ris a la mande"]));
  }
  exactSet(results,rows);
- return results.map(r=>({...r,priceScope:r.section==="Package supplements"?"add-on":r.section==="Christmas packages"||r.section==="Set menus"?"set-menu":"individual"}));
+ return results.map(r=>({...r,priceScope:r.section==="Package supplements"?"add-on":r.section==="Christmas packages"||r.section==="Set menus"?"set-menu":"individual",...(menu.service==="lunch"?{localService:{start:"11:30",end:"15:00",timezone:"Europe/Copenhagen"},activationBlocked:"christmas-lunch-expiry-and-service-review-required",...(r.note==="Whole table"?{wholePartyRequired:true}:{}),...(r.section==="Package supplements"?{packageOnly:true}: {})}:{})}));
 }
 const fishAliases:Record<string,string>={
  "Miso eggplant":"eggplant", "Seafood soup":"the fishmarket's seafood soup", "Soft-shell crab":"softshellcrab",
