@@ -44,6 +44,9 @@ async function tennCheck(bytes:Uint8Array,menu:Menu){
    const content=await page.getTextContent();
    const text=norm(content.items.flatMap(i=>"str" in i?[i.str]:[]).join(" "));
    const rows=menu.items.filter(r=>r.page===p);
+   if(p===2&&rows.length===0){
+    if(!text.includes("sittande julbord")||!text.includes("25 november")||!text.includes("23 december")||!text.includes("fråga för pris"))fail("Unpriced Christmas menu identity changed");
+   }
    // Split source at priced row endings, preserving both explicit toast sizes.
    const pattern=/(\d{2,4})\s*:\s*-\s*(?:\/\s*pp)?/gu;
    const prices=[...text.matchAll(pattern)];
