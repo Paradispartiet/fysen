@@ -556,7 +556,7 @@ def stage(base,target,reviewed,menus,omitted=None):
                 if isinstance(menu["localService"],str): note+="; Servering: "+menu["localService"]
             new["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,note,"",currency])
             checks.append({"restaurantSlug":slug,"city":city,"sourceUrl":source,"name":row["name"],"currency":currency,"priceMinor":row["priceMinor"],"priceNote":note})
-        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"corroboration":q.get("corroboration"),"identityProof":q.get("identityProof"),"serviceOverrideProof":q.get("serviceOverrideProof")})
+        evidence.append({"service":menu["service"],"sourceUrl":source,"review":review_name,"evidenceFile":p.name,"rawSha256":q["rawSha256"],"observedAt":q["observedAt"],"corroboration":q.get("corroboration"),"identityProof":q.get("identityProof"),"serviceOverrideProof":q.get("serviceOverrideProof"),**({"seasonalSource":q["seasonalSource"]} if q.get("seasonalSource") else {})})
     require(max(times)-min(times)<=timedelta(minutes=10),"Incoherent restaurant source snapshots")
     require(len({(x["sourceUrl"],x["name"],x["priceMinor"],x["priceNote"]) for x in checks})==len(checks),"Duplicate archive offer")
     for k,n in (("restaurants",1),("sources",len(sources)),("items",len(checks))):
