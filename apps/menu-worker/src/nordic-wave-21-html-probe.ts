@@ -106,7 +106,16 @@ function barr(html:string,menus:Menu[],observedAt:string){
   for(const r of m.items){
    if(r.name==="Christmas feast"){
     const expected=norm("Christmas feast - "+r.priceMinor/100+(m===l?" DKK":"")+" per person");
-    unique(scope,v=>v===expected,r.name);
+    // Match only the complete package title and exact amount in its own panel.
+    // A price can wrap onto a subsequent rendered line or abut the dash.
+    const canonical=(v:string)=>norm(v).replace(/\s*-\s*/gu," - ");
+    const hits=scope.flatMap((v,i)=>{
+     for(let n=1;n<=Math.min(3,scope.length-i);n++){
+      if(canonical(scope.slice(i,i+n).join(" "))===expected)return [i];
+     }
+     return [];
+    });
+    assert(hits.length===1,"Missing or ambiguous Christmas feast: "+m.service);
    }else{
     assert(r.name==="Æbleskiver & bleak roe","Unexpected package addon");
     const title=norm("Æbleskiver (Add on, "+r.priceMinor/100+" pp)");
