@@ -11,6 +11,7 @@ on:
       - "scripts/audit-fysen-nordic-stage-plan.py"
       - "scripts/audit-fysen-nordic-coverage.py"
       - "scripts/audit-fysen-nordic-dated-schedules.py"
+      - "scripts/audit-fysen-nordic-order-channel.py"
       - "scripts/test-fysen-nordic-dated-schedules.py"
       - "scripts/verify-fysen-nordic-staged-menu.mjs"
       - "apps/menu-worker/src/nordic-wave-*-probe.ts"
@@ -51,6 +52,7 @@ jobs:
           python3 scripts/audit-fysen-nordic-stage-plan.py > "$RUNNER_TEMP/nordic-review/stage-plan-inventory.json"
           python3 scripts/audit-fysen-nordic-coverage.py > "$RUNNER_TEMP/nordic-review/coverage.json"
           python3 scripts/test-fysen-nordic-dated-schedules.py
+          python3 scripts/audit-fysen-nordic-order-channel.py --self-test
           node --test scripts/nordic-scoped-evidence.test.mjs
       - name: Build worker dependencies once
         run: pnpm --filter @fysen/menu-worker... build
@@ -65,6 +67,9 @@ jobs:
       - name: Reconcile dated price schedules separately from ordinary offers
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         run: python3 scripts/audit-fysen-nordic-dated-schedules.py "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/dated-schedules.json"
+      - name: Reconcile order channel separately from ordinary offers
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: python3 scripts/audit-fysen-nordic-order-channel.py "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/order-channel.json"
       - name: Checkout public archive read-only
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         uses: actions/checkout@v4
