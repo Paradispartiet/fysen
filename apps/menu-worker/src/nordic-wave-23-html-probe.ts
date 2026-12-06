@@ -83,8 +83,8 @@ function emo(html:string,menus:Menu[]){
  assert(lunchStart>=0&&lunchStart<dinnerStart&&dinnerStart<chefStart&&chefStart<carte,"Changed service panels");
  const lunch=ls.slice(lunchStart,dinnerStart),dinner=ls.slice(carte);
  const lp=unique(l.items,r=>r.name==="Lunch menu","lunch package"),dp=unique(d.items,r=>r.name==="Chef's menu","chef package");
- assert(lp.portion==="3 courses"&&lp.priceMinor===3900&&lunch.filter(v=>v==="39€").length===1,"Changed lunch total");
- assert(dp.portion==="4 courses"&&dp.priceMinor===5900&&ls.slice(chefStart,carte).filter(v=>v==="59€").length===1,"Changed chef total");
+
+
  const aliases:Record<string,string>={"Braised beef cheek":"Long braised beef cheek","Red perch":"Pan fried red perch","Salted rainbow trout":"Sugar salted rainbow trout","Beans in truffle cream":"Beans braised in truffle cream","Roasted duck breast":"Roasted duckbreast"};
  function verify(rows:Row[],scope:string[]){
   const seen=new Set<string>();
@@ -102,12 +102,21 @@ function emo(html:string,menus:Menu[]){
    assert(!seen.has(matched),"Repeated price evidence");seen.add(matched);
   }
  }
- verify(l.items.filter(r=>r!==lp),lunch);
- verify(d.items.filter(r=>r!==dp),dinner);
  const amounts=(xs:string[])=>xs.filter(v=>/\d+€(?:\s*\/\s*slice\.?|\/1pcs 18€\/3 pcs)?$/u.test(v));
- assert(amounts(lunch).length===6,"Unreviewed lunch price");
- assert(amounts(dinner).length===14,"Unreviewed dinner price");
- return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r===lp||r===dp?"course-count-total":r.portion==="per slice"?"per-slice":r.portion?"portion-specific":r.section==="Sides"?"supplement":"individual",activationBlocked:m===l?"ordinary-lunch-during-Christmas-period-unverified":"current-dinner-service-review"}))}));
+ const errors:{restaurantSlug:string;service:string;error:string}[]=[];
+ const approved:Menu[]=[];
+ const check=(m:Menu,fn:()=>void)=>{try{fn();approved.push(m);}catch(error:unknown){errors.push({restaurantSlug:"emo-kasarmikatu-helsinki",service:m.service,error:error instanceof Error?error.message:String(error)});}};
+ check(l,()=>{
+ assert(lp.portion==="3 courses"&&lp.priceMinor===3900&&lunch.filter(v=>v==="39€").length===1,"Changed lunch total");
+  verify(l.items.filter(r=>r!==lp),lunch);
+  assert(amounts(lunch).length===6,"Unreviewed lunch price");
+ });
+ check(d,()=>{
+ assert(dp.portion==="4 courses"&&dp.priceMinor===5900&&ls.slice(chefStart,carte).filter(v=>v==="59€").length===1,"Changed chef total");
+  verify(d.items.filter(r=>r!==dp),dinner);
+  assert(amounts(dinner).length===14,"Unreviewed dinner price");
+ });
+ return {errors,services:approved.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r===lp||r===dp?"course-count-total":r.portion==="per slice"?"per-slice":r.portion?"portion-specific":r.section==="Sides"?"supplement":"individual",activationBlocked:m===l?"ordinary-lunch-during-Christmas-period-unverified":"current-dinner-service-review"}))}))};
 }
 function vita(html:string,m:Menu){
  validate(m,29);
@@ -151,7 +160,9 @@ async function main(){
    assert(r.menus.every(m=>m.source===s.source)&&r.menus.reduce((n,m)=>n+m.items.length,0)===s.count,"Unexpected reviewed source scope");
    const x=await client.fetchSource({url:s.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    assert(x.kind==="content","Source unavailable");
-   const services=s.slug.startsWith("carelia")?carelia(x.body,r.menus):s.slug.startsWith("emo")?emo(x.body,r.menus):vita(x.body,unique(r.menus,m=>m.service==="lunch","Vita lunch"));
+   const report=s.slug.startsWith("emo")?emo(x.body,r.menus):null;
+   if(report)errors.push(...report.errors);
+   const services=report?report.services:s.slug.startsWith("carelia")?carelia(x.body,r.menus):vita(x.body,unique(r.menus,m=>m.service==="lunch","Vita lunch"));
    restaurants.push(...services.map(m=>({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:s.source,observedAt:x.fetchedAt,rawSha256:x.rawSha256,availability:"service-calendar-unverified",...m})));
   }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
  }
