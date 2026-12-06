@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {operaDiagnosticKey} from "./opera-menu-diagnostic.js";
-import {recoverParallelTrailingPriceMenu} from "./html-parallel-language-price.js";
+import {recoverParallelTrailingPriceMenu,selectOperaMenuSections} from "./html-parallel-language-price.js";
 
 // Source-reviewed names and prices. Generic synthetic descriptions and
 // allergen markers reproduce observed section structure, not the source DOM.
@@ -21,6 +21,22 @@ describe("Opera reviewed line structure, not a live source snapshot",()=>{
   const result=recoverParallelTrailingPriceMenu(html(rows));
   expect(result).toHaveLength(21);
   expect(new Set(result?.map(r=>r.name+":"+r.priceMinor))).toEqual(expected);
+ });
+ it("skips the repeated navigation headings observed in the live diagnostic",()=>{
+  const nav=["SNACKS","LUNSJ","OPERAMENY","MENY","BARNEMENY"];
+  const source=[...nav,...rows];
+  const selected=selectOperaMenuSections(source);
+  expect(selected?.starts[0]).toBe(nav.length);
+  expect(selected?.starts[7]).toBe(source.lastIndexOf("BARNEMENY"));
+  const result=recoverParallelTrailingPriceMenu(html(source));
+  expect(result).toHaveLength(21);
+  expect(new Set(result?.map(r=>r.name+":"+r.priceMinor))).toEqual(expected);
+ });
+ it("refuses two complete menu bodies rather than arbitrarily picking one",()=>{
+  expect(recoverParallelTrailingPriceMenu(html([...rows,...rows]))).toBeNull();
+ });
+ it("does not accept a navigation-only chain",()=>{
+  expect(selectOperaMenuSections(["SNACKS","LUNSJ","OPERAMENY","FORRETTER","HOVEDRETTER","TILBEHØR / SIDES","DESSERTER","BARNEMENY"])).toBeNull();
  });
  it("retains all named cards if the reviewed notice is a single line",()=>{
   const joined=rows.slice();const i=joined.indexOf(no);joined.splice(i,2,no+" "+en);

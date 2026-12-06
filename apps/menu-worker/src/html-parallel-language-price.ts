@@ -2,7 +2,7 @@ import { createMenuItemSourceKey, normalizeDishName, type MenuObservedItem } fro
 import { load } from "cheerio";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
-export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v4";
+export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v5";
 const linesOf = (html: string) => extractHtmlVisibleText(html).split("\n").map(s => s.trim()).filter(Boolean);
 const price = (line: string) => {
   const m = /^(?:(?:kr\.?|nok)\s*)?([1-9]\d{1,3})\s*(?:,\s*-|kr\.?|nok)$/iu.exec(line);
@@ -54,16 +54,48 @@ export function recoverParallelLeadingPriceMenu(html: string): readonly MenuObse
   return result.length>=10 ? dedupe(result):null;
 }
 
+export const operaMenuHeadings = ["SNACKS","LUNSJ","OPERAMENY","FORRETTER","HOVEDRETTER","TILBEHØR / SIDES","DESSERTER","BARNEMENY"] as const;
+
+// Section links may repeat the menu headings before the actual cards.
+// Require a unique ordered chain with bilingual priced content in every
+// food section. Never choose a heading merely because it occurs last.
+export function selectOperaMenuSections(lines: readonly string[]): { starts: number[]; end: number } | null {
+  const upper = lines.map(s=>s.toLocaleUpperCase("nb-NO"));
+  const candidates: { starts: number[]; end: number }[] = [];
+  for (let first=0;first<upper.length;first++) {
+    if (upper[first]!==operaMenuHeadings[0]) continue;
+    const starts=[first];
+    for (const heading of operaMenuHeadings.slice(1)) {
+      const previous=starts[starts.length-1]!;
+      const next=upper.findIndex((s,i)=>i>previous&&s===heading);
+      if (next<0) break;
+      starts.push(next);
+    }
+    if (starts.length!==operaMenuHeadings.length) continue;
+    const end=lines.findIndex((s,i)=>i>starts[7]!&&/^barnemenyen er for barn under/iu.test(s));
+    if (end<0) continue;
+    // Reject chains crossing another occurrence of any menu heading.
+    if (starts.some((at,k)=>upper.slice(at+1,starts[k+1]??end).some(s=>operaMenuHeadings.some(h=>h===s)))) continue;
+    if (![0,1,3,4,6].every(k=>{
+      const section=lines.slice(starts[k]!+1,starts[k+1]!);
+      return section.some(norwegianAllergen)&&section.some(englishAllergen)&&section.some(s=>price(s)!==null);
+    })) continue;
+    const children=lines.slice(starts[7]!+1,end);
+    if (children.findIndex(s=>price(s)!==null)!==2) continue;
+    candidates.push({starts,end});
+  }
+  return candidates.length===1?candidates[0]!:null;
+}
+
 /** Trailing-price bilingual cards. Both Norwegian and English allergen
  * labels establish card ownership; isolated duplicated prices within a
  * translated description must agree with the final card price. */
 export function recoverParallelTrailingPriceMenu(html: string): readonly MenuObservedItem[] | null {
   const lines = linesOf(html);
-  const headings = ["SNACKS","LUNSJ","OPERAMENY","FORRETTER","HOVEDRETTER","TILBEHØR / SIDES","DESSERTER","BARNEMENY"];
-  const starts = headings.map(h=>lines.findIndex(s=>s.toLocaleUpperCase("nb-NO")===h));
-  if(starts.some((s,i)=>s<0||(i>0&&s<=starts[i-1]!))) return null;
-  const end=lines.findIndex((s,i)=>i>starts[7]!&&/^barnemenyen er for barn under/iu.test(s));
-  if(end<0)return null;
+  const selected=selectOperaMenuSections(lines);
+  if (!selected) return null;
+  const {starts,end}=selected;
+  const headings=operaMenuHeadings;
   const result:MenuObservedItem[]=[];
   for(const k of [0,1,3,4,6]){
     const section=headings[k]!;

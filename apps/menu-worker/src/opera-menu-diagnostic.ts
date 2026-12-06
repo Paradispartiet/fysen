@@ -4,10 +4,10 @@ import { canonicalizeUniqueMenuSourceKeys } from "./menu-source-key-canonicalize
 import { extractMenuSource, normalizeHtmlPriceNotation, isCanonicalBatchIntakeMenuItem } from "./menu-source-runtime.js";
 import { normalizeHtmlHeadingLineBreaks } from "./html-heading-normalizer.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
-import { recoverParallelTrailingPriceMenu } from "./html-parallel-language-price.js";
+import { recoverParallelTrailingPriceMenu, selectOperaMenuSections, operaMenuHeadings } from "./html-parallel-language-price.js";
 
 const url = "https://www.brasserieopera.no/meny";
-const headings = ["SNACKS","LUNSJ","OPERAMENY","FORRETTER","HOVEDRETTER","TILBEHØR / SIDES","DESSERTER","BARNEMENY"];
+const headings = operaMenuHeadings;
 const price = /^(?:(?:kr\.?|nok)\s*)?([1-9]\d{1,3})\s*(?:,\s*-|kr\.?|nok)$/iu;
 const noAllergen = /^\+?\s*allergener\s*:/iu;
 const enAllergen = /^\+?\s*allerg(?:enes|ens)\s*:/iu;
@@ -24,9 +24,10 @@ export function buildOperaMenuDiagnostic(
   const visible = stripExplicitlyHiddenHtmlContent(normalized);
   const lines = extractHtmlVisibleText(visible).split("\n").map(s=>s.trim()).filter(Boolean);
   const starts = headings.map(h=>lines.flatMap((s,i)=>s.toLocaleUpperCase("nb-NO")===h?[i]:[]));
-  const exact = starts.map(indices=>indices[0]??-1);
-  const ordered = exact.every((n,i)=>n>=0&&(i===0||n>exact[i-1]!));
-  const end = lines.findIndex((line,i)=>i>exact[7]!&&/^barnemenyen er for barn under/iu.test(line));
+  const selection = selectOperaMenuSections(lines);
+  const exact = selection?.starts ?? [];
+  const ordered = selection !== null;
+  const end = selection?.end ?? -1;
   const sections = ordered ? headings.map((heading,k)=>{
     const start = exact[k]! + 1;
     const stop = exact[k+1] ?? (end>=start?end:Math.min(lines.length,start+120));
@@ -54,7 +55,7 @@ export function buildOperaMenuDiagnostic(
   const actual = new Map(canonical.map(item=>[key(item.name,item.priceMinor),{name:item.name,priceMinor:item.priceMinor}]));
   const missing = [...expected].filter(([id])=>!actual.has(id)).map(([,item])=>item);
   const unexpected = [...actual].filter(([id])=>!expected.has(id)).map(([,item])=>item);
-  return {reviewReference:{checkedAt:"2026-12-04",cardCount:reference.length,uniqueCount:expected.size,exactMatches:expected.size-missing.length,missing,unexpected,actual:[...actual.values()]},publication:"none",source:url,observedAt:response.fetchedAt,headingMatches:headings.map((heading,i)=>({heading,indices:starts[i],nearMatches:lines.flatMap((s,n)=>s.toLocaleUpperCase("nb-NO").includes(heading)&&s.toLocaleUpperCase("nb-NO")!==heading?[{line:n,text:s.slice(0,120)}]:[]).slice(0,8)})),ordered,childBoundary:end,visibleLineCount:lines.length,sections,directRecoveryCount:recovered?.length??null,runtimeMethod:runtime.method,runtimeCount:runtime.items.length,canonicalCount:canonical.length,discarded:discarded.slice(0,50).map(item=>({name:item.name.slice(0,160),section:item.sectionName,priceMinor:item.priceMinor})),expectedUniqueFoodChoices:21};
+  return {reviewReference:{checkedAt:"2026-12-04",cardCount:reference.length,uniqueCount:expected.size,exactMatches:expected.size-missing.length,missing,unexpected,actual:[...actual.values()]},publication:"none",source:url,observedAt:response.fetchedAt,headingMatches:headings.map((heading,i)=>({heading,indices:starts[i],nearMatches:lines.flatMap((s,n)=>s.toLocaleUpperCase("nb-NO").includes(heading)&&s.toLocaleUpperCase("nb-NO")!==heading?[{line:n,text:s.slice(0,120)}]:[]).slice(0,8)})),ordered,selectedHeadingIndices:exact,childBoundary:end,visibleLineCount:lines.length,sections,directRecoveryCount:recovered?.length??null,runtimeMethod:runtime.method,runtimeCount:runtime.items.length,canonicalCount:canonical.length,discarded:discarded.slice(0,50).map(item=>({name:item.name.slice(0,160),section:item.sectionName,priceMinor:item.priceMinor})),expectedUniqueFoodChoices:21};
 }
 
 async function main() {
