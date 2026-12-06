@@ -104,21 +104,38 @@ function barr(html:string,menus:Menu[],observedAt:string){
  const lunch=region(ls,"Christmas lunch","Christmas dinner"),dinner=region(ls,"Christmas dinner","À la carte"),ordinary=region(ls,"À la carte","Beverages");
  for(const [m,scope] of [[l,lunch],[d,dinner]] as const){
   for(const r of m.items){
-   const expected=r.name==="Christmas feast"?"Christmas feast - "+r.priceMinor/100+(m===l?" DKK":"")+" per person":r.name+" (Add on, "+r.priceMinor/100+" pp)";
-   unique(scope,v=>v===norm(expected),r.name);
+   if(r.name==="Christmas feast"){
+    const expected=norm("Christmas feast - "+r.priceMinor/100+(m===l?" DKK":"")+" per person");
+    unique(scope,v=>v===expected,r.name);
+   }else{
+    assert(r.name==="Æbleskiver & bleak roe","Unexpected package addon");
+    const title=norm("Æbleskiver (Add on, "+r.priceMinor/100+" pp)");
+    const line=unique(scope.map((v,i)=>({v,i})),x=>x.v===title||x.v===title+" bleak roe",r.name);
+    assert(line.v.endsWith(" bleak roe")||scope[line.i+1]==="bleak roe","Changed add-on identity");
+   }
   }
  }
- for(const [start,end] of [["Christmas beginnings","Mains"],["Mains","Christmas sweets"],["Christmas sweets",""]] as const){
-  const scope=end?region(ordinary,start,end):ordinary.slice(ordinary.indexOf(norm(start))+1);
-  const rows=a.items.filter(r=>norm(r.section)===norm(start));
+ const headings=["Christmas beginnings","Mains","Christmas sweets"];
+ const starts=headings.map(h=>unique(ordinary.map((v,i)=>({v,i})),x=>x.v===norm(h),h).i);
+ assert(starts[0]!<starts[1]!&&starts[1]!<starts[2]!,"Changed holiday section order");
+ const groups=[
+  {scope:ordinary.slice(0,starts[0]),rows:a.items.filter(r=>r.name==="Bread & Butter")},
+  ...headings.map((h,i)=>({scope:ordinary.slice(starts[i]!+1,starts[i+1]??ordinary.length),rows:a.items.filter(r=>r.section===h&&r.name!=="Bread & Butter")}))
+ ];
+ for(const {scope,rows} of groups){
   const prices=scope.flatMap(s=>{const p=/^(.+),\s*(\d{2,4})$/u.exec(s);return p?[{name:p[1]!,priceMinor:Number(p[2])*100}]:[];});
-  assert(prices.length===rows.length,"Changed holiday individual price count");
+  // The 10g caviar is a separate addon, not the two-piece dish price.
+  const excluded=prices.filter(p=>p.name==="add 10g caviar"&&p.priceMinor===30000);
+  assert(excluded.length<=1,"Repeated caviar addon");
+  const reviewed=prices.filter(p=>!excluded.includes(p));
+  assert(reviewed.length===rows.length,"Changed holiday individual price count");
   for(const r of rows){
    const name=norm(r.name+(r.name==="Æbleskiver"?" (2 pcs)":""));
-   unique(prices,p=>p.name===name&&p.priceMinor===r.priceMinor,r.name);
+   unique(reviewed,p=>p.name===name&&p.priceMinor===r.priceMinor,r.name);
    if(r.note==="Vegetarian option available")need(scope.join(" "),"Vegetarian option available");
   }
  }
+
  return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,validFrom:m.validFrom,validUntil:m.validUntil,priceScope:r.name==="Christmas feast"?"per-person-set-menu":r.name==="Æbleskiver & bleak roe"?"per-person-package-addon":"individual",localService:m===l?{days:[5,6,7],start:"12:00",timezone:"Europe/Copenhagen"}:m===d?{days:[1,2,3,4,5,6,7],start:"17:00",timezone:"Europe/Copenhagen"}:{calendar:"holiday-lunch-and-dinner-applicability-unverified"},activationBlocked:"confirm-holiday-year-and-service"}))}));
 }
 function hermans(html:string,m:Menu,corroboration?:string){
