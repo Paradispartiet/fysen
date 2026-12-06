@@ -17,6 +17,12 @@ describe("Riche source service boundaries",()=>{
   expect(splitRicheDailyLunch([...b.ordinary,"räksallad 315"])).toBeNull();
   expect(splitRicheDailyLunch([...b.ordinary,"spanska gröna gordaloliver 80"])).toBeNull();
  });
+ it("retains changed dessert price and joined price text for strict service reconciliation",()=>{
+  const rows=base.map((v,i)=>v==="dammsugare 65"?(i===6?"dammsugare70":"dammsugare 75"):v);
+  const result=splitRicheFoodBlocks(rows);
+  expect(result.ordinary.at(-1)).toBe("dammsugare70");
+  expect(result.brunch.at(-1)).toBe("dammsugare 75");
+ });
  it("rejects an ambiguous complete card boundary",()=>{
   expect(()=>splitRicheFoodBlocks(base.filter(t=>t!=="dammsugare 65"))).toThrow();
   expect(()=>splitRicheFoodBlocks([...base,"dammsugare 65"])).toThrow();
