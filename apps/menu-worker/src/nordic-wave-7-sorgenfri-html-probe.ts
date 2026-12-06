@@ -12,7 +12,7 @@ const contactSource = "https://cafesorgenfri.dk/contact/";
 const activationHold = "christmas-overrides-and-group-service-review-required";
 const norm = (s: string) => s.normalize("NFKC").replace(/[’‘´]/gu, "'").replace(/[–—]/gu, "-").replace(/\s+/gu, " ").trim().toLowerCase();
 // Restrict possessive normalization to the observed Santa heading.
-const heading = (s: string) => norm(s).replace(/^santa\s*[\u0301\x27]s platter$/u, "santa's platter");
+const heading = (s: string) => norm(s).replace(/^santa\s*(?:\u0301|\x27)s platter$/u, "santa's platter");
 const amount = /^(\d{1,4})[,.][-–]$/u;
 const blocks = [
   { section: "Seaside", end: "Countryside", groups: [
@@ -114,7 +114,7 @@ async function main() {
   const text = extractHtmlVisibleText(page.body);
   const seasonalText = extractHtmlVisibleText(seasonal.body);
   if (!norm(text).includes("our menu") || !norm(seasonalText).includes("christmas")) fail("Source identity missing");
-  const holiday = norm(seasonalText).replace(/santa\s*[\u0301\x27]s/gu,"santa's");
+  const holiday = norm(seasonalText).replace(/santa\s*(?:\u0301|\x27)s/gu,"santa's");
   if (!holiday.includes("from november 20th to december 19th, only santa's christmas menu will be served from 2:30pm friday and saturday")) fail("Seasonal override changed");
   const identity = norm(extractHtmlVisibleText(contact.body));
   if (!identity.includes("brolæggerstræde 8, 1211 københavn k")) fail("Restaurant address changed");
