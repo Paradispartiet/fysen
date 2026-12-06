@@ -202,6 +202,79 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "website": "https://asylet.no/",
     "galleryUrl": "https://asylet.no/"
   },
+  "bislett-kebab-house-manglerud-oslo": {
+    "checkedAt": "2026-12-06",
+    "cuisine": "Kebab og hurtigmat",
+    "email": "kontakt@bkh.no",
+    "website": "https://www.bislettkebabhouse.no/",
+    "phone": "+4722468044",
+    "name": "Bislett Kebab House Manglerud",
+    "address": "Plogveien 6, 0679 Oslo",
+    "source": "https://www.manglerudsenter.no/butikker-og-tjenester/bislett-kebab-house",
+    "description": "Kebab, shawarma, burgere og vegetarretter på Manglerud Senter, med inngang fra utsiden i underetasjen.",
+    "phoneSource": "https://www.semeny.no/public/sted/bislettkebabhousemanglerud",
+    "hours": [
+      {
+        "days": "Mandag–søndag",
+        "time": "10.00–23.00"
+      }
+    ],
+    "hoursNote": "Lokal ukeplan bekreftet av senteret og kjedens avdelingsside. Telefon og e-post er felles kontaktopplysninger, ikke dokumentert direkte lokalnummer."
+  },
+  "bislett-kebab-house-tveita-oslo": {
+    "checkedAt": "2026-12-06",
+    "cuisine": "Kebab og hurtigmat",
+    "email": "kontakt@bkh.no",
+    "website": "https://www.bislettkebabhouse.no/",
+    "phone": "+4722468044",
+    "name": "Bislett Kebab House Tveita",
+    "address": "Tvetenveien 150, 0671 Oslo",
+    "source": "https://www.tveitasenter.no/butikker-og-tjenester/bislett-kebab-house",
+    "description": "Kebabrestaurant i underetasjen på Tveita Senter, med shawarma, burgere og vegetaralternativer.",
+    "hours": [
+      {
+        "days": "Mandag–søndag",
+        "time": "10.00–23.00"
+      }
+    ],
+    "hoursNote": "Lokal ukeplan og telefon bekreftet av senteret. Telefon og e-post er felles kontaktopplysninger; e-post fra kjedens kontaktside."
+  },
+  "bislett-kebab-house-bislett-oslo": {
+    "checkedAt": "2026-12-06",
+    "cuisine": "Kebab og hurtigmat",
+    "email": "kontakt@bkh.no",
+    "website": "https://www.bislettkebabhouse.no/",
+    "phone": "+4722468044",
+    "name": "Bislett Kebab House Bislett",
+    "address": "Hegdehaugsveien 2, 0167 Oslo",
+    "source": "https://www.bislettkebabhouse.no/our-stores",
+    "description": "Kjedens avdeling ved Bislett i Hegdehaugsveien, med kebab, burgere, pizza og vegetarretter.",
+    "phoneSource": "https://semeny.no/public/sted/bislettkebabhousebislett1",
+    "hoursNote": "Telefon og e-post er felles kontaktopplysninger. Avdelingssidens tekstuttrekk knytter ikke alle ukeplanene entydig til avdelingene; lokal åpningstid er derfor ikke registrert."
+  },
+  "bislett-kebab-house-linderud-oslo": {
+    "checkedAt": "2026-12-06",
+    "cuisine": "Kebab og hurtigmat",
+    "email": "kontakt@bkh.no",
+    "website": "https://www.bislettkebabhouse.no/",
+    "phone": "+4722468044",
+    "name": "Bislett Kebab House Linderud",
+    "address": "Trondheimsveien 320, 0593 Oslo",
+    "source": "https://www.bislettkebabhouse.no/our-stores",
+    "description": "Kebabrestaurant på Linderud, med kjedens utvalg av kebab, burgere, pizza og vegetarretter.",
+    "phoneSource": "https://www.semeny.no/public/sted/581bislettkebabhouselinderud",
+    "hoursNote": "Telefon og e-post er felles kontaktopplysninger. Full lokal ukeplan er ikke entydig bekreftet."
+  },
+  "illegal-burger-mollergata-oslo": {
+    "name": "Illegal Burger Møllergata",
+    "address": "Møllergata 23, 0179 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.semeny.no/public/sted/illegalburgermollergata",
+    "cuisine": "Hamburgere",
+    "description": "Burgerrestaurant i Møllergata med kjøttburgere, vegetar- og veganske alternativer, grillede poteter og flere typer dressing.",
+    "phone": "+4722203302",
+    "hoursNote": "Full lokal ukeplan er ikke bekreftet. Tidligere nettadresse illegalburgeroslo.no viser en midlertidig hosting-side og registreres ikke som aktiv restaurantnettside."
+  },
   "brasserie-blanche-oslo": {
     name: "Brasserie Blanche", address: "Josefines gate 23, 0351 Oslo",
     checkedAt: "2026-12-06", source: "https://blanche.no/",
