@@ -9,7 +9,9 @@ def load(p): return json.loads(p.read_text(encoding="utf-8"))
 def sha(b): return hashlib.sha256(b).hexdigest()
 def norm(s): return " ".join(re.sub(r"[\W_]+"," ",unicodedata.normalize("NFKC",s).lower()).split())
 def main():
-    archive,reportfile,output=map(Path,sys.argv[1:])
+    need(len(sys.argv) in (4,5),"Invalid argument count")
+    archive,reportfile,output=map(Path,sys.argv[1:4])
+    selector=sys.argv[4] if len(sys.argv)==5 else None
     need(not output.exists(),"Output exists")
     meta=load(archive/"manifest.json"); raw=(archive/"index.json.gz").read_bytes()
     need(len(raw)==meta["bytes"] and sha(raw)==meta["sha256"],"Archive digest mismatch")
@@ -21,10 +23,14 @@ def main():
     review=load(Path(__file__).resolve().parents[1]/"docs/nordic-wave-4-corrected-subset-2026-12-03.json")
     report=load(reportfile)
     need(review["status"]=="manual-source-review-only-not-production" and report["status"]=="reviewed-subset-not-published" and report["publication"]=="none","Invalid proof state")
-    need(len(review["restaurants"])==len(report["restaurants"])==2,"Invalid scope")
+    scope={"matarkjallarinn-adalstraeti-reykjavik":(38,2),"tennstopet-dalagatan-stockholm":(27,1)}
+    need(selector is None or selector in scope,"Invalid restaurant selector")
+    selected=[r for r in review["restaurants"] if selector is None or r["restaurantSlugCandidate"]==selector]
+    selected_slugs={r["restaurantSlugCandidate"] for r in selected}
+    need(len(selected)==len(report["restaurants"])==(1 if selector else 2) and selected_slugs=={r["restaurantSlug"] for r in report["restaurants"]},"Invalid scope")
     evidence=[]; times=[]; now=datetime.now(timezone.utc)
     expected={"matarkjallarinn-adalstraeti-reykjavik":38,"tennstopet-dalagatan-stockholm":27}
-    for r in review["restaurants"]:
+    for r in selected:
         slug=r["restaurantSlugCandidate"]; count=0
         need(slug in expected,"Unexpected restaurant")
         reports=[x for x in report["restaurants"] if x["restaurantSlug"]==slug]
@@ -58,7 +64,7 @@ def main():
             evidence.append({"slug":slug,"url":menu["source"],"rawSha256":proof["rawSha256"],"observedAt":proof["observedAt"]})
         need(count==expected[slug],"Unexpected staged count")
     need(max(times)-min(times)<=timedelta(minutes=10),"Incoherent source snapshot")
-    for key,n in (("restaurants",2),("sources",3),("items",65)):
+    for key,n in (("restaurants",len(selected)),("sources",sum(scope[k][1] for k in selected_slugs)),("items",sum(scope[k][0] for k in selected_slugs))):
         need(len(new[key])==len(old[key])+n and new[key][:len(old[key])]==old[key],"Append invariant failed")
     raw=gzip.compress(json.dumps(new,ensure_ascii=False,separators=(",",":")).encode(),compresslevel=9,mtime=0)
     need(len(raw)<=4*1024*1024,"Reader size limit")
