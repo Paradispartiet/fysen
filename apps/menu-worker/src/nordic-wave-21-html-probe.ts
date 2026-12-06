@@ -172,14 +172,29 @@ function hermans(html:string,m:Menu,corroboration?:string){
   });
  }
  validate(m,3);assert(m.service==="desserts","Unknown Hermans service");
- const scope=ls.slice(0,ls.indexOf("raw treats"));
- for(const r of m.items){
-  const label=norm(r.name);
-  const hits=scope.flatMap((v,i)=>v===label||norm(v+" "+(scope[i+1]??""))===label?[i]:[]);
-  assert(hits.length===1,"Missing dessert heading "+r.name);
-  const i=hits[0]!;
-  const prices=scope.slice(i+1,i+5).filter(v=>/^\d+\s*kr$/u.test(v));
-  assert(prices.length===1&&prices[0]===r.priceMinor/100+" kr","Changed dessert price "+r.name);
+ // Join only bounded, adjacent pieces of a reviewed heading. A slash with
+ // a line break is typography, not a different cake or portion.
+ const dessertTitle=(v:string)=>norm(v).replace(/\s*\/\s*/gu,"/");
+ const boundary=ls.flatMap((v,i)=>dessertTitle(v)==="raw treats"?[i]:[]);
+ assert(boundary.length===1,"Missing or ambiguous unpriced dessert boundary");
+ const scope=ls.slice(0,boundary[0]!);
+ const headings=m.items.map(r=>{
+  const label=dessertTitle(r.name);
+  const hits=scope.flatMap((v,i)=>{
+   if(dessertTitle(v)===label)return [{start:i,end:i+1}];
+   if(i+1<scope.length&&dessertTitle(v+" "+scope[i+1])===label)return [{start:i,end:i+2}];
+   return [];
+  });
+  assert(hits.length===1,"Missing or ambiguous dessert heading "+r.name);
+  return {r,...hits[0]!};
+ }).sort((a,b)=>a.start-b.start);
+ const amount=/^\d+\s*kr$/u;
+ assert(scope.filter(v=>amount.test(v)).length===m.items.length,"Unexpected dessert price count");
+ for(const [i,h] of headings.entries()){
+  const next=headings[i+1]?.start??scope.length;
+  assert(h.end<=next,"Overlapping dessert headings");
+  const prices=scope.slice(h.end,next).filter(v=>amount.test(v));
+  assert(prices.length===1&&prices[0]===h.r.priceMinor/100+" kr","Changed dessert price "+h.r.name);
  }
  return m.items.map(r=>({...r,priceScope:"individual",activationBlocked:"freshness-and-address-review-required"}));
 }
