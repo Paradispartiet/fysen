@@ -147,9 +147,10 @@ function parse(html:string,menus:Menu[]){
   for(const [i,row] of w.items.entries()){
    const p=prices[i]!;
    const title=norm(row.name);
-   const preceding=weekly.slice(start,p.index).trim();
+   const pos=p.index!;
+   const preceding=weekly.slice(start,pos).trim();
    assert(preceding.startsWith(title+" ")&&Number(p[1])*100===row.priceMinor,"Changed weekly dish or price: "+row.name);
-   start=p.index+p[0].length;
+   start=pos+p[0].length;
   }
   assert(!weekly.slice(start).trim(),"Unexpected trailing weekly card content");
  });
