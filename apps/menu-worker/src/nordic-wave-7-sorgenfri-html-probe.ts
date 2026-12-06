@@ -8,7 +8,11 @@ type Review = { status: string; restaurants: { restaurantSlugCandidate: string; 
 const slug = "cafe-sorgenfri-brolaeggerstraede-kobenhavn";
 const source = "https://cafesorgenfri.dk/danish-smorrebrod-lunch-copenhagen/";
 const seasonalSource = "https://cafesorgenfri.dk/christmas/";
+const contactSource = "https://cafesorgenfri.dk/contact/";
+const activationHold = "christmas-overrides-and-group-service-review-required";
 const norm = (s: string) => s.normalize("NFKC").replace(/[’‘´]/gu, "'").replace(/[–—]/gu, "-").replace(/\s+/gu, " ").trim().toLowerCase();
+// Restrict possessive normalization to the observed Santa heading.
+const heading = (s: string) => norm(s).replace(/^santa\s*[\u0301\x27]s platter$/u, "santa's platter");
 const amount = /^(\d{1,4})[,.][-–]$/u;
 const blocks = [
   { section: "Seaside", end: "Countryside", groups: [
@@ -35,8 +39,8 @@ function reconcile(text: string, rows: readonly Row[]) {
   if (rows.length !== 23 || rows.some(r => r.publishEligible !== false || !Number.isSafeInteger(r.priceMinor) || r.priceMinor <= 0)) fail("Invalid review scope");
   const result: (Row & { sourceTitle: string })[] = [];
   for (const block of blocks) {
-    const start = lines.indexOf(norm(block.section));
-    const end = lines.indexOf(norm(block.end), start + 1);
+    const start = lines.findIndex(l => heading(l) === heading(block.section));
+    const end = lines.findIndex((l,i) => i > start && heading(l) === heading(block.end));
     if (start < 0 || end <= start || lines.lastIndexOf(norm(block.section)) !== start) fail("Changed section boundaries: " + block.section);
     const actual = lines.slice(start + 1, end);
     const reviewed = rows.filter(r => norm(r.section) === norm(block.section));
@@ -81,7 +85,10 @@ function selfTest(rows: readonly Row[]) {
   }
   const fixture = lines.join("\n");
   if (reconcile(fixture, rows).length !== 23) fail("Fixture row count");
-  for (const changed of [fixture.replace("104,-", "105,-"), fixture.replace("Ask waiter", "100,-"), fixture.replace("Marinated herring", "Different herring")]) {
+  for (const alias of ["Santa´s platter", "Santa ́s platter", "Santa’s platter"]) {
+    if (reconcile(fixture.replace("Santa's platter", alias), rows).length !== 23) fail("Possessive heading fixture");
+  }
+  for (const changed of [fixture.replace("Santa's platter", "Santa's menu"), fixture.replace("104,-", "105,-"), fixture.replace("Ask waiter", "100,-"), fixture.replace("Marinated herring", "Different herring")]) {
     if (changed === fixture) fail("Invalid negative fixture");
     let rejected = false;
     try { reconcile(changed, rows); } catch { rejected = true; }
@@ -102,11 +109,22 @@ async function main() {
   const fetchPage = (url: string) => client.fetchSource({url, userAgent: "FysenMenuBot/0.1", etag: null, lastModified: null});
   const page = await fetchPage(source);
   const seasonal = await fetchPage(seasonalSource);
-  if (page.kind !== "content" || seasonal.kind !== "content") throw new Error("Source unavailable");
+  const contact = await fetchPage(contactSource);
+  if (page.kind !== "content" || seasonal.kind !== "content" || contact.kind !== "content") throw new Error("Source unavailable");
   const text = extractHtmlVisibleText(page.body);
   const seasonalText = extractHtmlVisibleText(seasonal.body);
   if (!norm(text).includes("our menu") || !norm(seasonalText).includes("christmas")) fail("Source identity missing");
-  const items = reconcile(text, ordinary.items);
+  const holiday = norm(seasonalText).replace(/santa\s*[\u0301\x27]s/gu,"santa's");
+  if (!holiday.includes("from november 20th to december 19th, only santa's christmas menu will be served from 2:30pm friday and saturday")) fail("Seasonal override changed");
+  const identity = norm(extractHtmlVisibleText(contact.body));
+  if (!identity.includes("brolæggerstræde 8, 1211 københavn k")) fail("Restaurant address changed");
+  if (!identity.includes("closed 23 - 24 - 25 - 26 & 27/12 as well 31/12 & 1/1")) fail("Holiday closure notice changed");
+  const items = reconcile(text, ordinary.items).map(r => ({...r,
+    activationBlocked:activationHold,
+    priceScope:r.portion==="per slice"?"per-slice":"individual",
+    seasonalOverride:{from:"2026-11-20",through:"2026-12-19",days:[5,6],start:"14:30",timezone:"Europe/Copenhagen",exclusiveMenu:"santa-christmas-menu"},
+    closureNotice:"23-27/12;31/12;1/1",
+  }));
   // This is source reconciliation only. The Christmas service calendar can
   // override ordinary availability; never emit these rows as publishable.
   console.log(JSON.stringify({
@@ -114,6 +132,7 @@ async function main() {
     restaurants: [{restaurantSlug: slug, city: restaurant.city, currency: "DKK", service: ordinary.service, sourceUrl: source, observedAt: page.fetchedAt, rawSha256: page.rawSha256, items,
       availability: "unresolved-seasonal-service-overrides",
       seasonalSource: {url: seasonalSource, rawSha256: seasonal.rawSha256, observedAt: seasonal.fetchedAt},
+      identityProof: {url:contactSource,rawSha256:contact.rawSha256,observedAt:contact.fetchedAt},
       heldSeasonalCount: christmas.items.length}],
   }, null, 2));
 }
