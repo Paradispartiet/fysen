@@ -32,7 +32,7 @@ const waves=[
  [21,1507,43,["html"]],
  [22,1509,119,["html","trattorian-pdf"]],
  [23,1510,79,["html"]],
- [24,1512,59,["fjallkonan-html"]],
+ [24,1512,59,["fjallkonan-html","hommage-html"]],
  [25,1514,33,["rioni-html"]],
 ];
 const args=process.argv.slice(2);
