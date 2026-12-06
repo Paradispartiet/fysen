@@ -115,7 +115,7 @@ function kbSunday(html:string,m:Menu){
   const en=scope.filter(v=>/^menu price sek \d+$/u.test(v));
   const r=m.items[0]!;
   if(sv.length!==1||en.length!==1||Number(sv[0]!.match(/\d+/u)![0])*100!==r.priceMinor||Number(en[0]!.match(/\d+/u)![0])*100!==r.priceMinor)fail("Sunday package price changed");
-  return [{...r,priceScope:"two-course-combined",serviceDays:[7],timezone:"Europe/Stockholm"}];
+  return [{...r,priceScope:"two-course-combined",serviceDays:[7],timezone:"Europe/Stockholm",localService:{days:[7],timezone:"Europe/Stockholm"},activationBlocked:"sunday-and-holiday-calendar-review-required"}];
 }
 async function main(){
   const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
