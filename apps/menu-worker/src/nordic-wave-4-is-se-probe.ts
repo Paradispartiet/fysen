@@ -70,9 +70,13 @@ async function tennCheck(bytes:Uint8Array,menu:Menu){
 async function main(){
  const d=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-4-corrected-subset-2026-12-03.json",import.meta.url),"utf8")) as {status:string;restaurants:Restaurant[]};
  if(d.status!=="manual-source-review-only-not-production")fail("Invalid review");
+ const args=process.argv.slice(2);
+ if(args.length>1||args.some(a=>!["matarkjallarinn","tennstopet"].includes(a)))fail("Invalid restaurant selector");
+ const selected=args.length?d.restaurants.filter(r=>r.restaurantSlugCandidate.startsWith(args[0]+"-")):d.restaurants;
+ if(selected.length!==(args.length?1:2))fail("Unexpected selected restaurant scope");
  const client=new HttpMenuClient(), reports=[];
  const state={userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null};
- for(const r of d.restaurants){
+ for(const r of selected){
   const menus=[];
   for(const menu of r.menus){
    if(menu.sourcePage){
