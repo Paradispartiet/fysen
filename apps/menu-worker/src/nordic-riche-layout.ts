@@ -2,7 +2,9 @@
 // using expected price counts. Retain unknown lines for strict reconciliation.
 export function splitRicheFoodBlocks(entries:readonly string[]){
  const first=entries.findIndex(t=>t.startsWith("fransk löksoppa"));
- const ends=entries.flatMap((t,i)=>t==="dammsugare 65"&&i>=first?[i]:[]);
+ // The end marker is a dish identity, not a fixed price. The caller validates
+ // the exact reviewed price separately for each service.
+ const ends=entries.flatMap((t,i)=>/^dammsugare\s*\d+$/u.test(t)&&i>=first?[i]:[]);
  if(first<0||ends.length!==2||entries.filter(t=>t.startsWith("fransk löksoppa")).length!==1)
   throw new Error("Menu boundaries changed");
  const clean=(items:readonly string[])=>items.filter(t=>!(/^\*?ostron är så kallade/u.test(t)||t.startsWith("serveras med smörstekt toast, ägg, syrad lök och syrad grädde")));
