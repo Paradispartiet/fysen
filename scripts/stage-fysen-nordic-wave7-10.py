@@ -329,6 +329,7 @@ def compare(menu,q,count):
         require(all(x.get("priceScope")=="three-course-total" and x.get("activationBlocked")=="seasonal-expiry-review-required" for x in actual),"Missing autumn theatre menu expiry hold")
     if q.get("restaurantSlug")=="konstnarsbaren-smalandsgatan-stockholm" and menu["service"]=="sunday-set-menu":
         require(all(x.get("priceScope")=="two-course-combined" and x.get("localService")=={"days":[7],"timezone":"Europe/Stockholm"} and x.get("activationBlocked")=="sunday-and-holiday-calendar-review-required" for x in actual),"Missing Sunday menu service proof")
+        require(all(x.get("venueHours")=={"start":"13:00","end":"22:00","timezone":"Europe/Stockholm"} and x.get("kitchenClosesBeforeVenueMinutes")==60 and x.get("holidayClosureNotice")==["24-27 December","1-3 January"] for x in actual),"Missing Sunday venue hours or holiday closure evidence")
     if q.get("restaurantSlug")=="emo-kasarmikatu-helsinki" and menu["service"]=="lunch":
         require(all(x.get("activationBlocked")=="ordinary-lunch-during-Christmas-period-unverified" for x in actual),"Missing Christmas lunch hold")
     if q.get("restaurantSlug")=="nyhavns-faergekro-kobenhavn":
@@ -434,6 +435,8 @@ def labels(menu,row,observed):
     if observed.get("seasonalOverride",{}).get("exclusiveMenu")=="santa-christmas-menu":
         result.append("20.11.–19.12.2026: kun Santa-julemeny fredag og lørdag fra 14.30; ordinær tilgjengelighet ikke bekreftet")
         result.append("Oppgitt stengt 23.–27.12., 31.12. og 1.1.")
+    if observed.get("activationBlocked")=="sunday-and-holiday-calendar-review-required":
+        result.append("Oppgitt søndagsåpning 13–22; kjøkkenet stenger én time før. Stengt 24.–27. desember og 1.–3. januar; særskilt menytilgjengelighet ikke bekreftet.")
     if observed.get("activationBlocked")=="weekly-validity-not-stated": result.append("Uke og gyldighetsdato ikke oppgitt; kun dokumentert menyhistorikk")
     if observed.get("closureNotice")=="24 December through 2 January": result.append("Oppgitt stengt 24. desember–2. januar")
     if observed.get("packageOnly") is True: result.append("Kun tillegg til meny")
