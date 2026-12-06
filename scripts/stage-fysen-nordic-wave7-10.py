@@ -145,9 +145,10 @@ SCOPE = [
  (21,"oiva-kallio-helsinki","autumn-theatre-menu",1),
  (9,"koefoed-landgreven-kobenhavn","lunch",22),
  (9,"knut-regeringsgatan-stockholm","brunch",1),
+ (7,"cafe-sorgenfri-brolaeggerstraede-kobenhavn","a-la-carte",23),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
-HISTORICAL_ONLY = [["koefoed-landgreven-kobenhavn","lunch"],["knut-regeringsgatan-stockholm","brunch"],["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
+HISTORICAL_ONLY = [["cafe-sorgenfri-brolaeggerstraede-kobenhavn","a-la-carte"],["koefoed-landgreven-kobenhavn","lunch"],["knut-regeringsgatan-stockholm","brunch"],["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
 LABEL = {"holiday-a-la-carte":"À la carte – juleperiode","autumn-theatre-menu":"Høst- og teatermeny","sunday-set-menu":"Søndagsmeny","a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag","lunch-buffet":"Lunsjbuffé","christmas-weekend":"Julehelgmeny","weekday-lunch-special":"Dagens lunsj","weekend-brunch":"Helgebrunsj"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
@@ -261,6 +262,12 @@ def evidence(directory,wave,slug,menu,currency,city):
         require(c.get("url")==menu["corroboratingSource"] and re.fullmatch(r"[0-9a-f]{64}",c.get("rawSha256","")),"Missing corroborating proof")
         ct=datetime.fromisoformat(c["observedAt"].replace("Z","+00:00"))
         require(ct.tzinfo is not None and timedelta(0)<=now-ct<=timedelta(hours=2) and abs(ct-t)<=timedelta(minutes=10),"Corroborating proof stale or incoherent")
+    if slug=="cafe-sorgenfri-brolaeggerstraede-kobenhavn":
+        for field,url in (("seasonalSource","https://cafesorgenfri.dk/christmas/"),("identityProof","https://cafesorgenfri.dk/contact/")):
+            proof=q.get(field,{})
+            require(proof.get("url")==url and re.fullmatch(r"[0-9a-f]{64}",proof.get("rawSha256","")),"Missing Sorgenfri seasonal or identity source")
+            pt=datetime.fromisoformat(proof["observedAt"].replace("Z","+00:00"))
+            require(pt.tzinfo is not None and timedelta(0)<=now-pt<=timedelta(hours=2) and abs(pt-t)<=timedelta(minutes=10),"Stale or incoherent Sorgenfri source")
     if slug=="lasipalatsi-mannerheimintie-helsinki" and menu["service"]=="christmas-lunch":
         condition=q.get("serviceConditions",{})
         require(condition.get("weekdays")==[1,2,3,4,5] and condition.get("localStart")=="11:00" and condition.get("localEnd")=="15:00" and condition.get("timeZone")=="Europe/Helsinki" and condition.get("exclusiveLunchMenu") is True and condition.get("priceIncludesThreeCourses") is True,"Christmas lunch service proof missing")
@@ -291,6 +298,12 @@ def check_nyhavn(menu,q):
 def compare(menu,q,count):
     require(set(menu)<=MENU_FIELDS,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
+    if q.get("restaurantSlug")=="cafe-sorgenfri-brolaeggerstraede-kobenhavn":
+        require(menu["service"]=="a-la-carte" and q.get("heldSeasonalCount")==5,"Unexpected Sorgenfri service scope")
+        override={"from":"2026-11-20","through":"2026-12-19","days":[5,6],"start":"14:30","timezone":"Europe/Copenhagen","exclusiveMenu":"santa-christmas-menu"}
+        for x in actual:
+            require(x.get("seasonalOverride")==override and x.get("closureNotice")=="23-27/12;31/12;1/1" and x.get("activationBlocked")=="christmas-overrides-and-group-service-review-required","Missing Sorgenfri override or closure hold")
+            require(x.get("priceScope")==("per-slice" if x.get("portion")=="per slice" else "individual"),"Missing Sorgenfri price unit")
     if q.get("restaurantSlug")=="koefoed-landgreven-kobenhavn" and menu["service"]=="lunch":
         require(menu.get("localService")=="11:30–15:00","Unexpected Koefoed lunch hours")
         for x in actual:
@@ -408,6 +421,9 @@ def labels(menu,row,observed):
     if observed.get("preorder")=="email": result.append("Forhåndsbestilling på e-post")
     if observed.get("deposit") is True: result.append("Depositum ved reservasjon")
     if observed.get("branchApplicability"): result.append("Avdelingstilhørighet må bekreftes")
+    if observed.get("seasonalOverride",{}).get("exclusiveMenu")=="santa-christmas-menu":
+        result.append("20.11.–19.12.2026: kun Santa-julemeny fredag og lørdag fra 14.30; ordinær tilgjengelighet ikke bekreftet")
+        result.append("Oppgitt stengt 23.–27.12., 31.12. og 1.1.")
     if observed.get("packageOnly") is True: result.append("Kun tillegg til meny")
     if observed.get("wholePartyRequired") is True: result.append("Må bestilles av hele bordet")
     if observed.get("priceScope")=="per-person-package-addon": result.append("Tillegg til meny, pris per person")
