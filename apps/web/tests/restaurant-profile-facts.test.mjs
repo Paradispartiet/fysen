@@ -212,3 +212,22 @@ test("historic restaurant profiles retain local sources and seasonal exceptions"
   for (const p of [h,e,t]) assert.ok(p.description && p.email && p.website && p.galleryUrl);
   assert.equal(new Set([h.email,e.email,t.email]).size, 3);
 });
+
+test("Dovrehallen, Ekebergrestauranten and Fiskeriet retain distinct local schedules", () => {
+  const d = restaurantProfileFacts["dovrehallen-oslo"];
+  const e = restaurantProfileFacts["ekebergrestauranten-oslo"];
+  const f = restaurantProfileFacts["fiskeriet-youngstorget-oslo"];
+  assert.equal(d.phone, "+4722172101");
+  assert.equal(d.hours.find(row => row.days === "Fredag–lørdag").time, "11.00–02.30");
+  assert.match(d.hoursNote, /Kjøkkenet stenger kl. 22/);
+  assert.equal(e.phone, "+4723242300");
+  assert.equal(e.hours.find(row => row.days === "Søndag").time, "12.00–23.00");
+  assert.match(e.hoursNote, /nyttårsaften/);
+  assert.equal(f.phone, "+4722424540");
+  assert.equal(f.email, "youngstorget@fiskeriet.com");
+  assert.equal(f.hours.find(row => row.days === "Lørdag–søndag").time, "12.00–22.30");
+  assert.match(f.hoursNote, /ikke fiskediskens/);
+  assert.match(f.hoursNote, /Youngstorget 2B/);
+  assert.equal(f.address, "Youngstorget 2, 0181 Oslo");
+  for (const p of [d,e,f]) assert.ok(p.description && p.email && p.website);
+});
