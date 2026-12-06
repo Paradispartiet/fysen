@@ -89,7 +89,7 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
         "time": "Stengt"
       }
     ],
-    "hoursNote": "Kjøkkenet stenger kl. 21.30 mandag–lørdag. Se nettsiden for sesong- og helligdagsavvik.",
+    "hoursNote": "Ordinært stenger kjøkkenet kl. 21.30 mandag–lørdag. November og desember 2026: lunsj mandag–fredag 11.30–14.30, middag mandag–lørdag med bordsetninger 16.30–19.15 og 20.15–23.15; søndag stengt. Reservasjoner i denne perioden kun via e-post.",
     "website": "https://www.engebret-cafe.no/",
     "galleryUrl": "https://www.engebret-cafe.no/"
   },
@@ -187,6 +187,20 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     "hoursNote": "Restaurantens åpningstider, ikke fiskediskens. Kjøkkenet stenger kl. 21.30. Egen nettside oppgir Youngstorget 2B; katalogens adresse 2 beholdes for identitetskobling.",
     "website": "https://www.fiskeriet.net/youngstorget",
     "galleryUrl": "https://www.fiskeriet.net/youngstorget"
+  },
+  "kafe-asylet-gronland-oslo": {
+    "name": "Kafe Asylet",
+    "address": "Grønland 28, 0188 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://asylet.no/",
+    "cuisine": "Norsk tradisjonsmat",
+    "description": "Nabolagskafé i et historisk trehus på Grønland, med smørbrød, lunsjretter, middager og bakgård. Kafeen har vært drevet i huset siden 1993.",
+    "phone": "+4722170939",
+    "phoneSource": "https://www.visitoslo.com/no/servering/asylet",
+    "email": "bestilling@asylet.no",
+    "hoursNote": "Egen nettside oppgir daglig lunsj- og middagsservering, men fullstendige klokkeslett er ikke bekreftet.",
+    "website": "https://asylet.no/",
+    "galleryUrl": "https://asylet.no/"
   },
   "brasserie-blanche-oslo": {
     name: "Brasserie Blanche", address: "Josefines gate 23, 0351 Oslo",
