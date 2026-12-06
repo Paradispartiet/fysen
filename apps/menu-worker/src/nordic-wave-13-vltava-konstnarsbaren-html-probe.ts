@@ -1,4 +1,5 @@
 import {readFileSync} from "node:fs";
+import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
@@ -12,8 +13,10 @@ function lines(html:string){
   return extractHtmlVisibleText(stripExplicitlyHiddenHtmlContent(html)).split("\n").map(norm).filter(Boolean);
 }
 function need(t:string,a:string){if(!t.includes(norm(a)))fail("Missing source condition: "+a);}
+// NFKC converts the spacing acute in the Swedish possessive to a combining mark.
+function heading(s:string){return norm(s).replace(/^kb\s*(?:\u0301|')s klassiker$/u,"kb's klassiker");}
 function one(ls:string[],a:string,from=0){
-  const idx=ls.flatMap((v,i)=>i>=from&&v===norm(a)?[i]:[]);
+  const idx=ls.flatMap((v,i)=>i>=from&&heading(v)===heading(a)?[i]:[]);
   if(idx.length!==1)fail("Missing or ambiguous heading: "+a);
   return idx[0]!;
 }
@@ -107,15 +110,26 @@ function kbWeekly(html:string,m:Menu){
 function kbSunday(html:string,m:Menu){
   validate(m,1);
   const ls=lines(html);kbIdentity(ls);
-  const start=one(ls,"Söndagsklassiker");
+  // A navigation copy of the page title is not a food heading.
+  const $=load(stripExplicitlyHiddenHtmlContent(html));
+  $("script,style,template,noscript,svg,[hidden],[aria-hidden='true']").remove();
+  const titles=$("h1").toArray().filter(e=>norm($(e).text())==="söndagsklassiker");
+  if(titles.length!==1)fail("Missing or ambiguous Sunday page heading");
+  const start=one(ls,"Toast Skagen");
   const end=one(ls,"Öppettider",start+1);
-  const scope=ls.slice(start+1,end);
-  one(scope,"Toast Skagen");one(scope,"Wallenbergare");
+  const scope=ls.slice(start,end);
+  one(scope,"Wallenbergare",1);
+  need(scope.join(" "),"Med löjrom från Bottenviken");
+  need(scope.join(" "),"Serveras med gröna ärtor, rårörda lingon, brynt smör och potatispuré");
   const sv=scope.filter(v=>/^menypris \d+ kr$/u.test(v));
   const en=scope.filter(v=>/^menu price sek \d+$/u.test(v));
   const r=m.items[0]!;
   if(sv.length!==1||en.length!==1||Number(sv[0]!.match(/\d+/u)![0])*100!==r.priceMinor||Number(en[0]!.match(/\d+/u)![0])*100!==r.priceMinor)fail("Sunday package price changed");
-  return [{...r,priceScope:"two-course-combined",serviceDays:[7],timezone:"Europe/Stockholm",localService:{days:[7],timezone:"Europe/Stockholm"},activationBlocked:"sunday-and-holiday-calendar-review-required"}];
+  need(ls.join(" "),"Söndag: 13.00-22.00");
+  need(ls.join(" "),"köket stänger en timme innan stängning");
+  need(ls.join(" "),"24- 27 december: Stängd");
+  need(ls.join(" "),"1-3 januari: Stängd");
+  return [{...r,priceScope:"two-course-combined",serviceDays:[7],timezone:"Europe/Stockholm",localService:{days:[7],timezone:"Europe/Stockholm"},venueHours:{start:"13:00",end:"22:00",timezone:"Europe/Stockholm"},kitchenClosesBeforeVenueMinutes:60,holidayClosureNotice:["24-27 December","1-3 January"],activationBlocked:"sunday-and-holiday-calendar-review-required"}];
 }
 async function main(){
   const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
