@@ -17,8 +17,12 @@ def build(original, expected_sha256, output):
         raise FileExistsError('Preview output already exists')
     previews = []
     with Image.open(io.BytesIO(data)) as source:
-        if source.format != 'JPEG':
-            raise ValueError('Expected JPEG original')
+        # Camera JPEGs with an MPF segment may be detected as MPO by Pillow.
+        # Only render the primary image; preserve every byte of the original.
+        source_format = source.format
+        if not data.startswith(b'\xff\xd8\xff') or source_format not in ('JPEG', 'MPO'):
+            raise ValueError(f'Expected JPEG-family original; detected {source_format}')
+        source.seek(0)
         image = ImageOps.exif_transpose(source).convert('RGB')
         for limit in (640, 1280):
             preview = image.copy()
@@ -30,7 +34,7 @@ def build(original, expected_sha256, output):
             preview.save(buf, 'WEBP', **options)
             blob = buf.getvalue()
             previews.append((blob, {'file': f'preview-{limit}.webp', 'width': preview.width, 'height': preview.height, 'bytes': len(blob), 'sha256': hashlib.sha256(blob).hexdigest()}))
-    result = {'originalSha256': expected_sha256, 'originalBytes': len(data), 'treatment': 'resized without cropping; EXIF orientation applied; WebP compression', 'previews': [meta for _, meta in previews]}
+    result = {'originalSha256': expected_sha256, 'originalBytes': len(data), 'originalFormat': source_format, 'primaryFrame': 0, 'treatment': 'resized without cropping; EXIF orientation applied; WebP compression', 'previews': [meta for _, meta in previews]}
     output.mkdir(parents=True, exist_ok=False)
     try:
         for blob, meta in previews:
