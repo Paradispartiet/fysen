@@ -11,7 +11,7 @@ const norm=(s:string)=>s.normalize("NFKC").replace(/[’‘´]/gu,"'").replace(/
 const flat=(s:string)=>norm(s).replace(/\n/gu," ");
 // NFKC can decompose a spacing acute accent into whitespace plus U+0301.
 // Normalize only the restaurant possessive in a menu heading.
-const koeHeading=(s:string)=>flat(s).replace(/^koefoed\s*[\u0301\x27]s\b/u,"koefoed\x27s");
+const koeHeading=(s:string)=>flat(s).replace(/^koefoed\s*(?:\u0301|\x27)s\b/u,"koefoed\x27s");
 function fail(s:string):never { throw new Error(s); }
 const dk=/\b(\d{1,4})\s*,\s*-/gu;
 const is=/\b(\d{1,3}(?:\.\d{3})+)\s*(?:kr\.?)?(?=\s*(?:per person\b|$|\n))/gmu;
