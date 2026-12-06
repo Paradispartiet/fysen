@@ -411,8 +411,11 @@
         }
       ],
       "notes": [
-        "Indexed food prices only; not a direct current menu verification. Unpriced changing duck and fish specials and alcohol-inclusive KTC excluded. Confirm street address and canonical registry match."
-      ]
+        "Indexed food prices only; not a direct current menu verification. Unpriced changing duck and fish specials and alcohol-inclusive KTC excluded. Confirm street address and canonical registry match.",
+        "2026-12-06: official contact page confirms address and seasonal closure; web menu agrees with 20 reviewed prices. Preserve original review scope; fresh hash and archive deduplication required."
+      ],
+      "address": "Krukmakargatan 22, 118 51 Stockholm, Sweden",
+      "addressSource": "https://hommage.se/hitta-hit/"
     }
   ],
   "heldSources": [
