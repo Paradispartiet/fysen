@@ -194,3 +194,21 @@ test("Brasserie Blanche is not confused with Brasserie France", () => {
   assert.equal(findRestaurantProfileFacts({ slug: "brasserie-blanche-oslo", name: "Brasserie France", address: facts.address }), undefined);
   assert.equal(findRestaurantProfileFacts({ slug: "brasserie-blanche-oslo", name: facts.name, address: "Øvre Slottsgate 16, 0157 Oslo" }), undefined);
 });
+
+test("historic restaurant profiles retain local sources and seasonal exceptions", () => {
+  const h = restaurantProfileFacts["brasserie-hansken-oslo"];
+  const e = restaurantProfileFacts["engebret-cafe-oslo"];
+  const t = restaurantProfileFacts["theatercafeen-oslo"];
+  assert.deepEqual(h.hours, [{ days: "Tirsdag–fredag", time: "11.30–23.00" }, { days: "Lørdag", time: "13.00–23.00" }]);
+  assert.match(h.hoursNote, /Søndag og mandag er ikke oppgitt/);
+  assert.equal(h.phone, "+4722426088");
+  assert.equal(e.phone, "+4722822525");
+  assert.match(e.hoursNote, /21.30/);
+  assert.equal(e.hours.find(row => row.days === "Søndag").time, "Stengt");
+  assert.equal(t.phone, "+4722824050");
+  assert.equal(t.hours.find(row => row.days === "Søndag").time, "16.00–22.00");
+  assert.match(t.hoursNote, /24–26/);
+  assert.match(t.hoursNote, /25. desember 2026–3. januar 2027/);
+  for (const p of [h,e,t]) assert.ok(p.description && p.email && p.website && p.galleryUrl);
+  assert.equal(new Set([h.email,e.email,t.email]).size, 3);
+});
