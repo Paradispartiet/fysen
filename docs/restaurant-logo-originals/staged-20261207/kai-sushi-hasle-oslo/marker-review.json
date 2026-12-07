@@ -1,0 +1,12 @@
+{
+  "source": "docs/restaurant-logo-originals/staged-20261207/kai-sushi-hasle-oslo/logo.jpg",
+  "sourceSha256": "266cad9c49dc17b5aeecd36b94a3adb87919440810f45bdb9f3b457ef5c45ac7",
+  "derivative": "docs/restaurant-logo-originals/staged-20261207/kai-sushi-hasle-oslo/marker.png",
+  "sha256": "d9eecaf10a615603252c52da1ea4938709ddd46ca888b9f73e446acd6f457e3b",
+  "width": 128,
+  "height": 128,
+  "transformation": "contain downscale, full framing, no crop, PNG",
+  "activation": false,
+  "rights": "pending",
+  "visualAcceptance": "pending"
+}
