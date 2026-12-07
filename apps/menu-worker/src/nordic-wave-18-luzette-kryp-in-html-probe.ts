@@ -4,7 +4,7 @@ import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 import {splitLuzetteLunch,independentServiceResults,luzetteRequirements} from "./nordic-service-layout.js";
 
-type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
+type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;validFrom?:string;validUntil?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
 type Review={status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;menus:Menu[]}[]};
 const norm=(s:string)=>s.normalize("NFKC").replace(/[‘’´]/gu,"'").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
@@ -48,9 +48,9 @@ function kryp(html:string,m:Menu){
 type Entry={section:string;text:string};
 function luzette(html:string,menus:Menu[],observedAt:string){
  const shared=unique(menus,m=>m.service==="lunch-and-dinner","shared"),lunch=unique(menus,m=>m.service==="lunch","lunch"),dinner=unique(menus,m=>m.service==="dinner","dinner"),breakfast=unique(menus,m=>m.service==="breakfast","breakfast"),weekly=unique(menus,m=>m.service==="weekly-lunch","weekly");
- [[shared,21],[lunch,3],[dinner,5],[breakfast,13],[weekly,8]].forEach(([m,n])=>validate(m as Menu,n as number));
+ [[shared,21],[lunch,3],[dinner,2],[breakfast,13],[weekly,8]].forEach(([m,n])=>validate(m as Menu,n as number));
  const $=clean(html),full=norm(extractHtmlVisibleText($.html()));
- need(full,"Centralplan 25");need(full,"111 20 Stockholm");need(full,"måndag - fredag 07.30-10.00");
+ need(full,"Centralplan 25");need(full,"111 20 Stockholm");assert(/måndag\s*-\s*fredag\s+07\.30\s*-\s*10\.00/u.test(full),"Missing exact breakfast service hours");
  const raw=$("li").toArray().filter(e=>$(e).find("li").length===0).map(e=>{
   const c=$(e).clone();const header=norm(c.find("h3").text());c.find("h3").remove();
   c.find("br").replaceWith(" ");
@@ -65,8 +65,11 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   return out;
  }
  const l=entries(raw.slice(a,b)),f=entries(raw.slice(b,c)),e=entries(raw.slice(c,d));
+ // The evening panel groups the five reviewed starters under Snacks.
+ // Keep that exception limited to these exact dish identities, and reject unknown priced rows.
+ const eveningStarterNames=new Set(["Ravioli med Karljohansvamp och ricotta","Steak tartar","Paté maison","Sotad tonfisk","Kokta havskräftor"]);
  const aliases:Record<string,string>={"Rosette de Lyon":"En assiett med Rosette de Lyon","Ravioli med Karljohansvamp och ricotta":"Ravioli","Glass eller sorbet":"En kula glass eller sorbet"};
- function matchRows(scope:Entry[],rows:Row[]){
+ function matchRows(scope:Entry[],rows:Row[],evening=false){
   const used=new Set<Entry>();
   const out:Row[]=[];
   for(const r of rows){
@@ -74,9 +77,9 @@ function luzette(html:string,menus:Menu[],observedAt:string){
    const candidate=scope.filter(x=>{
     const t=x.text.replace("à l'oignon","a l'oignon");
     const section=norm(r.section);
-    if(x.section!==section)return false;
+    if(x.section!==section&&!(evening&&x.section==="snacks"&&section==="förrätter"&&eveningStarterNames.has(r.name)))return false;
     if(r.name==="Tryffel")return t.startsWith("omelett ")&&t.includes("med tryffel +95");
-    if(r.section==="Plat du jour v. 49")return t.startsWith(norm(({Monday:"Måndag",Tuesday:"Tisdag",Wednesday:"Onsdag",Thursday:"Torsdag",Friday:"Fredag",Saturday:"Lördag",Sunday:"Söndag"} as Record<string,string>)[r.portion??""]??"")+" "+name);
+    if(r.section==="Plat du jour v. 50")return t.startsWith(norm(({Monday:"Måndag",Tuesday:"Tisdag",Wednesday:"Onsdag",Thursday:"Torsdag",Friday:"Fredag",Saturday:"Lördag",Sunday:"Söndag"} as Record<string,string>)[r.portion??""]??"")+" "+name);
     if(!(t===name||t.startsWith(name+" ")||t.startsWith(name+",")))return false;
     if(r.name==="Ravioli med Karljohansvamp och ricotta"&&!t.includes("karljohansvamp och ricotta"))return false;
     if(r.section==="Frukostmeny"&&r.portion){
@@ -101,12 +104,12 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   return out;
  }
  const {ordinary,weekly:weeklyEntries}=splitLuzetteLunch(l);
- assert(weekly.sourceDeclaredWeek===49&&weekly.validFrom==="2026-11-30"&&weekly.validUntil==="2026-12-06","Invalid weekly scope");
+ assert(weekly.sourceDeclaredWeek===50&&weekly.validFrom==="2026-12-07"&&weekly.validUntil==="2026-12-13","Invalid weekly scope");
  const now=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
  const currentWeek=now>=weekly.validFrom&&now<=weekly.validUntil;
  const checks=[
   {id:"lunch",run:()=>matchRows(ordinary,[...shared.items,...lunch.items])},
-  {id:"dinner",run:()=>matchRows(e,[...shared.items,...dinner.items])},
+  {id:"dinner",run:()=>matchRows(e,[...shared.items,...dinner.items],true)},
   {id:"breakfast",run:()=>matchRows(f,breakfast.items)},
   ...(currentWeek?[{id:"weekly-lunch",run:()=>matchRows(weeklyEntries,weekly.items)}]:[])
  ];
@@ -120,25 +123,27 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   return true;
  });
  const dayNames=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
- const services=verified.map(m=>({service:m.service,items:m.items.flatMap(r=>{
+ const services=verified.map(m=>({service:m.service,...(m===weekly?{validFrom:weekly.validFrom,validUntil:weekly.validUntil}:{}),items:m.items.flatMap(r=>{
   let validity:{validFrom:string;validUntil:string}|undefined;
   if(m===weekly){
    const i=dayNames.indexOf(r.portion??"");
-   const date=i<0?null:new Date(Date.UTC(2026,10,30+i)).toISOString().slice(0,10);
+   const date=i<0?null:new Date(Date.UTC(2026,11,7+i)).toISOString().slice(0,10);
    validity={validFrom:date??weekly.validFrom!,validUntil:date??weekly.validUntil!};
-   if(now>validity.validUntil){held.push({...r,...validity,reason:"expired-weekly-observation"});return [];}
+   assert(i<0||r.validFrom===validity.validFrom&&r.validUntil===validity.validUntil,"Changed daily date");
   }
-  return [{...r,...validity,priceScope:r.name==="Tryffel"?"supplement":r.portion==="per piece"?"per-piece":r.portion==="1 piece"||r.portion==="3 pieces"?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===breakfast?{localService:{days:[1,2,3,4,5],start:"07:30",end:"10:00",timezone:"Europe/Stockholm"}}:{})}];
+  return [{...r,...validity,...(m===weekly?{sourceDeclaredWeek:50,activationBlocked:"dated-weekly-observation-not-current-availability"}:{}),priceScope:r.name==="Tryffel"?"supplement":r.portion==="per piece"?"per-piece":r.portion==="1 piece"||r.portion==="3 pieces"?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===breakfast?{localService:{days:[1,2,3,4,5],start:"07:30",end:"10:00",timezone:"Europe/Stockholm"}}:{})}];
  })}));
  return {services,held,errors};
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
  assert(review.status==="manual-source-review-only-not-production","Invalid review status");
+ const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-luzette-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+ assert(refreshed.status==="manual-source-review-only-not-production"&&refreshed.restaurants.length===1&&refreshed.restaurants[0]?.restaurantSlugCandidate==="luzette-centralplan-stockholm","Invalid Luzette revision");
  const client=new HttpMenuClient(),restaurants:object[]=[],held:object[]=[],errors:object[]=[];
  for(const s of [{slug:"luzette-centralplan-stockholm",url:"https://luzette.se/meny/"},{slug:"kryp-in-prastgatan-stockholm",url:"https://gamlastan.restaurangkrypin.se/meny"}]){
   try{
-   const r=unique(review.restaurants,r=>r.restaurantSlugCandidate===s.slug&&r.currency==="SEK",s.slug);
+   const r=unique((s.slug.startsWith("luzette")?refreshed:review).restaurants,r=>r.restaurantSlugCandidate===s.slug&&r.currency==="SEK",s.slug);
    assert(r.menus.every(m=>m.source===s.url),"Unexpected reviewed source");
    const response=await client.fetchSource({url:s.url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    assert(response.kind==="content","Source unavailable");
