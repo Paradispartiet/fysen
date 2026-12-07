@@ -22,6 +22,8 @@ function getBlocks(html:string){
  // Retain inactive menu tabs: these are intentional alternate service panels.
  $("script,style,template,noscript,svg").remove();
  $("h3,h4").each((_,e)=>{$(e).replaceWith($("<div>").text("fysenheading "+$(e).text()));});
+ // Preserve boundaries between inline dish labels, descriptions and amounts.
+ $("strong,b,span").each((_,e)=>{$(e).append(" ");});
  const blocks:Block[]=[];
  for(const l of extractHtmlVisibleText($.html()).split("\n").map(norm).filter(Boolean)){
   if(l.startsWith("fysenheading "))blocks.push({heading:l.slice("fysenheading ".length),lines:[]});
@@ -44,6 +46,7 @@ const aliases:Record<string,string[]>={
  "Laugier spéciale nr 2":["laugier spéciale nr 2","laugier speciale n.2"],
  "Royale nr 3":["royale nr 3","royale n.3"],
  "Smögenräkor":["smögen räkor","smögenräkor"],
+ "Räkor":["räkor kokta"],
  "B.A.R:s egenrökta räkor":["b.a.r:s egenrökta räkor","b.a.r.s egenrökta räkor"],
  "Krabba":["1/2 krabba"],"Hummer":["1/2 hummer"],
  "B.A.R:s skaldjursfat royal":["b.a.r.s skaldjursfat royal"],
@@ -104,7 +107,7 @@ function verifyGroup(text:string,rows:Row[],service:"lunch"|"dinner"){
 function parse(html:string,menus:Menu[]){
  const get=(s:string)=>{const m=menus.find(m=>m.service===s&&m.source===source);assert(m,"Missing reviewed service: "+s);return m;};
  const shared=get("lunch-and-dinner"),d=get("dinner"),l=get("lunch"),w=get("weekly-lunch");
- validate(shared,37);validate(d,24);validate(l,8);validate(w,3);
+ validate(shared,36);validate(d,25);validate(l,9);validate(w,3);
  const text=norm(extractHtmlVisibleText(html));
  need(text,"Blasieholmsgatan 4A");need(text,"111 48 Stockholm");
  need(text,"onsdag till fredag från 11:30");need(text,"21 dec.-5 jan.");need(text,"stängt");
@@ -165,7 +168,7 @@ function parse(html:string,menus:Menu[]){
  return {errors,services:approved.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.section==="Såser"||r.section==="Tillbehör"||r.name==="Chokladsås"?"supplement":r.portion==="per piece"?"per-piece":r.portion?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===l||m===w||m===shared?{lunchService:{days:[3,4,5],start:"11:30",end:"unverified",timezone:"Europe/Stockholm"}}:{}),seasonalClosure:{from:"2026-12-21",through:"2027-01-05"},activationBlocked:m===w?"weekly-validity-not-stated":"holiday-service-reconciliation-required"}))}))};
 }
 async function main(){
- const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-bar-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
  assert(review.status==="manual-source-review-only-not-production","Invalid review status");
  const r=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
  assert(r&&r.currency==="SEK"&&r.menus.length===4,"Unexpected restaurant identity");
