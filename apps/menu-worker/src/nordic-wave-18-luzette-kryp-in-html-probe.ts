@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates} from "./nordic-service-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;validFrom?:string;validUntil?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -79,7 +79,12 @@ function luzette(html:string,menus:Menu[],observedAt:string){
     const section=norm(r.section);
     if(x.section!==section&&!(evening&&x.section==="snacks"&&section==="förrätter"&&eveningStarterNames.has(r.name)))return false;
     if(r.name==="Tryffel")return t.startsWith("omelett ")&&t.includes("med tryffel +95");
-    if(r.section==="Plat du jour v. 50")return t.startsWith(norm(({Monday:"Måndag",Tuesday:"Tisdag",Wednesday:"Onsdag",Thursday:"Torsdag",Friday:"Fredag",Saturday:"Lördag",Sunday:"Söndag"} as Record<string,string>)[r.portion??""]??"")+" "+name);
+    if(r.section==="Plat du jour v. 50"){
+     const day=({Monday:"Måndag",Tuesday:"Tisdag",Wednesday:"Onsdag",Thursday:"Torsdag",Friday:"Fredag",Saturday:"Lördag",Sunday:"Söndag"} as Record<string,string>)[r.portion??""];
+     if(!day)return false;
+     const prefix=norm(day)+" "+name;
+     return t.startsWith(prefix+" ")||t.startsWith(prefix+",");
+    }
     if(!(t===name||t.startsWith(name+" ")||t.startsWith(name+",")))return false;
     if(r.name==="Ravioli med Karljohansvamp och ricotta"&&!t.includes("karljohansvamp och ricotta"))return false;
     if(r.section==="Frukostmeny"&&r.portion){
@@ -122,15 +127,9 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   if(missing.length){errors.push({service:m.service,error:missing.map(id=>id+": "+(failed.get(id)??"not verified")).join("; ")});return false;}
   return true;
  });
- const dayNames=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+
  const services=verified.map(m=>({service:m.service,...(m===weekly?{validFrom:weekly.validFrom,validUntil:weekly.validUntil}:{}),items:m.items.flatMap(r=>{
-  let validity:{validFrom:string;validUntil:string}|undefined;
-  if(m===weekly){
-   const i=dayNames.indexOf(r.portion??"");
-   const date=i<0?null:new Date(Date.UTC(2026,11,7+i)).toISOString().slice(0,10);
-   validity={validFrom:date??weekly.validFrom!,validUntil:date??weekly.validUntil!};
-   assert(i<0||r.validFrom===validity.validFrom&&r.validUntil===validity.validUntil,"Changed daily date");
-  }
+  const validity=m===weekly?luzetteWeek50Dates(r):undefined;
   return [{...r,...validity,...(m===weekly?{sourceDeclaredWeek:50,activationBlocked:"dated-weekly-observation-not-current-availability"}:{}),priceScope:r.name==="Tryffel"?"supplement":r.portion==="per piece"?"per-piece":r.portion==="1 piece"||r.portion==="3 pieces"?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===breakfast?{localService:{days:[1,2,3,4,5],start:"07:30",end:"10:00",timezone:"Europe/Stockholm"}}:{})}];
  })}));
  return {services,held,errors};
