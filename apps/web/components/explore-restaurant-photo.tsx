@@ -11,7 +11,7 @@ export function restaurantExplorePhoto(restaurant: Identity) {
   const visuals = restaurantVisuals(restaurant);
   if (!visuals?.exterior || !("photoCredit" in visuals) || !visuals.photoCredit) return null;
   return {
-    path: visuals.exterior,
+    path: "exteriorPreviewSmall" in visuals ? visuals.exteriorPreviewSmall : visuals.exterior,
     label: "exteriorLabel" in visuals ? String(visuals.exteriorLabel) : "Fasade",
     credit: visuals.photoCredit,
     year: visuals.photoDate.slice(0, 4),

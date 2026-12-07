@@ -814,7 +814,8 @@ test("statholdergaarden historical photo retains identity and attribution", () =
 
 test("bigHornAkerBryggePhoto exact branch and original attribution", () => {
   const p=restaurantVisuals({name:"Big Horn Steakhouse Aker Brygge",address:"Fjordalléen 2, 0250 Oslo"});
-  assert.equal(p?.interior,"/restaurants/big-horn-aker-brygge/interior.jpg");
+  assert.equal(p?.interior,"/restaurants/big-horn-aker-brygge/interior-1280.webp");
+  assert.equal(p?.interiorPreviewSmall,"/restaurants/big-horn-aker-brygge/interior-640.webp");
   assert.equal(p?.interiorOriginal,"/restaurants/big-horn-aker-brygge/interior.jpg");
   assert.equal(p?.exterior,null);
   assert.equal(p?.interiorPhoto.sourceUrl,"https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg");
@@ -829,7 +830,8 @@ test("bigHornAkerBryggePhoto exact branch and original attribution", () => {
 
 test("feniqiaPhoto exact branch and original attribution", () => {
   const p=restaurantVisuals({name:"Feniqia Oslo",address:"Rostockgata 66, 0194 Oslo"});
-  assert.equal(p?.exterior,"/restaurants/feniqia/exterior.jpg");
+  assert.equal(p?.exterior,"/restaurants/feniqia/exterior-1280.webp");
+  assert.equal(p?.exteriorPreviewSmall,"/restaurants/feniqia/exterior-640.webp");
   assert.equal(p?.exteriorOriginal,"/restaurants/feniqia/exterior.jpg");
   assert.equal(p?.interior,null);
   assert.equal(p?.sourceUrl,"https://commons.wikimedia.org/wiki/File:Feniqia_restaurant,_Rostockgata_66,_Oslo_2025.jpg");
@@ -843,7 +845,8 @@ test("feniqiaPhoto exact branch and original attribution", () => {
 
 test("indiSpicePhoto exact branch and original attribution", () => {
   const p=restaurantVisuals({name:"IndiSpice Oslo",address:"Welhavens gate 2, 0166 Oslo"});
-  assert.equal(p?.exterior,"/restaurants/indi-spice/exterior.jpg");
+  assert.equal(p?.exterior,"/restaurants/indi-spice/exterior-1280.webp");
+  assert.equal(p?.exteriorPreviewSmall,"/restaurants/indi-spice/exterior-640.webp");
   assert.equal(p?.exteriorOriginal,"/restaurants/indi-spice/exterior.jpg");
   assert.equal(p?.interior,null);
   assert.equal(p?.sourceUrl,"https://commons.wikimedia.org/wiki/File:Indi_Spice_Oslo_(restaurant),_Welhavens_gate_2,_Oslo.jpg");
