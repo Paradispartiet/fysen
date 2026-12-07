@@ -101,7 +101,7 @@ function verifyRows(lines: string[], rows: Row[], page: number) {
 }
 
 async function main() {
-  const review = JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-20-laut-review-2026-12-05.json", import.meta.url), "utf8")) as Review;
+  const review = JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-20-laut-review-2026-12-07.json", import.meta.url), "utf8")) as Review;
   assert(review.status === "manual-source-review-only-not-production", "Invalid review status");
   const r = review.restaurants.find(r => r.restaurantSlugCandidate === slug);
   assert(r && r.currency === "ISK", "Unexpected restaurant identity");
@@ -118,7 +118,8 @@ async function main() {
   assert(page.kind === "content", "Landing page unavailable");
   const full = norm(extractHtmlVisibleText(page.body));
   need(full, "Sæmundargata 11, 102 Reykjavík");
-  need(full, "Miðvikudagur - Laugardagur | 17:30 - 23:00");
+  need(full, "Miðvikudagur - Laugardagur | 18:00 - 23:00");
+  need(full, "Wed-Sat 18:00-23:00");
   need(full, "Þriðjudagur - Sunnudagur | 10:00 - 17:00");
   const $ = load(page.body);
   const links = new Set($("a[href]").toArray().flatMap(e => norm($(e).text()) === "matseðlar" ? [new URL($(e).attr("href")!, landing).href] : []));
@@ -147,7 +148,7 @@ async function main() {
       changingSelection: ["Salat stundarinnar", "Hádegisréttur dagsins", "Eftirréttur stundarinnar"].includes(r.name),
       localService: { timezone: "Atlantic/Reykjavik",
         days: s.page === 3 ? [3, 4, 5, 6] : r.name === "Steak Friday" ? [5] : r.name === "Hádegisréttur dagsins" ? [2, 3, 4, 5] : [2, 3, 4, 5, 6, 7],
-        start: s.page === 3 ? "17:30" : "10:00", end: s.page === 3 ? "23:00" : "17:00" },
+        start: s.page === 3 ? "18:00" : "10:00", end: s.page === 3 ? "23:00" : "17:00" },
       ...(s.page === 3 ? { menuMonth: "2026-12", latestReviewDate: "2026-12-31" } : {}),
       ...(s.service === "children" ? { ageLimit: "not-stated" } : {}),
       activationBlocked: "review-only; verify actual service and current menu before promotion",
