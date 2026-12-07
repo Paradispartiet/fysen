@@ -57,6 +57,15 @@ describe("Nyhavns Færgekro reviewed menu scopes",()=>{
    expect(parseNyhavn(changed,menus).flatMap(m=>m.items)).toHaveLength(35);
   }
  });
+ it("retains the exact buffet heading after inline introductory text",()=>{
+  const original=fixture();
+  const altered=original.replace("<p>Vi serverer 12 hjemmelavede sildespecialiteter.</p><h4>Sildebord</h4>","<span>Vi serverer 12 hjemmelavede sildespecialiteter.</span><h4> Sildebord </h4>");
+  expect(altered).not.toBe(original);
+  const report=parseNyhavnReport(altered,menus);
+  expect(report.errors).toEqual([]);
+  expect(report.services.flatMap(m=>m.items)).toHaveLength(35);
+  expect(()=>parseNyhavn(altered.replace("195 kr pr. person</p>","195 kr pr. bord</p>"),menus)).toThrow();
+ });
  it("isolates a failed buffet without treating its price as verified",()=>{
   const full=fixture();
   for(const altered of [
