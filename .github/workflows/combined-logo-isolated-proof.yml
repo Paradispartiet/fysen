@@ -11,7 +11,6 @@ jobs:
     timeout-minutes: 22
     env:
       CI: '1'
-      FYSEN_QA_OUTPUT_DIR: ${{ runner.temp }}/combined-logo-proof
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-node-pnpm
@@ -24,6 +23,8 @@ jobs:
           pnpm --filter @fysen/contracts build
           pnpm --filter @fysen/web build
       - name: Test restaurant cards on mobile and iPad
+        env:
+          FYSEN_QA_OUTPUT_DIR: ${{ runner.temp }}/combined-logo-proof
         run: |
           set -euo pipefail
           pnpm --filter @fysen/web start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/combined-logo-next.log" 2>&1 &
