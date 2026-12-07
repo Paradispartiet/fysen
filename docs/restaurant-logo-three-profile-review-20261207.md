@@ -15,3 +15,15 @@ Brasserie Blanche: the [official homepage](https://blanche.no/) now responds and
 All four original candidate files are preserved in the [review archive](restaurant-logo-originals/profile-review-20261207/). The three `.bin` files contain the original response bytes. Decode `brasserie-blanche.png.b64` as Base64 to recover the original PNG. All four restored files match the SHA-256 values above. The logos remain review-only.
 
 Profile identities verified against `apps/web/lib/restaurant-profile-facts.ts` on `main`. The addresses and official sources match `indi-spice-welhavens-gate-oslo` (Welhavens gate 2), `feniqia-oslo` (Rostockgata 66), and `brasserie-blanche-oslo` (Josefines gate 23).
+
+## Logo backing on restaurant cards
+
+At a maximum display size of 160 × 64 px without upscaling, measured the share of logo pixels with alpha ≥ 80% whose source RGB achieved a 3:1 luminance ratio against each sample backing. This comparison guides visual review at card size.
+
+| Candidate | Dark `#141414` | Warm light `#FAF8F2` | Backing for preview |
+|---|---:|---:|---|
+| IndiSpice PNG | 41% | 97% | Warm light |
+| Feniqia WebP | 100% | 0% | Dark |
+| Brasserie Blanche PNG | 0% | 100% | Warm light |
+
+Use these backings only within the logo area when preparing a card preview. Check the restaurant name and fine details visually at the final rendered size.
