@@ -26,7 +26,7 @@ export function seaHorseScope(text:string,service:string,rows:readonly SeaHorseR
  const a=one(lines,"alkuruoat"),b=one(lines,"pääruoat"),c=one(lines,"jälkiruoat");
  need(a<b&&b<c,"Menu section order changed");
  const side=lines.findIndex((l,i)=>i>b&&i<c&&l.startsWith("sivusalaatti "));
- need(side>b,"Missing sides boundary");
+ if(service==="ordinary-main-courses"||service==="side-dishes")need(side>b,"Missing sides boundary");
  need(rows.length>0&&rows.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid review");
  if(service==="set-menu"){
   const h=lines.flatMap((l,i)=>i<a&&/^menu sea horse \d+ €$/u.test(l)?[i]:[]);
@@ -38,7 +38,7 @@ export function seaHorseScope(text:string,service:string,rows:readonly SeaHorseR
   return rows.map(r=>({...r,priceScope:"three-course-total",activationBlocked:seaHorseHold}));
  }
  const endDessert=lines.findIndex((l,i)=>i>c&&l.startsWith("jälkiruoan kera suosittelemme"));
- need(endDessert>c,"Missing dessert/drinks boundary");
+ if(service==="desserts")need(endDessert>c,"Missing dessert/drinks boundary");
  const slice=service==="starters"?lines.slice(a+1,b):service==="ordinary-main-courses"?lines.slice(b+1,side):service==="side-dishes"?lines.slice(side,c):service==="desserts"?lines.slice(c+1,endDessert):[];
  const anchors=specs[service];need(anchors,"Unknown service");
  const starts=anchors.map(label=>{const hits=slice.flatMap((l,i)=>l===label||l.startsWith(label+" ")||l.startsWith(label+",")||l.startsWith(label+'"')?[i]:[]);need(hits.length===1,"Missing or ambiguous offer: "+label);return hits[0]!;});
@@ -47,7 +47,7 @@ export function seaHorseScope(text:string,service:string,rows:readonly SeaHorseR
  const out:SeaHorseRow[]=[];
  for(const [i,label] of anchors.entries()){
   const block=slice.slice(starts[i]!,starts[i+1]??slice.length).join(" ");
-  const food=block.split(/\b(?:viinisuositus(?:temme)?|juomasuositus(?:temme)?|ruokalajien suositusviinit)\b/u)[0]!;
+  const food=block.split(/\b(?:viinisuositus|viinisuosituksemme|juomasuositus|juomasuosituksemme|ruokalajien suositusviinit)\b/u)[0]!;
   const p=prices(food),name=names[label]??label;
   if(service==="starters"&&label==="numero kahdeksan"){need(p.length===1&&p[0]===800,"Excluded schnapps changed");continue;}
   if(service==="ordinary-main-courses"&&["perunagnoccheja","hiillostettua nieriää","kermainen lohikeitto","vorschmack"].includes(label)){
