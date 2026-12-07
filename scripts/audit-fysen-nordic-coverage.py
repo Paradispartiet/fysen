@@ -19,7 +19,7 @@ LEGACY = {
 }
 OVERLAYS = {
     4: "nordic-wave-4-corrected-subset-2026-12-03.json",
-    9: "nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",
+    9: ("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json","nordic-wave-9-knut-review-2026-12-07.json"),
     10: "nordic-wave-10-montergade-review-2026-12-04.json",
     16: "nordic-wave-16-riche-review-2026-12-04.json",
     20: "nordic-wave-20-laut-review-2026-12-05.json",
@@ -40,14 +40,15 @@ def reviewed():
                  if wave == 3 else
                  [f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"])
         if wave in OVERLAYS:
-            names.append(OVERLAYS[wave])
+            overlay=OVERLAYS[wave]
+            names.extend(overlay if isinstance(overlay,tuple) else (overlay,))
         for name in names:
             data = load(DOCS / name)
             need(data["status"]=="manual-source-review-only-not-production", "Invalid review state")
             for r in data["restaurants"]:
                 slug = r.get("restaurantSlugCandidate") or r["restaurantSlug"]
                 k = (wave,slug)
-                need(k not in result or name==OVERLAYS.get(wave), "Unexpected duplicate restaurant")
+                need(k not in result or name in (OVERLAYS.get(wave) if isinstance(OVERLAYS.get(wave),tuple) else (OVERLAYS.get(wave),)), "Unexpected duplicate restaurant")
                 result[k] = r
     return result
 def menus(r):
