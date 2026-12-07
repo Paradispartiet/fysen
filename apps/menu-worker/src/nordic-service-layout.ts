@@ -26,3 +26,14 @@ export function luzetteRequirements(service:string):readonly string[]{
   default:throw new Error("Unexpected service: "+service);
  }
 }
+
+export function luzetteWeek50Dates(row:{section:string;portion?:string;validFrom?:string;validUntil?:string}){
+ const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+ if(row.section==="Veckans rätt"&&row.portion===undefined&&row.validFrom===undefined&&row.validUntil===undefined)
+  return {validFrom:"2026-12-07",validUntil:"2026-12-13"};
+ const i=days.indexOf(row.portion??"");
+ if(row.section!=="Plat du jour v. 50"||i<0)throw new Error("Unexpected weekly row identity");
+ const date=new Date(Date.UTC(2026,11,7+i)).toISOString().slice(0,10);
+ if(row.validFrom!==date||row.validUntil!==date)throw new Error("Changed daily date");
+ return {validFrom:date,validUntil:date};
+}
