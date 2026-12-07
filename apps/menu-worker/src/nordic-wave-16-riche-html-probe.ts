@@ -121,7 +121,7 @@ function parse(html:string,menus:Menu[]){
  return {errors,menus:successful.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.note==="Total for two"?"total-for-two":r.section==="Sides"?"supplement":r.portion?"portion-specific":"individual",...(m.service==="weekday-lunch-special"?{localService:{days:[1,2,3,4,5],start:"11:30",end:"14:00",timezone:"Europe/Stockholm"},activationBlocked:"daily-menu-recheck-required"}:m.service==="weekend-brunch"?{localService:{days:[6,7],end:"16:00",start:"unverified",timezone:"Europe/Stockholm"},activationBlocked:"weekend-service-calendar-review-required"}:{})}))}))};
 }
 async function main(){
- const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-riche-review-2026-12-04.json",import.meta.url),"utf8")) as Review;
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-riche-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
  const r=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
  if(!r||r.currency!=="SEK"||r.menus.some(m=>m.source!==source))throw new Error("Unexpected Riche identity");
@@ -131,7 +131,7 @@ async function main(){
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
  if(response.kind!=="content")throw new Error("Source unavailable");
  const parsed=parse(response.body,menus);
- console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-04",supersedesReviewDate:"2026-12-03",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Kycklingfricassé"},{service:"weekend-brunch",name:"Richeburgare"},{service:"weekend-brunch",name:"Fish sandwich"},{service:"weekend-brunch",name:"Frasig våffla"}],errors:parsed.errors},null,2));
+ console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-07",supersedesReviewDate:"2026-12-04",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Fläskschnitzel"},{service:"weekday-lunch-special",name:"Grillat tonfiskspett"}],errors:parsed.errors},null,2));
  if(parsed.errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
