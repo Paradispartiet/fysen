@@ -25,7 +25,7 @@ class CalendarTests(unittest.TestCase):
             q=fixture(at=at)
             self.assertEqual(stage["compare"](menu,q,2),menu["items"])
             notes=stage["labels"](menu,menu["items"][0],q["items"][0])
-            self.assertTrue(any("tidligere menyhistorikk" in n for n in notes))
+            self.assertIn("tidligere menyhistorikk",notes)
     def test_wrong_dates(self):
         for at in ("2026-12-06T22:59:59Z","2026-12-13T23:00:00Z","2026-12-07T12:00:00"):
             with self.assertRaises(ValueError): stage["compare"](menu,fixture(at=at),2)
