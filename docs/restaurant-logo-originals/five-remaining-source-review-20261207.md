@@ -1,0 +1,13 @@
+# Five remaining logo candidates — source recheck 2026-12-07
+
+Review only. No public activation, no source-file replacement, no assertion of logo usage permission.
+
+| Identity | Source findings | Disposition |
+|---|---|---|
+| Oslo Sandwich Shop | https://www.oslosandwichshop.no/ currently presents the business at Vulkan Depot, gives Vulkan 42, and describes a temporary burger-focused operation while seeking larger premises. https://vulkanoslo.no/no/oslo-sandwich-shop/ identifies the same venue as Maridalsveien 21; https://virksomhet.brreg.no/nb/oppslag/underenheter/937624336 lists Maridalsveien 21. https://wolt.com/en/nor/oslo/restaurant/oslo-sandwich-shop also lists that address. | Business/location association strengthened. Hold exact address/coordinates pending confirmation that both addresses identify the same entrance. A new official-page image link https://cdn.prod.website-files.com/696df98316bdcc4d229acf94/696df9dbee0ec68264c34654_OSS%20Logo.png could not be fetched in the source check; do not infer image content or dimensions. |
+| Roll Sushi | https://rollsushi.no/ gives Sørkedalsveien 5B; https://rollsushi.no/kontakt/ and https://rollsushi.no/bedrift/ give 5C; https://wolt.com/nb/nor/oslo/restaurant/roll-sushi gives 5C. | 5C supported, but official contradiction remains. Do not merge duplicate IDs or move marker automatically. |
+| MyMy Sushi | https://mymysushi.no/ and https://smilefjes.mattilsynet.no/spisested/oslo/mymy_sushi.Z1704111145473313186PIUHJ/ match Prinsens gate 2. The linked logo https://mymysushi.no/wp-content/uploads/2021/01/logo-83x83.jpg is the already archived 83×83 JPEG. The unsuffixed logo.jpg URL was probed but inaccessible, not a confirmed source. | Original supports 32×32 CSS at 2× density (64×64). Possible marker-only candidate after format conversion and visual proof. Large card still needs higher resolution. |
+| IndiSpice | https://indispiceoslo.no/ and https://indispiceoslo.no/contact-us/ match Welhavens gate 2. The linked https://indispiceoslo.no/wp-content/uploads/2025/01/logo-indispice-1.webp visibly matches existing red-green wordmark family; no improved source size established. | Keep resolution hold for card; photo provenance unchanged. |
+| Tomodomo | https://tomodomo.no/locations/trekanten-oslo gives Pilestredet 24 and opening hours. https://theaglad.com/Tomodomo documents design identity. Several linked restaurant graphics inspected are illustrations, not primary wordmark; other linked assets inaccessible. | Designer presentation retained as reference; standalone official wordmark not yet verified. No automatic extraction or crop. |
+
+The five are existing candidates, not five newly approved assets. No change to runtime, locations, images, or rights status.
