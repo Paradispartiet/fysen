@@ -193,7 +193,7 @@ def review(wave,slug,service,source=None):
     if slug=="riche-birger-jarlsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-16-riche-review-2026-12-07.json"
     if slug=="laut-nordic-house-reykjavik":
-        path=ROOT/"docs/nordic-wave-20-laut-review-2026-12-05.json"
+        path=ROOT/"docs/nordic-wave-20-laut-review-2026-12-07.json"
     if slug=="montergade-kobenhavn":
         path=ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json"
     if slug=="knut-regeringsgatan-stockholm":
@@ -347,6 +347,13 @@ def compare(menu,q,count):
         require(all(x.get("venueHours")=={"start":"13:00","end":"22:00","timezone":"Europe/Stockholm"} and x.get("kitchenClosesBeforeVenueMinutes")==60 and x.get("holidayClosureNotice")==["24-27 December","1-3 January"] for x in actual),"Missing Sunday venue hours or holiday closure evidence")
     if q.get("restaurantSlug")=="emo-kasarmikatu-helsinki" and menu["service"]=="lunch":
         require(all(x.get("activationBlocked")=="ordinary-lunch-during-Christmas-period-unverified" for x in actual),"Missing Christmas lunch hold")
+    if q.get("restaurantSlug")=="laut-nordic-house-reykjavik":
+        service=menu["service"]
+        require(service in ("dinner-set-menu","dinner-a-la-carte","bistro","children"),"Unexpected Laut service")
+        for x in actual:
+            evening=service.startswith("dinner")
+            days=[3,4,5,6] if evening else [5] if x["name"]=="Steak Friday" else [2,3,4,5] if x["name"]=="Hádegisréttur dagsins" else [2,3,4,5,6,7]
+            require(x.get("localService")=={"timezone":"Atlantic/Reykjavik","days":days,"start":"18:00" if evening else "10:00","end":"23:00" if evening else "17:00"} and x.get("activationBlocked")=="review-only; verify actual service and current menu before promotion","Missing current Laut service proof or activation hold")
     if q.get("restaurantSlug")=="nyhavns-faergekro-kobenhavn":
         check_nyhavn(menu,q)
     elif q.get("restaurantSlug")=="hommage-stockholm":
