@@ -9,7 +9,7 @@ async function main(){
  if(d.status!=="manual-source-review-only-not-production"||!r||r.currency!=="DKK"||r.menus.some(m=>m.source!==source))throw new Error("Unexpected review identity");
  const p=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
  if(p.kind!=="content")throw new Error("Source unavailable");
- const report=parseNyhavnReport(p.body,r.menus);
+ const report=parseNyhavnReport(p.body,r.menus,p.fetchedAt);
  console.log(JSON.stringify({status:report.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:report.services.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:p.fetchedAt,rawSha256:p.rawSha256,availability:"seasonal-service-and-booking-unverified",...m})),errors:report.errors.map(e=>({restaurantSlug:slug,...e}))},null,2));
  if(report.errors.length)process.exitCode=1;
 }
