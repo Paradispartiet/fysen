@@ -1,0 +1,95 @@
+[
+  {
+    "brand": "indi-spice",
+    "page": "https://indispiceoslo.no/",
+    "hosts": [
+      "indispiceoslo.no",
+      "www.indispiceoslo.no"
+    ],
+    "direct": [
+      "https://indispiceoslo.no/wp-content/uploads/2025/01/logo-indispice-1.webp"
+    ],
+    "rows": [
+      {
+        "slug": "indi-spice-welhavens-gate-oslo",
+        "status": "exact official address",
+        "address": "Welhavens gate 2, 0166 Oslo"
+      }
+    ],
+    "note": "Direct WebP visually verified as IndiSpice wordmark; master resolution and reuse basis unknown.",
+    "files": [
+      {
+        "file": "indi-spice-1.webp.bin",
+        "source": "https://indispiceoslo.no/wp-content/uploads/2025/01/logo-indispice-1.webp",
+        "hint": "attachment-full size-full wp-image-984  logo indispice  https://indispiceoslo.no/wp-content/uploads/2025/01/logo-indispice-1.webp    ",
+        "bytes": 3278,
+        "sha256": "f97ddc5d0d3acbd029ce8a3d4e6dcc3d320efd1b531d5e39ac37c5278ab3cfe7",
+        "format": "webp",
+        "status": "candidate only; safety, identity, appearance and rights review pending"
+      },
+      {
+        "file": "indi-spice-2.png.bin",
+        "source": "https://indispiceoslo.no/wp-content/uploads/2025/01/logo-indispice.png",
+        "hint": "attachment-full size-full wp-image-1014    https://indispiceoslo.no/wp-content/uploads/2025/01/logo-indispice.png    ",
+        "bytes": 6893,
+        "sha256": "2fa961a865c4fe7e0b778670dcde1ae1be4e4602589d1c4e4a3bde4dfea59f41",
+        "format": "png",
+        "status": "candidate only; safety, identity, appearance and rights review pending"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "brand": "feniqia",
+    "page": "https://www.feniqia.no/oslo",
+    "hosts": [
+      "www.feniqia.no",
+      "feniqia.no",
+      "images.squarespace-cdn.com",
+      "static1.squarespace.com"
+    ],
+    "rows": [
+      {
+        "slug": "feniqia-oslo",
+        "status": "official name and street corroborated",
+        "address": "Rostockgata 66, 0194 Oslo"
+      }
+    ],
+    "note": "Only candidate artwork; do not treat interior photo or parent company mark as logo.",
+    "files": [
+      {
+        "file": "feniqia-1.webp.bin",
+        "source": "https://images.squarespace-cdn.com/content/v1/6548f8c1f154ec662e9103e9/bca8ccb7-e264-4ff2-9a77-4b0d1138781c/FEniqia-logo.png?format=1500w",
+        "hint": "  Feniqia  //images.squarespace-cdn.com/content/v1/6548f8c1f154ec662e9103e9/bca8ccb7-e264-4ff2-9a77-4b0d1138781c/FEniqia-logo.png?format=1500w    ",
+        "bytes": 13598,
+        "sha256": "ae2d713d7de77425805679241942403015ff6b85e95c32c3dabe85b068cc59ae",
+        "format": "webp",
+        "status": "candidate only; safety, identity, appearance and rights review pending"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "brand": "brasserie-blanche",
+    "page": "https://blanche.no/",
+    "hosts": [
+      "blanche.no",
+      "www.blanche.no"
+    ],
+    "rows": [
+      {
+        "slug": "brasserie-blanche-oslo",
+        "status": "official name and street corroborated; profile PR #1576 separate",
+        "address": "Josefines gate 23, 0351 Oslo"
+      }
+    ],
+    "note": "Do not confuse with Brasserie France or partner award logos.",
+    "files": [],
+    "errors": [
+      {
+        "source": "https://blanche.no/",
+        "error": "<urlopen error timed out>"
+      }
+    ]
+  }
+]
