@@ -78,9 +78,12 @@ function emo(html:string,menus:Menu[]){
  validate(l,6);validate(d,16);
  const ls=lines(html),full=ls.join(" ");
  need(full,"Kasarmikatu 44");need(full,"00130 Helsinki");need(full,"Christmas lunch 1.12. - 22.12.");
- const lunchStart=ls.indexOf("lunch menu-3"),dinnerStart=ls.indexOf("dinner",lunchStart+1),chefStart=ls.indexOf("chef's menu-4",dinnerStart+1);
- const carte=ls.findIndex((s,i)=>i>chefStart&&(s==="á la carte"||s==="à la carte"));
- assert(lunchStart>=0&&lunchStart<dinnerStart&&dinnerStart<chefStart&&chefStart<carte,"Changed service panels");
+ const menuTitle=(s:string)=>norm(s).replace(/^chef\s*(?:'|\u0301)s menu\s*-\s*4$/u,"chef's menu-4").replace(/^lunch menu\s*-\s*3$/u,"lunch menu-3");
+ const lunchStart=unique(ls.flatMap((v,i)=>menuTitle(v)==="lunch menu-3"?[i]:[]),()=>true,"lunch package heading");
+ const chefStart=unique(ls.flatMap((v,i)=>i>lunchStart&&menuTitle(v)==="chef's menu-4"?[i]:[]),()=>true,"chef package heading");
+ const dinnerStart=unique(ls.flatMap((v,i)=>i>lunchStart&&i<chefStart&&v==="dinner"?[i]:[]),()=>true,"dinner heading between packages");
+ const carte=unique(ls.flatMap((v,i)=>i>chefStart&&(v==="á la carte"||v==="à la carte")?[i]:[]),()=>true,"dinner à la carte heading");
+ assert(lunchStart<dinnerStart&&dinnerStart<chefStart&&chefStart<carte,"Changed service panel order");
  const lunch=ls.slice(lunchStart,dinnerStart),dinner=ls.slice(carte);
  const lp=unique(l.items,r=>r.name==="Lunch menu","lunch package"),dp=unique(d.items,r=>r.name==="Chef's menu","chef package");
 
@@ -96,7 +99,7 @@ function emo(html:string,menus:Menu[]){
     continue;
    }
    const suffix=r.name==="House bread & brown butter"?"\\s*/\\s*slice\\.?":"";
-   const re=new RegExp("^"+esc(label)+"(?:\\s|,).*?"+r.priceMinor/100+"\\s*€"+suffix+"$","u");
+   const re=new RegExp("^"+esc(label)+"(?:\\s|,).*?(?<![\\d,.])"+r.priceMinor/100+"\\s*€"+suffix+"$","u");
    const exact=norm(label+" "+r.priceMinor/100+"€");
    const matched=unique(scope,s=>s===exact||re.test(s),r.name);
    assert(!seen.has(matched),"Repeated price evidence");seen.add(matched);
