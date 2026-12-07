@@ -1,11 +1,23 @@
 import {describe,it,expect} from "vitest";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates} from "./nordic-service-layout.js";
 describe("independent service evidence",()=>{
  it("isolates weekly rows without dropping unknown ordinary sections",()=>{
   const rows=[{section:"veckans rätt",name:"soup"},{section:"plat du jour v. 50",name:"new lunch"},{section:"varmrätter",name:"fish"},{section:"unknown",name:"new dish"}];
   const r=splitLuzetteLunch(rows);
   expect(r.weekly).toEqual(rows.slice(0,2));
   expect(r.ordinary).toEqual(rows.slice(2));
+ });
+ it("retains all seven dated source observations without treating them as live availability",()=>{
+  expect(luzetteWeek50Dates({section:"Veckans rätt"})).toEqual({validFrom:"2026-12-07",validUntil:"2026-12-13"});
+  for(const [i,portion] of ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].entries()){
+   const date=new Date(Date.UTC(2026,11,7+i)).toISOString().slice(0,10);
+   const row={section:"Plat du jour v. 50",portion,validFrom:date,validUntil:date};
+   expect(luzetteWeek50Dates(row)).toEqual({validFrom:date,validUntil:date});
+   expect(()=>luzetteWeek50Dates({...row,validUntil:"2026-12-14"})).toThrow();
+  }
+  expect(()=>luzetteWeek50Dates({section:"Plat du jour v. 49",portion:"Monday",validFrom:"2026-12-07",validUntil:"2026-12-07"})).toThrow();
+  expect(()=>luzetteWeek50Dates({section:"Plat du jour v. 50",portion:"Unknown"})).toThrow();
+  expect(()=>luzetteWeek50Dates({section:"Veckans rätt",portion:"Monday"})).toThrow();
  });
  it("retains breakfast and dinner when lunch or weekly prices drift",()=>{
   const fail=()=>{throw new Error("Changed price");};
