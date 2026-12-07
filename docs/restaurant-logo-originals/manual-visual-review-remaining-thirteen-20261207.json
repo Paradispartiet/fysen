@@ -1,0 +1,414 @@
+{
+  "reviewedSourceCommit": "63c67e95383ff131e78b8962c19f0b00ca7bac52",
+  "method": "Direct visual inspection of exact archived raster files and header dimensions; Git blob matched register in each case. Contained sizes are calculated, not rendered proof. Background suggestions provisional. JPEG markers require supported derivative; no use clearance.",
+  "counts": {
+    "identities": 13,
+    "variants": 16,
+    "cardCandidates": 9,
+    "markerCandidates": 2,
+    "heldIdentities": 4
+  },
+  "rows": [
+    {
+      "slug": "oslo-sandwich-shop-maridalsveien-oslo",
+      "name": "Oslo Sandwich Shop",
+      "address": "Maridalsveien 21, 0178 Oslo",
+      "original": "docs/restaurant-logo-originals/wave8-20261204/oslo-sandwich-shop-maridalsveien-oslo-1.png.bin",
+      "gitBlob": "72df3dae91b7328315f161d75ad4ecfc730d70ad",
+      "sourceDimensions": [
+        1750,
+        1750
+      ],
+      "containedCard144x64": [
+        64,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        32
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "identity-hold",
+      "note": "Strong circular sandwich badge; no binding until current operation at exact address verified.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "tomodomo-oslo",
+      "name": "Tomodomo",
+      "address": "Pilestredet 24, 0165 Oslo",
+      "original": "docs/restaurant-logo-originals/tomodomo-designer-20261204/tomodomo-oslo-1.png.bin",
+      "gitBlob": "7605cfa9eddf58acd993f87773303dcd0a3b764d",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "containedCard144x64": [
+        114,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        18
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "designer-reference",
+      "note": "Full dark presentation with wordmark and descriptor; not standalone master.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "tomodomo-oslo",
+      "name": "Tomodomo",
+      "address": "Pilestredet 24, 0165 Oslo",
+      "original": "docs/restaurant-logo-originals/tomodomo-designer-20261204/tomodomo-oslo-2.png.bin",
+      "gitBlob": "c64d84a730f6aab91d12fac32b73b985411adcd4",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "containedCard144x64": [
+        114,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        18
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "designer-reference",
+      "note": "Preferred dark wordmark on pale presentation; seek standalone source before display.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "tomodomo-oslo",
+      "name": "Tomodomo",
+      "address": "Pilestredet 24, 0165 Oslo",
+      "original": "docs/restaurant-logo-originals/tomodomo-designer-20261204/tomodomo-oslo-3.png.bin",
+      "gitBlob": "23be56dcf11666e7d77ecab63d63b683e4a1545a",
+      "sourceDimensions": [
+        1920,
+        1080
+      ],
+      "containedCard144x64": [
+        114,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        18
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "descriptor-only",
+      "note": "Secondary typography, not primary mark.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "baba-sushi-bubble-tea-holmlia-oslo",
+      "name": "Baba Sushi & Bubble Tea Holmlia",
+      "address": "Holmliaveien 75, 1255 Oslo",
+      "original": "docs/restaurant-logo-originals/wave9-20261204/baba-sushi-bubble-tea-holmlia-oslo-1.png.bin",
+      "gitBlob": "06bf9282beffc6a65d5964d478f8194c84339f0a",
+      "sourceDimensions": [
+        3508,
+        2480
+      ],
+      "containedCard144x64": [
+        91,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        23
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "White canvas with substantial empty margins; do not crop without approval.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "eathappy-vegan-rosenhoff-oslo",
+      "name": "EatHappy Vegan Rosenhoff",
+      "address": "Trondheimsveien 139, 0570 Oslo",
+      "original": "docs/restaurant-logo-originals/wave9-20261204/eathappy-vegan-rosenhoff-oslo-1.png.bin",
+      "gitBlob": "8fa027591965f1a6937955f2634532ae59076106",
+      "sourceDimensions": [
+        692,
+        300
+      ],
+      "containedCard144x64": [
+        144,
+        62
+      ],
+      "containedMarker32x32": [
+        32,
+        14
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Wide dark/red wordmark and green leaves; small descriptor will not read at marker size.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "happy-sushi-rosteds-gate-oslo",
+      "name": "Happy Sushi",
+      "address": "Rosteds gate 16B, 0178 Oslo",
+      "original": "docs/restaurant-logo-originals/wave9-20261204/happy-sushi-rosteds-gate-oslo-1.png.bin",
+      "gitBlob": "0ce08eaaaf52e371c3b4239309c07bdebd81c1c0",
+      "sourceDimensions": [
+        730,
+        606
+      ],
+      "containedCard144x64": [
+        77,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        27
+      ],
+      "cardBacking": "light",
+      "markerBacking": "light",
+      "decision": "candidate",
+      "note": "Distinct smiling sushi symbol; confirm black lettering on light backing.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "kai-sushi-hasle-oslo",
+      "name": "Kai Sushi",
+      "address": "Hasleveien 10, 0571 Oslo",
+      "original": "docs/restaurant-logo-originals/wave10-20261204/kai-sushi-hasle-oslo-1.jpg.bin",
+      "gitBlob": "c6f40a33ef6e51147d3747408788d8447c8b35e8",
+      "sourceDimensions": [
+        422,
+        422
+      ],
+      "containedCard144x64": [
+        64,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        32
+      ],
+      "cardBacking": "dark",
+      "markerBacking": "dark",
+      "decision": "candidate",
+      "note": "Compact red/white mark on black JPEG; map rendering requires supported derivative or existing fallback.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "mimi-sushi-st-hanshaugen-oslo",
+      "name": "Mimi Sushi",
+      "address": "Ullevålsveien 1, 0165 Oslo",
+      "original": "docs/restaurant-logo-originals/wave10-20261204/mimi-sushi-st-hanshaugen-oslo-1.png.bin",
+      "gitBlob": "a0682d763e7310104f05bf3ff1e26a793fc6c886",
+      "sourceDimensions": [
+        600,
+        424
+      ],
+      "containedCard144x64": [
+        91,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        23
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "White/gold lettering and chopsticks; dark backing.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "indi-gastro-bar-oslo",
+      "name": "Indi Gastro Bar",
+      "address": "Normannsgata 5B, 0655 Oslo",
+      "original": "docs/restaurant-logo-originals/wave10-20261204/indi-gastro-bar-oslo-1.jpg.bin",
+      "gitBlob": "d6ca09c70178e3bba47c3ec9d4838bcc289c1ccd",
+      "sourceDimensions": [
+        400,
+        400
+      ],
+      "containedCard144x64": [
+        64,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        32
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Black badge has uneven white margin; preserve exact JPEG; no automatic crop.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "mymy-sushi-prinsens-gate-oslo",
+      "name": "MyMy Sushi",
+      "address": "Prinsens gate 2, 0152 Oslo",
+      "original": "docs/restaurant-logo-originals/wave10-20261204/mymy-sushi-prinsens-gate-oslo-1.jpg.bin",
+      "gitBlob": "c573d54766297d6d8270360ad198adf5bd2d07b4",
+      "sourceDimensions": [
+        83,
+        83
+      ],
+      "containedCard144x64": [
+        64,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        32
+      ],
+      "cardBacking": null,
+      "markerBacking": "dark",
+      "decision": "resolution-hold",
+      "note": "Only 83px square; possible marker candidate, but larger card source required. JPEG marker support unresolved.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "mega-sushi-grefsenveien-oslo",
+      "name": "Mega Sushi",
+      "address": "Grefsenveien 6A, 0482 Oslo",
+      "original": "docs/restaurant-logo-originals/wave14-20261204/mega-sushi-grefsenveien-oslo-1.png.bin",
+      "gitBlob": "05cf045d1515ec20749f6dcdf60b3e1a36f4d0ac",
+      "sourceDimensions": [
+        292,
+        70
+      ],
+      "containedCard144x64": [
+        144,
+        35
+      ],
+      "containedMarker32x32": [
+        32,
+        8
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Fits 144×35 CSS at native 2x; earlier resolution hold can be limited to larger display; verify thin outlined letters. Very wide for marker.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "jonathan-sushi-bryn-oslo",
+      "name": "Jonathan Sushi Bryn",
+      "address": "Østensjøveien 79, 0667 Oslo",
+      "original": "docs/restaurant-logo-originals/wave14-20261204/jonathan-sushi-bryn-oslo-1.webp.bin",
+      "gitBlob": "143151016c8e63310f6c2b9a76c2da6cfa941894",
+      "sourceDimensions": [
+        450,
+        310
+      ],
+      "containedCard144x64": [
+        93,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        22
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Dark wordmark and gold JR emblem, broad padding; Bryn only.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "roll-sushi-majorstuen-oslo",
+      "name": "Roll Sushi",
+      "address": "Sørkedalsveien 5C, 0369 Oslo",
+      "original": "docs/restaurant-logo-originals/wave15-20261204/roll-sushi-majorstuen-oslo-1.png.bin",
+      "gitBlob": "612094594b05ed7732d21a12c1dc939d2e6835f7",
+      "sourceDimensions": [
+        150,
+        150
+      ],
+      "containedCard144x64": [
+        64,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        32
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "identity-hold",
+      "note": "Gold outlined roll; catalog 5C versus official 5B; no binding.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "sushi-thai-st-hanshaugen-oslo",
+      "name": "Sushi & Thai St. Hanshaugen",
+      "address": "Ullevålsveien 39, 0171 Oslo",
+      "original": "docs/restaurant-logo-originals/wave15-20261204/sushi-thai-st-hanshaugen-oslo-1.png.bin",
+      "gitBlob": "2ad54adbb8eb5d626f0e9eeb8c40b107acfe1455",
+      "sourceDimensions": [
+        142,
+        58
+      ],
+      "containedCard144x64": [
+        142,
+        58
+      ],
+      "containedMarker32x32": [
+        32,
+        13
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "alternate-low-resolution",
+      "note": "White text, green mark; insufficient 2x card resolution.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "sushi-thai-st-hanshaugen-oslo",
+      "name": "Sushi & Thai St. Hanshaugen",
+      "address": "Ullevålsveien 39, 0171 Oslo",
+      "original": "docs/restaurant-logo-originals/wave15-20261204/sushi-thai-st-hanshaugen-oslo-2.png.bin",
+      "gitBlob": "40d35b59f2c7a606690ad8eec26b820a9bcf58ad",
+      "sourceDimensions": [
+        261,
+        80
+      ],
+      "containedCard144x64": [
+        144,
+        44
+      ],
+      "containedMarker32x32": [
+        32,
+        10
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Prefer larger gray/green wordmark on light background; limited 2x width, no enlargement of original.",
+      "rights": "pending",
+      "activation": false
+    }
+  ],
+  "activation": false
+}
