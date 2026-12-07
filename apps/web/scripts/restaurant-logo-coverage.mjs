@@ -1,6 +1,8 @@
 // Read-only coverage audit. The existing facts and visual resolver are authoritative.
 import { existsSync, statSync } from 'node:fs';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { URL, fileURLToPath, pathToFileURL } from 'node:url';
+import process from 'node:process';
+import console from 'node:console';
 import { resolve } from 'node:path';
 import { restaurantProfileFacts } from '../lib/restaurant-profile-facts.ts';
 import { restaurantVisuals, restaurantMarkerArtwork } from '../lib/restaurant-visuals.ts';
