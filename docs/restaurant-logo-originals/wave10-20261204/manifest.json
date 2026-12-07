@@ -1,0 +1,145 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "kai-sushi-hasle-oslo",
+      "name": "Kai Sushi",
+      "catalog_address": "Hasleveien 10, 0571 Oslo",
+      "source_page": "https://www.kaisushi.no/",
+      "note": "Official footer address matches; visually checked red and white KAI wordmark on dark square. Keep JPG original; marker derivative separate if needed.",
+      "activation": false,
+      "files": [
+        {
+          "file": "kai-sushi-hasle-oslo-1.jpg.bin",
+          "url": "https://landing-data.orderaapp.com/kaisushi/logo-text.jpg",
+          "sha256": "266cad9c49dc17b5aeecd36b94a3adb87919440810f45bdb9f3b457ef5c45ac7",
+          "bytes": 11410,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "mimi-sushi-st-hanshaugen-oslo",
+      "name": "Mimi Sushi",
+      "catalog_address": "Ullevålsveien 1, 0165 Oslo",
+      "source_page": "https://www.mimisushi.no/",
+      "note": "Official address matches; visually checked gold and white MIMI SUSHI logo; dark backing.",
+      "activation": false,
+      "files": [
+        {
+          "file": "mimi-sushi-st-hanshaugen-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/mimisushi/logo-horizontal.png",
+          "sha256": "cf89f3f4d7beb3eb35cfa965a539eba7e831095119986f5f4bc4d09e2d9e61c7",
+          "bytes": 57085,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "indi-gastro-bar-oslo",
+      "name": "Indi Gastro Bar",
+      "catalog_address": "Normannsgata 5B, 0655 Oslo",
+      "source_page": "https://indigastrobar.no/takeaway",
+      "note": "Official footer confirms exact address and labels artwork logo; visually verified circular Indi Gastro-Bar mark. Preserve full JPEG.",
+      "activation": false,
+      "files": [
+        {
+          "file": "indi-gastro-bar-oslo-1.jpg.bin",
+          "url": "https://indigastrobar.no/__l5e/assets-v1/40661794-f45c-45d0-b160-563c79a45360/indi-logo.jpg",
+          "sha256": "a41d22c18af3a3fa414c4b5c5eb62515ab056b3b1906e2f625596625c50edd40",
+          "bytes": 43786,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "mymy-sushi-prinsens-gate-oslo",
+      "name": "MyMy Sushi",
+      "catalog_address": "Prinsens gate 2, 0152 Oslo",
+      "source_page": "https://mymysushi.no/",
+      "note": "Official address and red round wordmark verified; 83px published thumbnail only, larger source needed for card; no master claim.",
+      "activation": false,
+      "files": [
+        {
+          "file": "mymy-sushi-prinsens-gate-oslo-1.jpg.bin",
+          "url": "https://mymysushi.no/wp-content/uploads/2021/01/logo-83x83.jpg",
+          "sha256": "840448146fa800e81005a5ae38798aa3388194acee1a30b65cedf25acfa67e52",
+          "bytes": 3844,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "pio-pio-sagene-oslo",
+      "name": "PIO PIO Sagene",
+      "catalog_address": "Bergensgata 5C, 0468 Oslo",
+      "source_page": "https://www.piopio.no/",
+      "note": "Official site confirms Bjølsen branch but image is pizza illustration without Pio Pio name; archive as reference only, not approved restaurant logo; exact street pending.",
+      "activation": false,
+      "files": [
+        {
+          "file": "pio-pio-sagene-oslo-1.png.bin",
+          "url": "https://www.piopio.no/sitepad-data/uploads/2023/11/logo.png",
+          "sha256": "464fd9f1229a80c656bab22042dd7e7339fc816d46f9297df63bbadb15d265ca",
+          "bytes": 59790,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "lokka-sushi-oslo",
+      "name": "Løkka Sushi",
+      "catalog_address": "Sannergata 28A, 0557 Oslo",
+      "source_page": "https://www.xn--lkkasushi-l8a.no/",
+      "note": "Official site lists 28 rather than 28A; hold exact binding; logo candidate not visually accessible.",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "kami-sushi-vollebekk-oslo",
+      "name": "Kami Sushi Vollebekk",
+      "catalog_address": "Lunden 61, 0598 Oslo",
+      "source_page": "https://www.kamisushi.no/",
+      "note": "Official site spells street Lunde 61; ordering page https://meny.semeny.no/sted/kamisushivollebekk agrees with catalog Lunden 61; artwork pending.",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "haveli-tandoori-kalbakken-oslo",
+      "name": "Haveli Tandoori",
+      "catalog_address": "Nedre Kalbakkvei 2C, 0950 Oslo",
+      "source_page": "https://www.haveli.no/",
+      "note": "Official site gives 2, business listing corroborates 2C; exact standalone logo missing. Food photos rejected.",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "holy-crust-lindeberg-oslo",
+      "name": "Holy Crust",
+      "catalog_address": "Jerikoveien 1, 1067 Oslo",
+      "source_page": "https://holycrust.no/",
+      "note": "Official site identified; exact location and logo review pending.",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "pizza-pancetta-valerenga-oslo",
+      "name": "Pizza Pancetta Vålerenga",
+      "catalog_address": "Østerdalsgata 2A, 0658 Oslo",
+      "source_page": "https://pancettapizza.no/",
+      "note": "Official chain site identified; verify Vålerenga location and artwork; no cross-branch imagery.",
+      "activation": false,
+      "files": [],
+      "errors": []
+    }
+  ]
+}

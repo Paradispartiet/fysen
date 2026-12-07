@@ -1,0 +1,289 @@
+{
+  "reviewedSourceCommit": "63c67e95383ff131e78b8962c19f0b00ca7bac52",
+  "method": "Direct visual inspection of exact archived PNG bytes and PNG header dimensions; Git blob matched register in each case. Contained sizes calculated, not rendered proof. Background proposals are provisional, alpha and SHA-256 decode audit pending. No use clearance.",
+  "counts": {
+    "identities": 10,
+    "variants": 11,
+    "markerCandidates": 4,
+    "cardCandidates": 9,
+    "resolutionHold": 1
+  },
+  "rows": [
+    {
+      "slug": "aura-oscars-gate-oslo",
+      "name": "Aura",
+      "address": "Oscars gate 81, 0256 Oslo",
+      "original": "docs/restaurant-logo-originals/wave18-20261204/aura-oscars-gate-oslo-1.png.bin",
+      "gitBlob": "7234bf0add55d872e85dcd1f48b44d1032008b50",
+      "sourceDimensions": [
+        208,
+        180
+      ],
+      "containedCard144x64": [
+        74,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        28
+      ],
+      "cardBacking": "dark",
+      "markerBacking": "dark",
+      "decision": "candidate",
+      "note": "White geometric symbol has a compact silhouette; verify fine rays at marker size.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "madonna-oslo",
+      "name": "Madonna",
+      "address": "Operagata 17, 0194 Oslo",
+      "original": "docs/restaurant-logo-originals/wave6-20261204/madonna-oslo-1.png.bin",
+      "gitBlob": "26b2d6a33764b32e5aad85a8030e8cbdb224e374",
+      "sourceDimensions": [
+        480,
+        480
+      ],
+      "containedCard144x64": [
+        64,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        32
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Thin white line-art and signature; test original green appearance/alpha; ordinary map fallback until readable.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "sushi-rose-majorstua-oslo",
+      "name": "Sushi Rose Majorstua",
+      "address": "Sporveisgata 12, 0354 Oslo",
+      "original": "docs/restaurant-logo-originals/wave13-20261204/sushi-rose-majorstua-oslo-1.png.bin",
+      "gitBlob": "1029e409338753a644bb1f23e426ac659fa851a5",
+      "sourceDimensions": [
+        834,
+        242
+      ],
+      "containedCard144x64": [
+        144,
+        42
+      ],
+      "containedMarker32x32": [
+        32,
+        9
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Wide wordmark fits only about 32×9 CSS px in square marker; avoid extracting rose without separate approved derivative.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "brasserie-blanche-oslo",
+      "name": "Brasserie Blanche",
+      "address": "Josefines gate 23, 0351 Oslo",
+      "original": "docs/restaurant-logo-originals/profile-review-20261207/brasserie-blanche.png.b64",
+      "gitBlob": "dd55669ffb47d6a6155281bfe1babd948c8c7a1f",
+      "sourceDimensions": [
+        183,
+        91
+      ],
+      "containedCard144x64": [
+        129,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        16
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Burgundy wordmark and tall double-B monogram; limited native size, no cropping or isolated mark without source.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "indi-spice-welhavens-gate-oslo",
+      "name": "IndiSpice Oslo",
+      "address": "Welhavens gate 2, 0166 Oslo",
+      "original": "docs/restaurant-logo-originals/profile-review-20261207/indi-spice-2.png.bin",
+      "gitBlob": "54c27aadb78d8da1916e0a6342f8f7dd1148346b",
+      "sourceDimensions": [
+        148,
+        45
+      ],
+      "containedCard144x64": [
+        144,
+        44
+      ],
+      "containedMarker32x32": [
+        32,
+        10
+      ],
+      "cardBacking": "light",
+      "markerBacking": null,
+      "decision": "resolution-hold",
+      "note": "Prefer PNG; original width insufficient for 2× selected card; 32×10 marker wordmark not advised.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "haandtryk-skippergata-oslo",
+      "name": "Haandtryk",
+      "address": "Skippergata 3, 0152 Oslo",
+      "original": "docs/restaurant-logo-originals/wave8-20261204/haandtryk-skippergata-oslo-1.png.bin",
+      "gitBlob": "8fc5506f727a7a02e15dc8347a5c1f713fdb8292",
+      "sourceDimensions": [
+        1920,
+        503
+      ],
+      "containedCard144x64": [
+        144,
+        38
+      ],
+      "containedMarker32x32": [
+        32,
+        8
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "Pale wordmark and address; check transparency against dark backing.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "haandtryk-skippergata-oslo",
+      "name": "Haandtryk",
+      "address": "Skippergata 3, 0152 Oslo",
+      "original": "docs/restaurant-logo-originals/wave8-20261204/haandtryk-skippergata-oslo-2.png.bin",
+      "gitBlob": "7b2e25bbbdcd76d18bd45e25a7f037eeb2a694bc",
+      "sourceDimensions": [
+        828,
+        1080
+      ],
+      "containedCard144x64": [
+        49,
+        64
+      ],
+      "containedMarker32x32": [
+        25,
+        32
+      ],
+      "cardBacking": null,
+      "markerBacking": "light",
+      "decision": "marker-candidate",
+      "note": "Dedicated dark H monogram; use as separate marker only after light-backing preview.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "kitchen-afrique-oslo",
+      "name": "Kitchen Afrique",
+      "address": "Deichmans gate 9A, 0178 Oslo",
+      "original": "docs/restaurant-logo-originals/wave8-20261204/kitchen-afrique-oslo-1.png.bin",
+      "gitBlob": "df4d97a9435bd25720759217ee02077a3047ec0e",
+      "sourceDimensions": [
+        325,
+        465
+      ],
+      "containedCard144x64": [
+        45,
+        64
+      ],
+      "containedMarker32x32": [
+        22,
+        32
+      ],
+      "cardBacking": "light",
+      "markerBacking": "light",
+      "decision": "candidate",
+      "note": "Original already has pale patterned canvas; preserve white dove and green Africa silhouette. Light card backing recommended instead of prior dark suggestion.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "ela-gyros-oslo",
+      "name": "Ela Gyros",
+      "address": "Marienlundveien 3A, 1178 Oslo",
+      "original": "docs/restaurant-logo-originals/wave9-20261204/ela-gyros-oslo-1.png.bin",
+      "gitBlob": "cb980e32fabdd73f0c0dfbc063930d990aafd4a6",
+      "sourceDimensions": [
+        600,
+        600
+      ],
+      "containedCard144x64": [
+        64,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        32
+      ],
+      "cardBacking": "light",
+      "markerBacking": "light",
+      "decision": "candidate",
+      "note": "Navy circular badge, strong silhouette. Small descriptive text not expected to be legible in marker.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "zio-pizza-marienlyst-oslo",
+      "name": "Zio Pizza Marienlyst",
+      "address": "Wilhelm Færdens vei 1A, 0361 Oslo",
+      "original": "docs/restaurant-logo-originals/wave14-20261204/zio-pizza-marienlyst-oslo-1.png.bin",
+      "gitBlob": "ac8bbda742c8cdae1319ee5ff98cbe9c5b1c4d41",
+      "sourceDimensions": [
+        620,
+        402
+      ],
+      "containedCard144x64": [
+        99,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        21
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "White full artwork with boxed ZP; preserve full source. Separate approved monogram source preferable at marker size.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "lillys-sushi-wok-oslo",
+      "name": "Lilly's Sushi & Wok",
+      "address": "Gladengveien 15B, 0661 Oslo",
+      "original": "docs/restaurant-logo-originals/wave15-20261204/lillys-sushi-wok-oslo-1.png.bin",
+      "gitBlob": "5477a24f1f4938e095a90a163d73e05ebd1d4ded",
+      "sourceDimensions": [
+        478,
+        378
+      ],
+      "containedCard144x64": [
+        81,
+        64
+      ],
+      "containedMarker32x32": [
+        32,
+        25
+      ],
+      "cardBacking": "dark",
+      "markerBacking": null,
+      "decision": "card-first",
+      "note": "White stacked lettering and red sushi. Fine lines may disappear at marker size; use fallback pending proof.",
+      "rights": "pending",
+      "activation": false
+    }
+  ],
+  "activation": false
+}
