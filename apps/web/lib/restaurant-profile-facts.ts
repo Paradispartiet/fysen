@@ -43,6 +43,248 @@ export const restaurantProfileFacts: Readonly<Record<string, RestaurantProfileFa
     hoursNote: "Kjøkkenet stenger kl. 21. Førjulssøndager 6., 13. og 20. desember 2026: 11.30–19.00, kjøkken til 18. Stengt 23. desember–4. januar. Se nettsiden for avvik.",
     website: "https://www.bondeheimen.no/kaffistova/heim", galleryUrl: "https://www.bondeheimen.no/kaffistova/heim",
   },
+  "brasserie-hansken-oslo": {
+    "name": "Brasserie Hansken",
+    "address": "Christiania Torv 4, 0158 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://brasseriehansken.no/",
+    "cuisine": "Fransk og nordisk brasserie",
+    "description": "Brasserie ved Christiania torv siden 1997, med franske klassikere, nordiske innslag, sjømat og sesongbasert uteservering.",
+    "phone": "+4722426088",
+    "email": "post@brasseriehansken.no",
+    "hours": [
+      {
+        "days": "Tirsdag–fredag",
+        "time": "11.30–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "13.00–23.00"
+      }
+    ],
+    "hoursNote": "Søndag og mandag er ikke oppgitt på restaurantens nettside. Se kilden for avvik.",
+    "website": "https://brasseriehansken.no/",
+    "galleryUrl": "https://brasseriehansken.no/chambre-separee"
+  },
+  "engebret-cafe-oslo": {
+    "name": "Engebret Café",
+    "address": "Bankplassen 1, 0151 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.engebret-cafe.no/",
+    "cuisine": "Norsk tradisjonskjøkken",
+    "description": "Historisk spisested ved Bankplassen med tilknytning til Oslos teater- og kunstmiljø. Serverer tradisjonsmat, sesongmenyer og julelunsj.",
+    "phone": "+4722822525",
+    "email": "post@engebret-cafe.no",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.30–23.00"
+      },
+      {
+        "days": "Lørdag",
+        "time": "17.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "Stengt"
+      }
+    ],
+    "hoursNote": "Ordinært stenger kjøkkenet kl. 21.30 mandag–lørdag. November og desember 2026: lunsj mandag–fredag 11.30–14.30, middag mandag–lørdag med bordsetninger 16.30–19.15 og 20.15–23.15; søndag stengt. Reservasjoner i denne perioden kun via e-post.",
+    "website": "https://www.engebret-cafe.no/",
+    "galleryUrl": "https://www.engebret-cafe.no/"
+  },
+  "theatercafeen-oslo": {
+    "name": "Theatercaféen",
+    "address": "Stortingsgata 24, 0161 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.theatercafeen.no/om-oss/mer-informasjon/",
+    "cuisine": "Franskinspirert restaurant",
+    "description": "Klassisk restaurant i Hotel Continental, åpnet i 1900. Sesongbasert franskinspirert kjøkken og en portrettsamling knyttet til norsk kulturliv.",
+    "phone": "+4722824050",
+    "email": "bord@theatercafeen.no",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "11.00–23.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "16.00–22.00"
+      }
+    ],
+    "hoursNote": "Restaurantens nettside oppgir Stortingsgata 24–26; katalogens nummer 24 beholdes. Adventssøndager har egen brunsj. 24. desember 11.00–13.30, stengt 25. desember 2026–3. januar 2027, åpner 4. januar kl. 16. Se https://www.theatercafeen.no/jul/ for detaljert juleprogram.",
+    "website": "https://www.theatercafeen.no/",
+    "galleryUrl": "https://www.theatercafeen.no/"
+  },
+  "dovrehallen-oslo": {
+    "name": "Dovrehallen",
+    "address": "Storgata 22, 0184 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://dovrehallen.no/",
+    "cuisine": "Norsk tradisjonskjøkken",
+    "description": "Tradisjonsrik brun restaurant i andre etasje i Storgata, med hjemmelaget norsk mat og dansekvelder.",
+    "phone": "+4722172101",
+    "email": "post@dovrehallen.no",
+    "hours": [
+      {
+        "days": "Mandag–torsdag",
+        "time": "11.00–22.00"
+      },
+      {
+        "days": "Fredag–lørdag",
+        "time": "11.00–02.30"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–22.00"
+      }
+    ],
+    "hoursNote": "Kjøkkenet stenger kl. 22 fredag og lørdag; senere åpningstid gjelder lokalet.",
+    "website": "https://dovrehallen.no/"
+  },
+  "ekebergrestauranten-oslo": {
+    "name": "Ekebergrestauranten",
+    "address": "Kongsveien 15, 0193 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.ekebergrestauranten.com/kontakt/",
+    "cuisine": "Sesongbasert restaurantkjøkken",
+    "description": "Historisk restaurant ved Ekebergparken med utsikt over byen og fjorden. À la carte-restaurant med sesongbaserte retter.",
+    "phone": "+4723242300",
+    "email": "post@ekebergrestauranten.com",
+    "hours": [
+      {
+        "days": "Mandag–lørdag",
+        "time": "12.00–24.00"
+      },
+      {
+        "days": "Søndag",
+        "time": "12.00–23.00"
+      }
+    ],
+    "hoursNote": "Siste ankomst kl. 21 mandag–lørdag og kl. 20 søndag. Julen 2026: stengt fra 20. desember kl. 15 til og med 4. januar 2027, med unntak av nyttårsaften (forhåndsbestilling).",
+    "website": "https://www.ekebergrestauranten.com/",
+    "galleryUrl": "https://www.ekebergrestauranten.com/"
+  },
+  "fiskeriet-youngstorget-oslo": {
+    "name": "Fiskeriet Youngstorget",
+    "address": "Youngstorget 2, 0181 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.fiskeriet.net/youngstorget",
+    "cuisine": "Fisk og skalldyr",
+    "description": "Sjømatrestaurant ved inngangen til Folketeaterpassasjen, kombinert med fiskebutikk. Menyen omfatter blant annet fiskesuppe, bacalao, østers og dagens fisk.",
+    "phone": "+4722424540",
+    "email": "youngstorget@fiskeriet.com",
+    "hours": [
+      {
+        "days": "Mandag–fredag",
+        "time": "11.00–22.30"
+      },
+      {
+        "days": "Lørdag–søndag",
+        "time": "12.00–22.30"
+      }
+    ],
+    "hoursNote": "Restaurantens åpningstider, ikke fiskediskens. Kjøkkenet stenger kl. 21.30. Egen nettside oppgir Youngstorget 2B; katalogens adresse 2 beholdes for identitetskobling.",
+    "website": "https://www.fiskeriet.net/youngstorget",
+    "galleryUrl": "https://www.fiskeriet.net/youngstorget"
+  },
+  "kafe-asylet-gronland-oslo": {
+    "name": "Kafe Asylet",
+    "address": "Grønland 28, 0188 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://asylet.no/",
+    "cuisine": "Norsk tradisjonsmat",
+    "description": "Nabolagskafé i et historisk trehus på Grønland, med smørbrød, lunsjretter, middager og bakgård. Kafeen har vært drevet i huset siden 1993.",
+    "phone": "+4722170939",
+    "phoneSource": "https://www.visitoslo.com/no/servering/asylet",
+    "email": "bestilling@asylet.no",
+    "hoursNote": "Egen nettside oppgir daglig lunsj- og middagsservering, men fullstendige klokkeslett er ikke bekreftet.",
+    "website": "https://asylet.no/",
+    "galleryUrl": "https://asylet.no/"
+  },
+  "bislett-kebab-house-manglerud-oslo": {
+    "checkedAt": "2026-12-06",
+    "cuisine": "Kebab og hurtigmat",
+    "email": "kontakt@bkh.no",
+    "website": "https://www.bislettkebabhouse.no/",
+    "phone": "+4722468044",
+    "name": "Bislett Kebab House Manglerud",
+    "address": "Plogveien 6, 0679 Oslo",
+    "source": "https://www.manglerudsenter.no/butikker-og-tjenester/bislett-kebab-house",
+    "description": "Kebab, shawarma, burgere og vegetarretter på Manglerud Senter, med inngang fra utsiden i underetasjen.",
+    "phoneSource": "https://www.semeny.no/public/sted/bislettkebabhousemanglerud",
+    "hours": [
+      {
+        "days": "Mandag–søndag",
+        "time": "10.00–23.00"
+      }
+    ],
+    "hoursNote": "Lokal ukeplan bekreftet av senteret og kjedens avdelingsside. Telefon og e-post er felles kontaktopplysninger, ikke dokumentert direkte lokalnummer."
+  },
+  "bislett-kebab-house-tveita-oslo": {
+    "checkedAt": "2026-12-06",
+    "cuisine": "Kebab og hurtigmat",
+    "email": "kontakt@bkh.no",
+    "website": "https://www.bislettkebabhouse.no/",
+    "phone": "+4722468044",
+    "name": "Bislett Kebab House Tveita",
+    "address": "Tvetenveien 150, 0671 Oslo",
+    "source": "https://www.tveitasenter.no/butikker-og-tjenester/bislett-kebab-house",
+    "description": "Kebabrestaurant i underetasjen på Tveita Senter, med shawarma, burgere og vegetaralternativer.",
+    "hours": [
+      {
+        "days": "Mandag–søndag",
+        "time": "10.00–23.00"
+      }
+    ],
+    "hoursNote": "Lokal ukeplan og telefon bekreftet av senteret. Telefon og e-post er felles kontaktopplysninger; e-post fra kjedens kontaktside."
+  },
+  "bislett-kebab-house-bislett-oslo": {
+    "checkedAt": "2026-12-06",
+    "cuisine": "Kebab og hurtigmat",
+    "email": "kontakt@bkh.no",
+    "website": "https://www.bislettkebabhouse.no/",
+    "phone": "+4722468044",
+    "name": "Bislett Kebab House Bislett",
+    "address": "Hegdehaugsveien 2, 0167 Oslo",
+    "source": "https://www.bislettkebabhouse.no/our-stores",
+    "description": "Kjedens avdeling ved Bislett i Hegdehaugsveien, med kebab, burgere, pizza og vegetarretter.",
+    "phoneSource": "https://semeny.no/public/sted/bislettkebabhousebislett1",
+    "hoursNote": "Telefon og e-post er felles kontaktopplysninger. Avdelingssidens tekstuttrekk knytter ikke alle ukeplanene entydig til avdelingene; lokal åpningstid er derfor ikke registrert."
+  },
+  "bislett-kebab-house-linderud-oslo": {
+    "checkedAt": "2026-12-06",
+    "cuisine": "Kebab og hurtigmat",
+    "email": "kontakt@bkh.no",
+    "website": "https://www.bislettkebabhouse.no/",
+    "phone": "+4722468044",
+    "name": "Bislett Kebab House Linderud",
+    "address": "Trondheimsveien 320, 0593 Oslo",
+    "source": "https://www.bislettkebabhouse.no/our-stores",
+    "description": "Kebabrestaurant på Linderud, med kjedens utvalg av kebab, burgere, pizza og vegetarretter.",
+    "phoneSource": "https://www.semeny.no/public/sted/581bislettkebabhouselinderud",
+    "hoursNote": "Telefon og e-post er felles kontaktopplysninger. Full lokal ukeplan er ikke entydig bekreftet."
+  },
+  "illegal-burger-mollergata-oslo": {
+    "name": "Illegal Burger Møllergata",
+    "address": "Møllergata 23, 0179 Oslo",
+    "checkedAt": "2026-12-06",
+    "source": "https://www.semeny.no/public/sted/illegalburgermollergata",
+    "cuisine": "Hamburgere",
+    "description": "Burgerrestaurant i Møllergata med kjøttburgere, vegetar- og veganske alternativer, grillede poteter og flere typer dressing.",
+    "phone": "+4722203302",
+    "hoursNote": "Full lokal ukeplan er ikke bekreftet. Tidligere nettadresse illegalburgeroslo.no viser en midlertidig hosting-side og registreres ikke som aktiv restaurantnettside."
+  },
+  "brasserie-blanche-oslo": {
+    name: "Brasserie Blanche", address: "Josefines gate 23, 0351 Oslo",
+    checkedAt: "2026-12-06", source: "https://blanche.no/",
+    cuisine: "Fransk brasserie",
+    description: "Fransk brasserie i et tidligere stallbygg, med klassiske retter og sesongråvarer. Restauranten har to etasjer og egne lokaler for selskaper.",
+    phone: "+4723201310", email: "bestilling@blanche.no",
+    hours: [{ days: "Mandag", time: "Stengt" }, { days: "Tirsdag–lørdag", time: "17.00–22.00" }, { days: "Søndag", time: "16.00–21.00" }],
+    hoursNote: "Ordinære åpningstider fra restaurantens egen nettside. Se kilden for avvik.",
+    website: "https://blanche.no/",
+  },
   "brasserie-france-oslo": {
     name: "Brasserie France", address: "Øvre Slottsgate 16, 0157 Oslo",
     checkedAt: "2026-12-04", source: "https://www.brasseriefrance.no/kontakt-oss",

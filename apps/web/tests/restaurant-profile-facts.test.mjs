@@ -184,3 +184,80 @@ test("follow-up local sources preserve verified weekly hours and avoid guessing 
   for (const f of [loren, nydalen]) assert.equal(f.hours, undefined);
   assert.match(nydalen.description, /uteservering/);
 });
+
+test("Brasserie Blanche is not confused with Brasserie France", () => {
+  const facts = restaurantProfileFacts["brasserie-blanche-oslo"];
+  assert.equal(facts.phone, "+4723201310");
+  assert.equal(facts.email, "bestilling@blanche.no");
+  assert.equal(facts.source, "https://blanche.no/");
+  assert.deepEqual(facts.hours, [{ days: "Mandag", time: "Stengt" }, { days: "Tirsdag–lørdag", time: "17.00–22.00" }, { days: "Søndag", time: "16.00–21.00" }]);
+  assert.equal(findRestaurantProfileFacts({ slug: "brasserie-blanche-oslo", name: "Brasserie France", address: facts.address }), undefined);
+  assert.equal(findRestaurantProfileFacts({ slug: "brasserie-blanche-oslo", name: facts.name, address: "Øvre Slottsgate 16, 0157 Oslo" }), undefined);
+});
+
+test("historic restaurant profiles retain local sources and seasonal exceptions", () => {
+  const h = restaurantProfileFacts["brasserie-hansken-oslo"];
+  const e = restaurantProfileFacts["engebret-cafe-oslo"];
+  const t = restaurantProfileFacts["theatercafeen-oslo"];
+  assert.deepEqual(h.hours, [{ days: "Tirsdag–fredag", time: "11.30–23.00" }, { days: "Lørdag", time: "13.00–23.00" }]);
+  assert.match(h.hoursNote, /Søndag og mandag er ikke oppgitt/);
+  assert.equal(h.phone, "+4722426088");
+  assert.equal(e.phone, "+4722822525");
+  assert.match(e.hoursNote, /21.30/);
+  assert.equal(e.hours.find(row => row.days === "Søndag").time, "Stengt");
+  assert.equal(t.phone, "+4722824050");
+  assert.equal(t.hours.find(row => row.days === "Søndag").time, "16.00–22.00");
+  assert.match(t.hoursNote, /24–26/);
+  assert.match(t.hoursNote, /25. desember 2026–3. januar 2027/);
+  for (const p of [h,e,t]) assert.ok(p.description && p.email && p.website && p.galleryUrl);
+  assert.equal(new Set([h.email,e.email,t.email]).size, 3);
+});
+
+test("Dovrehallen, Ekebergrestauranten and Fiskeriet retain distinct local schedules", () => {
+  const d = restaurantProfileFacts["dovrehallen-oslo"];
+  const e = restaurantProfileFacts["ekebergrestauranten-oslo"];
+  const f = restaurantProfileFacts["fiskeriet-youngstorget-oslo"];
+  assert.equal(d.phone, "+4722172101");
+  assert.equal(d.hours.find(row => row.days === "Fredag–lørdag").time, "11.00–02.30");
+  assert.match(d.hoursNote, /Kjøkkenet stenger kl. 22/);
+  assert.equal(e.phone, "+4723242300");
+  assert.equal(e.hours.find(row => row.days === "Søndag").time, "12.00–23.00");
+  assert.match(e.hoursNote, /nyttårsaften/);
+  assert.equal(f.phone, "+4722424540");
+  assert.equal(f.email, "youngstorget@fiskeriet.com");
+  assert.equal(f.hours.find(row => row.days === "Lørdag–søndag").time, "12.00–22.30");
+  assert.match(f.hoursNote, /ikke fiskediskens/);
+  assert.match(f.hoursNote, /Youngstorget 2B/);
+  assert.equal(f.address, "Youngstorget 2, 0181 Oslo");
+  for (const p of [d,e,f]) assert.ok(p.description && p.email && p.website);
+});
+
+test("Asylet keeps a separate phone source and does not guess exact opening hours", () => {
+  const a = restaurantProfileFacts["kafe-asylet-gronland-oslo"];
+  assert.equal(a.phone, "+4722170939");
+  assert.equal(a.phoneSource, "https://www.visitoslo.com/no/servering/asylet");
+  assert.equal(a.email, "bestilling@asylet.no");
+  assert.equal(a.website, "https://asylet.no/");
+  assert.equal(a.hours, undefined);
+  assert.match(a.hoursNote, /ikke bekreftet/);
+  const e = restaurantProfileFacts["engebret-cafe-oslo"];
+  assert.match(e.hoursNote, /16.30–19.15 og 20.15–23.15/);
+  assert.match(e.hoursNote, /kun via e-post/);
+});
+
+test("BKH local schedules and shared contacts do not imply distinct branch numbers", () => {
+  const a = ["manglerud", "tveita", "bislett", "linderud"].map(id => restaurantProfileFacts["bislett-kebab-house-" + id + "-oslo"]);
+  for (const p of a) {
+    assert.equal(p.phone, "+4722468044");
+    assert.equal(p.email, "kontakt@bkh.no");
+    assert.match(p.hoursNote, /felles kontaktopplysninger/);
+  }
+  for (const p of a.slice(0, 2)) assert.deepEqual(p.hours, [{days: "Mandag–søndag", time: "10.00–23.00"}]);
+  for (const p of a.slice(2)) assert.equal(p.hours, undefined);
+  assert.ok(a[0].phoneSource && a[2].phoneSource && a[3].phoneSource);
+  const illegal = restaurantProfileFacts["illegal-burger-mollergata-oslo"];
+  assert.equal(illegal.phone, "+4722203302");
+  assert.equal(illegal.website, undefined);
+  assert.equal(illegal.hours, undefined);
+  assert.match(illegal.hoursNote, /hosting-side/);
+});
