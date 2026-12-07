@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
-import {barPanelBounds,barServiceResults,type PanelResult} from "./nordic-bar-layout.js";
+import {barPanelBounds,barServiceResults,verifyBarShrimpOrigin,type PanelResult} from "./nordic-bar-layout.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -123,6 +123,7 @@ function parse(html:string,menus:Menu[]){
  const select=(rows:Row[],sections:string[])=>rows.filter(r=>sections.includes(r.section)&&r.name!=="Ostronfat prestige");
  const check=(fn:()=>void):PanelResult=>{try{fn();return {ok:true};}catch(error:unknown){return {ok:false,error:error instanceof Error?error.message:String(error)};}};
  const dinnerProof=check(()=>{
+ verifyBarShrimpOrigin(scope(dinner,"Skaldjur","Förrätter"),"dinner");
  verifyGroup(scope(dinner,"Skaldjur","Förrätter"),select(allDinner,["Skaldjur"]),"dinner");
  verifyGroup(scope(dinner,"Förrätter","Huvudrätter"),select(allDinner,["Förrätter"]),"dinner");
  verifyGroup(scope(dinner,"Förrätter","Huvudrätter"),prestige,"dinner");
@@ -134,6 +135,7 @@ function parse(html:string,menus:Menu[]){
  verifyGroup(dinner.slice(one(dinner,"Efterrätter")).flatMap(b=>b.lines).join(" "),select(allDinner,["Efterrätter"]),"dinner");
  });
  const lunchProof=check(()=>{
+ verifyBarShrimpOrigin(scope(ordinaryLunch,"Skaldjur & förrätter","Från grillen"),"lunch");
  verifyGroup(scope(ordinaryLunch,"Skaldjur & förrätter","Från grillen"),select(allLunch,["Skaldjur","Förrätter"]),"lunch");
  verifyGroup(scope(ordinaryLunch,"Tillbehör till grillat","Såser"),select(allLunch,["Tillbehör"]),"lunch");
  verifyGroup(scope(ordinaryLunch,"Såser","Varmrätter"),select(allLunch,["Såser"]),"lunch");
