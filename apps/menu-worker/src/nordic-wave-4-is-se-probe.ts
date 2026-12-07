@@ -45,7 +45,13 @@ async function tennCheck(bytes:Uint8Array,menu:Menu){
    const text=norm(content.items.flatMap(i=>"str" in i?[i.str]:[]).join(" "));
    const rows=menu.items.filter(r=>r.page===p);
    if(p===2&&rows.length===0){
-    if(!text.includes("sittande julbord")||!text.includes("25 november")||!text.includes("23 december")||!text.includes("fråga för pris"))fail("Unpriced Christmas menu identity changed");
+    // Decorative PDF fonts may split a heading or price notice into
+    // individual glyphs. Only normalize spacing for these exact anchors.
+    const compact=text.replace(/\s+/gu,"");
+    const required=["sittandejulbord","25november","23december","frågaförpris"];
+    const missing=required.filter(anchor=>!compact.includes(anchor));
+    if(missing.length)fail("Unpriced Christmas page missing exact anchors: "+missing.join(", "));
+    if(/(?:\d{2,4}\s*(?:kr(?:onor)?|sek)\b|(?:kr|sek)\s*\d{2,4})/iu.test(text))fail("Unexpected numeric Christmas menu price");
    }
    // Split source at priced row endings, preserving both explicit toast sizes.
    const pattern=/(\d{2,4})\s*:\s*-\s*(?:\/\s*pp)?/gu;
