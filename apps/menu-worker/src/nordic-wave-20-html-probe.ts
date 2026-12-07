@@ -83,26 +83,6 @@ function bla(html:string,m:Menu){
  }
  return [{service:m.service,items:m.items.map(r=>({...r,priceScope:"individual",serviceCalendar:"all-week-subject-to-change",holidayService:"unverified"}))}];
 }
-function zorbas(html:string,m:Menu){
- validate(m,50);
- const ls=lines(html),full=ls.join(" ");
- need(full,"Läntinen Brahenkatu 4, 00510 Helsinki");need(full,"Tilaa kotiinkuljetus tai nouto");need(full,"maksa verkossa");
- const sections=[...new Set(m.items.map(r=>r.section))];
- const positions=sections.map(s=>index(ls,v=>v===norm(s)));
- const end=index(ls,v=>v==="kahvit",positions.at(-1)!+1);
- assert(positions.every((v,i)=>i===0||v>positions[i-1]!),"Changed ordering menu sections");
- for(const [i,s] of sections.entries()){
-  const scope=ls.slice(positions[i]!+1,positions[i+1]??end);
-  const entries=scope.flatMap(v=>{const p=/^(.+?)\s+-\s+(\d+),(\d{2})\s*€$/u.exec(v);return p?[{name:p[1]!,priceMinor:Number(p[2])*100+Number(p[3])}]:[];});
-  const rows=m.items.filter(r=>r.section===s);
-  assert(entries.length===rows.length,"Changed ordering price count: "+s);
-  for(const [j,r] of rows.entries()){
-   const expected=r.name==="TOMATOSOUPA"?r.name+(r.portion==="starter"?" (Alkuruokana)":" (Pääruokana)"):r.name==="PSARIA MIX GRILL"?r.name+(r.portion==="one person"?" -Yhdelle":" - Kahdelle"):r.name;
-   assert(entries[j]!.name===norm(expected)&&entries[j]!.priceMinor===r.priceMinor,"Changed Zorbas offer: "+r.name);
-  }
- }
- return [{service:m.service,items:m.items.map(r=>({...r,priceScope:r.portion==="two people"?"total-for-two":r.portion?"portion-specific":"individual",salesChannel:"delivery-or-pickup-online",activationBlocked:"dine-in-price-unconfirmed",availability:"order-availability-not-verified"}))}];
-}
 function laut(html:string,m:Menu){
  validate(m,2);
  const ls=lines(html),full=ls.join(" ");
@@ -124,7 +104,6 @@ async function main(){
  const specs=[
   {slug:"the-modern-sankt-annae-plads-kobenhavn",currency:"DKK",url:"https://www.themodern.dk/menu-frokost.html"},
   {slug:"bla-porten-djurgardsvagen-stockholm",currency:"SEK",url:"https://blaporten.com/matmeny"},
-  {slug:"taverna-zorbas-brahenkatu-helsinki",currency:"EUR",url:"https://zorbas.fi/order/"},
   {slug:"laut-nordic-house-reykjavik",currency:"ISK",url:"https://lautrestaurant.is/matur-vin/"}];
  const client=new HttpMenuClient(),restaurants:object[]=[],errors:object[]=[];
  for(const s of specs){
@@ -134,7 +113,7 @@ async function main(){
    assert(menus.length===(s.currency==="DKK"?2:1),"Unexpected reviewed source scope");
    const response=await client.fetchSource({url:s.url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    assert(response.kind==="content","Source unavailable");
-   const services=s.currency==="DKK"?modern(response.body,menus):s.currency==="SEK"?bla(response.body,menus[0]!):s.currency==="EUR"?zorbas(response.body,menus[0]!):laut(response.body,menus[0]!);
+   const services=s.currency==="DKK"?modern(response.body,menus):s.currency==="SEK"?bla(response.body,menus[0]!):laut(response.body,menus[0]!);
    restaurants.push(...services.map(m=>({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:s.url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})));
   }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
  }
