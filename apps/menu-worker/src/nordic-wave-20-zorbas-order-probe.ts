@@ -34,14 +34,21 @@ function reconcile(text:string,rows:Row[]){
   const selected=rows.filter(r=>r.section===section);
   need(selected.length===counts[section],"Invalid reviewed section "+section);
   const entries=scope.flatMap((l,j)=>{
-   const m=/^(.+?)\s+-\s*(\d+),(\d{2})\s*€$/u.exec(l);
-   if(m)return [{name:priceKey(m[1]!),minor:Number(m[2])*100+Number(m[3])}];
-   // A title and amount may be separate lines. Only a standalone amount
-   // immediately following its exact reviewed heading is accepted.
-   const p=/^(\d+),(\d{2})\s*€$/u.exec(l);
-   if(p)return [{name:priceKey((scope[j-1]??"").replace(/\s*-\s*$/u,"")),minor:Number(p[1])*100+Number(p[2])}];
-   need(!l.includes("€"),"Unknown priced layout in "+section);
-   return [];
+   // Rendered HTML may concatenate a price span with its description.
+   // Split only at a single currency-marked amount and match the entire
+   // preceding reviewed title, never a numeric substring of a description.
+   if(!l.includes("€"))return [];
+   const tokens=[...l.matchAll(/(\d+),(\d{2})\s*€/gu)];
+   need(tokens.length===1&&l.split("€").length===2,"Ambiguous amount in "+section);
+   const p=tokens[0]!,pos=p.index!;
+   const prefix=l.slice(0,pos).trim();
+   const suffix=l.slice(pos+p[0].length).trim();
+   need(!suffix||!/^[\d/+\-]/u.test(suffix),"Unsupported price suffix in "+section);
+   const previous=scope[j-1]??"";
+   const title=prefix?prefix.replace(/\s*-\s*$/u,""):previous.replace(/\s*-\s*$/u,"");
+   const name=priceKey(title);
+   need(selected.some(r=>priceKey(label(r))===name),"Unknown priced heading in "+section+": "+name.slice(0,100));
+   return [{name,minor:Number(p[1])*100+Number(p[2])}];
   });
   need(entries.length===selected.length,"Changed priced entry count in "+section);
   for(const r of selected){
@@ -56,6 +63,13 @@ function selfTest(rows:Row[]){
  for(const section of Object.keys(counts)){lines.push(section);for(const r of rows.filter(r=>r.section===section))lines.push(label(r)+" – "+(r.priceMinor/100).toFixed(2).replace(".",",")+" €");}
  lines.push("KAHVIT");const good=lines.join("\n");
  need(reconcile(good,rows).length===50,"Positive fixture failed");
+ const attached=good.replace("16,50 €","16,50 €Lajitelma kreikkalaisia alkupaloja").replace("7,90 €","7,90 € Viininlehtikääryleitä").replace(" – 8,90 €","8,90 €");
+ need(reconcile(attached,rows).length===50,"Attached description or amount fixture failed");
+ const split=good.replace(" – 16,50 €","\n16,50 € Lajitelma");
+ need(reconcile(split,rows).length===50,"Split price fixture failed");
+ for(const bad of [good.replace("16,50 €","16,50 € / 19,00 €"),good.replace("16,50 €","16,50 € / 2"),good.replace("PIKILIA OREKTIKON","UNKNOWN DISH")]){
+  let rejected=false;try{reconcile(bad,rows);}catch{rejected=true;}need(rejected,"Accepted ambiguous price layout");
+ }
  for(const bad of [good.replace("16,50 €","16,51 €"),good.replace("TILAA",""),good.replace("Tilaa kotiinkuljetus tai nouto","Dine-in menu"),good.replace("PSARIA MIX GRILL - KAHDELLE","PSARIA MIX GRILL -YHDELLE"),good.replace("19,90 €","19,91 €"),good.replace("KAHVIT","OTHER")]){
   if(bad===good)continue;
   let rejected=false;try{reconcile(bad,rows);}catch{rejected=true;}need(rejected,"Accepted changed fixture");
