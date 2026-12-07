@@ -19,8 +19,9 @@ LEGACY = {
 }
 OVERLAYS = {
     4: "nordic-wave-4-corrected-subset-2026-12-03.json",
+    8: "nordic-wave-8-hantverket-review-2026-12-07.json",
     9: ("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json","nordic-wave-9-knut-review-2026-12-07.json"),
-    10: "nordic-wave-10-montergade-review-2026-12-04.json",
+    10: ("nordic-wave-10-montergade-review-2026-12-04.json","nordic-wave-10-grodan-review-2026-12-07.json"),
     16: "nordic-wave-16-riche-review-2026-12-07.json",
     18: "nordic-wave-18-bar-review-2026-12-07.json",
     20: "nordic-wave-20-laut-review-2026-12-07.json",
