@@ -56,17 +56,17 @@ function vltava(html:string,m:Menu){
   return out.map(r=>({...r,priceScope:r.section==="Menu Vltava"?"set-menu":"individual",priceType:"regular-non-member"}));
 }
 const sek=/^(\d+):\s*-$/u;
-function checkGroup(scope:string[],rows:Row[],allowedExtra:{name:string;price:RegExp}[]=[]){
+function checkGroup(scope:string[],rows:Row[],allowedExtra:{name:string;price:RegExp}[]=[],pricePattern:RegExp=sek){
   const out:Row[]=[];
   const ordered=[...rows.map(r=>({name:r.name,row:r,price:null as RegExp|null})),...allowedExtra.map(a=>({name:a.name,row:null,price:a.price}))];
   const starts=ordered.map(o=>({o,i:one(scope,o.name)})).sort((a,b)=>a.i-b.i);
-  if(scope.slice(0,starts[0]?.i??scope.length).some(v=>/\d+:\s*-/u.test(v)))fail("Unmapped price before first offer");
+  if(scope.slice(0,starts[0]?.i??scope.length).some(v=>/\d+:?\s*-/u.test(v)))fail("Unmapped price before first offer");
   for(const [i,{o,i:start}] of starts.entries()){
     const block=scope.slice(start+1,starts[i+1]?.i??scope.length);
-    const p=block.filter(v=>/\d+:\s*-/u.test(v));
+    const p=block.filter(v=>/\d+:?\s*-/u.test(v));
     if(p.length!==1)fail("Missing or ambiguous SEK price: "+o.name);
     if(o.row){
-      const match=sek.exec(p[0]!);
+      const match=pricePattern.exec(p[0]!);
       if(!match||Number(match[1])*100!==o.row.priceMinor)fail("Price changed: "+o.name);
       out.push(o.row);
     }else if(!o.price?.test(p[0]!))fail("Excluded item changed: "+o.name);
@@ -105,7 +105,7 @@ function kbWeekly(html:string,m:Menu){
   const end=one(ls,"Förrätter");
   const starts=anchors.map(a=>one(ls,a));
   if(starts.some((v,i)=>i>0&&v<=starts[i-1]!))fail("Weekly heading order changed");
-  return m.items.flatMap((r,i)=>checkGroup(ls.slice(starts[i]!+1,starts[i+1]??end),[r]).map(x=>({...x,validity:"weekly-exact-dates-not-stated",activationBlocked:"confirm-week-and-service"})));
+  return m.items.flatMap((r,i)=>checkGroup(ls.slice(starts[i]!+1,starts[i+1]??end),[r],[],r.name==="Lax"?/^(\d+):?\s*-$/u:sek).map(x=>({...x,validity:"weekly-exact-dates-not-stated",activationBlocked:"confirm-week-and-service"})));
 }
 function kbSunday(html:string,m:Menu){
   validate(m,1);
@@ -134,6 +134,8 @@ function kbSunday(html:string,m:Menu){
 async function main(){
   const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
   if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
+  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-kb-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+  if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="konstnarsbaren-smalandsgatan-stockholm")fail("Invalid KB revision");
   const specs=[
     {slug:"vltava-elielinaukio-helsinki",currency:"EUR",source:"https://www.raflaamo.fi/fi/ravintola/helsinki/vltava/menu/8118/ruokalista",services:[{name:"a-la-carte",parse:vltava}]},
     {slug:"konstnarsbaren-smalandsgatan-stockholm",currency:"SEK",source:"https://konstnarsbaren.se/lunch/",services:[{name:"lunch",parse:kbLunch},{name:"weekly-lunch",parse:kbWeekly}]},
@@ -146,7 +148,7 @@ async function main(){
   if(!expired||expired.items.length!==1||expired.validUntil!=="2026-12-03"||expired.items.some(r=>r.publishEligible!==false))throw new Error("Unexpected historical lunch review");
   for(const s of specs){
     try{
-      const r=review.restaurants.find(r=>r.restaurantSlugCandidate===s.slug);
+      const r=(s.currency==="SEK"?refreshed:review).restaurants.find(r=>r.restaurantSlugCandidate===s.slug);
       if(!r||r.currency!==s.currency)throw new Error("Unexpected restaurant identity");
       const response=await client.fetchSource({url:s.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
       if(response.kind!=="content")throw new Error("Source unavailable");
