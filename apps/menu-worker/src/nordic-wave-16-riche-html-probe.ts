@@ -85,7 +85,19 @@ function amounts(g:Group,t:string){
  if(r.note==="Total for two")need(t,"för två personer");
 }
 function parse(html:string,menus:Menu[]){
- const $=load(stripExplicitlyHiddenHtmlContent(html));$("[hidden],[aria-hidden='true'],script,style,noscript,svg,template").remove();
+ const $=load(stripExplicitlyHiddenHtmlContent(html));
+ // Preserve only explicitly linked alternate menu panels; an inactive tab
+ // can legitimately be hidden until its corresponding menu button is used.
+ const panelLabels=new Set(["förrätter","skaldjur","kaviar","tilltugg","plat du jour","plat du jour måndag-fredag 11.30-14.00","sallad","vegan & vegetarian","fisk","kött","sides","desserter","brunch","dryck"]);
+ const panelIds=new Set<string>();
+ $("button[aria-controls],[role='tab'][aria-controls]").each((_,e)=>{
+  const label=norm($(e).text()),id=$(e).attr("aria-controls");
+  if(id&&panelLabels.has(label)&&$("[id]").filter((_,target)=>$(target).attr("id")===id).length===1)panelIds.add(id);
+ });
+ $("script,style,noscript,svg,template").remove();
+ $("[hidden],[aria-hidden='true']").each((_,e)=>{
+  const id=$(e).attr("id");if(!id||!panelIds.has(id))$(e).remove();
+ });
  const full=norm(extractHtmlVisibleText($.html()));
  need(full,"Birger Jarlsgatan 4");need(full,"114 34 Stockholm");
  need(full,"plat du jour mån-fre 11.30-14.00");need(full,"Lör-sön serverar vi brunch till 16.00");
