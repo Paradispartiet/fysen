@@ -48,7 +48,7 @@ const plan=waves.filter(w=>!selected.length||selected.includes(w[0])).map(([wave
  wave,pr,expected,
  reviews:wave===3?["food","finnish","final"].map(s=>doc("nordic-wave-3-"+s+"-rows-2026-12-01.json")):
  [doc("nordic-wave-"+wave+"-food-review-"+(wave<11?"2026-12-01":"2026-12-03")+".json"),
- ...(wave===4?[doc("nordic-wave-4-corrected-subset-2026-12-03.json")]:wave===9?[doc("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"),doc("nordic-wave-9-knut-review-2026-12-07.json")]:wave===10?[doc("nordic-wave-10-montergade-review-2026-12-04.json")]:wave===16?[doc("nordic-wave-16-riche-review-2026-12-07.json")]:wave===18?[doc("nordic-wave-18-bar-review-2026-12-07.json")]:wave===20?[doc("nordic-wave-20-laut-review-2026-12-05.json")]:[])],
+ ...(wave===4?[doc("nordic-wave-4-corrected-subset-2026-12-03.json")]:wave===9?[doc("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"),doc("nordic-wave-9-knut-review-2026-12-07.json")]:wave===10?[doc("nordic-wave-10-montergade-review-2026-12-04.json")]:wave===16?[doc("nordic-wave-16-riche-review-2026-12-07.json")]:wave===18?[doc("nordic-wave-18-bar-review-2026-12-07.json")]:wave===20?[doc("nordic-wave-20-laut-review-2026-12-07.json")]:[])],
  probes:suffixes.map(s=>"src/nordic-wave-"+wave+"-"+s+"-probe.ts"),
 }));
 const pilot=[
