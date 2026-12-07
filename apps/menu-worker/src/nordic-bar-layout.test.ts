@@ -20,7 +20,9 @@ describe("B.A.R. independent service evidence",()=>{
   expect(()=>verifyBarShrimpOrigin(lunch,"dinner")).toThrow();
   expect(()=>verifyBarShrimpOrigin(lunch.replace("200g","300g"),"lunch")).toThrow();
   expect(()=>verifyBarShrimpOrigin(dinner.replace("175","185"),"dinner")).toThrow();
-  expect(()=>verifyBarShrimpOrigin(lunch+" "+lunch,"lunch")).toThrow();
+  expect(()=>verifyBarShrimpOrigin(lunch+"\n"+lunch,"lunch")).toThrow();
+  expect(()=>verifyBarShrimpOrigin("norska "+lunch,"lunch")).toThrow();
+  expect(()=>verifyBarShrimpOrigin("other dish 250\n"+lunch+"\nnext dish 150","lunch")).not.toThrow();
  });
  it("rejects ambiguous or absent panel boundaries",()=>{
   for(const h of [
