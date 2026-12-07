@@ -10,6 +10,6 @@ Review only. No public activation or use permission inferred. Original byte arch
 
 Exact identity candidates: IndiSpice Oslo, Welhavens gate 2, 0166 Oslo (indi-spice-welhavens-gate-oslo); Feniqia Oslo, Rostockgata 66, 0194 Oslo (feniqia-oslo). Existing branch-specific photos must remain intact. Prefer adding logo-specific provenance instead of overwriting photo source. Check current main identity and permission before release; map use must also be assessed separately.
 
-Brasserie Blanche: official page https://blanche.no/ timed out, no file returned. Do not generate a substitute or confuse with Brasserie France. Retry official source later. Big Horn already covered in #1518. Do not duplicate.
+Brasserie Blanche: the [official homepage](https://blanche.no/) now responds and embeds [Blanche_logo.png](https://blanche.no/wp-content/uploads/2017/05/Blanche_logo.png) in its header with alt text “Brasserie Blanche”. Downloaded and visually inspected the burgundy wordmark and double-B monogram. Original PNG, 183 × 91, 2985 bytes, SHA-256 `e68286093e6eb5324362fba5683b3cc01659a7cb0901f52c67660e4f24448d95`. This source is separate from the earlier temporary artifact. Big Horn already covered in #1518. Do not duplicate.
 
 Archive is temporary, not a committed original library; preserve exact bytes before expiry. No runtime files changed.
