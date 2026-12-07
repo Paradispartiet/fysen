@@ -109,7 +109,7 @@ function barr(html:string,menus:Menu[],observedAt:string){
     // Match only the complete package title and exact amount in its own panel.
     // A price can wrap onto a subsequent rendered line or abut the dash.
     const canonical=(v:string)=>norm(v).replace(/\s*-\s*/gu," - ");
-    const hits=scope.flatMap((v,i)=>{
+    const hits=scope.flatMap((_,i)=>{
      for(let n=1;n<=Math.min(3,scope.length-i);n++){
       if(canonical(scope.slice(i,i+n).join(" "))===expected)return [i];
      }
