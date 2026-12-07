@@ -134,10 +134,10 @@ function stockholmDate(iso:string){
 }
 function grodanLunch(bs:Block[],menu:Menu,iso:string){
  validate(menu,8);
- if(menu.sourceDeclaredWeek!==49||menu.validFrom!=="2026-11-30"||menu.validUntil!=="2026-12-04")fail("Invalid lunch validity");
+ if(menu.sourceDeclaredWeek!==50||menu.validFrom!=="2026-12-07"||menu.validUntil!=="2026-12-11")fail("Invalid lunch validity");
  const day=stockholmDate(iso);
  if(day<menu.validFrom||day>menu.validUntil)fail("Reviewed week expired; collect new menu");
- const start=bs.findIndex(b=>b.level===3&&b.title==="lunch v. 49");
+ const start=bs.findIndex(b=>b.level===3&&b.title==="lunch v. 50");
  const end=bs.findIndex((b,i)=>i>start&&b.level===3);
  if(start<0||end<=start)fail("Lunch week missing");
  const scope=bs.slice(start+1,end);
@@ -156,13 +156,15 @@ function grodanLunch(bs:Block[],menu:Menu,iso:string){
   if(value*100!==r.priceMinor)fail("Changed lunch price");
   const title=(b.lines[priced?1:0]??"").replace(/^:\s*/u,"");
   if(!title.startsWith(norm(r.name)+" "))fail("Changed lunch item");
-  return {...r,sourceTitle:title,weekday:i<5?i+1:null,localStart:"11:00",localEnd:"14:00",validFrom:menu.validFrom,validUntil:menu.validUntil};
+  return {...r,sourceTitle:title,weekday:i<5?i+1:null,localStart:"11:00",localEnd:"14:00",sourceDeclaredWeek:50,validFrom:menu.validFrom,validUntil:menu.validUntil,activationBlocked:"weekly-lunch-service-days-unverified"};
  });
  return items;
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
+ const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-grodan-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+ if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="grodan-grev-ture-stockholm")fail("Invalid Grodan revision");
  const client=new HttpMenuClient();
  const reports=[];
  const errors:{restaurantSlug:string;service:string;error:string}[]=[];
@@ -171,7 +173,7 @@ async function main(){
   {slug:"grodan-grev-ture-stockholm",source:"https://www.grodan.se/grevture/menyer",currency:"SEK",services:["a-la-carte","lunch"]},
  ]){
   try{
-   const r=review.restaurants.find(r=>r.restaurantSlugCandidate===spec.slug);
+   const r=(spec.currency==="SEK"?refreshed:review).restaurants.find(r=>r.restaurantSlugCandidate===spec.slug);
    if(!r||r.currency!==spec.currency||r.menus.length!==spec.services.length)throw new Error("Invalid review identity");
    const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    if(response.kind!=="content")throw new Error("Source unavailable");
