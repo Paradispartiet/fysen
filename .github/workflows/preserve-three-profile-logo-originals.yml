@@ -1,0 +1,60 @@
+name: Preserve reviewed three profile logo files
+on:
+  push:
+    branches: [fysen-logo-profile-originals-20261207]
+    paths: ['.github/workflows/preserve-three-profile-logo-originals.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-logo-profile-originals-20261207
+      - uses: actions/download-artifact@v4
+        with:
+          name: three-profile-brand-originals-review
+          run-id: 47763312464
+          github-token: ${{ github.token }}
+          path: collected
+      - name: Verify exact files and preserve in review-only source archive
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          expected = {
+              'indi-spice-1.webp.bin': 'f97ddc5d0d3acbd029ce8a3d4e6dcc3d320efd1b531d5e39ac37c5278ab3cfe7',
+              'indi-spice-2.png.bin': '2fa961a865c4fe7e0b778670dcde1ae1be4e4602589d1c4e4a3bde4dfea59f41',
+              'feniqia-1.webp.bin': 'ae2d713d7de77425805679241942403015ff6b85e95c32c3dabe85b068cc59ae',
+              'manifest.json': '292d003fed57ce0bf89c9fc6b794b5ba29e981d3c43e295b45f8d263dc57ba19'
+          }
+          root = Path('collected')
+          out = Path('docs/restaurant-logo-originals/profile-review-20261207')
+          out.mkdir(parents=True, exist_ok=True)
+          manifest = json.loads((root/'manifest.json').read_text())
+          records = {f['file']: f for g in manifest for f in g['files']}
+          assert set(records) == set(expected) - {'manifest.json'}
+          for name, digest in expected.items():
+              data = (root/name).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == digest, name
+              if name in records:
+                  assert records[name]['sha256'] == digest
+                  assert records[name]['bytes'] == len(data)
+              target = out/name
+              if target.exists(): assert target.read_bytes() == data
+              target.write_bytes(data)
+              assert hashlib.sha256(target.read_bytes()).hexdigest() == digest
+              print(name, len(data), digest)
+          print('Preserved 3 original candidate files and original collection manifest. No activation.')
+          PY
+      - name: Commit only the reviewed source archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/restaurant-logo-originals/profile-review-20261207/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Preserve three exact reviewed logo source files"
+          git push origin HEAD:refs/heads/fysen-logo-profile-originals-20261207
