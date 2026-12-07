@@ -282,8 +282,15 @@ NYHAVN_OVERRIDES=["2026-11-27/2026-11-29","2026-12-04/2026-12-06","2026-12-11/20
 NYHAVN_HOLD="nyhavn-christmas-override-and-calendar-review-required"
 def check_nyhavn(menu,q):
     require(menu["source"]=="https://tholstrup.dk/nyhavns-faergekro/" and menu["service"] in ("lunch","lunch-buffet","dinner","christmas-lunch-package","christmas-weekend","theatre"),"Unexpected Nyhavn review")
+    observed=datetime.fromisoformat(q["observedAt"].replace("Z","+00:00"))
+    require(observed.tzinfo is not None,"Missing offset-aware Nyhavn observation")
+    day=observed.astimezone(ZoneInfo("Europe/Copenhagen")).date().isoformat()
+    require(len({(row.get("calendarEvidence"),tuple(row.get("observedOverrideDates",[]))) for row in q["items"]})==1,"Inconsistent calendar proof across rows")
     for row in q["items"]:
         require(row.get("activationBlocked")==NYHAVN_HOLD and row.get("christmasOverrideDates")==NYHAVN_OVERRIDES,"Missing Christmas override hold")
+        mode=row.get("calendarEvidence")
+        require((mode=="all-reviewed-weekends" and row.get("observedOverrideDates")==NYHAVN_OVERRIDES) or
+                (mode=="remaining-weekend-only" and "2026-12-07"<=day<="2026-12-13" and row.get("observedOverrideDates")==NYHAVN_OVERRIDES[2:]),"Unverified current Christmas calendar")
         service=menu["service"]
         if service in ("lunch","lunch-buffet","dinner"):
             expected={"start":"17:00" if service=="dinner" else "11:00","end":"21:00" if service=="dinner" else "17:00","timezone":"Europe/Copenhagen"}
@@ -451,7 +458,12 @@ def labels(menu,row,observed):
     if observed.get("priceScope")=="theatre-only-supplement": result.append("Tillegg kun til teatermeny")
     if observed.get("christmasOverrideDates"):
         require(observed["christmasOverrideDates"]==NYHAVN_OVERRIDES,"Unreviewed Christmas override")
-        result.append("Julehelgmeny erstatter ordinært tilbud 27.–29.11., 4.–6.12. og 11.–13.12.2026; kun dokumentert menyhistorikk")
+        if observed.get("calendarEvidence")=="remaining-weekend-only":
+            require(observed.get("observedOverrideDates")==NYHAVN_OVERRIDES[2:],"Unexpected remaining weekend")
+            result.append("Siste julehelg 11.–13.12.2026 bekreftet i kilden; 27.–29.11. og 4.–6.12. er tidligere menyhistorikk")
+        else:
+            require(observed.get("calendarEvidence")=="all-reviewed-weekends" and observed.get("observedOverrideDates")==NYHAVN_OVERRIDES,"Missing complete calendar evidence")
+            result.append("Julehelgmeny erstatter ordinært tilbud 27.–29.11., 4.–6.12. og 11.–13.12.2026; kun dokumentert menyhistorikk")
     if observed.get("serviceDates"):
         require(observed["serviceDates"]==NYHAVN_OVERRIDES,"Unreviewed service dates")
         result.append("Kun angitte julehelger; ingen bekreftet reservasjon")
