@@ -15,3 +15,11 @@ export function barPanelBounds(headings:readonly string[]){
  if(weeklyEnd<=weekly)throw new Error("Missing weekly card end");
  return {dinnerStart,lunchStart,drinks,weeklyStart:weekly,weeklyEnd};
 }
+
+// The two service panels list the same weight and price, but only dinner
+// states the origin. Require the complete source phrase in its own panel.
+export function verifyBarShrimpOrigin(text:string,service:"lunch"|"dinner"){
+ const hits=[...text.matchAll(/(?:^|\s)(?:(smögen)\s*)?räkor\s+kokta,\s*citron,\s*majonnäs\.\s*200\s*g\s*\.?\s*(\d{2,4})(?=\s|$)/gu)];
+ if(hits.length!==1||Boolean(hits[0]?.[1])!==(service==="dinner")||Number(hits[0]?.[2])!==175)
+  throw new Error("Changed or ambiguous shrimp identity, weight or price: "+service);
+}
