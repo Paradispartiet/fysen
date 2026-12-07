@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {barServiceResults,barPanelBounds,verifyBarShrimpOrigin} from "./nordic-bar-layout.js";
+import {barServiceResults,barPanelBounds,verifyBarShrimpOrigin,verifyBarDessertLines} from "./nordic-bar-layout.js";
 const good={ok:true} as const,bad={ok:false,error:"changed reviewed dish"} as const;
 describe("B.A.R. independent service evidence",()=>{
  it("requires both panels for shared rows",()=>{
@@ -23,6 +23,20 @@ describe("B.A.R. independent service evidence",()=>{
   expect(()=>verifyBarShrimpOrigin(lunch+"\n"+lunch,"lunch")).toThrow();
   expect(()=>verifyBarShrimpOrigin("norska "+lunch,"lunch")).toThrow();
   expect(()=>verifyBarShrimpOrigin("other dish 250\n"+lunch+"\nnext dish 150","lunch")).not.toThrow();
+ });
+ it("binds chocolate sauce and sorbet prices only to their own offers",()=>{
+  const dinner=[{name:"Profiterole",aliases:["profiterole"],priceMinor:11000},{name:"Chokladsås",aliases:["chokladsås"],priceMinor:3500}];
+  const lunch=[{name:"Citruspavlova",aliases:["citruspavlova"],priceMinor:14000},{name:"Citronsorbet",aliases:["citronsorbet"],priceMinor:6500}];
+  const d=["profiterole med chokladsås.110","chokladsås 35"],l=["citruspavlova med citronsorbet.140","citronsorbet 65"];
+  expect(()=>verifyBarDessertLines(d,dinner)).not.toThrow();
+  expect(()=>verifyBarDessertLines(l,lunch)).not.toThrow();
+  expect(()=>verifyBarDessertLines(d.slice(0,1),dinner)).toThrow();
+  expect(()=>verifyBarDessertLines(["profiterole med chokladsås.35","chokladsås 110"],dinner)).toThrow();
+  expect(()=>verifyBarDessertLines(["profiterole 110 120","chokladsås 35"],dinner)).toThrow();
+  expect(()=>verifyBarDessertLines([...l,"citronsorbet 65"],lunch)).toThrow();
+  expect(()=>verifyBarDessertLines([...l,"okänd dessert 95"],lunch)).toThrow();
+  expect(()=>verifyBarDessertLines(["citruspavlova med citronsorbet.1140","citronsorbet 65"],lunch)).toThrow();
+  expect(()=>verifyBarDessertLines(["citruspavlova med citronsorbet.140 citronsorbet 65"],lunch)).toThrow();
  });
  it("rejects ambiguous or absent panel boundaries",()=>{
   for(const h of [
