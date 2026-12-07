@@ -43,7 +43,7 @@ function reconcile(text:string,rows:Row[]){
    const p=tokens[0]!,pos=p.index!;
    const prefix=l.slice(0,pos).trim();
    const suffix=l.slice(pos+p[0].length).trim();
-   need(!suffix||!/^[\d/+\-]/u.test(suffix),"Unsupported price suffix in "+section);
+   need(!suffix||!/^[\d/+-]/u.test(suffix),"Unsupported price suffix in "+section);
    const previous=scope[j-1]??"";
    const title=prefix?prefix.replace(/\s*-\s*$/u,""):previous.replace(/\s*-\s*$/u,"");
    const name=priceKey(title);
