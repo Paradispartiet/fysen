@@ -14,9 +14,10 @@ export function MapRestaurantArtwork({ restaurant }: { restaurant: { name: strin
   const initials = (restaurant.name.match(/[\p{L}\p{N}]+/gu) ?? []).slice(0, 2).map(word => Array.from(word)[0]).join("").toLocaleUpperCase("nb-NO") || "R";
   const logo = visuals?.logo;
   const exteriorOriginal = visuals && "exteriorOriginal" in visuals ? visuals.exteriorOriginal : null;
+  const interiorOriginal = visuals && "interiorOriginal" in visuals ? visuals.interiorOriginal : null;
   const scenes = [
     { path: visuals?.exterior, label: visuals && "exteriorLabel" in visuals ? visuals.exteriorLabel : "Fasade", original: exteriorOriginal, credit: photo, source: visuals?.sourceUrl },
-    { path: visuals?.interior, label: "Interiør", original: null, credit: interiorPhoto, source: interiorSource },
+    { path: visuals?.interior, label: "Interiør", original: interiorOriginal, credit: interiorPhoto, source: interiorSource },
   ].filter(scene => scene.path && !failed.includes(scene.path));
 
   return <section className={styles.artwork} aria-label="Restaurantens visuelle identitet">
@@ -36,7 +37,7 @@ export function MapRestaurantArtwork({ restaurant }: { restaurant: { name: strin
           </a>
           <figcaption>
             {scene.label} · {scene.credit ? (scene.credit.photoDate ? "Foto fra " + scene.credit.photoDate.slice(0, 4) : "Foto") : "Illustrasjon"}
-            {scene.credit ? <span><a href={scene.credit.sourceUrl} target="_blank" rel="noopener noreferrer">{scene.credit.photoCredit} · {sourceName}</a>{licenseUrl ? <> · <a href={licenseUrl} target="_blank" rel="noopener noreferrer">{licenseUrl.includes("/publicdomain/") ? "Public domain" : (licenseUrl.includes("/by-sa/") ? "CC BY-SA " : "CC BY ") + (licenseUrl.match(/\/by(?:-sa)?\/([\d.]+)/u)?.[1] ?? "")}</a></> : null} · Nedskalert, uten beskjæring</span> : scene.source ? <span><a href={scene.source} target="_blank" rel="noopener noreferrer">Basert på restaurantens egne bilder</a></span> : null}
+            {scene.credit ? <span><a href={scene.credit.sourceUrl} target="_blank" rel="noopener noreferrer">{scene.credit.photoCredit} · {sourceName}</a>{licenseUrl ? <> · <a href={licenseUrl} target="_blank" rel="noopener noreferrer">{"licenseLabel" in scene.credit && scene.credit.licenseLabel ? scene.credit.licenseLabel : licenseUrl.includes("/publicdomain/") ? "Public domain" : (licenseUrl.includes("/by-sa/") ? "CC BY-SA " : "CC BY ") + (licenseUrl.match(/\/by(?:-sa)?\/([\d.]+)/u)?.[1] ?? "")}</a></> : null} · {scene.original === scene.path ? "Originalfoto, uendret" : "Nedskalert, uten beskjæring"}</span> : scene.source ? <span><a href={scene.source} target="_blank" rel="noopener noreferrer">Basert på restaurantens egne bilder</a></span> : null}
           </figcaption>
         </figure>;
       })}

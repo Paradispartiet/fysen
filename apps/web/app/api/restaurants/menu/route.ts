@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { archivedRestaurantMenu, getPublicMenuArchive } from "../../../../lib/verified-menu-archive";
+import { archivedRestaurantMenu, archivedRestaurantTastingMenus, getPublicMenuArchive } from "../../../../lib/verified-menu-archive";
 import { archivedMenuPriceLabel } from "../../../../lib/archived-menu-price";
 import { restaurantCoordinateRows } from "../../../../lib/restaurant-coordinate-data";
 import { safeMapMenuUrl } from "../../../../lib/map-menu-evidence";
@@ -15,7 +15,8 @@ export async function GET(request: Request): Promise<NextResponse> {
       name: item.name, price: archivedMenuPriceLabel(item.priceMinor, item.priceMaxMinor, item.priceKind, item.currency),
       sourceUrl: item.sourceUrl, date: item.observedAt,
     }));
-    return NextResponse.json({ restaurant: slug, items, realtime: false }, { headers: { "Cache-Control": "public, max-age=60" } });
+    const tastingMenus = archivedRestaurantTastingMenus(archive, slug);
+    return NextResponse.json({ restaurant: slug, items, tastingMenus, realtime: false }, { headers: { "Cache-Control": "public, max-age=60" } });
   } catch {
     return NextResponse.json({ error: "Menyen kunne ikke hentes." }, { status: 502 });
   }

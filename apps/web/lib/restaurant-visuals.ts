@@ -765,9 +765,16 @@ const brasserieFranceLogo = {
   logo: "/restaurants/brasserie-france/logo.svg",
   markerLogo: null,
   cardBacking: "light",
-  exterior: null,
   interior: null,
-  sourceUrl: "https://www.brasseriefrance.no/",
+  logoSourceUrl: "https://www.brasseriefrance.no/",
+  exterior: "/restaurants/brasserie-france/exterior.jpg",
+  exteriorOriginal: "/restaurants/brasserie-france/exterior.jpg",
+  exteriorLabel: "Historisk fasade",
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:%C3%98vre_Slottsgate_16.jpg",
+  photoCredit: "Jan-Tore Egge",
+  photoDate: "2019-04-24",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  licenseLabel: "CC BY-SA 4.0",
 } as const;
 
 const denGladeGrisLogo = {
@@ -784,9 +791,16 @@ const statholdergaardenLogo = {
   logo: "/restaurants/statholdergaarden/logo.png",
   markerLogo: null,
   cardBacking: "light",
-  exterior: null,
   interior: null,
-  sourceUrl: "https://statholdergaarden.no/kontakt",
+  logoSourceUrl: "https://statholdergaarden.no/kontakt",
+  exterior: "/restaurants/statholdergaarden/exterior.jpg",
+  exteriorOriginal: "/restaurants/statholdergaarden/exterior.jpg",
+  exteriorLabel: "Historisk bygningsfoto",
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg",
+  photoCredit: "Mahlum",
+  photoDate: "2007-02-04",
+  licenseUrl: "https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg#Licensing",
+  licenseLabel: "PD-self",
 } as const;
 
 const hanamiLogo = {
@@ -843,6 +857,25 @@ const sushiDinnerLogo = {
   interior: null,
   sourceUrl: "https://sushidinner.no/",
 } as const;
+
+const punjabTandooriPhoto = {
+  logo: null,
+  interior: null,
+  exterior: "/restaurants/punjab-tandoori/exterior.jpg",
+  exteriorOriginal: "/restaurants/punjab-tandoori/exterior.jpg",
+  exteriorLabel: "Historisk fasade",
+  sourceUrl: "https://commons.wikimedia.org/wiki/File:Punjab_Tandoori_-_2017-02-12.jpg",
+  photoCredit: "Kjetil Ree",
+  photoDate: "2017-02-12",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+  licenseLabel: "CC BY-SA 3.0",
+} as const;
+
+const bigHornAkerBryggePhoto = {"logo": null, "exterior": null, "interior": "/restaurants/big-horn-aker-brygge/interior.jpg", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg", "interiorOriginal": "/restaurants/big-horn-aker-brygge/interior.jpg", "interiorPhoto": {"sourceName": "Wikimedia Commons", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Horn_Aker_Brygge,_Oslo_2024_(interior).jpg", "photoCredit": "Ssu", "photoDate": "2024-05-06", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseLabel": "CC BY-SA 4.0"}} as const;
+
+const feniqiaPhoto = {"logo": null, "exterior": "/restaurants/feniqia/exterior.jpg", "interior": null, "sourceUrl": "https://commons.wikimedia.org/wiki/File:Feniqia_restaurant,_Rostockgata_66,_Oslo_2025.jpg", "exteriorOriginal": "/restaurants/feniqia/exterior.jpg", "photoCredit": "Ssu", "photoDate": "2025-11-05", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseLabel": "CC BY-SA 4.0", "exteriorLabel": "Fasade"} as const;
+
+const indiSpicePhoto = {"logo": null, "exterior": "/restaurants/indi-spice/exterior.jpg", "interior": null, "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indi_Spice_Oslo_(restaurant),_Welhavens_gate_2,_Oslo.jpg", "exteriorOriginal": "/restaurants/indi-spice/exterior.jpg", "photoCredit": "Ssu", "photoDate": "2024-11-04", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "licenseLabel": "CC BY-SA 4.0", "exteriorLabel": "Fasade"} as const;
 
 function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -1127,14 +1160,27 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (normalized(restaurant.name) === "kaffistova" &&
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
-const reviewed = reviewedRestaurantLogos.find(row => {
-  const street = normalized(row.street);
-  if (name !== normalized(row.name)) return false;
-  if (address === street) return true;
-  if (!address.startsWith(street + " ")) return false;
-  return /^(?:\d{4}(?: oslo)?|oslo)$/u.test(address.slice(street.length + 1));
-});
-if (reviewed) return reviewed.visual;
+  if (name === "big horn steakhouse aker brygge" && address === "fjordalléen 2 0250 oslo") return bigHornAkerBryggePhoto;
+  const reviewed = reviewedRestaurantLogos.find(row => {
+    const street = normalized(row.street);
+    if (name !== normalized(row.name)) return false;
+    if (address === street) return true;
+    if (!address.startsWith(street + " ")) return false;
+    return /^(?:\d{4}(?: oslo)?|oslo)$/u.test(address.slice(street.length + 1));
+  });
+  // Keep branch-specific photography and its independent provenance.
+  if (name === "feniqia oslo" && address === "rostockgata 66 0194 oslo") {
+    return reviewed ? {
+      ...feniqiaPhoto,
+      logo: reviewed.visual.logo,
+      logoSourceUrl: reviewed.visual.sourceUrl,
+      markerBacking: reviewed.visual.markerBacking,
+      cardBacking: reviewed.visual.cardBacking,
+    } : feniqiaPhoto;
+  }
+  if (reviewed) return reviewed.visual;
+  if (name === "indispice oslo" && address === "welhavens gate 2 0166 oslo") return indiSpicePhoto;
+  if (name === "punjab tandoori" && /^grønland 24(?:$| (?:0188(?: oslo)?|oslo)$)/u.test(address)) return punjabTandooriPhoto;
   if (([
     ["tasty thai bislett", /^thereses gate 51 ?e(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],
     ["tasty thai grønland", /^grønland 12 ?b(?:$| (?:\d{4}(?: oslo)?|oslo)$)/u],

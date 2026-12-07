@@ -4,7 +4,7 @@ import { distanceMeters, rankRestaurantsByDistance, restaurantCoordinates, resta
 import { restaurantCoordinateRows } from "../lib/restaurant-coordinate-data.ts";
 
 const first = restaurantCoordinateRows.find(row => row[0] === "ki-sushi-ramen-oslo");
-const second = restaurantCoordinateRows.find(row => row[0] === "kagayaki-oslo");
+const second = restaurantCoordinateRows.find(row => row[0] === "basara-sushi-grensen-oslo");
 assert.ok(first && second, "Known catalog fixtures must be available");
 const identity = ([id, name, address]) => ({ id, name, address });
 const a = identity(first), b = identity(second);
@@ -31,4 +31,10 @@ test("restaurant directory links resolve only verified branch identities", () =>
   assert.equal(restaurantDirectorySlug({ ...a, name: "Other restaurant" }), null);
   assert.equal(restaurantDirectorySlug({ ...a, id: b.id }), null);
   assert.equal(restaurantDirectorySlug(unknown), null);
+});
+
+test("quarantined Kagayaki is not a selectable coordinate identity", () => {
+  const quarantined = { id: "kagayaki-oslo", name: "Kagayaki", address: "Parkveien 1B, 0350 Oslo" };
+  assert.equal(restaurantCoordinates(quarantined), null);
+  assert.equal(restaurantDirectorySlug(quarantined), null);
 });

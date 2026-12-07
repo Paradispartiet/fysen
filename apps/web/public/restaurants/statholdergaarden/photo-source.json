@@ -1,0 +1,21 @@
+{
+  "slug": "statholdergaarden-oslo",
+  "name": "Statholdergaarden",
+  "address": "Rådhusgate 11, 0151 Oslo",
+  "directory": "statholdergaarden",
+  "width": 1152,
+  "height": 802,
+  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg",
+  "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Raadhusgata_11_Oslo.jpg",
+  "photoCredit": "Mahlum",
+  "photoDate": "2007-02-04",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Raadhusgata_11_Oslo.jpg#Licensing",
+  "licenseLabel": "PD-self",
+  "exteriorLabel": "Historisk bygningsfoto",
+  "note": "Bygningen, ikke dokumentasjon av dagens restaurantinngang. Rettighetshaver har frigitt fotografiet.",
+  "file": "statholdergaarden-exterior.jpg",
+  "sha256": "49be5690fafff51f3cd03343c804e1adf985317dbafa5de16581f7343fd6b8ca",
+  "bytes": 722449,
+  "status": "original unchanged; historical",
+  "artifactId": 15883734850
+}
