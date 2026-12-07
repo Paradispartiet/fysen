@@ -95,13 +95,25 @@ function oiva(html:string,menus:Menu[]){
 }
 function barr(html:string,menus:Menu[],observedAt:string){
  const ls=lines(html,true),full=ls.join(" ");
+ // Mark only content headings. Navigation anchors may repeat the same
+ // labels and must not define the boundaries of a priced service.
+ const $=load(html);
+ $("script,style,template,noscript,svg").remove();
+ const panels=["christmas lunch","christmas dinner","à la carte","beverages"];
+ $("h1,h2,h3,h4,h5,h6").each((_,e)=>{
+  const label=norm($(e).text());
+  if(panels.includes(label))$(e).replaceWith($("<div>").text("fysen-panel "+label));
+ });
+ const content=lines($.html(),true);
+ const bounds=panels.map(p=>unique(content.flatMap((v,i)=>v==="fysen-panel "+p?[i]:[]),()=>true,p+" content panel"));
+ assert(bounds.every((v,i)=>i===0||v>bounds[i-1]!),"Changed Barr panel order");
  need(full,"Strandgade 93");need(full,"1401 Copenhagen");
  need(full,"From November 16 to December 23");need(full,"Dinner: 7 days From 17:00");need(full,"Lunch: Fri-Sat-Sun From 12:00");
  const l=unique(menus,m=>m.service==="christmas-lunch","lunch"),d=unique(menus,m=>m.service==="christmas-dinner","dinner"),a=unique(menus,m=>m.service==="holiday-a-la-carte","a la carte");
  validate(l,2);validate(d,2);validate(a,9);
  for(const m of menus)assert(m.validFrom==="2026-11-16"&&m.validUntil==="2026-12-23","Unexpected holiday dates");
  const today=dateAt(observedAt,"Europe/Copenhagen");assert(today>="2026-11-16"&&today<="2026-12-23","Holiday menu outside reviewed period");
- const lunch=region(ls,"Christmas lunch","Christmas dinner"),dinner=region(ls,"Christmas dinner","À la carte"),ordinary=region(ls,"À la carte","Beverages");
+ const lunch=content.slice(bounds[0]!+1,bounds[1]!),dinner=content.slice(bounds[1]!+1,bounds[2]!),ordinary=content.slice(bounds[2]!+1,bounds[3]!);
  for(const [m,scope] of [[l,lunch],[d,dinner]] as const){
   for(const r of m.items){
    if(r.name==="Christmas feast"){
