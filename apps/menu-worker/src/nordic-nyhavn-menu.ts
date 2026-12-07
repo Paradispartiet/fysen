@@ -22,7 +22,7 @@ function unique<T>(xs:T[],test:(x:T)=>boolean,label:string):T{const hits=xs.filt
 export const overrides=["2026-11-27/2026-11-29","2026-12-04/2026-12-06","2026-12-11/2026-12-13"] as const;
 export const hold="nyhavn-christmas-override-and-calendar-review-required";
 const counts:Record<string,number>={lunch:14,"lunch-buffet":1,dinner:14,"christmas-lunch-package":2,"christmas-weekend":2,theatre:2};
-export function parseNyhavnReport(html:string,menus:Menu[]){
+export function parseNyhavnReport(html:string,menus:Menu[],observedAt?:string){
  const full=lines(html).join(" "),bs=blocks(html);
  for(const term of ["Nyhavn 5","1051 København K","Frokost serveres indtil 17.00, aftenmenu fra 17.00","Alle dage: 11.00 - 21.00","Julefrokost 2026"])has(full,term);
  const top=["Julemenu fredag–søndag+","Frokostmenu+","Julefrokost på et sølvfad+","Sildebordet+","Aftenmenu+","Teatermenu+","Vin+"];
@@ -31,8 +31,18 @@ export function parseNyhavnReport(html:string,menus:Menu[]){
  const range=(i:number)=>bs.slice(starts[i]!+1,starts[i+1]!);
  const weekend=range(0),lunch=range(1),packages=range(2),buffet=range(3),dinner=range(4),theatre=range(5);
  const weekendText=[bs[starts[0]!]!.body,...weekend.map(b=>b.title+" "+b.body)].join(" ");
- has(weekendText,"27.-29. november, 4.-6. december og 11.-13. december");
- has(weekendText,"I de tre weekender serverer vi Færgekroens julemenu i hele restauranten");
+ const fullCalendar=weekendText.includes(norm("27.-29. november, 4.-6. december og 11.-13. december"));
+ const calendarEvidence=fullCalendar?"all-reviewed-weekends":"remaining-weekend-only";
+ const observedOverrideDates=fullCalendar?[...overrides]:[overrides[2]];
+ if(fullCalendar){
+  has(weekendText,"I de tre weekender serverer vi Færgekroens julemenu i hele restauranten");
+ }else{
+  need(observedAt&&Number.isFinite(Date.parse(observedAt)),"Missing observation date for shortened calendar");
+  const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Copenhagen",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
+  need(day>="2026-12-07"&&day<="2026-12-13","Shortened calendar outside final reviewed week");
+  has(weekendText,"Fredag-søndag til og med 13. december");
+  has(weekendText,"I weekenderne serverer vi Færgekroens julemenu i hele restauranten");
+ }
  has(weekendText,"Alle priser er pr. person");
  const packageText=bs[starts[2]!]!.body;
  for(const term of ["minimum 2 personer","samme størrelse ved hele bordet","Serveres hele dagen"])has(packageText,term);
@@ -100,7 +110,7 @@ export function parseNyhavnReport(html:string,menus:Menu[]){
     }
    }
    return {...r,priceScope,activationBlocked:hold,
-    christmasOverrideDates:[...overrides],
+    christmasOverrideDates:[...overrides],calendarEvidence,observedOverrideDates,
     ...(m.service==="lunch"||m.service==="lunch-buffet"?{localService:{start:"11:00",end:"17:00",timezone:"Europe/Copenhagen"}}:m.service==="dinner"?{localService:{start:"17:00",end:"21:00",timezone:"Europe/Copenhagen"}}:{}),
     ...(m.service==="christmas-lunch-package"?{minimumPersons:2,wholePartyRequired:true,allDay:true}:{}),
     ...(m.service==="christmas-weekend"?{serviceDates:[...overrides]}:{}),
