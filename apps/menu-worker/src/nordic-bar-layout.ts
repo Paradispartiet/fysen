@@ -26,3 +26,27 @@ export function verifyBarShrimpOrigin(text:string,service:"lunch"|"dinner"){
  if(hits.length!==1||Boolean(hits[0]?.[1])!==(service==="dinner")||Number(hits[0]?.[2])!==175)
   throw new Error("Changed or ambiguous shrimp identity, weight or price: "+service);
 }
+
+// Dessert descriptions can contain the names of separately sold supplements
+// or desserts. Match only complete, normalized source offer lines, never
+// the first occurrence of a title anywhere in a flattened menu.
+export function verifyBarDessertLines(lines:readonly string[],rows:readonly {name:string;aliases:readonly string[];priceMinor:number}[]){
+ const seen=new Set<string>();
+ for(const raw of lines){
+  const line=raw.trim();
+  const candidates=rows.filter(r=>r.aliases.some(a=>line.startsWith(a+" ")||line.startsWith(a+",")));
+  if(!candidates.length){
+   // A bare trailing integer on an unrecognized line could be a new offer.
+   if(/(?:^|[\s.])\d{2,4}$/u.test(line))throw new Error("Unreviewed dessert price line");
+   continue;
+  }
+  if(candidates.length!==1)throw new Error("Ambiguous dessert title");
+  const r=candidates[0]!;
+  if(seen.has(r.name))throw new Error("Repeated dessert: "+r.name);
+  const price=/(?:^|[\s.])(\d{2,4})$/u.exec(line);
+  if(!price||Number(price[1])*100!==r.priceMinor||[...line.matchAll(/\d+/gu)].length!==1)
+   throw new Error("Changed or ambiguous dessert price: "+r.name);
+  seen.add(r.name);
+ }
+ if(seen.size!==rows.length||rows.some(r=>!seen.has(r.name)))throw new Error("Incomplete dessert panel");
+}
