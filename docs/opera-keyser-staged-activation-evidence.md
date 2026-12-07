@@ -31,3 +31,14 @@ Keyser: 10 observed items and seven assertions passed. The artifact does not con
 5. Only then use the existing reviewed catalog intake and normal publication workflow; verify published rows and coordinates. Keep new candidates separate from existing records.
 
 No additional workflow dispatch, live deployment, catalog activation or archive mutation in this preparation.
+
+## 2026-12-07 — source freshness and offer separation
+
+Secondary web-index review only; this is not a new live HTTP intake. Do not change the immutable candidates on the strength of cached pages.
+
+- Opera: https://www.brasserieopera.no/meny returned an indexed menu crawled approximately four months earlier, with a different set of dishes than the December 6 artifact. Examples include hake and butcher's steak at NOK 435 and a mango tart at NOK 185. This is evidence of a different historical snapshot, not evidence that the December artifact is wrong. Re-fetch the canonical URL directly, record its observation time, and compare distinct name/price pairs before activation. Keep the child menu restricted to under-12s. Indexed lunch hours and dinner start times must not be promoted as verified current kitchen hours.
+- Keyser: https://keysersocial.no/meny direct web-reader access failed; the trailing-slash Norwegian page is an older summary. The indexed English menu at https://keysersocial.no/en/meny/ corroborates all seven existing price anchors (185, 195, 165, 235, 165, 255, 185 NOK), but is not a fresh direct Norwegian source observation. Its translated duck description is internally inconsistent; do not import it as canonical text.
+- The restaurant's more recently indexed location page https://keysersocial.no/keyser-social-oslo/ separately advertises 13 courses at NOK 895, 10 at NOK 795, Sunday omakase at NOK 745 and weekday After Work (10 courses) at NOK 595. These are package candidates, not individual dishes. Recheck the package-specific official pages for per-person pricing, whole-table requirements, days, booking windows, exclusions and validity; do not fabricate an expiry date. Christmas packages must remain distinct from ordinary menus.
+- Main catalog contains 990 filename entries, neither candidate slug is present, and all five quarantine entries are unchanged. A separate Havsmak entry exists; do not merge it into Opera solely on address. Filename comparison is not full source-URL or identity-collision proof.
+
+The fresh direct-source gate remains open for both restaurants. No price floors, candidate files, archive records, or public ordering notices are changed by this review.
