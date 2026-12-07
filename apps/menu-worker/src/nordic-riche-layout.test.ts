@@ -23,6 +23,17 @@ describe("Riche source service boundaries",()=>{
   expect(result.ordinary.at(-1)).toBe("dammsugare70");
   expect(result.brunch.at(-1)).toBe("dammsugare 75");
  });
+ it("keeps December 7 lunch changes separate from the two reviewed cards",()=>{
+  const changed=base.map(t=>t==="fläskschnitzel 270"?"pannbiff 250":t==="grillat tonfiskspett 315"?"roslagslåda 315":t);
+  const prior=splitRicheFoodBlocks(base),current=splitRicheFoodBlocks(changed);
+  expect(splitRicheDailyLunch(current.ordinary)?.dailyLunch).toEqual(["pannbiff 250","roslagslåda 315"]);
+  expect(splitRicheDailyLunch(current.ordinary)?.ordinary).toEqual(splitRicheDailyLunch(prior.ordinary)?.ordinary);
+  expect(current.brunch).toEqual(prior.brunch);
+ });
+ it("reports marker counts when an inactive food panel is missing",()=>{
+  expect(()=>splitRicheFoodBlocks(base.slice(0,7))).toThrow(/"firstMarkers":1,"terminalMarkers":1/u);
+  expect(()=>splitRicheFoodBlocks([...base,"dammsugare 65"])).toThrow(/"terminalMarkers":3/u);
+ });
  it("rejects an ambiguous complete card boundary",()=>{
   expect(()=>splitRicheFoodBlocks(base.filter(t=>t!=="dammsugare 65"))).toThrow();
   expect(()=>splitRicheFoodBlocks([...base,"dammsugare 65"])).toThrow();
