@@ -36,9 +36,10 @@ function one(bs:Block[],name:string){
  assert(hits.length===1,"Missing or ambiguous section: "+name);
  return hits[0]!;
 }
-function scope(bs:Block[],start:string,end:string){
- const a=one(bs,start),z=one(bs,end);assert(a<z,"Invalid menu section order");return bs.slice(a,z).flatMap(b=>b.lines).join(" ");
+function scopeLines(bs:Block[],start:string,end:string){
+ const a=one(bs,start),z=one(bs,end);assert(a<z,"Invalid menu section order");return bs.slice(a,z).flatMap(b=>b.lines);
 }
+function scope(bs:Block[],start:string,end:string){return scopeLines(bs,start,end).join(" ");}
 function escape(s:string){return s.replace(/[.*+?^$(){}|[\]\\]/gu,"\\$&");}
 const aliases:Record<string,string[]>={
  "Baby boudeuse nr 5":["baby boudeuse nr 5","baby boudeuse n.5"],
@@ -123,7 +124,7 @@ function parse(html:string,menus:Menu[]){
  const select=(rows:Row[],sections:string[])=>rows.filter(r=>sections.includes(r.section)&&r.name!=="Ostronfat prestige");
  const check=(fn:()=>void):PanelResult=>{try{fn();return {ok:true};}catch(error:unknown){return {ok:false,error:error instanceof Error?error.message:String(error)};}};
  const dinnerProof=check(()=>{
- verifyBarShrimpOrigin(scope(dinner,"Skaldjur","Förrätter"),"dinner");
+ verifyBarShrimpOrigin(scopeLines(dinner,"Skaldjur","Förrätter").join("\n"),"dinner");
  verifyGroup(scope(dinner,"Skaldjur","Förrätter"),select(allDinner,["Skaldjur"]),"dinner");
  verifyGroup(scope(dinner,"Förrätter","Huvudrätter"),select(allDinner,["Förrätter"]),"dinner");
  verifyGroup(scope(dinner,"Förrätter","Huvudrätter"),prestige,"dinner");
@@ -135,7 +136,7 @@ function parse(html:string,menus:Menu[]){
  verifyGroup(dinner.slice(one(dinner,"Efterrätter")).flatMap(b=>b.lines).join(" "),select(allDinner,["Efterrätter"]),"dinner");
  });
  const lunchProof=check(()=>{
- verifyBarShrimpOrigin(scope(ordinaryLunch,"Skaldjur & förrätter","Från grillen"),"lunch");
+ verifyBarShrimpOrigin(scopeLines(ordinaryLunch,"Skaldjur & förrätter","Från grillen").join("\n"),"lunch");
  verifyGroup(scope(ordinaryLunch,"Skaldjur & förrätter","Från grillen"),select(allLunch,["Skaldjur","Förrätter"]),"lunch");
  verifyGroup(scope(ordinaryLunch,"Tillbehör till grillat","Såser"),select(allLunch,["Tillbehör"]),"lunch");
  verifyGroup(scope(ordinaryLunch,"Såser","Varmrätter"),select(allLunch,["Såser"]),"lunch");
