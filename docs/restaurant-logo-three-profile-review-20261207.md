@@ -12,4 +12,4 @@ Exact identity candidates: IndiSpice Oslo, Welhavens gate 2, 0166 Oslo (indi-spi
 
 Brasserie Blanche: the [official homepage](https://blanche.no/) now responds and embeds [Blanche_logo.png](https://blanche.no/wp-content/uploads/2017/05/Blanche_logo.png) in its header with alt text “Brasserie Blanche”. Downloaded and visually inspected the burgundy wordmark and double-B monogram. Original PNG, 183 × 91, 2985 bytes, SHA-256 `e68286093e6eb5324362fba5683b3cc01659a7cb0901f52c67660e4f24448d95`. This source is separate from the earlier temporary artifact. Big Horn already covered in #1518. Do not duplicate.
 
-Archive is temporary, not a committed original library; preserve exact bytes before expiry. No runtime files changed.
+All four original candidate files are preserved in the [review archive](restaurant-logo-originals/profile-review-20261207/). The three `.bin` files contain the original response bytes. Decode `brasserie-blanche.png.b64` as Base64 to recover the original PNG. All four restored files match the SHA-256 values above. The logos remain review-only.
