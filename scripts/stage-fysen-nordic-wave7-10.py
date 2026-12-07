@@ -189,7 +189,7 @@ def review(wave,slug,service,source=None):
         return r,m,path.name
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
     if slug=="riche-birger-jarlsgatan-stockholm":
-        path=ROOT/"docs/nordic-wave-16-riche-review-2026-12-04.json"
+        path=ROOT/"docs/nordic-wave-16-riche-review-2026-12-07.json"
     if slug=="laut-nordic-house-reykjavik":
         path=ROOT/"docs/nordic-wave-20-laut-review-2026-12-05.json"
     if slug=="montergade-kobenhavn":
