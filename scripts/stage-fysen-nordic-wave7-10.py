@@ -18,12 +18,14 @@ SCOPE = [
  (8,"zetor-mannerheimintie-helsinki","a-la-carte",42),
  (8,"amalie-amaliegade-kobenhavn","lunch",30),
  (8,"hantverket-sturegatan-stockholm","dinner",17),
+ (8,"hantverket-sturegatan-stockholm","lunch",16),
  (9,"fiskmarkadurinn-adalstraeti-reykjavik","dinner",52),
  (9,"lasipalatsi-mannerheimintie-helsinki","a-la-carte",17),
  (9,"knut-regeringsgatan-stockholm","a-la-carte",20),
  (10,"islenski-barinn-ingolfsstraeti-reykjavik","a-la-carte",48),
  (10,"zinnkeller-meritullinkatu-helsinki","a-la-carte",40),
  (10,"grodan-grev-ture-stockholm","a-la-carte",53),
+ (10,"grodan-grev-ture-stockholm","lunch",8),
  (11,"kol-skolavordustigur-reykjavik","dinner",41),
  (11,"palaegade-kobenhavn","lunch",27),
  (11,"den-gyldene-freden-osterlanggatan-stockholm","lunch",11),
@@ -151,7 +153,7 @@ SCOPE = [
  (24,"hommage-stockholm","a-la-carte",20),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
-HISTORICAL_ONLY = [["knut-regeringsgatan-stockholm","lunch"],["bar-blasieholmsgatan-stockholm","weekly-lunch"],["hommage-stockholm","a-la-carte"],["cafe-sorgenfri-brolaeggerstraede-kobenhavn","a-la-carte"],["koefoed-landgreven-kobenhavn","lunch"],["knut-regeringsgatan-stockholm","brunch"],["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
+HISTORICAL_ONLY = [["hantverket-sturegatan-stockholm","lunch"],["grodan-grev-ture-stockholm","lunch"],["knut-regeringsgatan-stockholm","lunch"],["bar-blasieholmsgatan-stockholm","weekly-lunch"],["hommage-stockholm","a-la-carte"],["cafe-sorgenfri-brolaeggerstraede-kobenhavn","a-la-carte"],["koefoed-landgreven-kobenhavn","lunch"],["knut-regeringsgatan-stockholm","brunch"],["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
 LABEL = {"weekly-lunch":"Ukens lunsjretter","holiday-a-la-carte":"À la carte – juleperiode","autumn-theatre-menu":"Høst- og teatermeny","sunday-set-menu":"Søndagsmeny","a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag","lunch-buffet":"Lunsjbuffé","christmas-weekend":"Julehelgmeny","weekday-lunch-special":"Dagens lunsj","weekend-brunch":"Helgebrunsj"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
@@ -188,6 +190,10 @@ def review(wave,slug,service,source=None):
         m={"service":service,"source":raw["source"],"items":raw["items"],**{k:raw[k] for k in ("validFrom","validUntil") if k in raw}}
         return r,m,path.name
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
+    if slug=="hantverket-sturegatan-stockholm":
+        path=ROOT/"docs/nordic-wave-8-hantverket-review-2026-12-07.json"
+    if slug=="grodan-grev-ture-stockholm":
+        path=ROOT/"docs/nordic-wave-10-grodan-review-2026-12-07.json"
     if slug=="bar-blasieholmsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-18-bar-review-2026-12-07.json"
     if slug=="riche-birger-jarlsgatan-stockholm":
@@ -328,6 +334,12 @@ def compare(menu,q,count):
             require(x.get("priceScope")==unit and x.get("localService")=={"start":"11:30","end":"15:00","timezone":"Europe/Copenhagen"} and x.get("activationBlocked")=="christmas-lunch-expiry-and-service-review-required","Missing Koefoed service proof")
             if x["section"]=="Package supplements": require(x.get("packageOnly") is True,"Missing supplement restriction")
             if x.get("note")=="Whole table": require(x.get("wholePartyRequired") is True,"Missing whole-table restriction")
+    if q.get("restaurantSlug") in ("hantverket-sturegatan-stockholm","grodan-grev-ture-stockholm") and menu["service"]=="lunch":
+        grodan=q["restaurantSlug"]=="grodan-grev-ture-stockholm"
+        require(menu.get("sourceDeclaredWeek")==50 and menu.get("validFrom")=="2026-12-07" and menu.get("validUntil")==("2026-12-11" if grodan else "2026-12-13"),"Unexpected reviewed week 50 scope")
+        require(all(x.get("sourceDeclaredWeek")==50 and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" for x in actual),"Missing week 50 proof")
+        if grodan:
+            require(menu.get("localService")=="weekdays 11:00–14:00" and all(x.get("weekday")==({"Monday":1,"Tuesday":2,"Wednesday":3,"Thursday":4,"Friday":5}.get(x.get("portion"))) and x.get("localStart")=="11:00" and x.get("localEnd")=="14:00" for x in actual),"Missing weekday-specific Grodan service proof")
     if q.get("restaurantSlug")=="knut-regeringsgatan-stockholm" and menu["service"]=="lunch":
         require(menu.get("sourceDeclaredWeek")==50 and menu.get("validFrom")=="2026-12-07" and menu.get("validUntil")=="2026-12-13","Unexpected Knut week 50 review")
         require(all(x.get("sourceDeclaredWeek")==50 and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" for x in actual),"Missing week 50 service proof")
@@ -407,7 +419,11 @@ def labels(menu,row,observed):
     if row.get("variant"): result.append("Variant: "+row["variant"])
     if row.get("note"): result.append("Menyvilkår: "+row["note"])
     if observed.get("activationBlocked")=="weekly-lunch-service-days-unverified":
-        result.append("Uke 50 (7.–13.12.2026); eksakte serveringsdager ikke bekreftet; kun menyhistorikk")
+        result.append("Uke 50; observert periode "+str(observed["validFrom"])+"–"+str(observed["validUntil"])+"; faktisk tilgjengelighet ikke bekreftet; kun menyhistorikk")
+        if observed.get("weekday") is not None:
+            result.append("Dagens rett: "+["man","tir","ons","tor","fre"][observed["weekday"]-1])
+        if observed.get("localStart")=="11:00" and observed.get("localEnd")=="14:00":
+            result.append("Oppgitt lunsjservering hverdager 11:00–14:00")
     # Keep only freshly checked service information, not historical crawl claims.
     local=observed.get("localService")
     if isinstance(local,dict):
