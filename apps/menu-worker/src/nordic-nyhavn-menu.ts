@@ -9,7 +9,7 @@ const has=(text:string,part:string)=>need(text.includes(norm(part)),"Missing ser
 const lines=(html:string)=>extractHtmlVisibleText(stripExplicitlyHiddenHtmlContent(html)).split("\n").map(norm).filter(Boolean);
 function blocks(html:string):Block[]{
  const $=load(stripExplicitlyHiddenHtmlContent(html));
- $("h3,h4,h5").each((_,e)=>{$(e).replaceWith($("<div>").text("fysenheading"+e.tagName.slice(1)+" "+$(e).text()));});
+ $("h3,h4,h5").each((_,e)=>{$(e).replaceWith($("<div>").text("\n"+"fysenheading"+e.tagName.slice(1)+" "+norm($(e).text())+"\n"));});
  const result:Block[]=[];
  for(const l of lines($.html())){
   const p=/^fysenheading([345]) (.*)$/u.exec(l);
