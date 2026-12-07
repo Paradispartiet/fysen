@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
-import {barPanelBounds,barServiceResults,verifyBarShrimpOrigin,type PanelResult} from "./nordic-bar-layout.js";
+import {barPanelBounds,barServiceResults,verifyBarShrimpOrigin,verifyBarDessertLines,type PanelResult} from "./nordic-bar-layout.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -122,6 +122,7 @@ function parse(html:string,menus:Menu[]){
  // Prestige platter sits outside the main shellfish section on both panels.
  const prestige=shared.items.filter(r=>r.name==="Ostronfat prestige");
  const select=(rows:Row[],sections:string[])=>rows.filter(r=>sections.includes(r.section)&&r.name!=="Ostronfat prestige");
+ const desserts=(panel:Block[],rows:Row[])=>verifyBarDessertLines(panel.slice(one(panel,"Efterrätter")).flatMap(b=>b.lines),select(rows,["Efterrätter"]).map(r=>({name:r.name,priceMinor:r.priceMinor,aliases:(aliases[r.name]??[r.name]).map(norm)})));
  const check=(fn:()=>void):PanelResult=>{try{fn();return {ok:true};}catch(error:unknown){return {ok:false,error:error instanceof Error?error.message:String(error)};}};
  const dinnerProof=check(()=>{
  verifyBarShrimpOrigin(scopeLines(dinner,"Skaldjur","Förrätter").join("\n"),"dinner");
@@ -133,7 +134,7 @@ function parse(html:string,menus:Menu[]){
  const ds=scope(dinner,"Såser","Efterrätter");
  verifyGroup(ds,select(allDinner,["Såser"]),"dinner");
  verifyGroup(ds,allDinner.filter(r=>r.section==="Huvudrätter"&&r.name!=="Fisk och skaldjurs mixed grill"),"dinner");
- verifyGroup(dinner.slice(one(dinner,"Efterrätter")).flatMap(b=>b.lines).join(" "),select(allDinner,["Efterrätter"]),"dinner");
+ desserts(dinner,allDinner);
  });
  const lunchProof=check(()=>{
  verifyBarShrimpOrigin(scopeLines(ordinaryLunch,"Skaldjur & förrätter","Från grillen").join("\n"),"lunch");
@@ -142,7 +143,7 @@ function parse(html:string,menus:Menu[]){
  verifyGroup(scope(ordinaryLunch,"Såser","Varmrätter"),select(allLunch,["Såser"]),"lunch");
  verifyGroup(scope(ordinaryLunch,"Såser","Varmrätter"),prestige,"lunch");
  verifyGroup(scope(ordinaryLunch,"Varmrätter","Efterrätter"),select(allLunch,["Varmrätter"]),"lunch");
- verifyGroup(ordinaryLunch.slice(one(ordinaryLunch,"Efterrätter")).flatMap(b=>b.lines).join(" "),select(allLunch,["Efterrätter"]),"lunch");
+ desserts(ordinaryLunch,allLunch);
  });
  const weeklyProof=check(()=>{
   // The weekly card contains exactly three standalone dish totals.
