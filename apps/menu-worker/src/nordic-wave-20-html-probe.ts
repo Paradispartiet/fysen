@@ -86,7 +86,7 @@ function bla(html:string,m:Menu){
 function laut(html:string,m:Menu){
  validate(m,2);
  const ls=lines(html),full=ls.join(" ");
- need(full,"Sæmundargata 11, 102 Reykjavík");need(full,"Miðvikudagur - Laugardagur | 17:30 - 23:00");
+ need(full,"Sæmundargata 11, 102 Reykjavík");need(full,"Miðvikudagur - Laugardagur | 18:00 - 23:00");need(full,"Wed-Sat 18:00-23:00");
  const $=load(html);
  const expectedPdf="https://lautrestaurant.is/wp-content/uploads/2026/12/Laut_matsedlar_desember_2026-1.pdf";
  const pdfLinks=$("a[href]").toArray().flatMap(e=>norm($(e).text())==="matseðlar"?[$(e).attr("href")??""]:[]);
@@ -96,11 +96,13 @@ function laut(html:string,m:Menu){
   const expected=norm(r.name+" : "+price+" kr.");
   unique(ls,v=>v===expected,r.name);
  }
- return [{service:m.service,items:m.items.map(r=>({...r,priceScope:"tasting-menu-total",localService:{days:[3,4,5,6],start:"17:30",end:"23:00",timezone:"Atlantic/Reykjavik"},linkedMenu:expectedPdf,menuComposition:"seasonal"}))}];
+ return [{service:m.service,items:m.items.map(r=>({...r,priceScope:"tasting-menu-total",localService:{days:[3,4,5,6],start:"18:00",end:"23:00",timezone:"Atlantic/Reykjavik"},linkedMenu:expectedPdf,menuComposition:"seasonal",activationBlocked:"review-only; verify actual service and current menu before promotion"}))}];
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-20-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
  assert(review.status==="manual-source-review-only-not-production","Invalid review status");
+ const lautReview=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-20-laut-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+ assert(lautReview.status==="manual-source-review-only-not-production","Invalid Laut review status");
  const specs=[
   {slug:"the-modern-sankt-annae-plads-kobenhavn",currency:"DKK",url:"https://www.themodern.dk/menu-frokost.html"},
   {slug:"bla-porten-djurgardsvagen-stockholm",currency:"SEK",url:"https://blaporten.com/matmeny"},
@@ -108,7 +110,7 @@ async function main(){
  const client=new HttpMenuClient(),restaurants:object[]=[],errors:object[]=[];
  for(const s of specs){
   try{
-   const r=unique(review.restaurants,r=>r.restaurantSlugCandidate===s.slug&&r.currency===s.currency,s.slug);
+   const r=unique((s.currency==="ISK"?lautReview:review).restaurants,r=>r.restaurantSlugCandidate===s.slug&&r.currency===s.currency,s.slug);
    const menus=r.menus.filter(m=>m.source===s.url);
    assert(menus.length===(s.currency==="DKK"?2:1),"Unexpected reviewed source scope");
    const response=await client.fetchSource({url:s.url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
