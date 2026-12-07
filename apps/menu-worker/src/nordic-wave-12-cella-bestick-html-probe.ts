@@ -96,11 +96,12 @@ function bestick(html:string,m:Menu,observedAt:string){
     requireText(text,"Helger har vi öppet för lunch från kl. 12.00-15.30");
   }
   if(weekly){
-    if(m.sourceDeclaredWeek!==49||m.validFrom!=="2026-11-30"||m.validUntil!=="2026-12-04")fail("Invalid weekly metadata");
+    if(m.sourceDeclaredWeek!==50||m.validFrom!=="2026-12-07"||m.validUntil!=="2026-12-11")fail("Invalid weekly metadata");
     const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
     if(day<m.validFrom||day>m.validUntil)fail("Reviewed lunch expired; collect next week");
-    const start=one(ls,"Lunch v. 49")+1,end=one(ls,"Bistrons Klassiker",start);
-    return bestickSection(ls.slice(start,end),m.items).map(r=>({...r,validFrom:m.validFrom,validUntil:m.validUntil,localService:{weekdays:[1,2,3,4,5],start:"11:00",end:"14:00",timezone:"Europe/Stockholm"}}));
+    const start=one(ls,"Lunch v. 50")+1,end=one(ls,"Bistrons Klassiker",start);
+    requireText(ls.slice(start,end).join(" "),"inkl. hembakad kavring");
+    return bestickSection(ls.slice(start,end),m.items).map(r=>({...r,sourceDeclaredWeek:50,activationBlocked:"weekly-lunch-service-days-unverified",validFrom:m.validFrom,validUntil:m.validUntil,localService:{weekdays:[1,2,3,4,5],start:"11:00",end:"14:00",timezone:"Europe/Stockholm"}}));
   }
   const sections=[...new Set(m.items.map(r=>r.section))].filter(s=>s!=="Menyer");
   let cursor=ordinary?0:one(ls,"Bistrons Klassiker")+1;
@@ -127,6 +128,8 @@ function bestick(html:string,m:Menu,observedAt:string){
 async function main(){
   const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-12-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
   if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
+  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-12-bestick-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+  if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="bistro-bestick-bryggargatan-stockholm")fail("Invalid Bestick revision");
   const specs=[
     {slug:"cella-helsinki",currency:"EUR",source:"https://www.ravintolacella.fi/menu/",services:["a-la-carte","children"]},
     {slug:"bistro-bestick-bryggargatan-stockholm",currency:"SEK",source:"https://bistrobestick.se/a-la-carte",services:["a-la-carte"]},
@@ -137,7 +140,7 @@ async function main(){
   const restaurants=[],errors:{restaurantSlug:string;service:string;error:string}[]=[];
   for(const s of specs){
     try{
-      const r=review.restaurants.find(r=>r.restaurantSlugCandidate===s.slug);
+      const r=(s.currency==="SEK"?refreshed:review).restaurants.find(r=>r.restaurantSlugCandidate===s.slug);
       if(!r||r.currency!==s.currency)throw new Error("Unexpected restaurant identity");
       let identityProof:{url:string;observedAt:string;rawSha256:string}|undefined;
       if(s.currency==="EUR"){
