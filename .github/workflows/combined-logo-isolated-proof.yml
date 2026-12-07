@@ -1,0 +1,45 @@
+name: Isolated proof of 40 restaurant logo bindings
+on:
+  push:
+    branches: [review/combined-logo-integration-20261207]
+    paths: ['.github/workflows/combined-logo-isolated-proof.yml']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      CI: '1'
+      FYSEN_QA_OUTPUT_DIR: ${{ runner.temp }}/combined-logo-proof
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Generate disposable integration and verify all bindings
+        run: |
+          node scripts/review/prepare-combined-logo-proof.mjs
+          node --test apps/web/tests/combined-logo-isolated-proof.test.mjs
+      - name: Build local app
+        run: |
+          pnpm --filter @fysen/contracts build
+          pnpm --filter @fysen/web build
+      - name: Test restaurant cards on mobile and iPad
+        run: |
+          set -euo pipefail
+          pnpm --filter @fysen/web start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/combined-logo-next.log" 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for _ in $(seq 1 90); do
+            if curl --silent --fail --max-time 5 http://127.0.0.1:3000/ >/dev/null; then ready=1; break; fi
+            sleep 2
+          done
+          if [[ "$ready" != 1 ]]; then cat "$RUNNER_TEMP/combined-logo-next.log"; exit 1; fi
+          pnpm --filter @fysen/web exec node tests/combined-logo-browser-proof.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-logo-local-proof
+          path: ${{ runner.temp }}/combined-logo-proof/
+          retention-days: 7
+          if-no-files-found: ignore
