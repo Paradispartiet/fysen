@@ -14,7 +14,7 @@ const waves=[
  [3,1473,160,["food"]],
  [4,1474,140,["is-se","kolme","nyhavn-html"]],
  [5,1477,173,["is-fi","seasonal-html"]],
- [6,1479,172,["html","kronborg-html"]],
+ [6,1479,173,["html","kronborg-html","sturehof-daily"]],
  [7,1480,158,["messinn-pdf","sorgenfri-html"]],
  [8,1484,132,["amalie-html","hantverket-html","kopar-zetor-html"]],
  [9,1486,138,["fiskmarkadurinn-koefoed-html","knut-html","lasipalatsi-html"]],
@@ -48,7 +48,7 @@ const plan=waves.filter(w=>!selected.length||selected.includes(w[0])).map(([wave
  wave,pr,expected,
  reviews:wave===3?["food","finnish","final"].map(s=>doc("nordic-wave-3-"+s+"-rows-2026-12-01.json")):
  [doc("nordic-wave-"+wave+"-food-review-"+(wave<11?"2026-12-01":"2026-12-03")+".json"),
- ...(wave===4?[doc("nordic-wave-4-corrected-subset-2026-12-03.json")]:wave===8?[doc("nordic-wave-8-hantverket-review-2026-12-07.json")]:wave===9?[doc("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"),doc("nordic-wave-9-knut-review-2026-12-07.json")]:wave===10?[doc("nordic-wave-10-montergade-review-2026-12-04.json"),doc("nordic-wave-10-grodan-review-2026-12-07.json")]:wave===12?[doc("nordic-wave-12-bestick-review-2026-12-07.json")]:wave===13?[doc("nordic-wave-13-kb-review-2026-12-07.json")]:wave===16?[doc("nordic-wave-16-riche-review-2026-12-07.json")]:wave===18?[doc("nordic-wave-18-bar-review-2026-12-07.json"),doc("nordic-wave-18-luzette-review-2026-12-07.json")]:wave===20?[doc("nordic-wave-20-laut-review-2026-12-07.json")]:[])],
+ ...(wave===4?[doc("nordic-wave-4-corrected-subset-2026-12-03.json")]:wave===6?[doc("nordic-wave-6-sturehof-review-2026-12-07.json")]:wave===8?[doc("nordic-wave-8-hantverket-review-2026-12-07.json")]:wave===9?[doc("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"),doc("nordic-wave-9-knut-review-2026-12-07.json")]:wave===10?[doc("nordic-wave-10-montergade-review-2026-12-04.json"),doc("nordic-wave-10-grodan-review-2026-12-07.json")]:wave===12?[doc("nordic-wave-12-bestick-review-2026-12-07.json")]:wave===13?[doc("nordic-wave-13-kb-review-2026-12-07.json")]:wave===16?[doc("nordic-wave-16-riche-review-2026-12-07.json")]:wave===18?[doc("nordic-wave-18-bar-review-2026-12-07.json"),doc("nordic-wave-18-luzette-review-2026-12-07.json")]:wave===20?[doc("nordic-wave-20-laut-review-2026-12-07.json")]:[])],
  probes:suffixes.map(s=>"src/nordic-wave-"+wave+"-"+s+"-probe.ts"),
 }));
 const pilot=[
@@ -77,7 +77,7 @@ for(const p of plan){
     if(!slug)throw new Error("Missing restaurant identity");
     // Corrected wave 4 and refreshed wave 9 snapshots replace only matching
     // restaurant records. Wave 3 files contain distinct restaurants.
-    if(restaurants.has(slug)&&p.wave!==4&&p.wave!==8&&p.wave!==9&&p.wave!==10&&p.wave!==12&&p.wave!==13&&p.wave!==16&&p.wave!==18&&p.wave!==20)throw new Error("Duplicate restaurant");
+    if(restaurants.has(slug)&&p.wave!==4&&p.wave!==6&&p.wave!==8&&p.wave!==9&&p.wave!==10&&p.wave!==12&&p.wave!==13&&p.wave!==16&&p.wave!==18&&p.wave!==20)throw new Error("Duplicate restaurant");
     restaurants.set(slug,r);
    }
   }
