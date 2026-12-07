@@ -77,12 +77,12 @@ function reconcile(text:string,menus:Menu[],observedAt:string){
   reports.push({service:"a-la-carte",items});
  }catch(e:unknown){failed("a-la-carte",e);}
  const day=dateAt(observedAt);
- if(lunch.sourceDeclaredWeek!==49||lunch.validFrom!=="2026-11-30"||lunch.validUntil!=="2026-12-06")throw new Error("Unexpected review validity");
- if(day>=lunch.validFrom&&day<=lunch.validUntil&&heading(lines[lunchIndex]!)==="lunch v. 49"){
+ if(lunch.sourceDeclaredWeek!==50||lunch.validFrom!=="2026-12-07"||lunch.validUntil!=="2026-12-13")throw new Error("Unexpected review validity");
+ if(day>=lunch.validFrom&&day<=lunch.validUntil&&heading(lines[lunchIndex]!)==="lunch v. 50"){
   try{
-   reports.push({service:"lunch",items:reconcileBlock(scope(lines.slice(lunchIndex),"Lunch v. 49.","Brunch."),lunch.items),validFrom:lunch.validFrom,validUntil:lunch.validUntil});
+   reports.push({service:"lunch",items:reconcileBlock(scope(lines.slice(lunchIndex),"Lunch v. 50.","Brunch."),lunch.items).map(r=>({...r,sourceDeclaredWeek:50,validFrom:lunch.validFrom,validUntil:lunch.validUntil,activationBlocked:"weekly-lunch-service-days-unverified"})),validFrom:lunch.validFrom,validUntil:lunch.validUntil});
   }catch(e:unknown){failed("lunch",e);}
- }else held.push({service:"lunch",reason:"Week 49 expired or replaced"});
+ }else held.push({service:"lunch",reason:"Week 50 expired or replaced"});
  try{
   const brunchLines=scope(lines.slice(lunchIndex),"Brunch.","Regeringsgatan 77");
   const priceLines=brunchLines.filter(l=>/\d+\s*:-/u.test(l));
@@ -93,7 +93,7 @@ function reconcile(text:string,menus:Menu[],observedAt:string){
  return {reports,held,errors};
 }
 async function main(){
- const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-knut-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
  const restaurant=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
  if(!restaurant||restaurant.currency!=="SEK"||review.status!=="manual-source-review-only-not-production")throw new Error("Invalid review identity");
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:5*1024*1024});
