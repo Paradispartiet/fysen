@@ -27,3 +27,7 @@ At a maximum display size of 160 × 64 px without upscaling, measured the share 
 | Brasserie Blanche PNG | 0% | 100% | Warm light |
 
 Use these backings only within the logo area when preparing a card preview. Check the restaurant name and fine details visually at the final rendered size.
+
+## Browser preview check
+
+The [standalone card preview](restaurant-logo-card-preview-20261207.html) uses the archived originals and keeps all card text on dark backgrounds. Chromium loaded all three logos without horizontal overflow at 320, 390, 768, 820, and 1024 px. The grid used one, one, two, three, and three columns respectively. Physical iPad Safari remains to be checked.
