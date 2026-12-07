@@ -49,9 +49,9 @@ SCOPE = [
  (17,"cafe-oscar-bredgade-kobenhavn","lunch-and-dinner",36),
  (17,"cafe-oscar-bredgade-kobenhavn","lunch",4),
  (17,"cafe-oscar-bredgade-kobenhavn","dinner",5),
- (18,"bar-blasieholmsgatan-stockholm","lunch-and-dinner",37),
- (18,"bar-blasieholmsgatan-stockholm","dinner",24),
- (18,"bar-blasieholmsgatan-stockholm","lunch",8),
+ (18,"bar-blasieholmsgatan-stockholm","lunch-and-dinner",36),
+ (18,"bar-blasieholmsgatan-stockholm","dinner",25),
+ (18,"bar-blasieholmsgatan-stockholm","lunch",9),
  (18,"bar-blasieholmsgatan-stockholm","weekly-lunch",3),
  (18,"luzette-centralplan-stockholm","lunch-and-dinner",21),
  (18,"luzette-centralplan-stockholm","lunch",3),
@@ -188,6 +188,8 @@ def review(wave,slug,service,source=None):
         m={"service":service,"source":raw["source"],"items":raw["items"],**{k:raw[k] for k in ("validFrom","validUntil") if k in raw}}
         return r,m,path.name
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
+    if slug=="bar-blasieholmsgatan-stockholm":
+        path=ROOT/"docs/nordic-wave-18-bar-review-2026-12-07.json"
     if slug=="riche-birger-jarlsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-16-riche-review-2026-12-07.json"
     if slug=="laut-nordic-house-reykjavik":
