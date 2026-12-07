@@ -1,0 +1,33 @@
+# Opera and Keyser — staged activation evidence
+
+Reviewed 2026-12-07. No publication or catalog admission is authorized by this document.
+
+## Immutable intake evidence
+
+- Exact parser head: fce5b76c9234ce4226fab35d6b23391adc4f8f37 (merged in #1570).
+- Successful run: https://github.com/Paradispartiet/fysen/actions/runs/47624382289
+- Artifact: https://github.com/Paradispartiet/fysen/actions/runs/47624382289/artifacts/15977440119
+- ZIP SHA-256: 8e0fd01e3c1811dc6bb5bbab77e09a29d1c1c5f4f7593f1ef926408e590ae9d9 (independently recomputed).
+- Requested 2, generated 2, failed 0; zero catalog/identity collisions or geocode failures in this intake against the then-current catalog of 990 venues.
+- Candidate Git blob hashes recomputed from artifact bytes and compared with GitHub: Opera f11f7ea62a14e76c7a26f808a4d37413440247ff (this branch), Keyser a531ab9796efdc9192d99f9af99b7aa9de6c0af5 (main).
+
+| Venue | Source | Canonical items | Required price/name assertions | Verified address |
+| --- | --- | ---: | ---: | --- |
+| Brasserie Opera | https://www.brasserieopera.no/meny | 21 | 9 | Kirsten Flagstads plass 1, 0150 Oslo |
+| Keyser Social | https://keysersocial.no/meny | 10 | 7 | Frognerveien 9C, 0257 Oslo |
+
+Kartverket coordinate report: Opera 59.907776627658436, 10.752057850390443; Keyser 59.916527948415386, 10.715331326795768. Both exact address matches, no address fallback. Hours remain unverified.
+
+Opera observed 2026-12-06T07:46:17.600Z: 24 reviewed cards, 21 distinct price/name pairs, 21 exact matches, no missing or unexpected pairs. Selected actual body heading indices 32,69,121,131,165,214,223,255; child boundary 263. Direct recovery, runtime and canonical counts each 21. The named child dish must retain its under-12 restriction. Exclude unnamed daily dishes, packages, sides and duplicate translations.
+
+Keyser: 10 observed items and seven assertions passed. The artifact does not contain an independent full ten-row name/price comparison; do not claim otherwise. À la carte Monday–Wednesday only; Thursday–Saturday fixed menus, Sunday omakase. Preserve source-bound ordering notices in all public presentation paths, and recheck the official source.
+
+## Activation gates
+
+1. Public API health currently returns HTTP 500 (checked 2026-12-07 at 17:05 Oslo time). PR #1577 integrates pinned CLI and staged proof before promotion. The 3/3 daily release quota is exhausted.
+2. Verify successful staged and public API health, archive status, search and browse. Do not claim legacy DB or booking proof from archive-only checks.
+3. Verify current source observations, exact restaurant identities and no catalog collisions against current main. Preserve the five existing identity quarantines; do not lower item floors or bypass source assertions.
+4. Verify actual published Keyser notices across search, map and archive views; preserve Opera child-menu context. No implied opening times.
+5. Only then use the existing reviewed catalog intake and normal publication workflow; verify published rows and coordinates. Keep new candidates separate from existing records.
+
+No additional workflow dispatch, live deployment, catalog activation or archive mutation in this preparation.
