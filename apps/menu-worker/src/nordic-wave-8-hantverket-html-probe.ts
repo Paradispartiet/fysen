@@ -36,10 +36,10 @@ function reconcile(text:string,menu:Menu,spec:typeof specs[number],observedAt:st
   const scope=lines.slice(start+1,end);
   let validity: {sourceDeclaredWeek:number;validFrom:string;validUntil:string}|undefined;
   if(spec.service==="lunch"){
-    if(menu.sourceDeclaredWeek!==49 || menu.validFrom!=="2026-11-30" || menu.validUntil!=="2026-12-06") throw new Error("Unexpected review validity");
+    if(menu.sourceDeclaredWeek!==50 || menu.validFrom!=="2026-12-07" || menu.validUntil!=="2026-12-13") throw new Error("Unexpected review validity");
     const day=stockholmDate(observedAt);
-    if(day<menu.validFrom || day>menu.validUntil || !/^(?:v\.|vecka\s*)\s*49$/u.test(scope.shift()??"")) throw new Error("Lunch snapshot expired or changed; collect current week");
-    validity={sourceDeclaredWeek:49,validFrom:menu.validFrom,validUntil:menu.validUntil};
+    if(day<menu.validFrom || day>menu.validUntil || !/^(?:v\.|vecka\s*)\s*50$/u.test(scope.shift()??"")) throw new Error("Lunch snapshot expired or changed; collect current week");
+    validity={sourceDeclaredWeek:50,validFrom:menu.validFrom,validUntil:menu.validUntil};
   }
   const items: (Row & {sourceTitle:string; sourceExcerpt:string})[]=[];
   let pending:string[]=[];
@@ -58,10 +58,10 @@ function reconcile(text:string,menu:Menu,spec:typeof specs[number],observedAt:st
     items.push({...row,sourceTitle:title,sourceExcerpt:line});
   }
   if(pending.length || items.length!==spec.count) throw new Error("Unexpected extra or incomplete menu content");
-  return {items,validity};
+  return {items:validity?items.map(r=>({...r,...validity,activationBlocked:"weekly-lunch-service-days-unverified"})):items,validity};
 }
 async function main(){
-  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-8-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
+  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-8-hantverket-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
   const restaurant=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
   if(!restaurant || restaurant.currency!=="SEK" || review.status!=="manual-source-review-only-not-production" || restaurant.menus.length!==2) throw new Error("Invalid review identity");
   const client=new HttpMenuClient();
