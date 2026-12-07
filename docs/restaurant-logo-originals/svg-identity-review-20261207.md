@@ -30,3 +30,18 @@ The linked ordering site https://bambussushi.munu.shop/places lists Byporten Sus
 
 ## Release gate
 Preserve the three originals. Require a strict offline XML/allowlist review, network-disabled isolated rendering and visual comparison at card and map sizes before preparing any display derivative. Confirm actual use basis and current exact runtime binding without replacing existing photographs. No live activation, new source download, public file, deployment or production change.
+
+## Follow-up: two direct raster logo candidates — 2026-12-07
+
+The earlier statement that no standalone Bambus raster was established is superseded by this source review. No binary has yet been archived.
+
+| Brand | Publishing page | Direct asset | Visual assessment | Scope |
+|---|---|---|---|---|
+| Bambus Sushi | https://byporten.no/butikker/bambus-sushi/ | https://byporten.no/wp-content/uploads/Logo-kvadrat-1.jpg | Rendered 1000 × 1000 JPEG, complete red circular symbol and dark BAMBUS wordmark on white, generous original margins. | Byporten partner-published source; shared brand candidate for four already reviewed branches, conditional on final shared identity and use-basis approval. |
+| Lai Zai | https://www.laizai.no/ | https://landing-data.orderaapp.com/laizai/logo-xxl.png | Official site links directly to black stacked LAI ZAI wordmark; light backing proposed, confirm alpha/dimensions from retrieved bytes. | lai-zai-viet-street-food-oslo, Thorvald Meyers gate 83A, 0552 Oslo; not former Miss Gin or unresolved Viet Food. |
+
+Reject the Byporten sushi photograph as logo. The secondary directory's red-circle-only image at https://q24dzcrdyktluiem.public.blob.vercel-storage.com/logos/oslo/bambus-sushi.png is not a complete wordmark and lacks confirmed original provenance; do not import it as marker art. Preserve the original Bambus JPEG without cropping; a separate marker derivative requires independent small-size review. No need to re-fetch the quarantined SVG.
+
+Ekebergrestauranten's official https://www.ekebergrestauranten.com/ confirms Kongsveien 15; the footer environmental certification logo is not the restaurant brand. Fiskeriet's official https://www.fiskeriet.net/youngstorget confirms Youngstorget 2B (catalogue 2, documented suffix variation); listed interior photos are not standalone logos. Both remain source-discovery targets, no logo claim.
+
+Direct image previews inspected; actual binary download to the working environment failed for Bambus. Do not claim SHA-256, exact bytes, alpha or archived status until a bounded retrieval validates the response, records hash, decodes actual image format and dimensions, and preserves untouched bytes in the inert archive. No rights clearance inferred. No new workflow added, no public assets or runtime changes. Potential curated card coverage is 82/100 conditional on all previously identified 11 candidates plus Lai Zai; the last measured live resolver coverage remains 70/100.
