@@ -13,6 +13,7 @@ on:
       - "scripts/audit-fysen-nordic-dated-schedules.py"
       - "scripts/audit-fysen-nordic-order-channel.py"
       - "scripts/test-fysen-nordic-dated-schedules.py"
+      - "scripts/test-fysen-nordic-nyhavn-calendar.py"
       - "scripts/verify-fysen-nordic-staged-menu.mjs"
       - "apps/menu-worker/src/nordic-wave-*-probe.ts"
       - "apps/menu-worker/src/nordic-wave-3-food-finnish.ts"
@@ -52,6 +53,7 @@ jobs:
           python3 scripts/audit-fysen-nordic-stage-plan.py > "$RUNNER_TEMP/nordic-review/stage-plan-inventory.json"
           python3 scripts/audit-fysen-nordic-coverage.py > "$RUNNER_TEMP/nordic-review/coverage.json"
           python3 scripts/test-fysen-nordic-dated-schedules.py
+          python3 scripts/test-fysen-nordic-nyhavn-calendar.py
           python3 scripts/audit-fysen-nordic-order-channel.py --self-test
           node --test scripts/nordic-scoped-evidence.test.mjs
       - name: Build worker dependencies once
