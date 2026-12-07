@@ -1,0 +1,84 @@
+name: Verify staged logos and preserve six collected brands
+on:
+  push:
+    branches: [review/logo-card-marker-proof-20261207]
+    paths: ['.github/workflows/finalize-staged-logo-review.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/logo-card-marker-proof-20261207
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Verify staged restaurant assets and exact catalog identities
+        run: node scripts/review/restaurant-logo-stage-audit.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: six-prioritized-logo-candidates
+          run-id: 47873619012
+          github-token: ${{ github.token }}
+          path: collected-six
+      - name: Preserve reviewed original files and prepare Kai marker derivative
+        run: |
+          python - <<'PY'
+          import hashlib, json, io
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          root=Path('collected-six')
+          out=Path('docs/restaurant-logo-originals/six-candidates-20261207')
+          out.mkdir(parents=True,exist_ok=True)
+          expected={
+              'linns-sushi-frogner-oslo-1.jpg.bin':'52112e8b0f77843b7f0afefc4c6516d96065f0dfd06cb60fc3f555dacaf7acba',
+              'jamals-falafel-gronland-oslo-1.png.bin':'a454f27a6fd616d886719893cdf4ec927d90871af788f40be758035bbf65b357',
+              'noods-klingenberggata-oslo-1.svg.bin':'8c46e4fc0b6a193dc6455b90a6651fcda39ffd779e631c2c69cbec62a9a61624',
+              'noods-klingenberggata-oslo-2.svg.bin':'5a28ec8c8153e2ab7394678ea62e71af86e109094576c69d5ba3a93a98af058e',
+              'kompis-lillo-gard-oslo-1.svg.bin':'524d6a0b91ddae8f56aeac0b2884c642182f89f27402fa8a721bc652e3f848f5',
+              'joemi-sushi-wok-lambertseter-oslo-1.png.bin':'40d51a5021619c59eb1a88ddc91f2a8b8f9e5ce79de54e9b736347e96b9af251',
+              'pizza-baronen-hauketo-oslo-1.png.bin':'558ee784335463b0065432d305b5c6c3c4078f4ef41c264cce2479c4fdaf571f',
+              'manifest.json':'fd33cf9eec2f15c8e078eeef137a4bc33b9f758b338fabeb92ad47a79cf58f49'
+          }
+          digest=lambda b:hashlib.sha256(b).hexdigest()
+          for name,sha in expected.items():
+              raw=(root/name).read_bytes()
+              assert digest(raw)==sha,name
+              dst=out/name
+              if dst.exists(): assert dst.read_bytes()==raw
+              dst.write_bytes(raw)
+          print('Seven source files and collection manifest verified and archived.')
+          base=Path('docs/restaurant-logo-originals/staged-20261207')
+          original=base/'kai-sushi-hasle-oslo/logo.jpg'
+          data=original.read_bytes()
+          assert digest(data)=='266cad9c49dc17b5aeecd36b94a3adb87919440810f45bdb9f3b457ef5c45ac7'
+          with Image.open(io.BytesIO(data),formats=['JPEG']) as src:
+              assert src.size==(422,422)
+              im=ImageOps.exif_transpose(src).convert('RGB')
+              im.thumbnail((128,128),Image.Resampling.LANCZOS)
+          target=base/'kai-sushi-hasle-oslo/marker.png'
+          buf=io.BytesIO()
+          im.save(buf,format='PNG',optimize=True)
+          raw=buf.getvalue()
+          if target.exists(): assert target.read_bytes()==raw
+          target.write_bytes(raw)
+          record={'source':str(original),'sourceSha256':digest(data),'derivative':str(target),'sha256':digest(raw),'width':im.width,'height':im.height,'transformation':'contain downscale, full framing, no crop, PNG','activation':False,'rights':'pending','visualAcceptance':'pending'}
+          (base/'kai-sushi-hasle-oslo/marker-review.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record))
+          PY
+      - name: Commit only archived bytes and review derivative
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/restaurant-logo-originals/six-candidates-20261207/ docs/restaurant-logo-originals/staged-20261207/kai-sushi-hasle-oslo/marker.png docs/restaurant-logo-originals/staged-20261207/kai-sushi-hasle-oslo/marker-review.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Archive seven reviewed source responses and prepare Kai PNG marker"
+          git push origin HEAD:refs/heads/review/logo-card-marker-proof-20261207
