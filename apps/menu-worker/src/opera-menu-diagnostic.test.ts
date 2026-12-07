@@ -42,6 +42,17 @@ describe("Opera reviewed line structure, not a live source snapshot",()=>{
   const joined=rows.slice();const i=joined.indexOf(no);joined.splice(i,2,no+" "+en);
   expect(recoverParallelTrailingPriceMenu(html(joined))).toHaveLength(21);
  });
+ it("requires the reviewed under-12 age restriction instead of assuming it",()=>{
+  for (const age of [10, 13, 120]) {
+   const changed=rows.map(s=>s==="Barnemenyen er for barn under 12 år."?`Barnemenyen er for barn under ${age} år.`:s);
+   expect(selectOperaMenuSections(changed)).toBeNull();
+   expect(recoverParallelTrailingPriceMenu(html(changed))).toBeNull();
+  }
+  const missing=rows.map(s=>s==="Barnemenyen er for barn under 12 år."?"Barnemenyen er for barn under skolealder.":s);
+  expect(recoverParallelTrailingPriceMenu(html(missing))).toBeNull();
+  const result=recoverParallelTrailingPriceMenu(html(rows));
+  expect(result?.filter(r=>r.sectionName==="Barnemeny").map(r=>[r.name,r.priceMinor])).toEqual([["Pølser og pommes frites (barn under 12 år)",11900]]);
+ });
  it("fails closed on unreviewed heading or child translation structure",()=>{
   expect(recoverParallelTrailingPriceMenu(html(rows.map(s=>s==="TILBEHØR / SIDES"?"TILBEHØR /SIDES":s)))).toBeNull();
   const child=rows.slice();const i=child.indexOf("Hot dogs and french fries");child.splice(i-1,2,child[i-1]+" "+child[i]);
