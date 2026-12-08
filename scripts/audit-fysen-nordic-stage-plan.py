@@ -34,14 +34,23 @@ def main():
             k=(wave,slug,service,m["source"])
             check(k not in seen,"Repeated scope")
             seen.add(k)
-            check(set(m)<=stage["MENU_FIELDS"],"Unsupported menu metadata")
+            menu_fields,row_fields=stage["review_metadata_fields"](slug,service)
+            check(set(m)<=menu_fields,"Unsupported menu metadata")
             rows=m["items"]
             check(len(rows)==count,"Reviewed row count mismatch")
-            check(all(set(row)<=stage["ROW_FIELDS"] and row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0 for row in rows),"Unsupported reviewed price or metadata")
+            check(all(set(row)<=row_fields and row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0 for row in rows),"Unsupported reviewed price or metadata")
             check(len({stage["row_key"](row) for row in rows})==count,"Duplicate row key")
             for f in ("validFrom","validUntil"):
                 if f in m: check(valid_date(m[f]),"Invalid reviewed date "+f)
             if "validFrom" in m and "validUntil" in m: check(m["validFrom"]<=m["validUntil"],"Reversed date range")
+            if slug=="sturehof-stureplan-stockholm":
+                check(m.get("sourceDeclaredMenuDate")==m.get("validFrom")==m.get("validUntil") and valid_date(m["sourceDeclaredMenuDate"]),"Invalid daily observation date")
+            if slug=="luzette-centralplan-stockholm" and service=="weekly-lunch":
+                for row in rows:
+                    if row.get("portion"):
+                        check(valid_date(row.get("validFrom")) and row.get("validFrom")==row.get("validUntil") and m["validFrom"]<=row["validFrom"]<=m["validUntil"],"Invalid dated weekly row")
+                    else:
+                        check("validFrom" not in row and "validUntil" not in row,"Unexpected date on weekly dish")
             if "validIntervals" in m:
                 spans=m["validIntervals"]
                 check(bool(spans) and all(len(v)==2 and all(valid_date(d) for d in v) and v[0]<=v[1] for v in spans),"Invalid validity intervals")
