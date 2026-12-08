@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitIskPriceLine,sameReviewedEnglishHeading,fishmarketIndividualStarterBlock} from "./nordic-visible-price-layout.js";
+import {splitIskPriceLine,sameReviewedEnglishHeading,fishmarketIndividualStarterBlock,normalizedFoodNumber,hasSalveSetComponents} from "./nordic-visible-price-layout.js";
 import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
 describe("Nordic source text layout regressions",()=>{
  it("separates prices attached directly to descriptions without changing amounts",()=>{
@@ -34,6 +34,25 @@ describe("Nordic source text layout regressions",()=>{
    fixture.slice(0,-6),
    terms+"\n"+fixture
   ])expect(()=>fishmarketIndividualStarterBlock(invalid)).toThrow();
+ });
+ it("matches reviewed food numbers without changing the stored identity",()=>{
+  for(const [name,id] of [["24B Deep fried chicken or pork","24b"],["24b Deep fried chicken or pork","24b"],["24 Deep fried fish","24"],["13a Gyoza","13a"],["1 Kaw Pad","1"]]){
+   expect(normalizedFoodNumber(name!)).toBe(id);
+  }
+  for(const name of ["024B Chicken","24BB Chicken","24BChicken","24B 3500","0 Chicken"])expect(()=>normalizedFoodNumber(name)).toThrow();
+ });
+ it("keeps Salve's exact three components in order even when split over lines",()=>{
+  const lines=["salven skagen (l)","katkarapuja","salven silakat (l)","pottuvoita","räiskäle (l)"];
+  expect(hasSalveSetComponents(lines)).toBe(true);
+  expect(hasSalveSetComponents([lines.join(" ")])).toBe(true);
+  expect(hasSalveSetComponents(["salven","skagen",...lines.slice(1)])).toBe(true);
+  for(const invalid of [
+   lines.filter(l=>!l.startsWith("salven silakat")),
+   [lines[2]!,lines[0]!,lines[4]!],
+   [...lines,"räiskäle"],
+   ["salven skagenia",...lines.slice(1)],
+   ["salven skagen","salven silakat","jättiräiskäle"]
+  ])expect(hasSalveSetComponents(invalid)).toBe(false);
  });
  it("accepts only the reviewed English liver spelling alias",()=>{
   expect(sameReviewedEnglishHeading("pan fried liver with mashed potatoes","pan-fried liver")).toBe(true);
