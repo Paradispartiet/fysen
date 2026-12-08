@@ -10,6 +10,7 @@ on:
       - "scripts/stage-fysen-nordic-wave7-10.py"
       - "scripts/audit-fysen-nordic-stage-plan.py"
       - "scripts/audit-fysen-nordic-coverage.py"
+      - "scripts/collect-fysen-lisa-pdf-evidence.py"
       - "scripts/audit-fysen-nordic-dated-schedules.py"
       - "scripts/audit-fysen-nordic-order-channel.py"
       - "scripts/test-fysen-nordic-dated-schedules.py"
@@ -90,6 +91,10 @@ jobs:
       - name: Reconcile order channel separately from ordinary offers
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         run: python3 scripts/audit-fysen-nordic-order-channel.py "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/order-channel.json"
+      - name: Collect same-byte Lisa PDF evidence (diagnostic only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: python3 scripts/collect-fysen-lisa-pdf-evidence.py "$RUNNER_TEMP/nordic-review/lisa-pdf-diagnostic"
       - name: Checkout public archive read-only
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         uses: actions/checkout@v4
