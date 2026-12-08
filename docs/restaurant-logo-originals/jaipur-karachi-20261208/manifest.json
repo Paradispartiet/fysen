@@ -1,0 +1,61 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "mehfel",
+      "url": "https://www.mehfel.no/uploads/32MmI8v5/640x0_640x0/mehfel.logo2-Transparent_204.png",
+      "page": "https://www.mehfel.no/",
+      "expected": "png",
+      "identities": [
+        "mehfel-kirkegata-oslo"
+      ],
+      "activation": false,
+      "rights": "pending",
+      "visualAcceptance": "pending",
+      "error": "unsupported or malformed image header",
+      "status": "retrieval or header validation failed"
+    },
+    {
+      "slug": "jaipur",
+      "url": "https://jaipur.no/wp-content/uploads/2020/06/J-A-I-P-U-R.png",
+      "page": "https://jaipur.no/",
+      "expected": "png",
+      "identities": [
+        "jaipur-karl-johans-gate-oslo"
+      ],
+      "activation": false,
+      "rights": "pending",
+      "visualAcceptance": "pending",
+      "file": "jaipur.png.bin",
+      "finalUrl": "https://jaipur.no/wp-content/uploads/2020/06/J-A-I-P-U-R.png",
+      "contentType": "image/png",
+      "bytes": 7543,
+      "sha256": "70abce7b4e7b4cbde8ed0da1118dc5e327bc47ab020974706d8849430d264df9",
+      "format": "png",
+      "width": 610,
+      "height": 126,
+      "status": "header and stored bytes verified; full decode and visual review pending"
+    },
+    {
+      "slug": "karachi-street-food",
+      "url": "https://www.stovnersenter.no/app/uploads/sites/21/2026/04/chainels-111775053353069231-logo.jpg",
+      "page": "https://www.stovnersenter.no/store/karachi-streetfood/",
+      "expected": "jpg",
+      "identities": [
+        "karachi-street-food-stovner-oslo"
+      ],
+      "activation": false,
+      "rights": "pending",
+      "visualAcceptance": "pending",
+      "file": "karachi-street-food.jpg.bin",
+      "finalUrl": "https://www.stovnersenter.no/app/uploads/sites/21/2026/04/chainels-111775053353069231-logo.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 20712,
+      "sha256": "f327ff123f60ef046525925a1ee09aed51a60b22ae5b0dafea0e58b74934dd64",
+      "format": "jpg",
+      "width": 300,
+      "height": 300,
+      "status": "header and stored bytes verified; full decode and visual review pending"
+    }
+  ]
+}
