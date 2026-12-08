@@ -94,7 +94,11 @@ jobs:
       - name: Collect same-byte Lisa PDF evidence (diagnostic only)
         if: ${{ !cancelled() }}
         continue-on-error: true
-        run: python3 scripts/collect-fysen-lisa-pdf-evidence.py "$RUNNER_TEMP/nordic-review/lisa-pdf-diagnostic"
+        run: |
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils || echo "::warning::Poppler installation failed; retaining raw PDF if accessible"
+          fi
+          python3 scripts/collect-fysen-lisa-pdf-evidence.py "$RUNNER_TEMP/nordic-review/lisa-pdf-diagnostic"
       - name: Checkout public archive read-only
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         uses: actions/checkout@v4
