@@ -80,5 +80,26 @@ class ReviewMetadataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             stage["compare"](menu,dict(proof,items=[dict(proof["items"][0],activationBlocked="")]),1)
 
+    def test_sorgenfri_does_not_assign_elf_period_to_santa(self):
+        slug="cafe-sorgenfri-brolaeggerstraede-kobenhavn"
+        _,menu,_=stage["review"](7,slug,"christmas")
+        self.assertNotIn("validFrom",menu)
+        self.assertNotIn("validUntil",menu)
+        override={"from":"2026-11-20","through":"2026-12-19","days":[5,6],"start":"14:30","timezone":"Europe/Copenhagen","exclusiveMenu":"santa-christmas-menu"}
+        rows=[]
+        for r in menu["items"]:
+            item=dict(r,activationBlocked="christmas-price-observation-service-conflict",elfServiceConflict=True,elfDeclaredPeriod="2026-11-13/2026-12-30",santaValidity="not-explicit",preorderRequired=True,cancellationHours=24,seasonalOverride=override,closureNotice="23-27/12;31/12;1/1")
+            if "portion" in r:
+                item.update(priceScope="per-person-set-menu",minimumPersons=2,quotedDayBand=r["portion"])
+            else:
+                item.update(priceScope="platter-supplement-per-person",packageOnly=True)
+            rows.append(item)
+        proof={"restaurantSlug":slug,"items":rows}
+        self.assertEqual(stage["compare"](menu,proof,5),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](dict(menu,validFrom="2026-11-13",validUntil="2026-12-30"),proof,5)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,items=[dict(r,santaValidity="2026-11-13/2026-12-30") for r in rows]),5)
+
 if __name__=="__main__":
     unittest.main()
