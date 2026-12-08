@@ -29,3 +29,16 @@ test("require failed exit and no publication",()=>{
  const p=report();p.publication="production";
  assert.throws(()=>retainScopedServices(p,1,scope),/envelope/);
 });
+
+test("diagnostic-only failed scopes never become successful services",()=>{
+ const p=report();
+ p.restaurants=[];
+ p.errors=[{restaurantSlug:"a",service:"lunch",error:"reviewed date expired"}];
+ p.held=[{restaurantSlug:"a",service:"lunch",diagnosticOnly:true,foodLines:["new dish 195"],rawSha256:"a".repeat(64)}];
+ assert.deepEqual(retainScopedServices(p,1,scope),[]);
+});
+test("diagnostic evidence does not override a failing service",()=>{
+ const p=report();
+ p.held=[{restaurantSlug:"a",service:"dinner",diagnosticOnly:true,items:[{name:"unreviewed dish",priceMinor:19500,publishEligible:false}]}];
+ assert.deepEqual(retainScopedServices(p,1,scope).map(r=>[r.restaurantSlug,r.service]),[["a","lunch"],["b","lunch"]]);
+});
