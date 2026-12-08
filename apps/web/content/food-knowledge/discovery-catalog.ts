@@ -304,6 +304,11 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   {"id":"banh-khot","name":"Bánh khọt","query":"banh khot","aliases":["bánh khọt"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"causa","name":"Causa","query":"causa","aliases":["causa limeña","causa limena","causa rellena"],"cuisine":"Peruansk","region":"Peru","explorerPriority":80},
   {"id":"papa-a-la-huancaina","name":"Papa a la huancaína","query":"papa a la huancaina","aliases":["papa a la huancaína","papas a la huancaina"],"cuisine":"Peruansk","region":"Peru","explorerPriority":80},
+  {"id":"canh-chua-ca","name":"Canh chua cá","query":"canh chua ca","aliases":["canh chua cá"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"xoi-ga","name":"Xôi gà","query":"xoi ga","aliases":["xôi gà"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"nem-nuong","name":"Nem nướng","query":"nem nuong","aliases":["nem nướng"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"che-bap","name":"Chè bắp","query":"che bap","aliases":["chè bắp"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"che-chuoi","name":"Chè chuối","query":"che chuoi","aliases":["chè chuối"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
