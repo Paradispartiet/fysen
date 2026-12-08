@@ -36,10 +36,10 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     await logo.waitFor({state:"visible"});
     assert.ok(await logo.evaluate(async image => {await image.decode(); return image.naturalWidth > 0;}));
     const artworkStyle = await logo.evaluate(image => {
-      const style = getComputedStyle(image);
+      const style = image.ownerDocument.defaultView.getComputedStyle(image);
       const box = image.getBoundingClientRect();
       const parent = image.parentElement.getBoundingClientRect();
-      return { fit: style.objectFit, position: style.objectPosition, width: box.width, height: box.height, withinParent: box.left >= parent.left && box.right <= parent.right + 1, background: getComputedStyle(image.parentElement).backgroundColor };
+      return { fit: style.objectFit, position: style.objectPosition, width: box.width, height: box.height, withinParent: box.left >= parent.left && box.right <= parent.right + 1, background: image.ownerDocument.defaultView.getComputedStyle(image.parentElement).backgroundColor };
     });
     assert.equal(artworkStyle.fit, "contain");
     assert.equal(artworkStyle.position, "50% 50%");
