@@ -29,7 +29,7 @@ export function krostServiceDiagnostic(links:readonly {label:string;href:string}
  const lunch=matching.some(label=>/\blunch\b/u.test(label));
  const dinner=matching.some(label=>/\bdinner\b/u.test(label));
  return {reviewedPdf:krostPdf,matchingLabels:matching.slice(0,10),matchingLinkCount:matching.length,
-  status:!matching.length?"reviewed-pdf-not-linked":matching.length!==1?"ambiguous-menu-links":lunch?"lunch-label-dinner-filename-conflict":dinner?"dinner-label-observed-needs-pdf-review":"service-label-unresolved",
+  status:!matching.length?"reviewed-pdf-not-linked":matching.length!==1||lunch&&dinner?"ambiguous-menu-links":lunch?"lunch-label-dinner-filename-conflict":dinner?"dinner-label-observed-needs-pdf-review":"service-label-unresolved",
   service:"unresolved",activationAllowed:false as const};
 }
 
@@ -37,9 +37,9 @@ const brassFoodTabs=["smáréttir / starters","aðalréttir / main menu","eftirr
 export function brassTabDiagnostic(controls:readonly {label:string;targetCount:number;visiblePriceTokens:number}[],identityText:string){
  const t=normalize(identityText);
  const tabs=brassFoodTabs.map(label=>{
-  const matches=controls.filter(c=>normalize(c.label)===label);
-  return {label,controls:matches.length,declaredTargetCount:matches.length===1?matches[0]!.targetCount:0,
-   visiblePriceTokens:matches.length===1&&matches[0]!.targetCount===1?matches[0]!.visiblePriceTokens:0};
+  const matches=controls.filter(c=>normalize(c.label).replace(/\s*\/\s*/gu," / ")===label);
+  return {label,controls:matches.length,declaredTargetCount:matches.length===1&&Number.isSafeInteger(matches[0]!.targetCount)&&matches[0]!.targetCount>=0?matches[0]!.targetCount:0,
+   visiblePriceTokens:matches.length===1&&matches[0]!.targetCount===1&&Number.isSafeInteger(matches[0]!.visiblePriceTokens)&&matches[0]!.visiblePriceTokens>=0?matches[0]!.visiblePriceTokens:0};
  });
  return {addressObserved:t.includes("laugavegur 66-68"),kitchenHoursObserved:t.includes("kitchen open daily 14:00-22:00"),
   tabs,status:"diagnostic-only-no-row-price-proof",activationAllowed:false as const};
