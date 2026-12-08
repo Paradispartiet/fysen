@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
-import {sameReviewedEnglishHeading} from "./nordic-visible-price-layout.js";
+import {sameReviewedEnglishHeading,splitIskPriceLine} from "./nordic-visible-price-layout.js";
 type Row={name:string;section:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Anchor={name:string;section:string;anchor:string;conditions?:string[];headingPortion?:string};
 type Menu={source:string;service:string;items:Row[]};
@@ -17,7 +17,7 @@ function verify(text:string,spec:Spec,menu:Menu){
  const sections=new Set(menu.items.map(x=>norm(x.section)));
  let scope=lines.slice(start,end);
  let sectionDiagnostics:object[]=[];
- const inlineISK=/^(.*?)\s*(\d{1,3}(?:\.\d{3})+|\d{2,3})\s*kr\.?$/u;
+ const inlineISK=(line:string)=>splitIskPriceLine(line)!==null;
  const diagnosticSuffix=()=>spec.mode==="inline-isk"?" / section diagnostics: "+JSON.stringify(sectionDiagnostics):"";
  if(spec.mode==="inline-isk"){
   // Use the full food-card boundaries, including reordered sauces, but never
@@ -33,8 +33,8 @@ function verify(text:string,spec:Spec,menu:Menu){
    const part=parts.get(name)??[];
    return {section:name,lines:Math.max(0,part.length-1),
     reviewedOffers:menu.items.filter(r=>norm(r.section)===name).length,
-    matchedPriceLines:part.filter(l=>inlineISK.test(l)).length,
-    unmatchedCurrencyExamples:part.filter(l=>/\bkr\b|\d\s*isk\b/u.test(l)&&!inlineISK.test(l)).slice(0,2).map(l=>l.slice(0,100)),
+    matchedPriceLines:part.filter(l=>inlineISK(l)).length,
+    unmatchedCurrencyExamples:part.filter(l=>/\bkr\b|\d\s*isk\b/u.test(l)&&!inlineISK(l)).slice(0,2).map(l=>l.slice(0,100)),
     firstFoodLines:part.slice(1,3).map(l=>l.slice(0,100))};
   });
   scope=[...sections].flatMap(k=>parts.get(k)??[]);
@@ -49,12 +49,16 @@ function verify(text:string,spec:Spec,menu:Menu){
    if(!/^\d{1,3}\s*€$/u.test(scope[i+1]??""))fail("Beverage pairing format changed");
    i++;continue;
   }
-  const match=spec.mode==="inline-isk"?/^(.*?)\s*(\d{1,3}(?:\.\d{3})+|\d{2,3})\s*kr\.?$/u.exec(l):/^(.*?)\s*(\d{1,4})\s*€$/u.exec(l);
-  if(!match){heading=l;if(priced.length)priced[priced.length-1]!.description.push(l);continue;}
+  const iskPrice=spec.mode==="inline-isk"?splitIskPriceLine(l):null;
+  const eurMatch=spec.mode==="separate-eur"?/^(.*?)\s*(\d{1,4})\s*€$/u.exec(l):null;
+  if(!iskPrice&&!eurMatch){
+   if(spec.mode==="inline-isk"&&/\d\s*kr\.?$/u.test(l))fail("Unrecognized ISK grouping: "+l.slice(0,200)+diagnosticSuffix());
+   heading=l;if(priced.length)priced[priced.length-1]!.description.push(l);continue;
+  }
   const row=menu.items[cursor],a=spec.rows[cursor];
   if(!row||!a||a.name!==row.name||a.section!==row.section||section!==norm(row.section))fail("Unrecognized price scope at "+cursor+": "+section+" / "+l+" / expected "+(row?.section??"end")+diagnosticSuffix());
-  const title=match[1]!.trim()||heading;
-  const minor=Number(match[2]!.replace(/\./gu,""))*100;
+  const title=(iskPrice?.heading??eurMatch?.[1]?.trim()??"")||heading;
+  const minor=iskPrice?.priceMinor??Number(eurMatch?.[2])*100;
   if(minor!==row.priceMinor||!sameReviewedEnglishHeading(title,norm(a.anchor)))fail("Changed title or price: "+row.name+" / "+title+" / expected "+row.priceMinor+" observed "+minor);
   if(a.headingPortion&&!title.includes(norm(a.headingPortion)))fail("Changed portion: "+row.name);
   priced.push({row,heading:title,description:[]});
