@@ -38,5 +38,36 @@ class ReviewMetadataTests(unittest.TestCase):
             self.assertTrue(set(menu)<=menu_fields)
             self.assertTrue(all(set(row)<=row_fields for row in menu["items"]))
 
+    def test_seahorse_scopes_pass_exact_proof_and_reject_drift(self):
+        slug="sea-horse-kapteeninkatu-helsinki"
+        for service,count in (("starters",10),("ordinary-main-courses",11),("side-dishes",2),("desserts",7),("set-menu",2)):
+            _,menu,_=stage["review"](7,slug,service)
+            unit="three-course-total" if service=="set-menu" else "supplement" if service=="side-dishes" else "individual"
+            proof={"restaurantSlug":slug,"items":[dict(r,activationBlocked="christmas-lunch-ordinary-service-unverified",seasonalLunchException="7–23 December, weekdays 12:00–16:00; year not explicit",priceScope=unit) for r in menu["items"]]}
+            self.assertEqual(stage["compare"](menu,proof,count),menu["items"])
+            with self.assertRaises(ValueError):
+                stage["compare"](dict(menu,scope="unknown"),proof,count)
+            with self.assertRaises(ValueError):
+                stage["compare"](menu,dict(proof,items=[dict(r,activationBlocked="") for r in proof["items"]]),count)
+
+    def test_sturehof_scope_remains_same_day_only(self):
+        slug="sturehof-stureplan-stockholm"
+        _,menu,_=stage["review"](6,slug,"a-la-carte")
+        day=menu["sourceDeclaredMenuDate"]
+        proof={"restaurantSlug":slug,"observedAt":day+"T12:00:00Z","sourceDeclaredMenuDate":day,"items":[dict(r,sourceDeclaredMenuDate=day,validFrom=day,validUntil=day,activationBlocked="daily-menu-snapshot-not-current-availability") for r in menu["items"]]}
+        self.assertEqual(stage["compare"](menu,proof,len(menu["items"])),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](dict(menu,scope="unknown"),proof,len(menu["items"]))
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,observedAt="2026-12-08T12:00:00Z"),len(menu["items"]))
+
+    def test_kb_weekly_scope_is_not_generic_child_scope(self):
+        slug="konstnarsbaren-smalandsgatan-stockholm"
+        _,menu,_=stage["review"](13,slug,"weekly-lunch")
+        proof={"restaurantSlug":slug,"items":[dict(r,validity="weekly-exact-dates-not-stated",activationBlocked="confirm-week-and-service") for r in menu["items"]]}
+        self.assertEqual(stage["compare"](menu,proof,4),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](dict(menu,scope="unknown"),proof,4)
+
 if __name__=="__main__":
     unittest.main()
