@@ -44,7 +44,7 @@ function checkPrices(text:string,entries:Entry[],currency:"DKK"|"ISK"){
   const fragment=text.slice(cursor,m.index);
   cursor=m.index+m[0].length;
   const minor=Number(m[1]!.replace(/\./gu,""))*100;
-  if(minor!==entry.row.priceMinor) fail("Changed price: "+entry.row.name);
+  if(minor!==entry.row.priceMinor) fail("Changed price: "+entry.row.name+" / expected "+entry.row.priceMinor+" / observed "+minor);
   if(entry.anchor!==null && !flat(fragment).includes(flat(entry.anchor))) fail("Changed title: "+entry.row.name);
   if(entry.conditions?.some(c=>!flat(fragment).includes(flat(c)))) fail("Changed price condition: "+entry.row.name);
   results.push({...entry.row,sourceAnchor:entry.anchor});
