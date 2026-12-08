@@ -34,7 +34,7 @@
         }
       },
       "actions": [],
-      "assertionCount": 9,
+      "assertionCount": 10,
       "minimumSourceItems": 21,
       "requiredDishVariants": [
         {
@@ -72,6 +72,10 @@
         {
           "name": "RØMMEMOUSSE",
           "priceMinor": 19500
+        },
+        {
+          "name": "Pølser og pommes frites (barn under 12 år)",
+          "priceMinor": 11900
         }
       ],
       "forbiddenDishNames": [
