@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
+import {normalizedFoodNumber} from "./nordic-visible-price-layout.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;variant?:string;note?:string;publishEligible:false};
@@ -38,7 +39,11 @@ function thai(html:string,m:Menu){
     else if(id)blocks.set(id,blocks.get(id)+" "+l);
   }
   const grouped=new Map<string,Row[]>();
-  for(const r of m.items){const id=r.name.split(" ")[0]!;grouped.set(id,[...(grouped.get(id)??[]),r]);}
+  for(const r of m.items){
+    const id=normalizedFoodNumber(r.name),existing=grouped.get(id)??[];
+    if(existing.some(x=>x.name.split(" ")[0]!==r.name.split(" ")[0]))fail("Conflicting reviewed menu number: "+id);
+    grouped.set(id,[...existing,r]);
+  }
   for(const [id,block] of blocks){
     if(!child&&id==="42"){
       if(!/^42 noodles with shrimps kr\. 380 0$/u.test(block))fail("Held price changed; review separately");
@@ -64,7 +69,7 @@ function thai(html:string,m:Menu){
         if(!before.replace(/,\s*/gu," ").includes(variant))fail("Changed variant: "+id);
       }
       prior=p.index+p[0].length;
-      output.push({...r,sourceNumber:id,branchApplicability:"shared-menu-location-review-required",...(child?{scope:"children-age-not-stated"}:{})});
+      output.push({...r,sourceNumber:r.name.split(" ")[0]!,branchApplicability:"shared-menu-location-review-required",...(child?{scope:"children-age-not-stated"}:{})});
     }
   }
   return output;
