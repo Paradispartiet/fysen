@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-08",
+  "status": "candidate only; binary transfer pending; no activation",
+  "method": "Original PNGs preserved. Alpha cleanup <=3 and >=250, transparent square canvas, downscale only; AVIF files decoded and alpha extrema checked. Preview on black inspected; full-resolution edge review pending.",
+  "records": [
+    {
+      "id": "banh-beo",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "9eecf673bbb12e1536e7f5924b5cff2832a04ed8a13e7965efadea3930860e50",
+      "masterSha256": "050c946b453559c4efd2947331e0a5761c2e10a4088deaa5a6751f8e13e5087b",
+      "thumbnailSha256": "2c428f7def27db59d81c175c26e901a6b7fc4f5501e53c8bf4804f48463fe76a",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-da-lon",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "3c9e8e0250bb3979976b2cfdbf5e19c92931a08693004692b358f046b1a0a295",
+      "masterSha256": "8ca7d5a7f8e00782d37ce2c8dbe851a04c1d0f0dabfc2c690c520f9ce20106f7",
+      "thumbnailSha256": "44608134fdb05a914d339d4b75b27c69cc6a2f0944a67d5290991e4a371cdce0",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "bo-luc-lac",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "0181cb5b09b198bf477b3076bcdb98d13e4b0dd0d04e7dd51dd4595f8f1f3755",
+      "masterSha256": "532b8fe617881f2cfe0b03585edcd68e931f6cbad9814c491e096c17268663fa",
+      "thumbnailSha256": "f4ed53774446893cf3cbfdf8fa599cac4eb66d029841c0a5e8574707730fede5",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "ca-kho-to",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "468f5e9e469483916a3aa8ed6df76b1dfc2e2a4f0268e0bd1feece8f6cd96fe3",
+      "masterSha256": "7bee8c7a738f3e1731374933f77d1b88d185e2c8847f28227accb75ff3fcd359",
+      "thumbnailSha256": "12c34486e8b08def0e43d71d15d1cef89fe1330f0484e0d2c58d10b263c1684e",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "che-dau-do",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "a2f4b2fa86fd263a2133137730c321359565db1bda9d81ba0aa3d38cf59b1d6e",
+      "masterSha256": "8871fea62b62072d5f332749bdf33ead7ddfa5f6f76745797b1a6ab344073b88",
+      "thumbnailSha256": "1624e0c22e82abb330c9571147ab4394a9aa433dfc45b627b6d5fb70dee1ffb0",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ],
+      "alternateOriginalSha256": "8856d82ec6d1bf2f30bfdf8adbc31877f4a67505b0b6240d28edf85121064e93",
+      "alternateStatus": "archive only; rectangular background and alpha does not reach zero"
+    }
+  ]
+}
