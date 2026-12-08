@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "sourceMain": "a69ff0b9b9f813706d8fe8f0dedbb836015d62a1",
+  "sourceReview": "320fe7c99ffedac52535c6b030c9e31924b3202a",
+  "scope": "review-only card staging; no runtime binding",
+  "counts": {
+    "cardIdentities": 9,
+    "uniqueOriginals": 6,
+    "approvedMarkers": 0
+  },
+  "activation": false,
+  "cards": [
+    {
+      "slug": "bambus-byporten-oslo",
+      "name": "Bambus Byporten",
+      "address": "Biskop Gunnerus' gate 6, 0155 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/bambus-laizai-20261207/bambus-sushi.jpg.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/bambus-sushi/logo.jpg",
+        "proposedPublicPath": "/restaurants/bambus-sushi/logo.jpg",
+        "sourceUrl": "https://byporten.no/wp-content/uploads/Logo-kvadrat-1.jpg",
+        "sha256": "3dfb3da274bb254436219b6752d622f75a71c959837c26945f00f5785cfd7743",
+        "gitBlob": "dbc59cc68c4750e25ef7fd2559126fa2c20ef0c8",
+        "sourceDimensions": [
+          2560,
+          2560
+        ],
+        "format": "jpg",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "Shared full logo; retain white original canvas and all margins; exact branch only."
+    },
+    {
+      "slug": "bambus-frogner-oslo",
+      "name": "Bambus Frogner",
+      "address": "Niels Juels gate 29, 0257 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/bambus-laizai-20261207/bambus-sushi.jpg.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/bambus-sushi/logo.jpg",
+        "proposedPublicPath": "/restaurants/bambus-sushi/logo.jpg",
+        "sourceUrl": "https://byporten.no/wp-content/uploads/Logo-kvadrat-1.jpg",
+        "sha256": "3dfb3da274bb254436219b6752d622f75a71c959837c26945f00f5785cfd7743",
+        "gitBlob": "dbc59cc68c4750e25ef7fd2559126fa2c20ef0c8",
+        "sourceDimensions": [
+          2560,
+          2560
+        ],
+        "format": "jpg",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "Shared full logo; retain white original canvas and all margins; exact branch only."
+    },
+    {
+      "slug": "bambus-lambertseter-oslo",
+      "name": "Bambus Sushi Lambertseter Senter",
+      "address": "Cecilie Thoresens vei 21, 1153 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/bambus-laizai-20261207/bambus-sushi.jpg.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/bambus-sushi/logo.jpg",
+        "proposedPublicPath": "/restaurants/bambus-sushi/logo.jpg",
+        "sourceUrl": "https://byporten.no/wp-content/uploads/Logo-kvadrat-1.jpg",
+        "sha256": "3dfb3da274bb254436219b6752d622f75a71c959837c26945f00f5785cfd7743",
+        "gitBlob": "dbc59cc68c4750e25ef7fd2559126fa2c20ef0c8",
+        "sourceDimensions": [
+          2560,
+          2560
+        ],
+        "format": "jpg",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "Shared full logo; retain white original canvas and all margins; exact branch only."
+    },
+    {
+      "slug": "bambus-storo-oslo",
+      "name": "Bambus Storo",
+      "address": "Vitaminveien 7, 0485 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/bambus-laizai-20261207/bambus-sushi.jpg.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/bambus-sushi/logo.jpg",
+        "proposedPublicPath": "/restaurants/bambus-sushi/logo.jpg",
+        "sourceUrl": "https://byporten.no/wp-content/uploads/Logo-kvadrat-1.jpg",
+        "sha256": "3dfb3da274bb254436219b6752d622f75a71c959837c26945f00f5785cfd7743",
+        "gitBlob": "dbc59cc68c4750e25ef7fd2559126fa2c20ef0c8",
+        "sourceDimensions": [
+          2560,
+          2560
+        ],
+        "format": "jpg",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "Shared full logo; retain white original canvas and all margins; exact branch only."
+    },
+    {
+      "slug": "lai-zai-viet-street-food-oslo",
+      "name": "Lai Zai Viet Street Food",
+      "address": "Thorvald Meyers gate 83A, 0552 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/bambus-laizai-20261207/lai-zai.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/lai-zai/logo.png",
+        "proposedPublicPath": "/restaurants/lai-zai/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/laizai/logo-xxl.png",
+        "sha256": "a53bbf5f19a47a53a8111fafecd57ecb9fbeaccd3b5d5b926a326d4efd3c6195",
+        "gitBlob": "adac75f284739b7747f068bda9bb25e9fb3a7f45",
+        "sourceDimensions": [
+          505,
+          517
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "Black stacked mark; retain alpha."
+    },
+    {
+      "slug": "ekebergrestauranten-oslo",
+      "name": "Ekebergrestauranten",
+      "address": "Kongsveien 15, 0193 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/ekeberg-fiskeriet-20261208/ekebergrestauranten.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/ekebergrestauranten/logo.png",
+        "proposedPublicPath": "/restaurants/ekebergrestauranten/logo.png",
+        "sourceUrl": "https://brand.fursetgruppen.no/wp-content/uploads/2024/09/ekeberg_logo.png",
+        "sha256": "41ce82a289e1f72e90c6739a1ba0d137d4744d896f1596dd538f3a53a09096d2",
+        "gitBlob": "4cf5b2fe4f2c5d6ae9ea60753ed1368afb29c053",
+        "sourceDimensions": [
+          2376,
+          855
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "Use official permitted backing; confirm against brand manual before release."
+    },
+    {
+      "slug": "fiskeriet-youngstorget-oslo",
+      "name": "Fiskeriet Youngstorget",
+      "address": "Youngstorget 2, 0181 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/ekeberg-fiskeriet-20261208/fiskeriet-youngstorget.jpg.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/fiskeriet-youngstorget/logo.jpg",
+        "proposedPublicPath": "/restaurants/fiskeriet-youngstorget/logo.jpg",
+        "sourceUrl": "https://folketeaterpassasjen.no/wp-content/uploads/2023/09/Nylogomedtext2017-e1693747551692-1024x824.jpg",
+        "sha256": "53eb5d17c1c9b05ef1af2eefb2fb1b5e1819aa7687c14a380dceea389d193097",
+        "gitBlob": "326e0cbfdc6b67a35b44207dae7916e015ae5729",
+        "sourceDimensions": [
+          1024,
+          824
+        ],
+        "format": "jpg",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "White original canvas; retain illustration and slogan."
+    },
+    {
+      "slug": "jaipur-karl-johans-gate-oslo",
+      "name": "Jaipur Indian Restaurant",
+      "address": "Karl Johans gate 18C, 0159 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/jaipur-karachi-20261208/jaipur.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/jaipur/logo.png",
+        "proposedPublicPath": "/restaurants/jaipur/logo.png",
+        "sourceUrl": "https://jaipur.no/wp-content/uploads/2020/06/J-A-I-P-U-R.png",
+        "sha256": "70abce7b4e7b4cbde8ed0da1118dc5e327bc47ab020974706d8849430d264df9",
+        "gitBlob": "9e67d9b8e5950be54ec5b358761123716704572d",
+        "sourceDimensions": [
+          610,
+          126
+        ],
+        "format": "png",
+        "backing": "dark"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "Gold wordmark; retain alpha and width."
+    },
+    {
+      "slug": "karachi-street-food-stovner-oslo",
+      "name": "Karachi Street Food",
+      "address": "Stovner Senter 3, 0985 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/jaipur-karachi-20261208/karachi-street-food.jpg.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/karachi-street-food/logo.jpg",
+        "proposedPublicPath": "/restaurants/karachi-street-food/logo.jpg",
+        "sourceUrl": "https://www.stovnersenter.no/app/uploads/sites/21/2026/04/chainels-111775053353069231-logo.jpg",
+        "sha256": "f327ff123f60ef046525925a1ee09aed51a60b22ae5b0dafea0e58b74934dd64",
+        "gitBlob": "b0b82cb9461bb7d36a1b0130fc4a62a4af7da2e1",
+        "sourceDimensions": [
+          300,
+          300
+        ],
+        "format": "jpg",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": "Small-size visual acceptance and compatible format pending",
+      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "rights": "pending",
+      "activation": false,
+      "note": "White original canvas; keep full framing."
+    }
+  ]
+}
