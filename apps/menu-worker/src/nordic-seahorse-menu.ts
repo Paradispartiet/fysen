@@ -29,10 +29,18 @@ export function seaHorseScope(text:string,service:string,rows:readonly SeaHorseR
  if(service==="ordinary-main-courses"||service==="side-dishes")need(side>b,"Missing sides boundary");
  need(rows.length>0&&rows.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid review");
  if(service==="set-menu"){
-  const h=lines.flatMap((l,i)=>i<a&&/^menu sea horse \d+ €$/u.test(l)?[i]:[]);
+  const h=lines.flatMap((l,i)=>i<a&&/^menu sea horse \d+\s*€$/u.test(l)?[i]:[]);
   need(h.length===1,"Missing or ambiguous set menu");
   const title=lines[h[0]!]!,vegetarian=lines[h[0]!+1]??"";
-  need(rows.length===2&&rows.every(r=>r.name==="Menu Sea Horse")&&prices(title)[0]===rows[0]?.priceMinor&&vegetarian.startsWith("alku - ja pääruokana kasvisannos ")&&prices(vegetarian)[0]===rows[1]?.priceMinor&&rows[1]?.portion==="vegetarian starter and main","Set menu changed");
+  need(rows.length===2&&rows.every(r=>r.name==="Menu Sea Horse")&&rows[1]?.portion==="vegetarian starter and main","Unexpected reviewed package identity");
+  const standard=prices(title);
+  need(standard.length===1&&standard[0]===rows[0]?.priceMinor,"Standard set-menu price changed");
+  // The official source has used both hyphen and typographic dash in
+  // the Finnish compound. Do not loosen the package or amount identity.
+  const vegetarianLabel=/^alku\s*[-–—]\s*ja pääruokana kasvisannos \d+\s*€$/u;
+  need(vegetarianLabel.test(vegetarian),"Vegetarian set-menu title or layout changed");
+  const vegetarianPrice=prices(vegetarian);
+  need(vegetarianPrice.length===1&&vegetarianPrice[0]===rows[1]?.priceMinor,"Vegetarian set-menu price changed");
   const packageText=lines.slice(h[0]!+2,a).join(" ");
   need(packageText.includes("katkarapuleipä")&&packageText.includes("kuha mannerheim")&&packageText.includes("jääkarpaloita"),"Three course identity changed");
   return rows.map(r=>({...r,priceScope:"three-course-total",activationBlocked:seaHorseHold}));
