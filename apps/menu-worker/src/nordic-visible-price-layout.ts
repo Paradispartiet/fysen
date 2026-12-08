@@ -51,3 +51,8 @@ export function hasSalveSetComponents(context:readonly string[]){
  }
  return true;
 }
+
+// A trailing sentence period is not a thousands separator or decimal part.
+export function numberedIskPriceMatches(block:string){
+ return [...block.matchAll(/kr\.\s*(\d{1,3}(?:\.\d{3})+|\d{1,5})(?!\d|\s+\d|\.(?!$|\s)|\.\s+\d)/gu)];
+}
