@@ -1,0 +1,47 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "ekebergrestauranten",
+      "url": "https://brand.fursetgruppen.no/wp-content/uploads/2024/09/ekeberg_logo.png",
+      "page": "https://brand.fursetgruppen.no/ekebergrestauranten/",
+      "expected": "png",
+      "identities": [
+        "ekebergrestauranten-oslo"
+      ],
+      "activation": false,
+      "rights": "pending",
+      "visualAcceptance": "pending",
+      "file": "ekebergrestauranten.png.bin",
+      "finalUrl": "https://brand.fursetgruppen.no/wp-content/uploads/2024/09/ekeberg_logo.png",
+      "contentType": "image/png",
+      "bytes": 41164,
+      "sha256": "41ce82a289e1f72e90c6739a1ba0d137d4744d896f1596dd538f3a53a09096d2",
+      "format": "png",
+      "width": 2376,
+      "height": 855,
+      "status": "header and stored bytes verified; full decode and visual review pending"
+    },
+    {
+      "slug": "fiskeriet-youngstorget",
+      "url": "https://folketeaterpassasjen.no/wp-content/uploads/2023/09/Nylogomedtext2017-e1693747551692-1024x824.jpg",
+      "page": "https://folketeaterpassasjen.no/mat-og-drikke/fiskeriet/",
+      "expected": "jpg",
+      "identities": [
+        "fiskeriet-youngstorget-oslo"
+      ],
+      "activation": false,
+      "rights": "pending",
+      "visualAcceptance": "pending",
+      "file": "fiskeriet-youngstorget.jpg.bin",
+      "finalUrl": "https://folketeaterpassasjen.no/wp-content/uploads/2023/09/Nylogomedtext2017-e1693747551692-1024x824.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 146491,
+      "sha256": "53eb5d17c1c9b05ef1af2eefb2fb1b5e1819aa7687c14a380dceea389d193097",
+      "format": "jpg",
+      "width": 1024,
+      "height": 824,
+      "status": "header and stored bytes verified; full decode and visual review pending"
+    }
+  ]
+}
