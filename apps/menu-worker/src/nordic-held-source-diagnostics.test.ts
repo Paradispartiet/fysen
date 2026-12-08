@@ -88,3 +88,41 @@ describe("Kröst and Brass held source diagnostics",()=>{
   expect(d.addressObserved).toBe(false);
  });
 });
+
+describe("Brass and Kröst held source evidence",()=>{
+ const pdf="/wp-content/uploads/2026/10/Enska-Sept-26-DINNER.pdf";
+ it("detects compact bilingual Brass tabs and preserves diagnostic-only status",()=>{
+  const d=brassTabDiagnostic([{label:"Smáréttir/Starters",targetCount:1,visiblePriceTokens:4},{label:"AÐALRÉTTIR / Main menu",targetCount:1,visiblePriceTokens:5}],"Laugavegur 66–68 Kitchen open daily 14:00–22:00");
+  expect(d.tabs.map(t=>t.visiblePriceTokens)).toEqual([4,5,0]);
+  expect(d.addressObserved).toBe(true);
+  expect(d.kitchenHoursObserved).toBe(true);
+  expect(d.status).toBe("diagnostic-only-no-row-price-proof");
+  expect(d.activationAllowed).toBe(false);
+ });
+ it("does not count duplicate tabs, missing targets or unrelated controls",()=>{
+  const d=brassTabDiagnostic([{label:"Smáréttir / Starters",targetCount:1,visiblePriceTokens:9},{label:"Smáréttir/Starters",targetCount:1,visiblePriceTokens:9},{label:"Aðalréttir/Main menu",targetCount:0,visiblePriceTokens:5},{label:"Eftirréttir/Desserts",targetCount:2,visiblePriceTokens:7},{label:"Drinks",targetCount:1,visiblePriceTokens:99}],"");
+  expect(d.tabs.map(t=>t.controls)).toEqual([2,1,1]);
+  expect(d.tabs.map(t=>t.visiblePriceTokens)).toEqual([0,0,0]);
+  expect(d.activationAllowed).toBe(false);
+ });
+ it("rejects malformed diagnostic counts",()=>{
+  const d=brassTabDiagnostic([{label:"Smáréttir/Starters",targetCount:1,visiblePriceTokens:-1},{label:"Aðalréttir/Main menu",targetCount:1,visiblePriceTokens:1.5},{label:"Eftirréttir/Desserts",targetCount:NaN,visiblePriceTokens:4}],"");
+  expect(d.tabs.map(t=>t.visiblePriceTokens)).toEqual([0,0,0]);
+  expect(d.tabs[2]?.declaredTargetCount).toBe(0);
+ });
+ it("recognizes the exact relative Kröst PDF but never assigns a service",()=>{
+  const d=krostServiceDiagnostic([{label:"Lunch Menu",href:pdf}]);
+  expect(d.status).toBe("lunch-label-dinner-filename-conflict");
+  expect(d.service).toBe("unresolved");
+  expect(d.activationAllowed).toBe(false);
+  expect(krostServiceDiagnostic([{label:"Dinner menu",href:pdf}]).status).toBe("dinner-label-observed-needs-pdf-review");
+ });
+ it("keeps mixed labels and duplicate links ambiguous",()=>{
+  expect(krostServiceDiagnostic([{label:"Lunch and dinner",href:pdf}]).status).toBe("ambiguous-menu-links");
+  expect(krostServiceDiagnostic([{label:"Lunch",href:pdf},{label:"Dinner",href:pdf}]).status).toBe("ambiguous-menu-links");
+ });
+ it("does not accept a different host or a different PDF",()=>{
+  expect(krostServiceDiagnostic([{label:"Dinner",href:"https://example.org"+pdf},{label:"Dinner",href:"/different.pdf"}]).status).toBe("reviewed-pdf-not-linked");
+  expect(krostServiceDiagnostic([{label:"Menu",href:pdf}]).status).toBe("service-label-unresolved");
+ });
+});
