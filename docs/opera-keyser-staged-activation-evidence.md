@@ -52,3 +52,12 @@ New immutable artifact: https://github.com/Paradispartiet/fysen/actions/runs/479
 Main refresh run 48006224244 succeeded; job 147272977315 reported 12 attempted, 10 accepted, 2 previous versions preserved, 985 public restaurants, 1000 sources, 47707 dishes, 5 identity quarantines. This is ordinary archive refresh, not activation of these candidates.
 
 API health returned HTTP 500 at 2026-12-08T09:13:43Z. Two canceled Vercel production entries for merge 276b645 were observed, no READY entries since Oslo midnight in the listed results. The production release workflow excludes parser-only source/seed changes from its push paths, so the merged parser does not itself invoke the batched release. Manual dispatch target api on main remains required absent a qualifying app change. Do not bypass the staged verification/promotion gate. No restaurant activation in this update.
+
+## 2026-12-08 — downloaded artifact integrity and staged byte parity
+
+Artifact 16141391906 was downloaded and independently inspected. SHA-256 of the 8341-byte ZIP: `06484b38b4e1345809dfa47e394eb55b866ea073fe217495f9118866d071fa98`, identical to GitHub metadata. All five ZIP entries passed CRC verification. The coordinate report confirms 2 requested, 2 resolved, catalog baseline 990, zero catalog/identity collisions, zero geocode failures and no address fallbacks. Both exact Kartverket address coordinates equal the earlier candidates. The intake summary confirms both generated using parallel-language-price-v6; Opera 21 observations and ten assertions, Keyser ten observations and seven assertions. The artifact contains candidate manifests and proof reports, not a full independent ten-row Keyser name/price comparison.
+
+- Keyser candidate blob `a531ab9796efdc9192d99f9af99b7aa9de6c0af5` equals current main byte-for-byte; unchanged.
+- Opera candidate blob `f5e272224f7439fcd6e215d9c1c2b33136b27c2e` supersedes `f11f7ea62a14e76c7a26f808a4d37413440247ff`; only the additional required child dish name and NOK 119 price assertion are added. Staged commit `a3f3e35750d4f6f48680de9a23f944a3c7c2be1a` has been read back from GitHub and matches the fresh artifact blob exactly. No catalog admission or activation.
+
+The byte-parity gate is closed for these exact manifests. Production API and public display gate remain open; recheck freshness and identity if activation is delayed.
