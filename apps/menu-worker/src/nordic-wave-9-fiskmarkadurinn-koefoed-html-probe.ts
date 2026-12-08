@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
+import {fishmarketIndividualStarterBlock} from "./nordic-visible-price-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;items:Row[]};
@@ -153,9 +154,7 @@ function fish(text:string,menu:Menu){
  }
  const startersAndSteak=block(t,"starters and a steak","starter platter",packages.end);
  if(!flat(startersAndSteak.text).includes("only available for the entire table. minimum order is two 14.900 kr. per person")) fail("Shared menu condition changed");
- const sep=startersAndSteak.text.split(/\n\*\s*\*\s*\*\n/u);
- if(sep.length!==3 || sep[2]?.trim()) fail("Individual starters boundary changed");
- take({text:sep[1]!},bySection("Individual starters"));
+ take({text:fishmarketIndividualStarterBlock(startersAndSteak.text)},bySection("Individual starters"));
  const platter=block(t,"starter platter","starters, soup and sides",startersAndSteak.end);
  // Scallop amount is not safely attributable to an individual order.
  if(!flat(platter.text).includes("minimum order is two 8.190 per person") || !flat(platter.text).includes("scallop")) fail("Starter platter changed");
