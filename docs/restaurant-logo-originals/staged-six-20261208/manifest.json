@@ -2,11 +2,12 @@
   "schemaVersion": 1,
   "sourceMain": "a69ff0b9b9f813706d8fe8f0dedbb836015d62a1",
   "sourceReview": "320fe7c99ffedac52535c6b030c9e31924b3202a",
-  "scope": "review-only card staging; no runtime binding",
+  "scope": "review-only card and marker candidate staging; no runtime binding",
   "counts": {
-    "cardIdentities": 9,
-    "uniqueOriginals": 6,
-    "approvedMarkers": 0
+    "cardIdentities": 10,
+    "uniqueOriginals": 7,
+    "approvedMarkers": 0,
+    "markerCandidates": 1
   },
   "activation": false,
   "cards": [
@@ -128,9 +129,24 @@
         "format": "png",
         "backing": "light"
       },
-      "marker": null,
-      "markerHold": "Small-size visual acceptance and compatible format pending",
-      "markerFallback": "existing fallback; explicit markerLogo:null on eventual card-only binding",
+      "marker": {
+        "archivePath": "docs/restaurant-logo-originals/bambus-laizai-20261207/lai-zai.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/lai-zai/logo.png",
+        "proposedPublicPath": "/restaurants/lai-zai/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/laizai/logo-xxl.png",
+        "sha256": "a53bbf5f19a47a53a8111fafecd57ecb9fbeaccd3b5d5b926a326d4efd3c6195",
+        "gitBlob": "adac75f284739b7747f068bda9bb25e9fb3a7f45",
+        "sourceDimensions": [
+          505,
+          517
+        ],
+        "format": "png",
+        "backing": "light",
+        "kind": "same-original",
+        "visualAcceptance": "isolated size proof promising; actual map acceptance pending"
+      },
+      "markerHold": "Actual map renderer and physical iPad review; use basis pending",
+      "markerFallback": "retain existing fallback until approved",
       "rights": "pending",
       "activation": false,
       "note": "Black stacked mark; retain alpha."
@@ -234,6 +250,32 @@
       "rights": "pending",
       "activation": false,
       "note": "White original canvas; keep full framing."
+    },
+    {
+      "slug": "mehfel-kirkegata-oslo",
+      "name": "Mehfel",
+      "address": "Kirkegata 15, 0153 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/mehfel-20261208/mehfel.webp.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-six-20261208/mehfel/logo.webp",
+        "proposedPublicPath": "/restaurants/mehfel/logo.webp",
+        "sourceUrl": "https://www.mehfel.no/uploads/32MmI8v5/640x0_640x0/mehfel.logo2-Transparent_204.png",
+        "sha256": "37c725ab99eb87dc14fee8111b8b3259595bdee74f344dd39911af8eea7a1366",
+        "gitBlob": "7aa28aa81c0cf355077da61a8a3f1fbdc2b57331",
+        "sourceDimensions": [
+          640,
+          339
+        ],
+        "format": "webp",
+        "backing": "dark"
+      },
+      "marker": null,
+      "markerHold": "Detailed oval artwork; small-size review pending",
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Proposed dark backing for white lettering; native WebP response preserved; actual card contrast not tested."
     }
-  ]
+  ],
+  "additionalSourceReview": "e6fc7b970e1ae20324dca01a99e8c4560059f5c9"
 }
