@@ -14,6 +14,7 @@ on:
       - "scripts/audit-fysen-nordic-order-channel.py"
       - "scripts/test-fysen-nordic-dated-schedules.py"
       - "scripts/test-fysen-nordic-nyhavn-calendar.py"
+      - "scripts/test-fysen-nordic-review-metadata.py"
       - "scripts/verify-fysen-nordic-staged-menu.mjs"
       - "apps/menu-worker/src/nordic-wave-*-probe.ts"
       - "apps/menu-worker/src/nordic-wave-3-food-finnish.ts"
@@ -68,6 +69,7 @@ jobs:
           run_inventory coverage.json python3 scripts/audit-fysen-nordic-coverage.py
           python3 scripts/test-fysen-nordic-dated-schedules.py || status=1
           python3 scripts/test-fysen-nordic-nyhavn-calendar.py || status=1
+          python3 scripts/test-fysen-nordic-review-metadata.py || status=1
           python3 scripts/audit-fysen-nordic-order-channel.py --self-test || status=1
           node --test scripts/nordic-scoped-evidence.test.mjs || status=1
           exit "$status"
