@@ -362,7 +362,7 @@ def compare(menu,q,count):
         require(menu["service"]=="a-la-carte" and count==77 and q.get("visualReviewDigest")=="279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54","Unexpected Lisa review")
         for x in actual:
             require(x.get("activationBlocked")=="digest-reviewed-pdf-service-availability-unverified" and x.get("page") in (2,3,4,5,6) and not str(x.get("note","")).startswith("Portion label not stated"),"Missing Lisa visual review hold")
-            require(x.get("priceScope")==("total-for-two" if x.get("note")=="Total" else "portion-specific" if x.get("portion") else "individual"),"Missing Lisa price unit")
+            require(x.get("priceScope")==("supplement" if x["section"]=="Side orders" else "total-for-two" if x.get("note")=="Total" else "portion-specific" if x.get("portion") else "individual"),"Missing Lisa price unit")
             if x["section"]=="Skaldjur": require(x.get("seasonalAvailability")=="subject-to-availability-and-season","Missing shellfish hold")
             if x.get("note")=="Not Mondays": require(x.get("serviceDays")==[2,3,4,5,6,7],"Missing shrimp weekday restriction")
             if x.get("note")=="Monday–Friday 11:00–17:00": require(x.get("localService")=={"days":[1,2,3,4,5],"start":"11:00","end":"17:00","timezone":"Europe/Stockholm"},"Missing herring service hours")
