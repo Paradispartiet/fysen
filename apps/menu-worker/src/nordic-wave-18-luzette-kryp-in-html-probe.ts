@@ -74,22 +74,32 @@ function luzette(html:string,menus:Menu[],observedAt:string){
  [[shared,21],[lunch,3],[dinner,2],[breakfast,13],[weekly,8]].forEach(([m,n])=>validate(m as Menu,n as number));
  const $=clean(html),full=norm(extractHtmlVisibleText($.html()));
  need(full,"Centralplan 25");need(full,"111 20 Stockholm");
- const raw=$("li").toArray().filter(e=>$(e).find("li").length===0).map(e=>{
-  const c=$(e).clone();const header=norm(c.find("h3").text());c.find("h3").remove();
-  c.find("br").replaceWith(" ");
-  c.find("p,div,span,strong,b").each((_,el)=>{$(el).append(" ");});
-  return {header,text:norm(c.text())};
- });
- const a=raw.findIndex(x=>x.header==="veckans rätt"),b=raw.findIndex((x,i)=>i>a&&x.header==="frukostmeny"),c=raw.findIndex((x,i)=>i>b&&x.header==="snacks"),d=raw.findIndex((x,i)=>i>c&&x.header==="champagne");
- if(!(a>=0&&a<b&&b<c&&c<d)){
-  throw new Error("Changed service boundaries: "+JSON.stringify({weekly:a,breakfast:b,dinner:c,drinks:d,diagnostic:luzetteBoundaryDiagnostic(html)}));
- }
- function entries(slice:typeof raw):Entry[]{
+ // Source diagnostics show four named controls, each pointing to a unique
+ // role=tabpanel. Inactive panels are deliberately hidden by the tab widget.
+ // Only unhide the specific controlled root, never unrelated hidden content.
+ const original=load(html);
+ const labels=["lunchmeny","frukostmeny","kvällsmeny","dryckesmeny"];
+ const controls=new Map(labels.map(label=>[label,new Set(original("button,[role='tab']").toArray().filter(e=>norm(original(e).text())===label).map(e=>original(e).attr("aria-controls")??""))]));
+ function panel(label:string):Entry[]{
+  const ids=controls.get(label);
+  assert(ids?.size===1,"Missing or inconsistent menu control: "+label);
+  const id=[...ids][0]!;
+  assert(id&&[...controls].every(([other,values])=>other===label||!values.has(id)),"Shared or missing menu panel identity: "+label);
+  const target=original("[id]").filter((_,e)=>original(e).attr("id")===id);
+  assert(target.length===1&&target.attr("role")==="tabpanel"&&!target.parents().is("[hidden],[aria-hidden='true'],.w-condition-invisible")&&!target.hasClass("w-condition-invisible"),"Missing, duplicated or unrelated hidden menu panel: "+label);
+  const copy=target.clone().removeAttr("hidden").removeAttr("aria-hidden");
+  const scoped=clean(original.html(copy));
+  const raw=scoped("li").toArray().filter(e=>scoped(e).find("li").length===0).map(e=>{
+   const c=scoped(e).clone();const header=norm(c.find("h3").text());c.find("h3").remove();
+   c.find("br").replaceWith(" ");
+   c.find("p,div,span,strong,b").each((_,el)=>{scoped(el).append(" ");});
+   return {header,text:norm(c.text())};
+  });
   let section="";const out:Entry[]=[];
-  for(const e of slice){if(e.header)section=e.header;if(e.text)out.push({section,text:e.text});}
+  for(const e of raw){if(e.header)section=e.header;if(e.text)out.push({section,text:e.text});}
+  assert(out.length>0,"Empty menu panel: "+label);
   return out;
  }
- const l=entries(raw.slice(a,b)),f=entries(raw.slice(b,c)),e=entries(raw.slice(c,d));
  // The evening panel groups the five reviewed starters under Snacks.
  // Keep that exception limited to these exact dish identities, and reject unknown priced rows.
  const eveningStarterNames=new Set(["Ravioli med Karljohansvamp och ricotta","Steak tartar","Paté maison","Sotad tonfisk","Kokta havskräftor"]);
@@ -133,17 +143,18 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   for(const x of scope)if(!used.has(x)&&/\d(?:\s*kr)?(?:\/st)?$/u.test(x.text))throw new Error("Unreviewed priced Luzette entry: "+x.text.slice(0,80));
   return out;
  }
- const {ordinary,weekly:weeklyEntries}=splitLuzetteLunch(l);
+ const lunchPanel=()=>splitLuzetteLunch(panel("lunchmeny"));
  assert(weekly.sourceDeclaredWeek===50&&weekly.validFrom==="2026-12-07"&&weekly.validUntil==="2026-12-13","Invalid weekly scope");
  const now=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
  const currentWeek=now>=weekly.validFrom&&now<=weekly.validUntil;
  const checks=[
-  {id:"lunch",run:()=>matchRows(ordinary,[...shared.items,...lunch.items])},
-  {id:"dinner",run:()=>matchRows(e,[...shared.items,...dinner.items],true)},
-  {id:"breakfast",run:()=>{verifyLuzetteBreakfastHours(f);return matchRows(f,breakfast.items);}},
-  ...(currentWeek?[{id:"weekly-lunch",run:()=>matchRows(weeklyEntries,weekly.items)}]:[])
+  {id:"lunch",run:()=>matchRows(lunchPanel().ordinary,[...shared.items,...lunch.items])},
+  {id:"dinner",run:()=>matchRows(panel("kvällsmeny"),[...shared.items,...dinner.items],true)},
+  {id:"breakfast",run:()=>{const f=panel("frukostmeny");verifyLuzetteBreakfastHours(f);return matchRows(f,breakfast.items);}},
+  ...(currentWeek?[{id:"weekly-lunch",run:()=>matchRows(lunchPanel().weekly,weekly.items)}]:[])
  ];
  const {passed,failed}=independentServiceResults(checks);
+ if(failed.size)console.error("Luzette panel diagnostic: "+JSON.stringify(luzetteBoundaryDiagnostic(html)));
  const held:object[]=[];
  const errors:{service:string;error:string}[]=[];
  const verified=menus.filter(m=>{
