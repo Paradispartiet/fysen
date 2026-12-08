@@ -63,5 +63,65 @@
     "id": "kimchi-jjigae",
     "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
     "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "pozole-rojo",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Pozole rojo med reddik og lime.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "ceviche",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Peruansk ceviche med mais og søtpotet.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "tteokbokki",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Koreansk tteokbokki i svart skål.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "samgyeopsal",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Koreansk samgyeopsal på svart tallerken.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "banh-xeo",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Sprø bánh xèo med reker.png (3 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "bun-bo-hue",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Bún bò Huế i svart bolle.png (7 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "cao-lau",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Cao lầu med svinekjøtt og sprø topping.png (4 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "com-tam",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Cơm tấm med svinekotelett og speilegg.png (2 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "bun-rieu",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Bún riêu med krabbe, tomat og tofu.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "banh-cuon",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Bánh Cuốn med Urter og Nước Chấm.png (8 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "lomo-saltado",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Peruansk lomo saltado med biff og fries.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "aji-de-gallina",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Ají de gallina med ris og potet.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
   }
 ]
