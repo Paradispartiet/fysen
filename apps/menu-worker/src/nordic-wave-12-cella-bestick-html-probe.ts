@@ -137,7 +137,7 @@ async function main(){
   ];
   const client=new HttpMenuClient();
   const fetchSource=(url:string)=>client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
-  const restaurants=[],errors:{restaurantSlug:string;service:string;error:string}[]=[];
+  const restaurants=[],held:object[]=[],errors:{restaurantSlug:string;service:string;error:string}[]=[];
   for(const s of specs){
     try{
       const r=(s.currency==="SEK"?refreshed:review).restaurants.find(r=>r.restaurantSlugCandidate===s.slug);
@@ -158,11 +158,26 @@ async function main(){
           if(!m||m.source!==s.source)throw new Error("Unexpected service source");
           const items=s.currency==="EUR"?cella(response.body,m):bestick(response.body,m,response.fetchedAt);
           restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...(identityProof?{identityProof}:{}),items});
-        }catch(error:unknown){errors.push({restaurantSlug:s.slug,service,error:error instanceof Error?error.message:String(error)});}
+        }catch(error:unknown){
+          errors.push({restaurantSlug:s.slug,service,error:error instanceof Error?error.message:String(error)});
+          if(s.currency==="SEK"&&service==="a-la-carte"){
+            const ls=lines(response.body),observations:object[]=[];
+            const sections=["tilltugg","förrätter","varmrätter","desserter","3-rätters","5-rätters","vinpaket"];
+            let section="";
+            for(const [i,line] of ls.entries()){
+              if(sections.includes(line)){section=line;continue;}
+              if(!section||section==="vinpaket")continue;
+              if(/^\d{2,4}(?:\/\d{2,4})?$/u.test(line)||/^\d{2,4}\s*kr per person$/u.test(line)){
+                observations.push({section,priceText:line,title:ls[i+1]?.slice(0,160)??""});
+              }
+            }
+            held.push({restaurantSlug:s.slug,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,observationCount:observations.length,observations:observations.slice(0,60)});
+          }
+        }
       }
     }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:"all",error:error instanceof Error?error.message:String(error)});}
   }
-  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors,held},null,2));
   if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
