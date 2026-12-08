@@ -46,7 +46,7 @@ describe("Nordic source text layout regressions",()=>{
   expect(amounts("kr. 3400.")).toEqual([340000]);
   expect(amounts("kr. 3.400.")).toEqual([340000]);
   expect(amounts("kr. 3500 beef or lamb kr. 3900 mild")).toEqual([350000,390000]);
-  for(const bad of ["kr. 380 0","kr. 3.40","kr. 3. 400","kr. 3400.50","kr. 189000"])expect(amounts(bad)).toEqual([]);
+  for(const bad of ["kr. 380 0","kr. 3.40","kr. 3. 400","kr. 3400.50","kr. 189000","kr. 3400,50","kr. 3,400","kr. 3400abc","kr. 3400, 50"])expect(amounts(bad)).toEqual([]);
  });
  it("keeps Salve's exact three components in order even when split over lines",()=>{
   const lines=["salven skagen (l)","katkarapuja","salven silakat (l)","pottuvoita","räiskäle (l)"];
