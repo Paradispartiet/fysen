@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
-import {normalizedFoodNumber} from "./nordic-visible-price-layout.js";
+import {normalizedFoodNumber,numberedIskPriceMatches} from "./nordic-visible-price-layout.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;variant?:string;note?:string;publishEligible:false};
@@ -57,7 +57,7 @@ function thai(html:string,m:Menu){
     if(!block)throw new Error("Missing numbered dish "+id);
     const title=norm(thaiAliases[rows[0]!.name]??rows[0]!.name);
     if(!block.startsWith(title+" ")&&!block.startsWith(title+","))fail("Changed dish title: "+id);
-    const matches=[...block.matchAll(/kr\.\s*(\d{1,3}(?:\.\d{3})+|\d{1,5})(?!\d|\s+\d|\.(?!$|\s)|\.\s+\d)/gu)];
+    const matches=numberedIskPriceMatches(block);
     if(matches.length!==rows.length)fail("Unexpected prices for "+id);
     let prior=0;
     for(const [i,r] of rows.entries()){
