@@ -82,8 +82,7 @@ function luzette(html:string,menus:Menu[],observedAt:string){
  });
  const a=raw.findIndex(x=>x.header==="veckans rätt"),b=raw.findIndex((x,i)=>i>a&&x.header==="frukostmeny"),c=raw.findIndex((x,i)=>i>b&&x.header==="snacks"),d=raw.findIndex((x,i)=>i>c&&x.header==="champagne");
  if(!(a>=0&&a<b&&b<c&&c<d)){
-  console.error("Luzette boundary diagnostic: "+JSON.stringify(luzetteBoundaryDiagnostic(html)));
-  throw new Error("Changed service boundaries: "+JSON.stringify({weekly:a,breakfast:b,dinner:c,drinks:d}));
+  throw new Error("Changed service boundaries: "+JSON.stringify({weekly:a,breakfast:b,dinner:c,drinks:d,diagnostic:luzetteBoundaryDiagnostic(html)}));
  }
  function entries(slice:typeof raw):Entry[]{
   let section="";const out:Entry[]=[];
