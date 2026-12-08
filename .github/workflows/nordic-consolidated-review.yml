@@ -11,6 +11,7 @@ on:
       - "scripts/audit-fysen-nordic-stage-plan.py"
       - "scripts/audit-fysen-nordic-coverage.py"
       - "scripts/collect-fysen-lisa-pdf-evidence.py"
+      - "scripts/test-fysen-lisa-pdf-evidence.py"
       - "scripts/audit-fysen-nordic-dated-schedules.py"
       - "scripts/audit-fysen-nordic-order-channel.py"
       - "scripts/test-fysen-nordic-dated-schedules.py"
@@ -72,6 +73,7 @@ jobs:
           python3 scripts/test-fysen-nordic-dated-schedules.py || status=1
           python3 scripts/test-fysen-nordic-nyhavn-calendar.py || status=1
           python3 scripts/test-fysen-nordic-review-metadata.py || status=1
+          python3 scripts/test-fysen-lisa-pdf-evidence.py || status=1
           python3 scripts/audit-fysen-nordic-order-channel.py --self-test || status=1
           node --test scripts/nordic-scoped-evidence.test.mjs || status=1
           exit "$status"
