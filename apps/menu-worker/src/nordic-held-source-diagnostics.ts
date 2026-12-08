@@ -44,3 +44,16 @@ export function brassTabDiagnostic(controls:readonly {label:string;targetCount:n
  return {addressObserved:t.includes("laugavegur 66-68"),kitchenHoursObserved:t.includes("kitchen open daily 14:00-22:00"),
   tabs,status:"diagnostic-only-no-row-price-proof",activationAllowed:false as const};
 }
+
+type HeldPriceRow={section:string;name:string;priceMinor:number;portion?:string;page?:number;publishEligible:boolean};
+export function unresolvedPricePairs(rows:readonly HeldPriceRow[],expectedNames:readonly string[]){
+ if(rows.length!==2*expectedNames.length||new Set(expectedNames).size!==expectedNames.length)throw new Error("Unexpected held price inventory");
+ return expectedNames.map(name=>{
+  const pair=rows.filter(r=>r.name===name);
+  const first=pair.filter(r=>r.portion==="first listed price"),second=pair.filter(r=>r.portion==="second listed price");
+  if(pair.length!==2||first.length!==1||second.length!==1||pair.some(r=>r.publishEligible!==false||!Number.isSafeInteger(r.priceMinor)||r.priceMinor<=0))throw new Error("Invalid held price pair: "+name);
+  const a=first[0]!,b=second[0]!;
+  if(a.section!==b.section||a.page!==b.page||a.priceMinor===b.priceMinor)throw new Error("Inconsistent held price pair: "+name);
+  return {name,section:a.section,...(a.page===undefined?{}:{page:a.page}),listedPricesMinor:[a.priceMinor,b.priceMinor],portionMeaning:"unverified",activationAllowed:false as const};
+ });
+}
