@@ -133,6 +133,13 @@ if(run){
     report.errors=data.errors??[];
     if(!Array.isArray(report.errors))throw new Error("Unexpected error schema");
     const partial=child.status===1&&data.status==="partial-review-not-published";
+    // Preserve a failed partial envelope even when no service survives.
+    // Its diagnostic filename is never eligible for staging by itself.
+    const originalFile=partial?`diagnostic-wave-${p.wave}-probe-${taskIndex+1}.json`:null;
+    if(evidenceDir&&originalFile){
+     writeFileSync(resolve(evidenceDir,originalFile),JSON.stringify(data,null,2)+"\n",{flag:"wx"});
+     report.diagnosticFile=originalFile;
+    }
     const retainedServices=partial?retainScopedServices(data,child.status,expected.values()):null;
     if((child.status!==0||report.errors.length||data.status==="partial-review-not-published")&&!partial)
      throw new Error("Probe failed or unscoped partial result: "+JSON.stringify(report.errors).slice(0,1200)+" "+(child.stderr??"").slice(-1200));
@@ -160,8 +167,7 @@ if(run){
      const file=`wave-${p.wave}-probe-${taskIndex+1}${partial?"-scoped":""}.json`;
      let retained=data;
      if(partial){
-      const originalFile=`diagnostic-wave-${p.wave}-probe-${taskIndex+1}.json`;
-      writeFileSync(resolve(evidenceDir,originalFile),JSON.stringify(data,null,2)+"\n",{flag:"wx"});
+      if(!originalFile)throw new Error("Missing diagnostic envelope");
       retained={status:"scoped-review-not-published",publication:"none",activationAllowed:false,
        restaurants:candidates,errors:[],originalErrors:report.errors,sourceReport:originalFile,held:data.held??[]};
      }
