@@ -314,6 +314,11 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   {"id":"bo-luc-lac","name":"Bò lúc lắc","query":"bo luc lac","aliases":["bò lúc lắc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"ca-kho-to","name":"Cá kho tộ","query":"ca kho to","aliases":["cá kho tộ"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"che-dau-do","name":"Chè đậu đỏ","query":"che dau do","aliases":["chè đậu đỏ"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-bao","name":"Bánh bao","query":"banh bao","aliases":["bánh bao","banh bao thit"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"bun-mam","name":"Bún mắm","query":"bun mam","aliases":["bún mắm"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"bun-thang","name":"Bún thang","query":"bun thang","aliases":["bún thang"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-gio","name":"Bánh giò","query":"banh gio","aliases":["bánh giò"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-pia","name":"Bánh pía","query":"banh pia","aliases":["bánh pía"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
