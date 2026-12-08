@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Regression checks for shared, scope-specific inventory and staging metadata."""
 import runpy
+import contextlib
+import io
+import json
 import unittest
 from pathlib import Path
 
@@ -151,6 +154,26 @@ class ReviewMetadataTests(unittest.TestCase):
             progress([groups[0],dict(groups[1],omittedServices=[{"service":"set-menu","offers":1}]),groups[2]],170,77,30)
         with self.assertRaises(ValueError):
             progress([groups[0],groups[1],dict(groups[2],status="published")],170,77,30)
+
+    def test_outside_three_scopes_report_reconciles_exact_held_rows(self):
+        output=io.StringIO()
+        with contextlib.redirect_stdout(output):
+            runpy.run_path(str(ROOT/"scripts/audit-fysen-nordic-coverage.py"),run_name="__main__")
+        report=json.loads(output.getvalue())
+        groups=report["outsideAllThreePlansGroups"]
+        self.assertEqual(sum(g["offers"] for g in groups),report["outsideAllThreePlans"])
+        self.assertEqual(sum(g["offers"] for g in groups if g["disposition"]=="hold-pending-source-review"),report["unresolvedOutsideAllThreePlans"])
+        self.assertEqual(sum(g["offers"] for g in groups if g["disposition"]=="intentional-exclusion"),report["intentionallyExcludedDuplicateRows"])
+        self.assertFalse(report["activationAllowed"])
+        self.assertEqual(report["publication"],"none")
+        reasons={}
+        for group in groups:
+            self.assertEqual(group["offers"],len(group["rows"]))
+            self.assertTrue(all(row["publishEligible"] is False for row in group["rows"]))
+            self.assertNotEqual(group["service"],"online-order")
+            self.assertNotEqual(group["slug"],"stadshuskallaren-hantverkargatan-stockholm")
+            reasons[group["reason"]]=reasons.get(group["reason"],0)+group["offers"]
+        self.assertEqual(reasons,report["outsideAllThreePlansByReason"])
 
 if __name__=="__main__":
     unittest.main()
