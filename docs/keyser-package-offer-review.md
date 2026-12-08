@@ -25,3 +25,13 @@ Currency NOK; prices in minor units. ISO weekday 1 = Monday. Time zone Europe/Os
 ## Admission gates
 
 Current contract fields observedAt and freshUntil remain unset; the indexed evidence is not a verified live observation. Re-fetch canonical sources and check conditions, currency, price unit, identity, and all package prices. Only then materialize strict tasting_menu objects; no component-level prices, no duplicate ordinary dishes, no beverage-only package, no guessed expiry. Preserve Keyser's independently validated ten ordinary dishes. Restaurant is not package-only; do not add it to the Basso package-only venue registry. Public API and ordering-notice gates in the existing activation evidence remain required.
+
+## 2026-12-08 — indexed primary-source cross-check
+
+The source reader returned cached official pages (crawl age approximately three months), not a fresh HTTP capture. This does not close the freshness gate.
+
+- /meny/: explicitly confirms both standard food package prices per person and whole-table selection. À la carte is an additional option Monday–Wednesday, not a replacement for these packages. Sunday is Omakase. Do not infer that the standard package is restricted to Thursday–Saturday from the à la carte notice.
+- /omakase/: 13 courses, NOK 745 per person, Sunday, advance reservation. Chef-selected content varies; no fixed individual courses inferred.
+- /after-work/: confirms NOK 595 for the named 10-course Tasting Menu, Mon–Thu 17:00 or Fri 16:00, two-hour table duration, reservation. Page does not explicitly repeat the per-person unit or whole-table rule. Keep these two terms pending direct confirmation, rather than inherit them silently.
+- /selskaper/: group defined as 9 or more and all choose the same menu. Direct booking is offered for 9–20, a separate enquiry for more than 20; do not represent 20 as the maximum party size. All-in includes welcome bubbles and coffee/tea; no component prices. The standard 13- and 10-course group choices have the same quoted prices as the ordinary offers, so do not count them again as new distinct food menus. Group-specific booking instructions can be recorded separately. Beverage pairings (including alcohol-free options) are not standalone food offers in the current contract.
+- /meny (without trailing slash), /keyser-social-oslo/ and /julemeny were inaccessible to the source reader; no new claims on freshness, Christmas dates or availability. Keep prior direct-intake requirements intact.
