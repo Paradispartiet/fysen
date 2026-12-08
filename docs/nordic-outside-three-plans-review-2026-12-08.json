@@ -87,14 +87,21 @@
       "offers": 9,
       "source": "https://www.brass.is/",
       "hold": [
-        "dynamic-menu-prices-not-extracted"
+        "dynamic-menu-prices-not-extracted",
+        "indexed-price-evidence-not-direct-reader-proof"
       ],
       "observations": [
         {
           "url": "https://www.brass.is/",
           "finding": "Address Laugavegur 66–68 and kitchen daily 14:00–22:00 explicitly visible; menu tabs but no food prices in available text."
+        },
+        {
+          "url": "https://www.brass.is/",
+          "finding": "Recheck 2026-12-08: indexed first-party text matches all nine existing names/variants and minor-unit prices; direct page extraction exposes only menu controls, identity and service hours. Christmas burger indexed with validity through 2027-01-03, absent in direct extraction. Neither host variant supplies direct price proof."
         }
-      ]
+      ],
+      "indexedTextPriceMatches": 9,
+      "directReaderPriceMatches": 0
     },
     {
       "wave": 5,
@@ -108,6 +115,12 @@
       "dishes": [
         "Toast Skagen",
         "Chevre Chaud"
+      ],
+      "observations": [
+        {
+          "url": "https://www.borgmastarn.se/borgmastarn-meny?brand=1",
+          "finding": "First-party menu lists both price pairs (185/275 SEK and 165/235 SEK) without portion labels. Keep all four rows held; do not infer starter/main or small/large variants."
+        }
       ]
     },
     {
