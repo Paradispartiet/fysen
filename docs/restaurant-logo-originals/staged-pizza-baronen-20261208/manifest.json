@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "sourceMain": "a69ff0b9b9f813706d8fe8f0dedbb836015d62a1",
+  "activation": false,
+  "rights": "pending",
+  "cards": [
+    {
+      "slug": "pizza-baronen-hauketo-oslo",
+      "name": "Pizza Baronen Hauketo",
+      "address": "Ljabruveien 92, 1266 Oslo",
+      "source": "docs/restaurant-logo-originals/six-candidates-20261207/pizza-baronen-hauketo-oslo-1.png.bin",
+      "sourceUrl": "https://www.pizzabaronen.no/forside/docs/logo-ver-new.png",
+      "sourceSha256": "558ee784335463b0065432d305b5c6c3c4078f4ef41c264cce2479c4fdaf571f",
+      "gitBlob": "d672a6915b9995f5805f02805c77ec775b737c91",
+      "stagedPath": "docs/restaurant-logo-originals/staged-pizza-baronen-20261208/pizza-baronen-hauketo-oslo/logo.png",
+      "publicPath": "/restaurants/pizza-baronen-hauketo-oslo/logo.png",
+      "dimensions": [
+        290,
+        248
+      ],
+      "backing": "dark",
+      "marker": null,
+      "activation": false,
+      "rights": "pending",
+      "status": "staged original; digest previously verified in 47997507058 collection predecessor 47891788620",
+      "evidence": [
+        {
+          "url": "https://www.pizzabaronen.no/forside/",
+          "finding": "Official chain lists Hauketo branch."
+        },
+        {
+          "url": "https://wolt.com/nb/nor/oslo/restaurant/pizza-baronen-hauketo",
+          "finding": "Hauketo trading name and Ljabruveien 92."
+        },
+        {
+          "url": "https://www.foodora.no/en/restaurant/ciqj/pizza-baronen-hauketo-ciqj",
+          "finding": "Same branch trading name and address."
+        }
+      ],
+      "note": "Only Hauketo. No inference to other branches. Preserve original oval orange wordmark with white outline and small tagline. Map fallback until actual 46×30 visual proof."
+    }
+  ]
+}
