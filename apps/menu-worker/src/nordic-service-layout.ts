@@ -14,6 +14,16 @@ export function independentServiceResults<T>(checks:readonly {id:string;run:()=>
  }
  return {passed,failed};
 }
+// Shared-price evidence requires both meal panels; a price exclusive to
+// one panel requires only that panel's complete independent verification.
+export function twoMealRequirements(service:string):readonly string[]{
+ switch(service){
+  case "lunch-and-dinner":return ["lunch","dinner"];
+  case "lunch":return ["lunch"];
+  case "dinner":return ["dinner"];
+  default:throw new Error("Unexpected meal service: "+service);
+ }
+}
 // A shared menu may only pass if every source panel that claims to serve it
 // passed. An exclusive menu needs its own panel only.
 export function luzetteRequirements(service:string):readonly string[]{
