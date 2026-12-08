@@ -16,6 +16,9 @@ function verify(text:string,spec:Spec,menu:Menu){
  if(start<0||end<=start)fail("Source boundaries changed");
  const sections=new Set(menu.items.map(x=>norm(x.section)));
  let scope=lines.slice(start,end);
+ let sectionDiagnostics:object[]=[];
+ const inlineISK=/^(.*?)\s*(\d{1,3}(?:\.\d{3})+|\d{2,3})\s*kr\.?$/u;
+ const diagnosticSuffix=()=>spec.mode==="inline-isk"?" / section diagnostics: "+JSON.stringify(sectionDiagnostics):"";
  if(spec.mode==="inline-isk"){
   // Use the full food-card boundaries, including reordered sauces, but never
   // include a heading from a navigation copy or an ambiguous second card.
@@ -24,6 +27,16 @@ function verify(text:string,spec:Spec,menu:Menu){
   const first=heads[0]!.i;
   const parts=new Map(heads.map((h,i)=>[h.v,lines.slice(h.i,heads[i+1]?.i??end)]));
   if(first>start||heads.some(h=>h.i>=end))fail("Unexpected section boundaries");
+  // Bounded evidence of the actual source format, not accepted prices.
+  // Distinguish absent food rows from unfamiliar price typography.
+  sectionDiagnostics=[...sections].map(name=>{
+   const part=parts.get(name)??[];
+   return {section:name,lines:Math.max(0,part.length-1),
+    reviewedOffers:menu.items.filter(r=>norm(r.section)===name).length,
+    matchedPriceLines:part.filter(l=>inlineISK.test(l)).length,
+    unmatchedCurrencyExamples:part.filter(l=>/\bkr\b|\d\s*isk\b/u.test(l)&&!inlineISK.test(l)).slice(0,2).map(l=>l.slice(0,100)),
+    firstFoodLines:part.slice(1,3).map(l=>l.slice(0,100))};
+  });
   scope=[...sections].flatMap(k=>parts.get(k)??[]);
  }
  let section="",cursor=0,heading="";
@@ -39,7 +52,7 @@ function verify(text:string,spec:Spec,menu:Menu){
   const match=spec.mode==="inline-isk"?/^(.*?)\s*(\d{1,3}(?:\.\d{3})+|\d{2,3})\s*kr\.?$/u.exec(l):/^(.*?)\s*(\d{1,4})\s*€$/u.exec(l);
   if(!match){heading=l;if(priced.length)priced[priced.length-1]!.description.push(l);continue;}
   const row=menu.items[cursor],a=spec.rows[cursor];
-  if(!row||!a||a.name!==row.name||a.section!==row.section||section!==norm(row.section))fail("Unrecognized price scope at "+cursor+": "+section+" / "+l+" / expected "+(row?.section??"end"));
+  if(!row||!a||a.name!==row.name||a.section!==row.section||section!==norm(row.section))fail("Unrecognized price scope at "+cursor+": "+section+" / "+l+" / expected "+(row?.section??"end")+diagnosticSuffix());
   const title=match[1]!.trim()||heading;
   const minor=Number(match[2]!.replace(/\./gu,""))*100;
   if(minor!==row.priceMinor||!sameReviewedEnglishHeading(title,norm(a.anchor)))fail("Changed title or price: "+row.name+" / "+title+" / expected "+row.priceMinor+" observed "+minor);
@@ -47,7 +60,7 @@ function verify(text:string,spec:Spec,menu:Menu){
   priced.push({row,heading:title,description:[]});
   cursor++;heading="";
  }
- if(cursor!==menu.items.length||cursor!==spec.rows.length)fail("Incomplete menu");
+ if(cursor!==menu.items.length||cursor!==spec.rows.length)fail("Incomplete menu"+diagnosticSuffix());
  for(const [i,p] of priced.entries()){
   const a=spec.rows[i]!;
   if(a.conditions?.some(c=>!norm([p.heading,...p.description].join(" ")).includes(norm(c))))fail("Changed condition: "+p.row.name);
