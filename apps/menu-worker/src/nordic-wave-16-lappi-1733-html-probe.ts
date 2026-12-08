@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
-import {brassTabDiagnostic} from "./nordic-held-source-diagnostics.js";
+import {brassHtmlDiagnostic} from "./nordic-brass-tab-evidence.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;variant?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;items:Row[]};
@@ -151,15 +151,7 @@ async function main(){
  try{
   const response=await fetch(brassSource);
   if(response.kind!=="content")throw new Error("Brass source unavailable");
-  const $=load(response.body);
-  const controls=$("button,[role='tab']").toArray().map(e=>{
-   const id=$(e).attr("aria-controls");
-   const targets=id?$("[id]").filter((_,node)=>$(node).attr("id")===id):$([]);
-   const targetCount=targets.length;
-   const visible=targetCount===1&&!targets.is("[hidden],[aria-hidden='true']")?extractHtmlVisibleText(stripExplicitlyHiddenHtmlContent($.html(targets))):"";
-   return {label:$(e).text(),targetCount,visiblePriceTokens:(visible.match(/\b(?:\d{1,3}(?:\.\d{3})+|\d{3,5})\s*(?:kr\b|ISK\b)/giu)??[]).length};
-  });
-  diagnostic={...brassTabDiagnostic(controls,extractHtmlVisibleText(stripExplicitlyHiddenHtmlContent(response.body))),sourceUrl:brassSource,observedAt:response.fetchedAt,rawSha256:response.rawSha256};
+  diagnostic={...brassHtmlDiagnostic(response.body),sourceUrl:brassSource,observedAt:response.fetchedAt,rawSha256:response.rawSha256};
  }catch(error:unknown){diagnostic={status:"source-unavailable",error:(error instanceof Error?error.message:String(error)).slice(0,300),activationAllowed:false};}
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,held:[{restaurantSlug:brassSlug,count:9,sourceUrl:brassSource,reason:"Dynamic food panels require independently reviewed price and service evidence",diagnostic}],errors},null,2));
  if(errors.length)process.exitCode=1;
