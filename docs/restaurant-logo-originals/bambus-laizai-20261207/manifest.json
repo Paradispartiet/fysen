@@ -1,0 +1,50 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "bambus-sushi",
+      "url": "https://byporten.no/wp-content/uploads/Logo-kvadrat-1.jpg",
+      "page": "https://byporten.no/butikker/bambus-sushi/",
+      "expected": "jpg",
+      "identities": [
+        "bambus-byporten-oslo",
+        "bambus-frogner-oslo",
+        "bambus-lambertseter-oslo",
+        "bambus-storo-oslo"
+      ],
+      "activation": false,
+      "rights": "pending",
+      "visualAcceptance": "pending",
+      "file": "bambus-sushi.jpg.bin",
+      "finalUrl": "https://byporten.no/wp-content/uploads/Logo-kvadrat-1.jpg",
+      "contentType": "image/jpeg",
+      "bytes": 104933,
+      "sha256": "3dfb3da274bb254436219b6752d622f75a71c959837c26945f00f5785cfd7743",
+      "format": "jpg",
+      "width": 2560,
+      "height": 2560,
+      "status": "header and stored bytes verified; full decode and visual review pending"
+    },
+    {
+      "slug": "lai-zai",
+      "url": "https://landing-data.orderaapp.com/laizai/logo-xxl.png",
+      "page": "https://www.laizai.no/",
+      "expected": "png",
+      "identities": [
+        "lai-zai-viet-street-food-oslo"
+      ],
+      "activation": false,
+      "rights": "pending",
+      "visualAcceptance": "pending",
+      "file": "lai-zai.png.bin",
+      "finalUrl": "https://landing-data.orderaapp.com/laizai/logo-xxl.png",
+      "contentType": "image/png",
+      "bytes": 112278,
+      "sha256": "a53bbf5f19a47a53a8111fafecd57ecb9fbeaccd3b5d5b926a326d4efd3c6195",
+      "format": "png",
+      "width": 505,
+      "height": 517,
+      "status": "header and stored bytes verified; full decode and visual review pending"
+    }
+  ]
+}
