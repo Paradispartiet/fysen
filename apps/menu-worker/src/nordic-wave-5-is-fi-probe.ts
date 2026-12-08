@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
-import {splitIskPriceLine} from "./nordic-visible-price-layout.js";
+import {splitIskPriceLine,hasSalveSetComponents} from "./nordic-visible-price-layout.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={source:string;service:string;items:Row[]};
 type Restaurant={name:string;city:string;currency:string;restaurantSlugCandidate:string;menus:Menu[]};
@@ -38,7 +38,7 @@ function verifySaeta(lines:string[],rows:Row[]){
   const title=row.name==="Cream puff"?({raspberry:"gourmet cream puff - 3 kinds raspberry","Nóa Kropp":"nóa kropp",caramel:"caramel with dulche"}[row.portion??""]??""):anchors[row.name]??norm(row.name);
   if(!title||!heading.startsWith(title))fail("Changed heading: "+row.name);
   const conditions:Record<string,RegExp>={"1 pc":/\/\s*1\s*pcs?\b/u,"2 pcs":/\b2\s*pcs\b/u,"3 pcs":/\/\s*3\s*pcs\b/u,"800–900 g":/800[–-]900\s*g/u,"approx. 400 g":/about 400\s*g/u,"200 g":/200\s*g/u,"approx. 1.2 kg":/1[,.]2\s*kg/u};
-  if(row.portion&&conditions[row.portion]&&!conditions[row.portion]!.test(heading))fail("Changed portion: "+row.name);
+  if(row.portion&&conditions[row.portion]&&!conditions[row.portion]!.test(heading))fail("Changed portion: "+row.name+" / expected "+row.portion+" / observed heading "+heading.slice(0,200));
   if(row.note==="May be shared by two"&&!heading.includes("two to share"))fail("Changed sharing condition");
   cursor++;
  }
@@ -67,7 +67,7 @@ function verifySalve(lines:string[],rows:Row[]){
    if(lines[j]!=="/ "+norm(row.portion))fail("Missing Salve portion label: "+row.name);
   }else if(active!==(row.portion?exact+", "+norm(row.portion):exact))fail("Changed Salve title");
   if(row.note==="Choice of three toppings at same price"&&!context.some(l=>l.includes("kananrintaa")&&l.includes("katkarapuskagen")&&l.includes("vuohenjuustoa")))fail("Changed salad options");
-  if(row.note==="Three-course set, not separately priced components"&&!context.some(l=>l.includes("salven skagen")&&l.includes("salven silakat")&&l.includes("räiskäle")))fail("Changed set menu");
+  if(row.note==="Three-course set, not separately priced components"&&!hasSalveSetComponents(context))fail("Changed set menu components");
   cursor++;
   if(rows[cursor]?.name!==row.name||rows[cursor]?.section!==row.section){active="";context=[];}
  }
