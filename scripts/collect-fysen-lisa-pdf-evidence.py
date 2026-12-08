@@ -32,9 +32,6 @@ def main():
     target.mkdir(parents=True, exist_ok=False)
     report = {"status":"diagnostic-only-not-publication","publication":"none","activationAllowed":False,"sourceUrl":SOURCE}
     try:
-        for tool in ("pdfinfo", "pdftotext", "pdftoppm"):
-            if not shutil.which(tool):
-                raise RuntimeError("Missing PDF tool: " + tool)
         req = Request(SOURCE, headers={"User-Agent":"FysenMenuBot/0.1","Accept":"application/pdf","Cache-Control":"no-cache"})
         with build_opener(SameOriginRedirect()).open(req, timeout=30) as response:
             data = response.read(MAX_BYTES + 1)
@@ -48,6 +45,10 @@ def main():
         pdf.write_bytes(data)
         report["rawSha256"] = digest(pdf)
         report["bytes"] = len(data)
+        report["status"] = "raw-pdf-retained-awaiting-extraction"
+        for tool in ("pdfinfo", "pdftotext", "pdftoppm"):
+            if not shutil.which(tool):
+                raise RuntimeError("Missing PDF tool: " + tool)
         info = run("pdfinfo", str(pdf))
         match = re.search(r"^Pages:\s+(\d+)\s*$", info, re.M)
         if not match or not 6 <= int(match[1]) <= 50:
