@@ -167,6 +167,7 @@ async function main(){
  if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="grodan-grev-ture-stockholm")fail("Invalid Grodan revision");
  const client=new HttpMenuClient();
  const reports=[];
+ const held:object[]=[];
  const errors:{restaurantSlug:string;service:string;error:string}[]=[];
  for(const spec of [
   {slug:"islenski-barinn-ingolfsstraeti-reykjavik",source:"https://islenskibarinn.is/",currency:"ISK",services:["a-la-carte"]},
@@ -183,11 +184,26 @@ async function main(){
      if(!m||m.source!==spec.source)throw new Error("Unexpected reviewed source");
      const items=spec.currency==="ISK"?island(response.body,m):service==="lunch"?grodanLunch(blocks(response.body),m,response.fetchedAt):grodanOrdinary(blocks(response.body),m);
      reports.push({restaurantSlug:spec.slug,city:r.city,currency:spec.currency,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items});
-    }catch(error:unknown){errors.push({restaurantSlug:spec.slug,service,error:error instanceof Error?error.message:String(error)});}
+    }catch(error:unknown){
+     errors.push({restaurantSlug:spec.slug,service,error:error instanceof Error?error.message:String(error)});
+     if(spec.currency==="SEK"){
+      const bs=blocks(response.body),menu=r.menus.find(m=>m.service===service);
+      const sections=new Set(menu?.items.map(row=>norm(row.section))??[]);
+      let section="";
+      const observations:object[]=[];
+      for(const b of bs){
+       if(b.level===3){section=b.title;continue;}
+       if(b.level!==4)continue;
+       if(service==="lunch"?!/^lunch v\.\s*\d{1,2}$/u.test(section):!sections.has(section))continue;
+       observations.push({section,title:b.title.slice(0,160),firstLines:b.lines.slice(0,2).map(l=>l.slice(0,200))});
+      }
+      held.push({restaurantSlug:spec.slug,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,observationCount:observations.length,observations:observations.slice(0,100)});
+     }
+    }
    }
   }catch(error:unknown){errors.push({restaurantSlug:spec.slug,service:"all",error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors,held},null,2));
  if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
