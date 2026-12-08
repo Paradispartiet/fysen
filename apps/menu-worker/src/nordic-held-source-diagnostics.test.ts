@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {rostHoursDiagnostic,hermansChristmasDiagnostic,krostServiceDiagnostic,brassTabDiagnostic} from "./nordic-held-source-diagnostics.js";
+import {rostHoursDiagnostic,hermansChristmasDiagnostic,krostServiceDiagnostic,brassTabDiagnostic,unresolvedPricePairs} from "./nordic-held-source-diagnostics.js";
 
 describe("held Nordic source diagnostics",()=>{
  it("reports conflicting official Rost opening hours without inferring food service or address",()=>{
@@ -124,5 +124,28 @@ describe("Brass and Kröst held source evidence",()=>{
  it("does not accept a different host or a different PDF",()=>{
   expect(krostServiceDiagnostic([{label:"Dinner",href:"https://example.org"+pdf},{label:"Dinner",href:"/different.pdf"}]).status).toBe("reviewed-pdf-not-linked");
   expect(krostServiceDiagnostic([{label:"Menu",href:pdf}]).status).toBe("service-label-unresolved");
+ });
+});
+
+describe("unresolved price pairs",()=>{
+ const first={section:"Starter",name:"Toast Skagen",priceMinor:18500,portion:"first listed price",publishEligible:false};
+ const second={...first,priceMinor:27500,portion:"second listed price"};
+ it("preserves source order independently of input order and does not infer portion meaning",()=>{
+  expect(unresolvedPricePairs([second,first],["Toast Skagen"])).toEqual([{name:"Toast Skagen",section:"Starter",listedPricesMinor:[18500,27500],portionMeaning:"unverified",activationAllowed:false}]);
+ });
+ it("rejects missing or duplicate members",()=>{
+  expect(()=>unresolvedPricePairs([first],["Toast Skagen"])).toThrow();
+  expect(()=>unresolvedPricePairs([first,first],["Toast Skagen"])).toThrow();
+ });
+ it("rejects mismatched sections, PDF pages and equal prices",()=>{
+  for(const changed of [{...second,section:"Main"},{...second,page:3},{...second,priceMinor:first.priceMinor}])
+   expect(()=>unresolvedPricePairs([first,changed],["Toast Skagen"])).toThrow();
+ });
+ it("rejects publishable rows and invalid amounts",()=>{
+  for(const changed of [{...second,publishEligible:true},{...second,priceMinor:0},{...second,priceMinor:1.5}])
+   expect(()=>unresolvedPricePairs([first,changed],["Toast Skagen"])).toThrow();
+ });
+ it("preserves reviewed PDF page when both entries agree",()=>{
+  expect(unresolvedPricePairs([{...first,page:2},{...second,page:2}],["Toast Skagen"])[0]?.page).toBe(2);
  });
 });
