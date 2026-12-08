@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitIskPriceLine,sameReviewedEnglishHeading} from "./nordic-visible-price-layout.js";
+import {splitIskPriceLine,sameReviewedEnglishHeading,fishmarketIndividualStarterBlock} from "./nordic-visible-price-layout.js";
 import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
 describe("Nordic source text layout regressions",()=>{
  it("separates prices attached directly to descriptions without changing amounts",()=>{
@@ -13,6 +13,27 @@ describe("Nordic source text layout regressions",()=>{
    for(const suffix of ["","GL"," G, L"," (L, G)"])expect(matchesRaflaamoDishTitle(name+suffix,name)).toBe(true);
    for(const suffix of [" with bread"," GL 10 €"," 300 g"," main"])expect(matchesRaflaamoDishTitle(name+suffix,name)).toBe(false);
   }
+ });
+ it("requires exact shared-menu conditions and starter identities but not the decorative first divider",()=>{
+  const terms="only available for the entire table. minimum order is two 14.900 kr. per person";
+  const food="salmon tataki\nwith buttermilk vinaigrette\n4.990 kr.\neggplant (v)\nmarinated in miso\n5.290 kr.";
+  for(const prefix of ["","* * *\n"]){
+   expect(fishmarketIndividualStarterBlock("beef ribeye\n"+terms+"\n"+prefix+food+"\n* * *")).toBe(food);
+  }
+  expect(fishmarketIndividualStarterBlock("beef ribeye\n"+terms.replace("two ","two.\n")+"\n"+food+"\n***")).toBe(food);
+  const fixture=terms+"\n"+food+"\n* * *";
+  for(const invalid of [
+   fixture.replace("14.900","15.900"),
+   fixture.replace("entire table","one guest"),
+   fixture.replace("order is two","order is three"),
+   fixture.replace("salmon tataki","tuna tataki"),
+   fixture.replace("eggplant (v)","mushroom (v)"),
+   fixture.replace("eggplant (v)","eggplant (v)\neggplant (v)"),
+   fixture.replace("salmon tataki","other priced dish\nsalmon tataki"),
+   fixture.replace("eggplant (v)","* * *\neggplant (v)"),
+   fixture.slice(0,-6),
+   terms+"\n"+fixture
+  ])expect(()=>fishmarketIndividualStarterBlock(invalid)).toThrow();
  });
  it("accepts only the reviewed English liver spelling alias",()=>{
   expect(sameReviewedEnglishHeading("pan fried liver with mashed potatoes","pan-fried liver")).toBe(true);
