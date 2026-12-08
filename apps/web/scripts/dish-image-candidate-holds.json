@@ -65,16 +65,6 @@
     "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
   },
   {
-    "id": "banh-cuon",
-    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 9e6c94d1c6afbff4288620df835d6f87c31ccbbd1608487b9f10be9c48547a2c",
-    "reason": "Existing 1254x1254 transparent candidate recovered in conversation workspace; binary transfer into repository and visual review remain pending. Do not regenerate or count as published."
-  },
-  {
-    "id": "bun-bo-hue",
-    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 b94c26ca3c48adb9323e1e091a9548d934dd7c458b72dca65f205a48f0501bb7",
-    "reason": "Existing 1254x1254 transparent candidate recovered in conversation workspace; binary transfer into repository and visual review remain pending. Do not regenerate or count as published."
-  },
-  {
     "id": "pozole-rojo",
     "evidence": "ChatGPT file library, 2026-12-08 title inventory: Pozole rojo med reddik og lime.png (1 title-matched file entries).",
     "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
