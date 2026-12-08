@@ -201,6 +201,8 @@ def review(wave,slug,service,source=None):
         m={"service":service,"source":raw["source"],"items":raw["items"],**{k:raw[k] for k in ("validFrom","validUntil") if k in raw}}
         return r,m,path.name
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
+    if slug=="cafe-sorgenfri-brolaeggerstraede-kobenhavn":
+        path=ROOT/"docs/nordic-wave-7-sorgenfri-review-2026-12-08.json"
     if slug=="sea-horse-kapteeninkatu-helsinki":
         path=ROOT/"docs/nordic-wave-7-seahorse-review-2026-12-07.json"
     if slug=="sturehof-stureplan-stockholm":
@@ -384,7 +386,7 @@ def compare(menu,q,count):
                 require(q.get("heldSeasonalCount")==5 and x.get("activationBlocked")=="christmas-overrides-and-group-service-review-required","Missing ordinary service hold")
                 require(x.get("priceScope")==("per-slice" if x.get("portion")=="per slice" else "individual"),"Missing Sorgenfri price unit")
             else:
-                require(count==5 and x.get("activationBlocked")=="christmas-price-observation-service-conflict" and x.get("elfServiceConflict") is True and x.get("elfDeclaredPeriod")=="2026-11-13/2026-12-30" and x.get("santaValidity")=="not-explicit" and x.get("preorderRequired") is True and x.get("cancellationHours")==24,"Missing Christmas conflict and booking holds")
+                require(count==5 and "validFrom" not in menu and "validUntil" not in menu and x.get("activationBlocked")=="christmas-price-observation-service-conflict" and x.get("elfServiceConflict") is True and x.get("elfDeclaredPeriod")=="2026-11-13/2026-12-30" and x.get("santaValidity")=="not-explicit" and x.get("preorderRequired") is True and x.get("cancellationHours")==24,"Missing Christmas conflict and booking holds")
                 if x.get("name")=="Cheese or ris à la mande supplement":
                     require(x.get("priceScope")=="platter-supplement-per-person" and x.get("packageOnly") is True,"Missing supplement restriction")
                 else:
