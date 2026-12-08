@@ -3,14 +3,17 @@ const normalize=(s:string)=>s.normalize("NFKC").replace(/[–—−]/gu,"-").rep
 
 export function rostHoursDiagnostic(locationText:string,homepageText:string){
  const location=normalize(locationText),home=normalize(homepageText);
- const locationHours=/08:00\s*am\s*-\s*18:00\s*pm/u.test(location)?"08:00-18:00":null;
- const homepageHours=/(?:10:00\s*(?:am)?|10\s*am)\s*(?:-|to)\s*(?:18:00\s*(?:pm)?|6(?::00)?\s*pm)/u.test(home)||/\bevery day\s+from\s+10\s*-\s*18\b(?![\d:])/u.test(home)?"10:00-18:00":null;
+ const locationHours=/(?<![\d:])08:00\s*am\s*-\s*18:00\s*pm\b/u.test(location)?"08:00-18:00":null;
+ const homepageHours=/(?<![\d:])(?:10:00\s*(?:am)?|10\s*am)\s*(?:-|to)\s*(?:18:00(?:\s*pm\b)?(?![\w:])|6(?::00)?\s*pm\b)/u.test(home)||/\bevery day\s+from\s+10\s*-\s*18\b(?![\d:])/u.test(home)?"10:00-18:00":null;
  return {locationHours,homepageHours,status:locationHours&&homepageHours?"conflicting-official-hours":"incomplete-hours-evidence",
   canonicalAddress:"unverified",foodServiceHours:"unverified",activationAllowed:false as const};
 }
 
 export function hermansChristmasDiagnostic(observedAt:string){
- if(!/(?:Z|[+-]\d{2}:\d{2})$/u.test(observedAt)||!Number.isFinite(Date.parse(observedAt)))throw new Error("Invalid offset-aware Christmas observation");
+ const stamp=/^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/u.exec(observedAt);
+ const calendarDay=stamp?.[1];
+ const midnight=calendarDay?Date.parse(calendarDay+"T00:00:00Z"):NaN;
+ if(!calendarDay||!Number.isFinite(midnight)||new Date(midnight).toISOString().slice(0,10)!==calendarDay||!Number.isFinite(Date.parse(observedAt)))throw new Error("Invalid offset-aware Christmas observation");
  const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
  const phase=day<"2026-12-18"?"upcoming":day>"2026-12-20"?"expired":"within-reviewed-dates";
  return {observationLocalDate:day,phase,reviewedEventDates:["2026-12-18","2026-12-19","2026-12-20"],
