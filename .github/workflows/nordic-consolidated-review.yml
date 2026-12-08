@@ -28,6 +28,7 @@ on:
       - "apps/menu-worker/src/nordic-nyhavn-menu*.ts"
       - "apps/menu-worker/src/nordic-sturehof-daily*.ts"
       - "apps/menu-worker/src/nordic-seahorse-menu*.ts"
+      - "apps/menu-worker/src/nordic-sorgenfri-christmas*.ts"
       - "docs/nordic-wave-*.json"
   workflow_dispatch:
 
