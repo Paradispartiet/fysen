@@ -9,7 +9,13 @@ type Admission = Pick<RestaurantOnboardingManifest, "restaurant" | "menuSource">
 const approved = [
   { slug: "kanpai-izakaya-oslo", name: "Kanpai Izakaya", address: "Parkveien 1B, 0350 Oslo", website: "https://www.kanpai.no/", url: "https://www.kanpai.no/s/Kanpai-Norsk-211025-New.pdf", minimum: 60, predecessor: "kagayaki-oslo" },
   { slug: "ekebergrestauranten-oslo", name: "Ekebergrestauranten", address: "Kongsveien 15, 0193 Oslo", website: "https://www.ekebergrestauranten.com/", url: "https://www.ekebergrestauranten.com/middagsmeny", minimum: 14, predecessor: null },
+  { slug: "brasserie-opera-oslo", name: "Brasserie Opera", address: "Kirsten Flagstads plass 1, 0150 Oslo", website: "https://www.brasserieopera.no/", url: "https://www.brasserieopera.no/meny", minimum: 21, predecessor: null },
 ] as const;
+
+// Both independently reviewed restaurants occupy the same Opera House address.
+// This does not authorize other shared-address pairs or changed source identities.
+// https://www.operaen.no/Ditt-Besok/Mat-og-drikke/
+const operaCoordinates = { latitude: 59.907776627658436, longitude: 10.752057850390443 } as const;
 
 export function approvedFreeAdmission(entry: Admission): boolean {
   const r = entry.restaurant;
@@ -19,6 +25,7 @@ export function approvedFreeAdmission(entry: Admission): boolean {
     p.url === m.url && m.minimumExpectedItems >= p.minimum &&
     r.city === "Oslo" && r.countryCode === "NO" && m.fetchMode === "http" &&
     m.historicalSnapshotAt === undefined &&
+    (r.slug !== "brasserie-opera-oslo" || (r.latitude === operaCoordinates.latitude && r.longitude === operaCoordinates.longitude)) &&
     Number.isFinite(r.latitude) && r.latitude >= 59.7 && r.latitude <= 60.2 &&
     Number.isFinite(r.longitude) && r.longitude >= 10.4 && r.longitude <= 11.1);
 }
@@ -65,7 +72,15 @@ export function appendReviewedFreeAdmission(
       oldSources.every(n => quarantines[String(n)]?.slug === old[1] &&
         quarantines[String(n)]?.code === "identity-unverified" &&
         !index.items.some(row => row[0] === n));
-    if (!allowedPredecessor) throw new Error("Admission identity or address conflict");
+    const allowedOperaCoLocation = addressConflict && !nameConflict &&
+      r.slug === "brasserie-opera-oslo" &&
+      old[0] === "Havsmak" && old[1] === "havsmak-opera-oslo" &&
+      old[2] === r.address && old[3] === "Oslo" &&
+      urlKey(old[4]) === urlKey("https://www.havsmak.no/") &&
+      oldSources.length === 1 &&
+      oldSources.every(n => urlKey(index.sources[n]![1]) === urlKey("https://www.havsmak.no/meny") &&
+        quarantines[String(n)] === undefined);
+    if (!allowedPredecessor && !allowedOperaCoLocation) throw new Error("Admission identity or address conflict");
   }
   const restaurantIndex = index.restaurants.length;
   const sourceIndex = index.sources.length;
