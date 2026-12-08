@@ -61,6 +61,15 @@ grep -F 'Run workflow** from **main**, target **auto**' "$workflow" >/dev/null
 grep -F -- '--meta "fysenSourceSha=$SOURCE_SHA"' "$workflow" >/dev/null
 grep -F -- '--meta "fysenReleaseBatch=$GITHUB_RUN_ID"' "$workflow" >/dev/null
 grep -F 'deploy --prebuilt --prod' "$workflow" >/dev/null
+# The API's transitive middleware requires an ESM-only module through require().
+# Do not set this compatibility option on the web or bypass staged proof.
+api_job="$(sed -n '/^  api:$/,/^  proof:$/p' "$workflow")"
+flag='--env "NODE_OPTIONS=--experimental-require-module"'
+printf '%s\n' "$api_job" | grep -F -- "$flag" >/dev/null
+test "$(grep -Fc -- "$flag" "$workflow")" -eq 1
+printf '%s\n' "$api_job" | grep -F 'deploy --prebuilt --prod --skip-domain' >/dev/null
+printf '%s\n' "$api_job" | grep -F 'verify_archive staged' >/dev/null
+printf '%s\n' "$api_job" | grep -F 'verify_archive public' >/dev/null
 grep -F 'https://fysen.vercel.app/' "$workflow" >/dev/null
 if grep -F 'https://fysen-matsgran-8572s-projects.vercel.app/' "$workflow" >/dev/null; then
   echo "Release verification must use the public Fysen web alias, not the Vercel team alias" >&2
