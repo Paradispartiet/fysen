@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
+import {unresolvedPricePairs} from "./nordic-held-source-diagnostics.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 const slug="lisa-elmqvist-nybrogatan-stockholm";
 const source="https://www.lisaelmqvist.se/files/restaurang/matochvinmeny.pdf";
@@ -17,6 +18,12 @@ async function main(){
  need(review.status==="manual-source-review-only-not-production"&&review.sourceEvidence.rawSha256===reviewedHash&&review.sourceEvidence.pageCount===18&&review.sourceEvidence.visualPages.join(",")==="2,3,4,5,6"&&review.restaurants.length===1&&r?.restaurantSlugCandidate===slug&&r.currency==="SEK"&&m?.source===source&&m.sourcePage===landing&&m.items.length===77,"Invalid reviewed Lisa snapshot");
  need(m.items.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0&&r.page>=2&&r.page<=6&&!r.note?.includes("Portion label not stated")),"Invalid food identity or price");
  need([2,3,4,5,6].map(p=>m.items.filter(r=>r.page===p).length).join(",")==="18,20,19,12,8","Reviewed page count changed");
+ const unresolved=r.menus.filter(menu=>menu.service==="unresolved");
+ need(unresolved.length===1&&unresolved[0]!.source===source&&unresolved[0]!.sourcePage===landing,"Invalid held Lisa scope");
+ const heldRows=unresolved[0]!.items;
+ need(heldRows.every(row=>row.note==="Portion label not stated; hold"&&row.page>=2&&row.page<=6),"Invalid held Lisa page or reason");
+ const pairs=unresolvedPricePairs(heldRows,["Matjessill","Lisas hummersoppa","Gravad lax","Kanadensisk hummer","Husets tryfflar"]);
+ need(!m.items.some(row=>heldRows.some(held=>held.name===row.name&&held.section===row.section)),"Held Lisa dish overlaps approved scope");
  const client=new HttpMenuClient();
  const get=(url:string)=>client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:15*1024*1024});
  const page=await get(landing);
@@ -30,6 +37,6 @@ async function main(){
  need(pdf.kind==="content","PDF unavailable");
  need(pdf.rawSha256===reviewedHash&&createHash("sha256").update(pdf.bodyBytes).digest("hex")===reviewedHash,"PDF version changed; new visual review required");
  const items=m.items.map(r=>({...r,activationBlocked:hold,priceScope:r.section==="Side orders"?"supplement":r.note==="Total"?"total-for-two":r.portion?"portion-specific":"individual",...(r.section==="Skaldjur"?{seasonalAvailability:"subject-to-availability-and-season"}:{}),...(r.note==="Not Mondays"?{serviceDays:[2,3,4,5,6,7]}:{}),...(r.note==="Monday–Friday 11:00–17:00"?{localService:{days:[1,2,3,4,5],start:"11:00",end:"17:00",timezone:"Europe/Stockholm"}}:{}),...(r.note==="From 17:00"?{localService:{start:"17:00",timezone:"Europe/Stockholm"}}:{})}));
- console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256,identityProof:{url:landing,rawSha256:page.rawSha256,observedAt:page.fetchedAt},visualReviewDigest:reviewedHash,items}],errors:[]},null,2));
+ console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256,identityProof:{url:landing,rawSha256:page.rawSha256,observedAt:page.fetchedAt},visualReviewDigest:reviewedHash,items}],held:[{restaurantSlug:slug,count:heldRows.length,sourceUrl:source,reason:"Explicit portion meaning missing in reviewed PDF",visualReviewDigest:reviewedHash,activationAllowed:false,pairs}],errors:[]},null,2));
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
