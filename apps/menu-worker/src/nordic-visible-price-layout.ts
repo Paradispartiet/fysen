@@ -29,3 +29,25 @@ export function fishmarketIndividualStarterBlock(text:string){
  if(salmon.length!==1||eggplant.length!==1||salmon[0]!==0||eggplant[0]!<=salmon[0]!)throw new Error("Individual starters title or order changed");
  return lines.join("\n");
 }
+
+// Source text is case-normalized before parsing; retain the reviewed spelling
+// of each menu number in the emitted evidence. Do not merge distinct IDs.
+export function normalizedFoodNumber(name:string){
+ const match=/^([1-9]\d?[A-Za-z]?)\s+\p{L}/u.exec(name);
+ if(!match)throw new Error("Invalid numbered menu identity: "+name);
+ return match[1]!.toLowerCase();
+}
+
+// The component labels of a reviewed set must occur exactly once, in
+// sequence within the current dish card, even when HTML splits the lines.
+export function hasSalveSetComponents(context:readonly string[]){
+ const text=context.join(" ").replace(/\s+/gu," ").trim().toLowerCase();
+ const labels=["salven skagen","salven silakat","räiskäle"];
+ let previous=-1;
+ for(const label of labels){
+  const hits=[...text.matchAll(new RegExp("(?<![\\p{L}\\p{N}])"+label+"(?![\\p{L}\\p{N}])","gu"))];
+  if(hits.length!==1||hits[0]!.index!<=previous)return false;
+  previous=hits[0]!.index!;
+ }
+ return true;
+}
