@@ -17,3 +17,27 @@ export function hermansChristmasDiagnostic(observedAt:string){
   fridayLunchDate:"2026-12-18",headlinePriceMinor:54500,fridayLunchPriceMinor:55000,otherSittingsPriceMinor:69500,
   yearExplicitlyConfirmed:false,ordinaryServiceOverride:"unverified",activationAllowed:false as const};
 }
+
+const krostPdf="https://krost.is/wp-content/uploads/2026/10/Enska-Sept-26-DINNER.pdf";
+export function krostServiceDiagnostic(links:readonly {label:string;href:string}[]){
+ const matching=links.filter(link=>{
+  try{return new URL(link.href,"https://krost.is/en/").href===krostPdf;}catch{return false;}
+ }).map(link=>normalize(link.label).slice(0,100));
+ const lunch=matching.some(label=>/\blunch\b/u.test(label));
+ const dinner=matching.some(label=>/\bdinner\b/u.test(label));
+ return {reviewedPdf:krostPdf,matchingLabels:matching.slice(0,10),matchingLinkCount:matching.length,
+  status:!matching.length?"reviewed-pdf-not-linked":matching.length!==1?"ambiguous-menu-links":lunch?"lunch-label-dinner-filename-conflict":dinner?"dinner-label-observed-needs-pdf-review":"service-label-unresolved",
+  service:"unresolved",activationAllowed:false as const};
+}
+
+const brassFoodTabs=["smáréttir / starters","aðalréttir / main menu","eftirréttir / desserts"];
+export function brassTabDiagnostic(controls:readonly {label:string;targetCount:number;visiblePriceTokens:number}[],identityText:string){
+ const t=normalize(identityText);
+ const tabs=brassFoodTabs.map(label=>{
+  const matches=controls.filter(c=>normalize(c.label)===label);
+  return {label,controls:matches.length,declaredTargetCount:matches.length===1?matches[0]!.targetCount:0,
+   visiblePriceTokens:matches.length===1&&matches[0]!.targetCount===1?matches[0]!.visiblePriceTokens:0};
+ });
+ return {addressObserved:t.includes("laugavegur 66-68"),kitchenHoursObserved:t.includes("kitchen open daily 14:00-22:00"),
+  tabs,status:"diagnostic-only-no-row-price-proof",activationAllowed:false as const};
+}
