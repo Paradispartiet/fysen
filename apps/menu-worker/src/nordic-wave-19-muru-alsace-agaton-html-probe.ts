@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
+import {krostServiceDiagnostic} from "./nordic-held-source-diagnostics.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -102,7 +103,16 @@ async function main(){
  }
  const kr=unique(review.restaurants,r=>r.restaurantSlugCandidate==="krost-hlemmur-reykjavik","Kröst");
  const k=unique(kr.menus,m=>m.service==="unresolved","unresolved menu");validate(k,11);
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,held:[{restaurantSlug:kr.restaurantSlugCandidate,count:11,reason:"Menu service unresolved: landing-page label and PDF filename conflict",sourceUrl:k.source}],errors},null,2));
+ let diagnostic:object;
+ try{
+  const url="https://krost.is/en/";
+  const response=await client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
+  assert(response.kind==="content","Landing page unavailable");
+  const $=clean(response.body);
+  const links=$("a[href]").toArray().map(e=>({label:$(e).text(),href:$(e).attr("href")??""}));
+  diagnostic={...krostServiceDiagnostic(links),sourceUrl:url,observedAt:response.fetchedAt,rawSha256:response.rawSha256};
+ }catch(error:unknown){diagnostic={status:"landing-page-unavailable",error:(error instanceof Error?error.message:String(error)).slice(0,300),activationAllowed:false};}
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,held:[{restaurantSlug:kr.restaurantSlugCandidate,count:11,reason:"Menu service unresolved: landing-page label and PDF filename conflict",sourceUrl:k.source,diagnostic}],errors},null,2));
  if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
