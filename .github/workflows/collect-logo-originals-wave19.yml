@@ -72,12 +72,19 @@ jobs:
                   except Exception as e: record['errors'].append(str(e)[:200])
               manifest.append(record)
           (out/'manifest.json').write_text(json.dumps(dict(activation=False,records=manifest),ensure_ascii=False,indent=2)+'\n')
+          assert len(manifest)==1 and len(manifest[0]['files'])==1 and not manifest[0]['errors'], manifest
+          print(json.dumps(manifest[0]['files']))
           PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wave19-original-logo
+          path: docs/restaurant-logo-originals/wave19-20261204/
+          retention-days: 30
       - name: Preserve source files on review branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- docs/restaurant-logo-originals/wave19-20261204
-          git rm -- .github/workflows/collect-logo-originals-wave19.yml
+          if git diff --cached --quiet; then exit 0; fi
           git commit -m "Archive wave 19 logo source responses for review"
           git push origin HEAD:refs/heads/fysen-logo-originals-wave19-20261204
