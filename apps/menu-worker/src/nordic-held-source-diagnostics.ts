@@ -4,7 +4,7 @@ const normalize=(s:string)=>s.normalize("NFKC").replace(/[–—−]/gu,"-").rep
 export function rostHoursDiagnostic(locationText:string,homepageText:string){
  const location=normalize(locationText),home=normalize(homepageText);
  const locationHours=/08:00\s*am\s*-\s*18:00\s*pm/u.test(location)?"08:00-18:00":null;
- const homepageHours=/(?:10:00\s*(?:am)?|10\s*am)\s*(?:-|to)\s*(?:18:00\s*(?:pm)?|6(?::00)?\s*pm)/u.test(home)?"10:00-18:00":null;
+ const homepageHours=/(?:10:00\s*(?:am)?|10\s*am)\s*(?:-|to)\s*(?:18:00\s*(?:pm)?|6(?::00)?\s*pm)/u.test(home)||/\bevery day\s+from\s+10\s*-\s*18\b(?![\d:])/u.test(home)?"10:00-18:00":null;
  return {locationHours,homepageHours,status:locationHours&&homepageHours?"conflicting-official-hours":"incomplete-hours-evidence",
   canonicalAddress:"unverified",foodServiceHours:"unverified",activationAllowed:false as const};
 }
