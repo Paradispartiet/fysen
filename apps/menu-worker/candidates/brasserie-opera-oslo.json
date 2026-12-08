@@ -41,7 +41,8 @@
       "KVEITE CEVICHE",
       "LAMMEMØRBRAD",
       "GRILLET SKATEVINGE",
-      "RØMMEMOUSSE"
+      "RØMMEMOUSSE",
+      "Pølser og pommes frites (barn under 12 år)"
     ],
     "requiredDishVariants": [
       {
@@ -79,6 +80,10 @@
       {
         "name": "RØMMEMOUSSE",
         "priceMinor": 19500
+      },
+      {
+        "name": "Pølser og pommes frites (barn under 12 år)",
+        "priceMinor": 11900
       }
     ],
     "forbiddenDishNames": [
