@@ -87,7 +87,14 @@ export function parseNyhavnReport(html:string,menus:Menu[],observedAt?:string){
     const label="sildebord",price=norm(r.priceMinor/100+" kr pr. person");
     const heads=buffet.filter(b=>(b.level===4||b.level===5)&&
       (b.title===label||b.title.startsWith(label+" ")||b.title.startsWith(label+":")));
-    const b=unique(heads,b=>b.title===label||b.title===label+" "+price||b.title===label+": "+price,"Sildebord title; observed "+heads.map(b=>b.title).join(" | ").slice(0,300));
+    const candidates=heads.filter(b=>b.title===label||b.title===label+" "+price||b.title===label+": "+price);
+    // If the title is missing, retain bounded evidence from this accordion
+    // rather than accepting the matching weekend price as a substitute.
+    need(candidates.length===1,"Missing or ambiguous Sildebord title; "+JSON.stringify({
+     headings:buffet.slice(0,16).map(b=>({level:b.level,title:b.title.slice(0,120),priceMentions:[...b.body.matchAll(/\d{1,4}\s+kr(?:\s+pr\.\s*person)?/gu)].map(m=>m[0]).slice(0,4)})),
+     introPriceMentions:[...bs[starts[3]!]!.body.matchAll(/\d{1,4}\s+kr(?:\s+pr\.\s*person)?/gu)].map(m=>m[0]).slice(0,4)
+    }));
+    const b=candidates[0]!;
     need(heads.length===1,"Ambiguous buffet title");
     need(b.title===label?b.body.trim()===price:b.body.trim()==="","Changed or ambiguous buffet price: "+b.title+" / "+b.body.slice(0,200));
     priceScope="per-person-buffet";
