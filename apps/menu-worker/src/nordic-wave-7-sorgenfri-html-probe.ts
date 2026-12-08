@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
+import { verifySorgenfriChristmas } from "./nordic-sorgenfri-christmas.js";
 
 type Row = { section: string; name: string; priceMinor: number; portion?: string; note?: string; publishEligible: false };
 type Menu = { service: string; source: string; items: Row[] };
@@ -119,22 +120,23 @@ async function main() {
   const identity = norm(extractHtmlVisibleText(contact.body));
   if (!identity.includes("brolæggerstræde 8, 1211 københavn k")) fail("Restaurant address changed");
   if (!identity.includes("closed 23 - 24 - 25 - 26 & 27/12 as well 31/12 & 1/1")) fail("Holiday closure notice changed");
-  const items = reconcile(text, ordinary.items).map(r => ({...r,
+  const restaurants:object[]=[],errors:{restaurantSlug:string;service:string;error:string}[]=[];
+  const base={restaurantSlug:slug,city:restaurant.city,currency:"DKK",sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,
+    availability:"unresolved-seasonal-service-overrides",
+    seasonalSource:{url:seasonalSource,rawSha256:seasonal.rawSha256,observedAt:seasonal.fetchedAt},
+    identityProof:{url:contactSource,rawSha256:contact.rawSha256,observedAt:contact.fetchedAt}};
+  const capture=(service:string,run:()=>readonly object[])=>{
+    try{restaurants.push({...base,service,items:run(),...(service==="a-la-carte"?{heldSeasonalCount:christmas.items.length}:{})});}
+    catch(error:unknown){errors.push({restaurantSlug:slug,service,error:error instanceof Error?error.message:String(error)});}
+  };
+  capture(ordinary.service,()=>reconcile(text,ordinary.items).map(r=>({...r,
     activationBlocked:activationHold,
     priceScope:r.portion==="per slice"?"per-slice":"individual",
     seasonalOverride:{from:"2026-11-20",through:"2026-12-19",days:[5,6],start:"14:30",timezone:"Europe/Copenhagen",exclusiveMenu:"santa-christmas-menu"},
-    closureNotice:"23-27/12;31/12;1/1",
-  }));
-  // This is source reconciliation only. The Christmas service calendar can
-  // override ordinary availability; never emit these rows as publishable.
-  console.log(JSON.stringify({
-    status: "reviewed-subset-not-published", publication: "none",
-    restaurants: [{restaurantSlug: slug, city: restaurant.city, currency: "DKK", service: ordinary.service, sourceUrl: source, observedAt: page.fetchedAt, rawSha256: page.rawSha256, items,
-      availability: "unresolved-seasonal-service-overrides",
-      seasonalSource: {url: seasonalSource, rawSha256: seasonal.rawSha256, observedAt: seasonal.fetchedAt},
-      identityProof: {url:contactSource,rawSha256:contact.rawSha256,observedAt:contact.fetchedAt},
-      heldSeasonalCount: christmas.items.length}],
-  }, null, 2));
+    closureNotice:"23-27/12;31/12;1/1"})));
+  capture(christmas.service,()=>verifySorgenfriChristmas(text,seasonalText,christmas.items));
+  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+  if(errors.length)process.exitCode=1;
 }
 
 void main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : String(error)); process.exitCode = 1; });
