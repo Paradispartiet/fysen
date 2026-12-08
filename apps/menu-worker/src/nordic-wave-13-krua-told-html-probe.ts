@@ -57,7 +57,7 @@ function thai(html:string,m:Menu){
     if(!block)throw new Error("Missing numbered dish "+id);
     const title=norm(thaiAliases[rows[0]!.name]??rows[0]!.name);
     if(!block.startsWith(title+" ")&&!block.startsWith(title+","))fail("Changed dish title: "+id);
-    const matches=[...block.matchAll(/kr\.\s*(\d{1,3}(?:\.\d{3})+|\d{1,5})(?![\d.]|\s+\d)/gu)];
+    const matches=[...block.matchAll(/kr\.\s*(\d{1,3}(?:\.\d{3})+|\d{1,5})(?!\d|\s+\d|\.(?!$|\s)|\.\s+\d)/gu)];
     if(matches.length!==rows.length)fail("Unexpected prices for "+id);
     let prior=0;
     for(const [i,r] of rows.entries()){
