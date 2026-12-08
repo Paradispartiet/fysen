@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-08",
+  "sourceCommit": "96e8ac54dcc90f66123141472e5adcbf69f92643",
+  "activation": false,
+  "rows": [
+    {
+      "slug": "romsas-pizza-oslo",
+      "name": "Romsås Pizza",
+      "address": "Romsås Senter 1, 0970 Oslo",
+      "identitySources": [
+        "https://www.romsaspizza.no/kontakt",
+        "https://www.proff.no/selskap/roms%C3%A5s-pizza/oslo/serveringssteder/IF8BHXG0DRM",
+        "https://www.foodora.no/en/restaurant/wtof/romsas-pizza"
+      ],
+      "logoSourcePage": "https://www.romsaas-senter.no/butikker",
+      "candidateUrl": "https://cdn.prod.website-files.com/6926c8c6523c08e45db197d9/69318f04db800c383913ac60_roms%C3%A5s%20pizza%20logo.jpg",
+      "status": "direct-source-located-unretrieved",
+      "visualVerified": false,
+      "sha256": null,
+      "rejectedSources": [
+        {
+          "url": "https://images.deliveryhero.io/image/fd-no/LH/wtof-hero.jpg",
+          "reason": "Actual image inspected: food photograph, not logo, despite vendor logo label."
+        }
+      ],
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "flamenco-pizza-ammerud-oslo",
+      "name": "Flamenco Pizza Ammerud",
+      "address": "Ammerudveien 19E, 0958 Oslo",
+      "alternativeAddress": "Ammerudveien 21, 0958 Oslo",
+      "identitySources": [
+        "https://flamencopizza.no/",
+        "https://flamencopizza.winorder.no/shops",
+        "https://virksomhet.brreg.no/nb/oppslag/enheter/935025559"
+      ],
+      "contradictingSources": [
+        "https://wolt.com/nb/nor/oslo/restaurant/flamenco-pizza-ammerud",
+        "https://vismeny.no/restauranter/oslo/flamenco-pizza-ammerud/"
+      ],
+      "candidateUrl": "https://flamencopizza.no/images/logon.webp",
+      "status": "address-hold",
+      "note": "Official restaurant site, direct ordering site and registry agree on 21. Wolt and VisMeny still show 19E. Recommend catalog reconciliation including geocode before activating; do not silently rewrite.",
+      "rights": "pending",
+      "activation": false
+    },
+    {
+      "slug": "koskos-grensen-oslo",
+      "name": "KosKos Restaurant",
+      "address": "Grensen 10, 0159 Oslo",
+      "identitySources": [
+        "https://www.koskososlo.no/kontakt",
+        "https://www.visitoslo.com/eat/kos-kos"
+      ],
+      "status": "no-verified-standalone-logo",
+      "rights": "pending",
+      "activation": false
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Hungry Tiger",
+      "sourcePage": "https://www.romsaas-senter.no/butikker",
+      "candidateUrl": "https://cdn.prod.website-files.com/6926c8c6523c08e45db197d9/69318ef4fe533de3c70b4ba8_hungry%20tiger%20logo.png",
+      "reason": "Not present in checked-in coordinate registry, not counted or added."
+    }
+  ]
+}
