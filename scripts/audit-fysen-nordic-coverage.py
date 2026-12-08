@@ -62,7 +62,10 @@ def menus(r):
 def fingerprint(wave,slug,menu,row):
     return (wave,slug,menu["service"],menu["source"],json.dumps(row,sort_keys=True,ensure_ascii=False,separators=(",",":")))
 def reason(slug,menu,row):
-    if row.get("stageExcludedReason") or slug=="borgmastarn-stora-nygatan-stockholm":
+    if row.get("stageExcludedReason"):
+        need(slug=="matarkjallarinn-adalstraeti-reykjavik" and menu["service"]=="dinner" and row["name"]=="Baked Brie and Honey" and row["priceMinor"]==419000,"Unexpected intentional exclusion")
+        return "intentional-duplicate-source-offer"
+    if slug=="borgmastarn-stora-nygatan-stockholm" or (slug=="lisa-elmqvist-nybrogatan-stockholm" and menu["service"]=="unresolved" and str(row.get("note","")).startswith("Portion label not stated")):
         return "ambiguous-price-or-portion"
     if slug in REVISIONS:
         return "menu-revision-or-pdf-conflict"
@@ -152,7 +155,11 @@ def main():
     need(sum(order_holds.values())==len(order_only),"Order-channel coverage mismatch")
     outside_all=outside_both-order_holds
     need(len(planned)+len(calendar)+len(order_only)+sum(outside_all.values())==len(all_rows),"Three-way coverage reconciliation failed")
+    intentional=outside_all.get("intentional-duplicate-source-offer",0)
+    need(intentional==1,"Intentional duplicate count changed")
+    unresolved=sum(outside_all.values())-intentional
     print(json.dumps({
+        "intentionallyExcludedDuplicateRows":intentional,"unresolvedOutsideAllThreePlans":unresolved,
         "status":"static-coverage-not-publication","publication":"none","activationAllowed":False,
         "reviewed":len(all_rows),"planned":len(planned),"legacy":legacy_count,
         "expanded":len(planned)-legacy_count,"outsidePlan":sum(holds.values()),
