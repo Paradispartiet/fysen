@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours,twoMealRequirements} from "./nordic-service-layout.js";
 describe("independent service evidence",()=>{
  it("isolates weekly rows without dropping unknown ordinary sections",()=>{
   const rows=[{section:"veckans rätt",name:"soup"},{section:"plat du jour v. 50",name:"new lunch"},{section:"varmrätter",name:"fish"},{section:"unknown",name:"new dish"}];
@@ -35,6 +35,23 @@ describe("independent service evidence",()=>{
   expect(luzetteRequirements("lunch-and-dinner").every(id=>r.passed.has(id))).toBe(true);
   expect(r.failed.has("breakfast")).toBe(true);
   expect(r.passed.has("weekly-lunch")).toBe(true);
+ });
+ it("retains only fully verified Oscar meal scopes and requires both for shared prices",()=>{
+  const scenarios=[
+   {l:true,d:true,expected:["lunch-and-dinner","lunch","dinner"]},
+   {l:true,d:false,expected:["lunch"]},
+   {l:false,d:true,expected:["dinner"]},
+   {l:false,d:false,expected:[]}
+  ];
+  for(const {l,d,expected} of scenarios){
+   const verified=independentServiceResults([
+    {id:"lunch",run:()=>{if(!l)throw new Error("Lunch source unavailable");return 40;}},
+    {id:"dinner",run:()=>{if(!d)throw new Error("Dinner price changed");return 41;}}
+   ]);
+   expect(["lunch-and-dinner","lunch","dinner"].filter(s=>twoMealRequirements(s).every(k=>verified.passed.has(k)))).toEqual(expected);
+   expect(verified.passed.size+verified.failed.size).toBe(2);
+  }
+  expect(()=>twoMealRequirements("breakfast")).toThrow();
  });
  it("requires both panels for shared prices and rejects duplicate checks",()=>{
   expect(luzetteRequirements("lunch-and-dinner")).toEqual(["lunch","dinner"]);
