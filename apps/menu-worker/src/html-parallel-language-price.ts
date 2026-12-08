@@ -2,7 +2,7 @@ import { createMenuItemSourceKey, normalizeDishName, type MenuObservedItem } fro
 import { load } from "cheerio";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
-export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v5";
+export const HTML_PARALLEL_LANGUAGE_PRICE_VERSION = "parallel-language-price-v6";
 const linesOf = (html: string) => extractHtmlVisibleText(html).split("\n").map(s => s.trim()).filter(Boolean);
 const price = (line: string) => {
   const m = /^(?:(?:kr\.?|nok)\s*)?([1-9]\d{1,3})\s*(?:,\s*-|kr\.?|nok)$/iu.exec(line);
@@ -73,7 +73,9 @@ export function selectOperaMenuSections(lines: readonly string[]): { starts: num
     }
     if (starts.length!==operaMenuHeadings.length) continue;
     const end=lines.findIndex((s,i)=>i>starts[7]!&&/^barnemenyen er for barn under/iu.test(s));
-    if (end<0) continue;
+    // The reviewed child name includes a fixed age restriction. Require the
+    // actual source to confirm that age, not merely a generic age notice.
+    if (end<0 || !/^barnemenyen er for barn under\s+12\s+år(?:[.!?]|\s|$)/iu.test(lines[end]!)) continue;
     // Reject chains crossing another occurrence of any menu heading.
     if (starts.some((at,k)=>upper.slice(at+1,starts[k+1]??end).some(s=>operaMenuHeadings.some(h=>h===s)))) continue;
     if (![0,1,3,4,6].every(k=>{
