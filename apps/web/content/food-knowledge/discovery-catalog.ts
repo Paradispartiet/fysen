@@ -319,6 +319,11 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   {"id":"bun-thang","name":"Bún thang","query":"bun thang","aliases":["bún thang"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"banh-gio","name":"Bánh giò","query":"banh gio","aliases":["bánh giò"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"banh-pia","name":"Bánh pía","query":"banh pia","aliases":["bánh pía"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-tieu","name":"Bánh tiêu","query":"banh tieu","aliases":["bánh tiêu"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"bot-chien","name":"Bột chiên","query":"bot chien","aliases":["bột chiên"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-flan","name":"Bánh flan","query":"banh flan","aliases":["bánh flan"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-duc","name":"Bánh đúc nóng","query":"banh duc nong","aliases":["bánh đúc nóng","banh duc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"bun-oc","name":"Bún ốc","query":"bun oc","aliases":["bún ốc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
