@@ -304,6 +304,16 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   {"id":"banh-khot","name":"Bánh khọt","query":"banh khot","aliases":["bánh khọt"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"causa","name":"Causa","query":"causa","aliases":["causa limeña","causa limena","causa rellena"],"cuisine":"Peruansk","region":"Peru","explorerPriority":80},
   {"id":"papa-a-la-huancaina","name":"Papa a la huancaína","query":"papa a la huancaina","aliases":["papa a la huancaína","papas a la huancaina"],"cuisine":"Peruansk","region":"Peru","explorerPriority":80},
+  {"id":"canh-chua-ca","name":"Canh chua cá","query":"canh chua ca","aliases":["canh chua cá"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"xoi-ga","name":"Xôi gà","query":"xoi ga","aliases":["xôi gà"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"nem-nuong","name":"Nem nướng","query":"nem nuong","aliases":["nem nướng"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"che-bap","name":"Chè bắp","query":"che bap","aliases":["chè bắp"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"che-chuoi","name":"Chè chuối","query":"che chuoi","aliases":["chè chuối"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-beo","name":"Bánh bèo","query":"banh beo","aliases":["bánh bèo"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-da-lon","name":"Bánh da lợn","query":"banh da lon","aliases":["bánh da lợn"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"bo-luc-lac","name":"Bò lúc lắc","query":"bo luc lac","aliases":["bò lúc lắc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"ca-kho-to","name":"Cá kho tộ","query":"ca kho to","aliases":["cá kho tộ"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"che-dau-do","name":"Chè đậu đỏ","query":"che dau do","aliases":["chè đậu đỏ"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
