@@ -71,6 +71,13 @@ function reconcileKopar(text:string,menu:Menu){
   const lines=linesOf(text);
   if(!norm(text).includes("geirsgata 3")) fail("Kopar identity changed");
   const set=menu.items.filter(r=>r.section==="Set menus");
+  const expectedHeadings=["adventure menu","vegan adventure menu","seafood adventure","seafood tasting adventure","starters","main courses","desserts"];
+  const missing=expectedHeadings.filter(h=>!lines.includes(h));
+  if(missing.length)fail("Changed Kopar section boundaries: "+JSON.stringify({
+   missing,
+   exactHeadingCounts:expectedHeadings.map(h=>[h,lines.filter(l=>l===h).length]),
+   similarHeadings:lines.filter(l=>/^(?:.{0,30}\b(?:adventure|starters|main courses|desserts)\b.{0,60})$/u.test(l)).slice(0,24).map(l=>l.slice(0,100))
+  }));
   const first=sliceSection(lines,"Adventure menu","Vegan adventure menu");
   const vegan=sliceSection(lines,"Vegan adventure menu","Seafood adventure",first.end);
   const seafood=sliceSection(lines,"Seafood adventure","Seafood tasting adventure",vegan.end);
