@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
+import {hermansChristmasDiagnostic} from "./nordic-held-source-diagnostics.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;note?:string;publishEligible:false};
@@ -159,7 +160,7 @@ function barr(html:string,menus:Menu[],observedAt:string){
 
  return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,validFrom:m.validFrom,validUntil:m.validUntil,priceScope:r.name==="Christmas feast"?"per-person-set-menu":r.name==="Æbleskiver & bleak roe"?"per-person-package-addon":"individual",localService:m===l?{days:[5,6,7],start:"12:00",timezone:"Europe/Copenhagen"}:m===d?{days:[1,2,3,4,5,6,7],start:"17:00",timezone:"Europe/Copenhagen"}:{calendar:"holiday-lunch-and-dinner-applicability-unverified"},activationBlocked:"confirm-holiday-year-and-service"}))}));
 }
-function hermans(html:string,m:Menu,corroboration?:string){
+function hermans(html:string,m:Menu,observedAt:string,corroboration?:string){
  const ls=lines(html),full=ls.join(" ");
  if(m.service==="weekday-lunch-buffet"||m.service==="dinner-and-weekend-buffet"){
   validate(m,1);const r=m.items[0]!;
@@ -177,10 +178,11 @@ function hermans(html:string,m:Menu,corroboration?:string){
   need(full,"Julbord 18-20/12, från 545 kr");
   need(full,"695 kr alla tider förutom fredag lunch, då är det 550 kr.");
   assert(m.validFrom==="2026-12-18"&&m.validUntil==="2026-12-20","Unexpected Christmas event dates");
+  const calendarDiagnostic=hermansChristmasDiagnostic(observedAt);
   return m.items.map(r=>{
    const friday=r.name==="Julbord – fredag lunch";
    assert(friday?r.priceMinor===55000:r.name==="Julbord – övriga tider"&&r.priceMinor===69500,"Unexpected Christmas price");
-   return {...r,validFrom:friday?"2026-12-18":m.validFrom,validUntil:friday?"2026-12-18":m.validUntil,priceScope:"adult-buffet-total",serviceCondition:friday?"friday-lunch-only":"except-friday-lunch",activationBlocked:"source-price-conflict-545-vs-550-and-year-unconfirmed"};
+   return {...r,validFrom:friday?"2026-12-18":m.validFrom,validUntil:friday?"2026-12-18":m.validUntil,priceScope:"adult-buffet-total",serviceCondition:friday?"friday-lunch-only":"except-friday-lunch",calendarDiagnostic,activationBlocked:"source-price-conflict-545-vs-550-and-year-unconfirmed"};
   });
  }
  validate(m,3);assert(m.service==="desserts","Unknown Hermans service");
@@ -248,7 +250,7 @@ async function main(){
       assert(m.source===url,"Unexpected menu source");
       const response=await get(url);
       const corroboration=m.service==="weekday-lunch-buffet"?await get("https://hermans.se/100-vegetarisk-lunchbuffe/"):undefined;
-      const items=s.currency==="ISK"?publicHouse(response.body,m):hermans(response.body,m,corroboration?.body);
+      const items=s.currency==="ISK"?publicHouse(response.body,m):hermans(response.body,m,response.fetchedAt,corroboration?.body);
       restaurants.push({...common,service:m.service,sourceUrl:url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...(corroboration?{corroboration:{url:"https://hermans.se/100-vegetarisk-lunchbuffe/",observedAt:corroboration.fetchedAt,rawSha256:corroboration.rawSha256}}:{}),items});
      }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:m.service,error:error instanceof Error?error.message:String(error)});}
     }
