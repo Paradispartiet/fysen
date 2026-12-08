@@ -460,6 +460,70 @@ describe("Reviewed new Oslo public archive admission", () => {
   });
 });
 
+describe("Reviewed Opera House co-location", () => {
+  const entry = {
+    restaurant: { slug: "brasserie-opera-oslo", name: "Brasserie Opera", address: "Kirsten Flagstads plass 1, 0150 Oslo", city: "Oslo", countryCode: "NO", websiteUrl: "https://www.brasserieopera.no/", latitude: 59.907776627658436, longitude: 10.752057850390443 },
+    menuSource: { url: "https://www.brasserieopera.no/meny", fetchMode: "http", minimumExpectedItems: 21 },
+  } as RestaurantOnboardingManifest;
+  const time = "2026-12-08T18:19:29Z";
+  const observations = Array.from({ length: 21 }, (_, n) => ({ ...item, sourceKey: String(n), name: "Opera rett " + n, normalizedName: "opera rett " + n }));
+  const old: FreeIndex = {
+    ...baseline, version: 2,
+    restaurants: [...baseline.restaurants, ["Havsmak", "havsmak-opera-oslo", entry.restaurant.address, "Oslo", "https://www.havsmak.no/"]],
+    sources: [...baseline.sources, [2, "https://www.havsmak.no/meny", "2026-11-02T09:00:00Z"]],
+    items: [...baseline.items.map(row => [...row, "NOK"] as FreeIndex["items"][number]), [2, "Havsmak rett", "havsmak rett", 19500, "exact", null, "", "", "NOK"]],
+  };
+  const append = (index: FreeIndex, manifest = entry, menu = observations, quarantine = {}) =>
+    appendReviewedFreeAdmission(index, manifest, time, menu, quarantine);
+
+  it("admits only the separately reviewed identity and retains Havsmak's existing rows and IDs", () => {
+    expect(approvedFreeAdmission(entry)).toBe(true);
+    const next = append(old);
+    expect(next.restaurants.slice(0, 3)).toEqual(old.restaurants);
+    expect(next.sources.slice(0, 3)).toEqual(old.sources);
+    expect(next.items.filter(row => row[0] < 3)).toEqual(old.items);
+    expect(next.restaurants[3]?.[1]).toBe(entry.restaurant.slug);
+    expect(next.sources[3]).toEqual([3, entry.menuSource.url, time]);
+    expect(next.items.filter(row => row[0] === 3)).toHaveLength(21);
+    expect(old.restaurants).toHaveLength(3);
+    expect(() => append(next)).toThrow();
+  });
+  it("requires the independently reviewed Opera coordinate and source", () => {
+    expect(approvedFreeAdmission({ ...entry, restaurant: { ...entry.restaurant, latitude: 59.91 } })).toBe(false);
+    expect(approvedFreeAdmission({ ...entry, menuSource: { ...entry.menuSource, url: "https://www.havsmak.no/meny" } })).toBe(false);
+    expect(approvedFreeAdmission({ ...entry, menuSource: { ...entry.menuSource, minimumExpectedItems: 20 } })).toBe(false);
+    expect(() => append(old, entry, observations.slice(1))).toThrow();
+  });
+  it("rejects an unrelated restaurant at the same address, even beside the reviewed pair", () => {
+    const index = structuredClone(old);
+    index.restaurants.push(["Unreviewed", "unreviewed-oslo", entry.restaurant.address, "Oslo", "https://example.org/"]);
+    expect(() => append(index)).toThrow(/identity or address conflict/u);
+  });
+  it("rejects a wrong co-tenant name, slug, address or website", () => {
+    const changes = [[0, "Other"], [1, "other-oslo"], [2, "Kirsten Flagstads plass 1, 0151 Oslo"], [4, "https://example.org/"]] as const;
+    for (const [field, value] of changes) {
+      const index = structuredClone(old);
+      index.restaurants[2]![field] = value;
+      expect(() => append(index)).toThrow(/identity or address conflict/u);
+    }
+  });
+  it("rejects an unknown, missing or additional co-tenant menu source", () => {
+    const wrong = structuredClone(old);
+    wrong.sources[2]![1] = "https://example.org/other";
+    expect(() => append(wrong)).toThrow(/identity or address conflict/u);
+    const missing: FreeIndex = { ...old, sources: old.sources.slice(0, 2), items: old.items.slice(0, 2) };
+    expect(() => append(missing)).toThrow(/identity or address conflict/u);
+    const extra: FreeIndex = { ...old, sources: [...old.sources, [2, "https://example.org/extra", time]] };
+    expect(() => append(extra)).toThrow(/identity or address conflict/u);
+  });
+  it("rejects a quarantined co-tenant or a duplicate Opera source", () => {
+    const quarantine = { "2": { code: "identity-unverified" as const, slug: "havsmak-opera-oslo", issue: "https://github.com/Paradispartiet/fysen/issues/1464", quarantinedAt: "2026-12-01", hiddenDishes: 1 } };
+    expect(() => append(old, entry, observations, quarantine)).toThrow(/identity or address conflict/u);
+    const duplicate: FreeIndex = { ...old, sources: [...old.sources, [0, entry.menuSource.url, time]] };
+    expect(() => append(duplicate)).toThrow(/source already belongs/u);
+  });
+});
+
 describe("Free admission retry budget", () => {
   it("does not repeat failed new-venue requests at every scheduled refresh", () => {
     const now = Date.parse("2026-12-04T12:00:00Z");
