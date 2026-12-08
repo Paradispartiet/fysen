@@ -1,0 +1,11 @@
+# Offline visual proof — six originals, nine cards
+
+2026-12-08. Review-only, no production binding. Used original bytes from artifacts 16105394300, 16138778197 and 16139052676; independently checked each SHA-256, full Pillow decode and manifest dimensions. Six unique images, nine exact curated identities. Isolated HTML/CSS model with original data URLs, no network requests; Chromium set_content after local file navigation was blocked by the environment. Not the actual app CSS or physical Safari/iPad.
+
+Three viewport checks: 390×844, 768×1024, 1024×768. At each size: 9 cards, 9 decoded images, no horizontal overflow and no image element outside its artwork container. Total 27/27 image displays. Artwork container 105 CSS px, 8 px padding, object-fit contain. Dark text surface #090909; light art backing #f5f2ec or dark #242424. No crops or original changes.
+
+Visual assessment: Lai Zai and Jaipur stand out clearly. Bambus, Fiskeriet and Karachi retain white source canvases, creating an inset white panel on warm-white backing; compare matching white backing before final release. Ekeberg's thin gold wordmark has low apparent contrast on the proposed light backing; consult its official brand manual and test permitted variants, do not approve current treatment automatically.
+
+Separate 24/32/40/48 CSS px circular marker model: 24/24 sample images decoded. Lai Zai's compact black stacked letters are strongest; candidate for separate map-specific verification. Bambus text becomes tiny; Ekeberg wordmark essentially unreadable, prefer official standalone symbol if safely obtained. Fiskeriet's fish remain distinguishable but typography loses detail. Jaipur's wide wordmark becomes too small, Karachi's tagline loses legibility. No map marker approved in this proof. JPEG sources (Bambus/Fiskeriet/Karachi) are also unsupported by current restaurantMarkerArtwork extension guard; separate derivative would be required. Do not change fallback until approved.
+
+Screenshots reviewed locally; no screenshots or public assets added to repository in this commit. All rights pending. Actual Fysen responsive integration, card contrast refinement and marker fallback tests remain mandatory. No existing photos replaced or removed.
