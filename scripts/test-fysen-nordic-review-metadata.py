@@ -108,7 +108,7 @@ class ReviewMetadataTests(unittest.TestCase):
         rows=[]
         for r in menu["items"]:
             item=dict(r,activationBlocked="digest-reviewed-pdf-service-availability-unverified",
-                      priceScope="total-for-two" if r.get("note")=="Total" else "portion-specific" if r.get("portion") else "individual")
+                      priceScope="supplement" if r["section"]=="Side orders" else "total-for-two" if r.get("note")=="Total" else "portion-specific" if r.get("portion") else "individual")
             if r["section"]=="Skaldjur": item["seasonalAvailability"]="subject-to-availability-and-season"
             if r.get("note")=="Not Mondays": item["serviceDays"]=[2,3,4,5,6,7]
             if r.get("note")=="Monday–Friday 11:00–17:00": item["localService"]={"days":[1,2,3,4,5],"start":"11:00","end":"17:00","timezone":"Europe/Stockholm"}
