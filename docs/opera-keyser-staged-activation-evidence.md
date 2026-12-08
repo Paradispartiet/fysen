@@ -42,3 +42,13 @@ Secondary web-index review only; this is not a new live HTTP intake. Do not chan
 - Main catalog contains 990 filename entries, neither candidate slug is present, and all five quarantine entries are unchanged. A separate Havsmak entry exists; do not merge it into Opera solely on address. Filename comparison is not full source-URL or identity-collision proof.
 
 The fresh direct-source gate remains open for both restaurants. No price floors, candidate files, archive records, or public ordering notices are changed by this review.
+
+## 2026-12-08 — successful fresh intake with parser v6
+
+PR #1593 merged to main as 276b645e8c78abb85b5ef921f0ee0bdd2b440002. Verified exact PR head 4ca81c3ea38e5ef5abbfb7d7637615b96f1f2012: CI 47999609035, targeted restaurant validation 47999609120 and intake 47999609028 all completed successfully. Intake job 147251244651 logs report 2 requested, 2 generated, 0 failed, 2 address points against catalog baseline 990, reproof=false. Opera observed 2026-12-08T06:15:19.190Z: 21 observed, 21 canonical, 21 exact comparison matches, zero missing/unexpected, ten required assertions including Pølser og pommes frites (barn under 12 år) at NOK 119. Keyser: ten observed and seven required assertions. Strict live validation passed for both. Kitchen hours remain unverified.
+
+New immutable artifact: https://github.com/Paradispartiet/fysen/actions/runs/47999609028/artifacts/16141391906 (GitHub-reported ZIP SHA-256 06484b38b4e1345809dfa47e394eb55b866ea073fe217495f9118866d071fa98; not independently downloaded or recomputed in this review). Before admission, obtain exact candidate bytes from this artifact and compare them with the older candidate blobs; do not assume byte identity across parser versions or alter canonical records based solely on logs.
+
+Main refresh run 48006224244 succeeded; job 147272977315 reported 12 attempted, 10 accepted, 2 previous versions preserved, 985 public restaurants, 1000 sources, 47707 dishes, 5 identity quarantines. This is ordinary archive refresh, not activation of these candidates.
+
+API health returned HTTP 500 at 2026-12-08T09:13:43Z. Two canceled Vercel production entries for merge 276b645 were observed, no READY entries since Oslo midnight in the listed results. The production release workflow excludes parser-only source/seed changes from its push paths, so the merged parser does not itself invoke the batched release. Manual dispatch target api on main remains required absent a qualifying app change. Do not bypass the staged verification/promotion gate. No restaurant activation in this update.
