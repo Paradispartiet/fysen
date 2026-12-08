@@ -25,7 +25,7 @@
       "derivative": null,
       "activation": false,
       "rights": "pending",
-      "status": "staged original"
+      "status": "staged and verified"
     },
     {
       "slug": "jamals-falafel-gronland-oslo",
@@ -46,7 +46,7 @@
       "derivative": null,
       "activation": false,
       "rights": "pending",
-      "status": "staged original"
+      "status": "staged and verified"
     },
     {
       "slug": "joemi-sushi-wok-lambertseter-oslo",
@@ -67,7 +67,7 @@
       "derivative": null,
       "activation": false,
       "rights": "pending",
-      "status": "staged original"
+      "status": "staged and verified"
     },
     {
       "slug": "noods-klingenberggata-oslo",
@@ -88,7 +88,7 @@
       "derivative": "strict path-only SVG rendered to PNG",
       "activation": false,
       "rights": "pending",
-      "status": "verified artifact awaiting archival"
+      "status": "staged and verified"
     },
     {
       "slug": "kompis-lillo-gard-oslo",
@@ -109,11 +109,17 @@
       "derivative": "strict path-only SVG rendered to PNG",
       "activation": false,
       "rights": "pending",
-      "status": "verified artifact awaiting archival"
+      "status": "staged and verified"
     }
   ],
   "hold": {
     "slug": "pizza-baronen-hauketo-oslo",
     "reason": "Exact catalog match only; external branch address confirmation pending."
+  },
+  "verification": {
+    "fiveCardFiles": 5,
+    "exactIdentities": 5,
+    "combinedCandidates": 45,
+    "activation": false
   }
 }
