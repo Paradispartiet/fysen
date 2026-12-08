@@ -26,12 +26,31 @@ function one(ls:string[],anchor:string,from=0){
 }
 const isk=/^(\d{1,3}(?:\.\d{3})*|\d{1,5})\s*kr\.?$/u;
 const iskValue=(s:string)=>Number(isk.exec(s)?.[1]?.replace(/\./gu,""))*100;
+// Diagnostic only: count exact known food/drink tabs and their declared
+// targets before/after cleaning. Never treat unrelated hidden content as food.
+function bastardPanelDiagnostic(html:string,visible:readonly string[]){
+ const $=load(html);
+ const labels=new Set(["daily","burgers","flatbreads","taco","sharing","sides","desserts","cocktails"]);
+ const controls=$("button,[role='tab']").toArray().flatMap(e=>{
+  const label=norm($(e).text());
+  if(!labels.has(label))return [];
+  const id=$(e).attr("aria-controls");
+  const target=id?$("[id]").filter((_,node)=>$(node).attr("id")===id):null;
+  return [{label,hasControl:Boolean(id),targets:target?.length??0,role:target?.attr("role")??null,
+   hidden:target?.is("[hidden],[aria-hidden='true'],.w-condition-invisible")??false,
+   headings:target?.find("h2,h3,h4").length??0}];
+ }).slice(0,20);
+ return {controls,rawFoodHeadings:$("h3").length,visibleFoodHeadings:visible.filter(l=>l.startsWith("fysenheading3 ")).length,
+  visibleDrinkBoundaries:visible.filter(l=>l.startsWith("fysenheading2 ")&&l.includes("cocktail")).map(l=>l.slice(0,100)).slice(0,8)};
+}
 function bastard(html:string,menu:Menu){
   validate(menu,29);
   const ls=lines(html);
   requireText(ls,"Vegamótastígur 4");
   const start=one(ls,"fysenheading3 the bastard of louisiana");
-  const end=one(ls,"fysenheading2 cocktails on draft",start);
+  const ends=ls.flatMap((v,i)=>i>start&&v==="fysenheading2 cocktails on draft"?[i]:[]);
+  if(ends.length!==1)fail("Cocktail boundary unavailable: "+JSON.stringify(bastardPanelDiagnostic(html,ls)));
+  const end=ends[0]!;
   const scope=ls.slice(start,end);
   const aliases:Record<string,string>={"Fat Bastard Burger":"Fat Bastard 150gr Burger","Double Bastard Burger":"Double Bastard 2×80gr Burger","Fish and chips":"Fish and cips"};
   const priced:{title:string;price:number;detail:string;position:number}[]=[];
@@ -46,7 +65,7 @@ function bastard(html:string,menu:Menu){
       title="";detail=[];
     }else detail.push(line);
   }
-  if(priced.length!==29)fail("Changed number of priced food offers");
+  if(priced.length!==29)fail("Changed number of priced food offers: "+JSON.stringify({expected:29,observed:priced.length,...bastardPanelDiagnostic(html,ls)}));
   // Source order includes the substitution before the remaining main courses.
   const rows=[...menu.items];
   const swap=rows.findIndex(r=>r.name==="Swap fries for salad");
