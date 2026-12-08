@@ -55,6 +55,15 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     if(output) await page.screenshot({path:path.join(output,viewport.name+"-restaurant-profile-fixture.png"),animations:"disabled"});
     await lorry.getByRole("button",{name:"Til alle restauranter"}).click();
     await lorry.waitFor({state:"hidden"});
+    const directorySearch = page.getByRole("searchbox", {name:"Finn spisested"});
+    await directorySearch.fill("Lorry Restaurant");
+    const directoryRow = page.getByRole("button", {name:/Lorry Restaurant.*Parkveien/u});
+    await directoryRow.waitFor({state:"visible"});
+    const directoryLogo = directoryRow.locator("[data-restaurant-list-logo]");
+    await directoryLogo.waitFor({state:"visible"});
+    assert.equal(await directoryLogo.getAttribute("alt"), "");
+    assert.ok(await directoryLogo.evaluate(async image => { await image.decode(); return image.naturalWidth > 0 && getComputedStyle(image).objectFit === "contain"; }));
+    await directorySearch.fill("");
 
     const viet = await open("/restauranter","viet-food-grunerlokka-oslo","Viet Food");
     await viet.getByRole("heading",{name:"Restaurantidentitet ikke avklart"}).waitFor({state:"visible"});
