@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitIskPriceLine,sameReviewedEnglishHeading,fishmarketIndividualStarterBlock,normalizedFoodNumber,hasSalveSetComponents} from "./nordic-visible-price-layout.js";
+import {splitIskPriceLine,sameReviewedEnglishHeading,fishmarketIndividualStarterBlock,normalizedFoodNumber,hasSalveSetComponents,numberedIskPriceMatches} from "./nordic-visible-price-layout.js";
 import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
 describe("Nordic source text layout regressions",()=>{
  it("separates prices attached directly to descriptions without changing amounts",()=>{
@@ -40,6 +40,13 @@ describe("Nordic source text layout regressions",()=>{
    expect(normalizedFoodNumber(name!)).toBe(id);
   }
   for(const name of ["024B Chicken","24BB Chicken","24BChicken","24B 3500","0 Chicken"])expect(()=>normalizedFoodNumber(name)).toThrow();
+ });
+ it("distinguishes a terminal ISK sentence period from a broken amount",()=>{
+  const amounts=(s:string)=>numberedIskPriceMatches(s).map(m=>Number(m[1]!.replace(/\./gu,""))*100);
+  expect(amounts("kr. 3400.")).toEqual([340000]);
+  expect(amounts("kr. 3.400.")).toEqual([340000]);
+  expect(amounts("kr. 3500 beef or lamb kr. 3900 mild")).toEqual([350000,390000]);
+  for(const bad of ["kr. 380 0","kr. 3.40","kr. 3. 400","kr. 3400.50","kr. 189000"])expect(amounts(bad)).toEqual([]);
  });
  it("keeps Salve's exact three components in order even when split over lines",()=>{
   const lines=["salven skagen (l)","katkarapuja","salven silakat (l)","pottuvoita","räiskäle (l)"];
