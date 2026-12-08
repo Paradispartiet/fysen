@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-08",
+  "status": "candidate only; binary transfer pending; no activation",
+  "method": "Originals preserved, alpha cleanup, transparent square canvas, downscale only; ten AVIFs decoded and checked. Two lower-resolution alternatives retained. Full-resolution review pending.",
+  "records": [
+    {
+      "id": "canh-chua-ca",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "df4a0f5ead7a0fedaf403b50c96bdcbb23407a98be6487ab5649ad6b55960cf5",
+      "masterSha256": "d8d1fa602fe2c57d921d11c008056e76756aa33ad8e33c10f4c98cf5a85dd380",
+      "thumbnailSha256": "04fd892b72d03da7de9dbecc67c65bf8ec9216f90e467902917594cf325bb94e",
+      "alternateOriginalSha256": "79b6a39582ba52b6c5077ee1b260ef03826104c40926c77fe2531c0293e3b1b1",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "xoi-ga",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "6220cb46e105f8624ebb0fb6dbe1ce6884d6296a2ebf087dcceb72bb2876ef0c",
+      "masterSha256": "8f3d3e53d01cf9a714fc20f3afa685a3bd398b8e9bee29e86dc8109de9b128c7",
+      "thumbnailSha256": "f9642c75ba50678defdbdfbe0a2e87f237853605eca27a71be3f477bb2e7222c",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "nem-nuong",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "9bb8ee48bffdadc45e2c84ec8d529261196502ccde784cad44b1b1e8d8cf9864",
+      "masterSha256": "5e48d8539064760e8bdebafd8ac213c0fdbacb9ee8ba6da8e10c6d5f5b77c4aa",
+      "thumbnailSha256": "7c547931c1e4fabada7bd86442768e481bf383eac14c59941372a19aa2c776c3",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "che-bap",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "efa324fccb068fa32a9133c4f1c491d50da229bd769e07ea0e572dd0ae9af36a",
+      "masterSha256": "f85f08d23c3c5f524ecf1e4dd5acb78ad225d3c38e17eb1fdfc6e43c27f4e2a1",
+      "thumbnailSha256": "959fedd71de275b834a2637160703b29342a17103ebe5d942712847fb31c691d",
+      "alternateOriginalSha256": "f3951c5be09dc4e72266c2950482b2cb9730f38074021b5f6dac7c1d9a276c06",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "che-chuoi",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "0ec8da5948673db87195fbba537fe1aab246a954c05f60306ffbbf2d270b93c6",
+      "masterSha256": "f23b99538be665668fc5cc10ea36d973d1b990f25b6f54f5551f4406ba10ca09",
+      "thumbnailSha256": "18e1244aca4c8fda5f7372bb8e7644d3d1e58185d6fb8e80d03bf55e691f6975",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    }
+  ]
+}
