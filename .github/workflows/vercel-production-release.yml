@@ -375,7 +375,11 @@ jobs:
           rm -rf .vercel
           pnpm dlx "vercel@$VERCEL_CLI_VERSION" pull --yes --environment=production
           pnpm dlx "vercel@$VERCEL_CLI_VERSION" build --prod
+          # Vercel disables require(ESM) by default even on Node 24. Middie
+          # 9.3.9 requires ESM-only path-to-regexp 9. Enable the documented
+          # runtime compatibility flag for this API deployment only.
           deployment_url="$(pnpm dlx "vercel@$VERCEL_CLI_VERSION" deploy --prebuilt --prod --skip-domain \
+            --env "NODE_OPTIONS=--experimental-require-module" \
             --meta "fysenSourceSha=$SOURCE_SHA" --meta "fysenReleaseMode=$RELEASE_MODE" \
             --meta "fysenReleaseBatch=$GITHUB_RUN_ID")"
           echo "deployment_url=$deployment_url" >> "$GITHUB_OUTPUT"
