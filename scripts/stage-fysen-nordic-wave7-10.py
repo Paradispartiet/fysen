@@ -156,6 +156,7 @@ SCOPE = [
  (9,"knut-regeringsgatan-stockholm","lunch",6),
  (7,"cafe-sorgenfri-brolaeggerstraede-kobenhavn","a-la-carte",23),
  (7,"cafe-sorgenfri-brolaeggerstraede-kobenhavn","christmas",5),
+ (7,"lisa-elmqvist-nybrogatan-stockholm","a-la-carte",77),
  (7,"sea-horse-kapteeninkatu-helsinki","starters",10),
  (7,"sea-horse-kapteeninkatu-helsinki","ordinary-main-courses",11),
  (7,"sea-horse-kapteeninkatu-helsinki","side-dishes",2),
@@ -164,7 +165,7 @@ SCOPE = [
  (24,"hommage-stockholm","a-la-carte",20),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
-HISTORICAL_ONLY = [["konstnarsbaren-smalandsgatan-stockholm","dated-lunch"],["cafe-sorgenfri-brolaeggerstraede-kobenhavn","christmas"],["sea-horse-kapteeninkatu-helsinki","starters"],["sea-horse-kapteeninkatu-helsinki","ordinary-main-courses"],["sea-horse-kapteeninkatu-helsinki","side-dishes"],["sea-horse-kapteeninkatu-helsinki","desserts"],["sea-horse-kapteeninkatu-helsinki","set-menu"],["sturehof-stureplan-stockholm","a-la-carte"],["luzette-centralplan-stockholm","weekly-lunch"],["bistro-bestick-bryggargatan-stockholm","weekday-lunch"],["konstnarsbaren-smalandsgatan-stockholm","weekly-lunch"],["hantverket-sturegatan-stockholm","lunch"],["grodan-grev-ture-stockholm","lunch"],["knut-regeringsgatan-stockholm","lunch"],["bar-blasieholmsgatan-stockholm","weekly-lunch"],["hommage-stockholm","a-la-carte"],["cafe-sorgenfri-brolaeggerstraede-kobenhavn","a-la-carte"],["koefoed-landgreven-kobenhavn","lunch"],["knut-regeringsgatan-stockholm","brunch"],["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
+HISTORICAL_ONLY = [["lisa-elmqvist-nybrogatan-stockholm","a-la-carte"],["konstnarsbaren-smalandsgatan-stockholm","dated-lunch"],["cafe-sorgenfri-brolaeggerstraede-kobenhavn","christmas"],["sea-horse-kapteeninkatu-helsinki","starters"],["sea-horse-kapteeninkatu-helsinki","ordinary-main-courses"],["sea-horse-kapteeninkatu-helsinki","side-dishes"],["sea-horse-kapteeninkatu-helsinki","desserts"],["sea-horse-kapteeninkatu-helsinki","set-menu"],["sturehof-stureplan-stockholm","a-la-carte"],["luzette-centralplan-stockholm","weekly-lunch"],["bistro-bestick-bryggargatan-stockholm","weekday-lunch"],["konstnarsbaren-smalandsgatan-stockholm","weekly-lunch"],["hantverket-sturegatan-stockholm","lunch"],["grodan-grev-ture-stockholm","lunch"],["knut-regeringsgatan-stockholm","lunch"],["bar-blasieholmsgatan-stockholm","weekly-lunch"],["hommage-stockholm","a-la-carte"],["cafe-sorgenfri-brolaeggerstraede-kobenhavn","a-la-carte"],["koefoed-landgreven-kobenhavn","lunch"],["knut-regeringsgatan-stockholm","brunch"],["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
 LABEL = {"dated-lunch":"Datert dagens rett","christmas":"Julemeny – prisobservasjon","weekday-lunch":"Lunsj på hverdager","starters":"Forretter","side-dishes":"Tilbehør","weekly-lunch":"Ukens lunsjretter","holiday-a-la-carte":"À la carte – juleperiode","autumn-theatre-menu":"Høst- og teatermeny","sunday-set-menu":"Søndagsmeny","a-la-carte":"À la carte","a-la-carte-and-set-menus":"À la carte og sammensatte menyer","lunch":"Lunsjmeny","dinner":"Middagsmeny","brunch":"Brunsj","lunch-classics":"Faste lunsjretter","lunch-and-dinner":"Lunsj og middag","set-menu":"Sammensatt meny","children":"Barnemeny","breakfast":"Frokost","dinner-set-menu":"Sammensatt middagsmeny","ordinary-main-courses":"Hovedretter","desserts":"Desserter","lunch-platter":"Lunsjanretning","pizza":"Pizza","dessert":"Dessert","weekday-lunch-buffet":"Lunsjbuffé på hverdager","dinner-and-weekend-buffet":"Middags- og helgebuffé","christmas-lunch-package":"Julemeny","christmas-preorder":"Julemeny med forhåndsbestilling","christmas-dinner":"Julemiddag","christmas-lunch":"Julelunsj","theatre":"Teatermeny","theatre-preorder":"Teatermeny med forhåndsbestilling","thursday-food-package":"Torsdagspakke","seasonal-set-menu":"Sesongmeny","christmas-group-menu":"Julemeny for grupper","bistro":"Bistromeny","dinner-a-la-carte":"À la carte – middag","lunch-buffet":"Lunsjbuffé","christmas-weekend":"Julehelgmeny","weekday-lunch-special":"Dagens lunsj","weekend-brunch":"Helgebrunsj"}
 ZONES = {"ISK":"Atlantic/Reykjavik","EUR":"Europe/Helsinki","DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm"}
 ROW_FIELDS = {"section","name","priceMinor","publishEligible","portion","note","page","variant","number","condition"}
@@ -201,6 +202,8 @@ def review(wave,slug,service,source=None):
         m={"service":service,"source":raw["source"],"items":raw["items"],**{k:raw[k] for k in ("validFrom","validUntil") if k in raw}}
         return r,m,path.name
     path=ROOT/"docs"/f"nordic-wave-{wave}-food-review-2026-12-{'01' if wave<11 else '03'}.json"
+    if slug=="lisa-elmqvist-nybrogatan-stockholm":
+        path=ROOT/"docs/nordic-wave-7-lisa-review-2026-12-08.json"
     if slug=="cafe-sorgenfri-brolaeggerstraede-kobenhavn":
         path=ROOT/"docs/nordic-wave-7-sorgenfri-review-2026-12-08.json"
     if slug=="sea-horse-kapteeninkatu-helsinki":
@@ -298,6 +301,12 @@ def evidence(directory,wave,slug,menu,currency,city):
         require(c.get("url")==menu["corroboratingSource"] and re.fullmatch(r"[0-9a-f]{64}",c.get("rawSha256","")),"Missing corroborating proof")
         ct=datetime.fromisoformat(c["observedAt"].replace("Z","+00:00"))
         require(ct.tzinfo is not None and timedelta(0)<=now-ct<=timedelta(hours=2) and abs(ct-t)<=timedelta(minutes=10),"Corroborating proof stale or incoherent")
+    if slug=="lisa-elmqvist-nybrogatan-stockholm":
+        proof=q.get("identityProof",{})
+        require(q["rawSha256"]==q.get("visualReviewDigest")=="279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54","Unreviewed Lisa PDF digest")
+        require(proof.get("url")==menu.get("sourcePage")=="https://www.lisaelmqvist.se/restaurang/restaurangmeny" and re.fullmatch(r"[0-9a-f]{64}",proof.get("rawSha256","")),"Missing Lisa landing-page identity proof")
+        pt=datetime.fromisoformat(proof["observedAt"].replace("Z","+00:00"))
+        require(pt.tzinfo is not None and timedelta(0)<=now-pt<=timedelta(hours=2) and abs(pt-t)<=timedelta(minutes=10),"Stale Lisa landing proof")
     if slug=="cafe-sorgenfri-brolaeggerstraede-kobenhavn":
         for field,url in (("seasonalSource","https://cafesorgenfri.dk/christmas/"),("identityProof","https://cafesorgenfri.dk/contact/")):
             proof=q.get(field,{})
@@ -349,6 +358,15 @@ def compare(menu,q,count):
     menu_fields,row_fields=review_metadata_fields(q.get("restaurantSlug"),menu["service"])
     require(set(menu)<=menu_fields,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
+    if q.get("restaurantSlug")=="lisa-elmqvist-nybrogatan-stockholm":
+        require(menu["service"]=="a-la-carte" and count==77 and q.get("visualReviewDigest")=="279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54","Unexpected Lisa review")
+        for x in actual:
+            require(x.get("activationBlocked")=="digest-reviewed-pdf-service-availability-unverified" and x.get("page") in (2,3,4,5,6) and not str(x.get("note","")).startswith("Portion label not stated"),"Missing Lisa visual review hold")
+            require(x.get("priceScope")==("total-for-two" if x.get("note")=="Total" else "portion-specific" if x.get("portion") else "individual"),"Missing Lisa price unit")
+            if x["section"]=="Skaldjur": require(x.get("seasonalAvailability")=="subject-to-availability-and-season","Missing shellfish hold")
+            if x.get("note")=="Not Mondays": require(x.get("serviceDays")==[2,3,4,5,6,7],"Missing shrimp weekday restriction")
+            if x.get("note")=="Monday–Friday 11:00–17:00": require(x.get("localService")=={"days":[1,2,3,4,5],"start":"11:00","end":"17:00","timezone":"Europe/Stockholm"},"Missing herring service hours")
+            if x.get("note")=="From 17:00": require(x.get("localService")=={"start":"17:00","timezone":"Europe/Stockholm"},"Missing evening service restriction")
     if q.get("restaurantSlug")=="sea-horse-kapteeninkatu-helsinki":
         counts={"starters":10,"ordinary-main-courses":11,"side-dishes":2,"desserts":7,"set-menu":2}
         require(counts.get(menu["service"])==count and menu["scope"]=="Ordinary food menu observed during Christmas lunch period; availability unverified","Unexpected Sea Horse scope")
