@@ -10,6 +10,7 @@ const approved = [
   { slug: "kanpai-izakaya-oslo", name: "Kanpai Izakaya", address: "Parkveien 1B, 0350 Oslo", website: "https://www.kanpai.no/", url: "https://www.kanpai.no/s/Kanpai-Norsk-211025-New.pdf", minimum: 60, predecessor: "kagayaki-oslo" },
   { slug: "ekebergrestauranten-oslo", name: "Ekebergrestauranten", address: "Kongsveien 15, 0193 Oslo", website: "https://www.ekebergrestauranten.com/", url: "https://www.ekebergrestauranten.com/middagsmeny", minimum: 14, predecessor: null },
   { slug: "brasserie-opera-oslo", name: "Brasserie Opera", address: "Kirsten Flagstads plass 1, 0150 Oslo", website: "https://www.brasserieopera.no/", url: "https://www.brasserieopera.no/meny", minimum: 21, predecessor: null },
+  {"slug":"keyser-social-oslo","name":"Keyser Social","address":"Frognerveien 9C, 0257 Oslo","website":"https://keysersocial.no/","url":"https://keysersocial.no/meny","minimum":10,"predecessor":null},
 ] as const;
 
 // Both independently reviewed restaurants occupy the same Opera House address.
@@ -25,6 +26,7 @@ export function approvedFreeAdmission(entry: Admission): boolean {
     p.url === m.url && m.minimumExpectedItems >= p.minimum &&
     r.city === "Oslo" && r.countryCode === "NO" && m.fetchMode === "http" &&
     m.historicalSnapshotAt === undefined &&
+    (r.slug !== "keyser-social-oslo" || (r.latitude === 59.916527948415386 && r.longitude === 10.715331326795768)) &&
     (r.slug !== "brasserie-opera-oslo" || (r.latitude === operaCoordinates.latitude && r.longitude === operaCoordinates.longitude)) &&
     Number.isFinite(r.latitude) && r.latitude >= 59.7 && r.latitude <= 60.2 &&
     Number.isFinite(r.longitude) && r.longitude >= 10.4 && r.longitude <= 11.1);
@@ -39,6 +41,19 @@ function street(value: string): string {
 function urlKey(value: string): string {
   try { const url = new URL(value); url.hash = ""; return url.href.replace(/\/$/, ""); }
   catch { return value; }
+}
+
+// Do not allow subsequent generic recovery to silently remove Keyser's
+// source-backed ordering restrictions after initial admission.
+export function assertReviewedFreeOrderingConditions(
+  entry: Admission, observations: readonly MenuObservedItem[],
+): void {
+  if (entry.restaurant.slug !== "keyser-social-oslo") return;
+  if (entry.menuSource.url !== "https://keysersocial.no/meny" ||
+      observations.length === 0 || observations.some(item =>
+        item.description !== "À la carte mandag–onsdag. Torsdag–lørdag kun smaksmenyer; søndag omakase.")) {
+    throw new Error("Quality check rejected updated menu: Keyser requires the source-backed ordering restriction");
+  }
 }
 
 // Only called after fresh extraction and quality checks. Preserve every
@@ -57,6 +72,7 @@ export function appendReviewedFreeAdmission(
         !Number.isSafeInteger(item.priceMinor) || item.priceMinor < 0)) {
     throw new Error("Admission requires a complete priced NOK menu");
   }
+  assertReviewedFreeOrderingConditions(entry, observations);
   if (index.sources.some(source => urlKey(source[1]) === urlKey(m.url))) {
     throw new Error("Admission source already belongs to a public identity");
   }
