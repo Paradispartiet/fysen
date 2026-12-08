@@ -6,6 +6,17 @@ describe("held Nordic source diagnostics",()=>{
   const d=rostHoursDiagnostic("Monday – Sunday // 08:00AM – 18:00PM","Every day 10:00AM - 18:00PM");
   expect(d).toEqual({locationHours:"08:00-18:00",homepageHours:"10:00-18:00",status:"conflicting-official-hours",canonicalAddress:"unverified",foodServiceHours:"unverified",activationAllowed:false});
  });
+ it("recognizes the actual compact homepage opening-hours sentence",()=>{
+  const d=rostHoursDiagnostic("Monday – Sunday // 08:00AM – 18:00PM","We are open! Every day from 10-18!");
+  expect(d.homepageHours).toBe("10:00-18:00");
+  expect(d.status).toBe("conflicting-official-hours");
+  expect(d.activationAllowed).toBe(false);
+ });
+ it("does not treat a bare numeric range or partial hour as opening hours",()=>{
+  for(const text of ["Menu items 10-18","Every day from 10-180","Every day from 10-18:30"]){
+   expect(rostHoursDiagnostic("08:00AM – 18:00PM",text).homepageHours).toBeNull();
+  }
+ });
  it("does not fabricate missing homepage hours",()=>{
   const d=rostHoursDiagnostic("08:00AM - 18:00PM","Open daily");
   expect(d.homepageHours).toBeNull();
