@@ -45,6 +45,29 @@ function kryp(html:string,m:Menu){
  assert(items.length===17,"Incomplete Kryp In scope");
  return {items:items.map(r=>({...r,venueHours:{timezone:"Europe/Stockholm",weekdays:"17:00-23:00",weekend:"16:00-23:00"},kitchenHours:"unverified"})),held:[]};
 }
+// Diagnose missing section boundaries without accepting unverified hidden
+// content or logging the full document. Compare raw and cleaned DOM shapes.
+function luzetteBoundaryDiagnostic(html:string){
+ const known=new Set(["veckans rätt","frukostmeny","snacks","förrätter","varmrätter","desserter","champagne"]);
+ function summarize($:ReturnType<typeof load>){
+  const headings=$("h1,h2,h3,h4,h5,h6").toArray().flatMap(e=>{
+   const title=norm($(e).text());
+   if(!known.has(title)&&!/^plat du jour v\.\s*\d{1,2}$/u.test(title))return [];
+   const li=$(e).closest("li"),ancestors=$(e).parents();
+   return [{title,tag:e.tagName,inListItem:li.length===1,leafListItem:li.length===1&&li.find("li").length===0,hiddenAncestors:ancestors.filter("[hidden],[aria-hidden='true'],.w-condition-invisible").length,tabpanelAncestors:ancestors.filter("[role='tabpanel']").length}];
+  });
+  const tabs=$("button,[role='tab']").toArray().flatMap(e=>{
+   const label=norm($(e).text());
+   if(!["lunchmeny","frukostmeny","kvällsmeny","dryckesmeny"].includes(label))return [];
+   const control=$(e).attr("aria-controls");
+   // Count matching IDs by equality rather than interpreting them as selectors.
+   const targets=control?$("[id]").filter((_,node)=>$(node).attr("id")===control):null;
+   return [{label,hasControl:Boolean(control),targetCount:targets?.length??0,targetListItems:targets?.find("li").length??0}];
+  });
+  return {headings:headings.slice(0,40),tabs:tabs.slice(0,20),listItems:$("li").length};
+ }
+ return {before:summarize(load(html)),after:summarize(clean(html))};
+}
 type Entry={section:string;text:string};
 function luzette(html:string,menus:Menu[],observedAt:string){
  const shared=unique(menus,m=>m.service==="lunch-and-dinner","shared"),lunch=unique(menus,m=>m.service==="lunch","lunch"),dinner=unique(menus,m=>m.service==="dinner","dinner"),breakfast=unique(menus,m=>m.service==="breakfast","breakfast"),weekly=unique(menus,m=>m.service==="weekly-lunch","weekly");
@@ -58,7 +81,10 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   return {header,text:norm(c.text())};
  });
  const a=raw.findIndex(x=>x.header==="veckans rätt"),b=raw.findIndex((x,i)=>i>a&&x.header==="frukostmeny"),c=raw.findIndex((x,i)=>i>b&&x.header==="snacks"),d=raw.findIndex((x,i)=>i>c&&x.header==="champagne");
- assert(a>=0&&a<b&&b<c&&c<d,"Changed service boundaries: "+JSON.stringify({weekly:a,breakfast:b,dinner:c,drinks:d}));
+ if(!(a>=0&&a<b&&b<c&&c<d)){
+  console.error("Luzette boundary diagnostic: "+JSON.stringify(luzetteBoundaryDiagnostic(html)));
+  throw new Error("Changed service boundaries: "+JSON.stringify({weekly:a,breakfast:b,dinner:c,drinks:d}));
+ }
  function entries(slice:typeof raw):Entry[]{
   let section="";const out:Entry[]=[];
   for(const e of slice){if(e.header)section=e.header;if(e.text)out.push({section,text:e.text});}
