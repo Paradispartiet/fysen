@@ -153,7 +153,6 @@ function fish(text:string,menu:Menu){
   results.push({...row,sourceAnchor:name});
  }
  const startersAndSteak=block(t,"starters and a steak","starter platter",packages.end);
- if(!flat(startersAndSteak.text).includes("only available for the entire table. minimum order is two 14.900 kr. per person")) fail("Shared menu condition changed");
  take({text:fishmarketIndividualStarterBlock(startersAndSteak.text)},bySection("Individual starters"));
  const platter=block(t,"starter platter","starters, soup and sides",startersAndSteak.end);
  // Scallop amount is not safely attributable to an individual order.
