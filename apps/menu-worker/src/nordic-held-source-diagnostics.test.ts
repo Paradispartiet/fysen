@@ -43,3 +43,18 @@ describe("held Nordic source diagnostics",()=>{
   expect(()=>hermansChristmasDiagnostic("invalidZ")).toThrow();
  });
 });
+
+describe("strict Nordic diagnostic evidence boundaries",()=>{
+ it("does not recognize a partial clock inside a malformed value",()=>{
+  const d=rostHoursDiagnostic("108:00AM - 18:00PM","110:00AM - 18:00PM");
+  expect(d.locationHours).toBeNull();
+  expect(d.homepageHours).toBeNull();
+  expect(d.activationAllowed).toBe(false);
+ });
+ it("rejects invalid calendar dates rather than rolling into the next month",()=>{
+  for(const stamp of ["2026-02-30T12:00:00Z","2026-04-31T12:00:00+01:00","2026-12-17T24:00:00Z"]){
+   expect(()=>hermansChristmasDiagnostic(stamp)).toThrow();
+  }
+  expect(hermansChristmasDiagnostic("2024-02-29T12:00:00Z").observationLocalDate).toBe("2024-02-29");
+ });
+});
