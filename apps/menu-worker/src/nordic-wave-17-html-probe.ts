@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
+import {independentServiceResults,twoMealRequirements} from "./nordic-service-layout.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -121,7 +122,7 @@ function elite(html:string,menus:Menu[],observedAt:string){
  if(out.size!==31)throw new Error("Incomplete Elite review: "+out.size);
  return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,validFrom:m.validFrom,validUntil:m.validUntil,priceScope:r.section==="Menut"?"three-course-total":r.note==="Supplement"?"supplement":r.portion?"portion-specific":"individual",possibleEntranceServiceFeeMinor:300,...(m.service==="children"?{ageLimit:"not-stated"}:{seasonalLunchException:"2026-12-07/2026-12-18-review-required"})}))}));
 }
-function oscar(lunchHtml:string,dinnerHtml:string,menus:Menu[]){
+function oscar(lunchHtml:string|null,dinnerHtml:string|null,menus:Menu[]){
  const shared=unique(menus,m=>m.service==="lunch-and-dinner","shared"),l=unique(menus,m=>m.service==="lunch","lunch"),d=unique(menus,m=>m.service==="dinner","dinner");
  validate(shared,36);validate(l,4);validate(d,5);
  function read(html:string,service:"lunch"|"dinner",extra:Menu){
@@ -169,23 +170,56 @@ function oscar(lunchHtml:string,dinnerHtml:string,menus:Menu[]){
   if(out.size!==shared.items.length+extra.items.length)throw new Error("Incomplete Oscar service");
   return out;
  }
- const a=read(lunchHtml,"lunch",l),b=read(dinnerHtml,"dinner",d);
- if(shared.items.some(r=>!a.has(r)||!b.has(r)))throw new Error("Shared price discrepancy");
- return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.portion==="2 pcs"?"combined-nonsharing-offer":r.portion==="6 pcs"?"combined-sharing-platter":r.portion==="1 pc"?"per-piece":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),localService:m===l?{start:"12:00",end:"unverified"}:m===d?{start:"16:00",end:"22:00"}:{lunchStart:"12:00",dinnerStart:"16:00",dinnerEnd:"22:00"}}))}));
+ const {passed,failed}=independentServiceResults([
+  {id:"lunch",run:()=>{if(lunchHtml===null)throw new Error("Lunch source unavailable");return read(lunchHtml,"lunch",l);}},
+  {id:"dinner",run:()=>{if(dinnerHtml===null)throw new Error("Dinner source unavailable");return read(dinnerHtml,"dinner",d);}}
+ ]);
+ const errors:{service:string;error:string}[]=[];
+ const services=menus.filter(m=>{
+  const required=twoMealRequirements(m.service);
+  const missing=required.filter(k=>!passed.has(k));
+  if(missing.length){
+   errors.push({service:m.service,error:missing.map(k=>k+": "+(failed.get(k)??"missing proof")).join("; ")});
+   return false;
+  }
+  if(!required.every(k=>m.items.every(r=>passed.get(k)!.has(r)))){
+   errors.push({service:m.service,error:"Incomplete independently reviewed meal rows"});
+   return false;
+  }
+  return true;
+ }).map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.portion==="2 pcs"?"combined-nonsharing-offer":r.portion==="6 pcs"?"combined-sharing-platter":r.portion==="1 pc"?"per-piece":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),localService:m===l?{start:"12:00",end:"unverified"}:m===d?{start:"16:00",end:"22:00"}:{lunchStart:"12:00",dinnerStart:"16:00",dinnerEnd:"22:00"}}))}));
+ return {services,errors};
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-17-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")throw new Error("Invalid review status");
  const client=new HttpMenuClient();
  const fetch=async(url:string)=>{const r=await client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});if(r.kind!=="content")throw new Error("Source unavailable: "+url);return r;};
- const restaurants=[],errors:{restaurantSlug:string;error:string}[]=[];
+ const restaurants=[],errors:{restaurantSlug:string;service?:string;error:string}[]=[];
  const specs=[{slug:"kaffi-loki-reykjavik",currency:"ISK",url:"https://loki.is/menu"},{slug:"elite-etelainen-hesperiankatu-helsinki",currency:"EUR",url:"https://elite.fi/a-la-carte/"},{slug:"cafe-oscar-bredgade-kobenhavn",currency:"DKK",url:"https://www.cafeoscar.dk/frokost"}];
  for(const s of specs){
   try{
    const r=unique(review.restaurants,r=>r.restaurantSlugCandidate===s.slug&&r.currency===s.currency,s.slug);
+   if(s.slug==="cafe-oscar-bredgade-kobenhavn"){
+    const url="https://www.cafeoscar.dk/aften-menu";
+    if(r.menus.some(m=>m.source!==(m.service==="dinner"?url:s.url)))throw new Error("Unexpected Oscar source");
+    const tryFetch=async(u:string)=>{try{return await fetch(u);}catch{return null;}};
+    const lunch=await tryFetch(s.url),dinner=await tryFetch(url);
+    const result=oscar(lunch?.body??null,dinner?.body??null,r.menus);
+    for(const e of result.errors)errors.push({restaurantSlug:s.slug,...e});
+    for(const service of result.services){
+     const source=service.service==="dinner"?dinner:lunch;
+     if(!source)throw new Error("Missing verified meal source");
+     if(service.service==="lunch-and-dinner"&&!dinner)throw new Error("Missing shared meal corroboration");
+     restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,
+      sourceUrl:service.service==="dinner"?url:s.url,observedAt:source.fetchedAt,rawSha256:source.rawSha256,
+      ...(service.service==="lunch-and-dinner"&&dinner?{corroboration:{url,observedAt:dinner.fetchedAt,rawSha256:dinner.rawSha256}}:{}),
+      availability:"service-calendar-unverified",...service});
+    }
+    continue;
+   }
    const response=await fetch(s.url);
    let services;
-   let corroboration;
    let identityProof:{url:string;observedAt:string;rawSha256:string}|undefined;
    if(s.currency==="ISK"){
     const url="https://loki.is/";const page=await fetch(url);
@@ -194,13 +228,8 @@ async function main(){
     const m=unique(r.menus,m=>m.service==="a-la-carte"&&m.source===s.url,"Loki source");services=[{service:m.service,items:loki(response.body,m).map(row=>({...row,identityReview:"official-address-observed"}))}];
    }
    else if(s.currency==="EUR"){if(r.menus.some(m=>m.source!==s.url))throw new Error("Unexpected Elite source");services=elite(response.body,r.menus,response.fetchedAt);}
-   else{
-    const url="https://www.cafeoscar.dk/aften-menu";
-    if(r.menus.some(m=>m.source!==(m.service==="dinner"?url:s.url)))throw new Error("Unexpected Oscar source");
-    const dinner=await fetch(url);corroboration={url,observedAt:dinner.fetchedAt,rawSha256:dinner.rawSha256};
-    services=oscar(response.body,dinner.body,r.menus);
-   }
-   for(const service of services)restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:service.service==="dinner"&&corroboration?corroboration.url:s.url,observedAt:service.service==="dinner"&&corroboration?corroboration.observedAt:response.fetchedAt,rawSha256:service.service==="dinner"&&corroboration?corroboration.rawSha256:response.rawSha256,...(service.service==="lunch-and-dinner"?{corroboration}:{}),availability:"service-calendar-unverified",...(identityProof?{identityProof}:{}),...service});
+   else throw new Error("Unexpected source currency");
+   for(const service of services)restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:s.url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...(identityProof?{identityProof}:{}),...service});
   }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
  }
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
