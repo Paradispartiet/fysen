@@ -736,6 +736,43 @@ def stage(base,target,reviewed,menus,omitted=None):
     proc=subprocess.run(["node",str(ROOT/"scripts/verify-fysen-nordic-staged-menu.mjs"),str(base),str(target)],cwd=ROOT,capture_output=True,text=True,timeout=300)
     require(proc.returncode==0,"Reader verification failed: "+(proc.stderr or proc.stdout)[-2000:])
 
+def reader_progress(groups,expected,staged,partial_staged):
+    """Separate reader proof from aggregate staging and publication authority."""
+    aggregate=isolated=unresolved=0
+    seen=set()
+    pending=[]
+    for group in groups:
+        key=(group["wave"],group["restaurantSlug"])
+        require(key not in seen,"Repeated reader group")
+        seen.add(key)
+        count=group["expectedOffers"]
+        require(type(count) is int and count>0,"Invalid expected reader count")
+        status=group["status"]
+        if status=="staged-reader-verified-not-published":
+            verified=count
+            aggregate+=count
+        elif status=="partial-reader-verified-isolated-not-published":
+            verified=group["partialOffers"]
+            require(type(verified) is int and 0<verified<count,"Invalid isolated reader count")
+            require(sum(x["offers"] for x in group["omittedServices"])==count-verified,"Omitted scope count mismatch")
+            isolated+=verified
+        elif status=="held":
+            verified=0
+        else:
+            raise ValueError("Unexpected reader status: "+str(status))
+        remaining=count-verified
+        unresolved+=remaining
+        if remaining:
+            pending.append({"wave":key[0],"restaurantSlug":key[1],"readerVerifiedOffers":verified,
+                            "unresolvedReaderOffers":remaining,"services":group["services"],
+                            **({"omittedServices":group["omittedServices"]} if group.get("omittedServices") else {}),
+                            **({"reason":group["reason"]} if group.get("reason") else {})})
+    require(aggregate==staged and isolated==partial_staged and aggregate+isolated+unresolved==expected,"Reader coverage reconciliation failed")
+    return {"readerVerifiedOffers":aggregate+isolated,"unresolvedReaderOffers":unresolved,
+            "readerVerifiedInAggregate":aggregate,"readerVerifiedInIsolation":isolated,
+            "unresolvedRestaurantGroups":len(pending),
+            "readerPriorityQueue":sorted(pending,key=lambda x:(-x["unresolvedReaderOffers"],x["wave"],x["restaurantSlug"]))}
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ("archive","evidence","output"): p.add_argument(arg,type=Path)
@@ -788,7 +825,8 @@ def main():
             if target.exists(): target.rename(out/("rejected-"+slug))
         results.append(record)
     expected=sum(x[3] for x in SCOPE)
-    summary={"status":"staging-not-published" if staged==expected else "partial-staging-not-published","publication":"none","activationAllowed":False,"expectedOffers":expected,"stagedOffers":staged,"isolatedPartialOffers":partial_staged,"heldOffers":expected-staged,"baseArchiveSha256":meta["sha256"],"finalCandidate":current.name if current!=base else None,"groups":results}
+    progress=reader_progress(results,expected,staged,partial_staged)
+    summary={"status":"staging-not-published" if staged==expected else "partial-staging-not-published","publication":"none","activationAllowed":False,"expectedOffers":expected,"stagedOffers":staged,"isolatedPartialOffers":partial_staged,"heldOffers":expected-staged,"baseArchiveSha256":meta["sha256"],"finalCandidate":current.name if current!=base else None,"groups":results,**progress}
     write(out/"summary.json",summary)
     print(json.dumps(summary,ensure_ascii=False))
     if staged!=expected: raise SystemExit(1)
