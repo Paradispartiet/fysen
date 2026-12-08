@@ -70,6 +70,18 @@ describe("Sea Horse independent source evidence",()=>{
    for(const r of m.items)expect(actual).toContainEqual(expect.objectContaining(r));
   }
  });
+ it("accepts the reviewed Finnish compound with typographic dash and exact prices",()=>{
+  for(const dash of ["-","–","—"]){
+   const changed=fixture.replace("Alku - ja","Alku "+dash+" ja").replace("55 €","55€");
+   expect(seaHorseScope(changed,"set-menu",rows("set-menu"))).toHaveLength(2);
+  }
+  for(const changed of [
+   fixture.replace("kasvisannos 50€","kasvisannos 50€ / 55€"),
+   fixture.replace("kasvisannos 50€","kasvisannos 50,50€"),
+   fixture.replace("Alku - ja pääruokana","Pääruokana"),
+   fixture.replace("MENU SEA HORSE 55 €","MENU SEA HORSE 56 €")
+  ])expect(()=>seaHorseScope(changed,"set-menu",rows("set-menu"))).toThrow();
+ });
  it("rejects changed food amounts, missing portion labels, conflicts and missing conditions",()=>{
   const cases=[
    ["starters","Samettinen metsäsienikeitto 10€","Samettinen metsäsienikeitto 11€"],
