@@ -46,7 +46,13 @@ function verify(ls:string[],rows:Row[]){
  assert(new Set(rows.map(r=>r.section+"|"+r.name)).size===45,"Duplicate reviewed row");
  for(const [s,n] of Object.entries(counts))assert(rows.filter(r=>r.section===s).length===n,"Changed section scope "+s);
  const full=ls.join(" ");
- need(full,"kajplats 464 stockholm");
+ // Preserve the identity requirement. On failure, report only bounded
+ // address/contact candidates from the food page, not the entire PDF.
+ assert(full.includes("kajplats 464 stockholm"),"Missing PDF address evidence: "+JSON.stringify({
+  addressLines:ls.filter(v=>/kajplats|stockholm|mälarstrand/u.test(v)).slice(0,10).map(v=>v.slice(0,140)),
+  hasBerth:full.includes("kajplats 464"),hasCity:full.includes("stockholm"),
+  hasRestaurantContact:full.includes("reservation@trattorian.se")
+ }));
  for(const s of ["piccolo","antipasti","secondi","pizza","contorni","dolci"])need(full,s);
  assert(/pasta\s*&\s*risot\s*to/u.test(full),"Missing pasta section");
  const used=new Set<number>();
@@ -102,7 +108,11 @@ async function main(){
  const full=norm(extractHtmlVisibleText(page.body));need(full,"Norr Mälarstrand");need(full,"kajplats 464");need(full,"112 20 Stockholm");
  const $=load(page.body);
  const links=new Set($("a[href]").toArray().flatMap(e=>/^[áàa] la carte$/u.test(norm($(e).text()))?[canon(new URL($(e).attr("href")!,landing).href)]:[]));
- assert(links.size===1&&links.has(canon(source)),"Current official menu link changed");
+ assert(links.size===1&&links.has(canon(source)),"Current official menu link changed: "+JSON.stringify({
+  linkCount:links.size,reviewedLinkPresent:links.has(canon(source)),
+  candidates:[...links].slice(0,4).map(v=>{const u=new URL(v);return {origin:u.origin,path:u.pathname.slice(0,240)};}),
+  landingRawSha256:page.rawSha256
+ }));
  const response=await fetch(source);
  const items=verify(await foodPage(response.bodyBytes),m.items);
  console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,sourcePage:landing,observedAt:response.fetchedAt,rawSha256:response.rawSha256,landingRawSha256:page.rawSha256,availability:"holiday-and-service-calendar-unverified",items}],excluded:["PDF page 2: beverages","Sgroppino","wine pairing"],errors:[]},null,2));
