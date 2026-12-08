@@ -126,5 +126,31 @@ class ReviewMetadataTests(unittest.TestCase):
         self.assertEqual(len(unresolved["items"]),10)
         self.assertTrue(all("Portion label not stated" in r["note"] for r in unresolved["items"]))
 
+    def test_reader_progress_does_not_count_isolated_offers_as_unverified(self):
+        progress=stage["reader_progress"]
+        groups=[
+            {"wave":7,"restaurantSlug":"full","services":["lunch"],"expectedOffers":77,"status":"staged-reader-verified-not-published"},
+            {"wave":7,"restaurantSlug":"partial","services":["starters","set-menu"],"expectedOffers":32,"status":"partial-reader-verified-isolated-not-published","partialOffers":30,"omittedServices":[{"service":"set-menu","offers":2}]},
+            {"wave":10,"restaurantSlug":"held","services":["lunch","dinner"],"expectedOffers":61,"status":"held","reason":"Source changed"},
+        ]
+        result=progress(groups,170,77,30)
+        self.assertEqual(result["readerVerifiedOffers"],107)
+        self.assertEqual(result["unresolvedReaderOffers"],63)
+        self.assertEqual(result["readerVerifiedInAggregate"],77)
+        self.assertEqual(result["readerVerifiedInIsolation"],30)
+        self.assertEqual(result["unresolvedRestaurantGroups"],2)
+        self.assertEqual([r["restaurantSlug"] for r in result["readerPriorityQueue"]],["held","partial"])
+        for expected,staged,isolated in [(171,77,30),(170,78,30),(170,77,31)]:
+            with self.assertRaises(ValueError):
+                progress(groups,expected,staged,isolated)
+        with self.assertRaises(ValueError):
+            progress(groups+[groups[0]],247,154,30)
+        with self.assertRaises(ValueError):
+            progress([groups[0],dict(groups[1],partialOffers=32),groups[2]],170,77,32)
+        with self.assertRaises(ValueError):
+            progress([groups[0],dict(groups[1],omittedServices=[{"service":"set-menu","offers":1}]),groups[2]],170,77,30)
+        with self.assertRaises(ValueError):
+            progress([groups[0],groups[1],dict(groups[2],status="published")],170,77,30)
+
 if __name__=="__main__":
     unittest.main()
