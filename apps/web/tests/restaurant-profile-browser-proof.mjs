@@ -35,6 +35,18 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     const logo = lorry.getByRole("img",{name:"Lorry Restaurant – logo"});
     await logo.waitFor({state:"visible"});
     assert.ok(await logo.evaluate(async image => {await image.decode(); return image.naturalWidth > 0;}));
+    const artworkStyle = await logo.evaluate(image => {
+      const style = getComputedStyle(image);
+      const box = image.getBoundingClientRect();
+      const parent = image.parentElement.getBoundingClientRect();
+      return { fit: style.objectFit, position: style.objectPosition, width: box.width, height: box.height, withinParent: box.left >= parent.left && box.right <= parent.right + 1, background: getComputedStyle(image.parentElement).backgroundColor };
+    });
+    assert.equal(artworkStyle.fit, "contain");
+    assert.equal(artworkStyle.position, "50% 50%");
+    assert.ok(artworkStyle.width >= 160 && artworkStyle.height >= 80, JSON.stringify(artworkStyle));
+    assert.ok(artworkStyle.withinParent, JSON.stringify(artworkStyle));
+    assert.equal(artworkStyle.background, "rgb(18, 18, 18)");
+
     assert.ok(await lorry.getByRole("region",{name:"Restaurantens visuelle identitet"}).locator("figcaption").count());
     const menu = lorry.getByRole("region",{name:"Registrert meny"});
     await menu.getByText("Grillet laks",{exact:true}).waitFor({state:"visible"});
