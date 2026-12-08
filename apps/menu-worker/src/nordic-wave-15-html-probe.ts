@@ -1,5 +1,6 @@
 import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
+import {rostHoursDiagnostic} from "./nordic-held-source-diagnostics.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -39,10 +40,11 @@ function exactPrices(scope:string[],rows:Row[],name:(r:Row)=>string,parse:(s:str
  if(out.length!==rows.length)fail("Incomplete section");
  return out;
 }
-function rost(html:string,m:Menu,location:string){
+function rost(html:string,m:Menu,location:string,homepage:string){
  validate(m,11);
  const ls=lines(html),loc=lines(location).join(" ");
- need(loc,"Old Harbour in Reykjavik");need(loc,"Monday - Sunday // 08:00AM - 18:00PM");
+ need(loc,"Old Harbour in Reykjavik");
+ const hours=rostHoursDiagnostic(loc,lines(homepage).join(" "));
  need(ls.join(" "),"Ask our staff for Soup of the day");
  const sections=["Sourdough Sandwiches","Our Specials","Soup","Baked Goods"];
  const out=[];
@@ -55,7 +57,7 @@ function rost(html:string,m:Menu,location:string){
   if(scope.filter(v=>isk(v)!==null).length!==expected)fail("Unexpected priced offer in "+s);
   out.push(...result);
  }
- return out.map(r=>({...r,priceScope:"individual",dailySelection:r.name==="Soup of the day"||r.name==="Cake of the day",branchApplicability:"exact-address-review-required",venueHours:{start:"08:00",end:"18:00",timezone:"Atlantic/Reykjavik"},foodServiceHours:"unverified"}));
+ return out.map(r=>({...r,priceScope:"individual",dailySelection:r.name==="Soup of the day"||r.name==="Cake of the day",branchApplicability:"exact-address-review-required",hoursDiagnostic:hours,foodServiceHours:"unverified",activationBlocked:"canonical-address-and-official-hours-review-required"}));
 }
 function nokka(html:string,m:Menu,observedAt:string){
  const ls=lines(html),full=ls.join(" ");
@@ -177,14 +179,18 @@ async function main(){
    if(!response){response=await fetch(s.source);cache.set(s.source,response);}
    if(response.kind!=="content")throw new Error("Source unavailable");
    let items;
+   let identityDiagnostic:object|undefined;
    if(s.currency==="ISK"){
     const loc=await fetch("https://reykjavikrost.is/location/");
     if(loc.kind!=="content")throw new Error("Location source unavailable");
-    items=rost(response.body,m,loc.body);
+    const home=await fetch("https://reykjavikrost.is/");
+    if(home.kind!=="content")throw new Error("Homepage source unavailable");
+    items=rost(response.body,m,loc.body,home.body);
+    identityDiagnostic={location:{url:"https://reykjavikrost.is/location/",observedAt:loc.fetchedAt,rawSha256:loc.rawSha256},homepage:{url:"https://reykjavikrost.is/",observedAt:home.fetchedAt,rawSha256:home.rawSha256},activationAllowed:false};
    }else if(s.currency==="EUR")items=nokka(response.body,m,response.fetchedAt);
    else if(s.currency==="DKK")items=barners(response.body,m,response.fetchedAt);
    else items=kajsa(response.body,m);
-   restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service:s.service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items});
+   restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service:s.service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...(identityDiagnostic?{identityDiagnostic}:{}),items});
   }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:s.service,error:error instanceof Error?error.message:String(error)});}
  }
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
