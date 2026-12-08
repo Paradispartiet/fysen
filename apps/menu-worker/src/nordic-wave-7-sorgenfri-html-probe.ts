@@ -98,7 +98,7 @@ function selfTest(rows: readonly Row[]) {
 }
 
 async function main() {
-  const review = JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-7-food-review-2026-12-01.json", import.meta.url), "utf8")) as Review;
+  const review = JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-7-sorgenfri-review-2026-12-08.json", import.meta.url), "utf8")) as Review;
   const restaurant = review.restaurants.find(r => r.restaurantSlugCandidate === slug);
   if (!restaurant || restaurant.currency !== "DKK" || review.status !== "manual-source-review-only-not-production") throw new Error("Review identity mismatch");
   const ordinary = restaurant.menus.find(m => m.service === "a-la-carte");
