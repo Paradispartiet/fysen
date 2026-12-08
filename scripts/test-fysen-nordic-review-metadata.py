@@ -69,5 +69,16 @@ class ReviewMetadataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             stage["compare"](dict(menu,scope="unknown"),proof,4)
 
+    def test_kb_dated_lunch_requires_same_day_and_hold(self):
+        slug="konstnarsbaren-smalandsgatan-stockholm"
+        _,menu,_=stage["review"](13,slug,"dated-lunch")
+        day=menu["validFrom"]
+        proof={"restaurantSlug":slug,"observedAt":day+"T12:00:00Z","items":[dict(r,validFrom=day,validUntil=day,activationBlocked="daily-special-observation-not-current-availability") for r in menu["items"]]}
+        self.assertEqual(stage["compare"](menu,proof,1),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,observedAt="2026-12-09T12:00:00Z"),1)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,items=[dict(proof["items"][0],activationBlocked="")]),1)
+
 if __name__=="__main__":
     unittest.main()
