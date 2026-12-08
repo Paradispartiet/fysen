@@ -175,5 +175,25 @@ class ReviewMetadataTests(unittest.TestCase):
             reasons[group["reason"]]=reasons.get(group["reason"],0)+group["offers"]
         self.assertEqual(reasons,report["outsideAllThreePlansByReason"])
 
+    def test_manual_hold_snapshot_preserves_distinction_between_index_and_reader(self):
+        snapshot=json.loads((ROOT/"docs/nordic-outside-three-plans-review-2026-12-08.json").read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["status"],"manual-hold-reconciliation-not-production")
+        self.assertEqual(snapshot["publication"],"none")
+        self.assertIs(snapshot["activationAllowed"],False)
+        groups=snapshot["groups"]
+        inv=snapshot["inventory"]
+        keys=[(g["wave"],g["slug"],g["service"],g["source"]) for g in groups]
+        self.assertEqual(len(keys),len(set(keys)))
+        self.assertEqual(sum(g["offers"] for g in groups),inv["outsideAllThreePlans"])
+        self.assertEqual(inv["reviewed"],inv["coveredByThreePlans"]+inv["outsideAllThreePlans"])
+        excluded=[g for g in groups if g.get("disposition")=="intentional-exclusion"]
+        self.assertEqual(sum(g["offers"] for g in excluded),inv["intentionalExclusion"])
+        self.assertEqual(inv["unresolved"],inv["outsideAllThreePlans"]-inv["intentionalExclusion"])
+        self.assertTrue(all(g["hold"] for g in groups))
+        brass=next(g for g in groups if g["slug"]=="brass-laugavegur-reykjavik")
+        self.assertEqual(brass["indexedTextPriceMatches"],brass["offers"])
+        self.assertEqual(brass["directReaderPriceMatches"],0)
+        self.assertIn("indexed-price-evidence-not-direct-reader-proof",brass["hold"])
+
 if __name__=="__main__":
     unittest.main()
