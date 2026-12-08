@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-08",
+  "status": "candidate only; no binary transfer or activation",
+  "method": "Original PNGs preserved. Transparent preview inspected. Alpha <=3 cleared and >=250 made opaque; crop transparent margins, downscale only, center on square transparent canvas. Ten AVIF derivatives decoded and checked for dimensions and alpha extrema. Full resolution QA pending.",
+  "records": [
+    {
+      "id": "banh-hoi-thit-nuong",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "e8c3ef5fe65cac8382f5cba1b5c365ac683dbbcb10050ea2a01be1010c50d39b",
+      "masterSha256": "040041f1c39e71f6b376ae8e90b3673aa3c6c2d37790e5cbbd37e59b64d3408a",
+      "thumbnailSha256": "4fa69ce443b9707cd24335d47cfb0795608e8677f0f926fca3d1cbb7a46a4341",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "mi-quang",
+      "nativeSize": [
+        1262,
+        1246
+      ],
+      "originalSha256": "77d4ca8ac4a9b1ef9b5ce15aa8abec4df877fc15ae41eb71f4259b6d6bc9a65e",
+      "masterSha256": "db7ad61b8de42cb221687e7bfcfeb23308c73a4821b5faabc5853aa3596f165d",
+      "thumbnailSha256": "1555b52cab2fc2c2f395311cec00a91bde1fb013c9766af35a398ccc507b01aa",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "papa-a-la-huancaina",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "ed51f54d1aa1b310d3ffc4d6fe0488d8bb74756605d52f4b61518052e14c8618",
+      "masterSha256": "f2d88b0de3e79937688e1709b7050b9600e6bb2286e893b712d2ac38ee374227",
+      "thumbnailSha256": "dd7e6bb9be7caaf38bc4bb841fef0ee0cb88509dd2c93b3bf1e3dee2733ab23b",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "causa",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "e32cf09d768a680fbc13cd71a03405f435697c0ef9369ce03830c284bc7d42a6",
+      "masterSha256": "22c9edd0b0d527a4d42152793b1fd5580674dcf89ae31a56bef5de036c40b838",
+      "thumbnailSha256": "b6ece5dc4be903fdfc51e0a172955862307b505dff9a0efacb6215ca12c07697",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-khot",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "5d7e69e564926f6d53adb61cab2cd7234497bafe52ec858018de7a6602bb2085",
+      "masterSha256": "d22a470dace329f13fffd0110c32bea3fede6e9a4f626a28fbbd0bf9145da993",
+      "thumbnailSha256": "ef827ffba622099cd27ce4b43a8267f2a1454388e1211f55cc8675aece6a6af1",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    }
+  ]
+}

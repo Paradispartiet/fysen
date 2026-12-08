@@ -299,6 +299,11 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
     region: "Polen",
     explorerPriority: 80,
   },
+  {"id":"banh-hoi-thit-nuong","name":"Bánh hỏi thịt nướng","query":"banh hoi thit nuong","aliases":["bánh hỏi thịt nướng","banh hoi thit nuong"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"mi-quang","name":"Mì Quảng","query":"mi quang","aliases":["mì quảng","my quang"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-khot","name":"Bánh khọt","query":"banh khot","aliases":["bánh khọt"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"causa","name":"Causa","query":"causa","aliases":["causa limeña","causa limena","causa rellena"],"cuisine":"Peruansk","region":"Peru","explorerPriority":80},
+  {"id":"papa-a-la-huancaina","name":"Papa a la huancaína","query":"papa a la huancaina","aliases":["papa a la huancaína","papas a la huancaina"],"cuisine":"Peruansk","region":"Peru","explorerPriority":80},
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));

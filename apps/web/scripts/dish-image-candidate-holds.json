@@ -123,5 +123,30 @@
     "id": "aji-de-gallina",
     "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 f3655003b847d927f302957b5b42931062e24960ee0beece42257e2f8d8a53c2",
     "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-hoi-thit-nuong",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 e8c3ef5fe65cac8382f5cba1b5c365ac683dbbcb10050ea2a01be1010c50d39b",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "mi-quang",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 77d4ca8ac4a9b1ef9b5ce15aa8abec4df877fc15ae41eb71f4259b6d6bc9a65e",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "papa-a-la-huancaina",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 ed51f54d1aa1b310d3ffc4d6fe0488d8bb74756605d52f4b61518052e14c8618",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "causa",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 e32cf09d768a680fbc13cd71a03405f435697c0ef9369ce03830c284bc7d42a6",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "banh-khot",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 5d7e69e564926f6d53adb61cab2cd7234497bafe52ec858018de7a6602bb2085",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
   }
 ]
