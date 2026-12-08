@@ -25,6 +25,8 @@ on:
       - "apps/menu-worker/src/nordic-bar-layout*.ts"
       - "apps/menu-worker/src/nordic-riche-layout*.ts"
       - "apps/menu-worker/src/nordic-nyhavn-menu*.ts"
+      - "apps/menu-worker/src/nordic-sturehof-daily*.ts"
+      - "apps/menu-worker/src/nordic-seahorse-menu*.ts"
       - "docs/nordic-wave-*.json"
   workflow_dispatch:
 
@@ -49,13 +51,26 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/nordic-review"
-          node scripts/nordic-wave-validation-index.mjs > "$RUNNER_TEMP/nordic-review/inventory.json"
-          python3 scripts/audit-fysen-nordic-stage-plan.py > "$RUNNER_TEMP/nordic-review/stage-plan-inventory.json"
-          python3 scripts/audit-fysen-nordic-coverage.py > "$RUNNER_TEMP/nordic-review/coverage.json"
-          python3 scripts/test-fysen-nordic-dated-schedules.py
-          python3 scripts/test-fysen-nordic-nyhavn-calendar.py
-          python3 scripts/audit-fysen-nordic-order-channel.py --self-test
-          node --test scripts/nordic-scoped-evidence.test.mjs
+          status=0
+          report_dir="$RUNNER_TEMP/nordic-review"
+          run_inventory() {
+            local file="$1"; shift
+            if "$@" > "$report_dir/$file"; then
+              echo "Inventory check passed: $file"
+            else
+              echo "::error::Inventory check failed: $file"
+              python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k:d[k] for k in ("status","issues","errors") if k in d},ensure_ascii=False))' "$report_dir/$file" || true
+              status=1
+            fi
+          }
+          run_inventory inventory.json node scripts/nordic-wave-validation-index.mjs
+          run_inventory stage-plan-inventory.json python3 scripts/audit-fysen-nordic-stage-plan.py
+          run_inventory coverage.json python3 scripts/audit-fysen-nordic-coverage.py
+          python3 scripts/test-fysen-nordic-dated-schedules.py || status=1
+          python3 scripts/test-fysen-nordic-nyhavn-calendar.py || status=1
+          python3 scripts/audit-fysen-nordic-order-channel.py --self-test || status=1
+          node --test scripts/nordic-scoped-evidence.test.mjs || status=1
+          exit "$status"
       - name: Build worker dependencies once
         run: pnpm --filter @fysen/menu-worker... build
       - name: Validate current sources and retain evidence
@@ -94,6 +109,9 @@ jobs:
             if [[ -n "$candidate" ]]; then base="$RUNNER_TEMP/nordic-review/staging/$candidate"; fi
           fi
           python3 scripts/stage-fysen-nordic-wave7-10.py "$base" "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging-wave7-10"
+      - name: Enforce static inventory gate after evidence collection
+        if: ${{ !cancelled() && steps.inventory.outcome == 'failure' }}
+        run: exit 1
       - name: Upload review-only evidence even when probes fail
         if: always()
         uses: actions/upload-artifact@v4
