@@ -44,6 +44,12 @@
 .list li button, .nearest li button { width: 100%; min-height: 44px; padding: 10px 4px; display: grid; gap: 4px; text-align: left; background: transparent; border: 0; color: #f5f4ed; cursor: pointer; font: inherit; }
 .list li button[aria-pressed="true"] { background: #283a27; }
 .list li span, .evidence span, .fullMenu li small { color: var(--map-muted); font-size: .85rem; }
+.list li .exploreIdentity { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; min-width: 0; }
+.list li .exploreIdentityArt { display: grid; place-items: center; width: 64px; height: 48px; padding: 5px; box-sizing: border-box; background: #f5f2ec; border-radius: 8px; overflow: hidden; }
+.list li .exploreIdentityArt img { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; object-position: center; }
+.list li .exploreIdentityArt:has(> b) { background: #242424; color: #e2e2e2; }
+.list li .exploreIdentityText { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.list li .exploreIdentityText strong { color: #f5f4ed; font-size: .95rem; }
 .list > .more { margin-top: 12px; }
 .nearest { padding: 12px 0; border-bottom: 1px solid var(--map-border); }
 .nearest h2 { font-size: 1rem; }
