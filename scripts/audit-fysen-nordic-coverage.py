@@ -131,6 +131,7 @@ def main():
     calendar_holds=Counter()
     order_holds=Counter()
     groups=Counter()
+    outside_all_groups=defaultdict(list)
     for k,(m,row) in all_rows.items():
         wave,slug,service,source,_=k
         by_wave[wave]["reviewed"]+=1
@@ -148,6 +149,8 @@ def main():
                 need(why=="order-channel-not-dine-in","Order classification changed")
                 by_wave[wave]["orderChannelOnly"]+=1
                 order_holds[why]+=1
+            if k not in calendar and k not in order_only:
+                outside_all_groups[(wave,slug,service,source,why)].append(row)
     need(len(planned)+sum(holds.values())==len(all_rows),"Coverage reconciliation failed")
     need(sum(calendar_holds.values())==len(calendar),"Calendar coverage mismatch")
     outside_both=holds-calendar_holds
@@ -155,6 +158,10 @@ def main():
     need(sum(order_holds.values())==len(order_only),"Order-channel coverage mismatch")
     outside_all=outside_both-order_holds
     need(len(planned)+len(calendar)+len(order_only)+sum(outside_all.values())==len(all_rows),"Three-way coverage reconciliation failed")
+    outside_all_row_reasons=Counter()
+    for (_,_,_,_,why),rows in outside_all_groups.items():
+        outside_all_row_reasons[why]+=len(rows)
+    need(outside_all_row_reasons==outside_all,"Outside-three-plans row reconciliation failed")
     intentional=outside_all.get("intentional-duplicate-source-offer",0)
     need(intentional==1,"Intentional duplicate count changed")
     unresolved=sum(outside_all.values())-intentional
@@ -168,6 +175,10 @@ def main():
         "outsideBothPlans":sum(outside_both.values()),"outsideBothPlansByReason":dict(outside_both),
         "orderChannelOnly":len(order_only),"plannedIncludingCalendarAndOrderChannel":len(planned)+len(calendar)+len(order_only),
         "outsideAllThreePlans":sum(outside_all.values()),"outsideAllThreePlansByReason":dict(outside_all),
+        "outsideAllThreePlansGroups":[{"wave":w,"slug":s,"service":v,"source":u,"reason":r,"offers":len(rows),
+            "disposition":"intentional-exclusion" if r=="intentional-duplicate-source-offer" else "hold-pending-source-review",
+            "rows":sorted(rows,key=lambda row:json.dumps(row,sort_keys=True,ensure_ascii=False))}
+            for (w,s,v,u,r),rows in sorted(outside_all_groups.items())],
         "waves":[{"wave":w,**{k:v.get(k,0) for k in ("reviewed","planned","outsidePlan","calendarOnly","orderChannelOnly")}} for w,v in sorted(by_wave.items())],
         "outsidePlanGroups":[{"wave":w,"slug":s,"service":v,"source":u,"reason":r,"offers":n} for (w,s,v,u,r),n in sorted(groups.items())]
     },ensure_ascii=False,indent=2))
