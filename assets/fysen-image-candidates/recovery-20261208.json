@@ -1,0 +1,198 @@
+{
+  "source": "https://github.com/Paradispartiet/fysen/pull/1349",
+  "status": "Recovered by historical Git blob identity; candidate only, full decode/visual quality review pending",
+  "records": [
+    {
+      "id": "amatriciana",
+      "file": "amatriciana-original.png",
+      "size": 2289049,
+      "sha256": "69485a43fbc5217e6bd8d0650e3d240fcedc98a360ad97290293aaffefe31378",
+      "blob": "0574896428e2d69dbf681824e6ea4f6a8ace10f9",
+      "path": "assets/fysen-image-candidates/amatriciana/recovered-20261128/amatriciana-original.png"
+    },
+    {
+      "id": "amatriciana",
+      "file": "amatriciana-master-1254.avif",
+      "size": 389645,
+      "sha256": "6582fef6d8706ad0b7cda44478b81160d01057a61d616a31bce44886a547ecdd",
+      "blob": "c6ddb1430f2f2e620b852c17b31b734073f972e7",
+      "path": "assets/fysen-image-candidates/amatriciana/recovered-20261128/amatriciana-master-1254.avif"
+    },
+    {
+      "id": "amatriciana",
+      "file": "amatriciana-thumb-512.avif",
+      "size": 81225,
+      "sha256": "59464bf539990221869c9ec2ddf036e65854c4ae6f25e9b0df55634a2373ee25",
+      "blob": "14c05de1d87012d30c3f9a0d116b41dcc55106af",
+      "path": "assets/fysen-image-candidates/amatriciana/recovered-20261128/amatriciana-thumb-512.avif"
+    },
+    {
+      "id": "bulgogi",
+      "file": "bulgogi-original.png",
+      "size": 2302770,
+      "sha256": "f90727f3b254973626b41aabdb5da3b430a06cb1d4e12585a7bdb2e63bba9979",
+      "blob": "a3ae964b64cb0b60dd8039b003da72f585e7a2aa",
+      "path": "assets/fysen-image-candidates/bulgogi/recovered-20261128/bulgogi-original.png"
+    },
+    {
+      "id": "bulgogi",
+      "file": "bulgogi-master-1254.avif",
+      "size": 381568,
+      "sha256": "01f340b11a7fb0fab7048aa0bcf940307f4b26beb51be8534e991687743163de",
+      "blob": "0c5e979f8b981f99943e1df99f37ef2a86f9ada4",
+      "path": "assets/fysen-image-candidates/bulgogi/recovered-20261128/bulgogi-master-1254.avif"
+    },
+    {
+      "id": "bulgogi",
+      "file": "bulgogi-thumb-512.avif",
+      "size": 81207,
+      "sha256": "7bcfc56a93371b81efdffa8482e173a0a7999a980a523cf6cf69a70bf33551b9",
+      "blob": "7792790f75c5468efa5f0fb4a867c52d4423f4ff",
+      "path": "assets/fysen-image-candidates/bulgogi/recovered-20261128/bulgogi-thumb-512.avif"
+    },
+    {
+      "id": "fish-taco",
+      "file": "fish-taco-original.png",
+      "size": 2397469,
+      "sha256": "379ffd36d85811a1e4c1d6e6bcfcda7b10328c4fe981d7a5e84295cb770119d6",
+      "blob": "fa0c8805d0fcbe25e7bef88bc29c0849d2d42ab7",
+      "path": "assets/fysen-image-candidates/fish-taco/recovered-20261128/fish-taco-original.png"
+    },
+    {
+      "id": "fish-taco",
+      "file": "fish-taco-master-1254.avif",
+      "size": 412658,
+      "sha256": "e9ba0ebd221faf6d02391a6fa2bd9cee58c04949c2e6c77306c4b7cd89d1d519",
+      "blob": "7aeada15aa80e76cf833fef7ba8d4fe3417d98d5",
+      "path": "assets/fysen-image-candidates/fish-taco/recovered-20261128/fish-taco-master-1254.avif"
+    },
+    {
+      "id": "fish-taco",
+      "file": "fish-taco-thumb-512.avif",
+      "size": 82654,
+      "sha256": "ba60da7170510cf3bb61e7d3209b6cdb8d1987f99e6caacd0edbaf95b6f0dad6",
+      "blob": "9ebf8b4f6cec096007415705bcdc743c34cb2fcd",
+      "path": "assets/fysen-image-candidates/fish-taco/recovered-20261128/fish-taco-thumb-512.avif"
+    },
+    {
+      "id": "japchae",
+      "file": "japchae-original.png",
+      "size": 2313572,
+      "sha256": "b3639763830f1a8c37dd3147acb4d6cf2e85ed9f5408273b714dcf82392c203e",
+      "blob": "6898af3501a4c02dbb3315f26441153298b0845a",
+      "path": "assets/fysen-image-candidates/japchae/recovered-20261128/japchae-original.png"
+    },
+    {
+      "id": "japchae",
+      "file": "japchae-master-1254.avif",
+      "size": 391703,
+      "sha256": "ac3804c658b4d4427238c2c937abb49c9b84b2992d388c27fe936e8513f413a3",
+      "blob": "81a24258d0101436136d73c16266b6e41f266a25",
+      "path": "assets/fysen-image-candidates/japchae/recovered-20261128/japchae-master-1254.avif"
+    },
+    {
+      "id": "japchae",
+      "file": "japchae-thumb-512.avif",
+      "size": 81244,
+      "sha256": "060e428921e128434644e30b00bef13bb88839ca764ade59b7a3285565a5f978",
+      "blob": "9247ea5d3455635bd252630761f9b6603842b94c",
+      "path": "assets/fysen-image-candidates/japchae/recovered-20261128/japchae-thumb-512.avif"
+    },
+    {
+      "id": "kimchi-jjigae",
+      "file": "kimchi-jjigae-original.png",
+      "size": 2574740,
+      "sha256": "86f898428c7f6dc9e272c5ea82221c944509e6946f359acd5ac9fbe76903d833",
+      "blob": "c65aaa74b8d788380e111597481143611f9924b4",
+      "path": "assets/fysen-image-candidates/kimchi-jjigae/recovered-20261128/kimchi-jjigae-original.png"
+    },
+    {
+      "id": "kimchi-jjigae",
+      "file": "kimchi-jjigae-master-1254.avif",
+      "size": 438566,
+      "sha256": "b6da0c9f04998a102814c992a6b56eda5cfe361d335a0abc862f69530fad0a04",
+      "blob": "bb6b19ea22777608e6097667f97007cfa0ee9058",
+      "path": "assets/fysen-image-candidates/kimchi-jjigae/recovered-20261128/kimchi-jjigae-master-1254.avif"
+    },
+    {
+      "id": "kimchi-jjigae",
+      "file": "kimchi-jjigae-thumb-512.avif",
+      "size": 87820,
+      "sha256": "83fd2c23629b22cb701326ffd09153e7859219fdaa43758de3c7e8b2ae46671d",
+      "blob": "8e2034a04528cf0c588b96052f22a38d543b6219",
+      "path": "assets/fysen-image-candidates/kimchi-jjigae/recovered-20261128/kimchi-jjigae-thumb-512.avif"
+    },
+    {
+      "id": "pozole",
+      "file": "pozole-original.png",
+      "size": 2070319,
+      "sha256": "5b7dde5e7016af7a0102f089e61db687c7523479102161a9abd945371e56ada3",
+      "blob": "0bd67a79aaecf0e5c8c9ef46b8567678f122e5ac",
+      "path": "assets/fysen-image-candidates/pozole/recovered-20261128/pozole-original.png"
+    },
+    {
+      "id": "pozole",
+      "file": "pozole-master-1254.avif",
+      "size": 337124,
+      "sha256": "5b4a39e234dee8ac16545cedfa8817560e59ee6076c905a18ff86c05f2509a7b",
+      "blob": "1c5d63eb347ad7363a473c42979119f33526a2e7",
+      "path": "assets/fysen-image-candidates/pozole/recovered-20261128/pozole-master-1254.avif"
+    },
+    {
+      "id": "pozole",
+      "file": "pozole-thumb-512.avif",
+      "size": 61464,
+      "sha256": "5145859aa9539e71932503b2e01ea9e1f0ea30da33b339b36d3b29377e3d2f4d",
+      "blob": "e28d4a98c8ba39522526d37bf588ca50b246ddd6",
+      "path": "assets/fysen-image-candidates/pozole/recovered-20261128/pozole-thumb-512.avif"
+    },
+    {
+      "id": "quesadilla",
+      "file": "quesadilla-original.png",
+      "size": 2324643,
+      "sha256": "ebb1a047fd208d3a93b08b838288982affb6d3a1cd7b7f0a911d68302ab2f96c",
+      "blob": "d322233dab349ec8f1a92ee93ad25536bc388db6",
+      "path": "assets/fysen-image-candidates/quesadilla/recovered-20261128/quesadilla-original.png"
+    },
+    {
+      "id": "quesadilla",
+      "file": "quesadilla-master-1254.avif",
+      "size": 396837,
+      "sha256": "bb265c4411b58c10b39d29f0f728486698fc50333cc3358dcea20d76dcae0c4d",
+      "blob": "9396db09f531f46463042fd7566f62e3414ec4a4",
+      "path": "assets/fysen-image-candidates/quesadilla/recovered-20261128/quesadilla-master-1254.avif"
+    },
+    {
+      "id": "quesadilla",
+      "file": "quesadilla-thumb-512.avif",
+      "size": 81419,
+      "sha256": "8bcf06c8c8a38e793cd56839e7e042c926ef448d4efb98df04521e8d614ef6ad",
+      "blob": "d6291b1639da2e1ea31d2295c72e87534f931029",
+      "path": "assets/fysen-image-candidates/quesadilla/recovered-20261128/quesadilla-thumb-512.avif"
+    },
+    {
+      "id": "saltimbocca",
+      "file": "saltimbocca-original.png",
+      "size": 2355140,
+      "sha256": "937c95582908e335d86cd7ec376b36ba086ce6b0023bfb46370d0f201d2e4e64",
+      "blob": "53ae55509d57388ef841a865ca4d552c1b1ce6e7",
+      "path": "assets/fysen-image-candidates/saltimbocca/recovered-20261128/saltimbocca-original.png"
+    },
+    {
+      "id": "saltimbocca",
+      "file": "saltimbocca-master-1254.avif",
+      "size": 393766,
+      "sha256": "9fa3b5f5d8cabd3840e881bf139af1bf551e486496dda57b1b2a1474736894bf",
+      "blob": "e5de014d0935329c9368f0cabd3f81c4821de3e7",
+      "path": "assets/fysen-image-candidates/saltimbocca/recovered-20261128/saltimbocca-master-1254.avif"
+    },
+    {
+      "id": "saltimbocca",
+      "file": "saltimbocca-thumb-512.avif",
+      "size": 77298,
+      "sha256": "82271658b73023836e7671890fa7097d8839be3968f650f2af8e08b65e0aec80",
+      "blob": "8d236b515b858802fdbcd2543fba61db8e2a66ed",
+      "path": "assets/fysen-image-candidates/saltimbocca/recovered-20261128/saltimbocca-thumb-512.avif"
+    }
+  ]
+}
