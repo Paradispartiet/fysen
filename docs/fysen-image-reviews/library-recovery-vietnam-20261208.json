@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-08",
+  "status": "candidate-only; binaries outside repository; not activated",
+  "method": "Original PNG preserved; alpha <=3 cleared, >=250 made opaque; transparent margins cropped and dish centered on transparent square, downscale only. All six AVIFs decoded, dimensions and alpha extrema checked; black preview visually reviewed. Existing holds and earlier variants preserved.",
+  "records": [
+    {
+      "id": "banh-cuon",
+      "nativeSize": "1254×1254",
+      "originalSha256": "855d812344c2ace27026309eebbb6bc317d06e04cb228fb7d4f688cb8889b4cf",
+      "masterSha256": "3ff0a8f2a872d8c47eff602d3b3f753d02f4894d903954a07ca477a9a63de0bd",
+      "thumbnailSha256": "48fa620e23e5f7d3465801e49eeedfa8ef8554cf3004d62f3713bc3f79452610",
+      "masterSize": "1254×1254",
+      "thumbnailSize": "512×512"
+    },
+    {
+      "id": "bun-bo-hue",
+      "nativeSize": "1254×1254",
+      "originalSha256": "249ebc6a4abb6425a734350bf9e50f12ff548fdd9d856359d85f5cbca404823b",
+      "masterSha256": "e39b515f9122744775b05a2c0503a2870d5d96c79708da937fc1edd3395e28d0",
+      "thumbnailSha256": "0b52dcc14655469f673202e60e234ebd7f634a2f362c35963f3fd44b22edcad1",
+      "masterSize": "1254×1254",
+      "thumbnailSize": "512×512"
+    },
+    {
+      "id": "com-tam",
+      "nativeSize": "1536×1024",
+      "originalSha256": "60fe73a9aaa265d9d1f6186d6d1141a1d861fd3b97cecb48b0a08ace2e99bd09",
+      "masterSha256": "e46af80ce7e88414645616d0eb03fe5e4a5c090650fb2e740fc4bab00dc8e3",
+      "thumbnailSha256": "66451d0bcef6f0c9caba5fb5f5e39fc4dae8e642a27b9c807ceef1299bceac5e",
+      "masterSize": "1254×1254",
+      "thumbnailSize": "512×512"
+    }
+  ]
+}
