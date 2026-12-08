@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours} from "./nordic-service-layout.js";
 describe("independent service evidence",()=>{
  it("isolates weekly rows without dropping unknown ordinary sections",()=>{
   const rows=[{section:"veckans rätt",name:"soup"},{section:"plat du jour v. 50",name:"new lunch"},{section:"varmrätter",name:"fish"},{section:"unknown",name:"new dish"}];
@@ -25,6 +25,16 @@ describe("independent service evidence",()=>{
   const eligible=["lunch-and-dinner","lunch","dinner","breakfast","weekly-lunch"].filter(s=>luzetteRequirements(s).every(k=>r.passed.has(k)));
   expect(eligible).toEqual(["dinner","breakfast"]);
   expect([...r.failed.keys()]).toEqual(["lunch","weekly-lunch"]);
+ });
+ it("checks breakfast hours in the breakfast panel without invalidating other meal panels",()=>{
+  const row={section:"frukostmeny",text:"serveras måndag - fredag 07.30-10.00. välkommen på drop in eller boka bord!"};
+  expect(()=>verifyLuzetteBreakfastHours([row])).not.toThrow();
+  expect(()=>verifyLuzetteBreakfastHours([{...row,text:"serveras måndag-fredag 07 . 30 - 10 . 00."}])).not.toThrow();
+  for(const bad of [[],[{...row,section:"snacks"}],[{...row,text:row.text.replace("10.00","11.00")}],[row,row]])expect(()=>verifyLuzetteBreakfastHours(bad)).toThrow();
+  const r=independentServiceResults([{id:"lunch",run:()=>24},{id:"dinner",run:()=>23},{id:"breakfast",run:()=>{verifyLuzetteBreakfastHours([]);return 13;}},{id:"weekly-lunch",run:()=>8}]);
+  expect(luzetteRequirements("lunch-and-dinner").every(id=>r.passed.has(id))).toBe(true);
+  expect(r.failed.has("breakfast")).toBe(true);
+  expect(r.passed.has("weekly-lunch")).toBe(true);
  });
  it("requires both panels for shared prices and rejects duplicate checks",()=>{
   expect(luzetteRequirements("lunch-and-dinner")).toEqual(["lunch","dinner"]);
