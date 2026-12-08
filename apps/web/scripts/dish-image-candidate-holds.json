@@ -73,5 +73,55 @@
     "id": "bun-bo-hue",
     "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 b94c26ca3c48adb9323e1e091a9548d934dd7c458b72dca65f205a48f0501bb7",
     "reason": "Existing 1254x1254 transparent candidate recovered in conversation workspace; binary transfer into repository and visual review remain pending. Do not regenerate or count as published."
+  },
+  {
+    "id": "pozole-rojo",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Pozole rojo med reddik og lime.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "ceviche",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 72f26481c4933c6b5d04c3609a493dd600c94b2c1cb383539772ba4afba7c534",
+    "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "tteokbokki",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Koreansk tteokbokki i svart skål.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "samgyeopsal",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Koreansk samgyeopsal på svart tallerken.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "banh-xeo",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Sprø bánh xèo med reker.png (3 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "cao-lau",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Cao lầu med svinekjøtt og sprø topping.png (4 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "com-tam",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Cơm tấm med svinekotelett og speilegg.png (2 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "bun-rieu",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Bún riêu med krabbe, tomat og tofu.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "lomo-saltado",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 7c873f567874a145421b7a405f722b5964b046e3f830279bb09176ea355f6fe1",
+    "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "aji-de-gallina",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 f3655003b847d927f302957b5b42931062e24960ee0beece42257e2f8d8a53c2",
+    "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
   }
 ]
