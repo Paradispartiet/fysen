@@ -37,3 +37,10 @@ export function luzetteWeek50Dates(row:{section:string;portion?:string;validFrom
  if(row.validFrom!==date||row.validUntil!==date)throw new Error("Changed daily date");
  return {validFrom:date,validUntil:date};
 }
+
+// A missing breakfast timetable must not invalidate the other meal panels.
+// Require an explicit timetable inside the reviewed breakfast panel.
+export function verifyLuzetteBreakfastHours(entries:readonly {section:string;text:string}[]){
+ const hits=entries.filter(e=>e.section==="frukostmeny"&&/serveras\s+måndag\s*-\s*fredag\s+07\s*\.\s*30\s*-\s*10\s*\.\s*00(?:\s|\.|$)/u.test(e.text));
+ if(hits.length!==1)throw new Error("Missing or ambiguous breakfast service hours");
+}
