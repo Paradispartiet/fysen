@@ -1,6 +1,7 @@
 /* global URL, document, process */
 import assert from "node:assert/strict";
 import path from "node:path";
+import { existsSync } from "node:fs";
 
 // Deterministic UI fixture only. Does not modify or verify the live menu archive.
 export async function checkRestaurantProfiles({ page, base, output, viewport }) {
@@ -109,9 +110,11 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     if(output) await page.screenshot({path:path.join(output,viewport.name+"-restaurant-map-fixture.png"),animations:"disabled"});
     await mapCard.getByRole("button",{name:"Lukk restaurantsiden"}).click();
     await mapCard.waitFor({state:"hidden"});
-    // This fixture is only enabled on the reviewed Keyser candidate branch/build.
-    // It is not a public-production proof and never writes archive data.
-    if (process.env.FYSEN_QA_KEYSER_FIXTURE === "true") {
+    // Only exercise the fixture against a local build containing the reviewed catalog entry.
+    // This is not a public-production proof and never writes archive data.
+    const localBuild = ["127.0.0.1", "localhost", "[::1]"].includes(new URL(base).hostname);
+    const keyserCatalog = existsSync(new URL("../../menu-worker/catalog/keyser-social-oslo.json", import.meta.url));
+    if (localBuild && keyserCatalog) {
       for (const route of ["/restauranter", "/kart"]) {
         const keyser = await open(route,"keyser-social-oslo","Keyser Social");
         const keyserMenu = keyser.getByRole("region",{name:"Registrert meny"});
