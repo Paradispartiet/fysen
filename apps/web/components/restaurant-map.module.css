@@ -281,9 +281,19 @@
 .selected :focus-visible { outline: 2px solid var(--map-accent); outline-offset: 3px; }
 .profileEyebrow { display: block; color: var(--map-accent); font-size: .75rem; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 6px; }
 .selected .cardIdentity h2 { margin: 0; font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
-.selected .artwork { padding: 12px; border-radius: 12px; background: #181e17; }
+.selected .artwork { padding: 12px; border-radius: 12px; background: #121212; box-sizing: border-box; }
 .selected .artwork:has(> .monogram:only-child) { display: none; }
-.selected .restaurantLogo { width: 144px; height: 64px; }
+.selected .restaurantLogo {
+  display: block;
+  box-sizing: border-box;
+  width: clamp(160px, 38%, 220px);
+  max-width: 100%;
+  height: clamp(80px, 10vw, 96px);
+  padding: 10px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 10px;
+}
 .selected .scenes figure { padding: 8px; background: #101310; border-radius: 10px; box-sizing: border-box; }
 .selected .scenes figure > a { border-radius: 8px; }
 .selected .scenes figcaption { overflow-wrap: anywhere; }
