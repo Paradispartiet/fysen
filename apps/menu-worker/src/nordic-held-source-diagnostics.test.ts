@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {rostHoursDiagnostic,hermansChristmasDiagnostic} from "./nordic-held-source-diagnostics.js";
+import {rostHoursDiagnostic,hermansChristmasDiagnostic,krostServiceDiagnostic,brassTabDiagnostic} from "./nordic-held-source-diagnostics.js";
 
 describe("held Nordic source diagnostics",()=>{
  it("reports conflicting official Rost opening hours without inferring food service or address",()=>{
@@ -56,5 +56,35 @@ describe("strict Nordic diagnostic evidence boundaries",()=>{
    expect(()=>hermansChristmasDiagnostic(stamp)).toThrow();
   }
   expect(hermansChristmasDiagnostic("2024-02-29T12:00:00Z").observationLocalDate).toBe("2024-02-29");
+ });
+});
+
+describe("Kröst and Brass held source diagnostics",()=>{
+ const pdf="/wp-content/uploads/2026/10/Enska-Sept-26-DINNER.pdf";
+ it("keeps conflicting lunch label and dinner filename unresolved",()=>{
+  const d=krostServiceDiagnostic([{label:"Lunch Menu",href:pdf}]);
+  expect(d.status).toBe("lunch-label-dinner-filename-conflict");
+  expect(d.activationAllowed).toBe(false);
+ });
+ it("does not promote an apparently corrected dinner label",()=>{
+  const d=krostServiceDiagnostic([{label:"Dinner Menu",href:pdf}]);
+  expect(d.status).toBe("dinner-label-observed-needs-pdf-review");
+  expect(d.service).toBe("unresolved");
+ });
+ it("rejects missing, external and ambiguous links as proof",()=>{
+  expect(krostServiceDiagnostic([{label:"Dinner Menu",href:"https://example.com"+pdf}]).status).toBe("reviewed-pdf-not-linked");
+  expect(krostServiceDiagnostic([{label:"Dinner Menu",href:pdf},{label:"Lunch Menu",href:pdf}]).status).toBe("ambiguous-menu-links");
+ });
+ it("only reports the three reviewed food tabs, never drink tabs",()=>{
+  const d=brassTabDiagnostic([{label:"Smáréttir / Starters",targetCount:1,visiblePriceTokens:4},{label:"Bjór / Beer",targetCount:1,visiblePriceTokens:8}],"Laugavegur 66–68; Kitchen open daily 14:00–22:00");
+  expect(d.addressObserved).toBe(true);
+  expect(d.kitchenHoursObserved).toBe(true);
+  expect(d.tabs.map(t=>t.visiblePriceTokens)).toEqual([4,0,0]);
+  expect(d.activationAllowed).toBe(false);
+ });
+ it("does not credit duplicate controls or ambiguous targets",()=>{
+  const d=brassTabDiagnostic([{label:"Smáréttir / Starters",targetCount:1,visiblePriceTokens:4},{label:"Smáréttir / Starters",targetCount:1,visiblePriceTokens:4},{label:"Aðalréttir / Main Menu",targetCount:2,visiblePriceTokens:9}],"");
+  expect(d.tabs.map(t=>t.visiblePriceTokens)).toEqual([0,0,0]);
+  expect(d.addressObserved).toBe(false);
  });
 });
