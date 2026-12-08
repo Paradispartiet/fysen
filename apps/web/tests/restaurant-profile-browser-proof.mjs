@@ -62,7 +62,7 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     const directoryLogo = directoryRow.locator("[data-restaurant-list-logo]");
     await directoryLogo.waitFor({state:"visible"});
     assert.equal(await directoryLogo.getAttribute("alt"), "");
-    assert.ok(await directoryLogo.evaluate(async image => { await image.decode(); return image.naturalWidth > 0 && getComputedStyle(image).objectFit === "contain"; }));
+    assert.ok(await directoryLogo.evaluate(async image => { await image.decode(); return image.naturalWidth > 0 && image.ownerDocument.defaultView.getComputedStyle(image).objectFit === "contain"; }));
     await directorySearch.fill("");
 
     const viet = await open("/restauranter","viet-food-grunerlokka-oslo","Viet Food");
