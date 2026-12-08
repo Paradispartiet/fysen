@@ -20,7 +20,6 @@ async function main(){
  need(full.includes("stureplan 2")&&full.includes("114 35 stockholm"),"Restaurant identity changed");
  const headings=$("h2").toArray().filter(e=>/^meny sturehof \d{1,2}\/\d{1,2}$/u.test(norm($(e).text())));
  need(headings.length===1,"Missing or ambiguous dated menu heading");
- const day=sturehofObservationDay($(headings[0]!).text(),response.fetchedAt,m.sourceDeclaredMenuDate);
  const elements=$("h2,li").toArray(),start=elements.indexOf(headings[0]!);
  const end=elements.findIndex((e,i)=>i>start&&e.tagName==="h2"&&norm($(e).text())==="dryck på sturehof");
  need(start>=0&&end>start,"Missing food panel boundary");
@@ -33,6 +32,18 @@ async function main(){
  const cheese=entries.flatMap((s,i)=>/^ostar(?:\s|$)/u.test(s)?[i]:[]);
  need(cheese.length===1,"Missing or ambiguous excluded cheese boundary");
  const food=entries.slice(0,cheese[0]!).filter(s=>/\d\s*:\s*-/u.test(s));
+ let day:string;
+ try{
+  day=sturehofObservationDay($(headings[0]!).text(),response.fetchedAt,m.sourceDeclaredMenuDate);
+  verifySturehofRows(food,m.items);
+ }catch(error:unknown){
+  // Diagnostic only: preserve current food-panel rows and exact source
+  // hash for manual revision, never label these as successful offers.
+  console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],
+   errors:[{restaurantSlug:slug,service:m.service,error:error instanceof Error?error.message:String(error)}],
+   held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,reviewDate:m.sourceDeclaredMenuDate,sourceHeading:norm($(headings[0]!).text()),foodLineCount:food.length,foodLines:food.slice(0,100).map(s=>s.slice(0,300)),diagnosticOnly:true}]}));
+  process.exitCode=1;return;
+ }
  const items=verifySturehofRows(food,m.items).map(row=>({...row,activationBlocked:sturehofHold,sourceDeclaredMenuDate:day,validFrom:day,validUntil:day}));
  console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:day,validUntil:day,sourceDeclaredMenuDate:day,items}],errors:[]},null,2));
 }
