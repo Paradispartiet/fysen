@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours} from "./nordic-service-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;validFrom?:string;validUntil?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -50,7 +50,7 @@ function luzette(html:string,menus:Menu[],observedAt:string){
  const shared=unique(menus,m=>m.service==="lunch-and-dinner","shared"),lunch=unique(menus,m=>m.service==="lunch","lunch"),dinner=unique(menus,m=>m.service==="dinner","dinner"),breakfast=unique(menus,m=>m.service==="breakfast","breakfast"),weekly=unique(menus,m=>m.service==="weekly-lunch","weekly");
  [[shared,21],[lunch,3],[dinner,2],[breakfast,13],[weekly,8]].forEach(([m,n])=>validate(m as Menu,n as number));
  const $=clean(html),full=norm(extractHtmlVisibleText($.html()));
- need(full,"Centralplan 25");need(full,"111 20 Stockholm");assert(/måndag\s*-\s*fredag\s+07\.30\s*-\s*10\.00/u.test(full),"Missing exact breakfast service hours");
+ need(full,"Centralplan 25");need(full,"111 20 Stockholm");
  const raw=$("li").toArray().filter(e=>$(e).find("li").length===0).map(e=>{
   const c=$(e).clone();const header=norm(c.find("h3").text());c.find("h3").remove();
   c.find("br").replaceWith(" ");
@@ -58,7 +58,7 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   return {header,text:norm(c.text())};
  });
  const a=raw.findIndex(x=>x.header==="veckans rätt"),b=raw.findIndex((x,i)=>i>a&&x.header==="frukostmeny"),c=raw.findIndex((x,i)=>i>b&&x.header==="snacks"),d=raw.findIndex((x,i)=>i>c&&x.header==="champagne");
- assert(a>=0&&a<b&&b<c&&c<d,"Changed service boundaries");
+ assert(a>=0&&a<b&&b<c&&c<d,"Changed service boundaries: "+JSON.stringify({weekly:a,breakfast:b,dinner:c,drinks:d}));
  function entries(slice:typeof raw):Entry[]{
   let section="";const out:Entry[]=[];
   for(const e of slice){if(e.header)section=e.header;if(e.text)out.push({section,text:e.text});}
@@ -115,7 +115,7 @@ function luzette(html:string,menus:Menu[],observedAt:string){
  const checks=[
   {id:"lunch",run:()=>matchRows(ordinary,[...shared.items,...lunch.items])},
   {id:"dinner",run:()=>matchRows(e,[...shared.items,...dinner.items],true)},
-  {id:"breakfast",run:()=>matchRows(f,breakfast.items)},
+  {id:"breakfast",run:()=>{verifyLuzetteBreakfastHours(f);return matchRows(f,breakfast.items);}},
   ...(currentWeek?[{id:"weekly-lunch",run:()=>matchRows(weeklyEntries,weekly.items)}]:[])
  ];
  const {passed,failed}=independentServiceResults(checks);
