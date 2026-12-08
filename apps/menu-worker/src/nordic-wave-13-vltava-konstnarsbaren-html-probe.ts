@@ -107,6 +107,17 @@ function kbWeekly(html:string,m:Menu){
   if(starts.some((v,i)=>i>0&&v<=starts[i-1]!))fail("Weekly heading order changed");
   return m.items.flatMap((r,i)=>checkGroup(ls.slice(starts[i]!+1,starts[i+1]??end),[r],[],r.name==="Lax"?/^(\d+):?\s*-$/u:sek).map(x=>({...x,validity:"weekly-exact-dates-not-stated",activationBlocked:"confirm-week-and-service"})));
 }
+function kbDated(html:string,m:Menu,observedAt:string){
+  validate(m,1);
+  const ls=lines(html);kbIdentity(ls);
+  const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
+  if(day!=="2026-12-08"||m.validFrom!==day||m.validUntil!==day)fail("Dated lunch observation no longer current");
+  const start=one(ls,"Tisdag 8 december");
+  const end=one(ls,"Veckans vegetariska/ Vegetarian of the week",start+1);
+  const scope=ls.slice(start+1,end);
+  if(scope[0]!=="dagens rätt/today's special"||m.items[0]?.name!=="Kolja")fail("Dated lunch title changed");
+  return checkGroup(scope,m.items).map(row=>({...row,validFrom:day,validUntil:day,activationBlocked:"daily-special-observation-not-current-availability"}));
+}
 function kbSunday(html:string,m:Menu){
   validate(m,1);
   const ls=lines(html);kbIdentity(ls);
@@ -134,11 +145,11 @@ function kbSunday(html:string,m:Menu){
 async function main(){
   const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
   if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
-  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-kb-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-kb-review-2026-12-08.json",import.meta.url),"utf8")) as Review;
   if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="konstnarsbaren-smalandsgatan-stockholm")fail("Invalid KB revision");
   const specs=[
     {slug:"vltava-elielinaukio-helsinki",currency:"EUR",source:"https://www.raflaamo.fi/fi/ravintola/helsinki/vltava/menu/8118/ruokalista",services:[{name:"a-la-carte",parse:vltava}]},
-    {slug:"konstnarsbaren-smalandsgatan-stockholm",currency:"SEK",source:"https://konstnarsbaren.se/lunch/",services:[{name:"lunch",parse:kbLunch},{name:"weekly-lunch",parse:kbWeekly}]},
+    {slug:"konstnarsbaren-smalandsgatan-stockholm",currency:"SEK",source:"https://konstnarsbaren.se/lunch/",services:[{name:"lunch",parse:kbLunch},{name:"weekly-lunch",parse:kbWeekly},{name:"dated-lunch",parse:kbDated}]},
     {slug:"konstnarsbaren-smalandsgatan-stockholm",currency:"SEK",source:"https://konstnarsbaren.se/sondagsklassiker/",services:[{name:"sunday-set-menu",parse:kbSunday}]}
   ];
   const client=new HttpMenuClient();
@@ -156,12 +167,12 @@ async function main(){
         try{
           const m=r.menus.find(m=>m.service===service.name);
           if(!m||m.source!==s.source)throw new Error("Unexpected reviewed service");
-          restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service:service.name,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items:service.parse(response.body,m)});
+          restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service:service.name,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items:service.parse(response.body,m,response.fetchedAt)});
         }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:service.name,error:error instanceof Error?error.message:String(error)});}
       }
     }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:"all",error:error instanceof Error?error.message:String(error)});}
   }
-  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,held:[{restaurantSlug:"konstnarsbaren-smalandsgatan-stockholm",service:"dated-lunch",reason:"Historical observation expired 2026-12-03; excluded from import",count:1}],errors},null,2));
+  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
   if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
