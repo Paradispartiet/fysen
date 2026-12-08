@@ -101,5 +101,30 @@ class ReviewMetadataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             stage["compare"](menu,dict(proof,items=[dict(r,santaValidity="2026-11-13/2026-12-30") for r in rows]),5)
 
+    def test_lisa_requires_exact_digest_and_service_holds(self):
+        slug="lisa-elmqvist-nybrogatan-stockholm"
+        _,menu,_=stage["review"](7,slug,"a-la-carte")
+        digest="279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54"
+        rows=[]
+        for r in menu["items"]:
+            item=dict(r,activationBlocked="digest-reviewed-pdf-service-availability-unverified",
+                      priceScope="total-for-two" if r.get("note")=="Total" else "portion-specific" if r.get("portion") else "individual")
+            if r["section"]=="Skaldjur": item["seasonalAvailability"]="subject-to-availability-and-season"
+            if r.get("note")=="Not Mondays": item["serviceDays"]=[2,3,4,5,6,7]
+            if r.get("note")=="Monday–Friday 11:00–17:00": item["localService"]={"days":[1,2,3,4,5],"start":"11:00","end":"17:00","timezone":"Europe/Stockholm"}
+            if r.get("note")=="From 17:00": item["localService"]={"start":"17:00","timezone":"Europe/Stockholm"}
+            rows.append(item)
+        proof={"restaurantSlug":slug,"visualReviewDigest":digest,"items":rows}
+        self.assertEqual(stage["compare"](menu,proof,77),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,visualReviewDigest="0"*64),77)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,items=[dict(rows[0],activationBlocked="")]+rows[1:]),77)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,items=[dict(rows[0],priceMinor=1)]+rows[1:]),77)
+        _,unresolved,_=stage["review"](7,slug,"unresolved")
+        self.assertEqual(len(unresolved["items"]),10)
+        self.assertTrue(all("Portion label not stated" in r["note"] for r in unresolved["items"]))
+
 if __name__=="__main__":
     unittest.main()
