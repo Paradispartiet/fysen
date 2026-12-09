@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "source": "Recovered previous ChatGPT library originals; no new generation",
-  "status": "Original archive only. No public images or manifest changed. Transparent thumbnail and framing review required before activation; RGB originals remain intact.",
+  "status": "Five additional archived originals reviewed in previous session; four new dish IDs. Pozole already has a separately sourced active thumbnail; the additional original remains inactive. No public assets or manifest changed.",
   "records": [
     {
       "id": "shawarma",
@@ -10,7 +10,12 @@
       "width": 1254,
       "height": 1254,
       "hasAlpha": true,
-      "activated": false
+      "activated": false,
+      "visualReview": {
+        "framing": "Full black plate and food visible.",
+        "background": "Transparent appearance; alpha channel recorded.",
+        "next": "Generate native-size master and contained 512px AVIF; verify decoded alpha."
+      }
     },
     {
       "id": "pide",
@@ -19,7 +24,12 @@
       "width": 1254,
       "height": 1254,
       "hasAlpha": false,
-      "activated": false
+      "activated": false,
+      "visualReview": {
+        "framing": "Complete oval black plate, no crop.",
+        "background": "Opaque black background; preserve dark plate rim during masking.",
+        "next": "Mask outside plate; verify edge against black and light backgrounds."
+      }
     },
     {
       "id": "birria",
@@ -28,7 +38,12 @@
       "width": 1254,
       "height": 1254,
       "hasAlpha": false,
-      "activated": false
+      "activated": false,
+      "visualReview": {
+        "framing": "Complete black plate with tacos and consommé.",
+        "background": "Opaque black background; preserve dark plate rim during masking.",
+        "next": "Mask outside plate; verify edge against black and light backgrounds."
+      }
     },
     {
       "id": "cochinita-pibil",
@@ -37,7 +52,12 @@
       "width": 1536,
       "height": 1024,
       "hasAlpha": true,
-      "activated": false
+      "activated": false,
+      "visualReview": {
+        "framing": "Complete bowl visible; landscape original.",
+        "background": "Visible brown/gray backdrop despite recorded alpha channel.",
+        "next": "Inspect alpha coverage and remove remaining backdrop; contain whole bowl in square without cropping."
+      }
     },
     {
       "id": "pozole",
@@ -46,7 +66,154 @@
       "width": 1536,
       "height": 1024,
       "hasAlpha": true,
-      "activated": false
+      "activated": false,
+      "visualReview": {
+        "framing": "Bowl very close to upper and lower edges; landscape original.",
+        "background": "Visible brown/gray backdrop despite recorded alpha channel.",
+        "next": "Inspect alpha coverage and remove remaining backdrop; preserve bowl and add transparent margin in square without cropping."
+      },
+      "existingActiveThumbnail": {
+        "index": 54,
+        "sha256": "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4",
+        "source": "assets/fysen-image-candidates/pozole/recovered-20261128/pozole-original.png",
+        "action": "Preserve; do not append duplicate or replace from new original."
+      }
     }
-  ]
+  ],
+  "visualReview": {
+    "date": "2026-12-09",
+    "source": "GitHub main original PNGs",
+    "activated": 0,
+    "nextRecoveryCandidates": [
+      "smashburger"
+    ],
+    "inventoryCheck": {
+      "date": "2026-12-09",
+      "activeManifestCount": 60,
+      "newUniqueDishIds": [
+        "shawarma",
+        "pide",
+        "birria",
+        "cochinita-pibil",
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "maximumAfterApproval": 68,
+      "recoveredWithDerivatives": [
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "recoveryRegistry": "assets/fysen-image-candidates/recovery-20261208.json",
+      "notFoundInMainImageTree": [
+        "smashburger"
+      ],
+      "largeViewMinimumNativePixels": 1600,
+      "existingPozolePreserved": true
+    },
+    "technicalProof": {
+      "date": "2026-12-09",
+      "sourceCommit": "a5057ff731976f1c930ddc394fe0f6c1bac2b7d4",
+      "workflowRun": 48286720186,
+      "artifactId": 16274596291,
+      "manifestCount": 60,
+      "activation": false,
+      "largeViewApproval": false,
+      "shawarma": {
+        "masterDimensions": [
+          1254,
+          1254
+        ],
+        "thumbnailDimensions": [
+          512,
+          512
+        ],
+        "decodedAlphaExtrema": [
+          0,
+          255
+        ],
+        "masterAlphaBounds": [
+          16,
+          80,
+          1240,
+          1254
+        ],
+        "thumbnailAlphaBounds": [
+          21,
+          45,
+          496,
+          472
+        ],
+        "masterSha256": "89334ebd0441c9164d95905a0c4e72bb1ece758b7becb7c306be078d2c70205d",
+        "thumbnailSha256": "460188039662eaf310c1ddf03ff07d9799627cf2ee3c5f970df4d5030f2f2669",
+        "visualApproval": false,
+        "note": "Master alpha reaches bottom edge; inspect decoded framing and edges before activation. Native resolution below 1600px large-view threshold."
+      },
+      "maskRequired": [
+        "pide",
+        "birria",
+        "cochinita-pibil",
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "opaqueArchivedDerivatives": [
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "opaqueArchivedDerivativeAlphaExtrema": [
+        255,
+        255
+      ],
+      "pozole": "Preserve active image; no duplicate or replacement.",
+      "note": "Green proof run verifies source hashes and candidate conversion, not activation or visual approval. All eight new IDs remain inactive."
+    },
+    "maskSelection": {
+      "sourceRun": 48298785151,
+      "artifactId": 16282665321,
+      "reviewedVariants": 14,
+      "approvedForThumbnail": [
+        {
+          "id": "shawarma",
+          "variant": "existing-alpha",
+          "thumbnailSha256": "460188039662eaf310c1ddf03ff07d9799627cf2ee3c5f970df4d5030f2f2669",
+          "masterSha256": "89334ebd0441c9164d95905a0c4e72bb1ece758b7becb7c306be078d2c70205d"
+        },
+        {
+          "id": "pide",
+          "variant": 12,
+          "thumbnailSha256": "f661836d89d8b34cf61418fb6fa2c51646c4c3a46fae5383511ec6edaf275e45",
+          "masterSha256": "9f39b5dec874cf6edbd98efd0d1ff08d8476da0e7940a1c034eed0af1504c50b"
+        },
+        {
+          "id": "birria",
+          "variant": 12,
+          "thumbnailSha256": "b9e74728a3d6beba227671927c4f9519d3320bb4d3e042fe5a857b359425121c",
+          "masterSha256": "54f47f2bc13ae547460a8c870c76c1219a15c7a85c4a38a789039c52d92ebe8e"
+        },
+        {
+          "id": "cochinita-pibil",
+          "variant": 160,
+          "thumbnailSha256": "782d0240a1e32f9bea34d1c8e3a093da0f94f7f61693b464636e9cb85f902f7b",
+          "masterSha256": "bc263aaf0c2ce8938b4bda155e180584f05102a5bb432f3f8bc0fe4763dc1cd8"
+        }
+      ],
+      "heldForEdgeReview": [
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "largeViewEnabled": false,
+      "activation": "Staged in review branch only; merge and production proof pending.",
+      "note": "Reviewed contact sheet with both masks against black and white. Four originals have foreground bounds touching source image edge; hold until verified whole dish. All originals unchanged. No new public files yet.",
+      "stagedCount": 64
+    }
+  }
 }

@@ -1338,6 +1338,58 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "db2e2482531eb146a4df37c6f211fb1624a88b74b971444cb95aea77dd0dcef2"
+    },
+    {
+      "id": "shawarma",
+      "label": "Shawarma",
+      "query": "shawarma",
+      "index": 60,
+      "atlas": "shawarma-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "shawarma",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "460188039662eaf310c1ddf03ff07d9799627cf2ee3c5f970df4d5030f2f2669"
+    },
+    {
+      "id": "pide",
+      "label": "Pide",
+      "query": "pide",
+      "index": 61,
+      "atlas": "pide-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pide",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f661836d89d8b34cf61418fb6fa2c51646c4c3a46fae5383511ec6edaf275e45"
+    },
+    {
+      "id": "birria",
+      "label": "Birria",
+      "query": "birria",
+      "index": 62,
+      "atlas": "birria-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "birria",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b9e74728a3d6beba227671927c4f9519d3320bb4d3e042fe5a857b359425121c"
+    },
+    {
+      "id": "cochinita-pibil",
+      "label": "Cochinita pibil",
+      "query": "cochinita pibil",
+      "index": 63,
+      "atlas": "cochinita-pibil-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "cochinita-pibil",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "782d0240a1e32f9bea34d1c8e3a093da0f94f7f61693b464636e9cb85f902f7b"
     }
   ]
 }
