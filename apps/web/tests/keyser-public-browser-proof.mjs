@@ -1,4 +1,4 @@
-/* global URL, document, process */
+/* global document, process */
 import assert from "node:assert/strict";
 const slug = "keyser-social-oslo";
 const source = "https://keysersocial.no/meny";
