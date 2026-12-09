@@ -2,6 +2,7 @@ import {readFileSync,readdirSync} from "node:fs";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import assert from "node:assert/strict";
+import {auditPriorityReport,loadPriorityBaselines} from "./nordic-priority-source-review-audit.mjs";
 
 // Cross-report accounting only: does not replace individual baseline-blob audits,
 // fresh source checks or archive reader verification.
@@ -89,7 +90,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  const root=resolve(process.argv.slice(2).find(x=>x!=="--self-test")??".");
  const paths=discoverReviewFiles(readdirSync(resolve(root,"docs")));
  const reports=paths.map(path=>JSON.parse(readFileSync(resolve(root,path),"utf8")));
+ const baselineAudits=reports.map(report=>auditPriorityReport(report,loadPriorityBaselines(root,report)));
  const result=auditCombined(reports);
+ assert.equal(baselineAudits.reduce((n,r)=>n+r.reviewed,0),result.reviewed);
+ assert.equal(baselineAudits.reduce((n,r)=>n+r.matchingAmounts,0),result.matchingAmounts);
+ assert.ok(baselineAudits.every(r=>r.readerVerifiedAdded===0&&r.activationAllowed===false&&r.publication==="none"));
  if(process.argv.includes("--self-test")){
   const cases=[["duplicate batch",x=>x.push(x[0])],
 ["published row",x=>x[0].groups[0].observations[0].publishEligible=true],
@@ -116,5 +121,5 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   assert.throws(()=>discoverReviewFiles([...names,"nordic-reader-priority-source-review-2026-12-09-batch-01.json"]));
   console.log(JSON.stringify({negativeCasesPassed:cases.length+4,discoveryPositiveCasesPassed:1}));
  }
- console.log(JSON.stringify(result,null,2));
+ console.log(JSON.stringify({...result,baselineAuditedReports:baselineAudits.length},null,2));
 }
