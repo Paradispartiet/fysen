@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "sourceRun": 48398435101,
+  "artifactId": 16333032390,
+  "decision": "Hold both archived Korean illustrations; no activation",
+  "records": [
+    {
+      "id": "bulgogi",
+      "archivedOriginalSha256": "f90727f3b254973626b41aabdb5da3b430a06cb1d4e12585a7bdb2e63bba9979",
+      "preferredOriginalSha256": "2f2a854e7db81fd9ea828488968d030081c9b813a4dcd7cd32bffa93fd15e378",
+      "reason": "Archived image has light patterned serving bowl close to original image edge. Distinct from preferred black plate original."
+    },
+    {
+      "id": "japchae",
+      "archivedOriginalSha256": "b3639763830f1a8c37dd3147acb4d6cf2e85ed9f5408273b714dcf82392c203e",
+      "preferredOriginalSha256": "565a60d3f7d01ee4bc89906d660c64bd2eab93746ce670e827bcc329dbe94a11",
+      "reason": "Archived image has light patterned serving bowl close to original image edge. Distinct from preferred black plate original."
+    }
+  ],
+  "technical": "Both candidate variants per dish passed AVIF decoding, dimensions and alpha checks. Visual review of actual decoded previews on white and black does not approve activation.",
+  "preferredGitBlobs": "Checked three preferred source Git blob IDs directly against repository; all returned 404. Do not claim transfer.",
+  "activeCount": 65,
+  "originalsPreserved": true,
+  "activation": false
+}
