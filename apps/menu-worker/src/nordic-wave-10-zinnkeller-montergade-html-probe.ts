@@ -48,8 +48,15 @@ function zinnkeller(html:string,menu:Menu){
   const scope=lines.slice(start+1,end);
   const rows=menu.items.filter(r=>r.section===section);
   let cursor=0;
-  for(const line of scope){
-   if(!line.includes("€"))continue;
+  for(const [index,raw] of scope.entries()){
+   if(!raw.includes("€"))continue;
+   // Only a standalone price immediately after the exact reviewed dish
+   // title can be joined. No intervening description or cross-section match.
+   const previous=scope[index-1]??"";
+   const expected=rows[cursor];
+   const single=/^€\s*\d{1,4},\d{2}$/u.test(raw);
+   const heldPair=section==="Alkuruoat"&&raw==="€10,50 / €16,50"&&previous==="perunarösti kylmäsavulohella / tomaatti & mozzarella";
+   const line=single&&expected&&previous===norm(zAliases[expected.name]??expected.name)||heldPair?previous+" "+raw:raw;
    // This combined starter has two prices without a verified mapping.
    if(section==="Alkuruoat"&&line==="perunarösti kylmäsavulohella / tomaatti & mozzarella €10,50 / €16,50")continue;
    // Alcohol supplement is deliberately outside the food review.
