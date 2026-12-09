@@ -3,6 +3,7 @@ import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
 import {splitIskPriceLine,hasSalveSetComponents} from "./nordic-visible-price-layout.js";
+import {saetaPortionMatches} from "./nordic-saeta-portion-evidence.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={source:string;service:string;items:Row[]};
 type Restaurant={name:string;city:string;currency:string;restaurantSlugCandidate:string;menus:Menu[]};
@@ -37,8 +38,7 @@ function verifySaeta(lines:string[],rows:Row[]){
   if(!row||norm(row.section)!==section||row.priceMinor!==minor)fail("Unexpected or changed Sæta price at "+cursor+": "+(row?.name??"end")+" expected "+row?.priceMinor+" observed "+minor+" / "+heading.slice(0,180));
   const title=row.name==="Cream puff"?({raspberry:"gourmet cream puff - 3 kinds raspberry","Nóa Kropp":"nóa kropp",caramel:"caramel with dulche"}[row.portion??""]??""):anchors[row.name]??norm(row.name);
   if(!title||!heading.startsWith(title))fail("Changed heading: "+row.name);
-  const conditions:Record<string,RegExp>={"1 pc":/\/\s*1\s*pcs?\b/u,"2 pcs":/\b2\s*pcs\b/u,"3 pcs":/\/\s*3\s*pcs\b/u,"800–900 g":/800[–-]900\s*g/u,"approx. 400 g":/about 400\s*g/u,"200 g":/200\s*g/u,"approx. 1.2 kg":/1[,.]2\s*kg/u};
-  if(row.portion&&conditions[row.portion]&&!conditions[row.portion]!.test(heading))fail("Changed portion: "+row.name+" / expected "+row.portion+" / observed heading "+heading.slice(0,200));
+  if(row.portion&&!saetaPortionMatches(row.portion,heading))fail("Changed portion: "+row.name+" / expected "+row.portion+" / observed heading "+heading.slice(0,200));
   if(row.note==="May be shared by two"&&!heading.includes("two to share"))fail("Changed sharing condition");
   cursor++;
  }
