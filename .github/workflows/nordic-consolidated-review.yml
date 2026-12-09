@@ -5,6 +5,10 @@ on:
     paths:
       - "scripts/nordic-wave-validation-index.mjs"
       - "scripts/nordic-scoped-evidence*.mjs"
+      - "scripts/nordic-priority-*.mjs"
+      - "scripts/nordic-reader-backlog-reconciliation.mjs"
+      - "scripts/nordic-pdf-price-pair-diagnostics*.mjs"
+      - "docs/nordic-reader-priority-source-review-*.json"
       - ".github/workflows/nordic-consolidated-review.yml"
       - "scripts/stage-fysen-nordic-reviewed-subsets.py"
       - "scripts/stage-fysen-nordic-wave7-10.py"
@@ -76,6 +80,9 @@ jobs:
           python3 scripts/test-fysen-lisa-pdf-evidence.py || status=1
           python3 scripts/audit-fysen-nordic-order-channel.py --self-test || status=1
           node --test scripts/nordic-scoped-evidence.test.mjs || status=1
+          node --test scripts/nordic-priority-source-review-audit.test.mjs scripts/nordic-pdf-price-pair-diagnostics.test.mjs || status=1
+          run_inventory manual-priority-accounting.json node scripts/nordic-priority-combined-accounting.mjs --self-test
+          run_inventory manual-reader-backlog.json node scripts/nordic-reader-backlog-reconciliation.mjs --self-test
           exit "$status"
       - name: Build worker dependencies once
         run: pnpm --filter @fysen/menu-worker... build
