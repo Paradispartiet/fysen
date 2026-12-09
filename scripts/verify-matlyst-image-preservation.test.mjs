@@ -133,3 +133,23 @@ test("new KI illustrations require a generation task, canonical evidence and ver
   changed.images[44].generationTaskId = "ad474076-e925-4245-b34c-abc9857083c7";
   assert.throws(() => verifyPreservedMatlystApprovals(after, changed), /approved/u);
 });
+
+
+test("only the reviewed Pozole alpha refinement can replace its archived thumbnail", () => {
+  const before = baseManifest();
+  before.images[0] = { id: "pozole", catalogId: "pozole", index: 0, kind: "KI-illustrasjon",
+    atlas: "pozole-thumb-512.avif", largeViewEnabled: false, thumbnailSha256: "5145859aa9539e71932503b2e01ea9e1f0ea30da33b339b36d3b29377e3d2f4d" };
+  const after = clone(before);
+  after.images[0].thumbnailSha256 = "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4";
+  assert.equal(verifyPreservedMatlystApprovals(before, after).dishes, 44);
+  for (const [key, value] of [["thumbnailSha256", "f".repeat(64)], ["atlas", "wrong-thumb-512.avif"], ["catalogId", "other"], ["kind", "Redaksjonelt rettfoto"]]) {
+    const invalid = clone(after);
+    invalid.images[0][key] = value;
+    assert.throws(() => verifyPreservedMatlystApprovals(before, invalid), /archived thumbnail/u);
+  }
+  const unrelated = clone(before);
+  unrelated.images[0].id = "other";
+  const changed = clone(unrelated);
+  changed.images[0].thumbnailSha256 = "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4";
+  assert.throws(() => verifyPreservedMatlystApprovals(unrelated, changed), /archived thumbnail/u);
+});

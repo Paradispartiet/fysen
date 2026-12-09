@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "dish": "pozole",
+  "sourceRun": 48269409050,
+  "visualReview": "Reviewed full bowl on black and gray comparison. Both AVIF files independently decoded as RGBA and matched recorded SHA-256; full bowl retained.",
+  "previousThumbnailSha256": "5145859aa9539e71932503b2e01ea9e1f0ea30da33b339b36d3b29377e3d2f4d",
+  "newThumbnailSha256": "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4",
+  "originalPreserved": true,
+  "previousThumbnailPreserved": true,
+  "largeViewEnabled": false,
+  "activation": "pending PR CI and merge"
+}

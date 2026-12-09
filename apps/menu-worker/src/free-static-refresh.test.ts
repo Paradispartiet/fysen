@@ -557,4 +557,35 @@ describe("Reviewed Keyser admission", () => {
     expect(() => assertReviewedFreeOrderingConditions({...entry,menuSource:{...entry.menuSource,url:"https://keysersocial.no/meny/"}},observations)).toThrow(/ordering restriction/u);
     expect(() => assertReviewedFreeOrderingConditions({...entry,restaurant:{...entry.restaurant,slug:"other-oslo"}},[])).not.toThrow();
   });
+  const sharedAddress = "Frognerveien 9C, 0257 Oslo";
+  const neighbours: FreeIndex = {
+    ...baseline,
+    restaurants: [...baseline.restaurants,
+      ["Burger & Grill", "burger-grill-frogner-oslo", sharedAddress, "Oslo", ""],
+      ["Grill's Ville", "grills-ville-frogner-oslo", sharedAddress, "Oslo", ""],
+    ],
+    sources: [...baseline.sources,
+      [baseline.restaurants.length, "https://semeny.no/sted/burgergrill", observedAt],
+      [baseline.restaurants.length+1, "https://semeny.no/public/sted/113grillsville", observedAt],
+    ],
+  };
+  it("preserves both exact legacy Frogner neighbours while admitting independent Keyser", () => {
+    const next = appendReviewedFreeAdmission(neighbours, entry, observedAt, observations, {});
+    expect(next.restaurants.slice(0,-1)).toEqual(neighbours.restaurants);
+    expect(next.sources.slice(0,-1)).toEqual(neighbours.sources);
+    expect(next.items.slice(0,neighbours.items.length)).toEqual(neighbours.items);
+    expect(next.restaurants.at(-1)?.[1]).toBe(entry.restaurant.slug);
+    expect(next.items.length).toBe(neighbours.items.length+10);
+  });
+  it("rejects an unreviewed neighbour, changed identity, changed source and quarantine", () => {
+    const n = neighbours.restaurants.length-1;
+    const s = neighbours.sources.length-1;
+    const append = (index: FreeIndex, q = {}) => appendReviewedFreeAdmission(index, entry, observedAt, observations, q);
+    expect(() => append({...neighbours, restaurants: neighbours.restaurants.map((row,i) => i===n ? ["Other", "other-oslo", sharedAddress, "Oslo", ""] : row)})).toThrow(/identity or address conflict/u);
+    expect(() => append({...neighbours, restaurants: neighbours.restaurants.map((row,i) => i===n ? [row[0],row[1],row[2],row[3],"https://other.example/"] : row)})).toThrow(/identity or address conflict/u);
+    expect(() => append({...neighbours, sources: neighbours.sources.map((row,i) => i===s ? [row[0],"https://semeny.no/other",row[2]] : row)})).toThrow(/identity or address conflict/u);
+    expect(() => append({...neighbours, sources: [...neighbours.sources,[n,"https://semeny.no/extra",observedAt]]})).toThrow(/identity or address conflict/u);
+    expect(() => append(neighbours,{[String(s)]:{code:"identity-unverified" as const,slug:"grills-ville-frogner-oslo",issue:"https://github.com/Paradispartiet/fysen/issues/1464",quarantinedAt:"2026-12-09",hiddenDishes:0}})).toThrow(/identity or address conflict/u);
+    expect(() => append({...neighbours, sources:[...neighbours.sources,[n,entry.menuSource.url,observedAt]]})).toThrow(/source already belongs/u);
+  });
 });

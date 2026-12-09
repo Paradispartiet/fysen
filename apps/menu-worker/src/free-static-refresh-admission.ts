@@ -96,7 +96,23 @@ export function appendReviewedFreeAdmission(
       oldSources.length === 1 &&
       oldSources.every(n => urlKey(index.sources[n]![1]) === urlKey("https://www.havsmak.no/meny") &&
         quarantines[String(n)] === undefined);
-    if (!allowedPredecessor && !allowedOperaCoLocation) throw new Error("Admission identity or address conflict");
+    // Keyser is independently verified at Frognerveien 9C (keysersocial.no/kontakt;
+    // Mattilsynet lists Keyser and Grill's Ville separately). The two legacy
+    // burger records share an address and telephone number; do not certify,
+    // merge, remove or reassign either one here. Only these exact pre-existing
+    // identities and exact sources may coexist with the reviewed Keyser source.
+    const knownKeyserNeighbour = [
+      { slug: "burger-grill-frogner-oslo", name: "Burger & Grill", url: "https://semeny.no/sted/burgergrill" },
+      { slug: "grills-ville-frogner-oslo", name: "Grill's Ville", url: "https://semeny.no/public/sted/113grillsville" },
+    ].find(p => p.slug === old[1] && p.name === old[0]);
+    const allowedKeyserCoLocation = addressConflict && !nameConflict &&
+      r.slug === "keyser-social-oslo" && old[2] === r.address && old[3] === "Oslo" &&
+      old[4] === "" && knownKeyserNeighbour !== undefined && oldSources.length === 1 &&
+      oldSources.every(n => index.sources[n]![1] === knownKeyserNeighbour.url &&
+        quarantines[String(n)] === undefined);
+    if (!allowedPredecessor && !allowedOperaCoLocation && !allowedKeyserCoLocation) {
+      throw new Error("Admission identity or address conflict: " + old[1]);
+    }
   }
   const restaurantIndex = index.restaurants.length;
   const sourceIndex = index.sources.length;

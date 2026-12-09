@@ -1,5 +1,6 @@
 /* global process */
 import assert from "node:assert/strict";
+import { Buffer } from "node:buffer";
 import { createHash } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
@@ -46,13 +47,13 @@ export async function verifyIsolatedKeyser({browser,base}) {
     const candidateBytes = readFileSync(path.join(dir,"index.json.gz"));
     const candidate = JSON.parse(gunzipSync(candidateBytes).toString("utf8"));
     assert.equal(digest(candidateBytes),manifest.sha256);
+    assert.equal(candidate.restaurants.length,original.restaurants.length+1,"Admission did not append exactly one restaurant; inspect refresh output");
+    assert.equal(candidate.restaurants.at(-1)[1],slug);
     assert.deepEqual(candidate.restaurants.slice(0,-1),original.restaurants);
     assert.deepEqual(candidate.sources.slice(0,-1),original.sources);
     assert.deepEqual(candidate.items.filter(row=>row[0]<original.sources.length),original.items);
     assert.deepEqual(candidate.tastingMenus,original.tastingMenus);
     assert.deepEqual(manifest.sourceQuarantines,originalManifest.sourceQuarantines);
-    assert.equal(candidate.restaurants.length,original.restaurants.length+1);
-    assert.equal(candidate.restaurants.at(-1)[1],slug);
     assert.equal(candidate.sources.length,original.sources.length+1);
     assert.equal(candidate.items.length,original.items.length+10);
     // Child-only preload; fail closed on unexpected archive paths or digest.

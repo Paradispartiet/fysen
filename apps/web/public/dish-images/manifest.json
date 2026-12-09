@@ -1221,6 +1221,58 @@
       "generatedFoodPixels": true,
       "generationTaskId": "1b9bf3a6-a64f-452e-8824-7424924f1f11",
       "upscaled": false
+    },
+    {
+      "id": "banh-cuon",
+      "label": "Bánh cuốn",
+      "query": "banh cuon",
+      "index": 51,
+      "atlas": "banh-cuon-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "banh-cuon",
+      "variantCaution": "Representativ KI-illustrasjon av retten.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7491d42747ba18f1848c6a9696aefc0a97f19ad05e06cd646f30a3603fea3768"
+    },
+    {
+      "id": "bun-bo-hue",
+      "label": "Bún bò Huế",
+      "query": "bun bo hue",
+      "index": 52,
+      "atlas": "bun-bo-hue-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bun-bo-hue",
+      "variantCaution": "Representativ KI-illustrasjon av retten.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c5c108bd4ba1b7085f337c8c1e35d50a655b189236a9ad9a80d6f7d253776c59"
+    },
+    {
+      "id": "kimchi-jjigae",
+      "label": "Kimchi jjigae",
+      "query": "kimchi jjigae",
+      "index": 53,
+      "atlas": "kimchi-jjigae-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kimchi-jjigae",
+      "variantCaution": "Representativ KI-illustrasjon av kimchi-gryte med tofu og ris. Svart, ugjennomsiktig bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "83fd2c23629b22cb701326ffd09153e7859219fdaa43758de3c7e8b2ae46671d"
+    },
+    {
+      "id": "pozole",
+      "label": "Pozole",
+      "query": "pozole",
+      "index": 54,
+      "atlas": "pozole-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pozole",
+      "variantCaution": "Representativ KI-illustrasjon av rød pozole med mais, reddik og lime. Transparent bakgrunn fra frilegging av arkivert original. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4"
     }
   ]
 }
