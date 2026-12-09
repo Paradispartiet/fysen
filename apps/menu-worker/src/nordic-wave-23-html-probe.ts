@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
+import {vitaFoodBoundaries} from "./nordic-vita-food-boundaries.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;publishEligible:false};
@@ -126,9 +127,7 @@ function vita(html:string,m:Menu){
  const ls=lines(html),full=ls.join(" ");
  need(full,"Store Kongensgade 25");need(full,"1264 København K");
  need(full,"Serveres mellem kl. 11.30 - 16:30");
- const start=ls.findIndex(v=>v.includes("serveres mellem kl. 11.30 - 16:30"));
- const end=ls.findIndex((v,i)=>i>start&&/^drikkevarer(?:\s+drikkevarer)?$/u.test(v));
- assert(start>=0&&end>start,"Missing Vita food boundaries");
+ const {start,end}=vitaFoodBoundaries(ls);
  const text=ls.slice(start+1,end).join(" ");
  // Split the Danish price column from each immediately preceding food description.
  // Ignore drinks and social-feed prices beyond the food boundary.
