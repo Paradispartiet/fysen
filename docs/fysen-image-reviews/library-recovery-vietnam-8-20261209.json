@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-09",
+  "status": "candidate only; binary transfer and full-resolution edge QA pending",
+  "method": "Original PNG preserved. Four RGBA originals cleaned at alpha <=3 and >=250; one RGB original masked with largest filled outer contour, threshold 2, 5px closing and 3px blur. All ten AVIF derivatives decoded with dimensions and alpha extrema verified; no upscaling.",
+  "records": [
+    {
+      "id": "bun-chay",
+      "originalMode": "RGBA",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "51322b8ccebdcdd692549c752205a715d0f06b3de16264819c205de32a375f29",
+      "masterSha256": "5090b6fc7a014ded51bbdb8767373aa8be86c0db6746290958b9c06091303552",
+      "thumbnailSha256": "7c390d9780738465de8549c03bffcc1c85c30212100946b63ca9dfafc9a340c6",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "che-suong-sao",
+      "originalMode": "RGBA",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "053567db61dca27b046cb6db3e7ee4dd772da4c621e91614479be4942ae4da92",
+      "masterSha256": "4262705422b340fa1f58f05f882e2d7852e7c24ac97d4aee4c4489a851ccef45",
+      "thumbnailSha256": "1acf4576a5b0341a5e3b524bd5ea17c79f32ad6d2cf777aff83aae3dd4490f68",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-pate-so",
+      "originalMode": "RGBA",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "75533df5df55b90e9f48a39527c7c3e7dfb5dabdaac5302474917a4f18c8b221",
+      "masterSha256": "2102aff7210f4b1ca240c69d824711ded6749699afcaf98ba3f5f39b8197170e",
+      "thumbnailSha256": "c4a2963203f6432577344b702f682ce1a82de63a2a7e3847a6b84ec17c0508ae",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "bun-bung",
+      "originalMode": "RGBA",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "7b0322d1e1ef3b373f1a2febd3a7e343cc601d7a4e099895616990b68ed7ea9b",
+      "masterSha256": "359201cd5bf289c6247b2992a8e72a40eeb98b3704ab88eecb8dcc15e1cc7e7e",
+      "thumbnailSha256": "159ad0555d1604f071347535c213b4821c3e9ac43b1fca71b4a8af4a83b570a5",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-da-cua",
+      "originalMode": "RGB",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "7f94f47c474aff16368e7290151248e7259a423abffde5c8ee0d8f9beb227d8b",
+      "masterSha256": "c314d68dc5274a3c3d0e5676fb26bfc29a6d8418aba0423a227da55db72ce26f",
+      "thumbnailSha256": "1e9b77ca2b5f154ae41b78c0f2caec728621b3aff49812fd9e4bbe81e262ab9e",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    }
+  ]
+}
