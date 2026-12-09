@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-08",
+  "status": "candidate only; binary transfer pending; no activation",
+  "method": "Original PNGs preserved; 3 RGB originals use derived largest outer contour mask, 2 RGBA originals retain alpha with minor cleanup. Transparent margins cropped, downscale only, centered on transparent square; all ten AVIF derivatives decoded and dimensions and alpha extrema checked. Black and checkerboard previews reviewed; full-resolution edge review pending.",
+  "records": [
+    {
+      "id": "banh-bao",
+      "originalMode": "RGB",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "c882df0523c377b0a63bfabb0ec6ea093a1dad021fac5dcba4f309dec9e78f26",
+      "masterSha256": "000b0d724be6dc8dd9bcde97ab3f17856dcd9ba1f00d86b37bdc1a379460a29f",
+      "thumbnailSha256": "85b0cd209e66ee3982e4ed5ec6b9afc38d20b20c1f85fdf87d54700cd215bf21",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-pia",
+      "originalMode": "RGB",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "6e33fea2c3f31545929597085bd6f4e79c5fef31a69afd0f0059e04653da178f",
+      "masterSha256": "a2bff6d9b6ac04138e8594c9fb148e3295aafcdd55f7453b7828e67c266b2358",
+      "thumbnailSha256": "cdfb79148f226e82be4b62dc765c584741f01f92f03df9a7ece103bbf59728f3",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "bun-thang",
+      "originalMode": "RGBA",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "22eb7b8c23b7eb4fdbec48e4015da50ad0a48644828d2e34803f851a020c5c1c",
+      "masterSha256": "6831e09d74540dcc7a38d572c473a6b6c26db5c6428792230efd0a31e883b043",
+      "thumbnailSha256": "94799f9c5f85c9b0078537c082ed403948557b2f1a6fdd98ead96d3274bf5278",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "bun-mam",
+      "originalMode": "RGBA",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "e9058127350274bde27ccb4e1382585287aefe20f272373b94e43702fd8f371d",
+      "masterSha256": "9df9e0d09b73e4a2aeec85ead712dedd4fc093cb060bfd997f3df83abc3b5f9f",
+      "thumbnailSha256": "fa9f9e082b5c14f9cb0a4fec991e94efda779058646b403fcbdb0bfaec1989ba",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-gio",
+      "originalMode": "RGB",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "c3dfd5d6257d038fdfb70e0601c771f7d02d21c4e69916a75047fd02394e7c48",
+      "masterSha256": "c6661c7892fa5740e2dac94a994df636866d82b36cf4964fbe47e93bfd276a48",
+      "thumbnailSha256": "0e8dc6ecf00cc354fe4061010c5224617dc7f73e89a11b022ec98f0137a4177e",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-08",
+  "status": "candidate only; binary transfer pending; no activation",
+  "method": "Originals preserved; alpha cleanup, downscale only, transparent square canvas; eight AVIFs decoded and checked RGBA alpha range; original black preview inspected. Preferred banh-xeo uses shrimp and pork; alternate shrimp variant retained. AI illustrations, not restaurant photographs.",
+  "records": [
+    {
+      "id": "bun-rieu",
+      "preferred": true,
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "c5cd52505a42e47f279261dba5c7b2fc10e0d43c158a9a9d8fdf2235a5fc7add",
+      "masterSha256": "6da3bfaf7c6b5f24694553c54225a3a4767c5f43514b00d761235797f16785f6",
+      "thumbnailSha256": "14c3ce6e231fe68f588e2ed4be00da4b1069cf9ee2fcfce6adb63a6a08db8d3b",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "cao-lau",
+      "preferred": true,
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "53f571a67c644a8a624c887926aed64390cae893c1ca0eafbd8da15ee3647752",
+      "masterSha256": "b2b93f16b62c1bb8d26d0ce7823e0a8f9e2a968306ea6386293cea2f0bf1b300",
+      "thumbnailSha256": "7adf5c32bc9364acdf8b2cb63f65863523d72379462778f7e8841f6509cff2b8",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-xeo",
+      "preferred": true,
+      "nativeSize": [
+        1261,
+        1247
+      ],
+      "originalSha256": "4428c7e02c33946831f47b5a67eec143dbd7c910a58b685b45ff1e398a203e67",
+      "masterSha256": "8f695c59052125ab8ed9799e8ebd76a721392974ec45cf6a732e25c41ac174d9",
+      "thumbnailSha256": "ad62ef4db7468da7de056d6a3b06546c8f28dfa5611297dad1cb003a63b7e99e",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-xeo",
+      "preferred": false,
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "ce6bf78e14933f9c4d580a53f42658bf74f283c1490d0ff158805e1f4a25f42f",
+      "masterSha256": "e243fb4a16e26016efdfe7b3deff2cbbb15bd9014191078f009d21d1aeee4ff7",
+      "thumbnailSha256": "0c2067c57c2fba2d300241362bba9a2f2505c49e1aa5547d4e096fe6b3cdb2b2",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    }
+  ]
+}

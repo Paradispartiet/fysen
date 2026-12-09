@@ -4,10 +4,13 @@ on:
   push:
     branches: [main]
     # The Free Fysen menu index is built by its own GitHub Actions pipeline.
-    # Only Vercel app/shared-runtime changes need a Vercel release request.
+    # Web builds also generate map coordinates and profiles from reviewed catalog inputs.
     paths:
       - ".github/workflows/vercel-production-release.yml"
       - "apps/web/**"
+      - "apps/menu-worker/catalog/**"
+      - "apps/menu-worker/approved-package-venues.json"
+      - "apps/menu-worker/free-identity-quarantines.json"
       - "apps/api/**"
       - "packages/contracts/**"
       - "packages/database/**"
@@ -167,8 +170,18 @@ jobs:
 
           web_deployments="$(production_deployments "$FYSEN_WEB_PROJECT_ID")"
           api_deployments="$(production_deployments "$FYSEN_API_PROJECT_ID")"
-          web_production_sha="$(printf '%s' "$web_deployments" | jq -r '[.deployments[] | (.meta.fysenSourceSha // .meta.githubCommitSha // empty)] | .[0] // ""')"
-          api_production_sha="$(printf '%s' "$api_deployments" | jq -r '[.deployments[] | (.meta.fysenSourceSha // .meta.githubCommitSha // empty)] | .[0] // ""')"
+          # READY includes staged builds that have not acquired the production domain.
+          # Resolve both actual public aliases independently of the daily build count.
+          web_alias="$(curl --fail --silent --show-error --max-time 20 --get \
+            'https://api.vercel.com/v13/deployments/fysen.vercel.app' \
+            -H "Authorization: Bearer $VERCEL_TOKEN" \
+            --data-urlencode "teamId=$VERCEL_ORG_ID")"
+          web_production_sha="$(printf '%s' "$web_alias" | jq -r '.meta.fysenSourceSha // .meta.githubCommitSha // ""')"
+          api_alias="$(curl --fail --silent --show-error --max-time 20 --get \
+            'https://api.vercel.com/v13/deployments/fysen-api.vercel.app' \
+            -H "Authorization: Bearer $VERCEL_TOKEN" \
+            --data-urlencode "teamId=$VERCEL_ORG_ID")"
+          api_production_sha="$(printf '%s' "$api_alias" | jq -r '.meta.fysenSourceSha // .meta.githubCommitSha // ""')"
 
           oslo_day_start_seconds="$(TZ=Europe/Oslo date -d "$(TZ=Europe/Oslo date +%F) 00:00:00" +%s)"
           oslo_day_start_ms="$((oslo_day_start_seconds * 1000))"
@@ -189,7 +202,7 @@ jobs:
 
           path_requires_web() {
             case "$1" in
-              apps/web/*|packages/contracts/*|package.json|pnpm-lock.yaml|pnpm-workspace.yaml|turbo.json|tsconfig.json|tsconfig.*.json|.npmrc) return 0 ;;
+              apps/web/*|apps/menu-worker/catalog/*|apps/menu-worker/approved-package-venues.json|apps/menu-worker/free-identity-quarantines.json|packages/contracts/*|package.json|pnpm-lock.yaml|pnpm-workspace.yaml|turbo.json|tsconfig.json|tsconfig.*.json|.npmrc) return 0 ;;
               *) return 1 ;;
             esac
           }
@@ -219,6 +232,13 @@ jobs:
             auto)
               web_needed="$(app_changed_since_production web "$web_production_sha")"
               api_needed="$(app_changed_since_production api "$api_production_sha")"
+              # A READY artifact can still fail at invocation. Retry through the
+              # normal quota and exact-source gates even when there is no code diff.
+              if ! curl --fail --silent --show-error --max-time 20 'https://fysen-api.vercel.app/v1/health' \
+                | jq -e '.service == "fysen-api" and .status == "ok"' >/dev/null; then
+                echo "::warning::Public API health failed; include API in this qualified release batch."
+                api_needed=true
+              fi
               ;;
             web) web_needed=true; api_needed=false ;;
             api) web_needed=false; api_needed=true ;;
@@ -267,7 +287,7 @@ jobs:
               echo
               echo 'No production-relevant changes have accumulated; this request creates no Vercel deployment and no production proof.'
             fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
   web:
     if: ${{ needs.prepare.outputs.web_needed == 'true' }}
@@ -336,6 +356,8 @@ jobs:
       VERCEL_PROJECT_ID: prj_sSNtWlPc13Lgr2ws6DdhCfPFtr4E
       SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
       RELEASE_MODE: ${{ needs.prepare.outputs.release_mode }}
+      # Last CLI version proven by release run 45773771966 (26 Nov).
+      VERCEL_CLI_VERSION: '66.6.0'
     steps:
       - name: Checkout locked source
         uses: actions/checkout@v4
@@ -349,29 +371,45 @@ jobs:
           pnpm --filter @fysen/contracts build
           pnpm --filter @fysen/menu-core build
           pnpm --filter @fysen/database build
-      - name: Deploy API explicitly to production
+      - name: Stage API without assigning production domains
         id: deploy
         shell: bash
         run: |
           set -euo pipefail
           rm -rf .vercel
-          pnpm dlx vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
-          pnpm dlx vercel@latest build --prod --token="$VERCEL_TOKEN"
-          deployment_url="$(pnpm dlx vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN" \
+          pnpm dlx "vercel@$VERCEL_CLI_VERSION" pull --yes --environment=production
+          pnpm dlx "vercel@$VERCEL_CLI_VERSION" build --prod
+          # Vercel disables require(ESM) by default even on Node 24. Middie
+          # 9.3.9 requires ESM-only path-to-regexp 9. Enable the documented
+          # runtime compatibility flag for this API deployment only.
+          deployment_url="$(pnpm dlx "vercel@$VERCEL_CLI_VERSION" deploy --prebuilt --prod --skip-domain \
+            --env "NODE_OPTIONS=--experimental-require-module" \
             --meta "fysenSourceSha=$SOURCE_SHA" --meta "fysenReleaseMode=$RELEASE_MODE" \
             --meta "fysenReleaseBatch=$GITHUB_RUN_ID")"
           echo "deployment_url=$deployment_url" >> "$GITHUB_OUTPUT"
-          echo "API production deployment: $deployment_url"
-      - name: Verify public archive API independently of blocked PostgreSQL
+          DEPLOYMENT_URL="$deployment_url" node --input-type=module -e '
+            const u = new URL(process.env.DEPLOYMENT_URL);
+            if (u.protocol !== "https:" || u.origin !== process.env.DEPLOYMENT_URL ||
+                !u.hostname.endsWith(".vercel.app") || u.username || u.password) process.exit(1);
+          '
+          echo "Staged API deployment: $deployment_url"
+      - name: Verify staged API before promotion and then verify public alias
         shell: bash
+        env:
+          STAGED_URL: ${{ steps.deploy.outputs.deployment_url }}
         run: |
           set -euo pipefail
-          api='https://fysen-api.vercel.app'
           get_json() {
-            curl --fail --silent --show-error --location --max-time 20 \
-              -H 'Accept: application/json' "$api$1" 2>/dev/null || true
+            if [[ "$phase" == "staged" ]]; then
+              pnpm dlx "vercel@$VERCEL_CLI_VERSION" curl "$1" --deployment "$STAGED_URL" 2>/dev/null || true
+            else
+              curl --fail --silent --show-error --max-time 20 \
+                -H 'Accept: application/json' "https://fysen-api.vercel.app$1" 2>/dev/null || true
+            fi
           }
-          for attempt in $(seq 1 18); do
+          verify_archive() {
+            local phase="$1" attempt health status search browse
+            for attempt in $(seq 1 18); do
             health="$(get_json '/v1/health')"
             status="$(get_json '/v1/dishes/archive/status')"
             search="$(get_json '/v1/dishes/archive/search?q=ramen&city=Oslo&limit=10')"
@@ -393,28 +431,34 @@ jobs:
                 .source == "verified-menu-archive" and .realtime == false and
                 (.dishes | type == "array" and length > 0)
               ' >/dev/null 2>&1; then
-              echo "PASS: public Fysen archive endpoints are serving verified, non-realtime menu evidence."
-              legacy="$(get_json '/v1/dishes/browse?city=Oslo')"
-              if printf '%s' "$legacy" | jq -e '.city == "Oslo" and (.dishes | type == "array")' >/dev/null 2>&1; then
-                echo "Legacy database-backed browse also returned valid JSON."
-              else
-                echo "::warning::Legacy database-backed browse is NOT verified. Archive-only API is operational; full Fysen production is not restored."
-              fi
-              {
-                echo '## Public Fysen archive API proof'
-                echo
-                printf -- '- Deployed source: %s\n' "$SOURCE_SHA"
-                echo '- PASS: public health and 3 archived menu endpoints'
-                echo '- Archive results are historical, not realtime'
-                echo '- Legacy PostgreSQL search must pass separate production proof before full service is claimed'
-              } >> "$GITHUB_STEP_SUMMARY"
-              exit 0
+              echo "PASS: $phase API health and three independent archive endpoints."
+              return 0
             fi
-            echo "Waiting for verified public archive API on production alias ($attempt/18)"
+            echo "Waiting for verified $phase archive API ($attempt/18)"
             sleep 5
           done
-          echo "::error::Public archive API could not be verified on production alias."
-          exit 1
+          echo "::error::$phase archive API failed verification."
+          return 1
+          }
+          verify_archive staged
+          # Only the already-tested staged production artifact may gain the alias.
+          pnpm dlx "vercel@$VERCEL_CLI_VERSION" promote "$STAGED_URL" --yes
+          verify_archive public
+          phase=public
+          legacy="$(get_json '/v1/dishes/browse?city=Oslo')"
+          if printf '%s' "$legacy" | jq -e '.city == "Oslo" and (.dishes | type == "array")' >/dev/null 2>&1; then
+            echo "Legacy database-backed browse also returned valid JSON."
+          else
+            echo "::warning::Legacy database-backed browse is NOT verified. Archive-only API is operational; full Fysen production is not restored."
+          fi
+          {
+            echo '## Public Fysen archive API proof'
+            echo
+            printf -- '- Deployed source: %s\n' "$SOURCE_SHA"
+            echo '- PASS: staged and public health and 3 archived menu endpoints'
+            echo '- Archive results are historical, not realtime'
+            echo '- Legacy PostgreSQL search must pass separate production proof before full service is claimed'
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Summarize API release
         shell: bash
         run: |

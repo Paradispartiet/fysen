@@ -1,0 +1,23 @@
+{
+  "originalSha256": "72f26d4c7cc56bee5429578402d4ae257f75a64b3d0f7b42250f937757f831d4",
+  "originalBytes": 3281235,
+  "originalFormat": "MPO",
+  "primaryFrame": 0,
+  "treatment": "resized without cropping; EXIF orientation applied; WebP compression",
+  "previews": [
+    {
+      "file": "exterior-640.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 77382,
+      "sha256": "9a61f6d4045d2f31a90df5e69d894c12d90ad237a1f4577615ea451c7d593ebe"
+    },
+    {
+      "file": "exterior-1280.webp",
+      "width": 1280,
+      "height": 960,
+      "bytes": 270682,
+      "sha256": "9a15ed68059353fa3f9da051a24d8ced8e0dc5911ff8fed4e282059fb36da329"
+    }
+  ]
+}

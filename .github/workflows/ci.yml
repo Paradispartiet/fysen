@@ -28,7 +28,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+          sparse-checkout: |
+            .github
 
       - name: Classify changed scope
         id: scope
@@ -52,7 +54,7 @@ jobs:
           echo "base_sha=$BASE_SHA" >> "$GITHUB_OUTPUT"
           echo "head_sha=$HEAD_SHA" >> "$GITHUB_OUTPUT"
 
-          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]] || ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+          full_scope() {
             {
               echo "code=true"
               echo "full=true"
@@ -60,8 +62,20 @@ jobs:
               echo "browser=true"
               echo "restaurant_data=true"
             } >> "$GITHUB_OUTPUT"
-            echo "No trustworthy comparison base; failing closed to full CI."
+            echo "No trustworthy comparison; failing closed to full CI."
             exit 0
+          }
+
+          # The existing comparison is between two exact commit trees, not
+          # their merge base. Fetch just those commits, without full history.
+          if [[ ! "$BASE_SHA" =~ ^[0-9a-f]{40}$ || "$BASE_SHA" =~ ^0+$ || ! "$HEAD_SHA" =~ ^[0-9a-f]{40}$ || "$HEAD_SHA" =~ ^0+$ ]]; then
+            full_scope
+          fi
+          if ! git fetch --no-tags --depth=1 --filter=blob:none origin "$BASE_SHA" "$HEAD_SHA"; then
+            full_scope
+          fi
+          if ! git cat-file -e "${BASE_SHA}^{commit}" || ! git cat-file -e "${HEAD_SHA}^{commit}"; then
+            full_scope
           fi
 
           code=false
@@ -70,7 +84,10 @@ jobs:
           browser=false
           restaurant_data=false
 
-          git diff --name-only "$BASE_SHA" "$HEAD_SHA" > /tmp/fysen-changed-files.txt
+          if ! git diff --name-only "$BASE_SHA" "$HEAD_SHA" > /tmp/fysen-changed-files.txt; then
+            full_scope
+          fi
+          git count-objects -vH
           cat /tmp/fysen-changed-files.txt
 
           while IFS= read -r path; do

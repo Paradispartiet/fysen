@@ -1,4 +1,31 @@
 {
   "version": 1,
-  "venues": []
+  "venues": [
+    {
+      "kind": "tasting_menu_only",
+      "status": "approved",
+      "restaurant": {
+        "slug": "basso-social-oslo",
+        "name": "Basso Social Oslo",
+        "address": "Storgata 10B, 0155 Oslo",
+        "city": "Oslo",
+        "countryCode": "NO",
+        "latitude": 59.91320161912801,
+        "longitude": 10.74933898879958,
+        "websiteUrl": "https://bassosocial.no/basso-social-oslo/"
+      },
+      "menuSourceUrl": "https://bassosocial.no/meny/",
+      "coordinateProof": {
+        "provider": "Kartverket Adresser API v1",
+        "matchedAddress": "Storgata 10B",
+        "kommunenummer": "0301",
+        "postnummer": "0155",
+        "checkedAt": "2026-12-04T19:54:06.070Z",
+        "latitude": 59.91320161912801,
+        "longitude": 10.74933898879958,
+        "artifactUrl": "https://github.com/Paradispartiet/fysen/actions/runs/47408522019/artifacts/15880864573"
+      },
+      "archiveSha256": "6820211dce637bd0dd3e7e46b4c2fdef641d65332edd3074dfcb61fb9f09e214"
+    }
+  ]
 }

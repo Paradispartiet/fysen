@@ -52,3 +52,24 @@ test("Current real catalog and Matleksikon have complete, nonduplicated image qu
   assert.equal(report.rows.find(row => row.id === "carbonara").imageId, "pasta-carbonara");
   assert.equal(report.rows.find(row => row.id === "pad-thai").imageId, "pad-thai-reker");
 });
+
+test("Candidate holds preserve missing coverage but prevent new production", () => {
+  const candidateHolds = [{ id: "new-dish", evidence: "review record", reason: "recover original" }];
+  const report = buildImageQueue({ ...fixtures, candidateHolds });
+  assert.equal(report.catalog.missing, 2);
+  assert.deepEqual(report.held.map(row => row.id), ["new-dish"]);
+  assert.deepEqual(report.productionQueue.map(row => row.id), ["extra"]);
+  const integrated = buildImageQueue({ ...fixtures, candidateHolds, images: [...fixtures.images,
+    { id: "new-dish", atlas: "new-thumb.avif", largeSource: "new-master.avif", largeViewEnabled: true }] });
+  assert.equal(integrated.held.length, 0);
+  assert.throws(() => buildImageQueue({ ...fixtures, candidateHolds: [...candidateHolds, ...candidateHolds] }), /Duplicate candidate hold ID/u);
+});
+
+test("Discovery entries are included and the new-production list excludes held IDs", () => {
+  const report = readImageQueue();
+  assert.ok(report.rows.some(row => row.id === "mandu"));
+  assert.ok(report.rows.some(row => row.id === "key-wat"));
+  assert.ok(report.held.some(row => row.id === "shawarma") || report.rows.some(row => row.id === "shawarma" && row.status === "master"));
+  assert.ok(report.productionQueue.every(row => !row.candidateHold && row.status === "missing"));
+  assert.ok(report.held.every(row => !report.productionQueue.some(candidate => candidate.id === row.id)));
+});

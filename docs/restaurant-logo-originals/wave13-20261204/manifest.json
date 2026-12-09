@@ -1,0 +1,95 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "sushi-rose-majorstua-oslo",
+      "name": "Sushi Rose Majorstua",
+      "catalog_address": "Sporveisgata 12, 0354 Oslo",
+      "source_page": "https://www.sushirose.no/",
+      "note": "Official page confirms catalogue address; visually inspected white wordmark with orange rose on dark background. Bjølsen also listed on official site, no matching entry found in catalogue name screening; do not create new record.",
+      "activation": false,
+      "files": [
+        {
+          "file": "sushi-rose-majorstua-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/sushirose/logo.png",
+          "sha256": "459c4fba45a16b3dff8c55ad14e39d58279b5333d1af8cd0629cbbe5166e1233",
+          "bytes": 67213,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "umami-sushi-oslo",
+      "name": "Umami Sushi Oslo",
+      "catalog_address": "Langgata 2A, 0566 OSLO",
+      "source_page": "https://www.umamisushioslo.no/",
+      "note": "Official image visually inspected: red and black wordmark, sunset and chopsticks. Official site gives Langgata 2 rather than 2A; hold exact binding.",
+      "activation": false,
+      "files": [
+        {
+          "file": "umami-sushi-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/umamisushioslo/logo.png",
+          "sha256": "4950b160893b1efa6a0515ae50010763737ddbcc26d1cba216a812527235acc9",
+          "bytes": 114235,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "kebabbiten-oslo",
+      "name": "Kebabbiten",
+      "catalog_address": "Trondheimsveien 154, 0570 Oslo",
+      "source_page": "https://www.kebabbiten.no/",
+      "note": "Official footer confirms address and logo. Visually inspected gold and burgundy emblem with 1994. Solli named on official website as Frogner; exact street not confirmed, separate hold.",
+      "activation": false,
+      "files": [
+        {
+          "file": "kebabbiten-oslo-1.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/5ef887f688c3f23a6d5df3d3/1593612815507-IG0A68RGTPL5RNZ4C86G/kebabbiten%2Blogo.png",
+          "sha256": "576bea3f7c2f2bc6d693e2b7b6eee16d9c6045effb9bcf83fd9a6dbaa70a069b",
+          "bytes": 152048,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "hys-sushi-asian-dining-hasle-oslo",
+      "name": "Hy's Sushi & Asian Dining",
+      "catalog_address": "Hovinveien 39, 0661 Oslo",
+      "source_page": "https://www.hysushi.no/hysushiavdelinghovinveien",
+      "note": "Previously documented exact address and published rendition; no visual approval. Archive only if supported image response; no bypass.",
+      "activation": false,
+      "files": [
+        {
+          "file": "hys-sushi-asian-dining-hasle-oslo-1.png.bin",
+          "url": "https://static.wixstatic.com/media/0ad60f_2b74e0eb440e4a0da75ba2e49c113e8e~mv2.png/v1/fill/w_440%2Ch_134%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/0ad60f_2b74e0eb440e4a0da75ba2e49c113e8e~mv2.png",
+          "sha256": "a48370c1d30fa7515a553ead90c284f17ed2c72dea22b406a7e379d77b67830d",
+          "bytes": 22280,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "hys-sushi-bubble-tea-ensjo-oslo",
+      "name": "Hy's Sushi & Bubble Tea Ensjø",
+      "catalog_address": "Ensjøveien 21G, 0655 Oslo",
+      "source_page": "https://www.hysushi.no/hysushiavdelingensjo",
+      "note": "Previously documented branch-specific published rendition; exact address confirmed; no visual approval. Archive supported response only.",
+      "activation": false,
+      "files": [
+        {
+          "file": "hys-sushi-bubble-tea-ensjo-oslo-1.png.bin",
+          "url": "https://static.wixstatic.com/media/0ad60f_f648ebfb48604c6eb7aaeea77ad0055c~mv2.png/v1/fill/w_210%2Ch_222%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Hy%27s%20Logo-ensjo_hvit__uten-bg.png",
+          "sha256": "b953af4ec40850a92017352877afd7cbb2e5c47990de70cd6cf0c67e5b820c2b",
+          "bytes": 13672,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

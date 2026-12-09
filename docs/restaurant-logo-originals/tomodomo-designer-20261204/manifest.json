@@ -1,0 +1,37 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "tomodomo-oslo",
+      "name": "Tomodomo",
+      "catalog_address": "Pilestredet 24, 0165 Oslo",
+      "source_page": "https://theaglad.com/Tomodomo",
+      "note": "Designer portfolio presentations; exact response bytes, not vector masters; descriptor not primary logo; no clearance or activation",
+      "activation": false,
+      "files": [
+        {
+          "file": "tomodomo-oslo-1.png.bin",
+          "url": "https://freight.cargo.site/t/original/i/648180cc4f2139ca149783abb52050d6afef69533a49cbcb23c00b4a0e8c10fd/003_Logo_negativ.png",
+          "sha256": "08f2090401976f4fe43a22614e95da45734908cb90e360c80bc122659c073280",
+          "bytes": 45806,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "tomodomo-oslo-2.png.bin",
+          "url": "https://freight.cargo.site/t/original/i/500602ec28c7f310572351a50460206c0f88cb5df4efe15c7270dddbf6cd798b/005_LogoWordmark.png",
+          "sha256": "83982463dfcf60acf759e1d395dabc9fb6eff6faf124a7ded3f2eb14de7de994",
+          "bytes": 35123,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "tomodomo-oslo-3.png.bin",
+          "url": "https://freight.cargo.site/t/original/i/1f8fbe52d7501df242fe39c25403b150105a5dd165c429081b75f9d9cc9b4b8d/006_LogoDescriptor.png",
+          "sha256": "de28471bc6a8d9b99dadf1245bdc0b9919f47510fe278acb0e3d94f4509d5abe",
+          "bytes": 28714,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

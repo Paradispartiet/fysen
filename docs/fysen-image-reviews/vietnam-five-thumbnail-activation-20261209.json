@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-09",
+  "source": "Recovered existing ChatGPT library originals, no new generation",
+  "visualReview": "Contact sheet reviewed on black background: dark serving vessels, complete framing. All 15 original/master/thumbnail files decoded and checksums verified before byte-for-byte Git blob transfer. Both AVIF sizes verified RGBA with alpha extrema 0 and 255.",
+  "status": "Thumbnail integration only; full-size view disabled; production verification pending.",
+  "records": [
+    {
+      "id": "bun-chay",
+      "originalSha256": "51322b8ccebdcdd692549c752205a715d0f06b3de16264819c205de32a375f29",
+      "masterSha256": "5090b6fc7a014ded51bbdb8767373aa8be86c0db6746290958b9c06091303552",
+      "thumbnailSha256": "167c006a5fc6b1f0cbf14214d8f275d60a194d1d49578abd64661f81bf693e9e",
+      "originalGitBlob": "33acaa92b838fa10b5c3cea2122826f7ce9a9c0a",
+      "masterGitBlob": "cbef40b8b1b3fed582dd102a1422b49ef8842aac",
+      "thumbnailGitBlob": "afc83c3ad55c4b96c11139f163e437362127e106",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ],
+      "alphaVerified": true,
+      "largeViewEnabled": false
+    },
+    {
+      "id": "che-suong-sao",
+      "originalSha256": "053567db61dca27b046cb6db3e7ee4dd772da4c621e91614479be4942ae4da92",
+      "masterSha256": "4262705422b340fa1f58f05f882e2d7852e7c24ac97d4aee4c4489a851ccef45",
+      "thumbnailSha256": "e8b25952ebb447d759039dbcd99dc46964e09d74da0b1d877400e0d656d1e683",
+      "originalGitBlob": "ad4fed59d06836a7637be0c4f1e230060158fa22",
+      "masterGitBlob": "befe3d92620d2b6b0868abc6e7fabd33a5078a3a",
+      "thumbnailGitBlob": "accde4bae4be983c2491556e66af8c4bae4a9e27",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ],
+      "alphaVerified": true,
+      "largeViewEnabled": false
+    },
+    {
+      "id": "banh-pate-so",
+      "originalSha256": "75533df5df55b90e9f48a39527c7c3e7dfb5dabdaac5302474917a4f18c8b221",
+      "masterSha256": "2102aff7210f4b1ca240c69d824711ded6749699afcaf98ba3f5f39b8197170e",
+      "thumbnailSha256": "12725a85621b4ed96e856ac0ae306e806b1c6df3e6ba936bcf349083e6c371b0",
+      "originalGitBlob": "1c94e85b3a42505b9614127bd1905dd1b9457893",
+      "masterGitBlob": "6cafc7a502757cfd2f64afe4947a8db3f36d2bd0",
+      "thumbnailGitBlob": "93c9349586046972f49b15a61abde7c0237c862e",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ],
+      "alphaVerified": true,
+      "largeViewEnabled": false
+    },
+    {
+      "id": "bun-bung",
+      "originalSha256": "7b0322d1e1ef3b373f1a2febd3a7e343cc601d7a4e099895616990b68ed7ea9b",
+      "masterSha256": "359201cd5bf289c6247b2992a8e72a40eeb98b3704ab88eecb8dcc15e1cc7e7e",
+      "thumbnailSha256": "ca8416a82dd42ee72b1a4351d28e09678a409542fe5d2c476fee5150d6974ab7",
+      "originalGitBlob": "da301a1f118c709746eb0b886637d43919f081f7",
+      "masterGitBlob": "9dc7c4d145ca7b8e48db628fc16dd5ad1c4bf98b",
+      "thumbnailGitBlob": "12f6a710be217a0ff6f3d050faf91b3a0cbfbfa7",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ],
+      "alphaVerified": true,
+      "largeViewEnabled": false
+    },
+    {
+      "id": "banh-da-cua",
+      "originalSha256": "7f94f47c474aff16368e7290151248e7259a423abffde5c8ee0d8f9beb227d8b",
+      "masterSha256": "c314d68dc5274a3c3d0e5676fb26bfc29a6d8418aba0423a227da55db72ce26f",
+      "thumbnailSha256": "db2e2482531eb146a4df37c6f211fb1624a88b74b971444cb95aea77dd0dcef2",
+      "originalGitBlob": "2e19fb0beb88e00bc89dd6e19d600fad5956ccf3",
+      "masterGitBlob": "71e914c732cd46b03769bdaf59d7f89959f6b975",
+      "thumbnailGitBlob": "0fbee58c8f84cfdef5c9c402b16250f4b28a16e0",
+      "originalSize": [
+        1254,
+        1254
+      ],
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ],
+      "alphaVerified": true,
+      "largeViewEnabled": false
+    }
+  ]
+}

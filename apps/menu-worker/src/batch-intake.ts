@@ -3,6 +3,7 @@ import { isAbsolute, resolve, sep } from "node:path";
 import { normalizeDishName, type MenuObservedItem } from "@fysen/menu-core";
 import { z } from "zod";
 import { HttpMenuClient } from "./http-client.js";
+import { buildOperaMenuDiagnostic } from "./opera-menu-diagnostic.js";
 import { canonicalizeUniqueMenuSourceKeys } from "./menu-source-key-canonicalizer.js";
 import {
   restaurantOnboardingManifestSchema,
@@ -77,6 +78,7 @@ export interface RestaurantBatchIntakeResult {
   readonly extractionMethod: string | null;
   readonly extractorVersion: string | null;
   readonly error: string | null;
+  readonly diagnostic?: ReturnType<typeof buildOperaMenuDiagnostic> | { readonly error: string };
 }
 
 export interface RestaurantBatchIntakeSummary {
@@ -217,6 +219,7 @@ export async function generateRestaurantCandidateBatch(
       let observedItemCount: number | null = null;
       let extractionMethod: string | null = null;
       let extractorVersion: string | null = null;
+      let diagnostic: RestaurantBatchIntakeResult["diagnostic"];
       try {
         const client = new HttpMenuClient();
         const fetched = await fetchMenuSource(
@@ -238,6 +241,15 @@ export async function generateRestaurantCandidateBatch(
         );
         extractionMethod = extracted.method;
         extractorVersion = extracted.extractorVersion;
+        if (entry.restaurant.slug === "brasserie-opera-oslo" &&
+            entry.menuSource.url === "https://www.brasserieopera.no/meny") {
+          try {
+            diagnostic = buildOperaMenuDiagnostic(fetched, extracted);
+          } catch (error) {
+            // Reporting must not replace or mask normal source validation.
+            diagnostic = { error: error instanceof Error ? error.message : "Diagnostic failed" };
+          }
+        }
         const manifest = buildGeneratedRestaurantManifest(entry, extracted.items);
         observedItemCount = manifest.menuSource.minimumExpectedItems;
         const outputPath = resolve(
@@ -256,6 +268,7 @@ export async function generateRestaurantCandidateBatch(
           extractionMethod,
           extractorVersion,
           error: null,
+          ...(diagnostic === undefined ? {} : { diagnostic }),
         } satisfies RestaurantBatchIntakeResult;
       } catch (error) {
         return {
@@ -267,6 +280,7 @@ export async function generateRestaurantCandidateBatch(
           extractionMethod,
           extractorVersion,
           error: error instanceof Error ? error.message : String(error),
+          ...(diagnostic === undefined ? {} : { diagnostic }),
         } satisfies RestaurantBatchIntakeResult;
       }
     },

@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "sourceMain": "a282bb689e6f139e14f193ce5c64f95881367152",
+  "sourceReview": "c04adda94d3d55dea1aa89a829f5ba6baca51253",
+  "scope": "Review-only release staging; all assets outside public; no runtime imports or activation. Rights clearance and final visual proof required. Exact original bytes, including decoded Blanche PNG.",
+  "counts": {
+    "cards": 18,
+    "stagedFiles": 19,
+    "markerCandidates": 6,
+    "nativeMarkerCandidates": 5,
+    "markerFormatHold": 1
+  },
+  "activation": false,
+  "cards": [
+    {
+      "slug": "aura-oscars-gate-oslo",
+      "name": "Aura",
+      "address": "Oscars gate 81, 0256 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave18-20261204/aura-oscars-gate-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/aura-oscars-gate-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/aura-oscars-gate-oslo/logo.png",
+        "sourceUrl": "https://aurarestaurant.no/wp-content/uploads/2023/11/aura-logo-shadow.png",
+        "sha256": "0a1162c252b5387bca6c72c63665b0c0130bdc4950917a7eccc1169a88e68a8e",
+        "gitBlob": "7234bf0add55d872e85dcd1f48b44d1032008b50",
+        "sourceDimensions": [
+          208,
+          180
+        ],
+        "format": "png",
+        "backing": "dark"
+      },
+      "marker": {
+        "archivePath": "docs/restaurant-logo-originals/wave18-20261204/aura-oscars-gate-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/aura-oscars-gate-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/aura-oscars-gate-oslo/logo.png",
+        "sourceUrl": "https://aurarestaurant.no/wp-content/uploads/2023/11/aura-logo-shadow.png",
+        "sha256": "0a1162c252b5387bca6c72c63665b0c0130bdc4950917a7eccc1169a88e68a8e",
+        "gitBlob": "7234bf0add55d872e85dcd1f48b44d1032008b50",
+        "sourceDimensions": [
+          208,
+          180
+        ],
+        "format": "png",
+        "backing": "dark",
+        "kind": "same-original"
+      },
+      "markerHold": null,
+      "markerFallback": "pending visual approval",
+      "rights": "pending",
+      "activation": false,
+      "note": "White geometric symbol has a compact silhouette; verify fine rays at marker size."
+    },
+    {
+      "slug": "madonna-oslo",
+      "name": "Madonna",
+      "address": "Operagata 17, 0194 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave6-20261204/madonna-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/madonna-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/madonna-oslo/logo.png",
+        "sourceUrl": "https://images.squarespace-cdn.com/content/v1/6a96c397ee35694f6742f060/376f1c2b-86b0-46a6-b289-78c59c9eaf16/Madonna_oslo_restaurant_bjorvika_hvitlogo.webp",
+        "sha256": "a9ecc77349d0fff5b2fea16606c181fb530444358ffaad489ae248f723e81fc9",
+        "gitBlob": "26b2d6a33764b32e5aad85a8030e8cbdb224e374",
+        "sourceDimensions": [
+          480,
+          480
+        ],
+        "format": "png",
+        "backing": "dark"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Thin white line-art and signature; test original green appearance/alpha; ordinary map fallback until readable."
+    },
+    {
+      "slug": "sushi-rose-majorstua-oslo",
+      "name": "Sushi Rose Majorstua",
+      "address": "Sporveisgata 12, 0354 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave13-20261204/sushi-rose-majorstua-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/sushi-rose-majorstua-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/sushi-rose-majorstua-oslo/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/sushirose/logo.png",
+        "sha256": "459c4fba45a16b3dff8c55ad14e39d58279b5333d1af8cd0629cbbe5166e1233",
+        "gitBlob": "1029e409338753a644bb1f23e426ac659fa851a5",
+        "sourceDimensions": [
+          834,
+          242
+        ],
+        "format": "png",
+        "backing": "dark"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Wide wordmark fits only about 32×9 CSS px in square marker; avoid extracting rose without separate approved derivative."
+    },
+    {
+      "slug": "brasserie-blanche-oslo",
+      "name": "Brasserie Blanche",
+      "address": "Josefines gate 23, 0351 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/profile-review-20261207/brasserie-blanche.png.b64",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/brasserie-blanche-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/brasserie-blanche-oslo/logo.png",
+        "sourceUrl": "https://blanche.no/wp-content/uploads/2017/05/Blanche_logo.png",
+        "sha256": "e68286093e6eb5324362fba5683b3cc01659a7cb0901f52c67660e4f24448d95",
+        "gitBlob": "caf3728cc9e643093c911149d486b01652e6205f",
+        "sourceDimensions": [
+          183,
+          91
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Burgundy wordmark and tall double-B monogram; limited native size, no cropping or isolated mark without source."
+    },
+    {
+      "slug": "haandtryk-skippergata-oslo",
+      "name": "Haandtryk",
+      "address": "Skippergata 3, 0152 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave8-20261204/haandtryk-skippergata-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/haandtryk-skippergata-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/haandtryk-skippergata-oslo/logo.png",
+        "sourceUrl": "https://images.squarespace-cdn.com/content/v1/656ee01354de2a1a7498ed86/c4ced199-d258-4efe-b2b8-1e3f3cacaf41/Haandtryk%2B%28lys%29%2Bmed%2Bunderrubrikk%2B%281%29.png",
+        "sha256": "941de6a7d2d02ffb0eaebeecaf727b64e7258a2842f4bc427e7c34ae2e027e14",
+        "gitBlob": "8fc5506f727a7a02e15dc8347a5c1f713fdb8292",
+        "sourceDimensions": [
+          1920,
+          503
+        ],
+        "format": "png",
+        "backing": "dark"
+      },
+      "marker": {
+        "archivePath": "docs/restaurant-logo-originals/wave8-20261204/haandtryk-skippergata-oslo-2.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/haandtryk-skippergata-oslo/marker.png",
+        "proposedPublicPath": "/restaurants/haandtryk-skippergata-oslo/marker.png",
+        "sourceUrl": "https://images.squarespace-cdn.com/content/v1/656ee01354de2a1a7498ed86/197819b7-0d74-470c-bfcc-c5c8aa13d0f6/H%2B%282%29.png",
+        "sha256": "31a2f89f5738c3dc4e1bba8d784257387e0ef36f2ebf97de7bd2a81500cdc17a",
+        "gitBlob": "7b2e25bbbdcd76d18bd45e25a7f037eeb2a694bc",
+        "sourceDimensions": [
+          828,
+          1080
+        ],
+        "format": "png",
+        "backing": "light",
+        "kind": "dedicated-original"
+      },
+      "markerHold": null,
+      "markerFallback": "pending visual approval",
+      "rights": "pending",
+      "activation": false,
+      "note": "Pale wordmark and address; check transparency against dark backing."
+    },
+    {
+      "slug": "kitchen-afrique-oslo",
+      "name": "Kitchen Afrique",
+      "address": "Deichmans gate 9A, 0178 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave8-20261204/kitchen-afrique-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/kitchen-afrique-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/kitchen-afrique-oslo/logo.png",
+        "sourceUrl": "https://www.kitchen-afrique.com/__l5e/assets-v1/102ad133-3991-412a-8455-a91bf5aa1959/africa-dove-logo.png",
+        "sha256": "772826ab8d2ce23faba31ed8fe3e171067601d046362ba6295b302a8a6f46a9a",
+        "gitBlob": "df4d97a9435bd25720759217ee02077a3047ec0e",
+        "sourceDimensions": [
+          325,
+          465
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": {
+        "archivePath": "docs/restaurant-logo-originals/wave8-20261204/kitchen-afrique-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/kitchen-afrique-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/kitchen-afrique-oslo/logo.png",
+        "sourceUrl": "https://www.kitchen-afrique.com/__l5e/assets-v1/102ad133-3991-412a-8455-a91bf5aa1959/africa-dove-logo.png",
+        "sha256": "772826ab8d2ce23faba31ed8fe3e171067601d046362ba6295b302a8a6f46a9a",
+        "gitBlob": "df4d97a9435bd25720759217ee02077a3047ec0e",
+        "sourceDimensions": [
+          325,
+          465
+        ],
+        "format": "png",
+        "backing": "light",
+        "kind": "same-original"
+      },
+      "markerHold": null,
+      "markerFallback": "pending visual approval",
+      "rights": "pending",
+      "activation": false,
+      "note": "Original already has pale patterned canvas; preserve white dove and green Africa silhouette. Light card backing recommended instead of prior dark suggestion."
+    },
+    {
+      "slug": "ela-gyros-oslo",
+      "name": "Ela Gyros",
+      "address": "Marienlundveien 3A, 1178 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave9-20261204/ela-gyros-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/ela-gyros-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/ela-gyros-oslo/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/elagyros/logo.png",
+        "sha256": "11a6307f5b81b7828386db3e286a1dd86352c1765bb8890b8d6c4331fb143d0a",
+        "gitBlob": "cb980e32fabdd73f0c0dfbc063930d990aafd4a6",
+        "sourceDimensions": [
+          600,
+          600
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": {
+        "archivePath": "docs/restaurant-logo-originals/wave9-20261204/ela-gyros-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/ela-gyros-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/ela-gyros-oslo/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/elagyros/logo.png",
+        "sha256": "11a6307f5b81b7828386db3e286a1dd86352c1765bb8890b8d6c4331fb143d0a",
+        "gitBlob": "cb980e32fabdd73f0c0dfbc063930d990aafd4a6",
+        "sourceDimensions": [
+          600,
+          600
+        ],
+        "format": "png",
+        "backing": "light",
+        "kind": "same-original"
+      },
+      "markerHold": null,
+      "markerFallback": "pending visual approval",
+      "rights": "pending",
+      "activation": false,
+      "note": "Navy circular badge, strong silhouette. Small descriptive text not expected to be legible in marker."
+    },
+    {
+      "slug": "zio-pizza-marienlyst-oslo",
+      "name": "Zio Pizza Marienlyst",
+      "address": "Wilhelm Færdens vei 1A, 0361 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave14-20261204/zio-pizza-marienlyst-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/zio-pizza-marienlyst-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/zio-pizza-marienlyst-oslo/logo.png",
+        "sourceUrl": "https://www.ziopizza.no/marienlyst/wp-content/uploads/sites/2/2025/03/logo.png",
+        "sha256": "a9717eb2b16283a61363fb5f9f5f33473b8165cdf3ed8059fe91653d8d1b0dd3",
+        "gitBlob": "ac8bbda742c8cdae1319ee5ff98cbe9c5b1c4d41",
+        "sourceDimensions": [
+          620,
+          402
+        ],
+        "format": "png",
+        "backing": "dark"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "White full artwork with boxed ZP; preserve full source. Separate approved monogram source preferable at marker size."
+    },
+    {
+      "slug": "lillys-sushi-wok-oslo",
+      "name": "Lilly's Sushi & Wok",
+      "address": "Gladengveien 15B, 0661 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave15-20261204/lillys-sushi-wok-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/lillys-sushi-wok-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/lillys-sushi-wok-oslo/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/lilly/logo.png",
+        "sha256": "2b82b8d0c6ea6f610e9ba6db2eacaf5d480923bacc1309acbf3835642084d4d9",
+        "gitBlob": "5477a24f1f4938e095a90a163d73e05ebd1d4ded",
+        "sourceDimensions": [
+          478,
+          378
+        ],
+        "format": "png",
+        "backing": "dark"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "White stacked lettering and red sushi. Fine lines may disappear at marker size; use fallback pending proof."
+    },
+    {
+      "slug": "baba-sushi-bubble-tea-holmlia-oslo",
+      "name": "Baba Sushi & Bubble Tea Holmlia",
+      "address": "Holmliaveien 75, 1255 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave9-20261204/baba-sushi-bubble-tea-holmlia-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/baba-sushi-bubble-tea-holmlia-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/baba-sushi-bubble-tea-holmlia-oslo/logo.png",
+        "sourceUrl": "https://static.wixstatic.com/media/aacd59_c01c1b2be8fb4869931887fa33049ef2~mv2_d_3508_2480_s_4_2.png",
+        "sha256": "896b1a4cde287ef31f3d249fb9ac391bf70a2168ec7006919bb8cf24e6abd376",
+        "gitBlob": "06bf9282beffc6a65d5964d478f8194c84339f0a",
+        "sourceDimensions": [
+          3508,
+          2480
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "White canvas with substantial empty margins; do not crop without approval."
+    },
+    {
+      "slug": "eathappy-vegan-rosenhoff-oslo",
+      "name": "EatHappy Vegan Rosenhoff",
+      "address": "Trondheimsveien 139, 0570 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave9-20261204/eathappy-vegan-rosenhoff-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/eathappy-vegan-rosenhoff-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/eathappy-vegan-rosenhoff-oslo/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/eathappyvegan/logo.png",
+        "sha256": "597d64a0379ff58d71eeef0436a4ea9f84e81d88ae4c814d56f4b3971fe1f5d8",
+        "gitBlob": "8fa027591965f1a6937955f2634532ae59076106",
+        "sourceDimensions": [
+          692,
+          300
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Wide dark/red wordmark and green leaves; small descriptor will not read at marker size."
+    },
+    {
+      "slug": "happy-sushi-rosteds-gate-oslo",
+      "name": "Happy Sushi",
+      "address": "Rosteds gate 16B, 0178 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave9-20261204/happy-sushi-rosteds-gate-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/happy-sushi-rosteds-gate-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/happy-sushi-rosteds-gate-oslo/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/happysushi/logo.png",
+        "sha256": "14566b3a63ad4109abb0645a63c05043a6278f891b89391dde36cee5ad9cb5c3",
+        "gitBlob": "0ce08eaaaf52e371c3b4239309c07bdebd81c1c0",
+        "sourceDimensions": [
+          730,
+          606
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": {
+        "archivePath": "docs/restaurant-logo-originals/wave9-20261204/happy-sushi-rosteds-gate-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/happy-sushi-rosteds-gate-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/happy-sushi-rosteds-gate-oslo/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/happysushi/logo.png",
+        "sha256": "14566b3a63ad4109abb0645a63c05043a6278f891b89391dde36cee5ad9cb5c3",
+        "gitBlob": "0ce08eaaaf52e371c3b4239309c07bdebd81c1c0",
+        "sourceDimensions": [
+          730,
+          606
+        ],
+        "format": "png",
+        "backing": "light",
+        "kind": "same-original"
+      },
+      "markerHold": null,
+      "markerFallback": "pending visual approval",
+      "rights": "pending",
+      "activation": false,
+      "note": "Distinct smiling sushi symbol; confirm black lettering on light backing."
+    },
+    {
+      "slug": "kai-sushi-hasle-oslo",
+      "name": "Kai Sushi",
+      "address": "Hasleveien 10, 0571 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave10-20261204/kai-sushi-hasle-oslo-1.jpg.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/kai-sushi-hasle-oslo/logo.jpg",
+        "proposedPublicPath": "/restaurants/kai-sushi-hasle-oslo/logo.jpg",
+        "sourceUrl": "https://landing-data.orderaapp.com/kaisushi/logo-text.jpg",
+        "sha256": "266cad9c49dc17b5aeecd36b94a3adb87919440810f45bdb9f3b457ef5c45ac7",
+        "gitBlob": "c6f40a33ef6e51147d3747408788d8447c8b35e8",
+        "sourceDimensions": [
+          422,
+          422
+        ],
+        "format": "jpg",
+        "backing": "dark"
+      },
+      "marker": null,
+      "markerHold": "JPEG is not accepted by current restaurantMarkerArtwork; prepare separately reviewed raster derivative.",
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Compact red/white mark on black JPEG; map rendering requires supported derivative or existing fallback."
+    },
+    {
+      "slug": "mimi-sushi-st-hanshaugen-oslo",
+      "name": "Mimi Sushi",
+      "address": "Ullevålsveien 1, 0165 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave10-20261204/mimi-sushi-st-hanshaugen-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/mimi-sushi-st-hanshaugen-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/mimi-sushi-st-hanshaugen-oslo/logo.png",
+        "sourceUrl": "https://landing-data.orderaapp.com/mimisushi/logo-horizontal.png",
+        "sha256": "cf89f3f4d7beb3eb35cfa965a539eba7e831095119986f5f4bc4d09e2d9e61c7",
+        "gitBlob": "a0682d763e7310104f05bf3ff1e26a793fc6c886",
+        "sourceDimensions": [
+          600,
+          424
+        ],
+        "format": "png",
+        "backing": "dark"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "White/gold lettering and chopsticks; dark backing."
+    },
+    {
+      "slug": "indi-gastro-bar-oslo",
+      "name": "Indi Gastro Bar",
+      "address": "Normannsgata 5B, 0655 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave10-20261204/indi-gastro-bar-oslo-1.jpg.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/indi-gastro-bar-oslo/logo.jpg",
+        "proposedPublicPath": "/restaurants/indi-gastro-bar-oslo/logo.jpg",
+        "sourceUrl": "https://indigastrobar.no/__l5e/assets-v1/40661794-f45c-45d0-b160-563c79a45360/indi-logo.jpg",
+        "sha256": "a41d22c18af3a3fa414c4b5c5eb62515ab056b3b1906e2f625596625c50edd40",
+        "gitBlob": "d6ca09c70178e3bba47c3ec9d4838bcc289c1ccd",
+        "sourceDimensions": [
+          400,
+          400
+        ],
+        "format": "jpg",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Black badge has uneven white margin; preserve exact JPEG; no automatic crop."
+    },
+    {
+      "slug": "mega-sushi-grefsenveien-oslo",
+      "name": "Mega Sushi",
+      "address": "Grefsenveien 6A, 0482 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave14-20261204/mega-sushi-grefsenveien-oslo-1.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/mega-sushi-grefsenveien-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/mega-sushi-grefsenveien-oslo/logo.png",
+        "sourceUrl": "https://primary.jwwb.nl/public/y/x/m/temp-wvwvjdogkssjdbpcsgrn/mega-sushi-high.png?enable=upscale&enable-io=true&height=70",
+        "sha256": "8ff1c02a0a6a166417897a349e8deb327b426579b3e74898ed2b2f7ab3d9e1a6",
+        "gitBlob": "05cf045d1515ec20749f6dcdf60b3e1a36f4d0ac",
+        "sourceDimensions": [
+          292,
+          70
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Fits 144×35 CSS at native 2x; earlier resolution hold can be limited to larger display; verify thin outlined letters. Very wide for marker."
+    },
+    {
+      "slug": "jonathan-sushi-bryn-oslo",
+      "name": "Jonathan Sushi Bryn",
+      "address": "Østensjøveien 79, 0667 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave14-20261204/jonathan-sushi-bryn-oslo-1.webp.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/jonathan-sushi-bryn-oslo/logo.webp",
+        "proposedPublicPath": "/restaurants/jonathan-sushi-bryn-oslo/logo.webp",
+        "sourceUrl": "https://cdn-files.eu.placewise.com/f/CLcGGgpzdG9yZV9sb2dvIgcxMDAyMTMxOKC-ozbqGXvy5SDxFzK19u51L1LB?transform=output%3Dformat%3Awebp%2Cquality%3A80%2Cdensity%3A200%2Fresize%3Dwidth%3A450%2Cheight%3A450%2Cfit%3Aclip",
+        "sha256": "8806567442f82239d482d4fca5f494e6550c248d6843b035785e1c584222532c",
+        "gitBlob": "143151016c8e63310f6c2b9a76c2da6cfa941894",
+        "sourceDimensions": [
+          450,
+          310
+        ],
+        "format": "webp",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Dark wordmark and gold JR emblem, broad padding; Bryn only."
+    },
+    {
+      "slug": "sushi-thai-st-hanshaugen-oslo",
+      "name": "Sushi & Thai St. Hanshaugen",
+      "address": "Ullevålsveien 39, 0171 Oslo",
+      "card": {
+        "archivePath": "docs/restaurant-logo-originals/wave15-20261204/sushi-thai-st-hanshaugen-oslo-2.png.bin",
+        "stagedPath": "docs/restaurant-logo-originals/staged-20261207/sushi-thai-st-hanshaugen-oslo/logo.png",
+        "proposedPublicPath": "/restaurants/sushi-thai-st-hanshaugen-oslo/logo.png",
+        "sourceUrl": "https://static.wixstatic.com/media/0ad60f_e4e5269587634cf78eb074aaef999976~mv2.png/v1/fill/w_261%2Ch_80%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Logo_SushiThai_png.png",
+        "sha256": "e395ceea1007bec1ca56a3c631aed1c57b28de80a8747ba30ad8297c78c1da39",
+        "gitBlob": "40d35b59f2c7a606690ad8eec26b820a9bcf58ad",
+        "sourceDimensions": [
+          261,
+          80
+        ],
+        "format": "png",
+        "backing": "light"
+      },
+      "marker": null,
+      "markerHold": null,
+      "markerFallback": "existing fallback",
+      "rights": "pending",
+      "activation": false,
+      "note": "Prefer larger gray/green wordmark on light background; limited 2x width, no enlargement of original."
+    }
+  ]
+}

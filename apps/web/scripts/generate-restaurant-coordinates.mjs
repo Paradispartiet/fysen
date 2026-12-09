@@ -21,6 +21,26 @@ export function coordinateRow(restaurant) {
   return [restaurant.slug, restaurant.name, restaurant.address, restaurant.latitude, restaurant.longitude];
 }
 
+function publicUrl(value) {
+  if (typeof value !== "string") return null;
+  try {
+    const url = new URL(value);
+    return ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? url.href : null;
+  } catch { return null; }
+}
+
+export function restaurantProfile(manifest) {
+  const row = coordinateRow(manifest?.restaurant);
+  if (!row) return null;
+  const actions = (Array.isArray(manifest.actions) ? manifest.actions : []).flatMap(action => {
+    const url = publicUrl(action?.url);
+    const sourceUrl = publicUrl(action?.sourceUrl);
+    return url && sourceUrl && ["booking", "order"].includes(action.type)
+      ? [{ type: action.type, url, sourceUrl }] : [];
+  });
+  return [row[0], { website: publicUrl(manifest.restaurant.websiteUrl), actions }];
+}
+
 export function registeredMenuSource(manifest) {
   const row = coordinateRow(manifest?.restaurant);
   if (!row || typeof manifest?.menuSource?.url !== "string") return null;
@@ -66,6 +86,7 @@ export function collectCoordinateRows(directory = catalogDir, includeMenuSources
   if (!files.length) throw new Error("Fysen restaurant catalog is empty");
   const rows = [];
   const menuSources = [];
+  const profiles = [];
   const seen = new Set();
   const policy = directory === catalogDir ? JSON.parse(readFileSync(policyPath, "utf8")) : {version: 1, quarantines: []};
   if (policy.version !== 1 || !Array.isArray(policy.quarantines)) throw new Error("Invalid map quarantine policy");
@@ -88,6 +109,7 @@ export function collectCoordinateRows(directory = catalogDir, includeMenuSources
     seen.add(row[0]);
     rows.push(row);
     if (includeMenuSources) {
+      profiles.push(restaurantProfile(manifest));
       const menuSource = registeredMenuSource(manifest);
       if (menuSource) menuSources.push(menuSource);
     }
@@ -100,7 +122,7 @@ export function collectCoordinateRows(directory = catalogDir, includeMenuSources
   }
   rows.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
   const catalogCount = files.length + packages.length;
-  return includeMenuSources ? { rows, catalogCount, menuSources } : { rows, catalogCount };
+  return includeMenuSources ? { rows, catalogCount, menuSources, profiles } : { rows, catalogCount };
 }
 
 export function renderCoordinateModule(rows) {
@@ -112,14 +134,14 @@ export function renderCoordinateModule(rows) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { rows, catalogCount, menuSources } = collectCoordinateRows(catalogDir, true);
+  const { rows, catalogCount, menuSources, profiles } = collectCoordinateRows(catalogDir, true);
   if (!rows.length) throw new Error("No eligible Oslo restaurant coordinates");
   const source = renderCoordinateModule(rows);
   const temporary = output + "." + process.pid + ".tmp";
   writeFileSync(temporary, source, "utf8");
   renameSync(temporary, output);
   const menuTemporary = menuOutput + "." + process.pid + ".tmp";
-  writeFileSync(menuTemporary, "// Generated registered source links; not proof of current menu availability.\nexport const restaurantMenuSources: readonly (readonly [string, string])[] = " + JSON.stringify(menuSources.sort((a, b) => a[0].localeCompare(b[0]))) + ";\n", "utf8");
+  writeFileSync(menuTemporary, "// Generated registered source links; not proof of current menu availability.\nexport const restaurantMenuSources: readonly (readonly [string, string])[] = " + JSON.stringify(menuSources.sort((a, b) => a[0].localeCompare(b[0]))) + ";\n" + "export const restaurantProfiles: ReadonlyArray<readonly [string, { website: string | null; actions: ReadonlyArray<{ type: \"booking\" | \"order\"; url: string; sourceUrl: string }> }]> = " + JSON.stringify(profiles.sort((a, b) => a[0].localeCompare(b[0]))) + ";\n", "utf8");
   renameSync(menuTemporary, menuOutput);
   console.log("Fysen restaurant coordinates: " + rows.length + "/" + catalogCount + " catalog entries");
 }

@@ -1,0 +1,5 @@
+# Combined logo staging — 2026-12-07
+
+40 additional restaurant identities: 22 previously tested candidates (#1533, CI 47805383929, responsive proof 47805383657) and 18 further candidates (review job 47891788620; 28/28 original raster variants verified in 47880852038). All proposed public files remain outside the public directory and are not runtime bindings. Original bytes and source provenance preserved. The Kai Sushi 128×128 PNG is a separate derivative; original JPEG unchanged. Five other map candidates are native format; final visual acceptance pending. Seven new source responses from collection 47873619012 are archived with their manifest; Pizza Baronen overlaps a previous archived source. SVG files remain inert. No licence or permission is inferred. No public activation, no deployment, no application code change, no workflow addition, no existing file replacement.
+
+Before any release: independently resolve use basis, confirm final card/marker presentation, recheck runtime identity and photo preservation on current main, and test the exact combined activation candidate. This archive consolidation is not that activation candidate.

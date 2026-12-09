@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "restaurant": {
+    "slug": "brasserie-opera-oslo",
+    "name": "Brasserie Opera",
+    "websiteUrl": "https://www.brasserieopera.no/",
+    "address": "Kirsten Flagstads plass 1, 0150 Oslo",
+    "city": "Oslo",
+    "countryCode": "NO",
+    "latitude": 59.907776627658436,
+    "longitude": 10.752057850390443
+  },
+  "menuSource": {
+    "url": "https://www.brasserieopera.no/meny",
+    "sourceType": "html",
+    "fetchMode": "http",
+    "userAgent": "FysenMenuBot/0.1",
+    "checkIntervalMinutes": 720,
+    "minimumExpectedItems": 21,
+    "sourceSupport": {
+      "redirectOrigins": [],
+      "browserDataOrigins": [],
+      "browserBlockedOrigins": []
+    }
+  },
+  "verification": {
+    "hours": {
+      "status": "unverified",
+      "checkedAt": "2026-12-01",
+      "note": "Official venue site and Oslo Opera House food page identify a distinct foyer restaurant from Havsmak at same street address. Official bilingual menu rechecked 2026-12-04: 24 named food cards and 21 distinct name/price pairs; at least 21 distinct named priced food items excluding variable daily dishes, set-menu packages, sides and duplicate translations. Preserve lunch/dinner duplicates only once per identical offer; children-only rows must retain context. Venue hours depend on performances, kitchen hours not confirmed."
+    }
+  },
+  "actions": [],
+  "qualityAssertions": {
+    "requiredDishNames": [
+      "BLOMKÅL-ARANCINIS",
+      "OKSEHALEKROKETT",
+      "RØSTIPOTET",
+      "BURRATA TOAST",
+      "FISKE- OG SKALLDYRSUPPE",
+      "KVEITE CEVICHE",
+      "LAMMEMØRBRAD",
+      "GRILLET SKATEVINGE",
+      "RØMMEMOUSSE",
+      "Pølser og pommes frites (barn under 12 år)"
+    ],
+    "requiredDishVariants": [
+      {
+        "name": "BLOMKÅL-ARANCINIS",
+        "priceMinor": 16900
+      },
+      {
+        "name": "OKSEHALEKROKETT",
+        "priceMinor": 18900
+      },
+      {
+        "name": "RØSTIPOTET",
+        "priceMinor": 20900
+      },
+      {
+        "name": "BURRATA TOAST",
+        "priceMinor": 25500
+      },
+      {
+        "name": "FISKE- OG SKALLDYRSUPPE",
+        "priceMinor": 31900
+      },
+      {
+        "name": "KVEITE CEVICHE",
+        "priceMinor": 28500
+      },
+      {
+        "name": "LAMMEMØRBRAD",
+        "priceMinor": 43500
+      },
+      {
+        "name": "GRILLET SKATEVINGE",
+        "priceMinor": 43500
+      },
+      {
+        "name": "RØMMEMOUSSE",
+        "priceMinor": 19500
+      },
+      {
+        "name": "Pølser og pommes frites (barn under 12 år)",
+        "priceMinor": 11900
+      }
+    ],
+    "forbiddenDishNames": [
+      "Dagens vinpakke",
+      "Today´s wine pairing",
+      "Allergenes: molluscs",
+      "This menu is presented by the waiter",
+      "LUNSJ",
+      "HOVEDRETTER",
+      "DESSERTER",
+      "BARNEMENY"
+    ]
+  }
+}

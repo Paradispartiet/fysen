@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-08",
+  "status": "candidate only; binary transfer pending; no activation",
+  "method": "RGB original PNG preserved; filled largest outer contour at threshold 2, morphological closing 5px and edge smoothing 3px. Dark interiors retained; black and checkerboard preview inspected at reduced scale. Six AVIF derivatives decoded with alpha 0–255; no upscaling. Full-resolution edge review pending.",
+  "records": [
+    {
+      "id": "samgyeopsal",
+      "originalMode": "RGB",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "94a4ed84dde6d4b407e54e71090fa0fc010d137b93ed4e3564309bf3c929a1dd",
+      "masterSha256": "bddc2e7996bb547a1e70bc99e19f5d40ae71fbb58a2183707962f6cc48c7d180",
+      "thumbnailSha256": "7201f47cff1f80611868b0d16fb27433e0a92d7a4d58052352c23b54de56081f",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "tteokbokki",
+      "originalMode": "RGB",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "3c111327bb796ec3b732006738bb3c393e9f9bafa1b298e3186133e21046d4a1",
+      "masterSha256": "a3faf605225849173966509a239a9e0a92579a0a80132bb45d7bc4942c161653",
+      "thumbnailSha256": "efc303cd3353630c1d6a69fea1e16b9daa7979cb0848a1fd1c12954bbd882631",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "pozole-rojo",
+      "originalMode": "RGB",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "originalSha256": "dcc8660a6092dc0d102edbe240f4e449e177f30d9364585640f4d94229e7d879",
+      "masterSha256": "f8a6efb299904ac3e3b6abaf0de987b1537173e2fbe4adff70e288e4cf9d5a5a",
+      "thumbnailSha256": "39813ef8252a8df88f4c502b8624a0199217f86a9f43abb310b98114b7c9df8c",
+      "masterSize": [
+        1254,
+        1254
+      ],
+      "thumbnailSize": [
+        512,
+        512
+      ]
+    }
+  ]
+}

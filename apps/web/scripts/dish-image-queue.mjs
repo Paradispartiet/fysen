@@ -35,6 +35,14 @@ export function readRegistry(root = webRoot) {
   const read = relative => readFileSync(path.join(root, relative), "utf8");
   const catalog = array(read("content/food-knowledge/catalog.ts"), "foodDishCatalog")
     .map(node => Object.fromEntries(["id", "name", "cuisine", "region"].map(key => [key, property(node, key)])));
+  for (const [file, variable] of [
+    ["content/food-knowledge/discovery-catalog.ts", "productionBackedMatlystDishes"],
+    ["content/food-knowledge/matlyst-discovery-catalog.ts", "ethiopianMatlystDishes"],
+  ]) {
+    catalog.push(...array(read(file), variable)
+      .map(node => Object.fromEntries(["id", "name", "cuisine", "region"].map(key => [key, property(node, key)]))));
+  }
+  const candidateHolds = JSON.parse(read("scripts/dish-image-candidate-holds.json"));
   const articles = array(read("content/food-knowledge/manifest.ts"), "foodKnowledgeDishIds").map(node => {
     if (!ts.isStringLiteral(node)) throw new Error("Nonliteral article ID");
     return node.text;
@@ -46,10 +54,10 @@ export function readRegistry(root = webRoot) {
     return [item.name.text, item.initializer.text];
   }));
   const images = JSON.parse(read("public/dish-images/manifest.json")).images;
-  return { catalog, articles, aliases, images };
+  return { catalog, articles, aliases, images, candidateHolds };
 }
 
-export function buildImageQueue({ catalog, articles, aliases, images }, hasFile = () => true) {
+export function buildImageQueue({ catalog, articles, aliases, images, candidateHolds = [] }, hasFile = () => true) {
   const unique = (values, label) => {
     if (new Set(values).size !== values.length) throw new Error("Duplicate " + label);
   };
@@ -57,6 +65,12 @@ export function buildImageQueue({ catalog, articles, aliases, images }, hasFile 
   unique(articles, "article ID");
   unique(images.map(image => image.id), "image ID");
   const catalogById = new Map(catalog.map(dish => [dish.id, dish]));
+  unique(candidateHolds.map(candidate => candidate.id), "candidate hold ID");
+  const holdsById = new Map(candidateHolds.map(candidate => {
+    if (!catalogById.has(candidate.id)) throw new Error("Unknown candidate hold ID: " + candidate.id);
+    if (!candidate.evidence || !candidate.reason) throw new Error("Missing candidate hold evidence: " + candidate.id);
+    return [candidate.id, candidate];
+  }));
   const articleSet = new Set(articles);
   for (const id of articles) if (!catalogById.has(id)) throw new Error("Unknown article ID: " + id);
   // Preserve the existing editorial component's exact-ID and explicit-alias semantics.
@@ -74,7 +88,7 @@ export function buildImageQueue({ catalog, articles, aliases, images }, hasFile 
       else if (image.largeViewEnabled === true) status = image.largeSource && hasFile(image.largeSource) ? "master" : "broken";
       else status = "thumbnail";
     }
-    return { ...dish, article: articleSet.has(id), imageId: image?.id ?? null, status };
+    return { ...dish, article: articleSet.has(id), imageId: image?.id ?? null, status, candidateHold: status === "master" ? null : holdsById.get(id) ?? null };
   });
   const summarize = list => ({
     total: list.length,
@@ -86,7 +100,9 @@ export function buildImageQueue({ catalog, articles, aliases, images }, hasFile 
   const priority = { broken: 0, thumbnail: 1, missing: 2 };
   const queue = rows.filter(row => row.status !== "master")
     .sort((a, b) => priority[a.status] - priority[b.status] || Number(b.article) - Number(a.article));
-  return { catalog: summarize(rows), articles: summarize(rows.filter(row => row.article)), queue, rows };
+  const held = queue.filter(row => row.candidateHold);
+  const productionQueue = queue.filter(row => !row.candidateHold && row.status === "missing");
+  return { catalog: summarize(rows), articles: summarize(rows.filter(row => row.article)), queue, held, productionQueue, rows };
 }
 
 export function readImageQueue(root = webRoot) {
@@ -101,8 +117,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   else {
     console.log("Catalog:", report.catalog);
     console.log("Matleksikon:", report.articles);
-    console.log("Production queue (not deployed):");
-    for (const row of report.queue) console.log(row.status + "\t" + row.id + "\t" + row.name);
+    console.log("Candidate holds (recover/review before generation):", report.held.length);
+    console.log("New-motif queue (no registered hold; check other work before generation):", report.productionQueue.length);
+    for (const row of report.queue) console.log((row.candidateHold ? "hold" : row.status) + "\t" + row.id + "\t" + row.name);
   }
   if (report.catalog.broken) process.exitCode = 1;
 }

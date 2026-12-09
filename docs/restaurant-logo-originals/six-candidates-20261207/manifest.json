@@ -1,0 +1,120 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "linns-sushi-frogner-oslo",
+      "name": "Linns Sushi",
+      "catalog_address": "Bygdøy allé 62A, 0265 Oslo",
+      "source_page": "https://www.linnsushi.no/",
+      "note": "Official address exact; visually verified orange disc and black Linn Sushi wordmark. Preserve JPEG response.",
+      "activation": false,
+      "files": [
+        {
+          "file": "linns-sushi-frogner-oslo-1.jpg.bin",
+          "url": "https://landing-data.orderaapp.com/linnsushi/logo.jpg",
+          "sha256": "52112e8b0f77843b7f0afefc4c6516d96065f0dfd06cb60fc3f555dacaf7acba",
+          "bytes": 10193,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "jamals-falafel-gronland-oslo",
+      "name": "Jamal’s Falafel",
+      "catalog_address": "Heimdalsgata 2C, 0561 Oslo",
+      "source_page": "https://jamalsfalafel.no/home",
+      "note": "Official address exact; visually verified white Jamal's FALAFEL wordmark. Check alpha and contrast.",
+      "activation": false,
+      "files": [
+        {
+          "file": "jamals-falafel-gronland-oslo-1.png.bin",
+          "url": "https://assets.cdn.filesafe.space/oTr8cRlAElMoJ2mxmMAd/media/6884ab765463162ea6109fb7.png",
+          "sha256": "a454f27a6fd616d886719893cdf4ec927d90871af788f40be758035bbf65b357",
+          "bytes": 101407,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "noods-klingenberggata-oslo",
+      "name": "Noods Oslo",
+      "catalog_address": "Klingenberggata 4, 0161 Oslo",
+      "source_page": "https://www.noodsnorway.no/",
+      "note": "Official address exact; linked white and dark SVG logo variants; preview unavailable. Keep inert until visual and SVG safety review.",
+      "activation": false,
+      "files": [
+        {
+          "file": "noods-klingenberggata-oslo-1.svg.bin",
+          "url": "https://cdn.prod.website-files.com/693bf32e2917c9232e0a1f91/693bf32e2917c9232e0a200c_noods_logo_white.svg",
+          "sha256": "8c46e4fc0b6a193dc6455b90a6651fcda39ffd779e631c2c69cbec62a9a61624",
+          "bytes": 2684,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "noods-klingenberggata-oslo-2.svg.bin",
+          "url": "https://cdn.prod.website-files.com/693bf32e2917c9232e0a1f91/693bf32e2917c9232e0a2014_noods_logo_dark.svg",
+          "sha256": "5a28ec8c8153e2ab7394678ea62e71af86e109094576c69d5ba3a93a98af058e",
+          "bytes": 2686,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "kompis-lillo-gard-oslo",
+      "name": "Kompis Lillo Gård",
+      "catalog_address": "Sandakerveien 102D, 0484 Oslo",
+      "source_page": "https://www.kompisnorge.no/",
+      "note": "Official branch listing confirms address: https://www.kompisnorge.no/restauranter/oslo-og-viken/kompis-lillo-gard/ . Official header SVG link; preview unavailable. Posisjon design project is contextual evidence only.",
+      "activation": false,
+      "files": [
+        {
+          "file": "kompis-lillo-gard-oslo-1.svg.bin",
+          "url": "https://www.kompisnorge.no/contentassets/81ffbc61790a4f60a121027599b5fb62/kompis-logo-hvit.svg",
+          "sha256": "524d6a0b91ddae8f56aeac0b2884c642182f89f27402fa8a721bc652e3f848f5",
+          "bytes": 12002,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "joemi-sushi-wok-lambertseter-oslo",
+      "name": "Joemi Sushi & Wok",
+      "catalog_address": "Mikrobølgen 27, 1150 Oslo",
+      "source_page": "https://www.joemisushi.no/",
+      "note": "Exact address and illustrated wordmark visually confirmed.",
+      "activation": false,
+      "files": [
+        {
+          "file": "joemi-sushi-wok-lambertseter-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/joemisushiwok/logo.png",
+          "sha256": "40d51a5021619c59eb1a88ddc91f2a8b8f9e5ce79de54e9b736347e96b9af251",
+          "bytes": 416514,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "pizza-baronen-hauketo-oslo",
+      "name": "Pizza Baronen Hauketo",
+      "catalog_address": "Ljabruveien 92, 1266 Oslo",
+      "source_page": "https://www.pizzabaronen.no/forside/",
+      "note": "Official chain wordmark visually verified; four catalog branch names appear on chain site, branch addresses still to be verified, no activation. One shared source file.",
+      "activation": false,
+      "files": [
+        {
+          "file": "pizza-baronen-hauketo-oslo-1.png.bin",
+          "url": "https://www.pizzabaronen.no/forside/docs/logo-ver-new.png",
+          "sha256": "558ee784335463b0065432d305b5c6c3c4078f4ef41c264cce2479c4fdaf571f",
+          "bytes": 15788,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

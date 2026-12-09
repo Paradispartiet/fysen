@@ -1,0 +1,60 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "aura-oscars-gate-oslo",
+      "name": "Aura",
+      "catalog_address": "Oscars gate 81, 0256 Oslo",
+      "source_page": "https://aurarestaurant.no/en/contact/",
+      "note": "Official contact page confirms exact address; white geometric AURA logo visually confirmed from direct PNG. Preserve exact published bytes; no permission assertion.",
+      "activation": false,
+      "files": [
+        {
+          "file": "aura-oscars-gate-oslo-1.png.bin",
+          "url": "https://aurarestaurant.no/wp-content/uploads/2023/11/aura-logo-shadow.png",
+          "sha256": "0a1162c252b5387bca6c72c63665b0c0130bdc4950917a7eccc1169a88e68a8e",
+          "bytes": 23767,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "gamle-raadhus-restaurant-oslo",
+      "name": "Gamle Raadhus Restaurant",
+      "catalog_address": "Nedre Slottsgate 1, 0157 Oslo",
+      "source_page": "https://www.gamleraadhus.no/",
+      "note": "Official restaurant homepage; standalone logo not identified, building and food photographs are not logos. Candidate discovery only.",
+      "activation": false,
+      "files": [
+        {
+          "file": "gamle-raadhus-restaurant-oslo-1.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/5d553bb412cb0d000102bc0b/1565867411763-0EM15PN7G9Z0T4FZW3N9/GR-Hor-logo.png",
+          "sha256": "9152d49389f928e50d9456c4b283f74b13fc885316b291b4f65af51c1e19ae9d",
+          "bytes": 37185,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "gamle-raadhus-restaurant-oslo-2.png.bin",
+          "url": "https://images.squarespace-cdn.com/content/v1/5d553bb412cb0d000102bc0b/1568010245243-OEJKSKWAXACF56WJ5E64/dhhs_logo_negativ.png",
+          "sha256": "040cb229d3667c91215a8e6fdea1fc84d687e55e3e291b2dc38993204d4e5c68",
+          "bytes": 26836,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "bar-boman-oslo",
+      "name": "Bar Boman",
+      "catalog_address": "Stortingsgaten 24, 0161 Oslo",
+      "source_page": "https://www.barboman.no/",
+      "note": "Own page gives Stortingsgata 24-26; Radiusdesign portfolio confirms 24, designer presentation images unavailable to preview. Discovery only.",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "HTTP Error 403: Forbidden"
+      ]
+    }
+  ]
+}

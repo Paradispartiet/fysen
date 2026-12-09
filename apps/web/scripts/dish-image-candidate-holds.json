@@ -1,0 +1,302 @@
+[
+  {
+    "id": "shawarma",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Recovered original preserved; reviewed transparent 512px thumbnail staged. Master archived, large-view approval pending. Do not regenerate."
+  },
+  {
+    "id": "pide",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Recovered original preserved; reviewed transparent 512px thumbnail staged. Master archived, large-view approval pending. Do not regenerate."
+  },
+  {
+    "id": "birria",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Recovered original preserved; reviewed transparent 512px thumbnail staged. Master archived, large-view approval pending. Do not regenerate."
+  },
+  {
+    "id": "cochinita-pibil",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Recovered original preserved; reviewed transparent 512px thumbnail staged. Master archived, large-view approval pending. Do not regenerate."
+  },
+  {
+    "id": "pozole",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "fish-taco",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "smashburger",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "amatriciana",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "saltimbocca",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "quesadilla",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "bulgogi",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "japchae",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "kimchi-jjigae",
+    "evidence": "https://github.com/Paradispartiet/fysen/pull/1349",
+    "reason": "Prior illustration batch documented; recover original bytes and review before any new generation. Not proof of available or approved asset."
+  },
+  {
+    "id": "banh-cuon",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 9e6c94d1c6afbff4288620df835d6f87c31ccbbd1608487b9f10be9c48547a2c",
+    "reason": "Existing 1254x1254 transparent candidate recovered in conversation workspace; binary transfer into repository and visual review remain pending. Do not regenerate or count as published."
+  },
+  {
+    "id": "bun-bo-hue",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 b94c26ca3c48adb9323e1e091a9548d934dd7c458b72dca65f205a48f0501bb7",
+    "reason": "Existing 1254x1254 transparent candidate recovered in conversation workspace; binary transfer into repository and visual review remain pending. Do not regenerate or count as published."
+  },
+  {
+    "id": "pozole-rojo",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Pozole rojo med reddik og lime.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "ceviche",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 72f26481c4933c6b5d04c3609a493dd600c94b2c1cb383539772ba4afba7c534",
+    "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "tteokbokki",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Koreansk tteokbokki i svart skål.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "samgyeopsal",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Koreansk samgyeopsal på svart tallerken.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "banh-xeo",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Sprø bánh xèo med reker.png (3 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "cao-lau",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Cao lầu med svinekjøtt og sprø topping.png (4 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "com-tam",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Cơm tấm med svinekotelett og speilegg.png (2 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "bun-rieu",
+    "evidence": "ChatGPT file library, 2026-12-08 title inventory: Bún riêu med krabbe, tomat og tofu.png (1 title-matched file entries).",
+    "reason": "Prior image candidate identified by filename only; recover original bytes, validate dish identity and visual quality before generation or activation. Not proof of approved asset."
+  },
+  {
+    "id": "lomo-saltado",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 7c873f567874a145421b7a405f722b5964b046e3f830279bb09176ea355f6fe1",
+    "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "aji-de-gallina",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 f3655003b847d927f302957b5b42931062e24960ee0beece42257e2f8d8a53c2",
+    "reason": "Original 1254x1254 RGBA PNG recovered; preview on black reviewed; AVIF master and 512 thumbnail decoded with alpha. Edge alpha cleanup verification and repository binary transfer pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-hoi-thit-nuong",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 e8c3ef5fe65cac8382f5cba1b5c365ac683dbbcb10050ea2a01be1010c50d39b",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "mi-quang",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 77d4ca8ac4a9b1ef9b5ce15aa8abec4df877fc15ae41eb71f4259b6d6bc9a65e",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "papa-a-la-huancaina",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 ed51f54d1aa1b310d3ffc4d6fe0488d8bb74756605d52f4b61518052e14c8618",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "causa",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 e32cf09d768a680fbc13cd71a03405f435697c0ef9369ce03830c284bc7d42a6",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "banh-khot",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 5d7e69e564926f6d53adb61cab2cd7234497bafe52ec858018de7a6602bb2085",
+    "reason": "Existing transparent AI illustration recovered; prevent duplicate production. Repository binary transfer and full-resolution QA pending. Not activated."
+  },
+  {
+    "id": "canh-chua-ca",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 df4a0f5ead7a0fedaf403b50c96bdcbb23407a98be6487ab5649ad6b55960cf5",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "xoi-ga",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 6220cb46e105f8624ebb0fb6dbe1ce6884d6296a2ebf087dcceb72bb2876ef0c",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "nem-nuong",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 9bb8ee48bffdadc45e2c84ec8d529261196502ccde784cad44b1b1e8d8cf9864",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "che-bap",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 efa324fccb068fa32a9133c4f1c491d50da229bd769e07ea0e572dd0ae9af36a",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "che-chuoi",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 0ec8da5948673db87195fbba537fe1aab246a954c05f60306ffbbf2d270b93c6",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-beo",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 9eecf673bbb12e1536e7f5924b5cff2832a04ed8a13e7965efadea3930860e50",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-da-lon",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 3c9e8e0250bb3979976b2cfdbf5e19c92931a08693004692b358f046b1a0a295",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bo-luc-lac",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 0181cb5b09b198bf477b3076bcdb98d13e4b0dd0d04e7dd51dd4595f8f1f3755",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "ca-kho-to",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 468f5e9e469483916a3aa8ed6df76b1dfc2e2a4f0268e0bd1feece8f6cd96fe3",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "che-dau-do",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 a2f4b2fa86fd263a2133137730c321359565db1bda9d81ba0aa3d38cf59b1d6e",
+    "reason": "Previously produced transparent AI illustration recovered; binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-bao",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 c882df0523c377b0a63bfabb0ec6ea093a1dad021fac5dcba4f309dec9e78f26",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bun-mam",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 e9058127350274bde27ccb4e1382585287aefe20f272373b94e43702fd8f371d",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bun-thang",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 22eb7b8c23b7eb4fdbec48e4015da50ad0a48644828d2e34803f851a020c5c1c",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-gio",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 c3dfd5d6257d038fdfb70e0601c771f7d02d21c4e69916a75047fd02394e7c48",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-pia",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 6e33fea2c3f31545929597085bd6f4e79c5fef31a69afd0f0059e04653da178f",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-tieu",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 3e715fc2ca74c044395702b28d56c065fa1f9efa20aff90450cb59525dce1888",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bot-chien",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 ec315aabf02fcd12119ee5ad9156337c64cd75c79a39c1d470ecbce06aeb8a68",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-flan",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 f514c832078a0f0b5c79bec7a3b7d5e265bafff493551bdf03fcaa1d5464905b",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-duc",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 170066886d246e57266df4cee6c7dc3275ca0d99628f42dadad658ff01141450",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bun-oc",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 01fed77801364b12258fdb2d9e0a845d70dd9d20347b5eac7030e74de1d6fe3d",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-canh-cua",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 a3eda3c03af531a85ea1bfabd0998950bc6b402608b349f3f28876ee1fc41759",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-com",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 c3dac19a288bd672c6633e4d6d4b96756594d621f757aba9506b4e3e2d51d755",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "xoi-xeo",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 fcbc5268e36b2dc3ef8edaf9443b1ea29b84c3f75766135ead82bc7e6d09cb6c",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-it",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 4308528135f9d5176366434f6b59e3b48a0ef18f43530b098d96687999d28d46",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bun-moc",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 b23805acd84ca6ae7bfbbbdb742d256eb99ba631d60143b6199d21c151d69a61",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bun-chay",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 51322b8ccebdcdd692549c752205a715d0f06b3de16264819c205de32a375f29",
+    "reason": "Recovered original and 1254px master archived byte-for-byte; reviewed transparent 512px thumbnail registered in Matlyst. Do not regenerate; large-view approval remains pending."
+  },
+  {
+    "id": "che-suong-sao",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 053567db61dca27b046cb6db3e7ee4dd772da4c621e91614479be4942ae4da92",
+    "reason": "Recovered original and 1254px master archived byte-for-byte; reviewed transparent 512px thumbnail registered in Matlyst. Do not regenerate; large-view approval remains pending."
+  },
+  {
+    "id": "banh-pate-so",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 75533df5df55b90e9f48a39527c7c3e7dfb5dabdaac5302474917a4f18c8b221",
+    "reason": "Recovered original and 1254px master archived byte-for-byte; reviewed transparent 512px thumbnail registered in Matlyst. Do not regenerate; large-view approval remains pending."
+  },
+  {
+    "id": "bun-bung",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 7b0322d1e1ef3b373f1a2febd3a7e343cc601d7a4e099895616990b68ed7ea9b",
+    "reason": "Recovered original and 1254px master archived byte-for-byte; reviewed transparent 512px thumbnail registered in Matlyst. Do not regenerate; large-view approval remains pending."
+  },
+  {
+    "id": "banh-da-cua",
+    "evidence": "ChatGPT Fysen recovery 2026-12-09; original PNG SHA-256 7f94f47c474aff16368e7290151248e7259a423abffde5c8ee0d8f9beb227d8b",
+    "reason": "Recovered original and 1254px master archived byte-for-byte; reviewed transparent 512px thumbnail registered in Matlyst. Do not regenerate; large-view approval remains pending."
+  }
+]
