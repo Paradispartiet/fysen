@@ -78,7 +78,7 @@ async function main(){
   need(replacements.length===1,"Historical replacement scope changed");
   const revised=m.items.map(row=>row===replacements[0]?{...row,name:"Tartiflette"}:row);
   const observed=reconcile(page.body,revised,"24 December through 4 January");
-  console.log(JSON.stringify({status:"revision-candidate-not-published",publication:"none",activationAllowed:false,restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Revised menu identity and closure require baseline revision"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,diagnosticOnly:true,observedCount:observed.length,observations:observed,identityChange:{previous:"Légumes",observed:"Tartiflette",priceMinor:29500},closureNotice:"24 December through 4 January"}]},null,2));
+  console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Revised menu identity and closure require baseline revision"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,diagnosticOnly:true,observedCount:observed.length,observations:observed,identityChange:{previous:"Légumes",observed:"Tartiflette",priceMinor:29500},closureNotice:"24 December through 4 January"}]},null,2));
   process.exitCode=1;
   return;
  }
