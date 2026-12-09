@@ -2,7 +2,7 @@ name: Fysen archived library intake
 on:
   push:
     branches: [fysen-library-intake-20261209]
-    paths: ['intake/fysen-library-20261209/*.zip']
+    paths: ['intake/fysen-library-20261209/*.zip', 'intake/fysen-library-20261209/parts/**']
 permissions:
   contents: write
 concurrency:
@@ -31,6 +31,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/fysen-image-candidates/library-recovery-20261209
-          git rm -- intake/fysen-library-20261209/*.zip
+          git rm -r --ignore-unmatch -- intake/fysen-library-20261209/parts
+          git rm --ignore-unmatch -- 'intake/fysen-library-20261209/*.zip'
           git commit -m "Archive 147 previously recovered image files; no activation"
           git push origin HEAD:"$GITHUB_REF_NAME"

@@ -15,11 +15,26 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 expected = {r["name"] for r in MANIFEST["packages"]}
-present = {p.name for p in INTAKE.glob("*.zip")}
-assert present <= expected, f"Unexpected ZIP files: {sorted(present - expected)}"
+PARTS = INTAKE / "parts"
+part_dirs = {p.name for p in PARTS.iterdir() if p.is_dir()} if PARTS.exists() else set()
+direct = {p.name for p in INTAKE.glob("*.zip")}
+assert (part_dirs | direct) <= expected, f"Unexpected packages: {sorted((part_dirs | direct)-expected)}"
+assert not (part_dirs & direct), "Ambiguous direct and chunked package"
+present = part_dirs | direct
+
+def package_bytes(name):
+    if name in direct:
+        return (INTAKE / name).read_bytes()
+    paths = sorted((PARTS / name).iterdir())
+    assert paths and [p.name for p in paths] == [f"{i:03d}.part" for i in range(len(paths))]
+    assert all(p.is_file() and not p.is_symlink() for p in paths)
+    assert all(p.stat().st_size == 786432 for p in paths[:-1])
+    assert 0 < paths[-1].stat().st_size <= 786432
+    return b"".join(p.read_bytes() for p in paths)
+
 for record in MANIFEST["packages"]:
     if record["name"] in present:
-        data = (INTAKE / record["name"]).read_bytes()
+        data = package_bytes(record["name"])
         assert len(data) == record["size"] and digest(data) == record["sha256"], f"Incorrect package: {record['name']}"
 missing = expected - present
 if missing:
@@ -30,7 +45,7 @@ validated = {}
 evidence = []
 for record in MANIFEST["packages"]:
     package = INTAKE / record["name"]
-    raw = package.read_bytes()
+    raw = package_bytes(record['name'])
     assert len(raw) == record["size"] and digest(raw) == record["sha256"], f"Incorrect package: {package.name}"
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         members = archive.infolist()
