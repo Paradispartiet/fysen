@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-09",
+  "source": "Recovered previous ChatGPT library originals; no new generation",
+  "status": "Original archive only. No public images or manifest changed. Transparent thumbnail and framing review required before activation; RGB originals remain intact.",
+  "records": [
+    {
+      "id": "shawarma",
+      "gitBlob": "d125f8c6234444c4083c3bfffbb18f0e4179b2de",
+      "sha256": "c84b5a5a2807f3f9d945fde9e89a66b32207a9a68a08a44fbbad6f735dd31932",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": true,
+      "activated": false
+    },
+    {
+      "id": "pide",
+      "gitBlob": "d74f559dc64e2b874358f7236f3507b92edb4f6a",
+      "sha256": "6e1abb843f6a0fbe27c3d247e66135d3949b9698807c6550087394f93e3ca2d9",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": false,
+      "activated": false
+    },
+    {
+      "id": "birria",
+      "gitBlob": "33b1cce14b3e2551129156e09c9a7a730930f4d6",
+      "sha256": "406d0e614500c12774dbda75625c4703c76abb349ce6447b36b1a6f8be5a65d6",
+      "width": 1254,
+      "height": 1254,
+      "hasAlpha": false,
+      "activated": false
+    },
+    {
+      "id": "cochinita-pibil",
+      "gitBlob": "88755c3f83e8209bd66be230d0ca0ca50f7b53bf",
+      "sha256": "9a0845f096d5cb3b5ff50276e121fee95ae7864eee60c139f2e5cb01298d946a",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "activated": false
+    },
+    {
+      "id": "pozole",
+      "gitBlob": "8089c03bbac2a60559c4c1af872ce9343b2e31fd",
+      "sha256": "977dbd9f3511e46e609021625f71800770390eafe572441bca324c05ae94ab24",
+      "width": 1536,
+      "height": 1024,
+      "hasAlpha": true,
+      "activated": false
+    }
+  ]
+}
