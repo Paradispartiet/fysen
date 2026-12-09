@@ -14,3 +14,11 @@ export function grodanLunchService(lines:readonly string[]):boolean {
  const normalized=lines.map(l=>l.normalize("NFKC").trim().toLowerCase().replace(/[–—]/gu,"-"));
  return /^195\s*kr$/u.test(normalized[0]??"")&&normalized.slice(1).some(l=>/^serveras vardagar\s+11[.:]00\s*-\s*14[.:]00$/u.test(l));
 }
+
+// The live 9 December worker observed adjacent price and description nodes
+// flattened without a separator. Split only this reviewed Kalix roe layout.
+export function grodanKalixRoeLine(line:string):{price:string;description:string}|null {
+ const s=line.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu," ");
+ const m=/^(\d{2,4}\s*\/\s*\d{2,4}\s*kr)\s*(löjrom\s*\(30\s*g\s*\/\s*50\s*g\),\s*gräddfil,\s*rödlök,\s*brioche)$/u.exec(s);
+ return m?{price:m[1]!,description:m[2]!}:null;
+}
