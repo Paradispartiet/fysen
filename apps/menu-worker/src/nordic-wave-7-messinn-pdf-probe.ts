@@ -108,7 +108,22 @@ async function main() {
     const href = $(el).attr("href");
     if (href) menuLinks.add(new URL(href, landing).href);
   });
-  if (menuLinks.size !== 1 || !menuLinks.has(menu.source) || !norm($("body").text()).includes(norm("Lækjargata 6b"))) fail("Official menu link or identity changed");
+  const addressMatches = norm($("body").text()).includes(norm("Lækjargata 6b"));
+  if (menuLinks.size !== 1 || !menuLinks.has(menu.source) || !addressMatches) {
+    const safeLink = (value: string) => {
+      const url = new URL(value);
+      return url.origin + url.pathname.slice(0, 240);
+    };
+    fail("Official menu link or identity changed: " + JSON.stringify({
+      addressMatches,
+      exactReviewedLinkPresent: menuLinks.has(menu.source),
+      menuLinkCount: menuLinks.size,
+      menuLinks: [...menuLinks].slice(0, 10).map(safeLink),
+      expected: safeLink(menu.source),
+      landingRawSha256: page.rawSha256,
+      observedAt: page.fetchedAt
+    }));
+  }
   const pdf = await fetchSource(menu.source, 10 * 1024 * 1024);
   if (pdf.kind !== "content") throw new Error("PDF unavailable");
   const extracted = await extractPdfMenu(pdf.bodyBytes);
