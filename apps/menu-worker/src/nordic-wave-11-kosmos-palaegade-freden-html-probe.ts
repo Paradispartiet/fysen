@@ -109,7 +109,7 @@ function palaegade(html:string,menu:Menu) {
       const first=scope[j]!;
       const title=scope[j+1]??"";
       const closing=scope.findIndex((v,p)=>p>j+1 && (money.test(v)||dual.test(v)));
-      if(closing<0 || scope[closing]!==first) fail("Unpaired Palægade price");
+      if(closing<0 || scope[closing]!==first) fail("Unpaired Palægade price: "+JSON.stringify({section,rowIndex:k,expectedTitle:rows[k]?.name,expectedMinor:rows[k]?.priceMinor,first:first.slice(0,160),title:title.slice(0,160),closing:closing<0?null:scope[closing]?.slice(0,160),sample:scope.slice(j,j+8).map(line=>line.slice(0,160))}));
       const details=scope.slice(j+2,closing).join(" ");
       j=closing+1;
       if(title==="cakes & tarts" && dual.test(first) && details.includes("per piece")) continue;
