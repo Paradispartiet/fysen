@@ -88,16 +88,52 @@ export function auditDatedPriorityReview(report, baselines) {
  return {reviewed:total,matchingAmounts:matched,notListed:missing,changed,newCandidates,readerVerifiedAdded:0,publication:"none",activationAllowed:false};
 }
 
+
+export function auditMultiMenuPriorityReview(report, baselines) {
+ const need=(ok,message)=>{if(!ok)throw new Error(message);};
+ need(report.status==="manual-web-text-and-pdf-visual-comparison-not-reader-proof"&&report.publication==="none"&&report.activationAllowed===false,"Invalid multi-menu review state");
+ const groups=[],slugs=new Set();
+ let reviewed=0,matched=0;
+ for(const g of report.groups){
+  need(!slugs.has(g.slug),"Duplicate restaurant");slugs.add(g.slug);
+  const b=baselines.get(g.baselinePath);
+  need(b&&b.sha===g.baselineBlobSha,"Baseline blob mismatch");
+  const rr=b.data.restaurants.filter(r=>r.restaurantSlugCandidate===g.slug);
+  need(rr.length===1&&rr[0].currency===g.currency,"Restaurant or currency mismatch");
+  let n=0,k=0;
+  for(const m of g.menus){
+   const scope=rr[0].menus.filter(x=>x.service===m.service&&x.source===m.source);
+   need(scope.length===1,"Missing or ambiguous menu scope");
+   const original=scope[0];
+   need(m.corroboratingSource===original.corroboratingSource&&m.sourcePage===original.sourcePage,"Menu source metadata mismatch");
+   if(m.corroboratingSource!==undefined){
+    need(m.service==="lunch-and-dinner"&&m.corroboratingSource!==m.source&&g.menus.some(x=>x.service==="lunch"&&x.source===m.source)&&g.menus.some(x=>x.service==="dinner"&&x.source===m.corroboratingSource),"Shared scope requires both menu sources");
+   }
+   const identity=r=>JSON.stringify([r.section,r.name,r.portion??null,r.variant??null]);
+   const index=new Map(original.items.map(r=>[identity(r),r]));
+   need(m.rows.every(r=>index.has(identity(r))&&r.page===index.get(identity(r)).page&&r.status==="amount-matches"),"Row identity, page or status mismatch");
+   need(m.reviewed===m.matched,"Unexpected non-matching menu");
+   groups.push({...g,...m,slug:g.slug,baselinePath:g.baselinePath,baselineBlobSha:g.baselineBlobSha,currency:g.currency});
+   n+=m.reviewed;k+=m.matched;
+  }
+  need(g.reviewed===n&&g.matched===k,"Incorrect restaurant totals");
+  reviewed+=n;matched+=k;
+ }
+ need(reviewed===report.reviewed&&matched===report.matchingAmounts,"Incorrect multi-menu totals");
+ const result=auditDatedPriorityReview({...report,status:"manual-web-text-comparison-not-reader-proof",groups},baselines);
+ return {...result,restaurants:slugs.size,menuScopes:groups.length};
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const root=resolve(process.argv[2]??".");
  const batch=process.argv[3]??"1";
- if(!["1","2"].includes(batch))throw new Error("Unknown batch");
- const report=JSON.parse(readFileSync(resolve(root,"docs/nordic-reader-priority-source-review-2026-12-09"+(batch==="2"?"-batch-2":"")+".json"),"utf8"));
+ if(!["1","2","3"].includes(batch))throw new Error("Unknown batch");
+ const report=JSON.parse(readFileSync(resolve(root,"docs/nordic-reader-priority-source-review-2026-12-09"+(batch==="1"?"":"-batch-"+batch)+".json"),"utf8"));
  const baselines=new Map(report.groups.map(g=>{
   if(!/^docs\/nordic-[a-z0-9-]+\.json$/.test(g.baselinePath))throw new Error("Invalid baseline path");
   const raw=readFileSync(resolve(root,g.baselinePath));
   const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
   return [g.baselinePath,{sha,data:JSON.parse(raw.toString("utf8"))}];
  }));
- console.log(JSON.stringify((batch==="2"?auditDatedPriorityReview:auditPriorityReview)(report,baselines),null,2));
+ console.log(JSON.stringify((batch==="3"?auditMultiMenuPriorityReview:batch==="2"?auditDatedPriorityReview:auditPriorityReview)(report,baselines),null,2));
 }
