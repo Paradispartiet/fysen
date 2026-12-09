@@ -62,10 +62,21 @@ export async function verifyPublicKeyser({ browser, base }) {
         for (const [name] of expected) await menu.getByText(name,{exact:true}).waitFor({state:"visible"});
         await checkWidth();
       }
-      await navigate("/search?q=Mangosorbet&city=Oslo&view=map&restaurant="+slug);
+      // Filtered dish maps do not support the standalone restaurant deep link.
+      // Exercise their actual list selection and require the notice before clicking.
+      await navigate("/search?q=Mangosorbet&city=Oslo&view=map");
+      await page.getByRole("heading",{name:"Menytreff på kartet",exact:true}).waitFor({state:"visible"});
+      await page.getByRole("button",{name:"Liste",exact:true}).click();
+      const explore = page.getByRole("complementary",{name:"Utforsk spisesteder"});
+      await explore.getByRole("searchbox",{name:"Finn spisested"}).fill("Keyser Social");
+      const match = explore.getByRole("button",{name:/Keyser Social.*Frognerveien 9C/u});
+      await match.getByText(notice,{exact:true}).waitFor({state:"visible"});
+      await match.getByText(/Mangosorbet.*165/u).waitFor({state:"visible"});
+      await match.click();
       const card = page.locator("article[aria-labelledby=restaurant-page-title]");
       await card.getByRole("heading",{name:"Keyser Social",exact:true}).waitFor({state:"visible"});
       await checkNotice(card.getByRole("region",{name:"Registrert meny"}));
+      await card.getByText(/Mangosorbet.*165/u).first().waitFor({state:"visible"});
       await checkWidth();
       process.stdout.write("PASS public Keyser "+viewport.width+"x"+viewport.height+": real archive, dish search, map search, map profile and directory notice\n");
     } finally { await context.close(); }
