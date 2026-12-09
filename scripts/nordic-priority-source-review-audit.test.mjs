@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {auditPriorityReview} from "./nordic-priority-source-review-audit.mjs";
+import {auditPriorityReview,auditDatedPriorityReview} from "./nordic-priority-source-review-audit.mjs";
 
 const report=JSON.parse(readFileSync(new URL("../docs/nordic-reader-priority-source-review-2026-12-09.json",import.meta.url),"utf8"));
 const baselines=new Map(report.groups.map(g=>{
@@ -27,4 +27,29 @@ const cases=[
 for(const [name,change] of cases)test("rejects "+name,()=>{
  const copy=JSON.parse(JSON.stringify(report));change(copy);
  assert.throws(()=>auditPriorityReview(copy,baselines));
+});
+
+const dated=JSON.parse(readFileSync(new URL("../docs/nordic-reader-priority-source-review-2026-12-09-batch-2.json",import.meta.url),"utf8"));
+const datedBaselines=new Map(dated.groups.map(g=>{
+ const raw=readFileSync(new URL("../"+g.baselinePath,import.meta.url));
+ return [g.baselinePath,{sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),data:JSON.parse(raw.toString("utf8"))}];
+}));
+test("145 dated comparisons reconcile without promoting absent rows or new candidates",()=>{
+ assert.deepEqual(auditDatedPriorityReview(dated,datedBaselines),{reviewed:145,matchingAmounts:142,notListed:3,changed:0,newCandidates:1,readerVerifiedAdded:0,publication:"none",activationAllowed:false});
+});
+const datedCases=[
+ ["wrong menu",r=>r.groups[1].service="children"],
+ ["missing dated evidence",r=>delete r.groups[0].observedMenuDate],
+ ["invalid date",r=>r.groups[0].observedMenuDate="2026-02-30"],
+ ["future date",r=>r.groups[0].observedMenuDate="2026-12-10"],
+ ["missing row priced",r=>r.groups[0].rows[0].observedPriceMinor=13500],
+ ["duplicate row",r=>r.groups[0].rows[1]=r.groups[0].rows[0]],
+ ["candidate enabled",r=>r.groups[0].newCandidate.publishEligible=true],
+ ["wrong total",r=>r.matchingAmounts++],
+ ["false match",r=>r.groups[0].rows[1].status="amount-changed"],
+ ["duplicate group",r=>r.groups.push(r.groups[0])],
+];
+for(const [name,change] of datedCases)test("dated review rejects "+name,()=>{
+ const copy=JSON.parse(JSON.stringify(dated));change(copy);
+ assert.throws(()=>auditDatedPriorityReview(copy,datedBaselines));
 });
