@@ -1390,6 +1390,19 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "782d0240a1e32f9bea34d1c8e3a093da0f94f7f61693b464636e9cb85f902f7b"
+    },
+    {
+      "id": "amatriciana",
+      "label": "Amatriciana",
+      "query": "amatriciana",
+      "index": 64,
+      "atlas": "amatriciana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "amatriciana",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "eadafac77306fe31eeb55afbaeabd322b8cdcf400ed5d6f32a8134bdabe173fa"
     }
   ]
 }
