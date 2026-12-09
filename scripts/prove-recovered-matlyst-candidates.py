@@ -132,7 +132,7 @@ for row in review["records"]:
         if dish in ("pide", "birria", "cochinita-pibil") and dish not in active:
             result["mask_candidates"] = mask_proof(im, dish)
     report["records"].append(result)
-for dish in ("fish-taco", "amatriciana", "saltimbocca", "quesadilla"):
+for dish in ("fish-taco", "amatriciana", "saltimbocca", "quesadilla", "bulgogi", "japchae"):
     rows = [x for x in recovery if x["id"] == dish]
     assert len(rows) == 3
     result = {"id": dish, "already_active": dish in active, "visual_approval": False, "files": []}
