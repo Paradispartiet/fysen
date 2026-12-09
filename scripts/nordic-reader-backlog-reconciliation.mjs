@@ -32,7 +32,7 @@ export function reconcileBacklog(backlog,reports,combined) {
   const menus=g.menus??[{service:g.service,source:g.source,rows:g.rows??g.observations}];
   for(const menu of menus)for(const row of menu.rows){
    const k=key(g.slug,row.service??menu.service,menu.source);need(missing.has(k),"Manual scope outside historical backlog: "+k);
-   const v=covered.get(k)??{reviewed:0,matching:0};v.reviewed++;if(row.observedPriceMinor===row.reviewedPriceMinor)v.matching++;covered.set(k,v);
+   const v=covered.get(k)??{reviewed:0,matching:0};v.reviewed++;if(row.observedPriceMinor===row.reviewedPriceMinor&&row.status!=="identity-or-title-changed")v.matching++;covered.set(k,v);
   }
  }
  let reviewed=0,matching=0;const coveredRestaurants=new Set(),remaining=new Map();
