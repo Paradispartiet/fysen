@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine} from "./nordic-grodan-price-layout.js";
+import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine,grodanCaviarLine} from "./nordic-grodan-price-layout.js";
 
 describe("Grodan source-specific price grammar",()=>{
  it("price case 1",()=>expect(grodanPriceAmounts("335 / 425 kr","30 g|50 g")).toEqual([335,425]));
@@ -34,4 +34,15 @@ describe("Kalix roe flattened source line",()=>{
  it("rejects additional price",()=>expect(grodanKalixRoeLine("335 / 425 krlöjrom (30g/50g), gräddfil, rödlök, brioche 50 kr")).toBeNull());
  it("rejects missing currency",()=>expect(grodanKalixRoeLine("335 / 425 löjrom (30g/50g), gräddfil, rödlök, brioche")).toBeNull());
  it("rejects unrelated dish",()=>expect(grodanKalixRoeLine("335 / 425 kr ost (30g/50g), gräddfil, rödlök, brioche")).toBeNull());
+});
+
+describe("Swedish sturgeon caviar flattened source line",()=>{
+ it("separates exact CI-observed price and description",()=>{
+  const parsed=grodanCaviarLine("455 kr gräddfil, rödlök, smörstekt brioche, citron");
+  expect(parsed).toEqual({price:"455 kr",description:"gräddfil, rödlök, smörstekt brioche, citron"});
+  expect(grodanPriceAmounts(parsed!.price,"20 g")).toEqual([455]);
+ });
+ it("rejects extra prices, changed currency or missing ingredients",()=>{
+  for(const text of ["455 kr gräddfil, rödlök, smörstekt brioche, citron 50 kr","455 EUR gräddfil, rödlök, smörstekt brioche, citron","455 kr gräddfil, rödlök, citron","455 kr gräddfil, rödlök, smörstekt brioche, citron 30 g"])expect(grodanCaviarLine(text)).toBeNull();
+ });
 });
