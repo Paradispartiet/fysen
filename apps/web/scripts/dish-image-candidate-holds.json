@@ -223,5 +223,30 @@
     "id": "banh-pia",
     "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 6e33fea2c3f31545929597085bd6f4e79c5fef31a69afd0f0059e04653da178f",
     "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-tieu",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 3e715fc2ca74c044395702b28d56c065fa1f9efa20aff90450cb59525dce1888",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bot-chien",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 ec315aabf02fcd12119ee5ad9156337c64cd75c79a39c1d470ecbce06aeb8a68",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-flan",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 f514c832078a0f0b5c79bec7a3b7d5e265bafff493551bdf03fcaa1d5464905b",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "banh-duc",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 170066886d246e57266df4cee6c7dc3275ca0d99628f42dadad658ff01141450",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
+  },
+  {
+    "id": "bun-oc",
+    "evidence": "ChatGPT Fysen recovery 2026-12-08; original PNG SHA-256 01fed77801364b12258fdb2d9e0a845d70dd9d20347b5eac7030e74de1d6fe3d",
+    "reason": "Previously produced AI illustration recovered; candidate AVIF derivatives prepared. Binary transfer and full-resolution review pending; do not regenerate or count as activated."
   }
 ]
