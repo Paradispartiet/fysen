@@ -65,7 +65,7 @@ function island(html:string,menu:Menu){
   if(!next||next.level!==3)throw new Error("Missing bilingual heading");
   // Icelandic and English headings are one offer, including Skyr/Skyr.
   const price=amounts([...b.lines,...next.lines]);
-  if(price.length!==1||price[0]!==row.priceMinor)fail("Changed ISK price: "+row.name);
+  if(price.length!==1||price[0]!==row.priceMinor)fail("ISK price evidence mismatch: "+row.name+" / "+JSON.stringify({expectedMinor:row.priceMinor,observedMinor:price,heading:b.title,pairedHeading:next.title,priceLines:[...b.lines,...next.lines].filter(line=>/\d/u.test(line)&&/kr\.?/u.test(line)).slice(0,6).map(line=>line.slice(0,160))}));
   const evidence=[b.title,...b.lines,next.title,...next.lines].join(" ");
   if(row.portion==="8 pcs"&&!evidence.includes("8 stk."))fail("Wing portion changed");
   if(row.name==="Kjúklingasalat"&&!evidence.includes("available as a vegan course"))fail("Vegan option changed");
