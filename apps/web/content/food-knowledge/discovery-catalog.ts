@@ -324,6 +324,11 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   {"id":"banh-flan","name":"Bánh flan","query":"banh flan","aliases":["bánh flan"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"banh-duc","name":"Bánh đúc nóng","query":"banh duc nong","aliases":["bánh đúc nóng","banh duc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"bun-oc","name":"Bún ốc","query":"bun oc","aliases":["bún ốc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-canh-cua","name":"Bánh canh cua","query":"banh canh cua","aliases":["bánh canh cua"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-com","name":"Bánh cốm","query":"banh com","aliases":["bánh cốm"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"xoi-xeo","name":"Xôi xéo","query":"xoi xeo","aliases":["xôi xéo"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-it","name":"Bánh ít","query":"banh it","aliases":["bánh ít"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"bun-moc","name":"Bún mọc","query":"bun moc","aliases":["bún mọc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
