@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
-import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine} from "./nordic-grodan-price-layout.js";
+import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine,grodanCaviarLine} from "./nordic-grodan-price-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -92,7 +92,7 @@ function grodanOrdinary(bs:Block[],menu:Menu){
   if(b.level===3){section=b.title;continue;}
   if(b.level!==4||!sections.has(section))continue;
   const rows=menu.items.filter(r=>norm(r.section)===section&&norm(grodanAliases[r.name]??r.name)===b.title);
-  const joined=b.title==="kalix löjrom"?grodanKalixRoeLine(b.lines[0]??""):null;
+  const joined=b.title==="kalix löjrom"?grodanKalixRoeLine(b.lines[0]??""):b.title==="20 g svensk störkaviar från småland"?grodanCaviarLine(b.lines[0]??""):null;
   const price=joined?.price??b.lines[0]??"";
   const details=[...(joined?[joined.description]:[]),...b.lines.slice(1)].join(" ");
   if(!rows.length){
