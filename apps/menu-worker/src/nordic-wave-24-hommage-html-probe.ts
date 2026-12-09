@@ -9,7 +9,7 @@ const hold="holiday-closure-and-service-review-required";
 const norm=(s:string)=>s.normalize("NFKC").replace(/[’‘]/gu,"'").replace(/[“”"]/gu,"").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
 function need(v:unknown,m:string):asserts v{if(!v)throw Error(m);}
 const ordinary=(r:Row)=>norm(r.name+" "+r.priceMinor/100+" kr");
-function reconcile(html:string,rows:Row[]){
+function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 January"){
  need(rows.length===20&&rows.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid review rows");
  const $=load(stripExplicitlyHiddenHtmlContent(html));
  $("script,style,template,noscript,svg,[hidden],[aria-hidden='true']").remove();
@@ -53,7 +53,7 @@ function reconcile(html:string,rows:Row[]){
   for(const label of exclusions){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Changed excluded offer");consumed.add(hits[0]!);}
   need(consumed.size===lines.length,"Unreviewed food row: "+sec);
  }
- return rows.map(r=>({...r,priceScope:r.portion==="per person"?"per-person":r.portion==="1 pc"||r.portion==="per piece"?"per-piece":r.portion?"portion-specific":"individual",activationBlocked:hold,closureNotice:"24 December through 2 January"}));
+ return rows.map(r=>({...r,priceScope:r.portion==="per person"?"per-person":r.portion==="1 pc"||r.portion==="per piece"?"per-piece":r.portion?"portion-specific":"individual",activationBlocked:hold,closureNotice}));
 }
 async function main(){
  const d=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-24-food-review-2026-12-03.json",import.meta.url),"utf8")) as {status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;address:string;addressSource:string;menus:Menu[]}[]};
@@ -69,6 +69,19 @@ async function main(){
  const identityClosures=closure(t),menuClosures=closure(menuText);
  const expectedClosure="stängt 24 december till och med 2 januari";
  const addressMatches=t.includes("krukmakargatan 22")&&t.includes("118 51 stockholm");
+ const revisedClosure="stängt 24 december till och med 4 januari";
+ const agrees=(value:string)=>addressMatches&&identityClosures.length===1&&identityClosures[0]===value&&menuClosures.length===1&&menuClosures[0]===value;
+ if(agrees(revisedClosure)){
+  // Test the explicitly reviewed replacement separately. Never return it as
+  // successful evidence for the historical Légumes row or grant activation.
+  const replacements=m.items.filter(row=>row.section==="Les Plats Principaux"&&row.name==="Légumes"&&row.priceMinor===29500);
+  need(replacements.length===1,"Historical replacement scope changed");
+  const revised=m.items.map(row=>row===replacements[0]?{...row,name:"Tartiflette"}:row);
+  const observed=reconcile(page.body,revised,"24 December through 4 January");
+  console.log(JSON.stringify({status:"revision-candidate-not-published",publication:"none",activationAllowed:false,restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Revised menu identity and closure require baseline revision"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,diagnosticOnly:true,observedCount:observed.length,observations:observed,identityChange:{previous:"Légumes",observed:"Tartiflette",priceMinor:29500},closureNotice:"24 December through 4 January"}]},null,2));
+  process.exitCode=1;
+  return;
+ }
  need(addressMatches&&identityClosures.length===1&&identityClosures[0]===expectedClosure&&menuClosures.length===1&&menuClosures[0]===expectedClosure,
   "Address or closure changed: "+JSON.stringify({addressMatches,expectedClosure,identityClosures,menuClosures,identityRawSha256:id.rawSha256,menuRawSha256:page.rawSha256}));
  const items=reconcile(page.body,m.items);
