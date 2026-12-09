@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {auditPriorityReview,auditDatedPriorityReview,auditMultiMenuPriorityReview} from "./nordic-priority-source-review-audit.mjs";
+import {auditPriorityReview,auditDatedPriorityReview,auditMultiMenuPriorityReview,auditPriorityReport} from "./nordic-priority-source-review-audit.mjs";
 
 const report=JSON.parse(readFileSync(new URL("../docs/nordic-reader-priority-source-review-2026-12-09.json",import.meta.url),"utf8"));
 const baselines=new Map(report.groups.map(g=>{
@@ -77,4 +77,25 @@ const multiCases=[
 for(const [name,change] of multiCases)test("multi-menu review rejects "+name,()=>{
  const copy=JSON.parse(JSON.stringify(multi));change(copy);
  assert.throws(()=>auditMultiMenuPriorityReview(copy,multiBaselines));
+});
+
+const mixed=JSON.parse(readFileSync(new URL("../docs/nordic-reader-priority-source-review-2026-12-09-batch-6.json",import.meta.url),"utf8"));
+const mixedBaselines=new Map(mixed.groups.map(g=>{
+ const raw=readFileSync(new URL("../"+g.baselinePath,import.meta.url));
+ return [g.baselinePath,{sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),data:JSON.parse(raw.toString("utf8"))}];
+}));
+test("76 mixed HTML/PDF observations reconcile without granting reader proof",()=>{
+ assert.deepEqual(auditPriorityReport(mixed,mixedBaselines),{reviewed:76,matchingAmounts:76,notListed:0,changed:0,newCandidates:0,readerVerifiedAdded:0,publication:"none",activationAllowed:false});
+});
+const mixedCases=[
+ ["wrong PDF page",r=>r.groups[2].rows[0].page=2],
+ ["wrong source page",r=>r.groups[2].sourcePage="https://example.com"],
+ ["missing PDF evidence",r=>{delete r.groups[2].sourcePage;for(const o of r.groups[2].rows)delete o.page;}],
+ ["mixed schema",r=>r.groups[0].observations=[]],
+ ["wrong digest",r=>r.groups[0].baselineBlobSha="bad"],
+ ["activation",r=>r.activationAllowed=true],
+];
+for(const [name,mutate] of mixedCases)test("mixed review rejects "+name,()=>{
+ const copy=JSON.parse(JSON.stringify(mixed));mutate(copy);
+ assert.throws(()=>auditPriorityReport(copy,mixedBaselines));
 });
