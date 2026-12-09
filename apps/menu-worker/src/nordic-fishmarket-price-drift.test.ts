@@ -1,0 +1,20 @@
+import {readFileSync} from "node:fs";
+import {describe,it,expect} from "vitest";
+import {fishPriceDiagnostic,fishPriceDriftReport} from "./nordic-fishmarket-price-drift.js";
+type Row={section:string;name:string;portion?:string;priceMinor:number;publishEligible:false};
+const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",import.meta.url),"utf8")) as {restaurants:{restaurantSlugCandidate:string;menus:{items:Row[]}[]}[]};
+const rows=review.restaurants.find(r=>r.restaurantSlugCandidate==="fiskmarkadurinn-adalstraeti-reykjavik")!.menus[0]!.items;
+const row=rows.find(r=>r.name==="Redfish crudo")!;
+const drift=fishPriceDiagnostic(row,529000)!;
+describe("Fishmarket price drift diagnostic",()=>{
+ it("recognizes an unchanged reviewed price",()=>expect(fishPriceDiagnostic(row,469000)).toBeNull());
+ it("records the observed difference without activation",()=>expect(drift).toEqual({section:"Sashimi tartar",name:"Redfish crudo",portion:null,reviewedPriceMinor:469000,observedPriceMinor:529000,activationAllowed:false}));
+ it("counts all 52 archived identities and one changed amount",()=>expect(fishPriceDriftReport(rows,[drift])).toMatchObject({reviewed:52,matchingAmounts:51,changedAmounts:1,diagnosticOnly:true,activationAllowed:false}));
+ it("retains all matches when there is no drift",()=>expect(fishPriceDriftReport(rows,[]).matchingAmounts).toBe(52));
+ it("rejects duplicate drift records",()=>expect(()=>fishPriceDriftReport(rows,[drift,drift])).toThrow());
+ it("rejects unknown dish identity",()=>expect(()=>fishPriceDriftReport(rows,[{...drift,name:"Other"}])).toThrow());
+ it("rejects changed baseline",()=>expect(()=>fishPriceDriftReport(rows,[{...drift,reviewedPriceMinor:1}])).toThrow());
+ it("rejects activation flag tampering",()=>expect(()=>fishPriceDriftReport(rows,[{...drift,activationAllowed:true} as unknown as typeof drift])).toThrow());
+ it("rejects malformed observed amounts",()=>expect(()=>fishPriceDiagnostic(row,NaN)).toThrow());
+ it("rejects incomplete reviewed inventory",()=>expect(()=>fishPriceDriftReport(rows.slice(1),[drift])).toThrow());
+});
