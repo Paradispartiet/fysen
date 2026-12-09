@@ -75,8 +75,9 @@ function nokka(html:string,m:Menu,observedAt:string){
    for(const r of rows){
     const pos=title(scope,r.name.split(" – ")[0]!);
     const descriptor=r.name.split(" – ")[1]!;
-    const expected=descriptor==="Hamppufinancier"?"Hampunsiemenfinancier":descriptor;
-    need(scope[pos+1]??"",expected);
+    // The ordinary MURTOLA dish retains its reviewed name. The longer
+    // Hampunsiemenfinancier label belongs to Menu Green and is not required here.
+    need(scope[pos+1]??"",descriptor);
    }
    out.push(...result);
   }
