@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { retainScopedServices } from "./nordic-scoped-evidence.mjs";
+import { diagnoseHeldLisaPdfPairs } from "./nordic-pdf-price-pair-diagnostics.mjs";
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const worker=resolve(root,"apps/menu-worker");
@@ -130,6 +131,9 @@ if(run){
     if(data.publication!=="none")throw new Error("Unexpected publication flag");
     if(!["reviewed-ordinary-menu-not-published","reviewed-subset-not-published","partial-review-not-published"].includes(data.status))throw new Error("Unexpected probe status: "+String(data.status));
     report.held=data.held??[];
+    if(p.wave===7&&probe.endsWith("-lisa-pdf-probe.ts")){
+     report.heldPdfDiagnostics=diagnoseHeldLisaPdfPairs(report.held);
+    }
     report.errors=data.errors??[];
     if(!Array.isArray(report.errors))throw new Error("Unexpected error schema");
     const partial=child.status===1&&data.status==="partial-review-not-published";
