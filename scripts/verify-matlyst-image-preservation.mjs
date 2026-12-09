@@ -91,7 +91,7 @@ function requireArchivedThumbnail(dish) {
   if (dish.largeViewEnabled !== false || dish.largeSource != null ||
       dish.kind !== "KI-illustrasjon" || dish.atlas !== `${dish.id}-thumb-512.avif` ||
       !/^[0-9a-f]{64}$/u.test(dish.thumbnailSha256 ?? "")) {
-    throw new Error(dish.id + ": invalid archived thumbnail entry");
+    throw new Error(dish.id + ": requires an approved master or a verified archived thumbnail");
   }
   const publicImage = readFileSync(new URL(`../apps/web/public/dish-images/${dish.atlas}`, import.meta.url));
   const archivedImage = readFileSync(new URL(`../assets/fysen-dish-derivatives/${dish.atlas}`, import.meta.url));
