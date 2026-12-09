@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 import {fishmarketIndividualStarterBlock} from "./nordic-visible-price-layout.js";
+import {fishPriceDiagnostic,fishPriceDriftReport,type FishPriceDrift} from "./nordic-fishmarket-price-drift.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;items:Row[]};
@@ -34,7 +35,7 @@ function block(text:string,start:string,end:string,offset=0){
  if(a<0||b<=a) fail("Changed section boundaries: "+start+" / "+end);
  return {text:lines.slice(a+1,b).join("\n"),end:b};
 }
-function checkPrices(text:string,entries:Entry[],currency:"DKK"|"ISK"){
+function checkPrices(text:string,entries:Entry[],currency:"DKK"|"ISK",drifts?:FishPriceDrift[]){
  const matches=[...text.matchAll(currency==="DKK"?dk:is)];
  if(matches.length!==entries.length) fail("Unexpected price count: "+entries.map(e=>e.row.name).join(", "));
  let cursor=0;
@@ -44,9 +45,13 @@ function checkPrices(text:string,entries:Entry[],currency:"DKK"|"ISK"){
   const fragment=text.slice(cursor,m.index);
   cursor=m.index+m[0].length;
   const minor=Number(m[1]!.replace(/\./gu,""))*100;
-  if(minor!==entry.row.priceMinor) fail("Changed price: "+entry.row.name+" / expected "+entry.row.priceMinor+" / observed "+minor);
   if(entry.anchor!==null && !flat(fragment).includes(flat(entry.anchor))) fail("Changed title: "+entry.row.name);
   if(entry.conditions?.some(c=>!flat(fragment).includes(flat(c)))) fail("Changed price condition: "+entry.row.name);
+  if(minor!==entry.row.priceMinor){
+   if(!drifts)fail("Changed price: "+entry.row.name+" / expected "+entry.row.priceMinor+" / observed "+minor);
+   const drift=fishPriceDiagnostic(entry.row,minor);
+   if(drift)drifts.push(drift);
+  }
   results.push({...entry.row,sourceAnchor:entry.anchor});
  }
  return results;
@@ -127,7 +132,7 @@ const fishAliases:Record<string,string>={
  "Miso black cod":'miso "black cod"',"Mixed fish plate":"fish gourmet","Iberico pork":"iberico",
  "Wagyu Angus ribeye":"ribeye crossbreed japanese wagyu/black angus","Chocolate cake":"warm chocolate cake","Dessert selection":"the preferred mixture",
 };
-function fish(text:string,menu:Menu){
+function fish(text:string,menu:Menu,drifts?:FishPriceDrift[]){
  validate(menu,52);
  const t=norm(text);
  if(!flat(t).includes("aðalstræti 12")) fail("Fishmarket identity changed");
@@ -135,7 +140,7 @@ function fish(text:string,menu:Menu){
  const results:(Row&{sourceAnchor:string|null})[]=[];
  const e=(s:string,n:string,a:string|null=n,p?:string,c?:string[])=>entry(rows,s,n,a,p,c);
  const bySection=(s:string)=>rows.filter(r=>r.section===s).map(r=>({row:r,anchor:fishAliases[r.name]??r.name}));
- const take=(b:{text:string},entries:Entry[])=>results.push(...checkPrices(b.text,entries,"ISK"));
+ const take=(b:{text:string},entries:Entry[])=>results.push(...checkPrices(b.text,entries,"ISK",drifts));
  // Set menus contain priced drink pairings. Reconcile the title price and its
  // minimum-order condition independently, without treating pairings as dishes.
  const packages=block(t,"our set menus","starters and a steak");
@@ -185,6 +190,7 @@ async function main(){
  const revised=readReview("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json");
  const client=new HttpMenuClient();
  const restaurants=[];
+ const held:object[]=[];
  const errors:{restaurantSlug:string;service:string;error:string}[]=[];
  const specs=[
   {slug:koeSlug,currency:"DKK",review,service:"lunch",source:"https://www.restaurant-koefoed.dk/frokost/",parse:koefoed},
@@ -198,11 +204,17 @@ async function main(){
    if(!r||r.currency!==spec.currency||!menu||menu.source!==spec.source) throw new Error("Unexpected reviewed source");
    const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    if(response.kind!=="content") throw new Error("Source unavailable");
-   const items=spec.parse(extractHtmlVisibleText(response.body),menu);
+   const text=extractHtmlVisibleText(response.body);
+   const drifts:FishPriceDrift[]=[];
+   const items=spec.slug===fishSlug?fish(text,menu,drifts):spec.parse(text,menu);
+   if(drifts.length){
+    held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...fishPriceDriftReport(menu.items,drifts)});
+    throw new Error("Fishmarket price drift; complete service remains held pending review");
+   }
    restaurants.push({restaurantSlug:spec.slug,city:r.city,currency:spec.currency,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"seasonal-service-not-verified",items});
   }catch(error:unknown){errors.push({restaurantSlug:spec.slug,service:spec.service,error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors,held},null,2));
  if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
