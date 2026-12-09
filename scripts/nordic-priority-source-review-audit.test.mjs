@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {auditPriorityReview} from "./nordic-priority-source-review-audit.mjs";
+
+const report=JSON.parse(readFileSync(new URL("../docs/nordic-reader-priority-source-review-2026-12-09.json",import.meta.url),"utf8"));
+const baselines=new Map(report.groups.map(g=>{
+ const raw=readFileSync(new URL("../"+g.baselinePath,import.meta.url));
+ return [g.baselinePath,{sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),data:JSON.parse(raw.toString("utf8"))}];
+}));
+test("all 168 manual comparisons reconcile without granting reader proof",()=>{
+ assert.deepEqual(auditPriorityReview(report,baselines),{reviewed:168,matchingAmounts:167,changed:1,readerVerifiedAdded:0,publication:"none",activationAllowed:false});
+});
+const cases=[
+ ["duplicate observation",r=>r.groups[0].observations[1]=r.groups[0].observations[0]],
+ ["wrong currency",r=>r.groups[0].currency="NOK"],
+ ["wrong blob",r=>r.groups[0].baselineBlobSha="bad"],
+ ["changed reviewed amount",r=>r.groups[0].observations[0].reviewedPriceMinor++],
+ ["publication",r=>r.groups[0].observations[0].publishEligible=true],
+ ["missing change",r=>r.groups[2].changed=[]],
+ ["wrong total",r=>r.matchingAmounts++],
+ ["false match",r=>r.groups[0].observations[0].amountMatches=false],
+ ["missing observation",r=>r.groups[0].observations.pop()],
+ ["activation",r=>r.activationAllowed=true],
+];
+for(const [name,change] of cases)test("rejects "+name,()=>{
+ const copy=JSON.parse(JSON.stringify(report));change(copy);
+ assert.throws(()=>auditPriorityReview(copy,baselines));
+});
