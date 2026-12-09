@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
-import {normalizedFoodNumber,numberedIskPriceMatches} from "./nordic-visible-price-layout.js";
+import {normalizedFoodNumber} from "./nordic-visible-price-layout.js";
+import {kruaReviewedPriceMatches,kruaHeld42} from "./nordic-krua-price-evidence.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;variant?:string;note?:string;publishEligible:false};
@@ -20,7 +21,7 @@ function one(ls:string[],a:string,from=0){
   return matches[0]!;
 }
 const thaiAliases:Record<string,string>={"6 Panang":"6 meat in panang","8 Massamann":"8 meat in massamann","13a Gyoza":"13a dumpling gyoza","23 Meat in cashew nut":"23 meat in cashew nut","27 Fried egg noodles":"27 fried eggnoodles","28 Fried egg noodles":"28 fried eggnoodles","39 Noodle soup":"39 noodlesoup"};
-function thai(html:string,m:Menu){
+function thai(html:string,m:Menu,held:object[]){
   const child=m.service==="children";
   validate(m,child?4:49);
   const ls=lines(html),full=ls.join(" ");
@@ -46,7 +47,7 @@ function thai(html:string,m:Menu){
   }
   for(const [id,block] of blocks){
     if(!child&&id==="42"){
-      if(!/^42 noodles with shrimps kr\. 380 0$/u.test(block))fail("Held price changed; review separately");
+      held.push(kruaHeld42(block));
       continue;
     }
     if(!grouped.has(id)&&/kr\./u.test(block))fail("Unexpected numbered offer: "+id);
@@ -57,8 +58,7 @@ function thai(html:string,m:Menu){
     if(!block)throw new Error("Missing numbered dish "+id);
     const title=norm(thaiAliases[rows[0]!.name]??rows[0]!.name);
     if(!block.startsWith(title+" ")&&!block.startsWith(title+","))fail("Changed dish title: "+id);
-    const matches=numberedIskPriceMatches(block);
-    if(matches.length!==rows.length)fail("Unexpected prices for "+id);
+    const matches=kruaReviewedPriceMatches(block,rows.length);
     let prior=0;
     for(const [i,r] of rows.entries()){
       const p=matches[i]!;
@@ -137,6 +137,7 @@ async function main(){
   ];
   const client=new HttpMenuClient();
   const fetch=(url:string)=>client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
+  const held:object[]=[];
   const restaurants=[],errors:{restaurantSlug:string;service:string;error:string}[]=[];
   for(const s of specs){
     try{
@@ -150,7 +151,11 @@ async function main(){
           if(!m||m.source!==s.source)throw new Error("Unexpected menu source");
           let items;
           let corroboration:{url:string;observedAt:string;rawSha256:string}|undefined;
-          if(s.currency==="ISK")items=thai(response.body,m);
+          if(s.currency==="ISK"){
+            const localHeld:object[]=[];
+            items=thai(response.body,m,localHeld);
+            held.push(...localHeld.map(h=>({...h,restaurantSlug:s.slug,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256})));
+          }
           else if(service==="christmas-preorder")items=toldChristmas(response.body,m);
           else{
             const url="https://www.toldogsnaps.dk/open-sandwiches/?lang=en";
@@ -165,7 +170,7 @@ async function main(){
       }
     }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:"all",error:error instanceof Error?error.message:String(error)});}
   }
-  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors,held},null,2));
   if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
