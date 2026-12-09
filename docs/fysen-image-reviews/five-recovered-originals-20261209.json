@@ -173,6 +173,46 @@
       ],
       "pozole": "Preserve active image; no duplicate or replacement.",
       "note": "Green proof run verifies source hashes and candidate conversion, not activation or visual approval. All eight new IDs remain inactive."
+    },
+    "maskSelection": {
+      "sourceRun": 48298785151,
+      "artifactId": 16282665321,
+      "reviewedVariants": 14,
+      "approvedForThumbnail": [
+        {
+          "id": "shawarma",
+          "variant": "existing-alpha",
+          "thumbnailSha256": "460188039662eaf310c1ddf03ff07d9799627cf2ee3c5f970df4d5030f2f2669",
+          "masterSha256": "89334ebd0441c9164d95905a0c4e72bb1ece758b7becb7c306be078d2c70205d"
+        },
+        {
+          "id": "pide",
+          "variant": 12,
+          "thumbnailSha256": "f661836d89d8b34cf61418fb6fa2c51646c4c3a46fae5383511ec6edaf275e45",
+          "masterSha256": "9f39b5dec874cf6edbd98efd0d1ff08d8476da0e7940a1c034eed0af1504c50b"
+        },
+        {
+          "id": "birria",
+          "variant": 12,
+          "thumbnailSha256": "b9e74728a3d6beba227671927c4f9519d3320bb4d3e042fe5a857b359425121c",
+          "masterSha256": "54f47f2bc13ae547460a8c870c76c1219a15c7a85c4a38a789039c52d92ebe8e"
+        },
+        {
+          "id": "cochinita-pibil",
+          "variant": 160,
+          "thumbnailSha256": "782d0240a1e32f9bea34d1c8e3a093da0f94f7f61693b464636e9cb85f902f7b",
+          "masterSha256": "bc263aaf0c2ce8938b4bda155e180584f05102a5bb432f3f8bc0fe4763dc1cd8"
+        }
+      ],
+      "heldForEdgeReview": [
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "largeViewEnabled": false,
+      "activation": false,
+      "note": "Reviewed contact sheet with both masks against black and white. Four originals have foreground bounds touching source image edge; hold until verified whole dish. All originals unchanged. No new public files yet."
     }
   }
 }
