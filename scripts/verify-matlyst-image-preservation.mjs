@@ -87,6 +87,24 @@ function verifyShape(manifest, label) {
   }
 }
 
+function requireArchivedThumbnail(dish) {
+  if (dish.largeViewEnabled !== false || dish.largeSource != null ||
+      dish.kind !== "KI-illustrasjon" || dish.atlas !== `${dish.id}-thumb-512.avif` ||
+      !/^[0-9a-f]{64}$/u.test(dish.thumbnailSha256 ?? "")) {
+    throw new Error(dish.id + ": invalid archived thumbnail entry");
+  }
+  const publicImage = readFileSync(new URL(`../apps/web/public/dish-images/${dish.atlas}`, import.meta.url));
+  const archivedImage = readFileSync(new URL(`../assets/fysen-dish-derivatives/${dish.atlas}`, import.meta.url));
+  const dimensions = publicImage.indexOf("ispe");
+  if (publicImage.toString("ascii", 4, 12) !== "ftypavif" ||
+      dimensions < 0 || publicImage.length < dimensions + 16 ||
+      publicImage.readUInt32BE(dimensions + 8) !== 512 || publicImage.readUInt32BE(dimensions + 12) !== 512 ||
+      !publicImage.equals(archivedImage) ||
+      createHash("sha256").update(publicImage).digest("hex") !== dish.thumbnailSha256) {
+    throw new Error(dish.id + ": thumbnail differs from the verified 512px AVIF archive");
+  }
+}
+
 function requireNewApprovalEvidence(dish) {
   const required = [
     "largeSource", "largeSourceSha256", "largeSourceOriginalPath",
@@ -155,6 +173,11 @@ export function verifyPreservedMatlystApprovals(baseline, candidate) {
     } else if (current.largeViewEnabled === true) {
       requireNewApprovalEvidence(current);
       added += 1;
+    } else if (previous.thumbnailSha256) {
+      if (previous.thumbnailSha256 !== current.thumbnailSha256 || previous.atlas !== current.atlas) {
+        throw new Error(previous.id + ": archived thumbnail was replaced or lost");
+      }
+      requireArchivedThumbnail(current);
     }
   }
   const mappedIds = new Set(candidate.images.slice(0, baseline.images.length).flatMap(image => [image.id, image.catalogId].filter(Boolean)));
@@ -162,10 +185,13 @@ export function verifyPreservedMatlystApprovals(baseline, candidate) {
     if (image.catalogId !== image.id || mappedIds.has(image.id) || !image.label?.trim() || !image.query?.trim() || image.surface !== "Matlyst") {
       throw new Error(image.id + ": appended image needs unique exact catalog ID, label and query");
     }
-    if (image.largeViewEnabled !== true) throw new Error(image.id + ": appended image needs an approved master");
-    requireNewApprovalEvidence(image);
+    if (image.largeViewEnabled === true) {
+      requireNewApprovalEvidence(image);
+      added += 1;
+    } else {
+      requireArchivedThumbnail(image);
+    }
     mappedIds.add(image.id);
-    added += 1;
   }
   return { dishes: candidate.images.length, preserved, added, totalApproved: preserved + added };
 }

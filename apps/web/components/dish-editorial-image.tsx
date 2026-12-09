@@ -8,6 +8,7 @@ type DishImageEntry = {
   label: string;
   query: string;
   atlas: string;
+  thumbnailSha256?: string;
   kind: string;
   largeSource?: string | null;
   largeViewEnabled?: boolean;
@@ -75,8 +76,9 @@ export function DishEditorialImage({ dishId, query, className = "", priority = f
         alt={`${image.kind} av ${image.label}, ikke restaurantfoto`}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
-        width={!thumbnail && master ? image.largeSourceNativeWidth : undefined}
-        height={!thumbnail && master ? image.largeSourceNativeHeight : undefined}
+        style={image.thumbnailSha256 && !master ? { maxWidth: 256 } : undefined}
+        width={!thumbnail && master ? image.largeSourceNativeWidth : image.thumbnailSha256 ? 512 : undefined}
+        height={!thumbnail && master ? image.largeSourceNativeHeight : image.thumbnailSha256 ? 512 : undefined}
       />
       {showCredit && hasImageCredit(image) ? (
         <figcaption className="dishEditorialCredit"><ImageCredit image={image} /></figcaption>
