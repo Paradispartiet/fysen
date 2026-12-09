@@ -107,3 +107,27 @@ for(const [name,mutate] of mixedCases)test("mixed review rejects "+name,()=>{
  const copy=JSON.parse(JSON.stringify(mixed));mutate(copy);
  assert.throws(()=>auditPriorityReport(copy,mixedBaselines));
 });
+
+const identityReview=JSON.parse(readFileSync(new URL("../docs/nordic-reader-priority-source-review-2026-12-09-batch-7.json",import.meta.url),"utf8"));
+const identityBaselines=new Map(identityReview.groups.map(g=>{
+ const raw=readFileSync(new URL("../"+g.baselinePath,import.meta.url));
+ return [g.baselinePath,{sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),data:JSON.parse(raw.toString("utf8"))}];
+}));
+test("100 final observations retain three changed identities despite equal prices",()=>{
+ assert.deepEqual(auditPriorityReport(identityReview,identityBaselines),{reviewed:100,matchingAmounts:97,notListed:0,changed:0,newCandidates:0,identityChanged:3,readerVerifiedAdded:0,publication:"none",activationAllowed:false});
+});
+const identityRow=r=>r.groups.flatMap(g=>g.rows).find(o=>o.status==="identity-or-title-changed");
+const identityCases=[
+ ["empty replacement title",r=>identityRow(r).observedName=""],
+ ["same replacement title",r=>{const o=identityRow(r);o.observedName=o.name;}],
+ ["hidden identity change",r=>identityRow(r).status="amount-matches"],
+ ["changed amount misclassified",r=>identityRow(r).observedPriceMinor++],
+ ["inflated identity match total",r=>r.matchingAmountsAndIdentities++],
+ ["legacy total hides identity changes",r=>{r.matchingAmounts=r.matchingAmountsAndIdentities;delete r.matchingAmountsAndIdentities;}],
+ ["ambiguous total",r=>r.matchingAmounts=r.matchingAmountsAndIdentities],
+ ["replacement published",r=>identityRow(r).publishEligible=true],
+];
+for(const [name,mutate] of identityCases)test("identity-aware review rejects "+name,()=>{
+ const copy=JSON.parse(JSON.stringify(identityReview));mutate(copy);
+ assert.throws(()=>auditPriorityReport(copy,identityBaselines));
+});
