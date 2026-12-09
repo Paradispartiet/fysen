@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "source": "Recovered previous ChatGPT library originals; no new generation",
-  "status": "All five original images visually reviewed from main. No public image or manifest changed. Derivatives and alpha/edge verification still required.",
+  "status": "Five additional archived originals reviewed in previous session; four new dish IDs. Pozole already has a separately sourced active thumbnail; the additional original remains inactive. No public assets or manifest changed.",
   "records": [
     {
       "id": "shawarma",
@@ -71,6 +71,12 @@
         "framing": "Bowl very close to upper and lower edges; landscape original.",
         "background": "Visible brown/gray backdrop despite recorded alpha channel.",
         "next": "Inspect alpha coverage and remove remaining backdrop; preserve bowl and add transparent margin in square without cropping."
+      },
+      "existingActiveThumbnail": {
+        "index": 54,
+        "sha256": "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4",
+        "source": "assets/fysen-image-candidates/pozole/recovered-20261128/pozole-original.png",
+        "action": "Preserve; do not append duplicate or replace from new original."
       }
     }
   ],
@@ -79,11 +85,34 @@
     "source": "GitHub main original PNGs",
     "activated": 0,
     "nextRecoveryCandidates": [
-      "fish-taco",
-      "smashburger",
-      "amatriciana",
-      "saltimbocca",
-      "quesadilla"
-    ]
+      "smashburger"
+    ],
+    "inventoryCheck": {
+      "date": "2026-12-09",
+      "activeManifestCount": 60,
+      "newUniqueDishIds": [
+        "shawarma",
+        "pide",
+        "birria",
+        "cochinita-pibil",
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "maximumAfterApproval": 68,
+      "recoveredWithDerivatives": [
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "recoveryRegistry": "assets/fysen-image-candidates/recovery-20261208.json",
+      "notFoundInMainImageTree": [
+        "smashburger"
+      ],
+      "largeViewMinimumNativePixels": 1600,
+      "existingPozolePreserved": true
+    }
   }
 }

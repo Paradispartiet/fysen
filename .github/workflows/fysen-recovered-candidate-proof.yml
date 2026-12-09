@@ -1,0 +1,37 @@
+name: Fysen recovered image candidate proof
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/fysen-recovered-candidate-proof.yml'
+      - 'scripts/prove-recovered-matlyst-candidates.py'
+      - 'docs/fysen-image-reviews/five-recovered-originals-20261209.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            assets/fysen-dish-originals
+            assets/fysen-image-candidates
+            apps/web/public/dish-images/manifest.json
+            docs/fysen-image-reviews/five-recovered-originals-20261209.json
+            scripts/prove-recovered-matlyst-candidates.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - run: python scripts/prove-recovered-matlyst-candidates.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recovered-matlyst-candidate-proof
+          path: recovered-image-proof/
+          if-no-files-found: error
+          retention-days: 14
