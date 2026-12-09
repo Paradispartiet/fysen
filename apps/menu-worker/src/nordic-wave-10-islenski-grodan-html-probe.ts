@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
+import {grodanPriceAmounts,grodanLunchService} from "./nordic-grodan-price-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -104,11 +105,9 @@ function grodanOrdinary(bs:Block[],menu:Menu){
    if(/\d/u.test(price)&&(/\bkr\b/u.test(price)||priceOnly.test(price)))fail("Unexpected priced offer: "+b.title);
    continue;
   }
-  const values=[...price.matchAll(/\d+/gu)].map(m=>Number(m[0]));
-  // Oyster notation includes a serving count in the price field.
-  const observed=section==="ostron"?[values[0],values[2]]:values;
-  if(observed.length!==rows.length||rows.some((r,i)=>observed[i]!*100!==r.priceMinor))fail("Changed SEK price: "+b.title);
   const portions=rows.map(r=>r.portion??"").join("|");
+  const observed=grodanPriceAmounts(price,portions);
+  if(!observed||observed.length!==rows.length||rows.some((r,i)=>observed[i]!*100!==r.priceMinor))fail("Changed SEK price or format: "+b.title+" / "+price.slice(0,160));
   if(portions==="30 g|50 g"||portions==="30 g roe|50 g roe"){
    if(!/30\s*g\s*\/\s*50\s*g/u.test(details))fail("Roe portion changed");
   }else if(portions==="20 g"){
@@ -147,7 +146,7 @@ function grodanLunch(bs:Block[],menu:Menu,iso:string){
   return matches[0]!;
  };
  const common=find("dagens tips");
- if(common.lines[0]!=="195 kr"||!common.lines.join(" ").includes("serveras vardagar 11.00-14.00"))fail("Lunch price/service changed");
+ if(!grodanLunchService(common.lines))fail("Lunch price/service changed");
  const names=["måndag","tisdag","onsdag","torsdag","fredag","veckans vegetariska","veckans fisk","veckans sallad"];
  const items=menu.items.map((r,i)=>{
   const b=find(names[i]!);
