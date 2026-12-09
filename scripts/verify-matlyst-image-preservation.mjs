@@ -105,6 +105,31 @@ function requireArchivedThumbnail(dish) {
   }
 }
 
+// Reviewed, exact Pozole alpha-only refinement; all other thumbnail replacements remain blocked.
+function isReviewedPozoleThumbnailRefinement(previous, current) {
+  return previous.id === "pozole" && current.id === "pozole" &&
+    previous.catalogId === "pozole" && current.catalogId === "pozole" &&
+    previous.kind === "KI-illustrasjon" && current.kind === previous.kind &&
+    previous.largeViewEnabled === false && current.largeViewEnabled === false &&
+    previous.atlas === "pozole-thumb-512.avif" && current.atlas === previous.atlas &&
+    previous.thumbnailSha256 === "5145859aa9539e71932503b2e01ea9e1f0ea30da33b339b36d3b29377e3d2f4d" &&
+    current.thumbnailSha256 === "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4";
+}
+
+function verifyPozoleThumbnailArchives() {
+  const files = [
+    ["../assets/fysen-image-candidates/pozole/recovered-20261128/pozole-thumb-512.avif", "5145859aa9539e71932503b2e01ea9e1f0ea30da33b339b36d3b29377e3d2f4d"],
+    ["../assets/fysen-image-candidates/pozole/recovered-20261128/pozole-original.png", "5b7dde5e7016af7a0102f089e61db687c7523479102161a9abd945371e56ada3"],
+    ["../assets/fysen-image-candidates/pozole/alpha-candidate-20261209/pozole-thumb-512.avif", "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4"],
+    ["../assets/fysen-image-candidates/pozole/alpha-candidate-20261209/pozole-master-1254.avif", "5351e9b1564b7e4d3d8c827cf7b5cea2573f542b01d030bf9c0f44f53b69422b"],
+  ];
+  for (const [file, expected] of files) {
+    if (createHash("sha256").update(readFileSync(new URL(file, import.meta.url))).digest("hex") !== expected) {
+      throw new Error("Pozole refinement archive hash mismatch: " + file);
+    }
+  }
+}
+
 function requireNewApprovalEvidence(dish) {
   const required = [
     "largeSource", "largeSourceSha256", "largeSourceOriginalPath",
@@ -175,7 +200,10 @@ export function verifyPreservedMatlystApprovals(baseline, candidate) {
       added += 1;
     } else if (previous.thumbnailSha256) {
       if (previous.thumbnailSha256 !== current.thumbnailSha256 || previous.atlas !== current.atlas) {
-        throw new Error(previous.id + ": archived thumbnail was replaced or lost");
+        if (!isReviewedPozoleThumbnailRefinement(previous, current)) {
+          throw new Error(previous.id + ": archived thumbnail was replaced or lost");
+        }
+        verifyPozoleThumbnailArchives();
       }
       requireArchivedThumbnail(current);
     }
