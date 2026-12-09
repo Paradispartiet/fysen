@@ -43,17 +43,29 @@ jobs:
                   im.load()
                   assert im.size==(1254,1254)
                   rgb=np.asarray(im.convert('RGB'))
-              foreground=(rgb.max(axis=2)>2).astype(np.uint8)*255
-              foreground=cv2.morphologyEx(foreground,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
-              contours,_=cv2.findContours(foreground,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
-              assert contours, 'No foreground contour'
-              largest=max(contours,key=cv2.contourArea)
-              x,y,w,h=cv2.boundingRect(largest)
-              assert x>0 and y>0 and x+w<1254 and y+h<1254, 'Foreground touches image edge; manual review needed'
-              mask=np.zeros(foreground.shape,np.uint8)
-              cv2.drawContours(mask,[largest],-1,255,cv2.FILLED)
-              area=float(np.count_nonzero(mask))/mask.size
-              assert 0.12<area<0.90, 'Implausible mask area'
+              out=root/dish/'alpha-candidate-20261209'
+              out.mkdir(parents=True,exist_ok=True)
+              trials=[]
+              selected=None
+              for threshold in (2,4,6,8,12,16,20,24,32):
+                  foreground=(rgb.max(axis=2)>threshold).astype(np.uint8)*255
+                  foreground=cv2.morphologyEx(foreground,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+                  contours,_=cv2.findContours(foreground,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+                  if not contours:
+                      trials.append({'threshold':threshold,'status':'no contour'})
+                      continue
+                  largest=max(contours,key=cv2.contourArea)
+                  x,y,w,h=cv2.boundingRect(largest)
+                  mask=np.zeros(foreground.shape,np.uint8)
+                  cv2.drawContours(mask,[largest],-1,255,cv2.FILLED)
+                  area=float(np.count_nonzero(mask))/mask.size
+                  valid=x>4 and y>4 and x+w<1250 and y+h<1250 and 0.12<area<0.90
+                  trials.append({'threshold':threshold,'bounds':[x,y,w,h],'area':area,'valid':valid})
+                  if valid and selected is None:
+                      selected=(threshold,x,y,w,h,mask.copy(),area)
+              (out/'mask-trials.json').write_text(json.dumps(trials,indent=2)+'\n')
+              assert selected is not None, f'{dish}: no non-edge-touching contour; manual review needed'
+              threshold,x,y,w,h,mask,area=selected
               mask=cv2.GaussianBlur(mask,(3,3),0)
               rgba=Image.fromarray(np.dstack([rgb,mask]),'RGBA')
               out=root/dish/'alpha-candidate-20261209'
@@ -75,7 +87,7 @@ jobs:
                   bg.alpha_composite(reduced)
                   preview.paste(bg.convert('RGB'),(i*627,0))
               preview.save(out/'preview.jpg',quality=95)
-              (out/'review.json').write_text(json.dumps({'id':dish,'source':record,'method':'Largest filled outer contour of RGB >2; closing 5px; blur 3px; original framing retained','mask_bounds':[x,y,w,h],'foreground_fraction':area,'outputs':outputs,'visual_approval':False,'published':False,'large_view_enabled':False},indent=2)+'\n')
+              (out/'review.json').write_text(json.dumps({'id':dish,'source':record,'method':'Lowest valid threshold from 2 to 32; filled outer contour; closing 5px; blur 3px; original framing retained','threshold':threshold,'mask_bounds':[x,y,w,h],'foreground_fraction':area,'outputs':outputs,'visual_approval':False,'published':False,'large_view_enabled':False},indent=2)+'\n')
           PY
       - uses: actions/upload-artifact@v4
         if: always()
