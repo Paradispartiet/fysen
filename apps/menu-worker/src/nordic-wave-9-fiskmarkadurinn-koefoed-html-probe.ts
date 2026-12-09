@@ -158,7 +158,8 @@ function fish(text:string,menu:Menu,drifts?:FishPriceDrift[]){
   results.push({...row,sourceAnchor:name});
  }
  const startersAndSteak=block(t,"starters and a steak","starter platter",packages.end);
- take({text:fishmarketIndividualStarterBlock(startersAndSteak.text)},bySection("Individual starters"));
+ const uniqueFollowingSection=t.split("\n").filter(line=>line==="starter platter").length===1;
+ take({text:fishmarketIndividualStarterBlock(startersAndSteak.text,uniqueFollowingSection)},bySection("Individual starters"));
  const platter=block(t,"starter platter","starters, soup and sides",startersAndSteak.end);
  // Scallop amount is not safely attributable to an individual order.
  if(!flat(platter.text).includes("minimum order is two 8.190 per person") || !flat(platter.text).includes("scallop")) fail("Starter platter changed");
