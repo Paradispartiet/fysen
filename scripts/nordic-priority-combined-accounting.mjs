@@ -9,7 +9,7 @@ export function auditCombined(reports) {
  const need=(ok,message)=>{if(!ok)throw new Error(message);};
  const price=n=>Number.isSafeInteger(n)&&n>0;
  const seen=new Set(),slugs=new Set(),scopeKeys=new Set(),candidateKeys=new Set();
- let compared=0,matching=0,changed=0,notListed=0,newCandidates=0;
+ let compared=0,matching=0,changed=0,notListed=0,newCandidates=0,additionalHeld=0;
  const groups=[];
  for(const report of reports){
   need(["manual-web-text-comparison-not-reader-proof","manual-web-text-and-pdf-visual-comparison-not-reader-proof"].includes(report.status)&&report.publication==="none"&&report.activationAllowed===false,"Invalid report state");
@@ -17,6 +17,13 @@ export function auditCombined(reports) {
   for(const group of report.groups){
    need(typeof group.slug==="string"&&group.slug.length>0&&typeof group.currency==="string","Missing restaurant identity");
    slugs.add(group.slug);
+   if(group.additionalHeld!==undefined){
+    need(Array.isArray(group.additionalHeld),"Invalid additional held inventory");
+    for(const item of group.additionalHeld){
+     need(item.publishEligible===false&&typeof item.name==="string"&&item.name.trim()&&typeof item.reason==="string"&&item.reason.trim()&&Array.isArray(item.listedPricesMinor)&&item.listedPricesMinor.length>0&&item.listedPricesMinor.every(price),"Invalid additional held prices");
+     additionalHeld+=item.listedPricesMinor.length;
+    }
+   }
    let gn=0,gm=0;
    const menus=group.menus??[{service:group.service,source:group.source,rows:group.rows??group.observations,newCandidate:group.newCandidate,observedMenuDate:group.observedMenuDate}];
    for(const menu of menus){
@@ -60,10 +67,10 @@ export function auditCombined(reports) {
   need(report.reviewed===n&&report.matchingAmounts===m,"Invalid report totals");
  }
  need(compared===matching+changed+notListed,"Inconsistent combined totals");
- return {reports:reports.length,restaurants:slugs.size,reviewed:compared,matchingAmounts:matching,changed,notListed,newCandidates,readerVerifiedAdded:0,publication:"none",activationAllowed:false,groups};
+ return {reports:reports.length,restaurants:slugs.size,reviewed:compared,matchingAmounts:matching,changed,notListed,newCandidates,additionalHeld,readerVerifiedAdded:0,publication:"none",activationAllowed:false,groups};
 }
 
-const paths=["docs/nordic-reader-priority-source-review-2026-12-09.json","docs/nordic-reader-priority-source-review-2026-12-09-batch-2.json","docs/nordic-reader-priority-source-review-2026-12-09-batch-3.json"];
+const paths=["docs/nordic-reader-priority-source-review-2026-12-09.json","docs/nordic-reader-priority-source-review-2026-12-09-batch-2.json","docs/nordic-reader-priority-source-review-2026-12-09-batch-3.json","docs/nordic-reader-priority-source-review-2026-12-09-batch-4.json"];
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const root=resolve(process.argv.slice(2).find(x=>x!=="--self-test")??".");
  const reports=paths.map(path=>JSON.parse(readFileSync(resolve(root,path),"utf8")));
@@ -78,7 +85,10 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
 ["invalid observed date",x=>x[1].groups[0].observedMenuDate="2026-02-30"],
 ["candidate activation",x=>x[1].groups[0].newCandidate.publishEligible=true],
 ["report activation",x=>x[2].activationAllowed=true],
-["duplicate row",x=>x[2].groups[0].menus[0].rows[1]=x[2].groups[0].menus[0].rows[0]]];
+["duplicate row",x=>x[2].groups[0].menus[0].rows[1]=x[2].groups[0].menus[0].rows[0]],
+["duplicate fourth batch",x=>x.push(x[3])],
+["additional held activation",x=>x[3].groups[1].additionalHeld[0].publishEligible=true],
+["invalid additional held price",x=>x[3].groups[1].additionalHeld[0].listedPricesMinor[0]=0]];
   for(const [name,mutate] of cases){const copy=JSON.parse(JSON.stringify(reports));mutate(copy);assert.throws(()=>auditCombined(copy),undefined,name);}
   console.log(JSON.stringify({negativeCasesPassed:cases.length}));
  }
