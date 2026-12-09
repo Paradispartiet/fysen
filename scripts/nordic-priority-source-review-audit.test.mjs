@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {auditPriorityReview,auditDatedPriorityReview} from "./nordic-priority-source-review-audit.mjs";
+import {auditPriorityReview,auditDatedPriorityReview,auditMultiMenuPriorityReview} from "./nordic-priority-source-review-audit.mjs";
 
 const report=JSON.parse(readFileSync(new URL("../docs/nordic-reader-priority-source-review-2026-12-09.json",import.meta.url),"utf8"));
 const baselines=new Map(report.groups.map(g=>{
@@ -52,4 +52,29 @@ const datedCases=[
 for(const [name,change] of datedCases)test("dated review rejects "+name,()=>{
  const copy=JSON.parse(JSON.stringify(dated));change(copy);
  assert.throws(()=>auditDatedPriorityReview(copy,datedBaselines));
+});
+
+const multi=JSON.parse(readFileSync(new URL("../docs/nordic-reader-priority-source-review-2026-12-09-batch-3.json",import.meta.url),"utf8"));
+const multiBaselines=new Map(multi.groups.map(g=>{
+ const raw=readFileSync(new URL("../"+g.baselinePath,import.meta.url));
+ return [g.baselinePath,{sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),data:JSON.parse(raw.toString("utf8"))}];
+}));
+test("132 multi-menu observations reconcile without granting reader proof",()=>{
+ assert.deepEqual(auditMultiMenuPriorityReview(multi,multiBaselines),{reviewed:132,matchingAmounts:132,notListed:0,changed:0,newCandidates:0,readerVerifiedAdded:0,publication:"none",activationAllowed:false,restaurants:3,menuScopes:7});
+});
+const multiCases=[
+ ["wrong PDF page",r=>r.groups[1].menus[0].rows[0].page=2],
+ ["wrong PDF landing page",r=>r.groups[1].menus[0].sourcePage="https://example.com"],
+ ["missing corroboration",r=>delete r.groups[0].menus[0].corroboratingSource],
+ ["missing dinner",r=>r.groups[0].menus.pop()],
+ ["duplicate scope",r=>r.groups[0].menus.push(r.groups[0].menus[0])],
+ ["incorrect amount",r=>r.groups[2].menus[0].rows[0].observedPriceMinor++],
+ ["wrong currency",r=>r.groups[0].currency="SEK"],
+ ["publish",r=>r.groups[1].menus[0].rows[0].publishEligible=true],
+ ["wrong total",r=>r.reviewed++],
+ ["duplicate restaurant",r=>r.groups.push(r.groups[0])],
+];
+for(const [name,change] of multiCases)test("multi-menu review rejects "+name,()=>{
+ const copy=JSON.parse(JSON.stringify(multi));change(copy);
+ assert.throws(()=>auditMultiMenuPriorityReview(copy,multiBaselines));
 });
