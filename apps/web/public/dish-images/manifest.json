@@ -1247,6 +1247,32 @@
       "variantCaution": "Representativ KI-illustrasjon av retten.",
       "largeViewEnabled": false,
       "thumbnailSha256": "c5c108bd4ba1b7085f337c8c1e35d50a655b189236a9ad9a80d6f7d253776c59"
+    },
+    {
+      "id": "kimchi-jjigae",
+      "label": "Kimchi jjigae",
+      "query": "kimchi jjigae",
+      "index": 53,
+      "atlas": "kimchi-jjigae-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kimchi-jjigae",
+      "variantCaution": "Representativ KI-illustrasjon av kimchi-gryte med tofu og ris. Svart, ugjennomsiktig bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "83fd2c23629b22cb701326ffd09153e7859219fdaa43758de3c7e8b2ae46671d"
+    },
+    {
+      "id": "pozole",
+      "label": "Pozole",
+      "query": "pozole",
+      "index": 54,
+      "atlas": "pozole-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pozole",
+      "variantCaution": "Representativ KI-illustrasjon av rød pozole med mais, reddik og lime. Svart, ugjennomsiktig bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "5145859aa9539e71932503b2e01ea9e1f0ea30da33b339b36d3b29377e3d2f4d"
     }
   ]
 }
