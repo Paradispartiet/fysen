@@ -23,3 +23,10 @@ describe("Sturehof same-day observation",()=>{
   expect(()=>verifySturehofRows(lines,[...rows,rows[0]!])).toThrow();
  });
 });
+
+describe("Sturehof calendar validity",()=>{
+ it("rejects yesterday's displayed menu on the next local day",()=>expect(()=>sturehofObservationDay("Meny Sturehof 8/12","2026-12-09T06:00:00+01:00","2026-12-08")).toThrow());
+ it("rejects 24-hour rollover in source timestamps",()=>expect(()=>sturehofObservationDay("Meny Sturehof 7/12","2026-12-06T24:00:00Z","2026-12-07")).toThrow());
+ it("rejects impossible calendar dates rather than normalizing them",()=>expect(()=>sturehofObservationDay("Meny Sturehof 1/3","2026-02-29T12:00:00Z","2026-03-01")).toThrow());
+ it("accepts a real leap day",()=>expect(sturehofObservationDay("Meny Sturehof 29/2","2024-02-29T12:00:00Z","2024-02-29")).toBe("2024-02-29"));
+});
