@@ -12,3 +12,10 @@ describe("Oscar exact dietary label normalization",()=>{
   expect(oscarTitleWithoutBadge("BurrataVegetarisk")).toBe("burratavegetarisk");
  });
 });
+
+describe("Oscar Avokado label regression",()=>{
+ it("accepts only the observed vegetarian badge form",()=>{
+  for(const t of ["Avokado","Avokado Vegetarisk","AvokadoVegetarisk","Avokado Vegetarian","AvokadoVegetarian"])expect(oscarTitleWithoutBadge(t)).toBe("avokado");
+  for(const t of ["Avokado med rejer","AvokadoVegetarisk ekstra","Avokado 2 stk.","Avokado 125 kr","Avokado vegansk"])expect(oscarTitleWithoutBadge(t)).not.toBe("avokado");
+ });
+});
