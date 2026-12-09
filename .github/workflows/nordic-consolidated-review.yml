@@ -7,6 +7,8 @@ on:
       - "scripts/nordic-scoped-evidence*.mjs"
       - "scripts/nordic-priority-*.mjs"
       - "scripts/nordic-reader-backlog-reconciliation.mjs"
+      - "scripts/nordic-source-revision-audit.mjs"
+      - "docs/nordic-source-revision-candidates-*.json"
       - "scripts/nordic-pdf-price-pair-diagnostics*.mjs"
       - "docs/nordic-reader-priority-source-review-*.json"
       - ".github/workflows/nordic-consolidated-review.yml"
@@ -85,6 +87,8 @@ jobs:
           run_inventory manual-priority-accounting.json node scripts/nordic-priority-combined-accounting.mjs
           node scripts/nordic-reader-backlog-reconciliation.mjs --self-test || status=1
           run_inventory manual-reader-backlog.json node scripts/nordic-reader-backlog-reconciliation.mjs
+          node scripts/nordic-source-revision-audit.mjs --self-test || status=1
+          run_inventory source-revision-audit.json node scripts/nordic-source-revision-audit.mjs
           exit "$status"
       - name: Build worker dependencies once
         run: pnpm --filter @fysen/menu-worker... build
