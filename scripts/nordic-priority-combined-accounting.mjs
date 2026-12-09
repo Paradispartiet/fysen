@@ -11,7 +11,7 @@ export function auditCombined(reports) {
  const price=n=>Number.isSafeInteger(n)&&n>0;
  const seen=new Set(),slugs=new Set(),scopeKeys=new Set(),candidateKeys=new Set(),heldKeys=new Set();
  const day=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
- let compared=0,matching=0,changed=0,notListed=0,newCandidates=0,additionalHeld=0;
+ let compared=0,matching=0,changed=0,notListed=0,newCandidates=0,additionalHeld=0,identityChanged=0;
  const groups=[];
  for(const report of reports){
   need(["manual-web-text-comparison-not-reader-proof","manual-web-text-and-pdf-visual-comparison-not-reader-proof"].includes(report.status)&&report.publication==="none"&&report.activationAllowed===false&&day(report.reviewDate),"Invalid report state");
@@ -44,7 +44,10 @@ export function auditCombined(reports) {
      if(row.status==="not-listed-in-observed-menu"){
       need(row.observedPriceMinor===null&&typeof menu.observedMenuDate==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(menu.observedMenuDate)&&Number.isFinite(Date.parse(menu.observedMenuDate))&&new Date(menu.observedMenuDate).toISOString().slice(0,10)===menu.observedMenuDate&&menu.observedMenuDate<=report.reviewDate,"Invalid dated absence");
       notListed++;
+     }else if(row.status==="identity-or-title-changed"){
+      need(typeof row.observedName==="string"&&row.observedName.trim()&&row.observedName.normalize("NFKC").trim().toLowerCase()!==row.name.normalize("NFKC").trim().toLowerCase()&&price(row.observedPriceMinor)&&row.observedPriceMinor===row.reviewedPriceMinor&&row.amountMatches===undefined&&report.matchingAmountsAndIdentities!==undefined,"Invalid changed identity evidence");identityChanged++;
      }else{
+      need(row.observedName===undefined||row.observedName===row.name,"Unexpected replacement identity");
       need(price(row.observedPriceMinor),"Invalid observed price");
       const same=row.observedPriceMinor===row.reviewedPriceMinor;
       if(row.amountMatches!==undefined)need(row.amountMatches===same,"Invalid amount comparison");
@@ -69,10 +72,10 @@ export function auditCombined(reports) {
    n+=gn;m+=gm;
    groups.push({slug:group.slug,reviewed:gn,matching:gm});
   }
-  need(report.reviewed===n&&report.matchingAmounts===m,"Invalid report totals");
+  need(report.reviewed===n&&(report.matchingAmountsAndIdentities??report.matchingAmounts)===m&&(report.matchingAmountsAndIdentities===undefined||report.matchingAmounts===undefined),"Invalid report totals");
  }
- need(compared===matching+changed+notListed,"Inconsistent combined totals");
- return {reports:reports.length,restaurants:slugs.size,reviewed:compared,matchingAmounts:matching,changed,notListed,newCandidates,additionalHeld,readerVerifiedAdded:0,publication:"none",activationAllowed:false,groups};
+ need(compared===matching+changed+notListed+identityChanged,"Inconsistent combined totals");
+ return {reports:reports.length,restaurants:slugs.size,reviewed:compared,matchingAmounts:matching,changed,notListed,newCandidates,additionalHeld,identityChanged,readerVerifiedAdded:0,publication:"none",activationAllowed:false,groups};
 }
 
 export function discoverReviewFiles(names){
