@@ -15,7 +15,7 @@ function validate(m:Menu,n:number){
 }
 function unique(ls:string[],match:(v:string)=>boolean,from=0){
   const hits=ls.flatMap((v,i)=>i>=from&&match(v)?[i]:[]);
-  if(hits.length!==1)fail("Missing or ambiguous menu heading");
+  if(hits.length!==1)fail("Missing or ambiguous menu heading: "+JSON.stringify({from,matches:hits.length,nearby:ls.slice(from,from+12).map(s=>s.slice(0,120))}));
   return hits[0]!;
 }
 function heading(ls:string[],s:string,from=0){return unique(ls,v=>v===norm(s),from);}
@@ -53,7 +53,15 @@ function snaps(html:string,m:Menu){
       if(rows.length!==1||isk(p)!==rows[0]!.priceMinor||!["starter","main","dessert"].every(k=>scope.some(v=>v.startsWith(k+" |"))))fail("Changed set menu");
       out.push(rows[0]!);continue;
     }
-    const anchors=rows.map(r=>({r,pos:unique(scope,v=>v.replace(/\s+\(v\)$/u,"")===titleSnaps(r))}));
+    const anchors=rows.map(r=>{
+      const expected=titleSnaps(r);
+      const matches=(v:string)=>{
+        const title=v.replace(/\s+\(v\)$/u,"");
+        return title===expected||(r.name==="French chocolate cake"&&title==="french choccolate cake");
+      };
+      try{return {r,pos:unique(scope,matches)};}
+      catch(error:unknown){return fail("Snaps dish heading: "+r.name+" / "+section+" / "+(error instanceof Error?error.message:String(error)));}
+    });
     if(brunch&&section==="Classics"){
       const held=heading(scope,"tomato soup (v)");
       const next=anchors.find(a=>a.r.name==="Goat cheese")!.pos;
