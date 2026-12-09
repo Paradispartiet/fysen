@@ -1,0 +1,94 @@
+name: Fysen dark bowl transparency candidates
+
+on:
+  push:
+    branches: [art/recovered-dark-bowl-alpha-20261209]
+    paths:
+      - '.github/workflows/fysen-recovered-dark-bowl-alpha.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fysen-recovered-dark-bowl-alpha
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/art/recovered-dark-bowl-alpha-20261209'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0 opencv-python-headless==4.11.0.86
+      - name: Derive transparent candidates from verified original bytes
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          import cv2
+          import numpy as np
+          from PIL import Image
+          root = Path('assets/fysen-image-candidates')
+          records = json.loads((root/'recovery-20261208.json').read_text())['records']
+          for dish in ('kimchi-jjigae','pozole'):
+              record = next(r for r in records if r['id']==dish and r['file'].endswith('original.png'))
+              original = Path(record['path'])
+              assert hashlib.sha256(original.read_bytes()).hexdigest()==record['sha256']
+              with Image.open(original) as im:
+                  im.load()
+                  assert im.size==(1254,1254)
+                  rgb=np.asarray(im.convert('RGB'))
+              foreground=(rgb.max(axis=2)>2).astype(np.uint8)*255
+              foreground=cv2.morphologyEx(foreground,cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))
+              contours,_=cv2.findContours(foreground,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+              assert contours, 'No foreground contour'
+              largest=max(contours,key=cv2.contourArea)
+              x,y,w,h=cv2.boundingRect(largest)
+              assert x>0 and y>0 and x+w<1254 and y+h<1254, 'Foreground touches image edge; manual review needed'
+              mask=np.zeros(foreground.shape,np.uint8)
+              cv2.drawContours(mask,[largest],-1,255,cv2.FILLED)
+              area=float(np.count_nonzero(mask))/mask.size
+              assert 0.12<area<0.90, 'Implausible mask area'
+              mask=cv2.GaussianBlur(mask,(3,3),0)
+              rgba=Image.fromarray(np.dstack([rgb,mask]),'RGBA')
+              out=root/dish/'alpha-candidate-20261209'
+              out.mkdir(parents=True,exist_ok=True)
+              outputs={}
+              for size,kind in [(1254,'master'),(512,'thumb')]:
+                  path=out/f'{dish}-{kind}-{size}.avif'
+                  image=rgba if size==1254 else rgba.resize((size,size),Image.Resampling.LANCZOS)
+                  image.save(path,format='AVIF',quality=90)
+                  with Image.open(path) as check:
+                      check.load()
+                      assert check.size==(size,size) and check.mode=='RGBA'
+                      assert check.getchannel('A').getextrema()==(0,255)
+                  outputs[kind]={'file':path.name,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'size':[size,size]}
+              preview=Image.new('RGB',(1254,627),'black')
+              reduced=rgba.resize((627,627),Image.Resampling.LANCZOS)
+              for i,color in enumerate(('black','#555555')):
+                  bg=Image.new('RGBA',reduced.size,color)
+                  bg.alpha_composite(reduced)
+                  preview.paste(bg.convert('RGB'),(i*627,0))
+              preview.save(out/'preview.jpg',quality=95)
+              (out/'review.json').write_text(json.dumps({'id':dish,'source':record,'method':'Largest filled outer contour of RGB >2; closing 5px; blur 3px; original framing retained','mask_bounds':[x,y,w,h],'foreground_fraction':area,'outputs':outputs,'visual_approval':False,'published':False,'large_view_enabled':False},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fysen-dark-bowl-alpha-review
+          path: assets/fysen-image-candidates/*/alpha-candidate-20261209/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve candidates in dedicated branch without touching active images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/fysen-image-candidates/kimchi-jjigae/alpha-candidate-20261209 assets/fysen-image-candidates/pozole/alpha-candidate-20261209
+          git diff --cached --quiet && exit 0
+          git commit -m "Stage two transparent bowl candidates for visual review"
+          git push origin HEAD:"$GITHUB_REF_NAME"
