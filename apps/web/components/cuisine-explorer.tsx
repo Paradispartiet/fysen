@@ -42,9 +42,9 @@ const cuisineChoiceImages: Readonly<Record<string, string>> = {
   Midtøsten: "/dish-images/hummus-thumb-512.avif",
   Mexicansk: "/dish-images/tacos-al-pastor-thumb-512.avif",
   Afrikansk: "/dish-images/koshari-thumb-512.avif",
-  Fransk: "/food-icons/croissant.svg",
-  Spansk: "/food-icons/rice.svg",
-  Gresk: "/food-icons/olive.svg",
+  Fransk: "/dish-images/cuisine-fransk-thumb-512.webp",
+  Spansk: "/dish-images/cuisine-spansk-thumb-512.webp",
+  Gresk: "/dish-images/cuisine-gresk-thumb-512.webp",
   Amerikansk: "/dish-images/grillet-biff-thumb-512.avif",
   Nordisk: "/dish-images/rekesmorbrod-thumb-512.avif",
 };
