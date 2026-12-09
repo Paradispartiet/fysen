@@ -56,7 +56,8 @@ function zinnkeller(html:string,menu:Menu){
    const expected=rows[cursor];
    const single=/^€\s*\d{1,4},\d{2}$/u.test(raw);
    const heldPair=section==="Alkuruoat"&&raw==="€10,50 / €16,50"&&previous==="perunarösti kylmäsavulohella / tomaatti & mozzarella";
-   const line=single&&expected&&previous===norm(zAliases[expected.name]??expected.name)||heldPair?previous+" "+raw:raw;
+   const excludedAlcohol=section==="Lisukkeet"&&previous==="munalikööri 4 cl -"&&raw==="€8,70";
+   const line=(single&&expected&&previous===norm(zAliases[expected.name]??expected.name)||heldPair||excludedAlcohol)?previous+" "+raw:raw;
    // This combined starter has two prices without a verified mapping.
    if(section==="Alkuruoat"&&line==="perunarösti kylmäsavulohella / tomaatti & mozzarella €10,50 / €16,50")continue;
    // Alcohol supplement is deliberately outside the food review.
