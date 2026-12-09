@@ -61,12 +61,13 @@ export function auditDatedPriorityReview(report, baselines) {
   need(rr.length===1&&rr[0].currency===g.currency,"Restaurant or currency mismatch");
   const menus=rr[0].menus.filter(m=>m.source===g.source&&m.service===g.service);
   need(menus.length===1,"Missing or ambiguous menu scope");
+  need(g.sourcePage===menus[0].sourcePage&&g.corroboratingSource===menus[0].corroboratingSource,"Menu source metadata mismatch");
   const rows=menus[0].items,index=new Map(rows.map(r=>[key(r),r]));
   need(index.size===rows.length&&g.rows.length===rows.length&&g.reviewed===rows.length,"Incomplete or duplicate scope");
   const seen=new Set();let count=0;
   for(const o of g.rows){
    const id=key(o),r=index.get(id);
-   need(r&&!seen.has(id),"Missing or duplicate row identity");seen.add(id);
+   need(r&&!seen.has(id)&&o.page===r.page,"Missing or duplicate row identity or PDF page mismatch");seen.add(id);
    need(r.publishEligible===false&&o.publishEligible===false&&price(r.priceMinor)&&o.priceMinor===r.priceMinor&&o.reviewedPriceMinor===r.priceMinor,"Baseline price or publication mismatch");
    if(o.status==="not-listed-in-observed-menu"){
     need(o.observedPriceMinor===null&&day(g.observedMenuDate)&&g.observedMenuDate<=report.reviewDate,"Missing dated absence evidence");missing++;
@@ -128,6 +129,10 @@ export function auditMultiMenuPriorityReview(report, baselines) {
 export function auditPriorityReport(report, baselines) {
  if(!Array.isArray(report.groups)||!report.groups.length)throw new Error("Missing review groups");
  if(report.status==="manual-web-text-and-pdf-visual-comparison-not-reader-proof"&&report.groups.every(g=>Array.isArray(g.menus)))return auditMultiMenuPriorityReview(report,baselines);
+ if(report.status==="manual-web-text-and-pdf-visual-comparison-not-reader-proof"&&report.groups.every(g=>Array.isArray(g.rows)&&g.observations===undefined&&g.menus===undefined)){
+  if(!report.groups.some(g=>typeof g.sourcePage==="string"&&g.rows.some(r=>Number.isSafeInteger(r.page)&&r.page>0)))throw new Error("Mixed PDF review requires page evidence");
+  return auditDatedPriorityReview({...report,status:"manual-web-text-comparison-not-reader-proof"},baselines);
+ }
  if(report.status==="manual-web-text-comparison-not-reader-proof"){
   if(report.groups.every(g=>Array.isArray(g.observations)&&g.rows===undefined&&g.menus===undefined))return auditPriorityReview(report,baselines);
   if(report.groups.every(g=>Array.isArray(g.rows)&&g.observations===undefined&&g.menus===undefined))return auditDatedPriorityReview(report,baselines);
