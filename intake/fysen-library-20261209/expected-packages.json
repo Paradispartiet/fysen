@@ -1,0 +1,70 @@
+{
+  "packages": [
+    {
+      "name": "fysen-korea-mexico-bildepakke.zip",
+      "size": 5631177,
+      "sha256": "76341712eb931e8db8ae86614c22787516f24f9e853afe0648b52e730b1f9ef6",
+      "imageFiles": 9
+    },
+    {
+      "name": "fysen-new-catalog-bildepakke.zip",
+      "size": 12242437,
+      "sha256": "77f5ffbee23d26c2c88324efc4d8cd6dae11483645f30684f501e9fd55d109c4",
+      "imageFiles": 15
+    },
+    {
+      "name": "fysen-peru-bildepakke.zip",
+      "size": 6633429,
+      "sha256": "c140948f0c4e5ccef81fa083da7f5425e694158e91d23fd1a821f9e4b616740c",
+      "imageFiles": 9
+    },
+    {
+      "name": "fysen-vietnam-2-bildepakke.zip",
+      "size": 11223055,
+      "sha256": "d24df89eb55379e8012317698d76fa38c3c895677383b948fdf0dfe2f92f4c9f",
+      "imageFiles": 12
+    },
+    {
+      "name": "fysen-vietnam-3-bildepakke.zip",
+      "size": 14547044,
+      "sha256": "d10af26955aa5dff827e8d06ca045ee1c56eac53bef235c9bf327060c2b2124d",
+      "imageFiles": 17
+    },
+    {
+      "name": "fysen-vietnam-4-bildepakke.zip",
+      "size": 14723910,
+      "sha256": "cc42120a5f994b7c1f184554714ac3f8032c942652145db45a4444d3d1e7c24f",
+      "imageFiles": 16
+    },
+    {
+      "name": "fysen-vietnam-5-bildepakke.zip",
+      "size": 10762268,
+      "sha256": "60771054559206a785393bb14e7242c300ee4dc6777c2c79a9fa441eb85f6f1e",
+      "imageFiles": 15
+    },
+    {
+      "name": "fysen-vietnam-6-bildepakke.zip",
+      "size": 8039006,
+      "sha256": "967b1f7bdfe064c57b7bb6acbfa2e108ee4d8ec8370e9b2aa6d2d6a0b20c6b8e",
+      "imageFiles": 15
+    },
+    {
+      "name": "fysen-vietnam-7-bildepakke.zip",
+      "size": 11122836,
+      "sha256": "f86e088e185e31146f7e7e20e40e3f1abf0243832f12c91821160581a8a77a04",
+      "imageFiles": 15
+    },
+    {
+      "name": "fysen-vietnam-8-bildepakke.zip",
+      "size": 11644670,
+      "sha256": "575e2efd435020a825d82754cad8347bbff08293436916a3efd4238af6ea9ab7",
+      "imageFiles": 15
+    },
+    {
+      "name": "fysen-vietnam-bildepakke.zip",
+      "size": 9072033,
+      "sha256": "54f8f9c123784af899dc7b83bc80dd2a8a5262c551fb154ec53ecdc25222d93e",
+      "imageFiles": 9
+    }
+  ]
+}
