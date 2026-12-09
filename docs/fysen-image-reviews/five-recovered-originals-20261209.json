@@ -113,6 +113,66 @@
       ],
       "largeViewMinimumNativePixels": 1600,
       "existingPozolePreserved": true
+    },
+    "technicalProof": {
+      "date": "2026-12-09",
+      "sourceCommit": "a5057ff731976f1c930ddc394fe0f6c1bac2b7d4",
+      "workflowRun": 48286720186,
+      "artifactId": 16274596291,
+      "manifestCount": 60,
+      "activation": false,
+      "largeViewApproval": false,
+      "shawarma": {
+        "masterDimensions": [
+          1254,
+          1254
+        ],
+        "thumbnailDimensions": [
+          512,
+          512
+        ],
+        "decodedAlphaExtrema": [
+          0,
+          255
+        ],
+        "masterAlphaBounds": [
+          16,
+          80,
+          1240,
+          1254
+        ],
+        "thumbnailAlphaBounds": [
+          21,
+          45,
+          496,
+          472
+        ],
+        "masterSha256": "89334ebd0441c9164d95905a0c4e72bb1ece758b7becb7c306be078d2c70205d",
+        "thumbnailSha256": "460188039662eaf310c1ddf03ff07d9799627cf2ee3c5f970df4d5030f2f2669",
+        "visualApproval": false,
+        "note": "Master alpha reaches bottom edge; inspect decoded framing and edges before activation. Native resolution below 1600px large-view threshold."
+      },
+      "maskRequired": [
+        "pide",
+        "birria",
+        "cochinita-pibil",
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "opaqueArchivedDerivatives": [
+        "fish-taco",
+        "amatriciana",
+        "saltimbocca",
+        "quesadilla"
+      ],
+      "opaqueArchivedDerivativeAlphaExtrema": [
+        255,
+        255
+      ],
+      "pozole": "Preserve active image; no duplicate or replacement.",
+      "note": "Green proof run verifies source hashes and candidate conversion, not activation or visual approval. All eight new IDs remain inactive."
     }
   }
 }
