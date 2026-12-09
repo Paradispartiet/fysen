@@ -954,7 +954,7 @@ test("Reused 15 dish photos retain exact identity, separate 512px thumbnails and
   assert.equal(manifest.images.filter((row) => ["series-04.avif", "collection.avif"].includes(row.atlas)).length, 0);
 });
 
-test("New image slots use canonical identities, registered thumbnails and separate full-size assets", () => {
+test("New image slots use canonical identities, registered thumbnails and verified image sources", () => {
   const catalogIds = new Set([...catalog.matchAll(/(?:\bid|"id")\s*:\s*"([^"]+)"/gu)].map(match => match[1]));
   assert.match(gallery, /image\.catalogId === dishId && image\.id === dishId/u);
   assert.match(gallery, /additional\.atlas/u);
@@ -965,9 +965,14 @@ test("New image slots use canonical identities, registered thumbnails and separa
     assert.equal(image.id, image.catalogId);
     assert.ok(catalogIds.has(image.id));
     assert.equal(image.surface, "Matlyst");
-    assert.equal(image.largeViewEnabled, true);
-    assert.notEqual(image.atlas, image.largeSource);
     const bytes = readFileSync(path.join(web, "public/dish-images", image.atlas));
+    if (image.thumbnailSha256 && image.largeViewEnabled === false) {
+      assert.equal(image.largeSource, undefined);
+      assert.equal(createHash("sha256").update(bytes).digest("hex"), image.thumbnailSha256);
+    } else {
+      assert.equal(image.largeViewEnabled, true);
+      assert.notEqual(image.atlas, image.largeSource);
+    }
     const marker = bytes.indexOf(Buffer.from("ispe"));
     assert.ok(marker > 0);
     assert.equal(bytes.readUInt32BE(marker + 8), 512);
