@@ -35,7 +35,8 @@ jobs:
           from PIL import Image
           root = Path('assets/fysen-image-candidates')
           records = json.loads((root/'recovery-20261208.json').read_text())['records']
-          for dish in ('kimchi-jjigae','pozole'):
+          # Kimchi steam reaches the frame edge; requires a separate manual mask.
+          for dish in ('pozole',):
               record = next(r for r in records if r['id']==dish and r['file'].endswith('original.png'))
               original = Path(record['path'])
               assert hashlib.sha256(original.read_bytes()).hexdigest()==record['sha256']
@@ -100,7 +101,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/fysen-image-candidates/kimchi-jjigae/alpha-candidate-20261209 assets/fysen-image-candidates/pozole/alpha-candidate-20261209
+          git add assets/fysen-image-candidates/pozole/alpha-candidate-20261209
           git diff --cached --quiet && exit 0
-          git commit -m "Stage two transparent bowl candidates for visual review"
+          git commit -m "Stage transparent Pozole candidate for visual review"
           git push origin HEAD:"$GITHUB_REF_NAME"
