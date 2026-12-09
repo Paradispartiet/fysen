@@ -1,0 +1,41 @@
+{
+  "id": "pozole",
+  "source": {
+    "id": "pozole",
+    "file": "pozole-original.png",
+    "size": 2070319,
+    "sha256": "5b7dde5e7016af7a0102f089e61db687c7523479102161a9abd945371e56ada3",
+    "blob": "0bd67a79aaecf0e5c8c9ef46b8567678f122e5ac",
+    "path": "assets/fysen-image-candidates/pozole/recovered-20261128/pozole-original.png"
+  },
+  "method": "Lowest valid threshold from 2 to 32; filled outer contour; closing 5px; blur 3px; original framing retained",
+  "threshold": 2,
+  "mask_bounds": [
+    22,
+    115,
+    1192,
+    1022
+  ],
+  "foreground_fraction": 0.5939233686652473,
+  "outputs": {
+    "master": {
+      "file": "pozole-master-1254.avif",
+      "sha256": "5351e9b1564b7e4d3d8c827cf7b5cea2573f542b01d030bf9c0f44f53b69422b",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    "thumb": {
+      "file": "pozole-thumb-512.avif",
+      "sha256": "6939554f41c29a392b8361d53fbc896203f6626f766c7f731bca402da58319a4",
+      "size": [
+        512,
+        512
+      ]
+    }
+  },
+  "visual_approval": false,
+  "published": false,
+  "large_view_enabled": false
+}
