@@ -211,8 +211,9 @@
         "quesadilla"
       ],
       "largeViewEnabled": false,
-      "activation": false,
-      "note": "Reviewed contact sheet with both masks against black and white. Four originals have foreground bounds touching source image edge; hold until verified whole dish. All originals unchanged. No new public files yet."
+      "activation": "Staged in review branch only; merge and production proof pending.",
+      "note": "Reviewed contact sheet with both masks against black and white. Four originals have foreground bounds touching source image edge; hold until verified whole dish. All originals unchanged. No new public files yet.",
+      "stagedCount": 64
     }
   }
 }
