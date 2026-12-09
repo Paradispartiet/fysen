@@ -88,6 +88,22 @@ function zeleste(html:string,m:Menu){
   if(matches.length!==1)fail("Missing or changed dish: "+name);
   return matches[0]!;
  }
+ // Only the explicitly reviewed per-person offers may have a price
+ // embedded in their heading. Preserve all section and body checks.
+ function perPerson(scope:Block[],name:string,priceMinor:number){
+  const label=norm(name),unit=norm(priceMinor/100+" kr pr. person");
+  const candidates=scope.filter(b=>b.level===5&&(b.title===label||b.title===label+" "+unit||b.title===label+unit));
+  if(candidates.length!==1)fail("Missing or ambiguous per-person dish: "+name);
+  const b=candidates[0]!;
+  const conflicting=scope.some(other=>other!==b&&other.level===5&&(other.title===label||new RegExp("^"+label.replace(/[.*+?^${}()|[\]\\]/gu,"\\ function priced(r:Row,scope:Block[],name=r.name){")+"\\s*\\d","u").test(other.title)));
+  if(conflicting)fail("Conflicting per-person heading: "+name);
+  const body=norm(b.body);
+  const amounts=[...body.matchAll(/\b\d{1,4}\s*kr\s+pr\.\s*person\b/gu)].map(x=>x[0]);
+  if(b.title===label){
+   if(amounts.length!==1||amounts[0]!==unit)fail("Changed per-person price: "+name);
+  }else if(amounts.length)fail("Repeated or conflicting per-person price: "+name);
+  return b;
+ }
  function priced(r:Row,scope:Block[],name=r.name){
   const b=dish(scope,name,r.priceMinor);
   if(r.portion==="3 pcs")need(b.body,"3 stk.");
@@ -102,8 +118,8 @@ function zeleste(html:string,m:Menu){
     need(b.body,(r.portion==="3 pcs"?"3":"6")+" stk. "+r.priceMinor/100+" kr");
     priceScope="portion";
    }else if(r.section==="Skaldyrsfad"){
-    const b=dish(section(shared,"Skaldyrsfad"),r.name==="Klassisk skaldyrsfad"?"Klassisk":r.name);
-    need(b.body,r.priceMinor/100+" kr pr. person");priceScope="per-person";
+    perPerson(section(shared,"Skaldyrsfad"),r.name==="Klassisk skaldyrsfad"?"Klassisk":r.name,r.priceMinor);
+    priceScope="per-person";
    }else if(r.section==="Hummer"){
     priced(r,section(shared,"Hummer"));priced(r,section(dinner,r.name==="Halv hummer"?"Forretter":"Hovedretter"));
    }else if(r.section==="Snacks"||r.section==="Desserter"){
@@ -116,14 +132,14 @@ function zeleste(html:string,m:Menu){
     if(r.portion==="3 pcs"){if(r.priceMinor!==27500)fail("Invalid package");priceScope="three-piece-package";}
     else{dish(s,r.name);if(r.priceMinor!==12500||r.portion!=="1 pc")fail("Invalid single price");priceScope="per-piece";}
    }else if(r.section==="Julefrokost"){
-    const b=dish(section(lunch,"Julefrokosttallerken"),r.name);
-    need(b.body,r.priceMinor/100+" kr pr. person");need(b.body,"1. servering");need(b.body,"2. servering");
+    const b=perPerson(section(lunch,"Julefrokosttallerken"),r.name,r.priceMinor);
+    need(b.body,"1. servering");need(b.body,"2. servering");
     priceScope="per-person";serviceCondition="seasonal-end-unverified";
    }else priced(r,section(lunch,r.section));
   }else if(m.service==="dinner"){
    if(r.section==="Julemenu"){
-    const b=dish(section(dinner,"Zelestes julemenu"),r.name);
-    need(b.body,r.priceMinor/100+" kr pr. person");priceScope="per-person";serviceCondition="seasonal-end-unverified";
+    perPerson(section(dinner,"Zelestes julemenu"),r.name,r.priceMinor);
+    priceScope="per-person";serviceCondition="seasonal-end-unverified";
    }else{priced(r,section(dinner,r.section));if(r.section==="Tilbehør")priceScope="supplement";}
   }else if(m.service==="theatre"){
    const conditions=theatre.map(b=>b.title+" "+b.body).join(" ");
