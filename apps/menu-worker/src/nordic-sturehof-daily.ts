@@ -21,7 +21,10 @@ const aliases:Record<string,string>={
 const amount=/(?<![\d.,])(\d{2,4})\s*:\s*-(?!\d)/gu;
 const heading=/^-\s*(?:förrätter|plat du jour|vegetariskt|varmrätter|desserter)\s*-\s*/u;
 export function sturehofObservationDay(headingText:string,observedAt:string,reviewDate:string){
- if(!/^\d{4}-\d{2}-\d{2}$/u.test(reviewDate)||!Number.isFinite(Date.parse(observedAt))||!/(?:Z|[+-]\d{2}:\d{2})$/u.test(observedAt))throw new Error("Invalid dated observation");
+ const stamp=/^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/u.exec(observedAt);
+ const datePart=stamp?.[1];
+ const midnight=datePart?Date.parse(datePart+"T00:00:00Z"):NaN;
+ if(!/^\d{4}-\d{2}-\d{2}$/u.test(reviewDate)||!datePart||!Number.isFinite(midnight)||new Date(midnight).toISOString().slice(0,10)!==datePart||!Number.isFinite(Date.parse(observedAt)))throw new Error("Invalid dated observation");
  const parts=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(observedAt));
  const day=["year","month","day"].map(k=>parts.find(p=>p.type===k)?.value).join("-");
  const [year,month,date]=reviewDate.split("-").map(Number);
