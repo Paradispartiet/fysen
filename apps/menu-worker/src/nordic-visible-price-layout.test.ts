@@ -21,6 +21,10 @@ describe("Nordic source text layout regressions",()=>{
    expect(fishmarketIndividualStarterBlock("beef ribeye\n"+terms+"\n"+prefix+food+"\n* * *")).toBe(food);
   }
   expect(fishmarketIndividualStarterBlock("beef ribeye\n"+terms.replace("two ","two.\n")+"\n"+food+"\n***")).toBe(food);
+
+  const bounded=terms+"\n"+food;
+  expect(fishmarketIndividualStarterBlock(bounded,true)).toBe(food);
+  for(const bad of [bounded+"\nextra dish",bounded+"\n6.000 kr.",bounded.replace("5.290 kr.","5.290 EUR"),bounded.replace("eggplant (v)","mushroom (v)")])expect(()=>fishmarketIndividualStarterBlock(bad,true)).toThrow();
   const fixture=terms+"\n"+food+"\n* * *";
   for(const invalid of [
    fixture.replace("14.900","15.900"),
