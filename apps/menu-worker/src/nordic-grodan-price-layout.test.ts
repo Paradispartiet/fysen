@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {grodanPriceAmounts,grodanLunchService} from "./nordic-grodan-price-layout.js";
+import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine} from "./nordic-grodan-price-layout.js";
 
 describe("Grodan source-specific price grammar",()=>{
  it("price case 1",()=>expect(grodanPriceAmounts("335 / 425 kr","30 g|50 g")).toEqual([335,425]));
@@ -22,4 +22,16 @@ describe("Grodan source-specific price grammar",()=>{
  it("lunch service case 3",()=>expect(grodanLunchService(["195 kr","Serveras helger 11.00-14.00"])).toBe(false));
  it("lunch service case 4",()=>expect(grodanLunchService(["195 kr","Serveras vardagar 11.00-15.00"])).toBe(false));
  it("lunch service case 5",()=>expect(grodanLunchService(["195 kr","Serveras vardagar 11.00-14.00 endast torsdag"])).toBe(false));
+});
+
+describe("Kalix roe flattened source line",()=>{
+ it("retains price and portion evidence separately from live CI",()=>{
+  const parsed=grodanKalixRoeLine("335 / 425 krlöjrom (30g/50g), gräddfil, rödlök, brioche");
+  expect(parsed).toEqual({price:"335 / 425 kr",description:"löjrom (30g/50g), gräddfil, rödlök, brioche"});
+  expect(grodanPriceAmounts(parsed!.price,"30 g|50 g")).toEqual([335,425]);
+ });
+ it("rejects altered portions",()=>expect(grodanKalixRoeLine("335 / 425 krlöjrom (30g/60g), gräddfil, rödlök, brioche")).toBeNull());
+ it("rejects additional price",()=>expect(grodanKalixRoeLine("335 / 425 krlöjrom (30g/50g), gräddfil, rödlök, brioche 50 kr")).toBeNull());
+ it("rejects missing currency",()=>expect(grodanKalixRoeLine("335 / 425 löjrom (30g/50g), gräddfil, rödlök, brioche")).toBeNull());
+ it("rejects unrelated dish",()=>expect(grodanKalixRoeLine("335 / 425 kr ost (30g/50g), gräddfil, rödlök, brioche")).toBeNull());
 });
