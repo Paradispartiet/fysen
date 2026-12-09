@@ -35,3 +35,112 @@ jobs:
           path: recovered-image-proof/
           if-no-files-found: error
           retention-days: 14
+
+  stage-approved-thumbnails:
+    # Restricted to this repository and this review PR. Never deploys or pushes main.
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 1632 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'review/five-recovered-image-framing-20261209'
+    needs: candidate-proof
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: recovered-matlyst-candidate-proof
+          run-id: 48298785151
+          github-token: ${{ github.token }}
+          path: /tmp/fysen-reviewed-candidates
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Verify exact reviewed bytes and append only approved thumbnails
+        run: |
+          python - <<'PY'
+          import hashlib, json, re
+          from pathlib import Path
+          from PIL import Image
+          source = Path('/tmp/fysen-reviewed-candidates')
+          review_path = Path('docs/fysen-image-reviews/five-recovered-originals-20261209.json')
+          doc = json.loads(review_path.read_text())
+          selection = doc['visualReview']['maskSelection']
+          assert selection['sourceRun'] == 48298785151
+          assert selection['artifactId'] == 16282665321
+          ids = ['shawarma','pide','birria','cochinita-pibil']
+          records = selection['approvedForThumbnail']
+          assert [r['id'] for r in records] == ids
+          public = Path('apps/web/public/dish-images')
+          derivatives = Path('assets/fysen-dish-derivatives')
+          manifest_path = public / 'manifest.json'
+          manifest = json.loads(manifest_path.read_text())
+          rows = manifest['images']
+          active = {r['id'] for r in rows}
+          if set(ids) <= active:
+              print('Reviewed thumbnails already registered; no changes.')
+              raise SystemExit(0)
+          assert not set(ids) & active and len(rows) == 60
+          assert 'pozole' in active
+          assert [r['index'] for r in rows] == list(range(60))
+          original_rows = list(rows)
+          catalog = Path('apps/web/content/food-knowledge/catalog.ts').read_text()
+          labels = dict(zip(ids,['Shawarma','Pide','Birria','Cochinita pibil']))
+          holds_path = Path('apps/web/scripts/dish-image-candidate-holds.json')
+          holds = json.loads(holds_path.read_text())
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+          def install(path, data):
+              assert not path.exists() or path.read_bytes() == data, f'Refuse replacement: {path}'
+              path.parent.mkdir(parents=True,exist_ok=True)
+              path.write_bytes(data)
+          for r in records:
+              dish = r['id']
+              assert re.search(r'id:\s*"' + re.escape(dish) + r'"',catalog)
+              original = Path('assets/fysen-dish-originals') / (dish+'.png')
+              original_record = next(x for x in doc['records'] if x['id']==dish)
+              assert digest(original.read_bytes()) == original_record['sha256']
+              variant = r['variant']
+              prefix = dish if variant == 'existing-alpha' else f'{dish}-mask-{variant}'
+              master_size = 1536 if dish == 'cochinita-pibil' else 1254
+              names = (f'{dish}-master-1254.avif',f'{dish}-thumb-512.avif') if variant == 'existing-alpha' else (prefix+'-master.avif',prefix+'-thumb.avif')
+              master,thumb = [source.joinpath(n) for n in names]
+              for p,size,key in [(master,master_size,'masterSha256'),(thumb,512,'thumbnailSha256')]:
+                  assert digest(p.read_bytes()) == r[key], f'Artifact hash mismatch: {p}'
+                  with Image.open(p) as im:
+                      assert im.format == 'AVIF' and im.size == (size,size)
+                      a = im.convert('RGBA').getchannel('A')
+                      assert a.getextrema() == (0,255)
+                      assert all(a.getpixel(x)==0 for x in [(0,0),(size-1,0),(0,size-1),(size-1,size-1)])
+              atlas = f'{dish}-thumb-512.avif'
+              install(derivatives / f'{dish}-master-{master_size}.avif',master.read_bytes())
+              install(derivatives / atlas,thumb.read_bytes())
+              install(public / atlas,thumb.read_bytes())
+              rows.append(dict(id=dish,label=labels[dish],query=dish.replace('-',' '),index=len(rows),atlas=atlas,surface='Matlyst',kind='KI-illustrasjon',catalogId=dish,variantCaution='Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.',largeViewEnabled=False,thumbnailSha256=r['thumbnailSha256']))
+              for h in holds:
+                  if h['id']==dish:
+                      h['reason']='Recovered original preserved; reviewed transparent 512px thumbnail staged. Master archived, large-view approval pending. Do not regenerate.'
+          assert rows[:60] == original_rows and len(rows)==64
+          assert len({r['id'] for r in rows})==64
+          manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+          holds_path.write_text(json.dumps(holds,ensure_ascii=False,indent=2)+'\n')
+          selection['activation']='Staged in review branch only; merge and production proof pending.'
+          selection['stagedCount']=64
+          review_path.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Commit reviewed files to this PR branch only
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          branch=review/five-recovered-image-framing-20261209
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$EXPECTED_HEAD"
+          git add apps/web/public/dish-images/manifest.json apps/web/public/dish-images/{shawarma,pide,birria,cochinita-pibil}-thumb-512.avif assets/fysen-dish-derivatives/{shawarma,pide,birria}-master-1254.avif assets/fysen-dish-derivatives/cochinita-pibil-master-1536.avif assets/fysen-dish-derivatives/{shawarma,pide,birria,cochinita-pibil}-thumb-512.avif apps/web/scripts/dish-image-candidate-holds.json docs/fysen-image-reviews/five-recovered-originals-20261209.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage four visually reviewed Matlyst thumbnails; preserve original 60'
+          git push origin "HEAD:refs/heads/$branch"
