@@ -14,15 +14,21 @@ export function sameReviewedEnglishHeading(title:string,anchor:string){
 // conditions. A leading ornamental divider is optional; the final divider,
 // both distinct dish headings and their order remain mandatory. The caller
 // reconciles all prices against the reviewed rows, not the package price.
-export function fishmarketIndividualStarterBlock(text:string){
+export function fishmarketIndividualStarterBlock(text:string,uniqueFollowingSection=false){
  const markers=[...text.matchAll(/(?:^|\n)only available for the entire table\.\s+minimum order is two\.?\s+14\.900 kr\. per person(?=\n|$)/gu)];
  if(markers.length!==1)throw new Error("Missing or ambiguous shared-menu condition");
  const marker=markers[0]!;
  const lines=text.slice(marker.index!+marker[0].length).split("\n").map(s=>s.trim()).filter(Boolean);
  const divider=(s:string)=>/^\*\s*\*\s*\*$/u.test(s);
  if(lines.length&&divider(lines[0]!))lines.shift();
- if(!lines.length||!divider(lines.at(-1)!))throw new Error("Missing final individual starters divider");
- lines.pop();
+ if(!lines.length)throw new Error("Missing individual starters");
+ if(divider(lines.at(-1)!))lines.pop();
+ else {
+  // When the caller has independently established the unique next section,
+  // require two standalone price lines and a terminal price instead.
+  const standalone=(s:string)=>/^\d{1,3}(?:\.\d{3})+\s*kr\.?$/u.test(s);
+  if(!uniqueFollowingSection||!standalone(lines.at(-1)!)||lines.filter(standalone).length!==2)throw new Error("Missing final individual starters divider");
+ }
  if(lines.some(divider))throw new Error("Unexpected internal individual starters divider");
  const salmon=lines.flatMap((s,i)=>/^salmon tataki(?: \([a-z, ]+\))*$/u.test(s)?[i]:[]);
  const eggplant=lines.flatMap((s,i)=>/^eggplant(?: \([a-z, ]+\))*$/u.test(s)?[i]:[]);
