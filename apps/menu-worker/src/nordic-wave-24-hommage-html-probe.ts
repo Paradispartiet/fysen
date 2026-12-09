@@ -63,7 +63,14 @@ async function main(){
  const client=new HttpMenuClient();
  const get=async(url:string)=>{const q=await client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:5*1024*1024});need(q.kind==="content","Source unavailable: "+url);return q;};
  const page=await get(source),id=await get(identity);
- const t=norm(extractHtmlVisibleText(id.body));need(t.includes("krukmakargatan 22")&&t.includes("118 51 stockholm")&&t.includes("stängt 24 december till och med 2 januari"),"Address or closure changed");
+ const t=norm(extractHtmlVisibleText(id.body));
+ const menuText=norm(extractHtmlVisibleText(page.body));
+ const closure=(text:string)=>[...new Set(text.match(/stängt\s+\d{1,2}\s+december\s+till\s+och\s+med\s+\d{1,2}\s+januari/gu)??[])];
+ const identityClosures=closure(t),menuClosures=closure(menuText);
+ const expectedClosure="stängt 24 december till och med 2 januari";
+ const addressMatches=t.includes("krukmakargatan 22")&&t.includes("118 51 stockholm");
+ need(addressMatches&&identityClosures.length===1&&identityClosures[0]===expectedClosure&&menuClosures.length===1&&menuClosures[0]===expectedClosure,
+  "Address or closure changed: "+JSON.stringify({addressMatches,expectedClosure,identityClosures,menuClosures,identityRawSha256:id.rawSha256,menuRawSha256:page.rawSha256}));
  const items=reconcile(page.body,m.items);
  console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityProof:{url:identity,observedAt:id.fetchedAt,rawSha256:id.rawSha256},items}],errors:[]},null,2));
 }
