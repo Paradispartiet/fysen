@@ -329,6 +329,11 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   {"id":"xoi-xeo","name":"Xôi xéo","query":"xoi xeo","aliases":["xôi xéo"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"banh-it","name":"Bánh ít","query":"banh it","aliases":["bánh ít"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   {"id":"bun-moc","name":"Bún mọc","query":"bun moc","aliases":["bún mọc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"bun-chay","name":"Bún chay","query":"bun chay","aliases":["bún chay"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"che-suong-sao","name":"Chè sương sáo","query":"che suong sao","aliases":["chè sương sáo"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-pate-so","name":"Bánh patê sô","query":"banh pate so","aliases":["bánh patê sô","pate chaud"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"bun-bung","name":"Bún bung","query":"bun bung","aliases":["bún bung"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
+  {"id":"banh-da-cua","name":"Bánh đa cua","query":"banh da cua","aliases":["bánh đa cua"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
