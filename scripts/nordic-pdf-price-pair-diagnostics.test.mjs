@@ -20,5 +20,9 @@ function scenarios(check,diagnose) {
  check("wrong currency",run({}, {currency:"DKK"}).reasons.includes("unexpected-currency"));
  check("missing render row",diagnose({text:base,render:null}).status==="held");
  check("invalid price",run({}, {amountsMinor:[NaN,25500]}).reasons.includes("different-or-invalid-price-pair"));
+ check("missing entire input",diagnose(null).status==="held"&&!diagnose(null).activationAllowed);
+ check("sparse price pairs",run({amountsMinor:Array(2)},{amountsMinor:Array(2)}).reasons.includes("different-or-invalid-price-pair"));
+ check("sparse labels",run({variantLabels:[,"Stor"]},{variantLabels:[,"Stor"]}).reasons.includes("missing-or-conflicting-variant-labels"));
+
 }
 scenarios((name,ok)=>test(name,()=>assert.ok(ok)),diagnosePdfPricePair);
