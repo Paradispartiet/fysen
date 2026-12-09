@@ -195,7 +195,13 @@ async function main(){
      const items=spec.currency==="ISK"?island(response.body,m):service==="lunch"?grodanLunch(blocks(response.body),m,response.fetchedAt):grodanOrdinary(blocks(response.body),m);
      reports.push({restaurantSlug:spec.slug,city:r.city,currency:spec.currency,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items});
     }catch(error:unknown){
-     errors.push({restaurantSlug:spec.slug,service,error:error instanceof Error?error.message:String(error)});
+     const message=error instanceof Error?error.message:String(error);
+     const prefix="ISK price evidence mismatch: ";
+     if(spec.currency==="ISK"&&message.startsWith(prefix)){
+      const diagnostic=JSON.parse(message.slice(prefix.length)) as {expectedOffers:number;acceptedForDiagnosticOnly:number;priceIssues:unknown[];notAccepted:unknown[]};
+      held.push({restaurantSlug:spec.slug,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,expectedOffers:diagnostic.expectedOffers,acceptedForDiagnosticOnly:diagnostic.acceptedForDiagnosticOnly,priceIssues:diagnostic.priceIssues,notAccepted:diagnostic.notAccepted});
+      errors.push({restaurantSlug:spec.slug,service,error:"ISK price evidence mismatch: "+diagnostic.priceIssues.length+" price issues; "+diagnostic.notAccepted.length+" unaccepted rows of "+diagnostic.expectedOffers+"; full observations in held diagnostic"});
+     }else errors.push({restaurantSlug:spec.slug,service,error:message});
      if(spec.currency==="SEK"){
       const bs=blocks(response.body),menu=r.menus.find(m=>m.service===service);
       const sections=new Set(menu?.items.map(row=>norm(row.section))??[]);
