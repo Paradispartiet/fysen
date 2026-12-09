@@ -22,3 +22,9 @@ export function grodanKalixRoeLine(line:string):{price:string;description:string
  const m=/^(\d{2,4}\s*\/\s*\d{2,4}\s*kr)\s*(löjrom\s*\(30\s*g\s*\/\s*50\s*g\),\s*gräddfil,\s*rödlök,\s*brioche)$/u.exec(s);
  return m?{price:m[1]!,description:m[2]!}:null;
 }
+
+export function grodanCaviarLine(line:string):{price:string;description:string}|null {
+ const s=line.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu," ");
+ const m=/^(\d{2,4}\s*kr)\s*(gräddfil,\s*rödlök,\s*smörstekt brioche,\s*citron)$/u.exec(s);
+ return m?{price:m[1]!,description:m[2]!}:null;
+}
