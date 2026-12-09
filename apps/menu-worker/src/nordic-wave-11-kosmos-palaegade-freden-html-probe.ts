@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
+import { palaegadeHeldCakeEnd } from "./nordic-palaegade-held-cake.js";
 
 type Row = {section:string; name:string; priceMinor:number; portion?:string; note?:string; publishEligible:false};
 type Menu = {service:string; source:string; localService?:string; items:Row[]};
@@ -106,6 +107,8 @@ function palaegade(html:string,menu:Menu) {
     const rows=menu.items.filter(r=>r.section===section);
     let k=0,j=0;
     while(j<scope.length) {
+      const heldCakeEnd=palaegadeHeldCakeEnd(scope,j,section);
+      if(heldCakeEnd!==null){j=heldCakeEnd;continue;}
       const first=scope[j]!;
       const title=scope[j+1]??"";
       const closing=scope.findIndex((v,p)=>p>j+1 && (money.test(v)||dual.test(v)));
