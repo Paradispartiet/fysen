@@ -5,7 +5,7 @@ export function diagnosePdfPricePair(input) {
  const label=v=>typeof v==="string"?v.normalize("NFKC").trim().replace(/\s+/gu," ").toLowerCase():"";
  const pair=v=>Array.isArray(v)&&v.length===2&&Array.from(v).every(n=>Number.isSafeInteger(n)&&n>0);
  const labels=v=>Array.isArray(v)&&v.length===2&&Array.from(v).every(x=>label(x)!=="")&&label(v[0])!==label(v[1]);
- const t=input.text,r=input.render;
+ const t=input?.text,r=input?.render;
  if(!digest(t?.sha256)||!digest(r?.sha256)) reasons.push("missing-or-invalid-byte-digest");
  else if(t.sha256!==r.sha256) reasons.push("different-pdf-byte-streams");
  if(!label(t?.dish)||label(t?.dish)!==label(r?.dish)||!Number.isSafeInteger(t?.page)||t.page<1||t.page!==r?.page||!label(t?.section)||label(t?.section)!==label(r?.section)) reasons.push("different-or-missing-row-identity");
