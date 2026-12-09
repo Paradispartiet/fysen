@@ -51,7 +51,8 @@ describe("Nyhavns Færgekro reviewed menu scopes",()=>{
   for(const changed of [
    full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h5>Sildebord</h5><p>195 kr pr. person</p>"),
    full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord 195 kr pr. person</h4>"),
-   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord: 195 kr pr. person</h4>")
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord: 195 kr pr. person</h4>"),
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord195 kr pr. person</h4>")
   ]){
    expect(changed).not.toBe(full);
    expect(parseNyhavn(changed,menus).flatMap(m=>m.items)).toHaveLength(35);
@@ -71,7 +72,10 @@ describe("Nyhavns Færgekro reviewed menu scopes",()=>{
   for(const altered of [
    full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord</h4><p>205 kr pr. person</p>"),
    full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord 195 kr pr. person</h4><h4>Sildebord 205 kr pr. person</h4>"),
-   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord 195 kr pr. person</h4><p>205 kr pr. person</p>")
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord 195 kr pr. person</h4><p>205 kr pr. person</p>"),
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord195 kr pr. person</h4><h4>Sildebord205 kr pr. person</h4>"),
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord195 kr pr. bord</h4>"),
+   full.replace("<h4>Sildebord</h4><p>195 kr pr. person</p>","<h4>Sildebord205 kr pr. person</h4>")
   ]){
    expect(altered).not.toBe(full);
    const report=parseNyhavnReport(altered,menus);
