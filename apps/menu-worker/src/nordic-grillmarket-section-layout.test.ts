@@ -1,6 +1,6 @@
 import {readFileSync} from "node:fs";
 import {describe,it,expect} from "vitest";
-import {orderReviewedFoodSections,validateReviewedAnchorOrder} from "./nordic-grillmarket-section-layout.js";
+import {orderReviewedFoodSections,validateReviewedAnchorOrder,splitGrillmarketPriceLine} from "./nordic-grillmarket-section-layout.js";
 type Row={section:string;name:string;portion?:string};
 type Anchor={section:string;name:string;anchor:string};
 const slug="grillmarkadurinn-laekjargata-reykjavik";
@@ -28,4 +28,16 @@ describe("Grillmarket archived food section inventory",()=>{
  it("rejects a missing anchor",()=>expect(()=>validateReviewedAnchorOrder(rows,anchors.slice(1))).toThrow());
  it("rejects swapped anchors",()=>expect(()=>validateReviewedAnchorOrder(rows,[anchors[1]!,anchors[0]!,...anchors.slice(2)])).toThrow());
  it("rejects duplicate food identity",()=>expect(()=>validateReviewedAnchorOrder([rows[0]!,rows[0]!],[anchors[0]!,anchors[0]!])).toThrow());
+});
+
+describe("Grillmarket concatenated price and food descriptions",()=>{
+ it("extracts complete observed snack lines",()=>{
+  expect(splitGrillmarketPriceLine("marinated olives1.980 kr.mixed olives marinated in garlic")).toEqual({heading:"marinated olives",priceMinor:198000,description:"mixed olives marinated in garlic"});
+  expect(splitGrillmarketPriceLine("honey milk bread2.290 kr.freshly baked bread, whipped butter, wild thyme and lava salt")).toEqual({heading:"honey milk bread",priceMinor:229000,description:"freshly baked bread, whipped butter, wild thyme and lava salt"});
+  expect(splitGrillmarketPriceLine("beef tenderloin 220 g10.590 kr.served with fries")).toEqual({heading:"beef tenderloin 220 g",priceMinor:1059000,description:"served with fries"});
+  expect(splitGrillmarketPriceLine("garlic sauce790 kr.")).toEqual({heading:"garlic sauce",priceMinor:79000,description:""});
+ });
+ it("rejects ambiguous prices or invalid currency forms",()=>{
+  for(const s of ["olives1.980 kr.2.290 kr.","olives1.98 kr.garlic","olives1980 kr.garlic","olives1.980 EUR","olives1.980 kr. 50","olives1.980 kr.garlic 50 kr.","olives1.980 kr.garlic 50 ISK","olives1.980 krgarlic"])expect(splitGrillmarketPriceLine(s)).toBeNull();
+ });
 });
