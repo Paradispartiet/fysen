@@ -45,6 +45,7 @@ function island(html:string,menu:Menu){
  const bs=blocks(html);
  if(!norm(extractHtmlVisibleText(html)).includes("ingólfsstræti 1a"))fail("Restaurant identity changed");
  const items:(Row&{sourceTitle:string;priceScope:string})[]=[];
+ const priceIssues:{name:string;section:string;expectedMinor:number;observedMinor:number[];heading:string;pairedHeading:string;priceLines:string[]}[]=[];
  const sections=new Set(menu.items.filter(r=>r.section!=="Sauces").map(r=>norm(r.section)));
  const names=new Map(menu.items.map(r=>[norm(islandAliases[r.name]??r.name),r]));
  const held=new Set([norm("Hákarl (6 bitar) & harðfiskur með smjöri"),norm("Íslenskur sælkeraplatti")]);
@@ -65,13 +66,22 @@ function island(html:string,menu:Menu){
   if(!next||next.level!==3)throw new Error("Missing bilingual heading");
   // Icelandic and English headings are one offer, including Skyr/Skyr.
   const price=amounts([...b.lines,...next.lines]);
-  if(price.length!==1||price[0]!==row.priceMinor)fail("ISK price evidence mismatch: "+row.name+" / "+JSON.stringify({expectedMinor:row.priceMinor,observedMinor:price,heading:b.title,pairedHeading:next.title,priceLines:[...b.lines,...next.lines].filter(line=>/\d/u.test(line)&&/kr\.?/u.test(line)).slice(0,6).map(line=>line.slice(0,160))}));
+  if(price.length!==1||price[0]!==row.priceMinor){
+   priceIssues.push({name:row.name,section:row.section,expectedMinor:row.priceMinor,observedMinor:price,heading:b.title,pairedHeading:next.title,priceLines:[...b.lines,...next.lines].filter(line=>/\d/u.test(line)&&/kr\.?/u.test(line)).slice(0,6).map(line=>line.slice(0,160))});
+   i++;
+   continue;
+  }
   const evidence=[b.title,...b.lines,next.title,...next.lines].join(" ");
   if(row.portion==="8 pcs"&&!evidence.includes("8 stk."))fail("Wing portion changed");
   if(row.name==="Kjúklingasalat"&&!evidence.includes("available as a vegan course"))fail("Vegan option changed");
   if(row.note?.includes("ask staff")&&!evidence.includes("ask the serving staff"))fail("Daily item condition changed");
   items.push({...row,sourceTitle:b.title,priceScope:row.section==="Sauces"?"add-on":"individual"});
   i++;
+ }
+ if(priceIssues.length){
+  const accepted=new Set(items.map(r=>[r.section,r.name,r.portion??""].join("|")));
+  const notAccepted=menu.items.filter(r=>!accepted.has([r.section,r.name,r.portion??""].join("|"))).map(r=>({section:r.section,name:r.name,portion:r.portion}));
+  fail("ISK price evidence mismatch: "+JSON.stringify({expectedOffers:menu.items.length,acceptedForDiagnosticOnly:items.length,priceIssues,notAccepted,publication:"none",activationAllowed:false}));
  }
  exact(menu.items,items);
  return items;
