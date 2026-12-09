@@ -1,4 +1,4 @@
-import {readFileSync} from "node:fs";
+import {readFileSync,readdirSync} from "node:fs";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
 import assert from "node:assert/strict";
@@ -8,11 +8,12 @@ import assert from "node:assert/strict";
 export function auditCombined(reports) {
  const need=(ok,message)=>{if(!ok)throw new Error(message);};
  const price=n=>Number.isSafeInteger(n)&&n>0;
- const seen=new Set(),slugs=new Set(),scopeKeys=new Set(),candidateKeys=new Set();
+ const seen=new Set(),slugs=new Set(),scopeKeys=new Set(),candidateKeys=new Set(),heldKeys=new Set();
+ const day=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
  let compared=0,matching=0,changed=0,notListed=0,newCandidates=0,additionalHeld=0;
  const groups=[];
  for(const report of reports){
-  need(["manual-web-text-comparison-not-reader-proof","manual-web-text-and-pdf-visual-comparison-not-reader-proof"].includes(report.status)&&report.publication==="none"&&report.activationAllowed===false,"Invalid report state");
+  need(["manual-web-text-comparison-not-reader-proof","manual-web-text-and-pdf-visual-comparison-not-reader-proof"].includes(report.status)&&report.publication==="none"&&report.activationAllowed===false&&day(report.reviewDate),"Invalid report state");
   let n=0,m=0;
   for(const group of report.groups){
    need(typeof group.slug==="string"&&group.slug.length>0&&typeof group.currency==="string","Missing restaurant identity");
@@ -21,6 +22,8 @@ export function auditCombined(reports) {
     need(Array.isArray(group.additionalHeld),"Invalid additional held inventory");
     for(const item of group.additionalHeld){
      need(item.publishEligible===false&&typeof item.name==="string"&&item.name.trim()&&typeof item.reason==="string"&&item.reason.trim()&&Array.isArray(item.listedPricesMinor)&&item.listedPricesMinor.length>0&&item.listedPricesMinor.every(price),"Invalid additional held prices");
+     const heldKey=JSON.stringify([group.slug,item.name.normalize("NFKC").trim().toLowerCase()]);
+     need(!heldKeys.has(heldKey),"Duplicate additional held entry");heldKeys.add(heldKey);
      additionalHeld+=item.listedPricesMinor.length;
     }
    }
@@ -52,6 +55,7 @@ export function auditCombined(reports) {
     }
     for(const scope of localScopes){need(!scopeKeys.has(scope),"Duplicate source/service scope across batches");scopeKeys.add(scope);}
     if(menu.newCandidate){
+     need(day(menu.observedMenuDate)&&menu.observedMenuDate<=report.reviewDate,"Invalid candidate date");
      const c=menu.newCandidate;
      need(c.publishEligible===false&&price(c.priceMinor)&&typeof menu.service==="string"&&typeof c.section==="string"&&typeof c.name==="string"&&c.name.trim().length>0,"Invalid held candidate");
      const key=JSON.stringify([group.slug,menu.service,c.section,c.name,c.portion??null,c.variant??null]);
@@ -70,9 +74,20 @@ export function auditCombined(reports) {
  return {reports:reports.length,restaurants:slugs.size,reviewed:compared,matchingAmounts:matching,changed,notListed,newCandidates,additionalHeld,readerVerifiedAdded:0,publication:"none",activationAllowed:false,groups};
 }
 
-const paths=["docs/nordic-reader-priority-source-review-2026-12-09.json","docs/nordic-reader-priority-source-review-2026-12-09-batch-2.json","docs/nordic-reader-priority-source-review-2026-12-09-batch-3.json","docs/nordic-reader-priority-source-review-2026-12-09-batch-4.json"];
+export function discoverReviewFiles(names){
+ const prefix="nordic-reader-priority-source-review-2026-12-09";
+ const batches=names.filter(name=>name.startsWith(prefix)&&name.endsWith(".json")).map(name=>{
+  const match=/^nordic-reader-priority-source-review-2026-12-09(?:-batch-([2-9]|[1-9][0-9]+))?\.json$/.exec(name);
+  if(!match)throw new Error("Unrecognized priority review file: "+name);
+  return {name,number:match[1]?Number(match[1]):1};
+ }).sort((a,b)=>a.number-b.number);
+ if(batches.length<4||batches.some((batch,i)=>batch.number!==i+1))throw new Error("Missing or duplicate priority review batch");
+ return batches.map(batch=>"docs/"+batch.name);
+}
+
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const root=resolve(process.argv.slice(2).find(x=>x!=="--self-test")??".");
+ const paths=discoverReviewFiles(readdirSync(resolve(root,"docs")));
  const reports=paths.map(path=>JSON.parse(readFileSync(resolve(root,path),"utf8")));
  const result=auditCombined(reports);
  if(process.argv.includes("--self-test")){
@@ -88,9 +103,18 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
 ["duplicate row",x=>x[2].groups[0].menus[0].rows[1]=x[2].groups[0].menus[0].rows[0]],
 ["duplicate fourth batch",x=>x.push(x[3])],
 ["additional held activation",x=>x[3].groups[1].additionalHeld[0].publishEligible=true],
-["invalid additional held price",x=>x[3].groups[1].additionalHeld[0].listedPricesMinor[0]=0]];
+["invalid additional held price",x=>x[3].groups[1].additionalHeld[0].listedPricesMinor[0]=0],
+["duplicate additional held entry",x=>{const h=x[3].groups[1].additionalHeld;h.push(h[0]);}],
+["candidate missing date",x=>delete x[1].groups[0].observedMenuDate],
+["invalid review date",x=>x[0].reviewDate="2026-02-30"]];
   for(const [name,mutate] of cases){const copy=JSON.parse(JSON.stringify(reports));mutate(copy);assert.throws(()=>auditCombined(copy),undefined,name);}
-  console.log(JSON.stringify({negativeCasesPassed:cases.length}));
+  const names=paths.map(p=>p.slice(5));
+  assert.deepEqual(discoverReviewFiles([...names].reverse()),paths);
+  assert.throws(()=>discoverReviewFiles(names.filter((_,i)=>i!==1)));
+  assert.throws(()=>discoverReviewFiles([...names,names[0]]));
+  assert.throws(()=>discoverReviewFiles(names.slice(0,3)));
+  assert.throws(()=>discoverReviewFiles([...names,"nordic-reader-priority-source-review-2026-12-09-batch-01.json"]));
+  console.log(JSON.stringify({negativeCasesPassed:cases.length+4,discoveryPositiveCasesPassed:1}));
  }
  console.log(JSON.stringify(result,null,2));
 }
