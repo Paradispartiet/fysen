@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
+import {oscarTitleWithoutBadge} from "./nordic-oscar-title.js";
 import { HttpMenuClient } from "./http-client.js";
 import {independentServiceResults,twoMealRequirements} from "./nordic-service-layout.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
@@ -148,7 +149,7 @@ function oscar(lunchHtml:string|null,dinnerHtml:string|null,menus:Menu[]){
    }
   }
   const out=new Set<Row>([pkg]);
-  const strip=(s:string)=>s.replace(/\s+vegetarisk$/u,"");
+  const strip=oscarTitleWithoutBadge;
   const aliases:Record<string,string>={"Rigatoni Vodka Pasta":"Rigatoni Vodka Pasta","Cremet hummus":"Cremet hummus m/","Pommes frites":"Pommes frites med chilimayo","Sweet potato fries":"Sweet potato fries med chilimayo","Pandekager":"Pandekager m/","Hjemmelavet æbletærte":"Hjemmelavet æbletærte m/","Lun rabarbercrumble":"Lun rabarbercrumble m/","Gateau Marcel":"Gateau Marcel m/"};
   for(const r of [...shared.items.filter(r=>r!==pkg),...extra.items]){
    const p=norm(aliases[r.name]??r.name);
