@@ -30,13 +30,13 @@ const iskValue=(s:string)=>Number(isk.exec(s)?.[1]?.replace(/\./gu,""))*100;
 // targets before/after cleaning. Never treat unrelated hidden content as food.
 function bastardPanelDiagnostic(html:string,visible:readonly string[]){
  const $=load(html);
- const labels=new Set(["daily","burgers","flatbreads","taco","sharing","sides","desserts","cocktails"]);
+ const labels=new Set(["daily","burgers","main courses","flatbreads","grilled flatbreads","taco","tacos","sharing","sides","desserts","cocktails"]);
  const controls=$("button,[role='tab']").toArray().flatMap(e=>{
   const label=norm($(e).text());
   if(!labels.has(label))return [];
   const id=$(e).attr("aria-controls");
   const target=id?$("[id]").filter((_,node)=>$(node).attr("id")===id):null;
-  return [{label,hasControl:Boolean(id),targets:target?.length??0,role:target?.attr("role")??null,
+  return [{label,tag:e.tagName,hasControl:Boolean(id),targets:target?.length??0,role:target?.attr("role")??null,selected:$(e).attr("aria-selected")??null,expanded:$(e).attr("aria-expanded")??null,dataAttributes:Object.keys(e.attribs??{}).filter(k=>k.startsWith("data-")).slice(0,10),
    hidden:target?.is("[hidden],[aria-hidden='true'],.w-condition-invisible")??false,
    headings:target?.find("h2,h3,h4").length??0}];
  }).slice(0,20);
