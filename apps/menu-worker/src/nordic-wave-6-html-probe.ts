@@ -1,8 +1,8 @@
 import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
-import {sameReviewedEnglishHeading,splitIskPriceLine} from "./nordic-visible-price-layout.js";
-import {orderReviewedFoodSections,validateReviewedAnchorOrder} from "./nordic-grillmarket-section-layout.js";
+import {sameReviewedEnglishHeading} from "./nordic-visible-price-layout.js";
+import {orderReviewedFoodSections,validateReviewedAnchorOrder,splitGrillmarketPriceLine} from "./nordic-grillmarket-section-layout.js";
 type Row={name:string;section:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Anchor={name:string;section:string;anchor:string;conditions?:string[];headingPortion?:string};
 type Menu={source:string;service:string;items:Row[]};
@@ -18,7 +18,7 @@ function verify(text:string,spec:Spec,menu:Menu){
  const sections=new Set(menu.items.map(x=>norm(x.section)));
  let scope=lines.slice(start,end);
  let sectionDiagnostics:object[]=[];
- const inlineISK=(line:string)=>splitIskPriceLine(line)!==null;
+ const inlineISK=(line:string)=>splitGrillmarketPriceLine(line)!==null;
  const diagnosticSuffix=()=>spec.mode==="inline-isk"?" / section diagnostics: "+JSON.stringify(sectionDiagnostics):"";
  if(spec.mode==="inline-isk"){
   // Use the full food-card boundaries, including reordered sauces, but never
@@ -47,10 +47,10 @@ function verify(text:string,spec:Spec,menu:Menu){
    if(!/^\d{1,3}\s*€$/u.test(scope[i+1]??""))fail("Beverage pairing format changed");
    i++;continue;
   }
-  const iskPrice=spec.mode==="inline-isk"?splitIskPriceLine(l):null;
+  const iskPrice=spec.mode==="inline-isk"?splitGrillmarketPriceLine(l):null;
   const eurMatch=spec.mode==="separate-eur"?/^(.*?)\s*(\d{1,4})\s*€$/u.exec(l):null;
   if(!iskPrice&&!eurMatch){
-   if(spec.mode==="inline-isk"&&/\d\s*kr\.?$/u.test(l))fail("Unrecognized ISK grouping: "+l.slice(0,200)+diagnosticSuffix());
+   if(spec.mode==="inline-isk"&&/\d[\d.,]*\s*kr\b/u.test(l))fail("Unrecognized ISK grouping: "+l.slice(0,200)+diagnosticSuffix());
    heading=l;if(priced.length&&norm(priced[priced.length-1]!.row.section)===section)priced[priced.length-1]!.description.push(l);continue;
   }
   const row=menu.items[cursor],a=spec.rows[cursor];
@@ -59,7 +59,7 @@ function verify(text:string,spec:Spec,menu:Menu){
   const minor=iskPrice?.priceMinor??Number(eurMatch?.[2])*100;
   if(minor!==row.priceMinor||!sameReviewedEnglishHeading(title,norm(a.anchor)))fail("Changed title or price: "+row.name+" / "+title+" / expected "+row.priceMinor+" observed "+minor);
   if(a.headingPortion&&!title.includes(norm(a.headingPortion)))fail("Changed portion: "+row.name);
-  priced.push({row,heading:title,description:[]});
+  priced.push({row,heading:title,description:iskPrice?.description?[iskPrice.description]:[]});
   cursor++;heading="";
  }
  if(cursor!==menu.items.length||cursor!==spec.rows.length)fail("Incomplete menu"+diagnosticSuffix());
