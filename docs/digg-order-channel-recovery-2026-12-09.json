@@ -60,7 +60,29 @@
       "addressMatches": false,
       "sourceFreshness": "indexed today",
       "sourceScope": "online-order-only-unverified-in-store-parity",
-      "publishEligible": false
+      "publishEligible": false,
+      "identityCorroboration": {
+        "checkedOn": "2026-12-09",
+        "officialLocation": {
+          "url": "https://digg.no/grunerlokka",
+          "observedStreetAddress": "Thorvald Meyers gate 40 A"
+        },
+        "registeredSubunit": {
+          "url": "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279286",
+          "organisationNumber": "933279286",
+          "observedAddress": "Thorvald Meyers gate 40A, 0555 Oslo"
+        },
+        "foodSafetyRegister": {
+          "url": "https://smilefjes.mattilsynet.no/kommune/oslo/",
+          "observedAddress": "Thorvald Meyers gate 40, 0555 Oslo"
+        },
+        "orderPage": {
+          "url": "https://order.ninito.com/no/group/digg/tmg",
+          "observedAddress": "Thorvald Meyers gate 40, 0552 Oslo"
+        },
+        "decision": "retain-canonical-address-order-channel-held",
+        "reason": "Official location and business register support 40A; food safety register omits suffix but retains 0555. Ordering provider differs on suffix and postcode; no automatic address alias or in-store price parity."
+      }
     },
     {
       "restaurantSlug": "digg-bislett-oslo",
@@ -108,6 +130,7 @@
     "All five branch order menus expose text in indexed views; Storo now has visible prices. Indexed observations are not same-byte live worker proof.",
     "Do not replace the historical first-party menu seed with order-channel observations. Chain group links establish provider relationship, not branch price equivalence to dine-in.",
     "Grünerløkka order address differs from official location and seed; resolve before order-channel activation.",
-    "No new prices in canonical archive. No order, payment or purchase actions."
+    "No new prices in canonical archive. No order, payment or purchase actions.",
+    "The canonical Grünerløkka address is corroborated by the official location and Brønnøysund subunit. The order channel remains held pending branch linkage confirmation."
   ]
 }
