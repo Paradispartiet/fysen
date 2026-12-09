@@ -130,7 +130,25 @@ export function auditPriorityReport(report, baselines) {
  if(!Array.isArray(report.groups)||!report.groups.length)throw new Error("Missing review groups");
  if(report.status==="manual-web-text-and-pdf-visual-comparison-not-reader-proof"&&report.groups.every(g=>Array.isArray(g.menus)))return auditMultiMenuPriorityReview(report,baselines);
  if(report.status==="manual-web-text-and-pdf-visual-comparison-not-reader-proof"&&report.groups.every(g=>Array.isArray(g.rows)&&g.observations===undefined&&g.menus===undefined)){
-  if(!report.groups.some(g=>typeof g.sourcePage==="string"&&g.rows.some(r=>Number.isSafeInteger(r.page)&&r.page>0)))throw new Error("Mixed PDF review requires page evidence");
+  let pdfGroups=0;
+  for(const g of report.groups){
+   const b=baselines.get(g.baselinePath);
+   if(!b||b.sha!==g.baselineBlobSha)throw new Error("Baseline blob mismatch");
+   const rr=b.data.restaurants.filter(r=>r.restaurantSlugCandidate===g.slug);
+   if(rr.length!==1||rr[0].currency!==g.currency)throw new Error("Restaurant or currency mismatch");
+   const menus=rr[0].menus.filter(m=>m.service===g.service&&m.source===g.source);
+   if(menus.length!==1)throw new Error("Missing or ambiguous menu scope");
+   const m=menus[0];
+   if(g.sourcePage!==m.sourcePage||g.corroboratingSource!==m.corroboratingSource)throw new Error("Menu source metadata mismatch");
+   const identity=r=>JSON.stringify([r.section,r.name,r.portion??null,r.variant??null]);
+   const index=new Map(m.items.map(r=>[identity(r),r]));
+   if(index.size!==m.items.length||!g.rows.every(row=>index.has(identity(row))&&row.page===index.get(identity(row)).page))throw new Error("Visual row identity or page mismatch");
+   if(m.items.some(row=>row.page!==undefined)){
+    if(typeof m.sourcePage!=="string"||!m.sourcePage.startsWith("https://")||!g.rows.every(row=>Number.isSafeInteger(row.page)&&row.page>0))throw new Error("Missing PDF linkage or page evidence");
+    pdfGroups++;
+   }
+  }
+  if(!pdfGroups)throw new Error("Mixed PDF review requires page evidence");
   return auditDatedPriorityReview({...report,status:"manual-web-text-comparison-not-reader-proof"},baselines);
  }
  if(report.status==="manual-web-text-comparison-not-reader-proof"){
