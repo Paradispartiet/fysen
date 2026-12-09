@@ -15,7 +15,17 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 expected = {r["name"] for r in MANIFEST["packages"]}
-assert {p.name for p in INTAKE.glob("*.zip")} == expected, "Upload exactly the 11 original ZIP packages"
+present = {p.name for p in INTAKE.glob("*.zip")}
+assert present <= expected, f"Unexpected ZIP files: {sorted(present - expected)}"
+for record in MANIFEST["packages"]:
+    if record["name"] in present:
+        data = (INTAKE / record["name"]).read_bytes()
+        assert len(data) == record["size"] and digest(data) == record["sha256"], f"Incorrect package: {record['name']}"
+missing = expected - present
+if missing:
+    print(f"Upload progress: {len(present)}/{len(expected)} verified packages; no files imported yet.")
+    print("Missing: " + ", ".join(sorted(missing)))
+    raise SystemExit(0)
 validated = {}
 evidence = []
 for record in MANIFEST["packages"]:

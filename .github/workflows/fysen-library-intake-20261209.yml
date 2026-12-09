@@ -7,7 +7,7 @@ permissions:
   contents: write
 concurrency:
   group: fysen-library-intake-20261209
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   archive:
     if: github.ref == 'refs/heads/fysen-library-intake-20261209'
@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: fysen-library-intake-20261209
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -22,6 +24,10 @@ jobs:
       - run: python scripts/import-fysen-library-recovery-20261209.py
       - name: Preserve verified extracted images on intake branch
         run: |
+          if [ ! -f assets/fysen-image-candidates/library-recovery-20261209/intake-report.json ]; then
+            echo "Waiting for remaining verified ZIP packages; no archive change."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/fysen-image-candidates/library-recovery-20261209

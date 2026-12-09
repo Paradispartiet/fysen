@@ -1,3 +1,5 @@
-# Fysen library image intake
+# Fysen – import av tidligere rettbilder
 
-Upload the eleven inner ZIP files from fysen-samlet-bildeimport-47-retter.zip here in one commit. Do not upload the outer ZIP. Each inner ZIP is smaller than 25 MB. The branch-specific workflow verifies pinned package hashes and image hashes, decodes every image, and preserves their contents in the candidate archive. It never edits the active image manifest. A separate reviewed PR is required to merge the archive and activate any images. No credentials or external download URLs are required.
+Last opp de elleve innvendige ZIP-filene fra `fysen-samlet-bildeimport-47-retter.zip`. Du kan laste opp én, flere eller alle om gangen. Ikke last opp den ytre ZIP-filen. Hver innvendige ZIP er under 25 MB.
+
+Hver opplasting kontrolleres mot fastlåste filstørrelser og SHA-256. Delvise opplastinger arkiveres ikke før alle elleve pakkene er mottatt. Arbeidsflyten viser hvilke pakker som mangler. Når alle er på plass, dekodes og kontrolleres alle 147 bildefiler før de bevares på importgrenen. Den aktive bildekatalogen endres ikke. En egen PR og visuell godkjenning kreves før aktivering.
