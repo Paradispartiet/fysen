@@ -81,8 +81,10 @@ jobs:
           python3 scripts/audit-fysen-nordic-order-channel.py --self-test || status=1
           node --test scripts/nordic-scoped-evidence.test.mjs || status=1
           node --test scripts/nordic-priority-source-review-audit.test.mjs scripts/nordic-pdf-price-pair-diagnostics.test.mjs || status=1
-          run_inventory manual-priority-accounting.json node scripts/nordic-priority-combined-accounting.mjs --self-test
-          run_inventory manual-reader-backlog.json node scripts/nordic-reader-backlog-reconciliation.mjs --self-test
+          node scripts/nordic-priority-combined-accounting.mjs --self-test || status=1
+          run_inventory manual-priority-accounting.json node scripts/nordic-priority-combined-accounting.mjs
+          node scripts/nordic-reader-backlog-reconciliation.mjs --self-test || status=1
+          run_inventory manual-reader-backlog.json node scripts/nordic-reader-backlog-reconciliation.mjs
           exit "$status"
       - name: Build worker dependencies once
         run: pnpm --filter @fysen/menu-worker... build
