@@ -50,7 +50,7 @@ export function auditDatedPriorityReview(report, baselines) {
  const price=n=>Number.isSafeInteger(n)&&n>0;
  const day=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
  need(report.status==="manual-web-text-comparison-not-reader-proof"&&report.publication==="none"&&report.activationAllowed===false&&day(report.reviewDate),"Invalid review state");
- let total=0,matched=0,missing=0,changed=0,newCandidates=0;
+ let total=0,matched=0,missing=0,changed=0,newCandidates=0,identityChanged=0;
  const scopes=new Set();
  for(const g of report.groups){
   const scope=JSON.stringify([g.slug,g.service,g.source]);
@@ -71,7 +71,10 @@ export function auditDatedPriorityReview(report, baselines) {
    need(r.publishEligible===false&&o.publishEligible===false&&price(r.priceMinor)&&o.priceMinor===r.priceMinor&&o.reviewedPriceMinor===r.priceMinor,"Baseline price or publication mismatch");
    if(o.status==="not-listed-in-observed-menu"){
     need(o.observedPriceMinor===null&&day(g.observedMenuDate)&&g.observedMenuDate<=report.reviewDate,"Missing dated absence evidence");missing++;
+   }else if(o.status==="identity-or-title-changed"){
+    need(typeof o.observedName==="string"&&o.observedName.trim()&&o.observedName.normalize("NFKC").trim().toLowerCase()!==r.name.normalize("NFKC").trim().toLowerCase()&&price(o.observedPriceMinor)&&o.observedPriceMinor===r.priceMinor,"Invalid changed identity evidence");identityChanged++;
    }else{
+    need(o.observedName===undefined||o.observedName===r.name,"Unexpected replacement identity");
     need(price(o.observedPriceMinor),"Invalid observed price");
     const same=o.observedPriceMinor===r.priceMinor;
     need(o.status===(same?"amount-matches":"amount-changed"),"Wrong comparison status");
@@ -85,8 +88,10 @@ export function auditDatedPriorityReview(report, baselines) {
   }
   need(g.matched===count,"Incorrect matched count");matched+=count;total+=rows.length;
  }
- need(total===report.reviewed&&matched===report.matchingAmounts&&total===matched+missing+changed,"Incorrect report totals");
- return {reviewed:total,matchingAmounts:matched,notListed:missing,changed,newCandidates,readerVerifiedAdded:0,publication:"none",activationAllowed:false};
+ need(total===report.reviewed&&matched===(report.matchingAmountsAndIdentities??report.matchingAmounts)&&total===matched+missing+changed+identityChanged,"Incorrect report totals");
+ need(report.matchingAmountsAndIdentities===undefined||report.matchingAmounts===undefined,"Ambiguous report totals");
+ need(identityChanged===0||report.matchingAmountsAndIdentities!==undefined,"Identity changes require explicit identity-aware totals");
+ return {reviewed:total,matchingAmounts:matched,notListed:missing,changed,newCandidates,...(identityChanged?{identityChanged}:{}),readerVerifiedAdded:0,publication:"none",activationAllowed:false};
 }
 
 
