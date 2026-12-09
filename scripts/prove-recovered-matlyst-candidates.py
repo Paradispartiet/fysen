@@ -2,7 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
-from PIL import Image, ImageOps, ImageDraw
+from PIL import Image, ImageOps, ImageDraw, ImageFilter, ImageChops
 
 root = Path("assets/fysen-dish-originals")
 archive = Path("assets/fysen-image-candidates")
@@ -39,6 +39,75 @@ def save_candidate(im, path, expected_size):
         assert all(a.getpixel(p) == 0 for p in [(0,0),(a.width-1,0),(0,a.height-1),(a.width-1,a.height-1)])
         return {"file": path.name, "sha256": hash_file(path), **stats(decoded.convert("RGBA"))}
 
+def hull(points):
+    points = sorted(set(points))
+    if len(points) < 3:
+        raise ValueError("Insufficient foreground evidence")
+    def cross(o, a, b):
+        return (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
+    lower, upper = [], []
+    for p in points:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(points):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+def mask_proof(im, dish):
+    # Candidate silhouettes, not automatic visual approval. Two thresholds expose
+    # uncertainty at black plate edges. Never modify the original.
+    is_alpha = dish == "cochinita-pibil"
+    if is_alpha:
+        signal = im.getchannel("A")
+        thresholds = (96, 160)
+    else:
+        r, g, b = im.convert("RGB").split()
+        signal = ImageChops.lighter(ImageChops.lighter(r, g), b)
+        thresholds = (12, 24)
+    signal = signal.filter(ImageFilter.MedianFilter(5))
+    variants = []
+    for threshold in thresholds:
+        evidence = signal.point(lambda v: 255 if v >= threshold else 0)
+        points = []
+        for y in range(evidence.height):
+            bbox = evidence.crop((0, y, evidence.width, y+1)).getbbox()
+            if bbox:
+                points.extend(((bbox[0], y), (bbox[2]-1, y)))
+        polygon = hull(points)
+        mask = Image.new("L", im.size)
+        ImageDraw.Draw(mask).polygon(polygon, fill=255)
+        mask = mask.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1.0))
+        bounds = mask.getbbox()
+        assert bounds and mask.getextrema() == (0,255), f"No usable silhouette: {dish}/{threshold}"
+        candidate = im.copy()
+        candidate.putalpha(mask)
+        # No cropping, no upscaling. Padding is added around the full source.
+        size = max(im.size)
+        def frame(n, margin):
+            fit = min(1, (n-2*margin)/max(candidate.size))
+            scaled = candidate.resize(tuple(max(1, round(v*fit)) for v in candidate.size), Image.Resampling.LANCZOS)
+            canvas = Image.new("RGBA", (n,n))
+            canvas.paste(scaled, ((n-scaled.width)//2,(n-scaled.height)//2))
+            return canvas
+        master = frame(size, 24)
+        thumb = frame(512, 16)
+        prefix = f"{dish}-mask-{threshold}"
+        master_info = save_candidate(master, out / f"{prefix}-master.avif", master.size)
+        thumb_info = save_candidate(thumb, out / f"{prefix}-thumb.avif", thumb.size)
+        # Inspect decoded files, not only pre-encode image buffers.
+        with Image.open(out / f"{prefix}-master.avif") as decoded:
+            preview(decoded.convert("RGBA"), prefix+"-master")
+        with Image.open(out / f"{prefix}-thumb.avif") as decoded:
+            preview(decoded.convert("RGBA"), prefix+"-thumb")
+        variants.append({"threshold":threshold,"signal":"source alpha" if is_alpha else "max RGB",
+                         "source_mask_bounds":bounds,
+                         "source_edge_touch": bounds[0]==0 or bounds[1]==0 or bounds[2]==im.width or bounds[3]==im.height,
+                         "master":master_info,"thumbnail":thumb_info,"visual_approval":False})
+    return variants
+
 assert "pozole" in active, "Reconcile inventory before changing Pozole"
 for row in review["records"]:
     dish = row["id"]
@@ -59,7 +128,9 @@ for row in review["records"]:
         preview(thumb, "shawarma-thumbnail")
         result["status"] = "candidate only; inspect decoded edges"
     else:
-        result["status"] = "preserve existing active slot" if dish in active else "mask required; no derivative generated"
+        result["status"] = "preserve existing active slot" if dish in active else "mask candidates only; visual review required"
+        if dish in ("pide", "birria", "cochinita-pibil") and dish not in active:
+            result["mask_candidates"] = mask_proof(im, dish)
     report["records"].append(result)
 for dish in ("fish-taco", "amatriciana", "saltimbocca", "quesadilla"):
     rows = [x for x in recovery if x["id"] == dish]
@@ -75,7 +146,10 @@ for dish in ("fish-taco", "amatriciana", "saltimbocca", "quesadilla"):
             assert im.size == (1254, 1254)
         preview(im, row["file"].rsplit(".", 1)[0])
         result["files"].append({"path": str(p), "sha256": row["sha256"], **stats(im)})
-    result["status"] = "archived; review alpha and edges before activation"
+    result["status"] = "mask candidates only; visual review required"
+    if dish not in active:
+        original = next(row for row in rows if "original" in row["file"])
+        result["mask_candidates"] = mask_proof(read_verified(Path(original["path"]), original["sha256"]), dish)
     report["records"].append(result)
 (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
 print(json.dumps(report, indent=2))
