@@ -124,16 +124,30 @@ export function auditMultiMenuPriorityReview(report, baselines) {
  return {...result,restaurants:slugs.size,menuScopes:groups.length};
 }
 
-if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
- const root=resolve(process.argv[2]??".");
- const batch=process.argv[3]??"1";
- if(!["1","2","3"].includes(batch))throw new Error("Unknown batch");
- const report=JSON.parse(readFileSync(resolve(root,"docs/nordic-reader-priority-source-review-2026-12-09"+(batch==="1"?"":"-batch-"+batch)+".json"),"utf8"));
- const baselines=new Map(report.groups.map(g=>{
+
+export function auditPriorityReport(report, baselines) {
+ if(!Array.isArray(report.groups)||!report.groups.length)throw new Error("Missing review groups");
+ if(report.status==="manual-web-text-and-pdf-visual-comparison-not-reader-proof"&&report.groups.every(g=>Array.isArray(g.menus)))return auditMultiMenuPriorityReview(report,baselines);
+ if(report.status==="manual-web-text-comparison-not-reader-proof"){
+  if(report.groups.every(g=>Array.isArray(g.observations)&&g.rows===undefined&&g.menus===undefined))return auditPriorityReview(report,baselines);
+  if(report.groups.every(g=>Array.isArray(g.rows)&&g.observations===undefined&&g.menus===undefined))return auditDatedPriorityReview(report,baselines);
+ }
+ throw new Error("Unsupported or inconsistent priority review schema");
+}
+
+export function loadPriorityBaselines(root,report) {
+ return new Map(report.groups.map(g=>{
   if(!/^docs\/nordic-[a-z0-9-]+\.json$/.test(g.baselinePath))throw new Error("Invalid baseline path");
   const raw=readFileSync(resolve(root,g.baselinePath));
   const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
   return [g.baselinePath,{sha,data:JSON.parse(raw.toString("utf8"))}];
  }));
- console.log(JSON.stringify((batch==="3"?auditMultiMenuPriorityReview:batch==="2"?auditDatedPriorityReview:auditPriorityReview)(report,baselines),null,2));
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+ const root=resolve(process.argv[2]??".");
+ const batch=process.argv[3]??"1";
+ if(!/^[1-9][0-9]*$/.test(batch))throw new Error("Unknown batch");
+ const report=JSON.parse(readFileSync(resolve(root,"docs/nordic-reader-priority-source-review-2026-12-09"+(batch==="1"?"":"-batch-"+batch)+".json"),"utf8"));
+ console.log(JSON.stringify(auditPriorityReport(report,loadPriorityBaselines(root,report)),null,2));
 }
