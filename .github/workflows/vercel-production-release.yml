@@ -170,9 +170,13 @@ jobs:
 
           web_deployments="$(production_deployments "$FYSEN_WEB_PROJECT_ID")"
           api_deployments="$(production_deployments "$FYSEN_API_PROJECT_ID")"
-          web_production_sha="$(printf '%s' "$web_deployments" | jq -r '[.deployments[] | (.meta.fysenSourceSha // .meta.githubCommitSha // empty)] | .[0] // ""')"
           # READY includes staged builds that have not acquired the production domain.
-          # Resolve the actual public alias independently of the daily build count.
+          # Resolve both actual public aliases independently of the daily build count.
+          web_alias="$(curl --fail --silent --show-error --max-time 20 --get \
+            'https://api.vercel.com/v13/deployments/fysen.vercel.app' \
+            -H "Authorization: Bearer $VERCEL_TOKEN" \
+            --data-urlencode "teamId=$VERCEL_ORG_ID")"
+          web_production_sha="$(printf '%s' "$web_alias" | jq -r '.meta.fysenSourceSha // .meta.githubCommitSha // ""')"
           api_alias="$(curl --fail --silent --show-error --max-time 20 --get \
             'https://api.vercel.com/v13/deployments/fysen-api.vercel.app' \
             -H "Authorization: Bearer $VERCEL_TOKEN" \
@@ -283,7 +287,7 @@ jobs:
               echo
               echo 'No production-relevant changes have accumulated; this request creates no Vercel deployment and no production proof.'
             fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
 
   web:
     if: ${{ needs.prepare.outputs.web_needed == 'true' }}

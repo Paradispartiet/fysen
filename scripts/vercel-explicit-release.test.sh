@@ -45,6 +45,14 @@ grep -F 'team_mV3NpMYd5l7yGmuZkbTf46y8' "$workflow" >/dev/null
 grep -F 'prj_G0Vm4jhCg3hWRvVBSEIt5klHO6sS' "$workflow" >/dev/null
 grep -F 'prj_sSNtWlPc13Lgr2ws6DdhCfPFtr4E' "$workflow" >/dev/null
 grep -F 'https://api.vercel.com/v7/deployments' "$workflow" >/dev/null
+grep -F 'https://api.vercel.com/v13/deployments/fysen.vercel.app' "$workflow" >/dev/null
+grep -F 'https://api.vercel.com/v13/deployments/fysen-api.vercel.app' "$workflow" >/dev/null
+grep -F 'web_production_sha="$(printf '\''%s'\'' "$web_alias" | jq -r' "$workflow" >/dev/null
+if grep -F 'web_production_sha="$(printf '\''%s'\'' "$web_deployments"' "$workflow" >/dev/null; then
+  echo "Web production identity must use the public alias, not the newest READY build" >&2
+  exit 1
+fi
+grep -F 'tee -a "$GITHUB_STEP_SUMMARY"' "$workflow" >/dev/null
 grep -F '.meta.fysenSourceSha // .meta.githubCommitSha' "$workflow" >/dev/null
 grep -F 'packages/contracts/*' "$workflow" >/dev/null
 grep -F 'packages/database/*' "$workflow" >/dev/null
