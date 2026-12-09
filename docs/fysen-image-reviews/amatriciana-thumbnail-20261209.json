@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "id": "amatriciana",
+  "sourceRun": 48298785151,
+  "artifactId": 16282665321,
+  "variant": 12,
+  "sourceOriginal": "assets/fysen-image-candidates/amatriciana/recovered-20261128/amatriciana-original.png",
+  "sourceSha256": "69485a43fbc5217e6bd8d0650e3d240fcedc98a360ad97290293aaffefe31378",
+  "masterSha256": "6e33c27b90de7fbde3c6e4b5e3c3aa1151a73a6db4c8d766c379f74473e43617",
+  "thumbnailSha256": "eadafac77306fe31eeb55afbaeabd322b8cdcf400ed5d6f32a8134bdabe173fa",
+  "visualReview": "Rechecked original and decoded mask-12 preview. Plate appears complete despite source foreground bounds touching an edge. Thumbnail only.",
+  "largeViewEnabled": false,
+  "previousManifestCount": 64,
+  "newManifestCount": 65
+}
