@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 import {sameReviewedEnglishHeading,splitIskPriceLine} from "./nordic-visible-price-layout.js";
+import {orderReviewedFoodSections,validateReviewedAnchorOrder} from "./nordic-grillmarket-section-layout.js";
 type Row={name:string;section:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Anchor={name:string;section:string;anchor:string;conditions?:string[];headingPortion?:string};
 type Menu={source:string;service:string;items:Row[]};
@@ -22,11 +23,8 @@ function verify(text:string,spec:Spec,menu:Menu){
  if(spec.mode==="inline-isk"){
   // Use the full food-card boundaries, including reordered sauces, but never
   // include a heading from a navigation copy or an ambiguous second card.
-  const heads=lines.slice(0,end).flatMap((v,i)=>sections.has(v)?[{v,i}]:[]);
-  if(heads.length!==sections.size||new Set(heads.map(h=>h.v)).size!==sections.size)fail("Ambiguous or incomplete section inventory");
-  const first=heads[0]!.i;
-  const parts=new Map(heads.map((h,i)=>[h.v,lines.slice(h.i,heads[i+1]?.i??end)]));
-  if(first>start||heads.some(h=>h.i>=end))fail("Unexpected section boundaries");
+  validateReviewedAnchorOrder(menu.items,spec.rows);
+  const {parts,scope:orderedScope}=orderReviewedFoodSections(lines,[...sections],start,end);
   // Bounded evidence of the actual source format, not accepted prices.
   // Distinguish absent food rows from unfamiliar price typography.
   sectionDiagnostics=[...sections].map(name=>{
@@ -37,7 +35,7 @@ function verify(text:string,spec:Spec,menu:Menu){
     unmatchedCurrencyExamples:part.filter(l=>/\bkr\b|\d\s*isk\b/u.test(l)&&!inlineISK(l)).slice(0,2).map(l=>l.slice(0,100)),
     firstFoodLines:part.slice(1,3).map(l=>l.slice(0,100))};
   });
-  scope=[...sections].flatMap(k=>parts.get(k)??[]);
+  scope=orderedScope;
  }
  let section="",cursor=0,heading="";
  const priced:{row:Row;heading:string;description:string[]}[]=[];
@@ -53,7 +51,7 @@ function verify(text:string,spec:Spec,menu:Menu){
   const eurMatch=spec.mode==="separate-eur"?/^(.*?)\s*(\d{1,4})\s*€$/u.exec(l):null;
   if(!iskPrice&&!eurMatch){
    if(spec.mode==="inline-isk"&&/\d\s*kr\.?$/u.test(l))fail("Unrecognized ISK grouping: "+l.slice(0,200)+diagnosticSuffix());
-   heading=l;if(priced.length)priced[priced.length-1]!.description.push(l);continue;
+   heading=l;if(priced.length&&norm(priced[priced.length-1]!.row.section)===section)priced[priced.length-1]!.description.push(l);continue;
   }
   const row=menu.items[cursor],a=spec.rows[cursor];
   if(!row||!a||a.name!==row.name||a.section!==row.section||section!==norm(row.section))fail("Unrecognized price scope at "+cursor+": "+section+" / "+l+" / expected "+(row?.section??"end")+diagnosticSuffix());
