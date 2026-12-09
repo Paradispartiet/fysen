@@ -57,6 +57,7 @@ if(process.argv.includes("--self-test")){
 ["missing manual row",(b,r)=>r[0].groups[0].observations.pop()],
 ["inflated manual scope",(b,r)=>r[0].groups[0].observations.push(r[0].groups[0].observations[0])],
 ["activation",(b,r)=>b.activationAllowed=true],
+["replacement miscounted as match",(b,r)=>{const row=r[6].groups[0].rows.find(x=>x.status==="identity-or-title-changed");row.status="amount-matches";}],
 ["duplicate scope",(b,r)=>{let q=b.priorityQueue.find(x=>x.omittedServices);q.omittedServices.push(q.omittedServices[0]);}]];
  for(const [name,mutate] of cases){const b=JSON.parse(JSON.stringify(backlog)),r=JSON.parse(JSON.stringify(reports));mutate(b,r);assert.throws(()=>reconcileBacklog(b,r,combined),undefined,name);}
  console.log(JSON.stringify({negativeCasesPassed:cases.length}));
