@@ -95,7 +95,7 @@ function zeleste(html:string,m:Menu){
   const candidates=scope.filter(b=>b.level===5&&(b.title===label||b.title===label+" "+unit||b.title===label+unit));
   if(candidates.length!==1)fail("Missing or ambiguous per-person dish: "+name);
   const b=candidates[0]!;
-  const conflicting=scope.some(other=>other!==b&&other.level===5&&(other.title===label||new RegExp("^"+label.replace(/[.*+?^${}()|[\]\\]/gu,"\\ function priced(r:Row,scope:Block[],name=r.name){")+"\\s*\\d","u").test(other.title)));
+  const conflicting=scope.some(other=>other!==b&&other.level===5&&(other.title===label||(other.title.startsWith(label)&&/^\s*\d/u.test(other.title.slice(label.length)))));
   if(conflicting)fail("Conflicting per-person heading: "+name);
   const body=norm(b.body);
   const amounts=[...body.matchAll(/\b\d{1,4}\s*kr\s+pr\.\s*person\b/gu)].map(x=>x[0]);
