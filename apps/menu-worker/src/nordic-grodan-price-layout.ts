@@ -28,3 +28,9 @@ export function grodanCaviarLine(line:string):{price:string;description:string}|
  const m=/^(\d{2,4}\s*kr)\s*(gräddfil,\s*rödlök,\s*smörstekt brioche,\s*citron)$/u.exec(s);
  return m?{price:m[1]!,description:m[2]!}:null;
 }
+
+export function grodanEscargotLine(line:string):{price:string;description:string}|null {
+ const s=line.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu," ");
+ const m=/^(\d{2,4}\s*kr)\s*(roquefort,\s*persilja,\s*surdegsbaguette)$/u.exec(s);
+ return m?{price:m[1]!,description:m[2]!}:null;
+}
