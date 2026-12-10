@@ -1,4 +1,6 @@
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {verifyKbHistoricalObservation,type KbHistoricalReport} from "./nordic-kb-dated-observation.js";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
@@ -153,7 +155,7 @@ async function main(){
     {slug:"konstnarsbaren-smalandsgatan-stockholm",currency:"SEK",source:"https://konstnarsbaren.se/sondagsklassiker/",services:[{name:"sunday-set-menu",parse:kbSunday}]}
   ];
   const client=new HttpMenuClient();
-  const restaurants=[],errors:{restaurantSlug:string;service:string;error:string}[]=[];
+  const restaurants=[],held:object[]=[],errors:{restaurantSlug:string;service:string;error:string}[]=[];
   const kb=review.restaurants.find(r=>r.restaurantSlugCandidate==="konstnarsbaren-smalandsgatan-stockholm");
   const expired=kb?.menus.find(m=>m.service==="dated-lunch");
   if(!expired||expired.items.length!==1||expired.validUntil!=="2026-12-03"||expired.items.some(r=>r.publishEligible!==false))throw new Error("Unexpected historical lunch review");
@@ -168,11 +170,25 @@ async function main(){
           const m=r.menus.find(m=>m.service===service.name);
           if(!m||m.source!==s.source)throw new Error("Unexpected reviewed service");
           restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service:service.name,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items:service.parse(response.body,m,response.fetchedAt)});
-        }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:service.name,error:error instanceof Error?error.message:String(error)});}
+        }catch(error:unknown){
+          errors.push({restaurantSlug:s.slug,service:service.name,error:error instanceof Error?error.message:String(error)});
+          if(s.slug==="konstnarsbaren-smalandsgatan-stockholm"&&service.name==="dated-lunch"){
+            let revisionEvidence:unknown;
+            try{
+              const raw=readFileSync(new URL("../../../docs/nordic-wave-13-kb-review-2026-12-08.json",import.meta.url));
+              const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+              const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-kb-dated-lunch-observation-2026-12-10.json",import.meta.url),"utf8")) as KbHistoricalReport;
+              const baseline=r.menus.find(m=>m.service==="dated-lunch");
+              if(!baseline||baseline.source!==s.source||baseline.validFrom!==report.baselineObservation.date||baseline.validUntil!==report.baselineObservation.date||baseline.items.length!==1||baseline.items[0]?.name!==report.baselineObservation.name||baseline.items[0]?.priceMinor!==report.baselineObservation.priceMinor||baseline.items[0]?.publishEligible!==false)throw Error("Historical baseline differs");
+              revisionEvidence=verifyKbHistoricalObservation(report,sha,response.fetchedAt,lines(response.body));
+            }catch(e:unknown){revisionEvidence={status:"historical-observation-held",error:e instanceof Error?e.message:String(e),publication:"none",activationAllowed:false};}
+            held.push({restaurantSlug:s.slug,service:service.name,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,revisionEvidence});
+          }
+        }
       }
     }catch(error:unknown){errors.push({restaurantSlug:s.slug,service:"all",error:error instanceof Error?error.message:String(error)});}
   }
-  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors,held},null,2));
   if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
