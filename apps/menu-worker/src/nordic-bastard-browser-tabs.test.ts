@@ -24,7 +24,7 @@ function mock(options:{badControl?:boolean;unavailable?:boolean;timeout?:boolean
    gates.push(gate);
    if(options.timeout)throw Error("Tab did not become visible");
   },
-  evaluate:async()=>({visibleText:options.oversize?"x".repeat(33000):options.repeat?"same":current,visibleHeadings:[]})
+  evaluate:async()=>({visibleText:options.oversize?"x".repeat(33000):options.repeat?"same":current,visibleHeadings:[],visiblePanelLines:[]})
  } as unknown as Page;
  return {fake,clicked,gates};
 }
