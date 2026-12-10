@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
+import { egoVenueHours } from "./nordic-ego-venue-hours.js";
 
 type Row = { section: string; name: string; priceMinor: number; portion?: string; note?: string; publishEligible: false };
 type Menu = { service: string; source: string; items: Row[] };
@@ -36,7 +37,8 @@ function ego(html:string,menus:Menu[]){
  const a=unique(menus,m=>m.service==="a-la-carte","ordinary"),c=unique(menus,m=>m.service==="dinner-set-menu","chef menu");
  validate(a,14);validate(c,3);
  const ls=lines(html), t=ls.join(" ");
- need(t,"Korkeavuorenkatu 27");need(t,"00130 Helsinki");need(t,"Ti-La 17-24");
+ need(t,"Korkeavuorenkatu 27");need(t,"00130 Helsinki");
+ const venueHours=egoVenueHours(t);assert(venueHours,"Missing or conflicting reviewed Ego venue hours");
  const headings=["Entrées","Plats","Desserts","Menu du Chef"];
  const starts=headings.map(s=>{const i=ls.indexOf(norm(s));assert(i>=0,"Missing section "+s);return i;});
  assert(starts.every((v,i)=>i===0||v>starts[i-1]!),"Changed sections");
@@ -52,7 +54,7 @@ function ego(html:string,menus:Menu[]){
  }
  const packageLine=unique(ls,v=>v==="3 - 49€ | 4 - 59€ | 5 - 69€","package totals");
  for(const r of c.items){const n=r.portion?.split(" ")[0];assert(n&&packageLine.includes(n+" - "+r.priceMinor/100+"€"),"Changed chef package");}
- return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:m===c?"course-count-total":"individual",venueHours:{days:[2,3,4,5,6],start:"17:00",end:"24:00",timezone:"Europe/Helsinki"},activationBlocked:"Christmas-lunch-and-kitchen-service-review"}))}));
+ return menus.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:m===c?"course-count-total":"individual",venueHours,activationBlocked:"Christmas-lunch-and-kitchen-service-review"}))}));
 }
 const danishTitles:Record<string,string>={
  "Lakserøget sild":"lakserøget sild med lun røræg",
