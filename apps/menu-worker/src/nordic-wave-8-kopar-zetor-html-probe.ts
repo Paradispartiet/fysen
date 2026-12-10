@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { verifyKoparSeasonal } from "./nordic-kopar-seasonal.js";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 import { matchesRaflaamoDishTitle } from "./nordic-wave-3-food-finnish.js";
@@ -137,6 +139,7 @@ async function main(){
   ];
   const reports=[];
   const errors: {restaurantSlug:string;error:string}[]=[];
+  const held:object[]=[];
   for(const spec of specs){
     try {
       const r=review.restaurants.find(r=>r.restaurantSlugCandidate===spec.slug);
@@ -145,11 +148,26 @@ async function main(){
       if(menu.source!==spec.source || menu.service!==spec.service) fail("Review source changed");
       const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
       if(response.kind!=="content") throw new Error("Source unavailable");
-      const items=spec.run(extractHtmlVisibleText(response.body),menu);
+      const visibleText=extractHtmlVisibleText(response.body);
+      let items:ReturnType<typeof reconcileKopar>|ReturnType<typeof reconcileZetor>;
+      try{items=spec.run(visibleText,menu);}
+      catch(error:unknown){
+       if(spec.slug===kopar&&linesOf(visibleText).includes("christmas adventure menu")){
+        try{
+         const candidate=JSON.parse(readFileSync(new URL("../../../docs/nordic-kopar-seasonal-revision-2026-12-10.json",import.meta.url),"utf8")) as {status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;currency:string;service:string;source:string;baselineBlobSha:string;current:Parameters<typeof verifyKoparSeasonal>[1]};
+         const raw=readFileSync(new URL("../../../docs/nordic-wave-8-food-review-2026-12-01.json",import.meta.url));
+         const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+         if(candidate.status!=="seasonal-source-revision-candidate-not-reader-proof"||candidate.publication!=="none"||candidate.activationAllowed!==false||candidate.restaurantSlug!==spec.slug||candidate.currency!==spec.currency||candidate.service!==menu.service||candidate.source!==spec.source||candidate.baselineBlobSha!==sha)fail("Invalid seasonal revision identity");
+         const summary=verifyKoparSeasonal(linesOf(visibleText),candidate.current);
+         held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,...summary});
+        }catch(e:unknown){held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,error:e instanceof Error?e.message:String(e)});}
+       }
+       throw error;
+      }
       reports.push({restaurantSlug:spec.slug,city:r.city,currency:spec.currency,sourceUrl:spec.source,service:spec.service,observedAt:response.fetchedAt,rawSha256:response.rawSha256,items,availability:"seasonal-service-not-verified"});
     } catch(error:unknown){errors.push({restaurantSlug:spec.slug,error:error instanceof Error?error.message:String(error)});}
   }
-  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors},null,2));
+  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors,held},null,2));
   if(errors.length) process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
