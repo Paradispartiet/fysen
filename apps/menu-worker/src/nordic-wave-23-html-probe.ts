@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {vitaFoodBoundaries} from "./nordic-vita-food-boundaries.js";
+import {vitaReviewedTitleMatches} from "./nordic-vita-title-layout.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;publishEligible:false};
@@ -140,7 +141,7 @@ function vita(html:string,m:Menu){
   const p=prices[i]!;
   const body=text.slice(prev,p.index);
   const title=norm(aliases[r.name]??r.name);
-  assert(new RegExp("(?:^|\\s)"+esc(title)+"(?:$|[\\s,])","u").test(body),"Changed Vita title/order: "+r.name);
+  assert(vitaReviewedTitleMatches(body,title),"Changed Vita title/order: "+JSON.stringify({name:r.name,expected:title,body:body.slice(0,260),priceMinor:Number(p[1]??p[2])*100}));
   assert(Number(p[1]??p[2])*100===r.priceMinor,"Changed Vita price: "+r.name);
   if(r.name==="Smørrebrødsfad")need(body,"6 valgfrie stykker smørrebrød");
   if(r.portion?.includes("200 g"))need(body,"200 g");
