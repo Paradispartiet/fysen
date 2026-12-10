@@ -32,6 +32,8 @@ describe("Bastard six food sections",()=>{
    (v:ReturnType<typeof fixture>)=>{v[8]!.detail="300gr"},
    (v:ReturnType<typeof fixture>)=>{v[9]!.detail="fixed fish"},
    (v:ReturnType<typeof fixture>)=>{v[1]!.position=v[0]!.position},
+   (v:ReturnType<typeof fixture>)=>{v[10]!.position=v[9]!.position},
+   (v:ReturnType<typeof fixture>)=>{v[0]!.position=NaN},
    (v:ReturnType<typeof fixture>)=>{v.pop()},
    (v:ReturnType<typeof fixture>)=>{v.push({...v[0]!})}
   ]){const v=fixture();mutate(v);expect(()=>reconcileBastardInventory(rows,v)).toThrow();}
