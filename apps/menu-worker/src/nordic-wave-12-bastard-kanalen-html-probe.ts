@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { reconcileBastardInventory } from "./nordic-bastard-section-reconciliation.js";
+import { bastardPublicTabPlan } from "./nordic-bastard-tab-contract.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -67,7 +68,8 @@ function bastardPanelDiagnostic(html:string,visible:readonly string[]){
   const flags=hidden?[hidden.tagName,$(hidden).attr("id")??"",$(hidden).attr("hidden")!==undefined?"hidden":"",$(hidden).attr("aria-hidden")??"",($(hidden).attr("class")??"").slice(0,45),($(hidden).attr("style")??"").slice(0,30)].filter(Boolean).join(":"):"none";
   return [[title,flags,visible.some(v=>v==="fysenheading"+h.tagName.slice(1)+" "+title)?1:0]];
  }).slice(0,7);
- return {compactHeadings,tabs:controls.map(c=>[c.label,c.tabValue]),ancestry,controls,rawFoodHeadings:$("h3").length,visibleFoodHeadings:visible.filter(l=>l.startsWith("fysenheading3 ")).length,
+ const tabContract=bastardPublicTabPlan(controls);
+ return {tabContractStatus:tabContract?.status??"unmatched-public-tab-contract",compactHeadings,tabs:controls.map(c=>[c.label,c.tabValue]),tabContract,ancestry,controls,rawFoodHeadings:$("h3").length,visibleFoodHeadings:visible.filter(l=>l.startsWith("fysenheading3 ")).length,
   visibleDrinkBoundaries:visible.filter(l=>l.startsWith("fysenheading2 ")&&l.includes("cocktail")).map(l=>l.slice(0,100)).slice(0,8)};
 }
 function bastard(html:string,menu:Menu){
