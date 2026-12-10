@@ -1,7 +1,36 @@
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {load} from "cheerio";
+import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
+import {reconcileBorgmastarnMigration,type MigrationRow} from "./nordic-borgmastarn-migration.js";
+
 import {HttpMenuClient} from "./http-client.js";
 import {unresolvedPricePairs} from "./nordic-held-source-diagnostics.js";
 import {karla,borgmastarn,type Review} from "./nordic-reviewed-menu-continuation.js";
+async function borgmastarnMigrationDiagnostic(client:HttpMenuClient){
+ const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-borgmastarn-source-migration-2026-12-10.json",import.meta.url),"utf8")) as {status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;service:string;currency:string;historicalSource:string;candidateSource:string;baselineBlobSha:string;rows:MigrationRow[]};
+ const raw=readFileSync(new URL("../../../docs/nordic-wave-5-food-review-2026-12-01.json",import.meta.url));
+ const digest=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+ if(report.status!=="manual-source-migration-candidate-not-reader-proof"||report.publication!=="none"||report.activationAllowed!==false||report.restaurantSlug!=="borgmastarn-stora-nygatan-stockholm"||report.currency!=="SEK"||report.service!=="a-la-carte"||report.historicalSource!=="https://www.borgmastarn.se/"||report.candidateSource!=="https://borgmastarn.se/sv/meny"||report.baselineBlobSha!==digest)throw Error("Invalid migration report");
+ const old=(JSON.parse(raw.toString("utf8")) as Review).restaurants.find(r=>r.restaurantSlugCandidate===report.restaurantSlug)?.menus.find(m=>m.source===report.historicalSource&&m.service===report.service);
+ if(!old||old.items.length!==24||report.rows.length!==24||old.items.some(x=>!report.rows.some(y=>x.name===y.name&&x.section===y.section&&(x.portion??null)===y.portion&&x.priceMinor===y.historicalPriceMinor)))throw Error("Historical migration identity mismatch");
+ const response=await client.fetchSource({url:report.candidateSource,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
+ if(response.kind!=="content")throw Error("Migration source unavailable");
+ const $=load(stripExplicitlyHiddenHtmlContent(response.body));
+ $("script,style,template,noscript,svg,[hidden],[aria-hidden='true']").remove();
+ const visible=extractHtmlVisibleText($.html()).normalize("NFKC").replace(/\s+/gu," ").toLowerCase();
+ if(!/stora\s*nygatan\s*35\s*,?\s*111\s*27\s*stockholm(?![\p{L}\d])/u.test(visible))throw Error("Migration postal identity missing");
+ $("h2").each((_,e)=>{$(e).replaceWith($("<div>").text("FYSEN_MIGRATION_HEADING "+$(e).text()));});
+ const blocks:{section:string;text:string}[]=[];
+ for(const line of extractHtmlVisibleText($.html()).split("\n")){
+  if(line.startsWith("FYSEN_MIGRATION_HEADING "))blocks.push({section:line.slice("FYSEN_MIGRATION_HEADING ".length).trim(),text:""});
+  else if(blocks.length)blocks[blocks.length-1]!.text+=" "+line;
+ }
+ const start=blocks.findIndex(b=>b.section==="Före maten"),end=blocks.findIndex((b,i)=>i>start&&b.section==="Cocktails före maten");
+ if(start<0||end<=start||blocks.filter(b=>b.section==="Före maten").length!==1)throw Error("New source food boundary changed");
+ const summary=reconcileBorgmastarnMigration(blocks.slice(start,end),report.rows);
+ return {restaurantSlug:report.restaurantSlug,service:report.service,sourceUrl:report.candidateSource,historicalSource:report.historicalSource,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,summary};
+}
 async function main(){
  const d=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-5-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
  if(d.status!=="manual-source-review-only-not-production")throw new Error("Invalid review");
@@ -20,7 +49,16 @@ async function main(){
     held.push({restaurantSlug:slug,count:heldRows.length,sourceUrl:url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,reason:"Listed price pair matched but portion meaning not established",activationAllowed:false,pairs});
    }
    for(const m of services)restaurants.push({restaurantSlug:slug,city:r.city,currency,sourceUrl:url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m});
-  }catch(error:unknown){errors.push({restaurantSlug:slug,error:error instanceof Error?error.message:String(error)});}
+  }catch(error:unknown){
+   const message=error instanceof Error?error.message:String(error);
+   errors.push({restaurantSlug:slug,error:message});
+   // A separately reviewed current menu is not interchangeable with the old
+   // source. Preserve only diagnostic evidence and do not bypass robots rules.
+   if(slug==="borgmastarn-stora-nygatan-stockholm"&&!/robots\.txt|HTTP\s+(?:401|403|429)/iu.test(message)){
+    try{held.push(await borgmastarnMigrationDiagnostic(client));}
+    catch(e:unknown){held.push({restaurantSlug:slug,sourceUrl:"https://borgmastarn.se/sv/meny",diagnosticOnly:true,publication:"none",activationAllowed:false,error:e instanceof Error?e.message:String(e)});}
+   }
+  }
  }
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,held,errors},null,2));
  if(errors.length)process.exitCode=1;
