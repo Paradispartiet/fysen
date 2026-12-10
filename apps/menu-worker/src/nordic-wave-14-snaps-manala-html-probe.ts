@@ -1,4 +1,5 @@
 import {readFileSync} from "node:fs";
+import {manalaContactBoundary} from "./nordic-manala-contact-boundary.js";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
@@ -90,7 +91,7 @@ function manala(html:string,m:Menu){
   need(full,pizza?"viikonloppuisin aivan koko päivän":"all day long on weekends");
   const normalizeHeading=(s:string)=>norm(s).replace(/\s*&\s*/gu," & ").replace(/\s+(?:(?:g|l|ll|vl|m|veg)[,\s]*|\*)+$/u,"").trim();
   const first=unique(ls,v=>normalizeHeading(v)===normalizeHeading(m.items[0]!.name));
-  const last=heading(ls,pizza?"DIPPI:":"Contact",first+1);
+  const last=pizza?heading(ls,"DIPPI:",first+1):manalaContactBoundary(ls,first+1);
   const scope=ls.slice(first,last);
   const positions=m.items.map(r=>unique(scope,v=>normalizeHeading(v)===normalizeHeading(r.name)));
   if(positions.some((p,i)=>i>0&&p<=positions[i-1]!))fail("Menu item order changed");
