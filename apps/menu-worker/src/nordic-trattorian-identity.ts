@@ -9,6 +9,21 @@ export function trattorianContactAnchors(anchors:readonly ContactAnchor[]):boole
  return mail.some(a=>a.href.toLowerCase()==="mailto:reservation@trattorian.se"&&a.text.trim().toLowerCase()==="reservation@trattorian.se")
  &&tel.some(a=>phone(a.href.slice(4))==="0868423870"&&phone(a.text)==="0868423870");
 }
+// Official visible map anchor observed 10 December 2026 on /en/meny.
+// Both the label and decoded map query must equal the reviewed postal address.
+export function trattorianAddressAnchor(anchors:readonly ContactAnchor[]):boolean{
+ const norm=(s:string)=>s.normalize("NFKC").toLowerCase().replace(/,/gu," ").replace(/\s+/gu," ").trim();
+ const exact="norr mälarstrand kajplats 464 112 20 stockholm";
+ const matching=anchors.filter(a=>norm(a.text)===exact);
+ if(matching.length!==1)return false;
+ try{
+  const u=new URL(matching[0]!.href);
+  return u.origin==="https://www.google.com"&&u.pathname==="/maps/search/"&&
+   u.searchParams.getAll("api").length===1&&u.searchParams.get("api")==="1"&&
+   u.searchParams.getAll("query").length===1&&norm(u.searchParams.get("query")??"")===exact&&
+   [...u.searchParams.keys()].every(k=>k==="api"||k==="query")&&!u.hash&&!u.username&&!u.password;
+ }catch{return false;}
+}
 export function trattorianIdentity(foodLines:readonly string[],landingText:string,exactLink:boolean,anchors:readonly ContactAnchor[]=[]){
  const norm=(s:string)=>s.normalize("NFKC").toLowerCase().replace(/\s+/gu," ").trim();
  const landing=norm(landingText),food=norm(foodLines.join(" "));
@@ -17,7 +32,7 @@ export function trattorianIdentity(foodLines:readonly string[],landingText:strin
  const address=/(?:\bnorr mälarstrand|(?<=\brestaurang trattorian)norr mälarstrand)\s*,?\s*kajplats 464\s+112 20 stockholm(?:\b|(?=reservations\s+08\s*[-/]?\s*684\s*238\s*70)|(?=bokning\s+08\s*[-/]?\s*684\s*238\s*70))/u.test(landing);
  const email=/(?:^|[^a-z0-9._%+-])reservation@trattorian\.se(?![a-z0-9.-])/u;
  const phone=/(?<!\d)08\s*[-/]?\s*684\s*238\s*70(?!\d)/u;
- if(!exactLink||!address)return null;
+ if(!exactLink||(!address&&!trattorianAddressAnchor(anchors)))return null;
  const berthNumbers=[...food.matchAll(/\bkajplats\s+(\d+)\b/gu)].map(m=>m[1]);
  if(berthNumbers.some(n=>n!=="464"))return null;
  if(food.includes("kajplats 464 stockholm"))return "pdf-address-and-official-link" as const;
