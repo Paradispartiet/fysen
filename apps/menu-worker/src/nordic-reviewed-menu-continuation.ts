@@ -1,3 +1,4 @@
+import {borgmastarnPostalIdentity} from "./nordic-borgmastarn-address.js";
 import assert from "node:assert/strict";
 import {load} from "cheerio";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
@@ -70,7 +71,7 @@ export function borgmastarn(html:string,m:Menu){
  validate(m,24);const full=text(html),t=headings(html,2);
  // Only recognize the full official postal address, with optional separators
  // between adjacent HTML text nodes. Do not accept an address from a different page.
- const address=/stora\s*nygatan\s*35\s*,?\s*111\s*27\s*stockholm(?![\p{L}\d])/u;
+ const address={test:borgmastarnPostalIdentity};
  const $=load(stripExplicitlyHiddenHtmlContent(html));
  $("script,style,noscript,svg,template,[hidden],[aria-hidden='true']").remove();
  const addressNodes=$("address,p,div,span").toArray().map(e=>norm($(e).text())).filter(v=>v.length<=180&&address.test(v));
