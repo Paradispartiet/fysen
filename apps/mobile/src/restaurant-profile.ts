@@ -31,7 +31,7 @@ export function parseNativeProfile(value:unknown, identity:Identity):NativeProfi
   if(f!==null && (!object(f)||!optionalText(f.cuisine)||!optionalText(f.description)||!optionalText(f.hoursNote)||
      !text(f.checkedAt)||!Number.isFinite(Date.parse(f.checkedAt))||!https(f.source)||
      (f.website!==null&&!https(f.website))||!Array.isArray(f.hours)||f.hours.some(h=>!object(h)||!text(h.days)||!text(h.time)))) return null;
-  return value as NativeProfile;
+  return value as unknown as NativeProfile;
 }
 export async function loadNativeProfile(identity:Identity,signal:AbortSignal):Promise<NativeProfile|null> {
   if(identity.city!=="Oslo")return null;
