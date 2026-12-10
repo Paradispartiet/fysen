@@ -1,4 +1,4 @@
-import {readFileSync} from "node:fs";
+import {readFileSync,readdirSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
@@ -42,7 +42,36 @@ export function auditRevision(report,baselines){
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const root=resolve(process.argv.slice(2).find(x=>x!=="--self-test")??".");
- const report=JSON.parse(readFileSync(resolve(root,"docs/nordic-source-revision-candidates-2026-12-09-islenski-hommage.json"),"utf8"));
+ const files=readdirSync(resolve(root,"docs")).filter(n=>/^nordic-source-revision-candidates-\d{4}-\d{2}-\d{2}-.+\.json$/u.test(n)).sort();
+ assert.ok(files.length>0,"Missing revision reports");
+ const loadReport=name=>{
+  const raw=readFileSync(resolve(root,"docs",name));
+  return {name,sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),data:JSON.parse(raw.toString("utf8"))};
+ };
+ const records=files.map(loadReport);
+ const byPath=new Map(records.map(x=>["docs/"+x.name,x]));
+ const latest=new Map();
+ const audits=[];
+ for(const record of records){
+  const report=record.data;
+  assert.ok(record.name.startsWith("nordic-source-revision-candidates-"+report.reviewDate+"-"),"Revision date mismatch");
+  const baselines=new Map(report.groups.map(g=>{
+   const raw=readFileSync(resolve(root,g.baselinePath));
+   return [g.baselinePath,{sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),data:JSON.parse(raw.toString("utf8"))}];
+  }));
+  audits.push({file:record.name,...auditRevision(report,baselines)});
+  for(const g of report.groups){
+   const scope=JSON.stringify([g.slug,g.service,g.source]);
+   const prior=latest.get(scope);
+   if(prior){
+    const supersedes=report.supersedes;
+    assert.ok(supersedes&&supersedes.path==="docs/"+prior.name&&supersedes.blobSha===prior.sha&&supersedes.scope===g.slug&&byPath.get(supersedes.path)===prior,"Revision must explicitly supersede the preceding scope");
+    assert.ok(prior.data.reviewDate<report.reviewDate,"Revision chronology mismatch");
+   }else assert.ok(!report.supersedes||report.supersedes.scope!==g.slug,"Missing preceding revision scope");
+   latest.set(scope,record);
+  }
+ }
+ const report=records[0].data;
  const baselines=new Map(report.groups.map(g=>{
   const raw=readFileSync(resolve(root,g.baselinePath));
   return [g.baselinePath,{sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex"),data:JSON.parse(raw.toString("utf8"))}];
@@ -68,5 +97,6 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   for(const [name,mutate] of cases){const clone=JSON.parse(JSON.stringify(report));mutate(clone);assert.throws(()=>auditRevision(clone,baselines),undefined,name);}
   console.log(JSON.stringify({negativeCasesPassed:cases.length}));
  }
- console.log(JSON.stringify(auditRevision(report,baselines),null,2));
+ const currentGroups=[...latest.entries()].map(([scope,record])=>{const g=record.data.groups.find(x=>JSON.stringify([x.slug,x.service,x.source])===scope);return {slug:g.slug,service:g.service,file:record.name,reviewed:g.reviewed,matching:g.matching,priceChanged:g.priceChanged,identityReview:g.identityReview};});
+ console.log(JSON.stringify({reports:audits,currentGroups,reviewed:currentGroups.reduce((n,g)=>n+g.reviewed,0),matching:currentGroups.reduce((n,g)=>n+g.matching,0),priceChanged:currentGroups.reduce((n,g)=>n+g.priceChanged,0),identityReview:currentGroups.reduce((n,g)=>n+g.identityReview,0),readerVerifiedAdded:0,publication:"none",activationAllowed:false},null,2));
 }
