@@ -17,9 +17,9 @@ export function summarizeHeldRevisions(records){
    if(seen.has(id))continue;
    seen.add(id);
    const safe=e.activationAllowed===false&&e.publication==="none"&&(e.readerVerifiedAdded??0)===0;
-   const fields=["candidateOffers","candidateRows","ordinaryCandidates","matchingHistoricalOffers","matchingAmounts","priceChanges","changedAmounts","identityChanges","newOffers","absentOffers","observedCurrentRows","ordinaryMatches","unresolvedUnitRows","absentSecondAmounts","heldEveningOffers"];
+   const fields=["candidateOffers","candidateRows","ordinaryCandidates","matchingHistoricalOffers","matchingAmounts","priceChanges","changedAmounts","identityChanges","newOffers","absentOffers","observedCurrentRows","ordinaryMatches","unresolvedUnitRows","absentSecondAmounts","heldEveningOffers","historicalObservations"];
    const counts=Object.fromEntries(fields.filter(k=>Number.isSafeInteger(e[k])&&e[k]>=0).map(k=>[k,e[k]]));
-   results.push({file,restaurantSlug:slug,service,sourceUrl:source,observedAt:h.observedAt??null,rawSha256:digest,status:safe?String(e.status??"diagnostic-only").slice(0,100):"invalid-diagnostic-authority",sourceMatchesCandidate:safe&&e.sourceMatchesCandidate===true,counts:safe?counts:{},...(typeof e.error==="string"?{error:e.error.slice(0,400)}:{}),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+   results.push({file,restaurantSlug:slug,service,sourceUrl:source,observedAt:h.observedAt??null,rawSha256:digest,status:safe?String(e.status??"diagnostic-only").slice(0,100):"invalid-diagnostic-authority",sourceMatchesCandidate:safe&&e.sourceMatchesCandidate===true,counts:safe?counts:{},...(safe&&typeof e.currentDaySpecialObserved==="boolean"?{currentDaySpecialObserved:e.currentDaySpecialObserved}:{}),...(typeof e.error==="string"?{error:e.error.slice(0,400)}:{}),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
   }
  }
  return {status:"held-revision-summary-not-reader-proof",publication:"none",activationAllowed:false,readerVerifiedAdded:0,diagnosticCount:results.length,diagnostics:results};
