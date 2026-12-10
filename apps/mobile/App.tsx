@@ -8,6 +8,7 @@ import {
   Image,
   Keyboard,
   Linking,
+  Modal,
   Platform,
   Pressable,
   RefreshControl,
@@ -20,7 +21,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { loadFeatured, searchDishes, searchArchivedCity, loadArchivedMatlyst, type ArchivedBrowseDish, nordicCities, type NordicCity, type ArchivedNativeDish, type FeaturedResponse } from "./src/api";
+import { loadFeatured, searchDishes, searchArchivedCity, loadArchivedMatlyst, loadArchivedRestaurant, type ArchivedRestaurantPage, type ArchivedBrowseDish, nordicCities, type NordicCity, type ArchivedNativeDish, type FeaturedResponse } from "./src/api";
 import { cleanDishName, formatPrice, safeHttpsUrl, validateSearchTerm } from "./src/format";
 import { favoriteKey, readFavorites, writeFavorites, type FavoriteDish } from "./src/favorites";
 import { createFavoritesController, type FavoritesSnapshot } from "./src/favorites-controller";
@@ -308,12 +309,67 @@ function SearchScreen({
 }
 
 
+/** Restaurant details use archive evidence, not guessed live hours or availability. */
+function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
+  restaurant:ArchivedNativeDish["restaurant"];city:NordicCity;onClose:()=>void;wide:boolean;
+}) {
+  const [page,setPage]=useState<ArchivedRestaurantPage|null>(null);
+  const [loading,setLoading]=useState(true);
+  const [error,setError]=useState(false);
+  const current=useRef<AbortController|null>(null);
+  const run=useCallback(async(offset=0)=>{
+    current.current?.abort();
+    const controller=new AbortController();
+    current.current=controller;
+    setLoading(true);setError(false);
+    if(offset===0)setPage(null);
+    try{
+      const next=await loadArchivedRestaurant(city,restaurant.slug,offset,controller.signal);
+      if(!controller.signal.aborted){
+        setPage(previous=>offset===0?next:previous?{...next,items:[...previous.items,...next.items]}:next);
+      }
+    }catch{if(!controller.signal.aborted)setError(true);}
+    finally{if(!controller.signal.aborted)setLoading(false);}
+  },[city,restaurant.slug]);
+  useEffect(()=>{void run();return ()=>current.current?.abort();},[run]);
+  const identity=page?.restaurant??restaurant;
+  return <SafeAreaView style={styles.safe} edges={["top","bottom","left","right"]}>
+    <View style={[styles.header,{justifyContent:"space-between"}]}>
+      <Pill label="‹ Tilbake" onPress={onClose}/>
+      <Text style={styles.osloTagText}>FYSEN · RESTAURANT</Text>
+    </View>
+    <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}
+      refreshControl={<RefreshControl refreshing={loading} onRefresh={()=>void run()}/>}>
+      <SectionHeading kicker={city.toLocaleUpperCase("nb-NO")+" • MENYARKIV"} title={identity.name} intro={identity.address}/>
+      <Pill label="Veibeskrivelse ↗" onPress={()=>void openExternal(restaurantDirectionsUrl(Platform.OS,{...identity,address:identity.address+", "+city,latitude:null,longitude:null}))}/>
+      <Text style={styles.footerNote}>Registrerte menyopplysninger. Retter, priser og serveringstider kan ha endret seg. Kontroller restaurantens egen meny.</Text>
+      {error?<View style={styles.notice}><Text style={styles.noticeText}>Kunne ikke hente restaurantmenyen.</Text>
+        <PrimaryButton label="Prøv igjen" onPress={()=>void run(page?.nextOffset??0)}/></View>:null}
+      {loading?<ActivityIndicator color={colors.green}/>:null}
+      {page?<Text style={styles.resultsLabel}>Viser {page.items.length} av {page.count} registrerte menyoppføringer</Text>:null}
+      <View style={wide?styles.tabletGrid:undefined}>
+        {page?.items.map((dish,index)=><View key={dish.menu.sourceUrl+":"+index} style={wide?styles.tabletGridCell:undefined}>
+          <View style={styles.card}>
+            <Text style={styles.dishName}>{dish.name}</Text>
+            <Text style={styles.price}>{formatPrice(dish)}</Text>
+            {dish.priceNote?<Text style={styles.muted}>{dish.priceNote}</Text>:null}
+            <Text style={styles.freshness}>Meny sist registrert {new Date(dish.menu.observedAt).toLocaleDateString("nb-NO")}</Text>
+            {safeHttpsUrl(dish.menu.sourceUrl)?<Pill label="Se menykilde ↗" onPress={()=>void openExternal(dish.menu.sourceUrl)}/>:<Text style={styles.muted}>Menykilde: {dish.menu.sourceUrl}</Text>}
+          </View>
+        </View>)}
+      </View>
+      {page&&page.nextOffset!==null?<PrimaryButton label="Vis flere menyoppføringer" disabled={loading} onPress={()=>void run(page.nextOffset!)}/>:null}
+    </ScrollView>
+  </SafeAreaView>;
+}
+
 /** Archive results retain their own provenance rather than pretending to be live database rows. */
 function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequest,favorites,favoritesReady,onFavorite}:{
   city:NordicCity;value:string;setValue:(v:string)=>void;wide:boolean;searchRequest:number;refreshRequest:number;
   favorites:readonly FavoriteDish[];favoritesReady:boolean;onFavorite:(dish:FavoriteDish)=>void;
 }) {
   const [results,setResults]=useState<ArchivedNativeDish[]>([]);
+  const [selectedRestaurant,setSelectedRestaurant]=useState<ArchivedNativeDish["restaurant"]|null>(null);
   const [next,setNext]=useState<number|null>(null);
   const [loading,setLoading]=useState(false);
   const [searched,setSearched]=useState(false);
@@ -377,6 +433,7 @@ function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequ
           <Text style={styles.address}>{dish.restaurant.address}</Text>
           <Text style={styles.freshness}>Meny sist registrert {new Date(dish.menu.observedAt).toLocaleDateString("nb-NO")} · Kontroller alltid meny og pris</Text>
           <View style={styles.actions}>
+            <Pill label="Restaurant og meny →" onPress={()=>setSelectedRestaurant(dish.restaurant)}/>
             <Pill label="Se meny ↗" onPress={()=>void openExternal(dish.menu.sourceUrl)}/>
             <Pill label="Veibeskrivelse ↗" onPress={()=>void openExternal(restaurantDirectionsUrl(Platform.OS,{...dish.restaurant,latitude:null,longitude:null}))}/>
           </View>
@@ -386,6 +443,9 @@ function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequ
     </View>
     {next!==null?<PrimaryButton label="Vis flere menytreff" disabled={loading} onPress={()=>{if(lastTerm.current)void run(lastTerm.current,next);}}/>:null}
     <Text style={styles.footerNote}>Menyarkivet er ikke en garanti for tilgjengelighet.</Text>
+    <Modal visible={selectedRestaurant!==null} animationType="slide" onRequestClose={()=>setSelectedRestaurant(null)}>
+      {selectedRestaurant?<ArchivedRestaurantScreen key={city+":"+selectedRestaurant.slug} restaurant={selectedRestaurant} city={city} wide={wide} onClose={()=>setSelectedRestaurant(null)}/>:null}
+    </Modal>
   </ScrollView>;
 }
 
