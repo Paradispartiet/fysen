@@ -5,8 +5,8 @@ on:
     types: [opened, synchronize, reopened, edited]
     paths:
       - "apps/menu-worker/research/*.seed.json"
-      - ".github/workflows/restaurant-batch-intake.yml"
-      - "scripts/restaurant-intake-partial-evidence*.mjs"
+      # Workflow-only and test-only changes must not start live intake.
+      - "scripts/restaurant-intake-partial-evidence.mjs"
       - "apps/menu-worker/src/**"
       - "!apps/menu-worker/src/free-static-refresh*.ts"
       # Archive-only writers have their own CI and package-admission proof.
