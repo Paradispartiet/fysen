@@ -126,4 +126,17 @@ for obsolete in \
   fi
 done
 
+# The isolated API preview must reproduce the same runtime compatibility flag
+# as staged production, without promoting or deploying to production.
+api_preview=.github/workflows/verify-free-archive-api-preview.yml
+test -f "$api_preview"
+grep -F "VERCEL_CLI_VERSION: '66.6.0'" "$api_preview" >/dev/null
+grep -F 'deploy --prebuilt' "$api_preview" >/dev/null
+test "$(grep -Fc -- "$flag" "$api_preview")" -eq 1
+grep -F 'probe_json health /v1/health' "$api_preview" >/dev/null
+if grep -E 'deploy[^[:cntrl:]]*--prod|[[:space:]]promote[[:space:]]|vercel@latest' "$api_preview" >/dev/null; then
+  echo "API preview must remain isolated and use a pinned CLI" >&2
+  exit 1
+fi
+
 echo "Verified-PR-merge or on-demand, maximum-three-daily Vercel Free public release contract passed"
