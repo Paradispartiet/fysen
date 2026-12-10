@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { BrowserMenuClient } from "./browser-client.js";
+import { reconcileRenderedBastard } from "./nordic-bastard-rendered-reconciliation.js";
 import { reconcileBastardInventory } from "./nordic-bastard-section-reconciliation.js";
 import { bastardPublicTabPlan } from "./nordic-bastard-tab-contract.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
@@ -166,7 +167,10 @@ async function main(){
        if(s.slug==="bastard-brew-food-reykjavik"&&e instanceof Error&&e.message.startsWith("Cocktail boundary unavailable:")&&bastardPanelDiagnostic(response.body,lines(response.body)).tabContract){
         try{
          const rendered=await new BrowserMenuClient(client).fetchBastardTabs({url:s.source,userAgent:"FysenMenuBot/0.1"});
-         held.push({restaurantSlug:s.slug,service:s.service,sourceUrl:s.source,observedAt:rendered.source.fetchedAt,rawSha256:rendered.source.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,candidateOffers:29,status:"public-tab-snapshots-not-reader-proof",tabSnapshots:rendered.tabs});
+         let revisionEvidence:object;
+         try{revisionEvidence=reconcileRenderedBastard(m.items,rendered.tabs);}
+         catch(error:unknown){revisionEvidence={status:"rendered-candidate-held-mismatch",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:error instanceof Error?error.message:String(error)};}
+         held.push({restaurantSlug:s.slug,service:s.service,sourceUrl:s.source,observedAt:rendered.source.fetchedAt,rawSha256:rendered.source.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,candidateOffers:29,status:"public-tab-snapshots-not-reader-proof",tabSnapshots:rendered.tabs,revisionEvidence});
         }catch(error:unknown){held.push({restaurantSlug:s.slug,service:s.service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,status:"public-tab-browser-held",error:error instanceof Error?error.message:String(error)});}
        }
        throw e;
