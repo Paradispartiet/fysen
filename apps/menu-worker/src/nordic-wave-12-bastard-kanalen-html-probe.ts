@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
+import { reconcileBastardInventory } from "./nordic-bastard-section-reconciliation.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -68,7 +69,6 @@ function bastard(html:string,menu:Menu){
   if(ends.length!==1)fail("Cocktail boundary unavailable: "+JSON.stringify(bastardPanelDiagnostic(html,ls)));
   const end=ends[0]!;
   const scope=ls.slice(start,end);
-  const aliases:Record<string,string>={"Fat Bastard Burger":"Fat Bastard 150gr Burger","Double Bastard Burger":"Double Bastard 2×80gr Burger","Fish and chips":"Fish and cips"};
   const priced:{title:string;price:number;detail:string;position:number}[]=[];
   let title="",detail:string[]=[];
   for(const [i,line] of scope.entries()){
@@ -82,19 +82,7 @@ function bastard(html:string,menu:Menu){
     }else detail.push(line);
   }
   if(priced.length!==29)fail("Changed number of priced food offers: "+JSON.stringify({expected:29,observed:priced.length,...bastardPanelDiagnostic(html,ls)}));
-  // Source order includes the substitution before the remaining main courses.
-  const rows=[...menu.items];
-  const swap=rows.findIndex(r=>r.name==="Swap fries for salad");
-  if(swap<0)fail("Missing substitution");
-  rows.splice(5,0,rows.splice(swap,1)[0]!);
-  return rows.map((r,i)=>{
-    const p=priced[i]!;
-    const expected=r.section==="Tacos"?"tacos "+r.portion:norm(aliases[r.name]??r.name);
-    if(p.title!==expected||p.price!==r.priceMinor)fail("Changed Bastard offer: "+r.name);
-    if(r.portion==="200 g"&&!p.detail.includes("200gr"))fail("Steak portion changed");
-    if(r.note==="Daily catch"&&!p.detail.includes("ask your waiter"))fail("Daily fish condition changed");
-    return {...r,sourceTitle:p.title,priceScope:r.section==="Tacos"?"serving":r.note?.includes("surcharge")||r.name==="Extra Sauce"?"supplement":"individual"};
-  });
+  return reconcileBastardInventory(menu.items,priced);
 }
 const aliases:Record<string,string>={"Poached oysters":"2 poached oysters","Foie gras on toast":"pan-seared foie gras on toast","Fermented pointed cabbage":"half-sour lightly fermented pointed cabbage","Ice cream or sorbet":"1 scoop of ice cream or sorbet","Riz à l’amande":"kanalens riz à lamande"};
 const dkk=/^(?:(?:per item|per serving|per piece|per slice)\s+)?(\d{1,4})$/u;
