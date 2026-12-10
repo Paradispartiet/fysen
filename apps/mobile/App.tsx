@@ -34,7 +34,9 @@ import { priceProvenanceLabel } from "./src/price-provenance";
 import { restaurantDirectionsUrl } from "./src/directions";
 import { loadNativeProfile, restaurantAssetUrl, type NativeProfile } from "./src/restaurant-profile";
 
-type Tab = "search" | "matlyst" | "favorites";
+import {loadFoodIndex,loadFoodArticle,foodImageUrl,type FoodIndex,type FoodArticle,type FoodTile,type FoodImage} from "./src/food-knowledge";
+
+type Tab = "search" | "matlyst" | "favorites" | "lexicon";
 
 async function openExternal(url: string | null | undefined): Promise<void> {
   const safe = safeHttpsUrl(url);
@@ -637,6 +639,116 @@ function MatlystScreen({
   );
 }
 
+function FoodArtwork({image,name,large=false}:{image:FoodImage|null;name:string;large?:boolean}) {
+  const uri=foodImageUrl(large?image?.largePath??image?.path:image?.path);
+  const [failed,setFailed]=useState<string|null>(null);
+  if(!image||!uri||failed===uri)return null;
+  return <View style={{marginBottom:12,gap:4}}>
+    <Image source={{uri}} resizeMode="contain" style={{width:"100%",height:large?300:160}} accessibilityLabel={image.kind+" av "+name+", ikke restaurantfoto"} onError={()=>setFailed(uri)}/>
+    <Text style={styles.muted}>{image.kind} · Ikke restaurantfoto</Text>
+    {image.credit?<Text style={styles.muted}>{image.credit}</Text>:null}
+    {image.source?<Pill label="Bildekilde ↗" onPress={()=>void openExternal(image.source)}/>:null}
+    {image.license?<Pill label="Bildelisens ↗" onPress={()=>void openExternal(image.license)}/>:null}
+    {large&&image.caution?<Text style={styles.muted}>{image.caution}</Text>:null}
+  </View>;
+}
+function FoodArticleScreen({id,onClose,onPick,onRelated,onFavorite,favoritesReady,favorites,wide}:{id:string;onClose:()=>void;onPick:(q:string)=>void;onRelated:(id:string)=>void;onFavorite:(dish:FavoriteDish)=>void;favoritesReady:boolean;favorites:readonly FavoriteDish[];wide:boolean}) {
+  const [article,setArticle]=useState<FoodArticle|null>(null);
+  const [error,setError]=useState(false);
+  const [attempt,setAttempt]=useState(0);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setArticle(null);setError(false);
+    void loadFoodArticle(id,controller.signal).then(result=>{if(!controller.signal.aborted)setArticle(result);}).catch(()=>{if(!controller.signal.aborted)setError(true);});
+    return ()=>controller.abort();
+  },[id,attempt]);
+  const section=(label:string,value:string)=><View key={label} style={styles.card}><Text style={styles.dishName}>{label}</Text><Text style={styles.description}>{value}</Text></View>;
+  const items=(label:string,values:string[],numbered=false)=><View key={label} style={styles.card}><Text style={styles.dishName}>{label}</Text>{values.map((v,i)=><Text key={i} style={styles.description}>{numbered?(i+1)+". ":"• "}{v}</Text>)}</View>;
+  const q=article?.query.slice(0,80).trim()??"";
+  const saved=favorites.some(f=>favoriteKey(f.query)===favoriteKey(q));
+  return <SafeAreaView style={styles.safe}>
+    <View style={styles.header}><Pill label="‹ Tilbake" onPress={onClose}/></View>
+    <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}>
+      {error?<View style={styles.notice}><Text style={styles.noticeText}>Kunne ikke hente artikkelen.</Text><PrimaryButton label="Prøv igjen" onPress={()=>setAttempt(n=>n+1)}/></View>:null}
+      {!article&&!error?<ActivityIndicator color={colors.green}/>:null}
+      {article?<>
+        <SectionHeading kicker={article.cuisine+" · "+article.region} title={article.name} intro={article.summary}/>
+        <FoodArtwork image={article.image} name={article.name} large/>
+        <PrimaryButton label="Finn restauranter med retten →" onPress={()=>onPick(q)}/>
+        <PrimaryButton label={saved?"Fjern fra favoritter":"Lagre i favoritter"} disabled={!favoritesReady} onPress={()=>onFavorite({name:article.name,query:q})}/>
+        {section("Hva er retten?",article.overview)}
+        {section("Historie",article.history)}
+        {section("Smak",article.flavor)}
+        {section("Teknikk",article.technique)}
+        {items("Kjennetegn",article.essentials)}
+        <SectionHeading title={article.recipe.label} intro={article.recipe.yield+" · "+article.recipe.time}/>
+        {items("Ingredienser",article.recipe.ingredients)}
+        {items("Fremgangsmåte",article.recipe.steps,true)}
+        {items("Varianter",article.variants)}
+        {items("Servering",article.serving)}
+        {items("Vanlige feil",article.commonMistakes)}
+        <Text style={styles.dishName}>Beslektede retter</Text>
+        {article.relatedDishIds.map(related=><Pill key={related} label={related.replace(/-/gu," ")+" →"} onPress={()=>onRelated(related)}/>)}
+        <Text style={styles.dishName}>Kilder</Text>
+        {article.sources.map((source,i)=><Pill key={i} label={source.label+" ↗"} onPress={()=>void openExternal(source.href)}/>)}
+      </>:null}
+    </ScrollView>
+  </SafeAreaView>;
+}
+function FoodKnowledgeScreen({wide,mode,city,onPick,onFavorite,favoritesReady,favorites,onArchive}:{wide:boolean;mode:"lexicon"|"discovery";city:NordicCity;onPick:(q:string)=>void;onFavorite:(dish:FavoriteDish)=>void;favoritesReady:boolean;favorites:readonly FavoriteDish[];onArchive:()=>void}) {
+  const [index,setIndex]=useState<FoodIndex|null>(null);
+  const [error,setError]=useState(false);
+  const [attempt,setAttempt]=useState(0);
+  const [filter,setFilter]=useState("");
+  const [cuisine,setCuisine]=useState("");
+  const [area,setArea]=useState("");
+  const [axis,setAxis]=useState<"region"|"type">("region");
+  const [limit,setLimit]=useState(24);
+  const [selected,setSelected]=useState<string|null>(null);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setError(false);
+    void loadFoodIndex(controller.signal).then(data=>{if(!controller.signal.aborted)setIndex(data);}).catch(()=>{if(!controller.signal.aborted)setError(true);});
+    return ()=>controller.abort();
+  },[attempt]);
+  const selectedCuisine=index?.cuisines.find(c=>c.name===cuisine);
+  const areas=axis==="region"?selectedCuisine?.areas:selectedCuisine?.foodTypes;
+  const selectedArea=areas?.find(a=>a.name===area);
+  const knowledgeIds=new Set(index?.articles.map(d=>d.id)??[]);
+  const needle=filter.trim().toLocaleLowerCase("nb-NO");
+  const candidates:FoodTile[]=mode==="lexicon"?(index?.articles.filter(d=>[d.name,d.region,d.cuisine,d.query].some(v=>v.toLocaleLowerCase("nb-NO").includes(needle)))??[]):(selectedArea?.dishes??[]);
+  function pick(q:string){setSelected(null);onPick(q.slice(0,80).trim());}
+  return <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}>
+    <SectionHeading kicker={mode==="lexicon"?"MATLEKSIKON":"MATLYST · "+city} title={mode==="lexicon"?"Lær om mat":"Utforsk matkulturer"} intro={mode==="lexicon"?"Historie, smak, teknikk og oppskrifter.":"Velg kjøkken, region eller mattype. Menytreff kontrolleres først når du søker i valgt by."}/>
+    {mode==="discovery"?<Pill label="Registrerte menyretter i byen →" onPress={onArchive}/>:null}
+    {error?<View style={styles.notice}><Text style={styles.noticeText}>Kunne ikke hente matregisteret.</Text><PrimaryButton label="Prøv igjen" onPress={()=>setAttempt(n=>n+1)}/></View>:null}
+    {!index&&!error?<ActivityIndicator color={colors.green}/>:null}
+    {index&&mode==="lexicon"?<TextInput value={filter} onChangeText={v=>{setFilter(v);setLimit(24);}} style={[styles.searchInput,styles.searchBox]} placeholder="Søk i matleksikonet" placeholderTextColor={colors.soft} accessibilityLabel="Søk i matleksikonet"/>:null}
+    {index&&mode==="discovery"?<>
+      <View style={styles.actions}>{index.cuisines.map(c=><Pill key={c.name} label={(c.name===cuisine?"✓ ":"")+c.name} onPress={()=>{setCuisine(c.name);setArea("");setLimit(24);}}/>)}</View>
+      {selectedCuisine?<Text style={styles.description}>{selectedCuisine.context}</Text>:null}
+      {selectedCuisine?<View style={styles.actions}><Pill label={(axis==="region"?"✓ ":"")+"Land og regioner"} onPress={()=>{setAxis("region");setArea("");setLimit(24);}}/><Pill label={(axis==="type"?"✓ ":"")+"Mattyper"} onPress={()=>{setAxis("type");setArea("");setLimit(24);}}/></View>:null}
+      <View style={styles.actions}>{areas?.map(a=><Pill key={a.name} label={(a.name===area?"✓ ":"")+a.name} onPress={()=>{setArea(a.name);setLimit(24);}}/>)}</View>
+    </>:null}
+    {index?<Text style={styles.resultsLabel}>{candidates.length} {mode==="lexicon"?"artikler":"retter"}</Text>:null}
+    <View style={wide?styles.tabletGrid:undefined}>
+      {candidates.slice(0,limit).map(d=><View key={d.id} style={wide?styles.tabletGridCell:undefined}><View style={styles.card}>
+        <FoodArtwork image={d.image} name={d.name}/>
+        <Text style={styles.dishName}>{d.name}</Text>
+        {"summary" in d&&typeof d.summary==="string"?<Text style={styles.description}>{d.summary}</Text>:null}
+        <View style={styles.actions}>
+          {knowledgeIds.has(d.id)?<Pill label="Les om retten →" onPress={()=>setSelected(d.id)}/>:null}
+          <Pill label="Finn retten →" onPress={()=>pick(d.query)}/>
+        </View>
+      </View></View>)}
+    </View>
+    {candidates.length>limit?<PrimaryButton label="Vis flere" onPress={()=>setLimit(n=>n+24)}/>:null}
+    <Modal visible={selected!==null} onRequestClose={()=>setSelected(null)} animationType="slide">
+      {selected?<FoodArticleScreen key={selected} id={selected} wide={wide} onClose={()=>setSelected(null)} onRelated={id=>knowledgeIds.has(id)?setSelected(id):Alert.alert("Artikkel ikke tilgjengelig")} onPick={pick} onFavorite={onFavorite} favoritesReady={favoritesReady} favorites={favorites}/>:null}
+    </Modal>
+  </ScrollView>;
+}
+
 function FavoritesScreen({ favorites, ready, onPick, onRemove, wide }: {
   favorites: readonly FavoriteDish[];
   wide: boolean;
@@ -688,6 +800,7 @@ function NativeFysen() {
   const { width } = useWindowDimensions();
   const wide = isWideLayout(width);
   const [tab, setTab] = useState<Tab>("search");
+  const [matlystView,setMatlystView]=useState<"discovery"|"archive">("discovery");
   const [city,setCity] = useState<NordicCity>("Oslo");
   const [osloSource,setOsloSource] = useState<"archive"|"live">("archive");
   const archiveMode = city !== "Oslo" || osloSource === "archive";
@@ -799,7 +912,7 @@ function NativeFysen() {
       <View style={[styles.actions,{paddingHorizontal:12,paddingVertical:8,justifyContent:"center"}]}>
         {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.pill,city===name&&{borderColor:colors.green}]} onPress={()=>{if(city!==name){setCity(name);if(validateSearchTerm(query))setSearchRequest(n=>n+1);}setTab("search");}}><Text style={styles.pillText}>{name}</Text></Pressable>)}
       </View>
-      {city === "Oslo" && tab !== "favorites" ? (
+      {city === "Oslo" && (tab === "search" || tab === "matlyst") ? (
         <View style={[styles.actions,{paddingHorizontal:12,paddingBottom:8,justifyContent:"center"}]}>
           <Pressable accessibilityRole="button" accessibilityState={{selected:osloSource==="archive"}}
             style={[styles.pill,osloSource==="archive"&&{borderColor:colors.green}]} onPress={()=>{if(osloSource!=="archive"){setOsloSource("archive");if(validateSearchTerm(query))setSearchRequest(n=>n+1);}}}>
@@ -817,8 +930,11 @@ function NativeFysen() {
             favorites={favoriteState.items} favoritesReady={favoriteState.ready}
             onFavorite={toggleFavorite} /> : <NordicArchiveScreen key={city} city={city} value={query} setValue={setQuery} wide={wide} searchRequest={searchRequest} refreshRequest={refreshRequest} favorites={favoriteState.items} favoritesReady={favoriteState.ready} onFavorite={toggleFavorite}/>}
         </View>
-        {tab === "matlyst" && archiveMode ? <NordicMatlystScreen key={city} city={city} wide={wide} onPick={navigateToSearch}/> : null}
-        {tab === "matlyst" && !archiveMode ? (
+        {tab === "matlyst" && matlystView === "discovery" ? <FoodKnowledgeScreen key="discovery" mode="discovery" city={city} wide={wide} onPick={navigateToSearch} onArchive={()=>setMatlystView("archive")} onFavorite={toggleFavorite} favoritesReady={favoriteState.ready} favorites={favoriteState.items}/> : null}
+        {tab === "matlyst" && matlystView === "archive" ? <Pill label="‹ Utforsk matkulturer" onPress={()=>setMatlystView("discovery")}/> : null}
+        {tab === "lexicon" ? <FoodKnowledgeScreen key="lexicon" mode="lexicon" city={city} wide={wide} onPick={navigateToSearch} onArchive={()=>setTab("matlyst")} onFavorite={toggleFavorite} favoritesReady={favoriteState.ready} favorites={favoriteState.items}/> : null}
+        {tab === "matlyst" && archiveMode && matlystView === "archive" ? <NordicMatlystScreen key={city} city={city} wide={wide} onPick={navigateToSearch}/> : null}
+        {tab === "matlyst" && !archiveMode && matlystView === "archive" ? (
           <MatlystScreen wide={wide} featured={featured} loading={loadingFeatured} error={featuredError}
             retry={() => void refreshFeatured()} onPick={navigateToSearch} />
         ) : null}
@@ -831,6 +947,7 @@ function NativeFysen() {
         <View style={styles.tabsInner} accessibilityRole="tablist">
           <TabItem label="Søk" glyph="⌕" selected={tab === "search"} onPress={() => setTab("search")} />
           <TabItem label="Matlyst" glyph="✦" selected={tab === "matlyst"} onPress={() => setTab("matlyst")} />
+          <TabItem label="Matleksikon" glyph="▤" selected={tab === "lexicon"} onPress={()=>setTab("lexicon")}/>
           <TabItem label="Favoritter" glyph="☆" selected={tab === "favorites"} onPress={() => setTab("favorites")} />
         </View>
       </View>
