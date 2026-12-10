@@ -1,3 +1,5 @@
+import {createHash} from "node:crypto";
+import {revisedSwedishRows,type SwedishRevision} from "./nordic-bestick-riche-revision.js";
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
@@ -143,7 +145,23 @@ async function main(){
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
  if(response.kind!=="content")throw new Error("Source unavailable");
  const parsed=parse(response.body,menus);
- console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-07",supersedesReviewDate:"2026-12-04",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Fläskschnitzel"},{service:"weekday-lunch-special",name:"Grillat tonfiskspett"}],errors:parsed.errors},null,2));
+ const held:object[]=[];
+ if(parsed.errors.some(e=>e.service==="weekday-lunch-special")){
+  let revisionEvidence:unknown;
+  try{
+   const raw=readFileSync(new URL("../../../docs/nordic-wave-16-riche-review-2026-12-07.json",import.meta.url));
+   const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+   const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json",import.meta.url),"utf8")) as SwedishRevision;
+   const menu=menus.find(m=>m.service==="weekday-lunch-special");
+   if(!menu)throw Error("Missing historical lunch");
+   const candidate=revisedSwedishRows(revision,"riche",menu.items,sha,response.fetchedAt);
+   const observed=parse(response.body,menus.map(m=>m===menu?{...m,items:candidate.items}:m));
+   if(observed.errors.some(e=>e.service===menu.service)||!observed.menus.some(m=>m.service===menu.service&&m.items.length===2))throw Error("Revised lunch did not match source: "+JSON.stringify(observed.errors.filter(e=>e.service===menu.service)));
+   revisionEvidence={...candidate.summary,sourceMatchesCandidate:true,observedLocalDay:revision.reviewDate,localService:{days:[1,2,3,4,5],start:"11:30",end:"14:00",timezone:"Europe/Stockholm"}};
+  }catch(e:unknown){revisionEvidence={status:"revision-held",error:e instanceof Error?e.message:String(e),publication:"none",activationAllowed:false};}
+  held.push({restaurantSlug:slug,service:"weekday-lunch-special",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,revisionEvidence});
+ }
+ console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-07",supersedesReviewDate:"2026-12-04",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Fläskschnitzel"},{service:"weekday-lunch-special",name:"Grillat tonfiskspett"}],errors:parsed.errors,held},null,2));
  if(parsed.errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
