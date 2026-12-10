@@ -3,16 +3,16 @@
   "publication": "none",
   "activationAllowed": false,
   "previous": {
-    "run": 48326754703,
-    "job": 148383858458,
-    "head": "9608c368fe0327cdafefc18a29914907ae3e7086",
+    "run": 48408290938,
+    "job": 148676533069,
+    "head": "b920137dc977a17ce3e84ae53cc5d40b08b6278d",
     "reader": {
       "legacyVerified": 208,
-      "aggregateExpandedVerified": 1720,
+      "aggregateExpandedVerified": 1747,
       "isolatedExpandedVerified": 185,
-      "restaurantVerified": 2113,
-      "unresolvedPlannedRestaurant": 654,
-      "unresolvedRestaurantGroups": 21
+      "restaurantVerified": 2140,
+      "unresolvedPlannedRestaurant": 627,
+      "unresolvedRestaurantGroups": 20
     }
   },
   "current": {
@@ -37,6 +37,12 @@
   },
   "changes": [
     {
+      "slug": "kopar-geirsgata-reykjavik",
+      "previousUnresolved": 0,
+      "currentUnresolved": 27,
+      "readerDelta": -27
+    },
+    {
       "slug": "palaegade-kobenhavn",
       "previousUnresolved": 27,
       "currentUnresolved": 0,
@@ -44,8 +50,8 @@
     }
   ],
   "gainedReaderOffers": 27,
-  "lostReaderOffers": 0,
-  "netReaderOffers": 27,
+  "lostReaderOffers": 27,
+  "netReaderOffers": 0,
   "priorityQueue": [
     {
       "wave": 10,
@@ -316,5 +322,30 @@
   "notes": [
     "Exact completed workflow evidence only; no production publication or activation.",
     "Icelandic price diagnostics: 15 amount issues, 17 unaccepted rows of 48. Hommage direct worker shows a label-price separator mismatch, not a price revision approval. Sturehof HTTP 522 remains unverified."
-  ]
+  ],
+  "reconciliationCorrection": {
+    "originalBlobSha": "0124b0e977b03c062cc7ac3c0865896f86a9f9f9",
+    "originalPrevious": {
+      "run": 48326754703,
+      "job": 148383858458,
+      "head": "9608c368fe0327cdafefc18a29914907ae3e7086",
+      "reader": {
+        "legacyVerified": 208,
+        "aggregateExpandedVerified": 1720,
+        "isolatedExpandedVerified": 185,
+        "restaurantVerified": 2113,
+        "unresolvedPlannedRestaurant": 654,
+        "unresolvedRestaurantGroups": 21
+      }
+    },
+    "originalChanges": [
+      {
+        "slug": "palaegade-kobenhavn",
+        "previousUnresolved": 27,
+        "currentUnresolved": 0,
+        "readerDelta": 27
+      }
+    ],
+    "reason": "Inserted independently verified intervening run 48408290938; preserve historical current proof unchanged."
+  }
 }
