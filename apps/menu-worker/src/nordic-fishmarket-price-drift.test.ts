@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 import {describe,it,expect} from "vitest";
-import {fishPriceDiagnostic,fishPriceDriftReport} from "./nordic-fishmarket-price-drift.js";
+import {fishPriceDiagnostic,fishPriceDriftReport,fishRevisionEvidence,type FishRevision} from "./nordic-fishmarket-price-drift.js";
 type Row={section:string;name:string;portion?:string;priceMinor:number;publishEligible:false};
 const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",import.meta.url),"utf8")) as {restaurants:{restaurantSlugCandidate:string;menus:{items:Row[]}[]}[]};
 const rows=review.restaurants.find(r=>r.restaurantSlugCandidate==="fiskmarkadurinn-adalstraeti-reykjavik")!.menus[0]!.items;
@@ -17,4 +18,30 @@ describe("Fishmarket price drift diagnostic",()=>{
  it("rejects activation flag tampering",()=>expect(()=>fishPriceDriftReport(rows,[{...drift,activationAllowed:true} as unknown as typeof drift])).toThrow());
  it("rejects malformed observed amounts",()=>expect(()=>fishPriceDiagnostic(row,NaN)).toThrow());
  it("rejects incomplete reviewed inventory",()=>expect(()=>fishPriceDriftReport(rows.slice(1),[drift])).toThrow());
+});
+
+describe("Fishmarket complete held revision",()=>{
+ const baseline=readFileSync(new URL("../../../docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",import.meta.url));
+ const sha=createHash("sha1").update("blob "+baseline.length+"\0").update(baseline).digest("hex");
+ const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-fishmarket-current-revision-2026-12-10.json",import.meta.url),"utf8")) as FishRevision;
+ it("binds all 52 amounts and exact revision without authorizing publication",()=>{
+  expect(fishRevisionEvidence(report,rows,[drift],sha)).toEqual({status:"candidate-matches-machine-diagnostic-not-published",reviewed:52,matchingAmounts:51,changedAmounts:1,readerVerifiedAdded:0,activationAllowed:false,publication:"none"});
+ });
+ it("rejects unexpected fresh drift or changed historical conditions",()=>{
+  expect(()=>fishRevisionEvidence(report,rows,[],sha)).toThrow();
+  expect(()=>fishRevisionEvidence(report,rows,[{...drift,observedPriceMinor:539000}],sha)).toThrow();
+  expect(()=>fishRevisionEvidence(report,rows,[drift],"wrong")).toThrow();
+  for(const mutate of [
+   (r:FishRevision)=>{r.activationAllowed=true;},
+   (r:FishRevision)=>{r.readerVerifiedAdded=51;},
+   (r:FishRevision)=>{r.currency="SEK";},
+   (r:FishRevision)=>{r.source="https://example.com/";},
+   (r:FishRevision)=>{r.rows[0]!.note=null;},
+   (r:FishRevision)=>{r.rows[0]!.reviewedPriceMinor++;},
+   (r:FishRevision)=>{r.rows[0]!.observedPriceMinor++;},
+   (r:FishRevision)=>{r.rows[0]!.status="price-revision-candidate";},
+   (r:FishRevision)=>{r.rows[1]=r.rows[0]!;},
+   (r:FishRevision)=>{r.rows.pop();}
+  ]){const copy=structuredClone(report);mutate(copy);expect(()=>fishRevisionEvidence(copy,rows,[drift],sha)).toThrow();}
+ });
 });
