@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
+import { BrowserMenuClient } from "./browser-client.js";
 import { reconcileBastardInventory } from "./nordic-bastard-section-reconciliation.js";
 import { bastardPublicTabPlan } from "./nordic-bastard-tab-contract.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
@@ -148,6 +149,7 @@ async function main(){
   ];
   const client=new HttpMenuClient();
   const restaurants=[];
+  const held:object[]=[];
   const errors:{restaurantSlug:string;error:string}[]=[];
   for(const s of specs){
     try{
@@ -156,10 +158,22 @@ async function main(){
       if(!r||r.currency!==s.currency||!m||m.source!==s.source)throw new Error("Unexpected review identity");
       const response=await client.fetchSource({url:s.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
       if(response.kind!=="content")throw new Error("Source unavailable");
-      restaurants.push({restaurantSlug:s.slug,city:r.city,currency:s.currency,service:s.service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items:s.parse(response.body,m)});
+      try{
+       restaurants.push({restaurantSlug:s.slug,city:r.city,currency:s.currency,service:s.service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items:s.parse(response.body,m)});
+      }catch(e:unknown){
+       // A successful HTTP preflight with a proven public tab layout is
+       // required. Browser failures and robots restrictions remain held.
+       if(s.slug==="bastard-brew-food-reykjavik"&&e instanceof Error&&e.message.startsWith("Cocktail boundary unavailable:")&&bastardPanelDiagnostic(response.body,lines(response.body)).tabContract){
+        try{
+         const rendered=await new BrowserMenuClient(client).fetchBastardTabs({url:s.source,userAgent:"FysenMenuBot/0.1"});
+         held.push({restaurantSlug:s.slug,service:s.service,sourceUrl:s.source,observedAt:rendered.source.fetchedAt,rawSha256:rendered.source.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,candidateOffers:29,status:"public-tab-snapshots-not-reader-proof",tabSnapshots:rendered.tabs});
+        }catch(error:unknown){held.push({restaurantSlug:s.slug,service:s.service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,status:"public-tab-browser-held",error:error instanceof Error?error.message:String(error)});}
+       }
+       throw e;
+      }
     }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
   }
-  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,held,errors},null,2));
   if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
