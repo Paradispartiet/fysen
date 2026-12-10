@@ -98,7 +98,7 @@ export function grodanObservedJoinedLine(section:string,title:string,line:string
  if(/\d\s*kr\b|\bsek\b|€/u.test(description))return null;
  // No unmarked price except the observed Köttbullar card; all other
  // accepted prefixes must contain a currency marker.
- if(!/\bkr\b/u.test(price)&&!(key==="kött|köttbullar"&&/^\d{2,4}$/u.test(price)))return null;
+ if(!/(?:\d|\s)kr\b/u.test(price)&&!(key==="kött|köttbullar"&&/^\d{2,4}$/u.test(price)))return null;
  // Do not invent variant semantics; the caller's price grammar decides.
  if(!/^\d/u.test(price))return null;
  return {price,description};
