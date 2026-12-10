@@ -3,7 +3,7 @@ import {load} from "cheerio";
 import {getDocument} from "pdfjs-dist/legacy/build/pdf.mjs";
 import {HttpMenuClient} from "./http-client.js";
 import {trattorianIdentity} from "./nordic-trattorian-identity.js";
-import {extractHtmlVisibleText} from "./html-extractor.js";
+import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;note?:string;page:number;publishEligible:false};
 type Menu={service:string;source:string;sourcePage:string;items:Row[]};
@@ -109,7 +109,10 @@ async function main(){
  }));
  const response=await fetch(source);
  const foodLines=await foodPage(response.bodyBytes);
- const identityProof=trattorianIdentity(foodLines,full,links.size===1&&links.has(canon(source)));
+ const visible=load(stripExplicitlyHiddenHtmlContent(page.body));
+ visible("script,style,noscript,svg,template,[hidden],[aria-hidden='true']").remove();
+ const contacts=visible("a[href]").toArray().map(e=>({href:visible(e).attr("href")??"",text:visible(e).text()})).filter(a=>/^(?:tel|mailto):/iu.test(a.href));
+ const identityProof=trattorianIdentity(foodLines,full,links.size===1&&links.has(canon(source)),contacts);
  assert(identityProof,"Missing matching PDF and official landing identity: "+JSON.stringify({landingRawSha256:page.rawSha256,pdfRawSha256:response.rawSha256,exactReviewedLink:links.has(canon(source)),landingContactLines:full.match(/.{0,18}(?:reservation@trattorian\.se|08[\s/-]*684).{0,28}/gu)?.slice(0,4),pdfContactLines:foodLines.filter(v=>/kajplats|stockholm|reservation|kontakt|\b08[\s/-]*684/u.test(v)).slice(0,12).map(v=>v.slice(0,180))}));
  const items=verify(foodLines,m.items);
  console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,sourcePage:landing,observedAt:response.fetchedAt,rawSha256:response.rawSha256,landingRawSha256:page.rawSha256,identityProof,availability:"holiday-and-service-calendar-unverified",items}],excluded:["PDF page 2: beverages","Sgroppino","wine pairing"],errors:[]},null,2));
