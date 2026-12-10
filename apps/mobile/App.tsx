@@ -309,8 +309,9 @@ function SearchScreen({
 
 
 /** Archive results retain their own provenance rather than pretending to be live database rows. */
-function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequest}:{
+function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequest,favorites,favoritesReady,onFavorite}:{
   city:NordicCity;value:string;setValue:(v:string)=>void;wide:boolean;searchRequest:number;refreshRequest:number;
+  favorites:readonly FavoriteDish[];favoritesReady:boolean;onFavorite:(dish:FavoriteDish)=>void;
 }) {
   const [results,setResults]=useState<ArchivedNativeDish[]>([]);
   const [next,setNext]=useState<number|null>(null);
@@ -353,8 +354,21 @@ function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequ
     <View style={wide?styles.tabletGrid:undefined}>
       {results.map((dish,i)=><View key={dish.restaurant.slug+":"+dish.normalizedName+":"+i} style={wide?styles.tabletGridCell:undefined}>
         <View style={styles.card}>
-          <Text style={styles.dishName}>{dish.name}</Text>
-          <Text style={styles.restaurantName}>{dish.restaurant.name}</Text>
+          <View style={styles.rowTop}>
+            <View style={styles.flex}>
+              <Text style={styles.dishName}>{dish.name}</Text>
+              <Text style={styles.restaurantName}>{dish.restaurant.name}</Text>
+            </View>
+            <Pressable accessibilityRole="button"
+              accessibilityLabel={favorites.some(item=>favoriteKey(item.query)===favoriteKey(dish.normalizedName.slice(0,80).trim()))?"Fjern rett fra favoritter":"Lagre retten som favoritt"}
+              accessibilityState={{disabled:!favoritesReady}} disabled={!favoritesReady}
+              onPress={()=>onFavorite({name:dish.name,query:dish.normalizedName.slice(0,80).trim()})}
+              style={styles.favoriteButton}>
+              <Text style={[styles.star,favorites.some(item=>favoriteKey(item.query)===favoriteKey(dish.normalizedName.slice(0,80).trim()))&&styles.starSaved]}>
+                {favorites.some(item=>favoriteKey(item.query)===favoriteKey(dish.normalizedName.slice(0,80).trim()))?"★":"☆"}
+              </Text>
+            </Pressable>
+          </View>
           <Text style={styles.price}>{formatPrice(dish)}</Text>
           {dish.priceNote?<Text style={styles.muted}>{dish.priceNote}</Text>:null}
           <Text style={styles.address}>{dish.restaurant.address}</Text>
@@ -515,7 +529,7 @@ function FavoritesScreen({ favorites, ready, onPick, onRemove, wide }: {
   return (
     <ScrollView contentContainerStyle={[styles.screenContent, wide && styles.wideContent]}>
       <SectionHeading kicker="DIN MATLISTE" title="Favoritter"
-        intro="Lagret på denne mobilen. Åpne et nytt søk for å se oppdaterte menyer og priser." />
+        intro="Lagret på denne mobilen. Åpne et nytt søk i valgt by og kontroller menydato og pris." />
       {!ready ? (
         <View style={styles.center}><ActivityIndicator color={colors.green} /><Text style={styles.muted}>Laster favoritter …</Text></View>
       ) : !favorites.length ? (
@@ -527,7 +541,7 @@ function FavoritesScreen({ favorites, ready, onPick, onRemove, wide }: {
         <View key={favoriteKey(dish.query)} style={styles.favoriteRow}>
           <Pressable onPress={() => onPick(dish.query)} style={styles.flex} accessibilityRole="button">
             <Text style={styles.popularName}>{dish.name}</Text>
-            <Text style={styles.muted}>Søk etter ferske treff →</Text>
+            <Text style={styles.muted}>Søk etter menytreff →</Text>
           </Pressable>
           <Pressable onPress={() => onRemove(dish)} style={styles.removeButton}
             accessibilityLabel={"Fjern " + dish.name} accessibilityRole="button">
@@ -557,6 +571,8 @@ function NativeFysen() {
   const wide = isWideLayout(width);
   const [tab, setTab] = useState<Tab>("search");
   const [city,setCity] = useState<NordicCity>("Oslo");
+  const [osloSource,setOsloSource] = useState<"archive"|"live">("archive");
+  const archiveMode = city !== "Oslo" || osloSource === "archive";
   const [query, setQuery] = useState("");
   const [searchRequest, setSearchRequest] = useState(0);
   const [refreshRequest, setRefreshRequest] = useState(0);
@@ -598,9 +614,13 @@ function NativeFysen() {
 
   useEffect(() => {
     void favoriteController.current?.hydrate();
-    void refreshFeatured();
     return () => currentFeatured.current?.abort();
-  }, [refreshFeatured]);
+  }, []);
+
+  useEffect(() => {
+    if (!archiveMode) void refreshFeatured();
+    return () => currentFeatured.current?.abort();
+  }, [archiveMode, refreshFeatured]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener("change", (nextState) => {
@@ -608,14 +628,14 @@ function NativeFysen() {
         if (backgroundAt.current === null) backgroundAt.current = Date.now();
       } else if (nextState === "active") {
         if (shouldRefreshAfterResume(backgroundAt.current, Date.now())) {
-          void refreshFeatured();
+          if (!archiveMode) void refreshFeatured();
           setRefreshRequest((previous) => previous + 1);
         }
         backgroundAt.current = null;
       }
     });
     return () => subscription.remove();
-  }, [refreshFeatured]);
+  }, [archiveMode, refreshFeatured]);
 
   const navigateToSearch = useCallback((term: string) => {
     setQuery(term);
@@ -661,14 +681,26 @@ function NativeFysen() {
       <View style={[styles.actions,{paddingHorizontal:12,paddingVertical:8,justifyContent:"center"}]}>
         {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.pill,city===name&&{borderColor:colors.green}]} onPress={()=>{setCity(name);setTab("search");}}><Text style={styles.pillText}>{name}</Text></Pressable>)}
       </View>
+      {city === "Oslo" && tab !== "favorites" ? (
+        <View style={[styles.actions,{paddingHorizontal:12,paddingBottom:8,justifyContent:"center"}]}>
+          <Pressable accessibilityRole="button" accessibilityState={{selected:osloSource==="archive"}}
+            style={[styles.pill,osloSource==="archive"&&{borderColor:colors.green}]} onPress={()=>setOsloSource("archive")}>
+            <Text style={styles.pillText}>Menyarkiv</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityState={{selected:osloSource==="live"}}
+            style={[styles.pill,osloSource==="live"&&{borderColor:colors.green}]} onPress={()=>setOsloSource("live")}>
+            <Text style={styles.pillText}>Direktesøk</Text>
+          </Pressable>
+        </View>
+      ) : null}
       <View style={styles.flex}>
         <View style={[styles.flex, tab !== "search" && styles.hidden]}>
-          {city === "Oslo" ? <SearchScreen value={query} setValue={setQuery} wide={wide} searchRequest={searchRequest} refreshRequest={refreshRequest}
+          {!archiveMode ? <SearchScreen value={query} setValue={setQuery} wide={wide} searchRequest={searchRequest} refreshRequest={refreshRequest}
             favorites={favoriteState.items} favoritesReady={favoriteState.ready}
-            onFavorite={toggleFavorite} /> : <NordicArchiveScreen key={city} city={city} value={query} setValue={setQuery} wide={wide} searchRequest={searchRequest} refreshRequest={refreshRequest}/>}
+            onFavorite={toggleFavorite} /> : <NordicArchiveScreen key={city} city={city} value={query} setValue={setQuery} wide={wide} searchRequest={searchRequest} refreshRequest={refreshRequest} favorites={favoriteState.items} favoritesReady={favoriteState.ready} onFavorite={toggleFavorite}/>}
         </View>
-        {tab === "matlyst" && city !== "Oslo" ? <NordicMatlystScreen key={city} city={city} wide={wide} onPick={navigateToSearch}/> : null}
-        {tab === "matlyst" && city === "Oslo" ? (
+        {tab === "matlyst" && archiveMode ? <NordicMatlystScreen key={city} city={city} wide={wide} onPick={navigateToSearch}/> : null}
+        {tab === "matlyst" && !archiveMode ? (
           <MatlystScreen wide={wide} featured={featured} loading={loadingFeatured} error={featuredError}
             retry={() => void refreshFeatured()} onPick={navigateToSearch} />
         ) : null}
