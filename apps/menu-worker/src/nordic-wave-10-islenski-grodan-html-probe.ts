@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
-import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine,grodanCaviarLine,grodanEscargotLine} from "./nordic-grodan-price-layout.js";
+import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine,grodanCaviarLine,grodanEscargotLine,grodanLunchJoinedPrice} from "./nordic-grodan-price-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -162,9 +162,10 @@ function grodanLunch(bs:Block[],menu:Menu,iso:string){
  const items=menu.items.map((r,i)=>{
   const b=find(names[i]!);
   const priced=i>=4;
-  const value=priced?Number(/^(\d+)\s*kr$/u.exec(b.lines[0]??"")?.[1]):195;
+  const joined=priced?grodanLunchJoinedPrice(b.lines[0]??"",r.name):null;
+  const value=priced?Number(/^(\d+)\s*kr$/u.exec(joined?.price??b.lines[0]??"")?.[1]):195;
   if(value*100!==r.priceMinor)fail("Changed lunch price");
-  const title=(b.lines[priced?1:0]??"").replace(/^:\s*/u,"");
+  const title=(joined?.title??b.lines[priced?1:0]??"").replace(/^:\s*/u,"");
   if(!title.startsWith(norm(r.name)+" "))fail("Changed lunch item");
   return {...r,sourceTitle:title,weekday:i<5?i+1:null,localStart:"11:00",localEnd:"14:00",sourceDeclaredWeek:50,validFrom:menu.validFrom,validUntil:menu.validUntil,activationBlocked:"weekly-lunch-service-days-unverified"};
  });
