@@ -64,3 +64,27 @@ export function verifySturehofRows(lines:readonly string[],rows:readonly Stureho
  }
  return rows;
 }
+
+export type SturehofRevision={status:string;publication:string;activationAllowed:boolean;readerVerifiedAdded:number;restaurantSlug:string;currency:string;source:string;service:string;sourceDeclaredMenuDate:string;validFrom:string;validUntil:string;baselinePath:string;baselineBlobSha:string;previousDate:string;historicalOffers:number;currentOffers:number;matchingOffers:number;absentOffers:number;newOffers:number;items:SturehofRow[]};
+export function verifySturehofRevision(report:SturehofRevision,baseline:readonly SturehofRow[],baselineSha:string,headingText:string,observedAt:string,food:readonly string[]){
+ if(report.status!=="dated-menu-revision-candidate-not-reader-proof"||report.publication!=="none"||report.activationAllowed!==false||report.readerVerifiedAdded!==0||report.restaurantSlug!=="sturehof-stureplan-stockholm"||report.currency!=="SEK"||report.source!=="https://sturehof.com/meny/"||report.service!=="a-la-carte"||report.baselinePath!=="docs/nordic-wave-6-sturehof-review-2026-12-07.json"||report.baselineBlobSha!==baselineSha||report.previousDate!=="2026-12-07")throw Error("Invalid dated revision identity");
+ const day=sturehofObservationDay(headingText,observedAt,report.sourceDeclaredMenuDate);
+ if(report.validFrom!==day||report.validUntil!==day||day<=report.previousDate)throw Error("Invalid revision date scope");
+ const key=(r:SturehofRow)=>JSON.stringify([r.section,r.name,r.portion??null]);
+ const old=new Map(baseline.map(r=>[key(r),r]));
+ const current=new Map(report.items.map(r=>[key(r),r]));
+ if(baseline.length!==51||old.size!==51||report.items.length!==52||current.size!==52||report.historicalOffers!==51||report.currentOffers!==52)throw Error("Invalid dated revision counts");
+ const matches=report.items.filter(r=>old.get(key(r))?.priceMinor===r.priceMinor&&(old.get(key(r))?.note??null)===(r.note??null));
+ const absent=baseline.filter(r=>!current.has(key(r)));
+ const added=report.items.filter(r=>!old.has(key(r)));
+ if(matches.length!==46||absent.length!==5||added.length!==6||report.matchingOffers!==46||report.absentOffers!==5||report.newOffers!==6)throw Error("Dated revision delta mismatch");
+ // Preserve the separate evening service. Only its exact heading, dish,
+ // stated service time and single amount may be removed from ordinary scope.
+ const silver=food.filter(s=>/silvervagn|flamberingsvagnen/u.test(norm(s)));
+ if(silver.length!==1||!/^\s*-\s*silvervagn\s*-\s*från flamberingsvagnen ikväll 17-22 cognacsflamberad oxfilé,? /u.test(norm(silver[0]!))||[...norm(silver[0]!).matchAll(amount)].map(m=>Number(m[1])*100).join(",")!=="74500")throw Error("Evening service changed");
+ const regular=food.filter(s=>s!==silver[0]);
+ verifySturehofRows(regular,report.items);
+ const crayfish=regular.filter(s=>norm(s).startsWith("5 x havskräftor"));
+ if(crayfish.length!==1||!report.items.some(r=>r.name==="5 x havskräftor"&&r.portion==="5 pcs"&&r.priceMinor===33500))throw Error("Crayfish serving changed");
+ return {status:"dated-candidate-matches-source-not-published",sourceDeclaredMenuDate:day,validFrom:day,validUntil:day,ordinaryCandidates:52,matchingHistoricalOffers:46,newOffers:6,absentOffers:5,heldEveningOffers:1,publication:"none",activationAllowed:false,readerVerifiedAdded:0} as const;
+}
