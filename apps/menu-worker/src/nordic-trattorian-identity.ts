@@ -14,7 +14,10 @@ export function trattorianContactAnchors(anchors:readonly ContactAnchor[]):boole
 export function trattorianAddressAnchor(anchors:readonly ContactAnchor[]):boolean{
  const norm=(s:string)=>s.normalize("NFKC").toLowerCase().replace(/,/gu," ").replace(/\s+/gu," ").trim();
  const exact="norr mälarstrand kajplats 464 112 20 stockholm";
- const matching=anchors.filter(a=>norm(a.text)===exact);
+ // Actual DOM text in run 48580010349 joins the berth and postcode.
+ // Accept that exact complete label only with the separate exact map query.
+ const joinedLabel="norr mälarstrand kajplats 464112 20 stockholm";
+ const matching=anchors.filter(a=>[exact,joinedLabel].includes(norm(a.text)));
  if(matching.length!==1)return false;
  try{
   const u=new URL(matching[0]!.href);
