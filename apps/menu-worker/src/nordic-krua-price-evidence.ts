@@ -7,6 +7,6 @@ export function kruaReviewedPriceMatches(block:string,expectedCount:number){
  return matches;
 }
 export function kruaHeld42(block:string){
- if(!/^42 noodles with shrimps kr\. 380 0$/u.test(block))throw new Error("Held price changed; review separately");
+ if(!/^42 noodles with shrimps kr\. 380 0$/u.test(block))throw new Error("Held price changed; review separately: "+JSON.stringify({sourceNumber:"42",block:block.slice(0,320),blockLength:block.length,activationAllowed:false}));
  return {sourceNumber:"42",sourceTitle:"Noodles with shrimps",observedPriceText:"380 0",reason:"malformed-price-spacing",activationAllowed:false as const};
 }
