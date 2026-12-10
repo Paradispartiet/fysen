@@ -25,6 +25,9 @@ export function trattorianIdentity(foodLines:readonly string[],landingText:strin
  // Permit that specific adjacency only, not arbitrary prefixed mailboxes.
  const combined=/(?<!\d)08\s*[-/]?\s*684\s*238\s*70\s*reservation@trattorian\.se(?![a-z0-9.-])/u;
  const hasContact=(s:string)=>phone.test(s)&&(email.test(s)||combined.test(s));
- if((hasContact(landing)||trattorianContactAnchors(anchors))&&hasContact(food))return "matching-pdf-contact-and-official-address-link" as const;
+ // Official footer may join the next PR heading and its exact distinct
+ // e-mail with the reservation address. Do not permit arbitrary suffixes.
+ const joinedFooter=/(?<!\d)08\s*[-/]?\s*684\s*238\s*70\s*reservation@trattorian\.se\s*pr\s*&\s*market\s*marknad@gastrohospitality\.se(?![a-z0-9.-])/u;
+ if((hasContact(landing)||trattorianContactAnchors(anchors)||joinedFooter.test(landing))&&hasContact(food))return "matching-pdf-contact-and-official-address-link" as const;
  return null;
 }
