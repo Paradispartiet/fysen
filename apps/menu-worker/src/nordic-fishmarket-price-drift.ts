@@ -37,5 +37,5 @@ export function fishRevisionEvidence(report:FishRevision,rows:readonly (Reviewed
   require(baseline.publishEligible===false&&r.publishEligible===false&&r.note===(baseline.note??null)&&r.reviewedPriceMinor===baseline.priceMinor&&r.observedPriceMinor===amount,"Revision evidence differs from source or baseline");
   require(r.status===(amount===baseline.priceMinor?"amount-matches":"price-revision-candidate"),"Incorrect revision classification");
  }
- return {status:"candidate-matches-machine-diagnostic-not-published",reviewed:52,matchingAmounts:diagnostic.matchingAmounts,changedAmounts:diagnostic.changedAmounts,readerVerifiedAdded:0,activationAllowed:false,publication:"none"} as const;
+ return {status:"candidate-matches-machine-diagnostic-not-published",sourceMatchesCandidate:true,reviewed:52,matchingAmounts:diagnostic.matchingAmounts,changedAmounts:diagnostic.changedAmounts,readerVerifiedAdded:0,activationAllowed:false,publication:"none"} as const;
 }
