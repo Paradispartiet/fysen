@@ -315,20 +315,26 @@ function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
 }) {
   const [page,setPage]=useState<ArchivedRestaurantPage|null>(null);
   const [loading,setLoading]=useState(true);
-  const [error,setError]=useState(false);
+  const [error,setError]=useState<string|null>(null);
+  const snapshot=useRef<string|null>(null);
   const current=useRef<AbortController|null>(null);
   const run=useCallback(async(offset=0)=>{
     current.current?.abort();
     const controller=new AbortController();
     current.current=controller;
-    setLoading(true);setError(false);
-    if(offset===0)setPage(null);
+    setLoading(true);setError(null);
+    if(offset===0){setPage(null);snapshot.current=null;}
     try{
       const next=await loadArchivedRestaurant(city,restaurant.slug,offset,controller.signal);
       if(!controller.signal.aborted){
+        if(offset>0&&snapshot.current!==next.snapshotId){
+          setPage(null);snapshot.current=null;
+          setError("Menyarkivet er endret. Last hele menyen på nytt.");return;
+        }
+        snapshot.current=next.snapshotId;
         setPage(previous=>offset===0?next:previous?{...next,items:[...previous.items,...next.items]}:next);
       }
-    }catch{if(!controller.signal.aborted)setError(true);}
+    }catch{if(!controller.signal.aborted)setError("Kunne ikke hente restaurantmenyen.");}
     finally{if(!controller.signal.aborted)setLoading(false);}
   },[city,restaurant.slug]);
   useEffect(()=>{void run();return ()=>current.current?.abort();},[run]);
@@ -343,7 +349,7 @@ function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
       <SectionHeading kicker={city.toLocaleUpperCase("nb-NO")+" • MENYARKIV"} title={identity.name} intro={identity.address}/>
       <Pill label="Veibeskrivelse ↗" onPress={()=>void openExternal(restaurantDirectionsUrl(Platform.OS,{...identity,address:identity.address+", "+city,latitude:null,longitude:null}))}/>
       <Text style={styles.footerNote}>Registrerte menyopplysninger. Retter, priser og serveringstider kan ha endret seg. Kontroller restaurantens egen meny.</Text>
-      {error?<View style={styles.notice}><Text style={styles.noticeText}>Kunne ikke hente restaurantmenyen.</Text>
+      {error?<View style={styles.notice}><Text style={styles.noticeText}>{error}</Text>
         <PrimaryButton label="Prøv igjen" onPress={()=>void run(page?.nextOffset??0)}/></View>:null}
       {loading?<ActivityIndicator color={colors.green}/>:null}
       {page?<Text style={styles.resultsLabel}>Viser {page.items.length} av {page.count} registrerte menyoppføringer</Text>:null}
