@@ -36,7 +36,16 @@ function bastardPanelDiagnostic(html:string,visible:readonly string[]){
   if(!labels.has(label))return [];
   const id=$(e).attr("aria-controls");
   const target=id?$("[id]").filter((_,node)=>$(node).attr("id")===id):null;
-  return [{label,tag:e.tagName,hasControl:Boolean(id),targets:target?.length??0,role:target?.attr("role")??null,selected:$(e).attr("aria-selected")??null,expanded:$(e).attr("aria-expanded")??null,dataAttributes:Object.keys(e.attribs??{}).filter(k=>k.startsWith("data-")).slice(0,10),
+  // data-tab is actually present on the official controls. Record only
+  // exact target candidates, never treat hidden content as approved food.
+  const tab=$(e).attr("data-tab");
+  const keys=["id","data-tab","data-tab-content","data-panel","data-content"];
+  const candidates=tab?$("section,div,article,[role='tabpanel']").toArray().flatMap(node=>{
+   const matched=keys.filter(k=>$(node).attr(k)===tab||k==="id"&&$(node).attr(k)===tab.replace(/^#/u,""));
+   if(!matched.length)return [];
+   return [{tag:node.tagName,matched,headings:$(node).find("h2,h3,h4").toArray().slice(0,6).map(h=>norm($(h).text()).slice(0,100)),hidden:$(node).is("[hidden],[aria-hidden='true'],.w-condition-invisible"),class:($(node).attr("class")??"").slice(0,120)}];
+  }).slice(0,6):[];
+  return [{label,tag:e.tagName,tabValue:tab?.slice(0,100)??null,panelCandidates:candidates,hasControl:Boolean(id),targets:target?.length??0,role:target?.attr("role")??null,selected:$(e).attr("aria-selected")??null,expanded:$(e).attr("aria-expanded")??null,dataAttributes:Object.keys(e.attribs??{}).filter(k=>k.startsWith("data-")).slice(0,10),
    hidden:target?.is("[hidden],[aria-hidden='true'],.w-condition-invisible")??false,
    headings:target?.find("h2,h3,h4").length??0}];
  }).slice(0,20);
