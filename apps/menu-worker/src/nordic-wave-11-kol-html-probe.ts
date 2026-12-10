@@ -3,6 +3,7 @@ import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 import { kolDinnerCount } from "./nordic-kol-dinner-count.js";
+import { kolDishHeadingMatches } from "./nordic-kol-dish-heading.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;items:Row[]};
@@ -34,10 +35,6 @@ function heading(row:Row):string{
   if(row.section==="Sides"&&row.name==="Canadian lobster")return "canadian lobster 130g";
   return norm(row.name);
 }
-function matchesHeading(actual:string,expected:string){
-  const a=actual.replace(/★/gu,"").replace(/(\d+)\s+g\b/gu,"$1g").trim();
-  return a===expected||[" vg"," v"," gf"," lf","vg","gf","lf"].some(b=>a===expected+b)||(["icelandic burrata cheese","truffle parmesan fries"].includes(expected)&&a===expected+"v");
-}
 function parse(html:string,menu:Menu){
   const all=norm(extractHtmlVisibleText(html));
   if(!all.includes("skólavörðustígur 40")||!all.includes("101 reykjavík"))fail("Restaurant identity changed");
@@ -65,7 +62,7 @@ function parse(html:string,menu:Menu){
     if(b.level!==4||sectionIndex<0)fail("Unexpected menu heading");
     const rows=menu.items.filter(r=>r.section===sections[sectionIndex]);
     const row=rows[sectionRow++];
-    if(!row||!matchesHeading(b.title,heading(row)))throw new Error("Changed dish or portion: "+b.title);
+    if(!row||!kolDishHeadingMatches(b.title,heading(row)))throw new Error("Changed dish or portion: "+b.title);
     const prices=b.lines.flatMap(line=>{
       const p=/^(\d{1,3}(?:\.\d{3})*|\d{1,5})\s*kr\.?$/u.exec(line);
       return p?[Number(p[1]!.replace(/\./gu,""))*100]:[];
