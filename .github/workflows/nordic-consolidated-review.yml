@@ -8,6 +8,11 @@ on:
       - "scripts/nordic-priority-*.mjs"
       - "scripts/nordic-reader-backlog-reconciliation.mjs"
       - "scripts/nordic-source-revision-audit.mjs"
+      - "scripts/nordic-islenski-held-diagnostic-audit.mjs"
+      - "docs/islenski-barinn-price-diagnostic-*.json"
+      - "apps/menu-worker/src/nordic-grodan-*.ts"
+      - "apps/menu-worker/src/nordic-kol-dinner-count*.ts"
+      - "apps/menu-worker/src/nordic-palaegade-held-cake*.ts"
       - "scripts/nordic-reader-delta-audit.mjs"
       - "docs/nordic-reader-delta-*.json"
       - "docs/nordic-source-revision-candidates-*.json"
@@ -91,6 +96,8 @@ jobs:
           run_inventory manual-reader-backlog.json node scripts/nordic-reader-backlog-reconciliation.mjs
           node scripts/nordic-source-revision-audit.mjs --self-test || status=1
           run_inventory source-revision-audit.json node scripts/nordic-source-revision-audit.mjs
+          node scripts/nordic-islenski-held-diagnostic-audit.mjs --self-test || status=1
+          run_inventory islenski-held-diagnostic.json node scripts/nordic-islenski-held-diagnostic-audit.mjs
           node scripts/nordic-reader-delta-audit.mjs --self-test || status=1
           run_inventory reader-delta-audit.json node scripts/nordic-reader-delta-audit.mjs
           exit "$status"
