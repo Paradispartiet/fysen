@@ -49,7 +49,14 @@ function bastardPanelDiagnostic(html:string,visible:readonly string[]){
    hidden:target?.is("[hidden],[aria-hidden='true'],.w-condition-invisible")??false,
    headings:target?.find("h2,h3,h4").length??0}];
  }).slice(0,20);
- return {controls,rawFoodHeadings:$("h3").length,visibleFoodHeadings:visible.filter(l=>l.startsWith("fysenheading3 ")).length,
+ // Report bounded ancestry of known food headings to locate the actual
+ // panel mechanism. Never activate or approve invisible price nodes.
+ const knownHeadings=new Set(["the bastard of louisiana","goat cheese and pears","wings - korean bbq","fries","hot caramel cinnamon roll","cocktails on draft"]);
+ const ancestry=$("h2,h3,h4").toArray().flatMap(h=>{
+  const title=norm($(h).text());if(!knownHeadings.has(title))return [];
+  return [{title,ancestors:$(h).parents().toArray().slice(0,7).map(n=>({tag:n.tagName,id:($(n).attr("id")??"").slice(0,100),class:($(n).attr("class")??"").slice(0,160),hidden:$(n).is("[hidden],[aria-hidden='true'],.w-condition-invisible"),data:Object.entries(n.attribs??{}).filter(([k])=>/^data-(?:tab|panel|content|w-tab|category|menu)/u.test(k)).slice(0,6).map(([k,v])=>[k,v.slice(0,100)])}))}];
+ }).slice(0,12);
+ return {ancestry,controls,rawFoodHeadings:$("h3").length,visibleFoodHeadings:visible.filter(l=>l.startsWith("fysenheading3 ")).length,
   visibleDrinkBoundaries:visible.filter(l=>l.startsWith("fysenheading2 ")&&l.includes("cocktail")).map(l=>l.slice(0,100)).slice(0,8)};
 }
 function bastard(html:string,menu:Menu){
