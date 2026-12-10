@@ -38,7 +38,7 @@ export async function captureBastardPublicTabs(page:Page):Promise<BastardTabSnap
    const norm=(s:string)=>s.normalize("NFKC").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
    const lines=(document.body?.innerText??"").split("\n").map(norm).filter(Boolean);
    const heads=[...document.querySelectorAll<HTMLElement>("h2,h3,h4")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible").map(n=>norm(n.innerText));
-   return expected.every(t=>lines.includes(t)||heads.includes(t))&&others.every(t=>!heads.includes(t)&&(!/^[23] pcs\\.$/u.test(t)||!lines.includes(t)));
+   return expected.every(t=>lines.includes(t)||heads.includes(t))&&others.every(t=>!heads.includes(t)&&(!/^[23] pcs\.$/u.test(t)||!lines.includes(t)));
   },{expected:[...expected],others},{timeout:8000});
   if(page.url()!==source)throw Error("Bastard tab unexpectedly navigated");
   const captured=await page.evaluate(()=>{
@@ -48,15 +48,17 @@ export async function captureBastardPublicTabs(page:Page):Promise<BastardTabSnap
    // menu container. Retain heading boundaries without modifying the DOM.
    const visible=(n:HTMLElement)=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible"&&!n.closest("[hidden],[aria-hidden='true']");
    const grids=[...document.querySelectorAll<HTMLElement>(".max-w-5xl.mx-auto.px-6.py-16 .grid.md\\:grid-cols-2.gap-3")].filter(visible);
-   const visiblePanelLines=grids.length===1?[...grids[0]!.children].flatMap(card=>{
-    if(!(card instanceof HTMLElement)||!visible(card))return [];
-    const headings=[...card.querySelectorAll<HTMLElement>("h3")].filter(visible);
-    if(headings.length!==1)return [];
-    const heading=headings[0]!.innerText.trim();
-    const lines=card.innerText.split("\n").map(v=>v.trim()).filter(Boolean);
-    if(lines.filter(v=>v===heading).length!==1)return [];
-    return lines.map(v=>v===heading?"fysenheading3 "+v:v);
-   }):[];
+   let visiblePanelLines:string[]=[];
+   if(grids.length===1){
+    const grid=grids[0]!;
+    const headings=[...grid.querySelectorAll<HTMLElement>("h3")].filter(visible).map(h=>h.innerText.trim());
+    const lines=grid.innerText.split("\n").map(v=>v.trim()).filter(Boolean);
+    // Never drop a card or unrecognized text. If heading boundaries cannot
+    // be identified uniquely, the panel cannot be used as priced evidence.
+    if(headings.length&&new Set(headings).size===headings.length&&headings.every(h=>lines.filter(v=>v===h).length===1)){
+     visiblePanelLines=lines.map(v=>headings.includes(v)?"fysenheading3 "+v:v);
+    }
+   }
    return {visibleText,visibleHeadings,visiblePanelLines};
   });
   if(!captured.visibleText||new TextEncoder().encode(captured.visibleText).length>32768||captured.visibleHeadings.length>80||captured.visiblePanelLines.length>400)throw Error("Bastard visible snapshot exceeds bounds");
