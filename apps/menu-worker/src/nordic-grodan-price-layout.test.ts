@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine,grodanCaviarLine} from "./nordic-grodan-price-layout.js";
+import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine,grodanCaviarLine,grodanLunchJoinedPrice,grodanEscargotLine} from "./nordic-grodan-price-layout.js";
 
 describe("Grodan source-specific price grammar",()=>{
  it("price case 1",()=>expect(grodanPriceAmounts("335 / 425 kr","30 g|50 g")).toEqual([335,425]));
@@ -44,5 +44,31 @@ describe("Swedish sturgeon caviar flattened source line",()=>{
  });
  it("rejects extra prices, changed currency or missing ingredients",()=>{
   for(const text of ["455 kr gräddfil, rödlök, smörstekt brioche, citron 50 kr","455 EUR gräddfil, rödlök, smörstekt brioche, citron","455 kr gräddfil, rödlök, citron","455 kr gräddfil, rödlök, smörstekt brioche, citron 30 g"])expect(grodanCaviarLine(text)).toBeNull();
+ });
+});
+
+describe("Grodan exact source diagnostic from 9 December",()=>{
+ it("handles joined lunch time and four individually priced lunches",()=>{
+  expect(grodanLunchService(["195 krserveras vardagar 11.00-14.00"])).toBe(true);
+  for(const [line,name,price] of [
+   ["225 krboeuf bourguignon med morot","Boeuf Bourguignon",225],
+   ["225 krgnocchi med tomat","Gnocchi",225],
+   ["265 krångad kolja med piperade","Ångad kolja",265],
+   ["295krräksallad med kokt ägg","Räksallad",295]
+  ] as const){
+   const joined=grodanLunchJoinedPrice(line,name);
+   expect(grodanPriceAmounts(joined!.price,"")).toEqual([price]);
+  }
+ });
+ it("rejects changed service or ambiguous price layout",()=>{
+  expect(grodanLunchService(["195 krserveras vardagar 11.00-15.00"])).toBe(false);
+  expect(grodanLunchService(["205 krserveras vardagar 11.00-14.00"])).toBe(false);
+  expect(grodanLunchJoinedPrice("225 krgnocchi extra 50 kr","Gnocchi")).toBeNull();
+  expect(grodanLunchJoinedPrice("225 krgnocchiburger","Gnocchi")).toBeNull();
+  expect(grodanLunchJoinedPrice("225 EUR gnocchi med tomat","Gnocchi")).toBeNull();
+ });
+ it("recognizes the exact escargot layout but rejects changed description",()=>{
+  expect(grodanEscargotLine("195 krroquefort, persilja, surdegsbaguette")).toEqual({price:"195 kr",description:"roquefort, persilja, surdegsbaguette"});
+  expect(grodanEscargotLine("195 krroquefort, persilja, surdegsbaguette 50 kr")).toBeNull();
  });
 });
