@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   proof:
-    if: ${{ github.event.pull_request.head.repo.full_name }} == github.repository
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -24,6 +24,7 @@ jobs:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: team_mV3NpMYd5l7yGmuZkbTf46y8
       VERCEL_PROJECT_ID: prj_sSNtWlPc13Lgr2ws6DdhCfPFtr4E
+      VERCEL_CLI_VERSION: '66.6.0'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,9 +42,10 @@ jobs:
           set -euo pipefail
           test -n "$VERCEL_TOKEN"
           rm -rf .vercel
-          pnpm dlx vercel@latest pull --yes --environment=preview --token="$VERCEL_TOKEN"
-          pnpm dlx vercel@latest build --token="$VERCEL_TOKEN"
-          candidate="$(pnpm dlx vercel@latest deploy --prebuilt --token="$VERCEL_TOKEN" \
+          pnpm dlx "vercel@$VERCEL_CLI_VERSION" pull --yes --environment=preview
+          pnpm dlx "vercel@$VERCEL_CLI_VERSION" build
+          candidate="$(pnpm dlx "vercel@$VERCEL_CLI_VERSION" deploy --prebuilt \
+            --env "NODE_OPTIONS=--experimental-require-module" \
             --meta "fysenVerification=free-archive-api-preview" \
             --meta "fysenSourceSha=${{ github.event.pull_request.head.sha }}")"
           [[ "$candidate" =~ ^https://[a-zA-Z0-9-]+\.vercel\.app$ ]]
@@ -62,7 +64,7 @@ jobs:
             local name="$1" route="$2" status
             local body="$RUNNER_TEMP/${name}.json"
             local headers="$RUNNER_TEMP/${name}.headers"
-            if ! status="$(pnpm dlx vercel@latest curl "$route" --deployment "$PREVIEW_URL" \
+            if ! status="$(pnpm dlx "vercel@$VERCEL_CLI_VERSION" curl "$route" --deployment "$PREVIEW_URL" \
                 --silent --show-error --max-time 60 \
                 --dump-header "$headers" --output "$body" --write-out '%{http_code}')"; then
               echo "::error::${name}: Vercel preview request failed before response validation"
