@@ -4,6 +4,7 @@ import {extractHtmlVisibleText} from "./html-extractor.js";
 import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
 import {splitIskPriceLine,hasSalveSetComponents} from "./nordic-visible-price-layout.js";
 import {saetaPortionMatches} from "./nordic-saeta-portion-evidence.js";
+import {saetaPriceLines} from "./nordic-saeta-price-lines.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={source:string;service:string;items:Row[]};
 type Restaurant={name:string;city:string;currency:string;restaurantSlugCandidate:string;menus:Menu[]};
@@ -21,7 +22,7 @@ function verifySaeta(lines:string[],rows:Row[]){
  const start=lines.indexOf("snacks"),end=lines.findIndex((l,i)=>i>start&&l.startsWith("open 11.30"));
  if(start<0||end<=start||!lines.some(l=>l.includes("dinner menu is served from 17.00"))||!lines.some(l=>l.includes("hafnarstræti 1-3")))fail("Dinner boundaries, service or identity missing");
  let section="",cursor=0;let pending:string[]=[];let addons=0;
- for(const line of lines.slice(start,end)){
+ for(const line of saetaPriceLines(lines.slice(start,end))){
   if(["snacks","small courses","main courses","desserts"].includes(line)){if(pending.length)fail("Unpaired menu text before "+line+": "+pending.slice(-3).join(" | "));section=line;continue;}
   const price=splitIskPriceLine(line);
   if(!price){pending.push(line);continue;}
@@ -42,7 +43,7 @@ function verifySaeta(lines:string[],rows:Row[]){
   if(row.note==="May be shared by two"&&!heading.includes("two to share"))fail("Changed sharing condition");
   cursor++;
  }
- if(cursor!==rows.length||addons!==3)fail("Incomplete Sæta menu");
+ if(cursor!==rows.length||addons!==3||pending.length)fail("Incomplete Sæta menu: "+JSON.stringify({reviewed:cursor,expected:rows.length,addons,pending:pending.slice(0,4)}));
 }
 function verifySalve(lines:string[],rows:Row[]){
  const start=lines.indexOf("alkuruoat"),end=lines.findIndex((l,i)=>i>start&&l.startsWith("vl = vähälaktoosinen"));
