@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractPdfMenu } from "./pdf-extractor.js";
+import { messinnReviewedMenuLink } from "./nordic-messinn-menu-links.js";
 
 type Row = { section: string; name: string; priceMinor: number; page: number; publishEligible: false };
 type Review = { status: string; restaurants: { restaurantSlugCandidate: string; city: string; currency: string; address: string; menus: { service: string; source: string; sourcePage: string; items: Row[] }[] }[] };
@@ -109,7 +110,7 @@ async function main() {
     if (href) menuLinks.add(new URL(href, landing).href);
   });
   const addressMatches = norm($("body").text()).includes(norm("Lækjargata 6b"));
-  if (menuLinks.size !== 1 || !menuLinks.has(menu.source) || !addressMatches) {
+  if (!messinnReviewedMenuLink(menuLinks,menu.source,addressMatches)) {
     const safeLink = (value: string) => {
       const url = new URL(value);
       return url.origin + url.pathname.slice(0, 240);
