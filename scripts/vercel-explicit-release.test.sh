@@ -78,6 +78,13 @@ test "$(grep -Fc -- "$flag" "$workflow")" -eq 1
 printf '%s\n' "$api_job" | grep -F 'deploy --prebuilt --prod --skip-domain' >/dev/null
 printf '%s\n' "$api_job" | grep -F 'verify_archive staged' >/dev/null
 printf '%s\n' "$api_job" | grep -F 'verify_archive public' >/dev/null
+# Native restaurant menus must be verified on staged and public endpoints,
+# not just legacy archive search/browse.
+printf '%s\n' "$api_job" | grep -F '/v1/dishes/archive/restaurant?city=Oslo&slug=$slug' >/dev/null
+printf '%s\n' "$api_job" | grep -F '.restaurant == $identity' >/dev/null
+printf '%s\n' "$api_job" | grep -F '.snapshotId | type == "string" and test("^[0-9a-f]{64}$")' >/dev/null
+printf '%s\n' "$api_job" | grep -F '.nextOffset == (if .count > (.items | length)' >/dev/null
+
 grep -F 'https://fysen.vercel.app/' "$workflow" >/dev/null
 if grep -F 'https://fysen-matsgran-8572s-projects.vercel.app/' "$workflow" >/dev/null; then
   echo "Release verification must use the public Fysen web alias, not the Vercel team alias" >&2
