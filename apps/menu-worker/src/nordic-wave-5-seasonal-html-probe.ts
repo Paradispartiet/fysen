@@ -10,7 +10,7 @@ async function main(){
   try{
    const r=d.restaurants.find(r=>r.restaurantSlugCandidate===slug);
    if(!r||r.currency!==currency||r.menus.some(m=>m.source!==url))throw new Error("Unexpected source identity");
-   const response=await client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
+   const response=await client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024,...(slug==="borgmastarn-stora-nygatan-stockholm"&&url==="https://www.borgmastarn.se/"?{allowedRedirectOrigins:["https://borgmastarn.se"]}:{})});
    if(response.kind!=="content")throw new Error("Source unavailable");
    const services=currency==="DKK"?karla(response.body,r.menus,response.fetchedAt):[{service:"a-la-carte",items:borgmastarn(response.body,r.menus[0]!)}];
    if(currency==="SEK"){
