@@ -21,7 +21,7 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { Map as NativeMap, Camera, GeoJSONSource, Layer, type CameraRef } from "@maplibre/maplibre-react-native";
+import { Map as NativeMap, Camera, GeoJSONSource, Layer, Marker, type CameraRef } from "@maplibre/maplibre-react-native";
 import { loadRestaurantMap, restaurantMapGeoJSON, searchMapRestaurants, MAP_STYLE, type MapRestaurant } from "./src/restaurant-map";
 import { loadFeatured, searchDishes, searchArchivedCity, loadArchivedMatlyst, loadArchivedRestaurant, type ArchivedRestaurantPage, type ArchivedBrowseDish, nordicCities, type NordicCity, type ArchivedNativeDish, type FeaturedResponse } from "./src/api";
 import { cleanDishName, formatPrice, safeHttpsUrl, validateSearchTerm } from "./src/format";
@@ -666,6 +666,7 @@ function RestaurantMapScreen({city,wide,onChooseOslo}:{city:NordicCity;wide:bool
   },[city,attempt]);
   const visible=searchMapRestaurants(rows,query);
   const data=restaurantMapGeoJSON(visible);
+  const focusLogo=query.trim()&&visible.length===1?restaurantAssetUrl(visible[0]?.logo):null;
   function changeQuery(v:string){setQuery(v);setLimit(30);setMatchesAtPoint([]);}
   function zoomTo(row:MapRestaurant){camera.current?.easeTo({center:[row.longitude,row.latitude],zoom:16,duration:350});}
   function rowCard(r:MapRestaurant){
@@ -705,6 +706,11 @@ function RestaurantMapScreen({city,wide,onChooseOslo}:{city:NordicCity;wide:bool
         }}>
           <Layer id="fysen-restaurant-pins" type="circle" paint={{"circle-color":"#28734b","circle-radius":["interpolate",["linear"],["zoom"],10,3,15,6,18,9],"circle-stroke-width":1.5,"circle-stroke-color":"#ffffff"}}/>
         </GeoJSONSource>
+        {focusLogo&&visible[0]?<Marker id={"logo-"+visible[0].slug} lngLat={[visible[0].longitude,visible[0].latitude]} onPress={()=>setSelected(visible[0]!)}>
+          <View style={{backgroundColor:visible[0].logoBacking==="dark"?"#242424":"#f5f2ec",borderRadius:9,padding:4,borderWidth:1,borderColor:"#28734b"}}>
+            <Image source={{uri:focusLogo}} style={{width:42,height:30}} resizeMode="contain" accessibilityLabel={visible[0].name+" – logo"}/>
+          </View>
+        </Marker>:null}
       </NativeMap>
       <Text style={styles.muted}>Kart: OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors</Text>
       {matchesAtPoint.length>0?<View style={{maxHeight:220,padding:8,backgroundColor:colors.paper}}>
