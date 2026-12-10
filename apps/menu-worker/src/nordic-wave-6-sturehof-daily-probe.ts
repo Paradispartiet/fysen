@@ -1,8 +1,9 @@
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
-import {sturehofObservationDay,verifySturehofRows,sturehofHold,type SturehofRow} from "./nordic-sturehof-daily.js";
+import {sturehofObservationDay,verifySturehofRows,sturehofHold,verifySturehofRevision,type SturehofRevision,type SturehofRow} from "./nordic-sturehof-daily.js";
 const slug="sturehof-stureplan-stockholm",source="https://sturehof.com/meny/";
 const norm=(s:string)=>s.normalize("NFKC").replace(/\s+/gu," ").trim().toLowerCase();
 type Menu={service:string;source:string;sourceDeclaredMenuDate:string;validFrom:string;validUntil:string;scope:string;items:SturehofRow[]};
@@ -39,9 +40,16 @@ async function main(){
  }catch(error:unknown){
   // Diagnostic only: preserve current food-panel rows and exact source
   // hash for manual revision, never label these as successful offers.
+  let revisionEvidence:unknown;
+  try{
+   const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-sturehof-daily-revision-2026-12-10.json",import.meta.url),"utf8")) as SturehofRevision;
+   const raw=readFileSync(new URL("../../../docs/nordic-wave-6-sturehof-review-2026-12-07.json",import.meta.url));
+   const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+   revisionEvidence=verifySturehofRevision(revision,m.items,sha,$(headings[0]!).text(),response.fetchedAt,food);
+  }catch(e:unknown){revisionEvidence={status:"dated-revision-held",error:e instanceof Error?e.message:String(e),publication:"none",activationAllowed:false};}
   console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],
    errors:[{restaurantSlug:slug,service:m.service,error:error instanceof Error?error.message:String(error)}],
-   held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,reviewDate:m.sourceDeclaredMenuDate,sourceHeading:norm($(headings[0]!).text()),foodLineCount:food.length,foodLines:food.slice(0,100).map(s=>s.slice(0,300)),diagnosticOnly:true}]}));
+   held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,reviewDate:m.sourceDeclaredMenuDate,sourceHeading:norm($(headings[0]!).text()),revisionEvidence,foodLineCount:food.length,foodLines:food.slice(0,100).map(s=>s.slice(0,300)),diagnosticOnly:true}]}));
   process.exitCode=1;return;
  }
  const items=verifySturehofRows(food,m.items).map(row=>({...row,activationBlocked:sturehofHold,sourceDeclaredMenuDate:day,validFrom:day,validUntil:day}));
