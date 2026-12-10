@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {trattorianIdentity,trattorianContactAnchors} from "./nordic-trattorian-identity.js";
+import {trattorianIdentity,trattorianContactAnchors,trattorianAddressAnchor} from "./nordic-trattorian-identity.js";
 const landing="Norr Mälarstrand, kajplats 464 112 20 Stockholm 08-684 238 70 reservation@trattorian.se";
 const food=["KONTAKT:","TEL: 08/684 238 70","RESERVATION@TRATTORIAN.SE"];
 describe("Trattorian exact official PDF identity",()=>{
@@ -41,3 +41,30 @@ describe("Trattorian official venue-name and postal-address join",()=>{
 });
 
 describe("Trattorian exact joined PR footer boundary",()=>{for(const [landing,link,expected] of [["restaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.sepr & marketmarknad@gastrohospitality.se",true,"matching-pdf-contact-and-official-address-link"],["restaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.se pr & marketmarknad@gastrohospitality.se",true,"matching-pdf-contact-and-official-address-link"],["restaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.sepr & market marknad@gastrohospitality.se",true,"matching-pdf-contact-and-official-address-link"],["restaurang trattoriannorr mälarstrand, kajplats 465 112 20 stockholmreservations 08-684 238 70reservation@trattorian.sepr & marketmarknad@gastrohospitality.se",true,null],["restaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 239 70reservation@trattorian.sepr & marketmarknad@gastrohospitality.se",true,null],["restaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.seother & marketmarknad@gastrohospitality.se",true,null],["restaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.sepr & marketmarknad@gastrohospitality.se.invalid",true,null],["restaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.sepr & marketother@gastrohospitality.se",true,null],["restaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.sepr & marketmarknad@gastrohospitality.se",false,null]] as const)it(landing,()=>expect(trattorianIdentity(["kontakt:","tel: 08/684 238 70","reservation@trattorian.se"],landing,link)).toBe(expected));});
+
+describe("Trattorian exact official postal map anchor",()=>{
+ const map={href:"https://www.google.com/maps/search/?api=1&query=Norr+M%C3%A4larstrand%2C+kajplats+464%2C+112+20+Stockholm",text:"Norr Mälarstrand, kajplats 464 112 20 Stockholm"};
+ const flat="contactrestaurang trattoriannorr mälarstrand, kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.seopening hours";
+ const contact=[{href:"tel:+46868423870",text:"08-684 238 70"},{href:"mailto:reservation@trattorian.se",text:"reservation@trattorian.se"}];
+ it("accepts the exact observed anchor and separate PDF contact",()=>{
+  expect(trattorianAddressAnchor([map])).toBe(true);
+  expect(trattorianIdentity(food,flat,true,[map,...contact])).toBe("matching-pdf-contact-and-official-address-link");
+  expect(trattorianIdentity(food,flat,true,contact)).toBeNull();
+ });
+ it("rejects wrong map targets, duplicate addresses and altered query",()=>{
+  for(const anchor of [
+   {...map,text:map.text.replace("464","465")},
+   {...map,href:map.href.replace("464","465")},
+   {...map,href:map.href.replace("www.google.com","example.com")},
+   {...map,href:map.href.replace("https:","http:")},
+   {...map,href:map.href+"&query=other"},
+   {...map,href:map.href+"&other=1"},
+   {...map,href:map.href+"#other"},
+   {...map,href:"not a url"}
+  ])expect(trattorianAddressAnchor([anchor])).toBe(false);
+  expect(trattorianAddressAnchor([map,map])).toBe(false);
+  expect(trattorianIdentity(food,flat,false,[map,...contact])).toBeNull();
+  expect(trattorianIdentity(["kajplats 465",...food],flat,true,[map,...contact])).toBeNull();
+  expect(trattorianIdentity(["reservation@trattorian.se"],flat,true,[map,...contact])).toBeNull();
+ });
+});
