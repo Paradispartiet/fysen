@@ -6,7 +6,7 @@ import {loadArchivedRestaurant} from "../src/api.ts";
 const restaurant={name:"Test restaurant",slug:"test-oslo",address:"Testgate 1",city:"Oslo"};
 const item={name:"Ramen",normalizedName:"ramen",priceMinor:15000,priceMaxMinor:null,priceKind:"exact",currency:"NOK",
   restaurant,menu:{sourceUrl:"https://example.org/menu",observedAt:"2026-12-01"}};
-const response={source:"verified-menu-archive",realtime:false,restaurant,count:1,items:[item],nextOffset:null};
+const response={source:"verified-menu-archive",realtime:false,snapshotId:"a".repeat(64),restaurant,count:1,items:[item],nextOffset:null};
 
 test("native restaurant opens exact verified identity and keeps price and provenance",async t=>{
   t.mock.method(globalThis,"fetch",async url=>{
@@ -20,6 +20,7 @@ test("native restaurant opens exact verified identity and keeps price and proven
   const page=await loadArchivedRestaurant("Oslo","test-oslo");
   assert.equal(page.restaurant.name,restaurant.name);
   assert.deepEqual(page.items,[item]);
+  assert.equal(page.snapshotId,"a".repeat(64));
   assert.equal(page.nextOffset,null);
 });
 test("native restaurant refuses wrong identity, mixed rows, malformed prices, and inconsistent paging",async t=>{
@@ -30,6 +31,7 @@ test("native restaurant refuses wrong identity, mixed rows, malformed prices, an
     {...response,items:[{...item,currency:"EUR"}]},
     {...response,items:[{...item,menu:{...item.menu,observedAt:"not-a-date"}}]},
     {...response,realtime:true},
+    {...response,snapshotId:"invalid"},
     {...response,count:2,nextOffset:null},
     {...response,count:2,nextOffset:2},
     {...response,count:2,nextOffset:0,items:[]},
@@ -54,6 +56,8 @@ test("restaurant detail can be opened, paginated and closed without inventing av
   assert.match(screen,/Meny sist registrert/);
   assert.match(screen,/formatPrice\(dish\)/);
   assert.match(screen,/controller.signal.aborted/);
+  assert.match(screen,/snapshot.current!==next.snapshotId/);
+  assert.match(screen,/Last hele menyen på nytt/);
   assert.match(screen,/onClose/);
   assert.match(app,/setSelectedRestaurant\(dish.restaurant\)/);
   assert.match(app,/onRequestClose=\{\(\)=>setSelectedRestaurant\(null\)\}/);
