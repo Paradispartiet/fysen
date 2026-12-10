@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
 import {rostHoursDiagnostic} from "./nordic-held-source-diagnostics.js";
+import {kajsaTitleMatches} from "./nordic-kajsa-title.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
@@ -141,7 +142,12 @@ function kajsa(html:string,m:Menu){
  const rows=m.items.filter(r=>r.section==="Meny");
  const groups=[...new Set(rows.map(r=>r.name))];
  const held=["Mini fish'n fhips","Strömmingsknäcke"];
- const anchors=[...groups,...held].map(name=>({name,pos:title(regular,name==="Laxfjäril"?"Laxfjäril (Stekt eller Kokt)":name)})).sort((a,b)=>a.pos-b.pos);
+ const anchors=[...groups,...held].map(name=>{
+  const expected=norm(name==="Laxfjäril"?"Laxfjäril (Stekt eller Kokt)":name);
+  const hits=regular.flatMap((v,i)=>kajsaTitleMatches(v,expected)?[i]:[]);
+  if(hits.length!==1)fail("Missing or ambiguous Kajsa title: "+JSON.stringify({name,expected,matches:hits.length}));
+  return {name,pos:hits[0]!};
+ }).sort((a,b)=>a.pos-b.pos);
  const out=[];
  const price=/(\d+)\s*:\s*-\s*kr\b/gu;
  for(const [i,a] of anchors.entries()){
