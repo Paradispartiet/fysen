@@ -31,7 +31,7 @@ export function reconcileBastardSection(rows:readonly Row[],section:string,price
 }
 // Complete visible food stream only. Do not call on a hidden panel.
 export function reconcileBastardInventory(rows:readonly Row[],priced:readonly Priced[]){
- if(priced.length!==29)fail("Incomplete Bastard inventory");
+ if(priced.length!==29||priced.some((p,i)=>!Number.isSafeInteger(p.position)||p.position<0||i>0&&p.position<=priced[i-1]!.position))fail("Incomplete or unordered Bastard inventory");
  let cursor=0;
  return sections.flatMap((section,i)=>{
   const count=counts[i]!;
