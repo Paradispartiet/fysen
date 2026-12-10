@@ -8,7 +8,8 @@ export function summarizeHeldRevisions(records){
  for(const {file,data} of records){
   if(!/^diagnostic-wave-\d+-probe-\d+\.json$/u.test(file))continue;
   for(const h of Array.isArray(data.held)?data.held:[]){
-   const e=h?.revisionEvidence??h?.candidateEvidence??h?.summary;
+   const flat=h?.diagnosticOnly===true&&["candidateRows","ordinaryCandidates","candidateOffers"].some(k=>Number.isSafeInteger(h[k]));
+   const e=h?.revisionEvidence??h?.candidateEvidence??h?.summary??(flat?h:null);
    if(!e||typeof e!=="object"||Array.isArray(e))continue;
    const slug=h.restaurantSlug,service=h.service,source=h.sourceUrl,digest=h.rawSha256;
    if(typeof slug!=="string"||typeof service!=="string"||typeof source!=="string"||!/^https:\/\//u.test(source)||!(/^[0-9a-f]{64}$/u.test(digest??"")))continue;
