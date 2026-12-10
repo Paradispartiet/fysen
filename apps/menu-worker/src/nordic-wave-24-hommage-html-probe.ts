@@ -48,7 +48,7 @@ function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 J
   const lines=blocks.get(norm(sec))!;
   const wanted=[...new Set(rows.flatMap((r,i)=>r.section===sec?[expected[i]!]:[]))];
   const consumed=new Set<number>();
-  for(const label of wanted){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Missing or ambiguous offer: "+label);consumed.add(hits[0]!);}
+  for(const label of wanted){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Missing or ambiguous offer: "+JSON.stringify({section:sec,expected:label,matchingCount:hits.length,observedSection:lines.slice(0,20).map(v=>v.slice(0,220))}));consumed.add(hits[0]!);}
   const exclusions=sec==="Les Plats Principaux"?["canard se tavla","poisson se tavla"]:sec==="Les Desserts"?["ktc - kaffe, tryffel, cognac 160 kr"]:[];
   for(const label of exclusions){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Changed excluded offer");consumed.add(hits[0]!);}
   need(consumed.size===lines.length,"Unreviewed food row: "+sec);
