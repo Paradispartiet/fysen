@@ -28,7 +28,7 @@ function verifySaeta(lines:string[],rows:Row[]){
   if(price.heading)pending.push(price.heading);
   const heading=pending.join(" ");pending=[];
   const minor=price.priceMinor;
-  if(/\d[\d.]*\s*kr\.?/u.test(heading))fail("Multiple prices in one dish block");
+  if(/\d[\d.]*\s*kr\.?/u.test(heading))fail("Multiple prices in one dish block: "+JSON.stringify({section,rowIndex:cursor,expectedTitle:rows[cursor]?.name,expectedMinor:rows[cursor]?.priceMinor,heading:heading.slice(0,360),observedMinor:minor,priceLine:line.slice(0,180),addOnsSeen:addons}));
   if(section==="main courses"&&cursor===27&&addons<3){
    const add=[["- go crazy and add: bacon",79000],["oyster mushrooms in whiskey sauce",69000],["foie gras",199000]][addons]!;
    if(heading===add[0]&&minor===add[1]){addons++;continue;}
