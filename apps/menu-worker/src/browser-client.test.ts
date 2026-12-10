@@ -172,3 +172,17 @@ describe("browser request budget", () => {
     expect(overflow.budget.networkRequests).toBe(0);
   });
 });
+
+describe("exact Google collection endpoint policy",()=>{
+ const sourceOrigin="https://www.bastard.is";
+ it("blocks only the known measurement endpoint non-fatally, not other /g/ routes",()=>{
+  for(const resourceType of ["fetch","xhr"]){
+   expect(browserRequestDecision({sourceOrigin,requestUrl:"https://www.google.com/g/collect?v=2",resourceType})).toMatchObject({action:"block",fatal:false});
+   for(const path of ["/g/other","/g/collect/extra","/g/collective","/recaptcha/api/siteverify","/maps/embed"]){
+    expect(browserRequestDecision({sourceOrigin,requestUrl:"https://www.google.com"+path,resourceType})).toMatchObject({action:"block",fatal:true});
+   }
+  }
+  expect(browserRequestDecision({sourceOrigin,requestUrl:"https://www.google.com/g/collect",resourceType:"document"})).toMatchObject({action:"block",fatal:true});
+  expect(browserRequestDecision({sourceOrigin,requestUrl:"https://other.example/g/collect",resourceType:"fetch"})).toMatchObject({action:"block",fatal:true});
+ });
+});
