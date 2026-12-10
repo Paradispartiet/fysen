@@ -1,5 +1,6 @@
-import { chromium, type BrowserContext, type Route } from "playwright-core";
+import { chromium, type BrowserContext, type Route, type Page } from "playwright-core";
 import { sha256 } from "@fysen/menu-core";
+import { captureBastardPublicTabs, type BastardTabSnapshot } from "./nordic-bastard-browser-tabs.js";
 import { assertPublicHttpUrl } from "./security.js";
 import {
   HttpMenuClient,
@@ -259,6 +260,18 @@ export class BrowserMenuClient {
   constructor(private readonly httpClient = new HttpMenuClient()) {}
 
   async fetchSource(source: BrowserMenuSource): Promise<RenderedMenuFetch> {
+    return this.renderSource(source);
+  }
+
+  // Only the exact reviewed public menu is eligible for this read-only action.
+  async fetchBastardTabs(source: BrowserMenuSource): Promise<{source:RenderedMenuFetch;tabs:BastardTabSnapshot[]}> {
+    if(source.url!=="https://www.bastard.is/en/menu"||source.sourceSupport!==undefined)throw new Error("Unexpected Bastard public menu source");
+    let tabs:BastardTabSnapshot[]=[];
+    const response=await this.renderSource(source,async page=>{tabs=await captureBastardPublicTabs(page);});
+    return {source:response,tabs};
+  }
+
+  private async renderSource(source: BrowserMenuSource, capture?: (page:Page)=>Promise<void>): Promise<RenderedMenuFetch> {
     const started = Date.now();
     const target = await assertPublicHttpUrl(source.url);
     const support: BrowserMenuSourceSupport = source.sourceSupport ?? {
@@ -323,6 +336,8 @@ export class BrowserMenuClient {
           .catch(() => undefined);
       }
 
+      if (violation.value) throw violation.value;
+      if (capture) await capture(page);
       if (violation.value) throw violation.value;
       const finalUrl = new URL(page.url());
       const allowedDocumentOrigins = new Set([target.origin, ...support.redirectOrigins]);
