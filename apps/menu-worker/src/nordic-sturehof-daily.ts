@@ -86,5 +86,5 @@ export function verifySturehofRevision(report:SturehofRevision,baseline:readonly
  verifySturehofRows(regular,report.items);
  const crayfish=regular.filter(s=>norm(s).startsWith("5 x havskräftor"));
  if(crayfish.length!==1||!report.items.some(r=>r.name==="5 x havskräftor"&&r.portion==="5 pcs"&&r.priceMinor===33500))throw Error("Crayfish serving changed");
- return {status:"dated-candidate-matches-source-not-published",sourceDeclaredMenuDate:day,validFrom:day,validUntil:day,ordinaryCandidates:52,matchingHistoricalOffers:46,newOffers:6,absentOffers:5,heldEveningOffers:1,publication:"none",activationAllowed:false,readerVerifiedAdded:0} as const;
+ return {status:"dated-candidate-matches-source-not-published",sourceMatchesCandidate:true,sourceDeclaredMenuDate:day,validFrom:day,validUntil:day,ordinaryCandidates:52,matchingHistoricalOffers:46,newOffers:6,absentOffers:5,heldEveningOffers:1,publication:"none",activationAllowed:false,readerVerifiedAdded:0} as const;
 }
