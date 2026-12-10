@@ -1,0 +1,137 @@
+[
+  {
+    "id": "smashburger",
+    "original": "Klassisk dobbel smashburger p\u00e5 svart tallerken.png",
+    "originalSha256": "fb1a98fa1ed428f566d0bd3b1338cec663e1b0a3be86fbc0a69315f2f6c0d0dd",
+    "files": [
+      {
+        "file": "smashburger-master-1254.avif",
+        "sha256": "4c020f3ccaa59ee02e23cb2a87ee77d2f5ccdc4bd201a6d77a8a5492fa0c99c9",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaBounds": [
+          48,
+          280,
+          1176,
+          1040
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "file": "smashburger-thumb-512.avif",
+        "sha256": "92c1f69c9a0d513cfbd5a5e28c8019beb6e15766a0296f036484c090f73e1f93",
+        "dimensions": [
+          512,
+          512
+        ],
+        "alphaBounds": [
+          26,
+          120,
+          472,
+          424
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      }
+    ],
+    "largeViewEnabled": false,
+    "activated": false
+  },
+  {
+    "id": "japchae",
+    "original": "Japchae med glassnudler, biff og gr\u00f8nnsaker.png",
+    "originalSha256": "565a60d3f7d01ee4bc89906d660c64bd2eab93746ce670e827bcc329dbe94a11",
+    "files": [
+      {
+        "file": "japchae-master-1254.avif",
+        "sha256": "7136ef19747d9d89a7da1bec60b89d1ef29512e6c1980d15922a1ce6451620a0",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaBounds": [
+          96,
+          104,
+          1136,
+          1138
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "file": "japchae-thumb-512.avif",
+        "sha256": "7df7a6e62376223bd07a2aa70155d2b065ec0fb8163890d873895b9825e95791",
+        "dimensions": [
+          512,
+          512
+        ],
+        "alphaBounds": [
+          48,
+          50,
+          456,
+          464
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      }
+    ],
+    "largeViewEnabled": false,
+    "activated": false
+  },
+  {
+    "id": "bulgogi",
+    "original": "Koreansk bulgogi p\u00e5 svart tallerken.png",
+    "originalSha256": "2f2a854e7db81fd9ea828488968d030081c9b813a4dcd7cd32bffa93fd15e378",
+    "files": [
+      {
+        "file": "bulgogi-master-1254.avif",
+        "sha256": "d231485252116c40cbd23fa1ce56916c959faf84073a2840a9257cc66eabba20",
+        "dimensions": [
+          1254,
+          1254
+        ],
+        "alphaBounds": [
+          80,
+          216,
+          1159,
+          1088
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      },
+      {
+        "file": "bulgogi-thumb-512.avif",
+        "sha256": "2b1ed48eb3796aa9150a2bfcd848353cc172863181a355f1ef2f1c4fce96005d",
+        "dimensions": [
+          512,
+          512
+        ],
+        "alphaBounds": [
+          40,
+          96,
+          465,
+          440
+        ],
+        "alphaExtrema": [
+          0,
+          255
+        ]
+      }
+    ],
+    "largeViewEnabled": false,
+    "activated": false
+  }
+]
