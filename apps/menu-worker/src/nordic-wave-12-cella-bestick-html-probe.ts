@@ -1,3 +1,5 @@
+import {createHash} from "node:crypto";
+import {revisedSwedishRows,type SwedishRevision} from "./nordic-bestick-riche-revision.js";
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
@@ -161,6 +163,18 @@ async function main(){
         }catch(error:unknown){
           errors.push({restaurantSlug:s.slug,service,error:error instanceof Error?error.message:String(error)});
           if(s.currency==="SEK"&&service==="a-la-carte"){
+            let revisionEvidence:unknown;
+            try{
+              const raw=readFileSync(new URL("../../../docs/nordic-wave-12-bestick-review-2026-12-07.json",import.meta.url));
+              const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+              const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json",import.meta.url),"utf8")) as SwedishRevision;
+              const menu=r.menus.find(m=>m.service===service);
+              if(!menu||menu.source!==s.source)throw Error("Missing historical service");
+              const candidate=revisedSwedishRows(revision,"bestick",menu.items,sha,response.fetchedAt);
+              const observed=bestick(response.body,{...menu,items:candidate.items},response.fetchedAt);
+              if(observed.length!==candidate.summary.candidateOffers)throw Error("Incomplete revised source");
+              revisionEvidence={...candidate.summary,sourceMatchesCandidate:true};
+            }catch(e:unknown){revisionEvidence={status:"revision-held",error:e instanceof Error?e.message:String(e),publication:"none",activationAllowed:false};}
             const ls=lines(response.body),observations:object[]=[];
             const sections=["tilltugg","förrätter","varmrätter","desserter","3-rätters","5-rätters","vinpaket"];
             let section="";
@@ -171,7 +185,7 @@ async function main(){
                 observations.push({section,priceText:line,title:ls[i+1]?.slice(0,160)??""});
               }
             }
-            held.push({restaurantSlug:s.slug,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,observationCount:observations.length,observations:observations.slice(0,60)});
+            held.push({restaurantSlug:s.slug,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,revisionEvidence,observationCount:observations.length,observations:observations.slice(0,60)});
           }
         }
       }
