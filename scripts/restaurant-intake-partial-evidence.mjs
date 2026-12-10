@@ -25,14 +25,22 @@ export function partialIntakeEvidence(plan,summary,files){
  for(const row of failed)need(row.path===null&&typeof row.error==="string"&&row.error.length>0&&!byFile.has(row.slug+".json"),"Failed candidate must remain absent");
  return {status:"partial-intake-diagnostic-only",publication:"none",activationAllowed:false,fullBatchPassed:false,requestedCount:expected.length,generatedCount:generated.length,failedCount:failed.length,observedItems:generated.reduce((n,x)=>n+x.observedItemCount,0),generatedSlugs:generated.map(x=>x.slug),failures:failed.map(x=>({slug:x.slug,error:x.error.slice(0,400)}))};
 }
+// pnpm emits an exact command banner and, on failure, an ELIFECYCLE footer.
+// Remove only these recognized lines. Reject all extra JSON or other text.
+export function parseIntakeSummary(raw){
+ const lines=raw.trim().split(/\r?\n/u);
+ if(/^\$ node dist\/index\.js intake:batch \/[^\r\n]+$/u.test(lines[0]??""))lines.shift();
+ if(lines.at(-1)==="[ELIFECYCLE] Command failed with exit code 1.")lines.pop();
+ const result=JSON.parse(lines.join("\n").trim());
+ if(!result||typeof result!=="object"||Array.isArray(result))throw Error("Invalid intake summary object");
+ return result;
+}
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
  const [planPath,summaryPath,directory]=process.argv.slice(2);
  if(!planPath||!summaryPath||!directory)throw Error("Usage: plan summary candidate-directory");
  const load=p=>JSON.parse(readFileSync(p,"utf8"));
  // pnpm may add command banners; exactly one complete summary JSON is required.
- const raw=readFileSync(summaryPath,"utf8"),start=raw.indexOf("{");
- if(start<0)throw Error("Missing intake summary JSON");
- const summary=JSON.parse(raw.slice(start).trim());
+ const summary=parseIntakeSummary(readFileSync(summaryPath,"utf8"));
  const files=readdirSync(directory,{withFileTypes:true}).filter(e=>e.name.endsWith(".json")).map(e=>{
   if(!e.isFile())throw Error("Candidate must be a regular file");
   return {name:e.name,data:load(resolve(directory,e.name))};
