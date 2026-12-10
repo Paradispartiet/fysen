@@ -231,7 +231,18 @@ async function installNetworkPolicy(
 
       if (decision.action === "block") {
         if (decision.fatal) {
-          violation.value ??= new MenuFetchError("BROWSER_REQUEST_BLOCKED", decision.reason);
+          // Report only the path classification for the specific unresolved
+          // Google request. Do not disclose query strings or relax policy.
+          let reason=decision.reason;
+          try{
+            const blocked=new URL(request.url());
+            if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://www.google.com"){
+              const families=["/recaptcha/","/maps/","/search","/gen_204","/g/","/ccm/","/pagead/","/complete/","/url"];
+              const family=families.find(p=>blocked.pathname===p||p.endsWith("/")&&blocked.pathname.startsWith(p));
+              reason+="; request family="+(family??"unclassified")+"; method="+request.method();
+            }
+          }catch{/* Invalid URLs remain blocked. */}
+          violation.value ??= new MenuFetchError("BROWSER_REQUEST_BLOCKED", reason);
         }
         await route.abort("blockedbyclient");
         return;
