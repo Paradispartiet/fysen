@@ -13,3 +13,5 @@ test("rejects authority inflation and caps errors",()=>{
  }
  assert.equal(summarize([rec([{...h,revisionEvidence:{status:"revision-held",publication:"none",activationAllowed:false,error:"x".repeat(600)}}])]).diagnostics[0].error.length,400);
 });
+
+test("recognizes explicit flat seasonal diagnostics but not ordinary held records",()=>{const {revisionEvidence,...base}=h;const flat={...base,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,candidateRows:28};assert.equal(summarize([rec([flat])]).diagnostics[0].counts.candidateRows,28);assert.equal(summarize([rec([{...flat,diagnosticOnly:false}])]).diagnosticCount,0);assert.equal(summarize([rec([{...flat,activationAllowed:true}])]).diagnostics[0].status,"invalid-diagnostic-authority");});
