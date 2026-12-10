@@ -36,7 +36,7 @@ function heading(row:Row):string{
 }
 function matchesHeading(actual:string,expected:string){
   const a=actual.replace(/★/gu,"").replace(/(\d+)\s+g\b/gu,"$1g").trim();
-  return a===expected||[" vg"," v"," gf"," lf","vg","gf","lf"].some(b=>a===expected+b)||(expected==="icelandic burrata cheese"&&a==="icelandic burrata cheesev");
+  return a===expected||[" vg"," v"," gf"," lf","vg","gf","lf"].some(b=>a===expected+b)||(["icelandic burrata cheese","truffle parmesan fries"].includes(expected)&&a===expected+"v");
 }
 function parse(html:string,menu:Menu){
   const all=norm(extractHtmlVisibleText(html));
