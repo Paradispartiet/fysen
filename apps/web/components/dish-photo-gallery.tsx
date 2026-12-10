@@ -80,6 +80,7 @@ export function DishPhotoGallery() {
         </span>
         <span
           className="dishPhotosCover"
+          style={{ backgroundImage: `url("${withPublicBasePath("/dish-images/tom-yum-thumb-512.avif")}")` }}
           role="img"
           aria-label={visualText(locale, "cover")}
         />
