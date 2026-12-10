@@ -16,3 +16,26 @@ export function fishPriceDriftReport(rows:readonly ReviewedRow[],drifts:readonly
  }
  return {reviewed:rows.length,matchingAmounts:rows.length-drifts.length,changedAmounts:drifts.length,drifts,diagnosticOnly:true,activationAllowed:false};
 }
+
+type RevisionRow={section:string;name:string;portion:string|null;note:string|null;reviewedPriceMinor:number;observedPriceMinor:number;status:string;publishEligible:false};
+export type FishRevision={status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;source:string;service:string;currency:string;baselinePath:string;baselineBlobSha:string;baselineOffers:number;observedReviewedOffers:number;amountMatches:number;amountChanges:number;readerVerifiedAdded:number;rows:RevisionRow[]};
+export function fishRevisionEvidence(report:FishRevision,rows:readonly (ReviewedRow&{note?:string})[],drifts:readonly FishPriceDrift[],baselineBlobSha:string){
+ const require=(ok:unknown,message:string)=>{if(!ok)throw new Error(message);};
+ require(report.status==="manual-web-text-comparison-not-reader-proof"&&report.publication==="none"&&report.activationAllowed===false&&report.readerVerifiedAdded===0,"Invalid revision authority");
+ require(report.restaurantSlug==="fiskmarkadurinn-adalstraeti-reykjavik"&&report.source==="https://www.fiskmarkadurinn.is/menu"&&report.service==="dinner"&&report.currency==="ISK","Wrong revision source");
+ require(report.baselinePath==="docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"&&report.baselineBlobSha===baselineBlobSha,"Wrong revision baseline");
+ const diagnostic=fishPriceDriftReport(rows,drifts);
+ require(report.baselineOffers===52&&report.observedReviewedOffers===52&&report.rows.length===52&&report.amountMatches===diagnostic.matchingAmounts&&report.amountChanges===diagnostic.changedAmounts,"Changed revision counts");
+ const key=(r:{section:string;name:string;portion?:string|null})=>JSON.stringify([r.section,r.name,r.portion??null]);
+ const observed=new Map(drifts.map(d=>[key(d),d.observedPriceMinor]));
+ const seen=new Set<string>();
+ for(const r of report.rows){
+  const k=key(r),baseline=rows.find(x=>key(x)===k);
+  if(!baseline||seen.has(k))throw Error("Unknown or duplicate revision identity");
+  seen.add(k);
+  const amount=observed.get(k)??baseline.priceMinor;
+  require(baseline.publishEligible===false&&r.publishEligible===false&&r.note===(baseline.note??null)&&r.reviewedPriceMinor===baseline.priceMinor&&r.observedPriceMinor===amount,"Revision evidence differs from source or baseline");
+  require(r.status===(amount===baseline.priceMinor?"amount-matches":"price-revision-candidate"),"Incorrect revision classification");
+ }
+ return {status:"candidate-matches-machine-diagnostic-not-published",reviewed:52,matchingAmounts:diagnostic.matchingAmounts,changedAmounts:diagnostic.changedAmounts,readerVerifiedAdded:0,activationAllowed:false,publication:"none"} as const;
+}
