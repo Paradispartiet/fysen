@@ -3,6 +3,7 @@ import {vitaReviewedTitleMatches} from "./nordic-vita-title-layout.js";
 describe("Vita visible lunch headings",()=>{
  it("recognizes exact observed repeated headings with joined description nodes",()=>{
   for(const [body,title] of [
+   [" vitas traditionelle burgervitas traditionelle burger 200 g hakket oksekød-bacon-cheddarost-tomat-rødløg-agurk-salat serveres med pommes frites ","vitas traditionelle burger"],
    ["vitas traditionelle burgervitas traditionelle burger200 g hakket oksekød-bacon","vitas traditionelle burger"],
    ["vitas traditionelle burger200 g hakket oksekød-bacon","vitas traditionelle burger"],
    ["skaldyrshotdogskaldyrshotdogskaldyrshotdog med krebs, rejer","skaldyrshotdog"],
