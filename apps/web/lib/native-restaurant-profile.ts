@@ -1,6 +1,6 @@
-import { restaurantVisuals, restaurantCardLogoBackground } from "./restaurant-visuals";
-import { findRestaurantProfileFacts, restaurantProfileFacts } from "./restaurant-profile-facts";
-import { restaurantCoordinateRows } from "./restaurant-coordinate-data";
+import { restaurantVisuals, restaurantCardLogoBackground } from "./restaurant-visuals.ts";
+import { findRestaurantProfileFacts, restaurantProfileFacts } from "./restaurant-profile-facts.ts";
+import { restaurantCoordinateRows } from "./restaurant-coordinate-data.ts";
 
 type Credit = { sourceUrl?: string; photoCredit?: string; photoDate?: string | null; licenseUrl?: string | null; licenseLabel?: string | null; sourceName?: string };
 type Visuals = Credit & {
