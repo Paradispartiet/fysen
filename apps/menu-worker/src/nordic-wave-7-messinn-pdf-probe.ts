@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractPdfMenu } from "./pdf-extractor.js";
-import { messinnReviewedMenuLink } from "./nordic-messinn-menu-links.js";
+import { messinnReviewedMenuLink, messinnMenuLinkStatus } from "./nordic-messinn-menu-links.js";
 
 type Row = { section: string; name: string; priceMinor: number; page: number; publishEligible: false };
 type Review = { status: string; restaurants: { restaurantSlugCandidate: string; city: string; currency: string; address: string; menus: { service: string; source: string; sourcePage: string; items: Row[] }[] }[] };
@@ -115,7 +115,9 @@ async function main() {
       const url = new URL(value);
       return url.origin + url.pathname.slice(0, 240);
     };
-    fail("Official menu link or identity changed: " + JSON.stringify({
+    fail("Official menu link or identity held: " + JSON.stringify({
+      linkStatus: messinnMenuLinkStatus(menuLinks,menu.source,addressMatches),
+      activationAllowed: false,
       addressMatches,
       exactReviewedLinkPresent: menuLinks.has(menu.source),
       menuLinkCount: menuLinks.size,
