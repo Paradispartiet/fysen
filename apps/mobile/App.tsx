@@ -32,6 +32,7 @@ import { parseFysenDeepLink } from "./src/deep-link";
 import { descriptionPreview, groupDishMatches } from "./src/search-presentation";
 import { priceProvenanceLabel } from "./src/price-provenance";
 import { restaurantDirectionsUrl } from "./src/directions";
+import { loadNativeProfile, restaurantAssetUrl, type NativeProfile } from "./src/restaurant-profile";
 
 type Tab = "search" | "matlyst" | "favorites";
 
@@ -309,6 +310,43 @@ function SearchScreen({
 }
 
 
+function RestaurantProfileArtwork({profile}:{profile:NativeProfile}) {
+  const [failed,setFailed]=useState<string[]>([]);
+  const logo=profile.logo;
+  const logoUri=restaurantAssetUrl(logo?.path);
+  return <View style={{gap:12,marginBottom:16}}>
+    {logo&&logoUri&&!failed.includes(logo.path)?(
+      logo.path.endsWith(".svg")?<Pill label="Se restaurantlogo ↗" onPress={()=>void openExternal(logoUri)}/>:
+      <Image source={{uri:logoUri}} resizeMode="contain" accessibilityLabel={profile.restaurant.name+" – logo"}
+        style={{width:140,height:65,backgroundColor:logo.background??"transparent",borderRadius:8}}
+        onError={()=>setFailed(old=>[...old,logo.path])}/>
+    ):null}
+    {profile.scenes.map(scene=>{
+      const uri=restaurantAssetUrl(scene.path);
+      if(!uri||failed.includes(scene.path))return null;
+      return <View key={scene.path} style={styles.card}>
+        <Pressable accessibilityRole="imagebutton" accessibilityLabel={scene.label+" – åpne bilde"} onPress={()=>void openExternal(uri)}>
+          <Image source={{uri}} resizeMode="contain" accessibilityLabel={scene.label+" – "+profile.restaurant.name}
+            style={{width:"100%",height:220,borderRadius:12}} onError={()=>setFailed(old=>[...old,scene.path])}/>
+        </Pressable>
+        <Text style={styles.muted}>{scene.label} · {scene.kind==="photo"?"Foto":"Illustrasjon"}{scene.photoDate?" · "+scene.photoDate:""} · {scene.treatment}</Text>
+        <Pill label={scene.credit?"Bildekilde: "+scene.credit+" ↗":"Bildekilde ↗"} onPress={()=>void openExternal(scene.source)}/>
+        {scene.license?<Pill label={(scene.licenseLabel??"Lisens")+" ↗"} onPress={()=>void openExternal(scene.license)}/>:null}
+      </View>;
+    })}
+    {profile.facts?<View style={styles.card}>
+      {profile.facts.cuisine?<Text style={styles.kicker}>{profile.facts.cuisine}</Text>:null}
+      {profile.facts.description?<Text style={styles.description}>{profile.facts.description}</Text>:null}
+      {profile.facts.hours.length?<Text style={styles.dishName}>Oppgitte åpningstider</Text>:null}
+      {profile.facts.hours.map((row,i)=><Text key={i} style={styles.muted}>{row.days}: {row.time}</Text>)}
+      {profile.facts.hoursNote?<Text style={styles.muted}>{profile.facts.hoursNote}</Text>:null}
+      <Text style={styles.freshness}>Profil sist sjekket {profile.facts.checkedAt} · Se kilden for avvik</Text>
+      <Pill label="Profilkilde ↗" onPress={()=>void openExternal(profile.facts?.source)}/>
+      {profile.facts.website?<Pill label="Restaurantens nettside ↗" onPress={()=>void openExternal(profile.facts?.website)}/>:null}
+    </View>:null}
+  </View>;
+}
+
 /** Restaurant details use archive evidence, not guessed live hours or availability. */
 function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
   restaurant:ArchivedNativeDish["restaurant"];city:NordicCity;onClose:()=>void;wide:boolean;
@@ -339,6 +377,15 @@ function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
   },[city,restaurant.slug]);
   useEffect(()=>{void run();return ()=>current.current?.abort();},[run]);
   const identity=page?.restaurant??restaurant;
+  const [profile,setProfile]=useState<NativeProfile|null>(null);
+  const verifiedIdentity=page?.restaurant;
+  useEffect(()=>{
+    setProfile(null);
+    if(!verifiedIdentity)return;
+    const controller=new AbortController();
+    void loadNativeProfile(verifiedIdentity,controller.signal).then(result=>{if(!controller.signal.aborted)setProfile(result);});
+    return ()=>controller.abort();
+  },[verifiedIdentity?.slug,verifiedIdentity?.name,verifiedIdentity?.address,verifiedIdentity?.city]);
   return <SafeAreaView style={styles.safe} edges={["top","bottom","left","right"]}>
     <View style={[styles.header,{justifyContent:"space-between"}]}>
       <Pill label="‹ Tilbake" onPress={onClose}/>
@@ -347,6 +394,7 @@ function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
     <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={()=>void run()}/>}>
       <SectionHeading kicker={city.toLocaleUpperCase("nb-NO")+" • MENYARKIV"} title={identity.name} intro={identity.address}/>
+      {profile&&page?<RestaurantProfileArtwork key={identity.slug} profile={profile}/>:null}
       <Pill label="Veibeskrivelse ↗" onPress={()=>void openExternal(restaurantDirectionsUrl(Platform.OS,{...identity,address:identity.address+", "+city,latitude:null,longitude:null}))}/>
       <Text style={styles.footerNote}>Registrerte menyopplysninger. Retter, priser og serveringstider kan ha endret seg. Kontroller restaurantens egen meny.</Text>
       {error?<View style={styles.notice}><Text style={styles.noticeText}>{error}</Text>
