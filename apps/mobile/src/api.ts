@@ -114,6 +114,7 @@ function validateArchiveRows(rows: ArchivedNativeDish[], city: NordicCity): void
 }
 
 export type ArchivedRestaurantPage = {
+  snapshotId: string;
   restaurant: ArchivedNativeDish["restaurant"];
   count: number;
   items: ArchivedNativeDish[];
@@ -125,7 +126,8 @@ export async function loadArchivedRestaurant(city: NordicCity, slug: string, off
   const params = new URLSearchParams({city,slug,offset:String(offset)});
   const data = await getJson("/v1/dishes/archive/restaurant?"+params.toString(), signal);
   if (!data || typeof data !== "object" || !("source" in data) || data.source !== "verified-menu-archive" ||
-      !("realtime" in data) || data.realtime !== false || !("restaurant" in data) ||
+      !("realtime" in data) || data.realtime !== false || !("snapshotId" in data) ||
+      typeof data.snapshotId !== "string" || !/^[a-f0-9]{64}$/u.test(data.snapshotId) || !("restaurant" in data) ||
       !data.restaurant || typeof data.restaurant !== "object" || !("items" in data) || !Array.isArray(data.items) ||
       !("count" in data) || typeof data.count !== "number" || !Number.isSafeInteger(data.count) || data.count < 1 ||
       data.items.length > 50 || offset+data.items.length > data.count || !("nextOffset" in data) ||
@@ -137,5 +139,5 @@ export async function loadArchivedRestaurant(city: NordicCity, slug: string, off
   validateArchiveRows(data.items, city);
   if (data.items.some(row => row.restaurant.slug !== slug || row.restaurant.name !== restaurant.name ||
       row.restaurant.address !== restaurant.address)) throw new Error("Menytreff fra feil restaurant");
-  return {restaurant,count:data.count,items:data.items,nextOffset:data.nextOffset as number|null};
+  return {restaurant,snapshotId:data.snapshotId,count:data.count,items:data.items,nextOffset:data.nextOffset as number|null};
 }
