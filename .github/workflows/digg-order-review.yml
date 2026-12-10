@@ -31,7 +31,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/digg-review"
-          pnpm --filter @fysen/menu-worker exec tsx src/digg-order-package-probe.ts > "$RUNNER_TEMP/digg-review/report.json"
+          status=0
+          pnpm --filter @fysen/menu-worker exec tsx src/digg-order-package-probe.ts > "$RUNNER_TEMP/digg-review/report.json" || status=$?
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({"status":d.get("status"),"publication":d.get("publication"),"restaurants":[{"restaurantSlug":r.get("restaurantSlug"),"placements":r.get("placements"),"individualOfferCount":r.get("individualOfferCount")} for r in d.get("restaurants",[])],"errors":d.get("errors",[])},ensure_ascii=False))' "$RUNNER_TEMP/digg-review/report.json" || status=1
+          exit "$status"
       - name: Retain review-only evidence
         if: always()
         uses: actions/upload-artifact@v4
