@@ -38,6 +38,11 @@ import { loadNativeProfile, restaurantAssetUrl, type NativeProfile } from "./src
 
 import {loadFoodIndex,loadFoodArticle,foodImageUrl,type FoodIndex,type FoodArticle,type FoodTile,type FoodImage} from "./src/food-knowledge";
 
+import {createMealJournal,type JournalState} from "./src/meal-journal-controller";
+import {journalStorage,localJournalId} from "./src/meal-journal-storage";
+import {localMealDate,sortedMeals,type MealInput} from "./src/meal-journal-model";
+import {getMinMatAvailability,MIN_MAT_WEB_URL,type MinMatAvailability} from "./src/min-mat";
+
 type Tab = "search" | "matlyst" | "favorites" | "lexicon" | "map";
 
 async function openExternal(url: string | null | undefined): Promise<void> {
@@ -874,6 +879,67 @@ function FavoritesScreen({ favorites, ready, onPick, onRemove, wide }: {
   );
 }
 
+function MealJournalScreen({city,wide,state,controller}:{city:NordicCity;wide:boolean;state:JournalState;controller:ReturnType<typeof createMealJournal>}) {
+  const [draft,setDraft]=useState<MealInput>({dish:"",restaurant:"",city,date:localMealDate(),liked:null});
+  const [limit,setLimit]=useState(30);
+  const busy=state.saving||state.loading;
+  async function add(){
+    if(await controller.add(draft)){
+      setDraft({dish:"",restaurant:"",city,date:localMealDate(),liked:null});
+      Keyboard.dismiss();
+    }
+  }
+  return <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]} keyboardShouldPersistTaps="handled">
+    <SectionHeading kicker="PÅ DENNE ENHETEN" title="Matdagbok" intro="Registrer selv det du faktisk har spist. Favoritter og søk registreres aldri automatisk som måltider."/>
+    <Text style={styles.footerNote}>Matdagboken lagres lokalt i appens lagring, uten egen kryptering. Fysen sender ikke dagboken til en server. Enhetsbackup kan inneholde appdata; oppføringene synkroniseres ikke av Fysen.</Text>
+    {state.loading?<ActivityIndicator color={colors.green}/>:null}
+    {state.error?<View style={styles.notice}><Text style={styles.noticeText}>{state.error}</Text>{!state.ready?<PrimaryButton label="Prøv å lese på nytt" onPress={()=>void controller.hydrate()} disabled={busy}/>:null}</View>:null}
+    {state.ready?<><View style={[styles.card,{gap:8}]}>
+      <Text style={styles.dishName}>Nytt måltid</Text>
+      <Text style={styles.muted}>Rett *</Text>
+      <TextInput accessibilityLabel="Rett" value={draft.dish} maxLength={160} editable={!busy} onChangeText={dish=>setDraft(d=>({...d,dish}))} placeholder="Hva spiste du?" placeholderTextColor={colors.soft} style={styles.searchInput}/>
+      <Text style={styles.muted}>Restaurant (valgfritt)</Text>
+      <TextInput accessibilityLabel="Restaurant" value={draft.restaurant} maxLength={160} editable={!busy} onChangeText={restaurant=>setDraft(d=>({...d,restaurant}))} placeholder="Restaurant eller hjemme" placeholderTextColor={colors.soft} style={styles.searchInput}/>
+      <Text style={styles.muted}>By (valgfritt)</Text>
+      <TextInput accessibilityLabel="By" value={draft.city} maxLength={80} editable={!busy} onChangeText={city=>setDraft(d=>({...d,city}))} style={styles.searchInput}/>
+      <Text style={styles.muted}>Dato (ÅÅÅÅ-MM-DD)</Text>
+      <TextInput accessibilityLabel="Måltidsdato" value={draft.date} maxLength={10} editable={!busy} onChangeText={date=>setDraft(d=>({...d,date}))} style={styles.searchInput}/>
+      <View style={styles.actions}>{([["Likte",true],["Likte ikke",false],["Ikke vurdert",null]] as const).map(([label,liked])=><Pressable key={label} accessibilityRole="button" accessibilityState={{selected:draft.liked===liked,disabled:busy}} disabled={busy} style={[styles.pill,draft.liked===liked&&{borderColor:colors.green}]} onPress={()=>setDraft(d=>({...d,liked}))}><Text style={styles.pillText}>{draft.liked===liked?"✓ ":""}{label}</Text></Pressable>)}</View>
+      <PrimaryButton label={state.saving?"Lagrer …":"Lagre måltid"} onPress={()=>void add()} disabled={busy||!draft.dish.trim()}/>
+    </View>
+    <Text style={styles.resultsLabel}>{state.items.length} registrerte måltider</Text>
+    {!state.items.length?<Text style={styles.muted}>Ingen måltider registrert ennå.</Text>:null}
+    {sortedMeals(state.items).slice(0,limit).map(meal=><View key={meal.id} style={styles.card}>
+      <Text style={styles.dishName}>{meal.dish}</Text>
+      <Text style={styles.muted}>{[meal.date,meal.restaurant,meal.city].filter(Boolean).join(" · ")}</Text>
+      {meal.liked!==null?<Text style={styles.description}>{meal.liked?"Likte retten":"Likte ikke retten"}</Text>:null}
+      <Pressable accessibilityRole="button" accessibilityLabel={"Slett "+meal.dish} disabled={busy} style={styles.removeButton} onPress={()=>Alert.alert("Slett måltid?","Oppføringen fjernes fra denne enheten.",[{text:"Avbryt",style:"cancel"},{text:"Slett",style:"destructive",onPress:()=>void controller.remove(meal.id)}])}><Text style={styles.removeText}>Slett oppføring</Text></Pressable>
+    </View>)}
+    {state.items.length>limit?<PrimaryButton label="Vis flere måltider" onPress={()=>setLimit(n=>n+30)}/>:null}
+    {state.items.length?<Pressable accessibilityRole="button" disabled={busy} style={styles.removeButton} onPress={()=>Alert.alert("Slett hele matdagboken?","Alle lokale måltidsoppføringer fjernes. Favoritter og AHA-samlingen endres ikke.",[{text:"Avbryt",style:"cancel"},{text:"Slett alle",style:"destructive",onPress:()=>void controller.clear()}])}><Text style={styles.removeText}>Slett hele matdagboken</Text></Pressable>:null}</>:null}
+  </ScrollView>;
+}
+function PrivateCollectionScreen({wide}:{wide:boolean}) {
+  const [status,setStatus]=useState<MinMatAvailability>("unknown");
+  const [attempt,setAttempt]=useState(0);
+  const [loading,setLoading]=useState(true);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setLoading(true);
+    void getMinMatAvailability(controller.signal).then(value=>{if(!controller.signal.aborted){setStatus(value);setLoading(false);}});
+    return ()=>controller.abort();
+  },[attempt]);
+  return <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}>
+    <SectionHeading kicker="AHA · PRIVAT SAMLING" title="Min mat på nett" intro="Fysens eksisterende private samling av konkrete menyretter. Den er adskilt fra lokale favoritter og matdagboken."/>
+    <View style={styles.notice}>
+      <Text style={styles.noticeText}>{loading?"Kontrollerer pilotstatus …":status==="paused"?"AHA-piloten er pauset.":status==="browser-pilot"?"Piloten er tilgjengelig via Fysens nettside.":"Pilotstatus er ikke bekreftet. Mobilappen aktiverer ikke privat lagring."}</Text>
+      <PrimaryButton label="Åpne Min mat på Fysens nettside ↗" onPress={()=>void openExternal(MIN_MAT_WEB_URL)}/>
+      <Pill label="Kontroller status på nytt" onPress={()=>setAttempt(n=>n+1)}/>
+    </View>
+    <Text style={styles.footerNote}>Innlogging skjer i nettleseren gjennom eksisterende AHA-flyt. Ingen AHA-tokener, private samlinger eller analyser hentes eller lagres av mobilappen. Lokale måltider og favoritter overføres ikke automatisk.</Text>
+  </ScrollView>;
+}
+
 function TabItem({ label, glyph, selected, onPress }: {
   label: string; glyph: string; selected: boolean; onPress: () => void;
 }) {
@@ -891,6 +957,11 @@ function NativeFysen() {
   const wide = isWideLayout(width);
   const [tab, setTab] = useState<Tab>("search");
   const [matlystView,setMatlystView]=useState<"discovery"|"archive">("discovery");
+  const [minMatView,setMinMatView]=useState<"favorites"|"journal"|"private">("favorites");
+  const [journal,setJournal]=useState<JournalState>({ready:false,loading:false,saving:false,items:[],error:null});
+  const journalController=useRef<ReturnType<typeof createMealJournal>|null>(null);
+  if(!journalController.current)journalController.current=createMealJournal(journalStorage,setJournal,localJournalId);
+  useEffect(()=>{if(tab==="favorites"&&minMatView==="journal")void journalController.current?.hydrate();},[tab,minMatView]);
   const [city,setCity] = useState<NordicCity>("Oslo");
   const [osloSource,setOsloSource] = useState<"archive"|"live">("archive");
   const archiveMode = city !== "Oslo" || osloSource === "archive";
@@ -971,6 +1042,7 @@ function NativeFysen() {
       if (destination.tab === "search" && destination.query) {
         navigateToSearch(destination.query);
       } else {
+        if(destination.tab==="favorites")setMinMatView("favorites");
         setTab(destination.tab);
       }
     };
@@ -1029,10 +1101,14 @@ function NativeFysen() {
             retry={() => void refreshFeatured()} onPick={navigateToSearch} />
         ) : null}
         {tab === "map" ? <RestaurantMapScreen key={city} city={city} wide={wide} onChooseOslo={()=>setCity("Oslo")}/> : null}
-        {tab === "favorites" ? (
-          <FavoritesScreen wide={wide} favorites={favoriteState.items} ready={favoriteState.ready}
-            onPick={navigateToSearch} onRemove={toggleFavorite} />
-        ) : null}
+        {tab === "favorites" ? <>
+          <View style={[styles.actions,{paddingHorizontal:12,paddingBottom:8,justifyContent:"center"}]}>
+            {([["Favoritter","favorites"],["Matdagbok","journal"],["Privat samling","private"]] as const).map(([label,value])=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:minMatView===value}} style={[styles.pill,minMatView===value&&{borderColor:colors.green}]} onPress={()=>setMinMatView(value)}><Text style={styles.pillText}>{label}</Text></Pressable>)}
+          </View>
+          {minMatView==="favorites"?<FavoritesScreen wide={wide} favorites={favoriteState.items} ready={favoriteState.ready} onPick={navigateToSearch} onRemove={toggleFavorite}/>:null}
+          {minMatView==="journal"?<MealJournalScreen city={city} wide={wide} state={journal} controller={journalController.current!}/>:null}
+          {minMatView==="private"?<PrivateCollectionScreen wide={wide}/>:null}
+        </>:null}
       </View>
       <View style={styles.tabs}>
         <View style={styles.tabsInner} accessibilityRole="tablist">
@@ -1040,7 +1116,7 @@ function NativeFysen() {
           <TabItem label="Matlyst" glyph="✦" selected={tab === "matlyst"} onPress={() => setTab("matlyst")} />
           <TabItem label="Matleksikon" glyph="▤" selected={tab === "lexicon"} onPress={()=>setTab("lexicon")}/>
           <TabItem label="Kart" glyph="⌖" selected={tab === "map"} onPress={()=>setTab("map")}/>
-          <TabItem label="Favoritter" glyph="☆" selected={tab === "favorites"} onPress={() => setTab("favorites")} />
+          <TabItem label="Min mat" glyph="☆" selected={tab === "favorites"} onPress={() => setTab("favorites")} />
         </View>
       </View>
     </SafeAreaView>
