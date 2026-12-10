@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
+import { URL } from "node:url";
 import { selectMatlystCover } from "../lib/matlyst-cover.ts";
 
 const { images } = JSON.parse(readFileSync(new URL("../public/dish-images/manifest.json", import.meta.url), "utf8"));
