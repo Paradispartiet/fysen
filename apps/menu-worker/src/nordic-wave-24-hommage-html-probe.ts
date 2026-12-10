@@ -1,5 +1,6 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
+import {hommageOfferMatches} from "./nordic-hommage-label.js";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;publishEligible:false};
@@ -43,7 +44,7 @@ function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 J
  });
  // A heading may be followed by a description inside the same list item.
  // Match the complete label+price prefix, never a price alone.
- const match=(s:string,label:string)=>s===label||s.startsWith(label+" ");
+ const match=hommageOfferMatches;
  for(const sec of sections){
   const lines=blocks.get(norm(sec))!;
   const wanted=[...new Set(rows.flatMap((r,i)=>r.section===sec?[expected[i]!]:[]))];
