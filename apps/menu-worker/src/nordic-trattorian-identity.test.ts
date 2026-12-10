@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {trattorianIdentity} from "./nordic-trattorian-identity.js";
+import {trattorianIdentity,trattorianContactAnchors} from "./nordic-trattorian-identity.js";
 const landing="Norr Mälarstrand, kajplats 464 112 20 Stockholm 08-684 238 70 reservation@trattorian.se";
 const food=["KONTAKT:","TEL: 08/684 238 70","RESERVATION@TRATTORIAN.SE"];
 describe("Trattorian exact official PDF identity",()=>{
@@ -19,3 +19,12 @@ describe("Trattorian joined official contact anchors",()=>{
 });
 
 describe("Trattorian observed joined Stockholm reservation heading",()=>{const cases=[["norr mälarstrand kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.se",true,"matching-pdf-contact-and-official-address-link"],["norr mälarstrand kajplats 464 112 20 stockholm reservations 08-684 238 70reservation@trattorian.se",true,"matching-pdf-contact-and-official-address-link"],["norr mälarstrand kajplats 464 112 20 stockholmother 08-684 238 70reservation@trattorian.se",true,null],["norr mälarstrand kajplats 464 112 21 stockholmreservations 08-684 238 70reservation@trattorian.se",true,null],["norr mälarstrand kajplats 465 112 20 stockholmreservations 08-684 238 70reservation@trattorian.se",true,null],["norr mälarstrand kajplats 464 112 20 stockholmreservations 08-684 239 70reservation@trattorian.se",true,null],["norr mälarstrand kajplats 464 112 20 stockholmreservations 08-684 238 70otherreservation@trattorian.se",true,null],["norr mälarstrand kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.se",false,null]] as const;for(const [landing,link,expected] of cases)it(landing,()=>expect(trattorianIdentity(["kontakt:","tel: 08/684 238 70","reservation@trattorian.se"],landing,link)).toBe(expected));});
+
+describe("Trattorian structured footer contact evidence",()=>{
+ const anchors=[{"href":"mailto:reservation@trattorian.se","text":"reservation@trattorian.se"},{"href":"tel:+46868423870","text":"08-684 238 70"}];
+ const lines=["kontakt:","tel: 08/684 238 70","reservation@trattorian.se"];
+ const joined="norr mälarstrand kajplats 464 112 20 stockholmreservations 08-684 238 70reservation@trattorian.seopening";
+ it("requires both matching href and visible text",()=>{expect(trattorianContactAnchors(anchors)).toBe(true);expect(trattorianIdentity(lines,joined,true,anchors)).toBe("matching-pdf-contact-and-official-address-link");});
+ it("rejects a wrong number or mail address and partial contact",()=>{expect(trattorianContactAnchors(anchors.slice(0,1))).toBe(false);expect(trattorianContactAnchors([{...anchors[0]!,href:"mailto:reservation@trattorian.se.invalid"},anchors[1]!])).toBe(false);expect(trattorianContactAnchors([anchors[0]!,{...anchors[1]!,text:"08-684 238 71"}])).toBe(false);});
+ it("cannot override a wrong berth, PDF link or PDF contact",()=>{expect(trattorianIdentity(lines,joined.replace("464","465"),true,anchors)).toBeNull();expect(trattorianIdentity(lines,joined,false,anchors)).toBeNull();expect(trattorianIdentity(lines.slice(0,2),joined,true,anchors)).toBeNull();});
+});
