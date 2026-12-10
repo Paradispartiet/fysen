@@ -38,7 +38,8 @@ function verifySaeta(lines:string[],rows:Row[]){
   const row=rows[cursor];
   if(!row||norm(row.section)!==section||row.priceMinor!==minor)fail("Unexpected or changed Sæta price at "+cursor+": "+(row?.name??"end")+" expected "+row?.priceMinor+" observed "+minor+" / "+heading.slice(0,180));
   const title=row.name==="Cream puff"?({raspberry:"gourmet cream puff - 3 kinds raspberry","Nóa Kropp":"nóa kropp",caramel:"caramel with dulche"}[row.portion??""]??""):anchors[row.name]??norm(row.name);
-  if(!title||!heading.startsWith(title))fail("Changed heading: "+row.name);
+  const joinedCharTitle=row.name==="Arctic char flatbread"&&heading.startsWith("lighly cured arctic charflatbread flatkaka with cream cheese, dill and lemon oil");
+  if(!title||!heading.startsWith(title)&&!joinedCharTitle)fail("Changed heading: "+JSON.stringify({rowIndex:cursor,name:row.name,expected:title,observed:heading.slice(0,240)}));
   if(row.portion&&!saetaPortionMatches(row.portion,heading))fail("Changed portion: "+row.name+" / expected "+row.portion+" / observed heading "+heading.slice(0,200));
   if(row.note==="May be shared by two"&&!heading.includes("two to share"))fail("Changed sharing condition");
   cursor++;
