@@ -25,7 +25,7 @@ describe("Fishmarket complete held revision",()=>{
  const sha=createHash("sha1").update("blob "+baseline.length+"\0").update(baseline).digest("hex");
  const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-fishmarket-current-revision-2026-12-10.json",import.meta.url),"utf8")) as FishRevision;
  it("binds all 52 amounts and exact revision without authorizing publication",()=>{
-  expect(fishRevisionEvidence(report,rows,[drift],sha)).toEqual({status:"candidate-matches-machine-diagnostic-not-published",reviewed:52,matchingAmounts:51,changedAmounts:1,readerVerifiedAdded:0,activationAllowed:false,publication:"none"});
+  expect(fishRevisionEvidence(report,rows,[drift],sha)).toEqual({status:"candidate-matches-machine-diagnostic-not-published",sourceMatchesCandidate:true,reviewed:52,matchingAmounts:51,changedAmounts:1,readerVerifiedAdded:0,activationAllowed:false,publication:"none"});
  });
  it("rejects unexpected fresh drift or changed historical conditions",()=>{
   expect(()=>fishRevisionEvidence(report,rows,[],sha)).toThrow();
