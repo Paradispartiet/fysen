@@ -16,3 +16,61 @@ describe("Saeta flattened menu price lines",()=>{
   ])expect(saetaPriceLines(input!)).toEqual(expected);
  });
 });
+
+describe("Sæta archived seafood soup and following Arctic char price boundary",()=>{
+ it("preserves exact amounts and refuses partial numeric fragments",()=>{
+  for(const [input,expected] of [
+  [
+    [
+      "captain gummi's seafood soupicelandic blue mussels, scallops, lobster, market fresh fish, lobster oil. served with freshly baked bread.4.490 kr.",
+      "lighly cured arctic charflatbread flatkaka with cream cheese, dill and lemon oil4.490 kr."
+    ],
+    [
+      "captain gummi's seafood soupicelandic blue mussels, scallops, lobster, market fresh fish, lobster oil. served with freshly baked bread. 4.490 kr.",
+      "lighly cured arctic charflatbread flatkaka with cream cheese, dill and lemon oil4.490 kr."
+    ]
+  ],
+  [
+    [
+      "captain gummi's seafood soupicelandic blue mussels, scallops, lobster, market fresh fish, lobster oil. served with freshly baked bread.4.490 kr.lighly cured arctic charflatbread flatkaka with cream cheese, dill and lemon oil4.490 kr."
+    ],
+    [
+      "captain gummi's seafood soupicelandic blue mussels, scallops, lobster, market fresh fish, lobster oil. served with freshly baked bread. 4.490 kr.",
+      "lighly cured arctic charflatbread flatkaka with cream cheese, dill and lemon oil4.490 kr."
+    ]
+  ],
+  [
+    [
+      "bread.14.490 kr."
+    ],
+    [
+      "bread. 14.490 kr."
+    ]
+  ],
+  [
+    [
+      "bread 14.49 kr."
+    ],
+    [
+      "bread 14.49 kr."
+    ]
+  ],
+  [
+    [
+      "bread 14.490.4900 kr."
+    ],
+    [
+      "bread 14.490.4900 kr."
+    ]
+  ],
+  [
+    [
+      "bread.4.490 kr.5"
+    ],
+    [
+      "bread.4.490 kr.5"
+    ]
+  ]
+])expect(saetaPriceLines(input!)).toEqual(expected);
+ });
+});
