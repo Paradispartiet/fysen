@@ -114,7 +114,14 @@ async function main(){
  const contacts=visible("a[href]").toArray().map(e=>({href:visible(e).attr("href")??"",text:visible(e).text()}));
  const identityProof=trattorianIdentity(foodLines,full,links.size===1&&links.has(canon(source)),contacts);
  assert(identityProof,"Missing matching PDF and official landing identity: "+JSON.stringify({landingRawSha256:page.rawSha256,pdfRawSha256:response.rawSha256,exactReviewedLink:links.has(canon(source)),visibleAddressAnchors:contacts.filter(a=>/kajplats|mälarstrand/iu.test(a.text)).map(a=>a.text.slice(0,150)).slice(0,5),landingContactLines:full.match(/.{0,18}(?:reservation@trattorian\.se|08[\s/-]*684).{0,28}/gu)?.slice(0,4),pdfContactLines:foodLines.filter(v=>/kajplats|stockholm|reservation|kontakt|\b08[\s/-]*684/u.test(v)).slice(0,12).map(v=>v.slice(0,180))}));
- const items=verify(foodLines,m.items);
+ let items:ReturnType<typeof verify>;
+ try{items=verify(foodLines,m.items);}
+ catch(e:unknown){
+  // The source identity has passed. Preserve the exact normalized PDF
+  // text lines in a bounded, held diagnostic for the next layout repair.
+  console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:e instanceof Error?e.message:String(e)}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,landingRawSha256:page.rawSha256,identityProof,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,page:1,lineCount:foodLines.length,truncated:foodLines.length>240||foodLines.some(v=>v.length>400),observedLines:foodLines.slice(0,240).map(v=>v.slice(0,400))}]},null,2));
+  process.exitCode=1;return;
+ }
  console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,sourcePage:landing,observedAt:response.fetchedAt,rawSha256:response.rawSha256,landingRawSha256:page.rawSha256,identityProof,availability:"holiday-and-service-calendar-unverified",items}],excluded:["PDF page 2: beverages","Sgroppino","wine pairing"],errors:[]},null,2));
 }
 void main().catch((e:unknown)=>{console.error(e instanceof Error?e.message:String(e));process.exitCode=1;});
