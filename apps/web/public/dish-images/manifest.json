@@ -1403,6 +1403,45 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "eadafac77306fe31eeb55afbaeabd322b8cdcf400ed5d6f32a8134bdabe173fa"
+    },
+    {
+      "id": "smashburger",
+      "label": "Smashburger",
+      "query": "smashburger",
+      "index": 65,
+      "atlas": "smashburger-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "smashburger",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "92c1f69c9a0d513cfbd5a5e28c8019beb6e15766a0296f036484c090f73e1f93"
+    },
+    {
+      "id": "japchae",
+      "label": "Japchae",
+      "query": "japchae",
+      "index": 66,
+      "atlas": "japchae-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "japchae",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7df7a6e62376223bd07a2aa70155d2b065ec0fb8163890d873895b9825e95791"
+    },
+    {
+      "id": "bulgogi",
+      "label": "Bulgogi",
+      "query": "bulgogi",
+      "index": 67,
+      "atlas": "bulgogi-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bulgogi",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2b1ed48eb3796aa9150a2bfcd848353cc172863181a355f1ef2f1c4fce96005d"
     }
   ]
 }
