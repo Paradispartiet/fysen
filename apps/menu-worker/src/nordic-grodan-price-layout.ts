@@ -12,7 +12,9 @@ export function grodanPriceAmounts(price:string,portions:string):number[]|null {
 
 export function grodanLunchService(lines:readonly string[]):boolean {
  const normalized=lines.map(l=>l.normalize("NFKC").trim().toLowerCase().replace(/[–—]/gu,"-"));
- return /^195\s*kr$/u.test(normalized[0]??"")&&normalized.slice(1).some(l=>/^serveras vardagar\s+11[.:]00\s*-\s*14[.:]00$/u.test(l));
+ const separate=/^195\s*kr$/u.test(normalized[0]??"")&&normalized.slice(1).filter(l=>/^serveras vardagar\s+11[.:]00\s*-\s*14[.:]00$/u.test(l)).length===1;
+ const joined=/^195\s*kr\s*serveras vardagar\s+11[.:]00\s*-\s*14[.:]00$/u.test(normalized[0]??"")&&normalized.length===1;
+ return separate||joined;
 }
 
 // The live 9 December worker observed adjacent price and description nodes
@@ -33,4 +35,14 @@ export function grodanEscargotLine(line:string):{price:string;description:string
  const s=line.normalize("NFKC").toLowerCase().trim().replace(/\s+/gu," ");
  const m=/^(\d{2,4}\s*kr)\s*(roquefort,\s*persilja,\s*surdegsbaguette)$/u.exec(s);
  return m?{price:m[1]!,description:m[2]!}:null;
+}
+
+
+// Only split a price if the remainder starts with the exact reviewed dish.
+export function grodanLunchJoinedPrice(line:string,reviewedTitle:string):{price:string;title:string}|null {
+ const s=line.normalize("NFKC").trim().toLowerCase().replace(/\s+/gu," ");
+ const title=reviewedTitle.normalize("NFKC").trim().toLowerCase().replace(/\s+/gu," ");
+ const m=/^(\d{2,4}\s*kr)\s*(.+)$/u.exec(s);
+ if(!m||!title||!m[2]!.startsWith(title+" ")||/\d\s*kr\b/u.test(m[2]!))return null;
+ return {price:m[1]!,title:m[2]!};
 }
