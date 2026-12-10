@@ -15,11 +15,13 @@ export function hommageOfferMatches(actual:string,expected:string):boolean{
  const dish=/^(.*?)\s*\d+\s*kr$/u.exec(expected)?.[1]?.trim();
  const anchor=joinedMainAnchors[expected]??(dish?joinedDescriptionAnchors[dish]:undefined);
  const board=heldBoardAnchors[expected];
- if(board&&actual.startsWith(board)&&!/\d\s*(?:kr|sek)\b/u.test(actual))return true;
+ const additionalPrice=(s:string)=>/\d\s*(?:kr|sek)\b|\d\s*\/(?:pp|st|för)\b/u.test(s);
+ if(board&&actual.startsWith(board)&&!additionalPrice(actual))return true;
  return variants.some(v=>{
-  if(actual===v||actual.startsWith(v+" "))return true;
+  if(actual===v)return true;
+  if(actual.startsWith(v+" "))return !additionalPrice(actual.slice(v.length));
   if(!anchor||!v.endsWith(" kr")||!actual.startsWith(v+anchor))return false;
   const remainder=actual.slice(v.length);
-  return (remainder===anchor||/^[ ,.;]/u.test(remainder.slice(anchor.length)))&&!/\d\s*(?:kr|sek)\b/u.test(remainder);
+  return (remainder===anchor||/^[ ,.;]/u.test(remainder.slice(anchor.length)))&&!additionalPrice(remainder);
  });
 }
