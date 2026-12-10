@@ -402,6 +402,7 @@ export function archivedRestaurantMenu(
   return {
     source: "verified-menu-archive" as const, realtime: false as const,
     archiveDate: archive.archiveDate, lastRefreshAt: archive.lastRefreshAt,
+    snapshotId: createHash("sha256").update(JSON.stringify({ restaurant, items })).digest("hex"),
     restaurant, count: items.length, items: page,
     nextOffset: offset + page.length < items.length ? offset + page.length : null,
   };
