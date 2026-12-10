@@ -1,4 +1,6 @@
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {hommageRevisionRows} from "./nordic-hommage-revision.js";
 import {load} from "cheerio";
 import {hommageOfferMatches} from "./nordic-hommage-label.js";
 import {HttpMenuClient} from "./http-client.js";
@@ -75,9 +77,10 @@ async function main(){
  if(agrees(revisedClosure)){
   // Test the explicitly reviewed replacement separately. Never return it as
   // successful evidence for the historical Légumes row or grant activation.
-  const replacements=m.items.filter(row=>row.section==="Les Plats Principaux"&&row.name==="Légumes"&&row.priceMinor===29500);
-  need(replacements.length===1,"Historical replacement scope changed");
-  const revised=m.items.map(row=>row===replacements[0]?{...row,name:"Tartiflette"}:row);
+  const baseline=readFileSync(new URL("../../../docs/nordic-wave-24-food-review-2026-12-03.json",import.meta.url));
+  const digest=createHash("sha1").update("blob "+baseline.length+"\0").update(baseline).digest("hex");
+  const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-09-islenski-hommage.json",import.meta.url),"utf8"));
+  const revised=hommageRevisionRows(report,m.items,digest);
   const observed=reconcile(page.body,revised,"24 December through 4 January");
   console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Revised menu identity and closure require baseline revision"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,diagnosticOnly:true,observedCount:observed.length,observations:observed,identityChange:{previous:"Légumes",observed:"Tartiflette",priceMinor:29500},closureNotice:"24 December through 4 January"}]},null,2));
   process.exitCode=1;
