@@ -1,0 +1,56 @@
+import type {Page} from "playwright-core";
+import {sha256} from "@fysen/menu-core";
+import {bastardPublicTabPlan} from "./nordic-bastard-tab-contract.js";
+
+const source="https://www.bastard.is/en/menu";
+const anchors:Record<string,readonly string[]>={
+ hamborgarar:["the bastard of louisiana"],
+ flatbraud:["goat cheese and pears"],
+ taco:["2 pcs.","3 pcs."],
+ smarettir:["wings - korean bbq"],
+ medlaeti:["fries"],
+ eftirrettir:["hot caramel cinnamon roll"]
+};
+export type BastardTabSnapshot={
+ section:string;tabValue:string;expectedOffers:number;visibleText:string;
+ visibleHeadings:string[];observedAt:string;rawSha256:string;
+};
+// Only normal clicks on the exact public food buttons; no hidden DOM mutation,
+// alternate API, cookie injection or bypass of the browser client's policy.
+export async function captureBastardPublicTabs(page:Page):Promise<BastardTabSnapshot[]>{
+ if(page.url()!==source)throw Error("Unexpected Bastard browser URL");
+ const norm=(s:string)=>s.normalize("NFKC").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
+ const buttons=page.locator("button[data-tab]");
+ const controls=await buttons.evaluateAll(nodes=>nodes.map(n=>({label:(n as HTMLElement).innerText.normalize("NFKC").replace(/\s+/gu," ").trim().toLowerCase(),tabValue:n.getAttribute("data-tab"),tag:n.tagName.toLowerCase()})));
+ const plan=bastardPublicTabPlan(controls);
+ if(!plan)throw Error("Unexpected Bastard browser tab contract");
+ const snapshots:BastardTabSnapshot[]=[];
+ for(const tab of plan.foodTabs){
+  const expected=anchors[tab.tabValue];
+  if(!expected||!tab.section)throw Error("Unrecognized Bastard food tab");
+  const button=page.locator("button[data-tab='"+tab.tabValue+"']");
+  if(await button.count()!==1||!await button.isVisible()||!await button.isEnabled()||norm(await button.innerText())!==tab.label)throw Error("Bastard public tab unavailable: "+tab.tabValue);
+  await button.click({timeout:5000});
+  const others=Object.entries(anchors).filter(([k])=>k!==tab.tabValue).flatMap(([,v])=>v).concat("cocktails on draft");
+  // Require the selected panel's known visible text and disappearance of
+  // the other panels' distinctive headings. Never trust hidden markup.
+  await page.waitForFunction(({expected,others})=>{
+   const norm=(s:string)=>s.normalize("NFKC").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
+   const lines=(document.body?.innerText??"").split("\n").map(norm).filter(Boolean);
+   const heads=[...document.querySelectorAll<HTMLElement>("h2,h3,h4")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible").map(n=>norm(n.innerText));
+   return expected.every(t=>lines.includes(t)||heads.includes(t))&&others.every(t=>!heads.includes(t)&&!lines.includes(t));
+  },{expected:[...expected],others},{timeout:8000});
+  if(page.url()!==source)throw Error("Bastard tab unexpectedly navigated");
+  const captured=await page.evaluate(()=>{
+   const visibleText=document.body?.innerText??"";
+   const visibleHeadings=[...document.querySelectorAll<HTMLElement>("h2,h3,h4")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible").map(n=>n.innerText);
+   return {visibleText,visibleHeadings};
+  });
+  if(!captured.visibleText||new TextEncoder().encode(captured.visibleText).length>32768||captured.visibleHeadings.length>80)throw Error("Bastard visible snapshot exceeds bounds");
+  const rawSha256=sha256(JSON.stringify(captured));
+  if(snapshots.some(s=>s.rawSha256===rawSha256))throw Error("Bastard repeated rendered snapshot");
+  snapshots.push({section:tab.section,tabValue:tab.tabValue,expectedOffers:tab.expectedOffers,...captured,observedAt:new Date().toISOString(),rawSha256});
+ }
+ if(snapshots.length!==6||snapshots.reduce((n,s)=>n+s.expectedOffers,0)!==29)throw Error("Incomplete Bastard public tab snapshots");
+ return snapshots;
+}
