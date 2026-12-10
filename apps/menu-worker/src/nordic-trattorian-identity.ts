@@ -12,7 +12,9 @@ export function trattorianContactAnchors(anchors:readonly ContactAnchor[]):boole
 export function trattorianIdentity(foodLines:readonly string[],landingText:string,exactLink:boolean,anchors:readonly ContactAnchor[]=[]){
  const norm=(s:string)=>s.normalize("NFKC").toLowerCase().replace(/\s+/gu," ").trim();
  const landing=norm(landingText),food=norm(foodLines.join(" "));
- const address=/\bnorr mälarstrand\b/u.test(landing)&&/\bkajplats 464\b/u.test(landing)&&/\b112 20 stockholm(?:\b|(?=reservations\s+08\s*[-/]?\s*684\s*238\s*70))/u.test(landing);
+ // The official contact footer joins "Restaurang Trattorian" and the
+ // next address text node. Permit only that exact venue-name adjacency.
+ const address=/(?:\bnorr mälarstrand|(?<=\brestaurang trattorian)norr mälarstrand)\s*,?\s*kajplats 464\s+112 20 stockholm(?:\b|(?=reservations\s+08\s*[-/]?\s*684\s*238\s*70)|(?=bokning\s+08\s*[-/]?\s*684\s*238\s*70))/u.test(landing);
  const email=/(?:^|[^a-z0-9._%+-])reservation@trattorian\.se(?![a-z0-9.-])/u;
  const phone=/(?<!\d)08\s*[-/]?\s*684\s*238\s*70(?!\d)/u;
  if(!exactLink||!address)return null;
