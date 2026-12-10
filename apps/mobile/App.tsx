@@ -352,7 +352,10 @@ function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequ
     {searched&&!loading&&!error&&results.length===0?<Text style={styles.muted}>Ingen registrerte treff i {city}.</Text>:null}
     {results.length>0?<Text style={styles.resultsLabel}>Viser {results.length} menytreff i {city}</Text>:null}
     <View style={wide?styles.tabletGrid:undefined}>
-      {results.map((dish,i)=><View key={dish.restaurant.slug+":"+dish.normalizedName+":"+i} style={wide?styles.tabletGridCell:undefined}>
+      {results.map((dish,i)=>{
+        const favoriteQuery=dish.normalizedName.slice(0,80).trim();
+        const saved=favorites.some(item=>favoriteKey(item.query)===favoriteKey(favoriteQuery));
+        return <View key={dish.restaurant.slug+":"+dish.normalizedName+":"+i} style={wide?styles.tabletGridCell:undefined}>
         <View style={styles.card}>
           <View style={styles.rowTop}>
             <View style={styles.flex}>
@@ -360,12 +363,12 @@ function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequ
               <Text style={styles.restaurantName}>{dish.restaurant.name}</Text>
             </View>
             <Pressable accessibilityRole="button"
-              accessibilityLabel={favorites.some(item=>favoriteKey(item.query)===favoriteKey(dish.normalizedName.slice(0,80).trim()))?"Fjern rett fra favoritter":"Lagre retten som favoritt"}
+              accessibilityLabel={!favoritesReady?"Favoritter lastes inn":saved?"Fjern rett fra favoritter":"Lagre retten som favoritt"}
               accessibilityState={{disabled:!favoritesReady}} disabled={!favoritesReady}
-              onPress={()=>onFavorite({name:dish.name,query:dish.normalizedName.slice(0,80).trim()})}
+              onPress={()=>onFavorite({name:dish.name,query:favoriteQuery})}
               style={styles.favoriteButton}>
-              <Text style={[styles.star,favorites.some(item=>favoriteKey(item.query)===favoriteKey(dish.normalizedName.slice(0,80).trim()))&&styles.starSaved]}>
-                {favorites.some(item=>favoriteKey(item.query)===favoriteKey(dish.normalizedName.slice(0,80).trim()))?"★":"☆"}
+              <Text style={[styles.star,saved&&styles.starSaved]}>
+                {saved?"★":"☆"}
               </Text>
             </Pressable>
           </View>
@@ -378,7 +381,8 @@ function NordicArchiveScreen({city,value,setValue,wide,searchRequest,refreshRequ
             <Pill label="Veibeskrivelse ↗" onPress={()=>void openExternal(restaurantDirectionsUrl(Platform.OS,{...dish.restaurant,latitude:null,longitude:null}))}/>
           </View>
         </View>
-      </View>)}
+      </View>;
+      })}
     </View>
     {next!==null?<PrimaryButton label="Vis flere menytreff" disabled={loading} onPress={()=>{if(lastTerm.current)void run(lastTerm.current,next);}}/>:null}
     <Text style={styles.footerNote}>Menyarkivet er ikke en garanti for tilgjengelighet.</Text>
@@ -679,16 +683,16 @@ function NativeFysen() {
         <View style={styles.osloTag}><Text style={styles.osloTagText}>{city.toLocaleUpperCase("nb-NO")}</Text></View>
       </View>
       <View style={[styles.actions,{paddingHorizontal:12,paddingVertical:8,justifyContent:"center"}]}>
-        {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.pill,city===name&&{borderColor:colors.green}]} onPress={()=>{setCity(name);setTab("search");}}><Text style={styles.pillText}>{name}</Text></Pressable>)}
+        {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.pill,city===name&&{borderColor:colors.green}]} onPress={()=>{if(city!==name){setCity(name);if(validateSearchTerm(query))setSearchRequest(n=>n+1);}setTab("search");}}><Text style={styles.pillText}>{name}</Text></Pressable>)}
       </View>
       {city === "Oslo" && tab !== "favorites" ? (
         <View style={[styles.actions,{paddingHorizontal:12,paddingBottom:8,justifyContent:"center"}]}>
           <Pressable accessibilityRole="button" accessibilityState={{selected:osloSource==="archive"}}
-            style={[styles.pill,osloSource==="archive"&&{borderColor:colors.green}]} onPress={()=>setOsloSource("archive")}>
+            style={[styles.pill,osloSource==="archive"&&{borderColor:colors.green}]} onPress={()=>{if(osloSource!=="archive"){setOsloSource("archive");if(validateSearchTerm(query))setSearchRequest(n=>n+1);}}}>
             <Text style={styles.pillText}>Menyarkiv</Text>
           </Pressable>
           <Pressable accessibilityRole="button" accessibilityState={{selected:osloSource==="live"}}
-            style={[styles.pill,osloSource==="live"&&{borderColor:colors.green}]} onPress={()=>setOsloSource("live")}>
+            style={[styles.pill,osloSource==="live"&&{borderColor:colors.green}]} onPress={()=>{if(osloSource!=="live"){setOsloSource("live");if(validateSearchTerm(query))setSearchRequest(n=>n+1);}}}>
             <Text style={styles.pillText}>Direktesøk</Text>
           </Pressable>
         </View>
