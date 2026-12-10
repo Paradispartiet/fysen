@@ -257,6 +257,11 @@ describe("Verified restaurant menu read API", () => {
     expect(first.items).toHaveLength(50);
     expect(second.items).toHaveLength(7);
     expect(second.nextOffset).toBeNull();
+    expect(first.snapshotId).toMatch(/^[a-f0-9]{64}$/u);
+    expect(second.snapshotId).toBe(first.snapshotId);
+    raw.items[raw.items.length-1]![3]=99999;
+    const changed=parseVerifiedPublicArchive({...metadata,dishes:raw.items.length},raw);
+    expect(archivedRestaurantMenu(changed,"Oslo","ramenhuset-oslo")?.snapshotId).not.toBe(first.snapshotId);
     expect(new Set([...first.items,...second.items].map(item=>item.priceMinor)).size).toBe(57);
   });
   it("rejects invalid identities and offsets before loading the archive", async () => {
