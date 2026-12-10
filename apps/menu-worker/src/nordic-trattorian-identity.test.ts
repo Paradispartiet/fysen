@@ -68,3 +68,25 @@ describe("Trattorian exact official postal map anchor",()=>{
   expect(trattorianIdentity(["reservation@trattorian.se"],flat,true,[map,...contact])).toBeNull();
  });
 });
+
+describe("Trattorian joined berth and postcode from run 48580010349",()=>{
+ const map={href:"https://www.google.com/maps/search/?api=1&query=Norr+M%C3%A4larstrand%2C+kajplats+464%2C+112+20+Stockholm",text:"Norr Mälarstrand, kajplats 464112 20 Stockholm"};
+ const flat="contactrestaurang trattoriannorr mälarstrand, kajplats 464112 20 stockholmreservations 08-684 238 70reservation@trattorian.seopening hours";
+ const contact=[{href:"tel:+46868423870",text:"08-684 238 70"},{href:"mailto:reservation@trattorian.se",text:"reservation@trattorian.se"}];
+ it("allows only the exact observed joined text with separate canonical map query",()=>{
+  expect(trattorianAddressAnchor([map])).toBe(true);
+  expect(trattorianIdentity(food,flat,true,[map,...contact])).toBe("matching-pdf-contact-and-official-address-link");
+  expect(trattorianIdentity(food,flat,true,contact)).toBeNull();
+ });
+ it("rejects altered berth, postcode, joined query and conflicting anchors",()=>{
+  for(const bad of [
+   {...map,text:map.text.replace("464112","465112")},
+   {...map,text:map.text.replace("464112","464111")},
+   {...map,text:map.text.replace("112 20","112 21")},
+   {...map,href:map.href.replace("464%2C+112","464112")},
+   {...map,href:map.href.replace("464","465")}
+  ])expect(trattorianAddressAnchor([bad])).toBe(false);
+  expect(trattorianAddressAnchor([map,{...map,text:map.text.replace("464112","464 112")}])).toBe(false);
+  expect(trattorianIdentity(["Kajplats 465",...food],flat,true,[map,...contact])).toBeNull();
+ });
+});
