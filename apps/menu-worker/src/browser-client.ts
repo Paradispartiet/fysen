@@ -105,6 +105,10 @@ function isNonEssentialTelemetryRequest(requestUrl: URL): boolean {
   }
 
   if (hostname !== "www.google.com" && hostname !== "google.com") return false;
+  // Exact Google Analytics collection endpoint. Still blocked; never allow
+  // a whole /g/ family. Bastard's archived run 48619363083 observed a
+  // POST in that family; only this known endpoint is non-fatal.
+  if (requestUrl.pathname === "/g/collect") return true;
   return googleMeasurementPathPrefixes.some((prefix) =>
     requestUrl.pathname.startsWith(prefix),
   );
@@ -237,7 +241,7 @@ async function installNetworkPolicy(
           try{
             const blocked=new URL(request.url());
             if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://www.google.com"){
-              const families=["/recaptcha/","/maps/","/search","/gen_204","/g/","/ccm/","/pagead/","/complete/","/url"];
+              const families=["/g/collect","/recaptcha/","/maps/","/search","/gen_204","/g/","/ccm/","/pagead/","/complete/","/url"];
               const family=families.find(p=>blocked.pathname===p||p.endsWith("/")&&blocked.pathname.startsWith(p));
               reason+="; request family="+(family??"unclassified")+"; method="+request.method();
             }
