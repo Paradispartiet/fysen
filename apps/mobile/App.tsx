@@ -21,6 +21,8 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { Map as NativeMap, Camera, GeoJSONSource, Layer, Marker, type CameraRef } from "@maplibre/maplibre-react-native";
+import { loadRestaurantMap, restaurantMapGeoJSON, searchMapRestaurants, MAP_STYLE, type MapRestaurant } from "./src/restaurant-map";
 import { loadFeatured, searchDishes, searchArchivedCity, loadArchivedMatlyst, loadArchivedRestaurant, type ArchivedRestaurantPage, type ArchivedBrowseDish, nordicCities, type NordicCity, type ArchivedNativeDish, type FeaturedResponse } from "./src/api";
 import { cleanDishName, formatPrice, safeHttpsUrl, validateSearchTerm } from "./src/format";
 import { favoriteKey, readFavorites, writeFavorites, type FavoriteDish } from "./src/favorites";
@@ -36,7 +38,7 @@ import { loadNativeProfile, restaurantAssetUrl, type NativeProfile } from "./src
 
 import {loadFoodIndex,loadFoodArticle,foodImageUrl,type FoodIndex,type FoodArticle,type FoodTile,type FoodImage} from "./src/food-knowledge";
 
-type Tab = "search" | "matlyst" | "favorites" | "lexicon";
+type Tab = "search" | "matlyst" | "favorites" | "lexicon" | "map";
 
 async function openExternal(url: string | null | undefined): Promise<void> {
   const safe = safeHttpsUrl(url);
@@ -350,8 +352,8 @@ function RestaurantProfileArtwork({profile}:{profile:NativeProfile}) {
 }
 
 /** Restaurant details use archive evidence, not guessed live hours or availability. */
-function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
-  restaurant:ArchivedNativeDish["restaurant"];city:NordicCity;onClose:()=>void;wide:boolean;
+function ArchivedRestaurantScreen({restaurant,city,onClose,wide,catalogLocation}:{
+  restaurant:ArchivedNativeDish["restaurant"];city:NordicCity;onClose:()=>void;wide:boolean;catalogLocation?:{latitude:number;longitude:number};
 }) {
   const [page,setPage]=useState<ArchivedRestaurantPage|null>(null);
   const [loading,setLoading]=useState(true);
@@ -366,6 +368,7 @@ function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
     if(offset===0){setPage(null);snapshot.current=null;}
     try{
       const next=await loadArchivedRestaurant(city,restaurant.slug,offset,controller.signal);
+      if(catalogLocation&&(next.restaurant.name!==restaurant.name||next.restaurant.address!==restaurant.address))throw new Error("Menyidentiteten samsvarer ikke med kartregisteret");
       if(!controller.signal.aborted){
         if(offset>0&&snapshot.current!==next.snapshotId){
           setPage(null);snapshot.current=null;
@@ -376,11 +379,11 @@ function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
       }
     }catch{if(!controller.signal.aborted)setError("Kunne ikke hente restaurantmenyen.");}
     finally{if(!controller.signal.aborted)setLoading(false);}
-  },[city,restaurant.slug]);
+  },[city,restaurant.slug,restaurant.name,restaurant.address,catalogLocation]);
   useEffect(()=>{void run();return ()=>current.current?.abort();},[run]);
   const identity=page?.restaurant??restaurant;
   const [profile,setProfile]=useState<NativeProfile|null>(null);
-  const verifiedIdentity=page?.restaurant;
+  const verifiedIdentity=catalogLocation?restaurant:page?.restaurant;
   useEffect(()=>{
     setProfile(null);
     if(!verifiedIdentity)return;
@@ -396,8 +399,8 @@ function ArchivedRestaurantScreen({restaurant,city,onClose,wide}:{
     <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={()=>void run()}/>}>
       <SectionHeading kicker={city.toLocaleUpperCase("nb-NO")+" • MENYARKIV"} title={identity.name} intro={identity.address}/>
-      {profile&&page?<RestaurantProfileArtwork key={identity.slug} profile={profile}/>:null}
-      <Pill label="Veibeskrivelse ↗" onPress={()=>void openExternal(restaurantDirectionsUrl(Platform.OS,{...identity,address:identity.address+", "+city,latitude:null,longitude:null}))}/>
+      {profile&&(page||catalogLocation)?<RestaurantProfileArtwork key={identity.slug} profile={profile}/>:null}
+      <Pill label="Veibeskrivelse ↗" onPress={()=>void openExternal(restaurantDirectionsUrl(Platform.OS,{...identity,address:identity.address+", "+city,latitude:catalogLocation?.latitude??null,longitude:catalogLocation?.longitude??null}))}/>
       <Text style={styles.footerNote}>Registrerte menyopplysninger. Retter, priser og serveringstider kan ha endret seg. Kontroller restaurantens egen meny.</Text>
       {error?<View style={styles.notice}><Text style={styles.noticeText}>{error}</Text>
         <PrimaryButton label="Prøv igjen" onPress={()=>void run(page?.nextOffset??0)}/></View>:null}
@@ -637,6 +640,93 @@ function MatlystScreen({
       ) : null}
     </ScrollView>
   );
+}
+
+function RestaurantMapScreen({city,wide,onChooseOslo}:{city:NordicCity;wide:boolean;onChooseOslo:()=>void}) {
+  const [rows,setRows]=useState<MapRestaurant[]>([]);
+  const [loading,setLoading]=useState(true);
+  const [error,setError]=useState(false);
+  const [mapFailed,setMapFailed]=useState(false);
+  const [attempt,setAttempt]=useState(0);
+  const [mapAttempt,setMapAttempt]=useState(0);
+  const [mode,setMode]=useState<"map"|"list">("map");
+  const [query,setQuery]=useState("");
+  const [limit,setLimit]=useState(30);
+  const [selected,setSelected]=useState<MapRestaurant|null>(null);
+  const [matchesAtPoint,setMatchesAtPoint]=useState<MapRestaurant[]>([]);
+  const camera=useRef<CameraRef>(null);
+  useEffect(()=>{
+    if(city!=="Oslo")return;
+    const controller=new AbortController();
+    setRows([]);setLoading(true);setError(false);
+    void loadRestaurantMap(controller.signal).then(data=>{if(!controller.signal.aborted)setRows(data);})
+      .catch(()=>{if(!controller.signal.aborted)setError(true);})
+      .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
+    return ()=>controller.abort();
+  },[city,attempt]);
+  const visible=searchMapRestaurants(rows,query);
+  const data=restaurantMapGeoJSON(visible);
+  const focusLogo=query.trim()&&visible.length===1?restaurantAssetUrl(visible[0]?.logo):null;
+  function changeQuery(v:string){setQuery(v);setLimit(30);setMatchesAtPoint([]);}
+  function zoomTo(row:MapRestaurant){camera.current?.easeTo({center:[row.longitude,row.latitude],zoom:16,duration:350});}
+  function rowCard(r:MapRestaurant){
+    const uri=restaurantAssetUrl(r.logo);
+    return <Pressable key={r.slug} style={styles.card} accessibilityRole="button" onPress={()=>setSelected(r)}>
+      <View style={styles.rowTop}>
+        {uri?<Image source={{uri}} resizeMode="contain" style={{width:60,height:48,borderRadius:5,backgroundColor:r.logoBacking==="dark"?"#242424":r.logoBacking==="light"?"#f5f2ec":"transparent"}} accessibilityLabel={r.name+" – logo"}/>:null}
+        <View style={styles.flex}><Text style={styles.dishName}>{r.name}</Text><Text style={styles.address}>{r.address}</Text><Text style={styles.muted}>Åpne restaurantkort →</Text></View>
+      </View>
+    </Pressable>;
+  }
+  if(city!=="Oslo")return <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}>
+    <SectionHeading kicker={city} title="Restaurantkart" intro="Det verifiserte kartregisteret dekker foreløpig Oslo. Du kan fortsatt søke i menyarkivet for denne byen."/>
+    <PrimaryButton label="Åpne Oslo-kartet" onPress={onChooseOslo}/>
+  </ScrollView>;
+  return <View style={styles.flex}>
+    <View style={{paddingHorizontal:16,paddingBottom:8}}>
+      <Text style={styles.dishName}>Restaurantkart · Oslo</Text>
+      <TextInput value={query} onChangeText={changeQuery} placeholder="Søk restaurant eller adresse" placeholderTextColor={colors.soft} style={[styles.searchInput,styles.searchBox]} accessibilityLabel="Søk restaurant eller adresse"/>
+      <View style={styles.actions}>
+        <Pill label={(mode==="map"?"✓ ":"")+"Kart"} onPress={()=>setMode("map")}/>
+        <Pill label={(mode==="list"?"✓ ":"")+"Liste"} onPress={()=>setMode("list")}/>
+        <Pill label="Nettkart ↗" onPress={()=>void openExternal("https://fysen.vercel.app/restauranter?mode=map")}/>
+      </View>
+      <Text style={styles.muted}>{loading?"Laster restaurantregister …":visible.length+" registrerte steder"} · Ikke bekreftet åpent nå</Text>
+      {error?<View style={styles.notice}><Text style={styles.noticeText}>Kunne ikke hente restaurantregisteret.</Text><PrimaryButton label="Prøv igjen" onPress={()=>setAttempt(n=>n+1)}/></View>:null}
+    </View>
+    {mode==="map"&&!mapFailed?<View style={styles.flex}>
+      <NativeMap key={mapAttempt} mapStyle={MAP_STYLE} style={styles.flex} onDidFailLoadingMap={()=>setMapFailed(true)} attribution>
+        <Camera ref={camera} initialViewState={{center:[10.752,59.913],zoom:11.8}} minZoom={10} maxZoom={19}/>
+        <GeoJSONSource id="fysen-restaurants" data={data} onPress={event=>{
+          event.stopPropagation();
+          const slugs=new Set(event.nativeEvent.features.map(f=>f.properties?.slug));
+          const hits=visible.filter(r=>slugs.has(r.slug));
+          if(hits.length===1)setSelected(hits[0]!);
+          else if(hits.length>1)setMatchesAtPoint(hits);
+        }}>
+          <Layer id="fysen-restaurant-pins" type="circle" paint={{"circle-color":"#28734b","circle-radius":["interpolate",["linear"],["zoom"],10,3,15,6,18,9],"circle-stroke-width":1.5,"circle-stroke-color":"#ffffff"}}/>
+        </GeoJSONSource>
+        {focusLogo&&visible[0]?<Marker id={"logo-"+visible[0].slug} lngLat={[visible[0].longitude,visible[0].latitude]} onPress={()=>setSelected(visible[0]!)}>
+          <View style={{backgroundColor:visible[0].logoBacking==="dark"?"#242424":"#f5f2ec",borderRadius:9,padding:4,borderWidth:1,borderColor:"#28734b"}}>
+            <Image source={{uri:focusLogo}} style={{width:42,height:30}} resizeMode="contain" accessibilityLabel={visible[0].name+" – logo"}/>
+          </View>
+        </Marker>:null}
+      </NativeMap>
+      <Text style={styles.muted}>Kart: OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors</Text>
+      {matchesAtPoint.length>0?<View style={{maxHeight:220,padding:8,backgroundColor:colors.paper}}>
+        <View style={styles.actions}><Text style={styles.dishName}>Velg restaurant</Text><Pill label="Lukk" onPress={()=>setMatchesAtPoint([])}/></View>
+        <ScrollView>{matchesAtPoint.map(rowCard)}</ScrollView>
+      </View>:null}
+      {query.trim()&&visible.length===1?<View style={{padding:8}}><Pill label={"Vis "+visible[0]!.name+" på kartet"} onPress={()=>zoomTo(visible[0]!)}/>{rowCard(visible[0]!)}</View>:null}
+    </View>:<ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}>
+      {mapFailed&&mode==="map"?<View style={styles.notice}><Text style={styles.noticeText}>Kartbakgrunnen kunne ikke lastes. Restaurantlisten fungerer uavhengig.</Text><PrimaryButton label="Prøv kartet igjen" onPress={()=>{setMapFailed(false);setMapAttempt(n=>n+1);}}/></View>:null}
+      {visible.slice(0,limit).map(rowCard)}
+      {visible.length>limit?<PrimaryButton label="Vis flere restauranter" onPress={()=>setLimit(n=>n+30)}/>:null}
+    </ScrollView>}
+    <Modal visible={selected!==null} animationType="slide" onRequestClose={()=>setSelected(null)}>
+      {selected?<ArchivedRestaurantScreen key={selected.slug} restaurant={selected} city="Oslo" wide={wide} catalogLocation={selected} onClose={()=>setSelected(null)}/>:null}
+    </Modal>
+  </View>;
 }
 
 function FoodArtwork({image,name,large=false}:{image:FoodImage|null;name:string;large?:boolean}) {
@@ -910,7 +1000,7 @@ function NativeFysen() {
         <View style={styles.osloTag}><Text style={styles.osloTagText}>{city.toLocaleUpperCase("nb-NO")}</Text></View>
       </View>
       <View style={[styles.actions,{paddingHorizontal:12,paddingVertical:8,justifyContent:"center"}]}>
-        {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.pill,city===name&&{borderColor:colors.green}]} onPress={()=>{if(city!==name){setCity(name);if(validateSearchTerm(query))setSearchRequest(n=>n+1);}setTab("search");}}><Text style={styles.pillText}>{name}</Text></Pressable>)}
+        {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.pill,city===name&&{borderColor:colors.green}]} onPress={()=>{if(city!==name){setCity(name);if(validateSearchTerm(query))setSearchRequest(n=>n+1);}if(tab!=="map")setTab("search");}}><Text style={styles.pillText}>{name}</Text></Pressable>)}
       </View>
       {city === "Oslo" && (tab === "search" || tab === "matlyst") ? (
         <View style={[styles.actions,{paddingHorizontal:12,paddingBottom:8,justifyContent:"center"}]}>
@@ -938,6 +1028,7 @@ function NativeFysen() {
           <MatlystScreen wide={wide} featured={featured} loading={loadingFeatured} error={featuredError}
             retry={() => void refreshFeatured()} onPick={navigateToSearch} />
         ) : null}
+        {tab === "map" ? <RestaurantMapScreen key={city} city={city} wide={wide} onChooseOslo={()=>setCity("Oslo")}/> : null}
         {tab === "favorites" ? (
           <FavoritesScreen wide={wide} favorites={favoriteState.items} ready={favoriteState.ready}
             onPick={navigateToSearch} onRemove={toggleFavorite} />
@@ -948,6 +1039,7 @@ function NativeFysen() {
           <TabItem label="Søk" glyph="⌕" selected={tab === "search"} onPress={() => setTab("search")} />
           <TabItem label="Matlyst" glyph="✦" selected={tab === "matlyst"} onPress={() => setTab("matlyst")} />
           <TabItem label="Matleksikon" glyph="▤" selected={tab === "lexicon"} onPress={()=>setTab("lexicon")}/>
+          <TabItem label="Kart" glyph="⌖" selected={tab === "map"} onPress={()=>setTab("map")}/>
           <TabItem label="Favoritter" glyph="☆" selected={tab === "favorites"} onPress={() => setTab("favorites")} />
         </View>
       </View>
