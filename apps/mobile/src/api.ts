@@ -73,8 +73,21 @@ export async function searchArchivedCity(term:string, city:NordicCity, offset=0,
     throw new Error("Ugyldig arkivsvar");
   }
   const currency = {Oslo:"NOK",København:"DKK",Stockholm:"SEK",Helsinki:"EUR","Reykjavík":"ISK"}[city];
-  if (data.results.some((row:ArchivedNativeDish)=>row?.restaurant?.city!==city||row?.currency!==currency||
-    typeof row?.name!=="string"||(row.priceNote!==undefined&&typeof row.priceNote!=="string")||typeof row?.menu?.sourceUrl!=="string"||!Number.isFinite(Date.parse(row?.menu?.observedAt)))) {
+  const validPrice = (value: unknown) => value === null || (typeof value === "number" && Number.isSafeInteger(value) && value >= 0);
+  const nonempty = (value: unknown) => typeof value === "string" && value.trim().length > 0;
+  const validSource = (value: unknown) => {
+    if (typeof value !== "string") return false;
+    try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; }
+  };
+  if (!("city" in data) || data.city !== city || data.results.some((row:ArchivedNativeDish)=>
+    row?.restaurant?.city!==city || row?.currency!==currency ||
+    !nonempty(row?.name) || !nonempty(row?.normalizedName) ||
+    !nonempty(row?.restaurant?.name) || !nonempty(row?.restaurant?.slug) || typeof row?.restaurant?.address!=="string" ||
+    !validPrice(row?.priceMinor) || !validPrice(row?.priceMaxMinor) ||
+    !["exact","from","multiple"].includes(row?.priceKind) ||
+    (row.priceKind==="multiple" && row.priceMaxMinor!==null && (row.priceMinor===null || row.priceMaxMinor<row.priceMinor)) ||
+    (row.priceNote!==undefined&&typeof row.priceNote!=="string") ||
+    !validSource(row?.menu?.sourceUrl) || typeof row?.menu?.observedAt!=="string" || !Number.isFinite(Date.parse(row.menu.observedAt)))) {
     throw new Error("Ugyldig by, valuta eller menykilde");
   }
   return {results:data.results as ArchivedNativeDish[],nextOffset:data.nextOffset as number|null};
