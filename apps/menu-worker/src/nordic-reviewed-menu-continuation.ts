@@ -67,7 +67,14 @@ export function karla(html:string,menus:Menu[],observedAt:string){
   activationBlocked:"seasonal-menu-calendar-review-required"}))}));
 }
 export function borgmastarn(html:string,m:Menu){
- validate(m,24);const full=text(html),t=headings(html,2);need(full,"Stora Nygatan 35");need(full,"111 27 Stockholm");
+ validate(m,24);const full=text(html),t=headings(html,2);
+ // Only recognize the full official postal address, with optional separators
+ // between adjacent HTML text nodes. Do not accept an address from a different page.
+ const address=/stora\s*nygatan\s*35\s*,?\s*111\s*27\s*stockholm(?![\p{L}\d])/u;
+ const $=load(stripExplicitlyHiddenHtmlContent(html));
+ $("script,style,noscript,svg,template,[hidden],[aria-hidden='true']").remove();
+ const addressNodes=$("address,p,div,span").toArray().map(e=>norm($(e).text())).filter(v=>v.length<=180&&address.test(v));
+ assert(address.test(full)||addressNodes.length>0,"Missing exact Borgmästar'n postal address: "+JSON.stringify({addressFragments:full.match(/.{0,25}(?:nygatan|111\s*27).{0,35}/gu)?.slice(0,5)??[],addressNodes:addressNodes.length}));
  const sections=[["Före maten","Före maten / Before dinner"],["Förrätt","Förrätt / Starter"],["Fisk","Fisk / Fish"],["Pasta & Sallad","Pasta & Sallad / Pasta & Salad"],["Vegan","Vegan"],["Kött","Kött / Meat"],["Alltid hos Borgmästar’n","Alltid hos Borgmästar’n"]];
  const out:Row[]=[];
  for(const [i,entry] of sections.entries()){
