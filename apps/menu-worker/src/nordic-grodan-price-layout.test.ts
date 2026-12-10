@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine,grodanCaviarLine,grodanLunchJoinedPrice,grodanEscargotLine} from "./nordic-grodan-price-layout.js";
+import {grodanPriceAmounts,grodanLunchService,grodanKalixRoeLine,grodanCaviarLine,grodanLunchJoinedPrice,grodanEscargotLine,grodanObservedJoinedLine} from "./nordic-grodan-price-layout.js";
 
 describe("Grodan source-specific price grammar",()=>{
  it("price case 1",()=>expect(grodanPriceAmounts("335 / 425 kr","30 g|50 g")).toEqual([335,425]));
@@ -70,5 +70,299 @@ describe("Grodan exact source diagnostic from 9 December",()=>{
  it("recognizes the exact escargot layout but rejects changed description",()=>{
   expect(grodanEscargotLine("195 krroquefort, persilja, surdegsbaguette")).toEqual({price:"195 kr",description:"roquefort, persilja, surdegsbaguette"});
   expect(grodanEscargotLine("195 krroquefort, persilja, surdegsbaguette 50 kr")).toBeNull();
+ });
+});
+
+describe("Grodan complete observed joined inventory",()=>{
+ const fixtures=[
+  [
+    "förrätter",
+    "burrata",
+    "195 kr melon, koriander, jalapeño, grön tomat, pinjenötter",
+    "",
+    [
+      195
+    ]
+  ],
+  [
+    "förrätter",
+    "klassisk biff tartar",
+    "215 kr / (315 kr)silverlök, rödbetor, kapris, dijonnaise (pommes frites)",
+    "without fries|with fries",
+    [
+      215,
+      315
+    ]
+  ],
+  [
+    "förrätter",
+    "s.o.s",
+    "215 krguldklimpost, smör, knäckebröd, kokt potatis [kväll]",
+    "",
+    [
+      215
+    ]
+  ],
+  [
+    "förrätter",
+    "färska räkor",
+    "225kraioli, bröd",
+    "",
+    [
+      225
+    ]
+  ],
+  [
+    "förrätter",
+    "tonfisk crudo",
+    "215 kravokado, gurka, sesamfrön, jordnötter, salsa macha",
+    "",
+    [
+      215
+    ]
+  ],
+  [
+    "ostron",
+    "huîtres super chironfils nr 3",
+    "50 kr/st | 6st - 285 krserveras med mignonette, citron & grodans hotsauce",
+    "1 pc|6 pcs",
+    [
+      50,
+      285
+    ]
+  ],
+  [
+    "hors d'œuvre",
+    "txistorra",
+    "95 krbaskisk chorizo",
+    "",
+    [
+      95
+    ]
+  ],
+  [
+    "hors d'œuvre",
+    "chips med kalix löjrom",
+    "155 krsyrad grädde",
+    "",
+    [
+      155
+    ]
+  ],
+  [
+    "kött",
+    "biff rydberg",
+    "475 krtärnad stekt oxfilé, tärnad stekt potatis, bräserad lök, rödvinssås, senapscrème, äggula",
+    "",
+    [
+      475
+    ]
+  ],
+  [
+    "kött",
+    "entrecôte",
+    "545 krtomatsallad, rödvinssås, bearnaisesås, pommes frites",
+    "",
+    [
+      545
+    ]
+  ],
+  [
+    "kött",
+    "kryddstekt hjortytterfilé",
+    "445 krharicots verts, spenat, pepparsås, pommes anna [kväll]",
+    "",
+    [
+      445
+    ]
+  ],
+  [
+    "kött",
+    "köttbullar",
+    "285gräddsås, pressgurka, rårörda lingon, potatispuré",
+    "",
+    [
+      285
+    ]
+  ],
+  [
+    "alltid på grodan",
+    "klassisk raggmunk",
+    "225 krrimmat fläsk, rårörda lingon",
+    "",
+    [
+      225
+    ]
+  ],
+  [
+    "alltid på grodan",
+    "lövbiff",
+    "275 krfärskriven pepparrot, äggula, pommes frites",
+    "",
+    [
+      275
+    ]
+  ],
+  [
+    "alltid på grodan",
+    "kalvlever",
+    "295 krchampinjoner, bacon, kaprisbär, äpple, portvinssås, potatispuré",
+    "",
+    [
+      295
+    ]
+  ],
+  [
+    "alltid på grodan",
+    "fiskgryta",
+    "305 krräkor, musslor, aioli, krutonger",
+    "",
+    [
+      305
+    ]
+  ],
+  [
+    "fisk",
+    "hjälmargös",
+    "425 krtomat, saffran, blomkål, räkor, mandel, skaldjurssås [kväll]",
+    "",
+    [
+      425
+    ]
+  ],
+  [
+    "fisk",
+    "bakad fjällröding",
+    "345 krhummeraioli, röd chili, blåmusselsås, vårlök, krispig lök, potatispuré",
+    "",
+    [
+      345
+    ]
+  ],
+  [
+    "fisk",
+    "raggmunk med kalix löjrom",
+    "365 / 435 krlöjrom (30g/50g), gräddfil, rödlök, citron",
+    "30 g roe|50 g roe",
+    [
+      365,
+      435
+    ]
+  ],
+  [
+    "fisk",
+    "grodans skaldjurspasta",
+    "295krlinguini, vitt vin, räkor, musslor, tomat, örter, citron",
+    "",
+    [
+      295
+    ]
+  ],
+  [
+    "fisk",
+    "moules marinière",
+    "195 kr / (285 kr) blåmusslor, schalottenlök, vitt vin, vitlök, grädde, aioli, (pommes frites)",
+    "without fries|with fries",
+    [
+      195,
+      285
+    ]
+  ],
+  [
+    "sallad & vego",
+    "caesarsallad",
+    "255 kr / 275 krmajskyckling eller räkor.",
+    "chicken|shrimp",
+    [
+      255,
+      275
+    ]
+  ],
+  [
+    "sallad & vego",
+    "gröna raggmunken",
+    "265 krchampinjon, ostronskivling, rårörda svarta vinbär, västerbottensost",
+    "",
+    [
+      265
+    ]
+  ],
+  [
+    "sallad & vego",
+    "kroppkakor",
+    "295 krfyllda med karljohansvamp, ostronskivling, parmesan, rökt sojasmör, vitlöksfräst spenat, gröna bönor, örter [kväll]",
+    "",
+    [
+      295
+    ]
+  ],
+  [
+    "dessert",
+    "pavlova",
+    "145 krpassionsfruktcurd, hallon, lättvispad grädde",
+    "",
+    [
+      145
+    ]
+  ],
+  [
+    "dessert",
+    "crème brûlée",
+    "125 krbourbonvanilj",
+    "",
+    [
+      125
+    ]
+  ],
+  [
+    "dessert",
+    "glass coupe",
+    "90 kr eller 50 kr per kula2 kulor valfri glass/sorbet med knäckflarn",
+    "2 scoops|per scoop",
+    [
+      90,
+      50
+    ]
+  ],
+  [
+    "dessert",
+    "rårörda hjortron",
+    "155 krmandelkaka, havtorn, vaniljglass, karamelliserade nötter",
+    "",
+    [
+      155
+    ]
+  ],
+  [
+    "dessert",
+    "osttallrik",
+    "180 kr3 ostar med tillbehör",
+    "",
+    [
+      180
+    ]
+  ]
+] as const;
+ for(const [section,title,line,portions,amounts] of fixtures){
+  it(section+" / "+title,()=>{
+   const parsed=grodanObservedJoinedLine(section,title,line);
+   expect(parsed).not.toBeNull();
+   expect(grodanPriceAmounts(parsed!.price,portions)).toEqual([...amounts]);
+  });
+ }
+ it("preserves held cake and toast price groups and the duplicate tartar",()=>{
+  expect(grodanObservedJoinedLine("förrätter","toast skagen","235 kr/345krstekt bröd, citron, kalix löjrom")?.price).toBe("235 kr/345kr");
+  expect(grodanObservedJoinedLine("dessert","tryffel","45 kr / 55kr per styck chokladtryffel gjord på choklad")?.price).toBe("45 kr / 55kr per styck");
+  expect(grodanObservedJoinedLine("kött","klassisk biff tartar","215 kr / (315 kr)silverlök, rödbetor, kapris, dijonnaise ( pommes frites )")?.price).toBe("215 kr / (315 kr)");
+ });
+ it("fails closed on unknown titles, wrong section, repeated anchors and extra currency evidence",()=>{
+  for(const [section,title,line] of [
+   ["fisk","burrata","195 kr melon, koriander"],
+   ["förrätter","unknown","195 kr melon, koriander"],
+   ["förrätter","burrata","195 kr melon, melon, koriander"],
+   ["förrätter","burrata","195 kr melon, koriander 25 kr"],
+   ["förrätter","burrata","195 melon, koriander"],
+   ["kött","köttbullar","285 EUR gräddsås, pressgurka"]
+  ] as const)expect(grodanObservedJoinedLine(section,title,line)).toBeNull();
  });
 });
