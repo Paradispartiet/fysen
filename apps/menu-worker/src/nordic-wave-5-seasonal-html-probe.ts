@@ -1,3 +1,4 @@
+import {borgmastarnPostalIdentity} from "./nordic-borgmastarn-address.js";
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {load} from "cheerio";
@@ -19,7 +20,7 @@ async function borgmastarnMigrationDiagnostic(client:HttpMenuClient){
  const $=load(stripExplicitlyHiddenHtmlContent(response.body));
  $("script,style,template,noscript,svg,[hidden],[aria-hidden='true']").remove();
  const visible=extractHtmlVisibleText($.html()).normalize("NFKC").replace(/\s+/gu," ").toLowerCase();
- if(!/stora\s*nygatan\s*35\s*,?\s*111\s*27\s*stockholm(?![\p{L}\d])/u.test(visible))throw Error("Migration postal identity missing");
+ if(!borgmastarnPostalIdentity(visible))throw Error("Migration postal identity missing");
  $("h2").each((_,e)=>{$(e).replaceWith($("<div>").text("FYSEN_MIGRATION_HEADING "+$(e).text()));});
  const blocks:{section:string;text:string}[]=[];
  for(const line of extractHtmlVisibleText($.html()).split("\n")){
