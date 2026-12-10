@@ -47,7 +47,7 @@ function parse(html:string,menu:Menu){
   if(sections.length!==9)fail("Unexpected reviewed sections");
   const bs=blocks(html);
   const title=bs.findIndex(b=>b.level===1&&b.title==="dinner menu");
-  if(title<0||!/\ball\s*41\b/u.test(bs[title]!.lines.join(" ")))fail("Dinner count or menu identity changed: "+JSON.stringify({dinnerHeadingCount:bs.filter(b=>b.level===1&&b.title==="dinner menu").length,topHeadings:bs.filter(b=>b.level<=2).slice(0,12).map(b=>({level:b.level,title:b.title.slice(0,120)})),dinnerIntro:title<0?null:bs[title]!.lines.slice(0,8).map(v=>v.slice(0,120)),foodHeadingCount:bs.filter(b=>b.level===4).length}));
+  if(bs.filter(b=>b.level===1&&b.title==="dinner menu").length!==1||title<0||!/(?:\ball\s*41\b|all41vgveg$)/u.test(bs[title]!.lines.join(" ")))fail("Dinner count or menu identity changed: "+JSON.stringify({dinnerHeadingCount:bs.filter(b=>b.level===1&&b.title==="dinner menu").length,topHeadings:bs.filter(b=>b.level<=2).slice(0,12).map(b=>({level:b.level,title:b.title.slice(0,120)})),dinnerIntro:title<0?null:bs[title]!.lines.slice(0,8).map(v=>v.slice(0,120)),foodHeadingCount:bs.filter(b=>b.level===4).length}));
   const end=bs.findIndex((b,i)=>i>title&&b.level===2&&b.title==="set menus");
   if(end<0)fail("Missing menu boundary");
   const result:(Row&{sourceTitle:string;priceScope:string})[]=[];
