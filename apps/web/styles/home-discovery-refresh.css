@@ -152,7 +152,8 @@
   width: 132px;
   height: 132px;
   justify-self: end;
-  background: #000 center / contain no-repeat;
+  background: #000;
+  object-fit: contain;
   border-radius: 16px;
 }
 .dishPhotosInside {
