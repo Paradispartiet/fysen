@@ -16,7 +16,8 @@ export function vitaReviewedTitleMatches(body:string,title:string):boolean{
  // exact repeated label or the complete label plus observed description.
  const source=body.trim();
  return [title+title,title+" "+title,title].some(prefix=>
-  (source===prefix+detail||source.startsWith(prefix+detail+" ")||
-   source===prefix+" "+detail||source.startsWith(prefix+" "+detail+" "))
+  [prefix+detail,prefix+" "+detail].some(anchor=>
+   source===anchor||source.startsWith(anchor)&&/^[\s,.-]/u.test(source.slice(anchor.length))
+  )
  );
 }
