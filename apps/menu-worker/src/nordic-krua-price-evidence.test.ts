@@ -13,7 +13,7 @@ describe("Krua Thai numbered currency evidence",()=>{
   it("rejects ambiguous token "+bad,()=>expect(()=>kruaReviewedPriceMatches(bad,1)).toThrow());
  }
  it("keeps dish 42 held",()=>expect(kruaHeld42("42 noodles with shrimps kr. 380 0").activationAllowed).toBe(false));
- it("requires new review after a corrected price",()=>expect(()=>kruaHeld42("42 noodles with shrimps kr. 3800")).toThrow());
+ it("records corrected price as an excluded candidate",()=>expect(kruaHeld42("42 noodles with shrimps kr. 3800")).toMatchObject({observedPriceMinor:380000,reason:"corrected-price-token-unreviewed-offer",activationAllowed:false}));
  it("requires new review after a changed malformed price",()=>expect(()=>kruaHeld42("42 noodles with shrimps kr. 390 0")).toThrow());
  it("preserves separate numbered identities 24 and 24B",()=>{
   const ids=new Set(menus.find(m=>m.service==="a-la-carte")!.items.map(r=>normalizedFoodNumber(r.name)));
@@ -24,3 +24,5 @@ describe("Krua Thai numbered currency evidence",()=>{
   expect(menus.find(m=>m.service==="children")!.items).toHaveLength(4);
  });
 });
+
+describe("Krua held correction exact scope",()=>{for(const bad of ["42 noodles with shrimps kr. 390 0","42 noodles with shrimps kr. 3900","42 noodles with shrimps kr. 3800 kr. 4000","42 noodles with chicken kr. 3800","43 noodles with shrimps kr. 3800","42 noodles with shrimps kr. 38000","42 noodles with shrimps kr. 3800,50"])it(bad,()=>expect(()=>kruaHeld42(bad)).toThrow());});
