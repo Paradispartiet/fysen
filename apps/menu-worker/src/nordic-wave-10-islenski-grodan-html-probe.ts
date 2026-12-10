@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { islenskiRevisionRows,type IslenskiRevision } from "./nordic-islenski-revision.js";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
@@ -115,7 +117,19 @@ async function main(){
      const prefix="ISK price evidence mismatch: ";
      if(spec.currency==="ISK"&&message.startsWith(prefix)){
       const diagnostic=JSON.parse(message.slice(prefix.length)) as {expectedOffers:number;acceptedForDiagnosticOnly:number;priceIssues:unknown[];notAccepted:unknown[]};
-      held.push({restaurantSlug:spec.slug,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,expectedOffers:diagnostic.expectedOffers,acceptedForDiagnosticOnly:diagnostic.acceptedForDiagnosticOnly,priceIssues:diagnostic.priceIssues,notAccepted:diagnostic.notAccepted});
+      let revisionEvidence:unknown;
+      try{
+       const raw=readFileSync(new URL("../../../docs/nordic-wave-10-food-review-2026-12-01.json",import.meta.url));
+       const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+       const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-islenski.json",import.meta.url),"utf8")) as IslenskiRevision;
+       const menu=r.menus.find(m=>m.service===service);
+       if(!menu||menu.source!==spec.source)throw Error("Missing historical service");
+       const candidate=islenskiRevisionRows(revision,menu.items,sha);
+       const observed=island(response.body,{...menu,items:candidate.items});
+       if(observed.length!==candidate.summary.candidateOffers)throw Error("Incomplete revised source");
+       revisionEvidence={...candidate.summary,sourceMatchesCandidate:true,observations:observed};
+      }catch(e:unknown){revisionEvidence={status:"revision-held",error:e instanceof Error?e.message:String(e),publication:"none",activationAllowed:false};}
+      held.push({restaurantSlug:spec.slug,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,revisionEvidence,expectedOffers:diagnostic.expectedOffers,acceptedForDiagnosticOnly:diagnostic.acceptedForDiagnosticOnly,priceIssues:diagnostic.priceIssues,notAccepted:diagnostic.notAccepted});
       errors.push({restaurantSlug:spec.slug,service,error:"ISK price evidence mismatch: "+diagnostic.priceIssues.length+" price issues; "+diagnostic.notAccepted.length+" unaccepted rows of "+diagnostic.expectedOffers+"; full observations in held diagnostic"});
      }else errors.push({restaurantSlug:spec.slug,service,error:message});
      if(spec.currency==="SEK"){
