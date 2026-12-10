@@ -1442,6 +1442,32 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "2b1ed48eb3796aa9150a2bfcd848353cc172863181a355f1ef2f1c4fce96005d"
+    },
+    {
+      "id": "fish-taco",
+      "label": "Fish taco",
+      "query": "fish taco",
+      "index": 68,
+      "atlas": "fish-taco-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "fish-taco",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ca462cc50a8999f5e4d0b38f4917de04f8ec13de43165ed669eafdda0867e0d0"
+    },
+    {
+      "id": "quesadilla",
+      "label": "Quesadilla",
+      "query": "quesadilla",
+      "index": 69,
+      "atlas": "quesadilla-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "quesadilla",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "1de00048663b67744c0da3593ca687e8818713ed2f2d706d354eb64da69a78dd"
     }
   ]
 }

@@ -1,0 +1,101 @@
+{
+  "previousCount": 68,
+  "targetCount": 70,
+  "records": [
+    {
+      "id": "fish-taco",
+      "original": "fish-taco-original.png",
+      "originalSha256": "f55a1ba3d9a309d2d1c4fa53bad66bdbbfbeff97d6f0cf162471b01d99ab8bc9",
+      "originalGitBlob": "fb17417af5cb2d7008c79f5ce693a8f8b6fe4d4a",
+      "originalDimensions": [
+        1536,
+        1024
+      ],
+      "maskBounds": [
+        36,
+        63,
+        1436,
+        1017
+      ],
+      "largeViewEnabled": false,
+      "derivatives": [
+        {
+          "kind": "master",
+          "name": "fish-taco-master-1536.avif",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "sha256": "c5ca023a76122ac62fa4a65e798d5bdff4575028fe528423ddeabb70320bc1df",
+          "gitBlob": "ebc1a93f759629f99fd804495d4e6cbdbd71f111",
+          "alpha": [
+            0,
+            255
+          ]
+        },
+        {
+          "kind": "thumb",
+          "name": "fish-taco-thumb-512.avif",
+          "dimensions": [
+            512,
+            512
+          ],
+          "sha256": "ca462cc50a8999f5e4d0b38f4917de04f8ec13de43165ed669eafdda0867e0d0",
+          "gitBlob": "aed031537a5a401951757498b4f9632efbf75841",
+          "alpha": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quesadilla",
+      "original": "quesadilla-original.png",
+      "originalSha256": "a5097d8ba5a96b6ac8aa57db03d95165e89f12cb12c6e5ebbd2b990af9666e0c",
+      "originalGitBlob": "6036f93b50caee34b65115e6d4f06c1236d1cd3e",
+      "originalDimensions": [
+        1254,
+        1254
+      ],
+      "maskBounds": [
+        78,
+        196,
+        1150,
+        1071
+      ],
+      "largeViewEnabled": false,
+      "derivatives": [
+        {
+          "kind": "master",
+          "name": "quesadilla-master-1254.avif",
+          "dimensions": [
+            1254,
+            1254
+          ],
+          "sha256": "de79d458f41d53ee37705c00925feb2c6e0dee53cd9a1ee5c9ebd7e7d11aa910",
+          "gitBlob": "2615426da96f7d6fc13a8af6e2c1423b443a1da0",
+          "alpha": [
+            0,
+            255
+          ]
+        },
+        {
+          "kind": "thumb",
+          "name": "quesadilla-thumb-512.avif",
+          "dimensions": [
+            512,
+            512
+          ],
+          "sha256": "1de00048663b67744c0da3593ca687e8818713ed2f2d706d354eb64da69a78dd",
+          "gitBlob": "6327487b8684adee2970f8afac86e6ecd459b321",
+          "alpha": [
+            0,
+            255
+          ]
+        }
+      ]
+    }
+  ],
+  "activation": false
+}
