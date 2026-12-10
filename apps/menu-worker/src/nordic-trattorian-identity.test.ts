@@ -28,3 +28,14 @@ describe("Trattorian structured footer contact evidence",()=>{
  it("rejects a wrong number or mail address and partial contact",()=>{expect(trattorianContactAnchors(anchors.slice(0,1))).toBe(false);expect(trattorianContactAnchors([{...anchors[0]!,href:"mailto:reservation@trattorian.se.invalid"},anchors[1]!])).toBe(false);expect(trattorianContactAnchors([anchors[0]!,{...anchors[1]!,text:"08-684 238 71"}])).toBe(false);});
  it("cannot override a wrong berth, PDF link or PDF contact",()=>{expect(trattorianIdentity(lines,joined.replace("464","465"),true,anchors)).toBeNull();expect(trattorianIdentity(lines,joined,false,anchors)).toBeNull();expect(trattorianIdentity(lines.slice(0,2),joined,true,anchors)).toBeNull();});
 });
+
+describe("Trattorian official venue-name and postal-address join",()=>{
+ const joined="Restaurang TrattorianNorr Mälarstrand, kajplats 464 112 20 StockholmReservations 08-684 238 70reservation@trattorian.se";
+ it("matches the exact visible restaurant footer and reviewed PDF contact",()=>{
+  expect(trattorianIdentity(food,joined,true)).toBe("matching-pdf-contact-and-official-address-link");
+  expect(trattorianIdentity(food,joined.replace("Reservations","Bokning"),true)).toBe("matching-pdf-contact-and-official-address-link");
+ });
+ it("rejects another joined venue, noncontiguous address and incorrect numbers",()=>{
+  for(const text of [joined.replace("Restaurang Trattorian","Orangeriet"),joined.replace("kajplats 464","kajplats 4644"),joined.replace("112 20","112 21"),joined.replace("kajplats 464","kajplats 465"),joined.replace("kajplats 464 112","kajplats 464 annan adress 112")])expect(trattorianIdentity(food,text,true)).toBeNull();
+ });
+});
