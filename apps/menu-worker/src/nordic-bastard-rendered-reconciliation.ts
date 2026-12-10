@@ -20,7 +20,12 @@ export function reconcileRenderedBastard(rows:readonly Row[],snapshots:readonly 
   const priced:{title:string;price:number;detail:string;position:number}[]=[];
   let title="",detail:string[]=[];
   for(const [position,line] of lines.entries()){
-   if(line.startsWith("fysenheading3 ")){title=line.slice("fysenheading3 ".length);detail=[];continue;}
+   if(line.startsWith("fysenheading3 ")){
+    if(title&&section!=="Tacos")fail("Unpriced rendered heading in "+section+": "+title);
+    title=line.slice("fysenheading3 ".length);
+    if(!title)fail("Empty rendered heading");
+    detail=[];continue;
+   }
    const match=price.exec(line);
    if(match){
     const prior=lines[position-1]??"";
@@ -33,10 +38,11 @@ export function reconcileRenderedBastard(rows:readonly Row[],snapshots:readonly 
     title="";detail=[];
    }else{
     // Do not silently ignore a joined currency token or additional offer.
-    if(/\d[\d.]*\s*kr\b/u.test(line))fail("Unmapped rendered price in "+section+": "+line.slice(0,100));
+    if(/\d[\d.,]*\s*(?:kr|isk)\b|(?:kr|isk)\.?\s*\d/u.test(line))fail("Unmapped rendered price in "+section+": "+line.slice(0,100));
     detail.push(line);
    }
   }
+  if(title&&section!=="Tacos")fail("Trailing unpriced rendered heading in "+section+": "+title);
   return reconcileBastardSection(rows,section,priced);
  });
  if(items.length!==29||items.some(x=>x.publishEligible!==false))fail("Invalid rendered Bastard result");
