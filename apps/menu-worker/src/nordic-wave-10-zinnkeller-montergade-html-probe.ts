@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
-import { extractHtmlVisibleText } from "./html-extractor.js";
+import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;items:Row[]};
@@ -128,6 +128,7 @@ async function main(){
  ];
  const client=new HttpMenuClient();
  const restaurants=[];
+ const held:object[]=[];
  const errors:{restaurantSlug:string;service:string;error:string}[]=[];
  for(const spec of specs){
   try{
@@ -136,11 +137,23 @@ async function main(){
    if(!restaurant||restaurant.currency!==spec.currency||!menu||menu.source!==spec.source)throw new Error("Unexpected source identity");
    const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    if(response.kind!=="content")throw new Error("Source unavailable");
-   const items=spec.parse(response.body,menu);
+   let items:ReturnType<typeof montergade>|ReturnType<typeof zinnkeller>;
+   try{items=spec.parse(response.body,menu);}
+   catch(error:unknown){
+    if(spec.slug==="montergade-kobenhavn"&&spec.service==="dinner"){
+     const visible=load(stripExplicitlyHiddenHtmlContent(response.body));
+     visible("script,style,noscript,template,svg,[hidden],[aria-hidden='true']").remove();
+     const text=norm(extractHtmlVisibleText(response.body));
+     const tableRows=visible("table").toArray().map(t=>visible(t).find("tr").toArray().map(tr=>visible(tr).find("td").toArray().map(td=>norm(visible(td).text())))).filter(t=>t.some(row=>row.some(cell=>cell.includes("kr."))));
+     const truncated=tableRows.length>8||tableRows.some(t=>t.length>50||t.some(row=>row.length>4||row.some(cell=>cell.length>500)));
+     held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,rawSha256:response.rawSha256,observedAt:response.fetchedAt,diagnosticOnly:true,status:"dinner-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:error instanceof Error?error.message:String(error),identityMatches:text.includes("møntergade 19, 1116 københavn k"),serviceMatches:text.includes("11.30 til 15.00")&&text.includes("18.00 til 21.00"),tableCount:tableRows.length,truncated,observedTables:tableRows.slice(0,8).map(t=>t.slice(0,50).map(row=>row.slice(0,4).map(cell=>cell.slice(0,500))))});
+    }
+    throw error;
+   }
    restaurants.push({restaurantSlug:spec.slug,city:restaurant.city,currency:spec.currency,sourceUrl:spec.source,service:spec.service,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"seasonal-service-not-verified",...(spec.slug==="montergade-kobenhavn"?{localService:spec.service==="lunch"?"11:30–15:00":"Monday–Saturday 18:00–21:00"}:{}),items});
   }catch(error:unknown){errors.push({restaurantSlug:spec.slug,service:spec.service,error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors,held},null,2));
  if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
