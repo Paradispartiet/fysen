@@ -47,7 +47,18 @@ function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
  let currentSection="";
  let pending:Row|undefined;
  let sourceTitle="";const recent:string[]=[];
- for(const line of scope){
+ // The exact observed Klassikkomenu wine pairing is not a food offer.
+ // Accept it only once, directly between the completed food package and the
+ // next reviewed package. Unknown prices or altered boundaries remain fatal.
+ const pairing=["viinipaketti klassikkomenulle","wolfberger pinot noir, ranska","kein name grüner veltliner trocken, itävalta","château violet lamothe sauternes, ranska","hinta: 39,00 €"];
+ let pairingExcluded=false;
+ for(let i=0;i<scope.length;i++){
+  const line=scope[i]!;
+  if(!seasonal&&!pairingExcluded&&!pending&&currentSection==="menut"&&result.at(-1)?.name==="Klassikkomenu"&&menu.items[result.length]?.name==="Menu Lasipalatsi"&&pairing.every((value,offset)=>scope[i+offset]===value)&&matchesRaflaamoDishTitle(scope[i+pairing.length]??"","Menu Lasipalatsi")){
+   pairingExcluded=true;
+   i+=pairing.length-1;
+   continue;
+  }
   recent.push(line);if(recent.length>5)recent.shift();
   if(sections.has(line)){
    if(pending) throw new Error("Missing price before section boundary");
