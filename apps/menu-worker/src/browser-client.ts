@@ -245,6 +245,12 @@ async function installNetworkPolicy(
               const family=families.find(p=>blocked.pathname===p||p.endsWith("/")&&blocked.pathname.startsWith(p));
               reason+="; request family="+(family??"unclassified")+"; method="+request.method();
             }
+            // Do not allow the observed third-party host. A coarse family
+            // and method are enough to identify whether it is menu-related.
+            if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws"){
+              const family=["/analytics","/telemetry","/collect","/events","/track","/api","/v1","/v2","/graphql","/menu","/health"].find(p=>blocked.pathname===p||blocked.pathname.startsWith(p+"/"));
+              reason+="; request family="+(family??"unclassified")+"; method="+request.method();
+            }
           }catch{/* Invalid URLs remain blocked. */}
           violation.value ??= new MenuFetchError("BROWSER_REQUEST_BLOCKED", reason);
         }
