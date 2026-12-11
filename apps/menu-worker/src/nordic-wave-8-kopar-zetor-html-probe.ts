@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { verifyKoparSeasonal } from "./nordic-kopar-seasonal.js";
+import { verifyKoparSeasonal, reconcileKoparRevision, type KoparRevision } from "./nordic-kopar-seasonal.js";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 import { matchesRaflaamoDishTitle } from "./nordic-wave-3-food-finnish.js";
@@ -154,11 +154,12 @@ async function main(){
       catch(error:unknown){
        if(spec.slug===kopar&&linesOf(visibleText).includes("christmas adventure menu")){
         try{
-         const candidate=JSON.parse(readFileSync(new URL("../../../docs/nordic-kopar-seasonal-revision-2026-12-10.json",import.meta.url),"utf8")) as {status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;currency:string;service:string;source:string;baselineBlobSha:string;current:Parameters<typeof verifyKoparSeasonal>[1]};
+         const candidate=JSON.parse(readFileSync(new URL("../../../docs/nordic-kopar-seasonal-revision-2026-12-10.json",import.meta.url),"utf8")) as {status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;currency:string;service:string;source:string;baselineBlobSha:string;current:Parameters<typeof verifyKoparSeasonal>[1]} & KoparRevision;
          const raw=readFileSync(new URL("../../../docs/nordic-wave-8-food-review-2026-12-01.json",import.meta.url));
          const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
          if(candidate.status!=="seasonal-source-revision-candidate-not-reader-proof"||candidate.publication!=="none"||candidate.activationAllowed!==false||candidate.restaurantSlug!==spec.slug||candidate.currency!==spec.currency||candidate.service!==menu.service||candidate.source!==spec.source||candidate.baselineBlobSha!==sha)fail("Invalid seasonal revision identity");
-         const summary=verifyKoparSeasonal(linesOf(visibleText),candidate.current);
+         verifyKoparSeasonal(linesOf(visibleText),candidate.current);
+         const summary=reconcileKoparRevision(candidate,menu.items);
          held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,...summary});
         }catch(e:unknown){held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,error:e instanceof Error?e.message:String(e)});}
        }
