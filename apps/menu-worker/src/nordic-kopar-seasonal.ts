@@ -38,3 +38,21 @@ export function verifyKoparSeasonal(lines:readonly string[],rows:readonly Row[])
  need(scope(4).some(v=>v.includes("available vegan"))&&scope(6).some(v=>v.includes("serves 2-3 people")||v.includes("serves 2–3 people")),"Menu conditions changed");
  return {candidateRows:28,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
 }
+
+type HistoricalRow={section:string;name:string;priceMinor:number;portion?:string|null;publishEligible:false};
+export type KoparRevision={historicalRows:number;currentRows:number;exactTitlePortionAmountMatches:number;historicalTitlesAbsent:number;newTitles:number;current:readonly Row[];matchingKeys:readonly string[];historicalAbsent:readonly Omit<HistoricalRow,"publishEligible">[]};
+export function reconcileKoparRevision(report:KoparRevision,baseline:readonly HistoricalRow[]){
+ const need=(ok:unknown,m:string)=>{if(!ok)throw Error(m)};
+ const key=(r:Omit<HistoricalRow,"publishEligible">)=>JSON.stringify([norm(r.section),norm(r.name),r.portion??null]);
+ need(baseline.length===27&&report.current.length===28&&baseline.every(r=>r.publishEligible===false)&&report.current.every(r=>r.publishEligible===false),"Invalid Kopar revision inventory");
+ const old=new Map(baseline.map(r=>[key(r),r])),current=new Map(report.current.map(r=>[key(r),r]));
+ need(old.size===27&&current.size===28,"Duplicate Kopar revision identity");
+ const matches=[...old].filter(([k,r])=>current.get(k)?.priceMinor===r.priceMinor).map(([k])=>k);
+ const absent=[...old].filter(([k])=>!current.has(k));
+ const added=[...current].filter(([k])=>!old.has(k));
+ need(matches.length===13&&absent.length===14&&added.length===15,"Unexpected Kopar seasonal delta");
+ need(report.historicalRows===27&&report.currentRows===28&&report.exactTitlePortionAmountMatches===13&&report.historicalTitlesAbsent===14&&report.newTitles===15,"Incorrect Kopar declared counts");
+ need(report.matchingKeys.length===13&&new Set(report.matchingKeys).size===13&&matches.every(k=>report.matchingKeys.includes(k)),"Incorrect Kopar matching keys");
+ need(report.historicalAbsent.length===14&&new Set(report.historicalAbsent.map(key)).size===14&&absent.every(([k,r])=>report.historicalAbsent.some(a=>key(a)===k&&a.priceMinor===r.priceMinor)),"Incorrect Kopar absent rows");
+ return {status:"seasonal-candidate-matches-source-not-historical-reader-proof",candidateRows:28,matchingHistoricalOffers:13,absentOffers:14,newOffers:15,sourceMatchesCandidate:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0} as const;
+}
