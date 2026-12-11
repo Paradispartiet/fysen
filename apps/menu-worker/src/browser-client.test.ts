@@ -186,3 +186,17 @@ describe("exact Google collection endpoint policy",()=>{
   expect(browserRequestDecision({sourceOrigin,requestUrl:"https://other.example/g/collect",resourceType:"fetch"})).toMatchObject({action:"block",fatal:true});
  });
 });
+
+describe("Bastard read-only event request isolation",()=>{
+ const host="https://fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws";
+ const base={sourceOrigin:"https://www.bastard.is",requestUrl:host+"/events",requestMethod:"POST",resourceType:"fetch"};
+ it("blocks exact event POST without forwarding it",()=>{
+  expect(browserRequestDecision(base)).toMatchObject({action:"block",fatal:false});
+  expect(browserRequestDecision({...base,resourceType:"xhr"})).toMatchObject({action:"block",fatal:false});
+ });
+ it("preserves fatal cross-origin blocks for changed source, method, path or resource",()=>{
+  for(const patch of [{sourceOrigin:"https://example.org"},{requestMethod:"GET"},{requestMethod:"PUT"},{requestMethod:undefined},{requestUrl:host+"/events/extra"},{requestUrl:host+"/menu"},{requestUrl:host+"/eventstream"},{requestUrl:"https://other.example/events"},{resourceType:"document"}]){
+   expect(browserRequestDecision({...base,...patch} as Parameters<typeof browserRequestDecision>[0])).toMatchObject({action:"block",fatal:true});
+  }
+ });
+});
