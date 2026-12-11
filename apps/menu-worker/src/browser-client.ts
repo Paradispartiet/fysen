@@ -56,6 +56,7 @@ export interface BrowserRequestPolicyInput {
   readonly sourceOrigin: string;
   readonly requestUrl: string;
   readonly resourceType: string;
+  readonly requestMethod?: string;
   readonly redirectOrigins?: readonly string[];
   readonly browserDataOrigins?: readonly string[];
   readonly browserBlockedOrigins?: readonly string[];
@@ -136,6 +137,16 @@ export function browserRequestDecision(input: BrowserRequestPolicyInput): Browse
       reason: `blocked non-essential telemetry origin: ${requestUrl.origin}`,
       fatal: false,
     };
+  }
+
+  // Archived run 48798807414 observed a third-party POST in the /events
+  // family. An exact event POST must never leave the browser. Permit
+  // read-only DOM capture to continue only if all visible menu checks pass.
+  if (input.sourceOrigin === "https://www.bastard.is" &&
+      requestUrl.origin === "https://fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws" &&
+      requestUrl.pathname === "/events" && input.requestMethod === "POST" &&
+      (input.resourceType === "fetch" || input.resourceType === "xhr")) {
+    return { action: "block", reason: "blocked external Bastard event POST", fatal: false };
   }
 
   if ((input.browserBlockedOrigins ?? []).includes(requestUrl.origin)) {
@@ -219,6 +230,7 @@ async function installNetworkPolicy(
         sourceOrigin,
         requestUrl: request.url(),
         resourceType: request.resourceType(),
+        requestMethod: request.method(),
         redirectOrigins: support.redirectOrigins,
         browserDataOrigins: support.browserDataOrigins,
         ...(support.browserBlockedOrigins !== undefined
