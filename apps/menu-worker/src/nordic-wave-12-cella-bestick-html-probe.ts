@@ -162,6 +162,15 @@ async function main(){
           restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...(identityProof?{identityProof}:{}),items});
         }catch(error:unknown){
           errors.push({restaurantSlug:s.slug,service,error:error instanceof Error?error.message:String(error)});
+          if(s.currency==="SEK"&&service==="weekday-lunch"){
+            const ls=lines(response.body),headings=ls.flatMap((v,i)=>/^lunch v\.\s*\d{1,2}$/u.test(v)?[{text:v,index:i}]:[]);
+            const blocks=headings.map(h=>{
+              const end=ls.findIndex((v,i)=>i>h.index&&v==="bistrons klassiker");
+              const scoped=end>h.index?ls.slice(h.index+1,end):[];
+              return {heading:h.text,sectionBounded:end>h.index,lineCount:scoped.length,truncated:scoped.length>80||scoped.some(v=>v.length>250),lines:scoped.slice(0,80).map(v=>v.slice(0,250))};
+            });
+            held.push({restaurantSlug:s.slug,service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,status:"weekly-lunch-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:error instanceof Error?error.message:String(error),identityMatches:ls.join(" ").includes("bryggargatan 8")&&ls.join(" ").includes("111 21 stockholm"),headingCount:headings.length,blocks:blocks.slice(0,4),truncated:blocks.length>4});
+          }
           if(s.currency==="SEK"&&service==="a-la-carte"){
             let revisionEvidence:unknown;
             try{
