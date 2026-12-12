@@ -94,12 +94,26 @@ export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
  if(pending || result.length!==spec.count) throw new Error("Incomplete menu reconciliation");
  return result;
 }
+// Preserve the actual bounded holiday text when the package wording changes.
+// No new phrase is accepted merely because it contains a price keyword.
+export function captureLasipalatsiChristmasEvidence(text:string){
+ const ls=text.split(/\r?\n/u).map(norm).filter(Boolean);
+ const spec=specs[1];
+ const start=ls.lastIndexOf(norm(spec.heading));
+ const end=ls.findIndex((v,i)=>i>start&&v.startsWith("vl ="));
+ const addressMatches=norm(text).includes("mannerheimintie 22-24");
+ const sectionBounded=addressMatches&&start>=0&&end>start;
+ const scope=sectionBounded?ls.slice(start+1,end):[];
+ return {status:"christmas-package-revision-held",diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,addressMatches,sectionBounded,lineCount:scope.length,truncated:scope.length>80||scope.some(v=>v.length>500),lines:scope.slice(0,80).map(v=>v.slice(0,500))};
+}
+
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
  const r=review.restaurants.find(x=>x.restaurantSlugCandidate===slug);
  if(!r || review.status!=="manual-source-review-only-not-production" || r.currency!=="EUR" || r.menus.length!==2) throw new Error("Review identity changed");
  const client=new HttpMenuClient();
  const restaurants=[];
+ const held:object[]=[];
  const errors:{restaurantSlug:string;service:string;error:string}[]=[];
  for(const spec of specs){
   try{
@@ -108,11 +122,18 @@ async function main(){
    const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    if(response.kind!=="content") throw new Error("Source unavailable");
    const seasonal=spec.service==="christmas-lunch";
-   const items=reconcile(extractHtmlVisibleText(response.body),menu,spec,response.fetchedAt).map(row=>seasonal?{...row,activationBlocked:"holiday-service-and-last-reservation-review-required"}:row);
+   const visibleText=extractHtmlVisibleText(response.body);
+   let verified:ReturnType<typeof reconcile>;
+   try{verified=reconcile(visibleText,menu,spec,response.fetchedAt);}
+   catch(error:unknown){
+    if(seasonal)held.push({restaurantSlug:slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...captureLasipalatsiChristmasEvidence(visibleText),error:(error instanceof Error?error.message:String(error)).slice(0,400)});
+    throw error;
+   }
+   const items=verified.map(row=>seasonal?{...row,activationBlocked:"holiday-service-and-last-reservation-review-required"}:row);
    restaurants.push({restaurantSlug:slug,city:r.city,currency:"EUR",service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:spec.from,validUntil:spec.until,items,serviceConditions:seasonal?{weekdays:[1,2,3,4,5],localStart:"11:00",localEnd:"15:00",timeZone:"Europe/Helsinki",exclusiveLunchMenu:true,priceIncludesThreeCourses:true}:null,availability:"requires-service-calendar-reconciliation"});
   } catch(error:unknown){errors.push({restaurantSlug:slug,service:spec.service,error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors,held},null,2));
  if(errors.length) process.exitCode=1;
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
