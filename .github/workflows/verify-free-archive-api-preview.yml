@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   proof:
-    if: ${{ github.event.pull_request.head.repo.full_name }} == github.repository
+    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -43,7 +43,11 @@ jobs:
           rm -rf .vercel
           pnpm dlx vercel@latest pull --yes --environment=preview --token="$VERCEL_TOKEN"
           pnpm dlx vercel@latest build --token="$VERCEL_TOKEN"
+          # Vercel disables require(ESM) by default, even on Node 24.
+          # Nest platform-fastify / middie requires path-to-regexp 9 (ESM).
+          # Scope this compatibility option to the isolated preview only.
           candidate="$(pnpm dlx vercel@latest deploy --prebuilt --token="$VERCEL_TOKEN" \
+            --env "NODE_OPTIONS=--experimental-require-module" \
             --meta "fysenVerification=free-archive-api-preview" \
             --meta "fysenSourceSha=${{ github.event.pull_request.head.sha }}")"
           [[ "$candidate" =~ ^https://[a-zA-Z0-9-]+\.vercel\.app$ ]]
@@ -71,7 +75,7 @@ jobs:
             echo "${name}: HTTP ${status}, body bytes $(wc -c < "$body")"
             if [[ "$status" != "200" ]] || ! grep -iq '^content-type:.*application/json' "$headers"; then
               echo "::error::${name}: expected HTTP 200 application/json"
-              grep -iE '^(content-type|x-vercel-error):' "$headers" || true
+              grep -iE '^(content-type|x-vercel-error|x-vercel-id):' "$headers" || true
               return 1
             fi
             if ! python3 -m json.tool "$body" > /dev/null; then
