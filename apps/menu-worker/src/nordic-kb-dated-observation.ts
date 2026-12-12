@@ -37,3 +37,25 @@ export function verifyKbHistoricalObservation(report:KbHistoricalReport,sha:stri
  need(rows.some(r=>r.date===report.baselineObservation.date&&r.name===report.baselineObservation.name&&r.priceMinor===report.baselineObservation.priceMinor),"Baseline not present");
  return {status:"historical-specials-match-not-current-availability",historicalObservations:5,matchingHistoricalOffers:1,observedLocalDay:day,currentDaySpecialObserved:false,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
 }
+
+// Preserve source-declared dated headings after a previous review expires.
+// No year or current availability is inferred from a day/month heading.
+export function captureKbDatedEvidence(lines:readonly string[]){
+ const ls=lines.map(norm).filter(Boolean),full=ls.join(" ");
+ const addressMatches=full.includes("smålandsgatan 7")&&full.includes("111 46 stockholm");
+ const ends=ls.flatMap((v,i)=>v==="veckans vegetariska/ vegetarian of the week"?[i]:[]);
+ const bounded=addressMatches&&ends.length===1;
+ const region=bounded?ls.slice(0,ends[0]!):[];
+ const positions=region.flatMap((v,i)=>datedHeading.test(v)?[i]:[]);
+ const observations=positions.map((start,i)=>{
+  const block=region.slice(start+1,positions[i+1]??region.length);
+  const priceLines=block.filter(v=>/\d+\s*:\s*-/u.test(v));
+  const amount=/^(\d{2,4}):\s*-$/u.exec(priceLines[0]??"");
+  const exactSpecial=block[0]==="dagens rätt/today's special";
+  const title=exactSpecial?block[1]??"": "";
+  const uniqueHeading=positions.filter(p=>region[p]===region[start]).length===1;
+  const unambiguous=exactSpecial&&uniqueHeading&&title.length>0&&!/\d+\s*:\s*-/u.test(title)&&priceLines.length===1&&amount!==null&&Number(amount[1])>0;
+  return {heading:region[start]!,title:title.slice(0,160),priceLines:priceLines.slice(0,6).map(v=>v.slice(0,160)),observedPriceMinor:unambiguous?Number(amount![1])*100:null,unambiguous,truncated:title.length>160||priceLines.length>6||priceLines.some(v=>v.length>160)};
+ });
+ return {status:"historical-observation-held",diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,addressMatches,sectionBounded:bounded,lineCount:observations.length,truncated:observations.length>30||observations.some(o=>o.truncated),observations:observations.slice(0,30)};
+}
