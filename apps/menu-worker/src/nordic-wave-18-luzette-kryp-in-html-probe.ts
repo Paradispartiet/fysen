@@ -162,7 +162,7 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   catch(e:unknown){held.push({service:"weekly-lunch",diagnosticOnly:true,status:"weekly-lunch-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:error+" / panel: "+(e instanceof Error?e.message:String(e))});}
  }
  const verified=menus.filter(m=>{
-  if(m===weekly&&!currentWeek){retainWeekly("Reviewed week outside validity");return false;}
+  if(m===weekly&&!currentWeek){const error="Reviewed week outside validity";retainWeekly(error);errors.push({service:m.service,error});return false;}
   const missing=luzetteRequirements(m.service).filter(id=>!passed.has(id));
   if(missing.length){const error=missing.map(id=>id+": "+(failed.get(id)??"not verified")).join("; ");errors.push({service:m.service,error});if(m===weekly)retainWeekly(error);return false;}
   return true;
