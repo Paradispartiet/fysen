@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours,twoMealRequirements} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours,twoMealRequirements,captureLuzetteWeeklyEvidence} from "./nordic-service-layout.js";
 describe("independent service evidence",()=>{
  it("isolates weekly rows without dropping unknown ordinary sections",()=>{
   const rows=[{section:"veckans rätt",name:"soup"},{section:"plat du jour v. 50",name:"new lunch"},{section:"varmrätter",name:"fish"},{section:"unknown",name:"new dish"}];
@@ -57,5 +57,28 @@ describe("independent service evidence",()=>{
   expect(luzetteRequirements("lunch-and-dinner")).toEqual(["lunch","dinner"]);
   expect(()=>luzetteRequirements("unknown")).toThrow();
   expect(()=>independentServiceResults([{id:"lunch",run:()=>1},{id:"lunch",run:()=>2}])).toThrow();
+ });
+});
+
+describe("Luzette held weekly menu evidence",()=>{
+ it("preserves observed weekly headings and rows only",()=>{
+  const entries=[{section:"veckans rätt",text:"soup 155"},{section:"plat du jour v. 51",text:"måndag new dish 195"},{section:"varmrätter",text:"fish 295"},{section:"unknown",text:"other 395"}];
+  expect(captureLuzetteWeeklyEvidence(entries)).toEqual({diagnosticOnly:true,status:"weekly-lunch-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,lineCount:2,truncated:false,observations:entries.slice(0,2)});
+ });
+ it("does not infer missing weeks or accept approximate section labels",()=>{
+  expect(captureLuzetteWeeklyEvidence([{section:"plat du jour",text:"fish 195"},{section:"plat du jour v. 51 extra",text:"fish 195"}]).observations).toEqual([]);
+ });
+ it("caps rows and text lengths without losing total row count",()=>{
+  const entries=Array.from({length:41},()=>({section:"plat du jour v. 51",text:"x".repeat(501)}));
+  const result=captureLuzetteWeeklyEvidence(entries);
+  expect(result).toMatchObject({lineCount:41,truncated:true,readerVerifiedAdded:0,activationAllowed:false});
+  expect(result.observations).toHaveLength(40);
+  expect(result.observations[0]?.text).toHaveLength(500);
+ });
+ it("marks oversized text even when row count is within limits",()=>{
+  expect(captureLuzetteWeeklyEvidence([{section:"veckans rätt",text:"x".repeat(501)}]).truncated).toBe(true);
+ });
+ it("never adds reader credit for empty evidence",()=>{
+  expect(captureLuzetteWeeklyEvidence([])).toMatchObject({observations:[],lineCount:0,readerVerifiedAdded:0,publication:"none",activationAllowed:false});
  });
 });
