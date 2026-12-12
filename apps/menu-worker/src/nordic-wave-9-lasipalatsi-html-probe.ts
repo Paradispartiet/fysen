@@ -48,17 +48,18 @@ export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
  let currentSection="";
  let pending:Row|undefined;
  let sourceTitle="";const recent:string[]=[];
- // Exclude only the two exact wine pairings documented in source runs.
+ // Exclude only the three exact wine pairings documented in source runs.
  // Each must follow its own completed food menu, precede the next food
- // menu, and occur at most once. Other public prices still fail closed.
+ // menu (or terminate the bounded menu), and occur at most once. Other public prices still fail closed.
  const pairings=[
   {after:"Klassikkomenu",before:"Menu Lasipalatsi",lines:["viinipaketti klassikkomenulle","wolfberger pinot noir, ranska","kein name grüner veltliner trocken, itävalta","château violet lamothe sauternes, ranska","hinta: 39,00 €"]},
-  {after:"Menu Lasipalatsi",before:"Menu Amos",lines:["viinipaketti menu lasipalatsille","wolfberger riesling signature, ranska","masi campofiorin, italia","château violet lamathe sauternes, ranska","hinta: 41,00 €"]}
+  {after:"Menu Lasipalatsi",before:"Menu Amos",lines:["viinipaketti menu lasipalatsille","wolfberger riesling signature, ranska","masi campofiorin, italia","château violet lamathe sauternes, ranska","hinta: 41,00 €"]},
+  {after:"Menu Amos",before:null,lines:["viinipaketti menu amokselle","wolfberger crémant d'alsace brut, ranska","wolfberger pinot noir, ranska","fontanafredda brachetto d'acqui, italia","hinta: 32,00 €"]}
  ];
  const excluded=new Set<string>();
  for(let i=0;i<scope.length;i++){
   const line=scope[i]!;
-  const pairing=!seasonal&&!pending&&currentSection==="menut"?pairings.find(p=>!excluded.has(p.after)&&result.at(-1)?.name===p.after&&menu.items[result.length]?.name===p.before&&p.lines.every((value,offset)=>scope[i+offset]===value)&&matchesRaflaamoDishTitle(scope[i+p.lines.length]??"",p.before)):undefined;
+  const pairing=!seasonal&&!pending&&currentSection==="menut"?pairings.find(p=>!excluded.has(p.after)&&result.at(-1)?.name===p.after&&(p.before===null?result.length===menu.items.length&&i+p.lines.length===scope.length:menu.items[result.length]?.name===p.before&&matchesRaflaamoDishTitle(scope[i+p.lines.length]??"",p.before))&&p.lines.every((value,offset)=>scope[i+offset]===value)):undefined;
   if(pairing){
    excluded.add(pairing.after);
    i+=pairing.lines.length-1;
