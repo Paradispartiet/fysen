@@ -149,6 +149,16 @@ export function browserRequestDecision(input: BrowserRequestPolicyInput): Browse
     return { action: "block", reason: "blocked external Bastard event POST", fatal: false };
   }
 
+  // Run 48960987500 independently reproduced a blocked POST in the
+  // Cloud Run /events family. Only the exact endpoint can be ignored;
+  // no request is forwarded and all other cross-origin checks remain.
+  if (input.sourceOrigin === "https://www.bastard.is" &&
+      requestUrl.origin === "https://cvw425zxroht.cloud.run" &&
+      requestUrl.pathname === "/events" && input.requestMethod === "POST" &&
+      (input.resourceType === "fetch" || input.resourceType === "xhr")) {
+    return { action: "block", reason: "blocked external Bastard Cloud Run event POST", fatal: false };
+  }
+
   if ((input.browserBlockedOrigins ?? []).includes(requestUrl.origin)) {
     return {
       action: "block",
