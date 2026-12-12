@@ -48,16 +48,20 @@ export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
  let currentSection="";
  let pending:Row|undefined;
  let sourceTitle="";const recent:string[]=[];
- // The exact observed Klassikkomenu wine pairing is not a food offer.
- // Accept it only once, directly between the completed food package and the
- // next reviewed package. Unknown prices or altered boundaries remain fatal.
- const pairing=["viinipaketti klassikkomenulle","wolfberger pinot noir, ranska","kein name grüner veltliner trocken, itävalta","château violet lamothe sauternes, ranska","hinta: 39,00 €"];
- let pairingExcluded=false;
+ // Exclude only the two exact wine pairings documented in source runs.
+ // Each must follow its own completed food menu, precede the next food
+ // menu, and occur at most once. Other public prices still fail closed.
+ const pairings=[
+  {after:"Klassikkomenu",before:"Menu Lasipalatsi",lines:["viinipaketti klassikkomenulle","wolfberger pinot noir, ranska","kein name grüner veltliner trocken, itävalta","château violet lamothe sauternes, ranska","hinta: 39,00 €"]},
+  {after:"Menu Lasipalatsi",before:"Menu Amos",lines:["viinipaketti menu lasipalatsille","wolfberger riesling signature, ranska","masi campofiorin, italia","château violet lamathe sauternes, ranska","hinta: 41,00 €"]}
+ ];
+ const excluded=new Set<string>();
  for(let i=0;i<scope.length;i++){
   const line=scope[i]!;
-  if(!seasonal&&!pairingExcluded&&!pending&&currentSection==="menut"&&result.at(-1)?.name==="Klassikkomenu"&&menu.items[result.length]?.name==="Menu Lasipalatsi"&&pairing.every((value,offset)=>scope[i+offset]===value)&&matchesRaflaamoDishTitle(scope[i+pairing.length]??"","Menu Lasipalatsi")){
-   pairingExcluded=true;
-   i+=pairing.length-1;
+  const pairing=!seasonal&&!pending&&currentSection==="menut"?pairings.find(p=>!excluded.has(p.after)&&result.at(-1)?.name===p.after&&menu.items[result.length]?.name===p.before&&p.lines.every((value,offset)=>scope[i+offset]===value)&&matchesRaflaamoDishTitle(scope[i+p.lines.length]??"",p.before)):undefined;
+  if(pairing){
+   excluded.add(pairing.after);
+   i+=pairing.lines.length-1;
    continue;
   }
   recent.push(line);if(recent.length>5)recent.shift();
