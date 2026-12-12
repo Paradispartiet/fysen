@@ -75,3 +75,26 @@ describe("Lasipalatsi final wine pairing at bounded menu end",()=>{
   ["misplaced final pairing",fixture().replace("Menu Amos",third+"\nMenu Amos")]
  ])("rejects %s",(_name,source)=>expect(()=>reconcile(source,menu,spec,date)).toThrow());
 });
+
+describe("Lasipalatsi Christmas lunch package price semantics",()=>{
+ const christmas=review.restaurants.find(r=>r.restaurantSlugCandidate==="lasipalatsi-mannerheimintie-helsinki")!.menus.find(m=>m.service==="christmas-lunch")!;
+ const holidaySpec=specs[1];
+ const original="Kokonaismenun hinta määräytyy pääruoan hinnan mukaan.";
+ const equivalent="Menukokonaisuus rakentuu alku- ja jälkiruoasta sekä valitsemastasi pääruoasta, joka määrittää kokonaisuuden hinnan.";
+ const titles=["Maa-artisokkaohrattoa, pikkelöityä punajuurta ja omenaa","Pariloitua siikaa, porkkanaohrattoa ja hummerikastiketta","Haudutettua kuhaa, tilli-beurre blanc -kastiketta, herneitä ja palsternakkapyreetä","Mureaksi haudutettua poron entrecôtea, puikulaperunapyreetä ja tummaa karpalokastiketta"];
+ const source=(condition:string)=>["Mannerheimintie 22–24",holidaySpec.heading,"Kolmen ruokalajin joululounas","Arkipäivisin (ma-pe) 30.11.–23.12.2026 klo 11.00–15.00","Ei muuta lounaslistaa joululounaan aikana",condition,"Alkuun","Pääruoat",...christmas.items.flatMap((r,i)=>[titles[i]!,"Hinta: "+euro(r.priceMinor)]),"Jälkiruoat","VL = vähälaktoosinen"].join("\n");
+ it.each([original,equivalent])("retains all four reviewed three-course prices with documented package wording",condition=>{
+  const result=reconcile(source(condition),christmas,holidaySpec,date);
+  expect(result.map(r=>r.priceMinor)).toEqual([5900,6300,6500,6700]);
+  expect(result.every(r=>r.priceScope==="set-menu"&&r.publishEligible===false)).toBe(true);
+ });
+ it.each([
+  ["missing package scope",source("")],
+  ["main only",source("Pääruoan hinta ei sisällä alku- ja jälkiruokaa.")],
+  ["changed service time",source(equivalent).replace("11.00–15.00","12.00–15.00")],
+  ["missing exclusivity",source(equivalent).replace("Ei muuta lounaslistaa joululounaan aikana","")],
+  ["changed price",source(equivalent).replace("59,00 €","60,00 €")],
+  ["wrong restaurant",source(equivalent).replace("22–24","99")]
+ ])("rejects %s",(_label,html)=>expect(()=>reconcile(html,christmas,holidaySpec,date)).toThrow());
+ it("rejects expired Christmas lunch even with matching wording",()=>expect(()=>reconcile(source(equivalent),christmas,holidaySpec,"2026-12-24T12:00:00Z")).toThrow());
+});
