@@ -214,6 +214,18 @@ export function accountBrowserRequest(
   };
 }
 
+// Classify the unresolved Bastard request without logging arbitrary paths,
+// query values, bodies, or changing the network decision.
+export function bastardCloudRunRequestFamily(sourceOrigin:string,requestUrl:string,method:string){
+ try{
+  const url=new URL(requestUrl);
+  if(sourceOrigin!=="https://www.bastard.is"||url.origin!=="https://cvw425zxroht.cloud.run")return "";
+  const family=["/analytics","/telemetry","/collect","/events","/track","/api","/v1","/v2","/graphql","/menu","/health"].find(p=>url.pathname===p||url.pathname.startsWith(p+"/"));
+  const safeMethod=["GET","HEAD","POST","PUT","PATCH","DELETE","OPTIONS"].includes(method)?method:"OTHER";
+  return "; request family="+(url.pathname==="/"?"/":family??"unclassified")+"; method="+safeMethod;
+ }catch{return "";}
+}
+
 async function installNetworkPolicy(
   context: BrowserContext,
   sourceOrigin: string,
@@ -249,7 +261,7 @@ async function installNetworkPolicy(
         if (decision.fatal) {
           // Report only the path classification for the specific unresolved
           // Google request. Do not disclose query strings or relax policy.
-          let reason=decision.reason;
+          let reason=decision.reason+bastardCloudRunRequestFamily(sourceOrigin,request.url(),request.method());
           try{
             const blocked=new URL(request.url());
             if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://www.google.com"){
