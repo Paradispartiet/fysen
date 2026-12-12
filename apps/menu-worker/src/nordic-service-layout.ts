@@ -54,3 +54,10 @@ export function verifyLuzetteBreakfastHours(entries:readonly {section:string;tex
  const hits=entries.filter(e=>e.section==="frukostmeny"&&/serveras\s+måndag\s*-\s*fredag\s+07\s*\.\s*30\s*-\s*10\s*\.\s*00(?:\s|\.|$)/u.test(e.text));
  if(hits.length!==1)throw new Error("Missing or ambiguous breakfast service hours");
 }
+
+// Bounded diagnostics from the already identity-checked lunch panel only.
+// No ordinary rows or inferred prices are included.
+export function captureLuzetteWeeklyEvidence(entries:readonly {section:string;text:string}[]){
+ const weekly=splitLuzetteLunch(entries).weekly;
+ return {diagnosticOnly:true as const,status:"weekly-lunch-revision-held",publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,lineCount:weekly.length,truncated:weekly.length>40||weekly.some(e=>e.text.length>500),observations:weekly.slice(0,40).map(e=>({section:e.section,text:e.text.slice(0,500)}))};
+}
