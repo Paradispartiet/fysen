@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours,captureLuzetteWeeklyEvidence} from "./nordic-service-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;validFrom?:string;validUntil?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -157,10 +157,14 @@ function luzette(html:string,menus:Menu[],observedAt:string){
  if(failed.size)console.error("Luzette panel diagnostic: "+JSON.stringify(luzetteBoundaryDiagnostic(html)));
  const held:object[]=[];
  const errors:{service:string;error:string}[]=[];
+ function retainWeekly(error:string){
+  try{held.push({service:"weekly-lunch",error,...captureLuzetteWeeklyEvidence(lunchPanel().weekly)});}
+  catch(e:unknown){held.push({service:"weekly-lunch",diagnosticOnly:true,status:"weekly-lunch-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:error+" / panel: "+(e instanceof Error?e.message:String(e))});}
+ }
  const verified=menus.filter(m=>{
-  if(m===weekly&&!currentWeek){held.push({service:m.service,reason:"Reviewed week outside validity",count:m.items.length});return false;}
+  if(m===weekly&&!currentWeek){retainWeekly("Reviewed week outside validity");return false;}
   const missing=luzetteRequirements(m.service).filter(id=>!passed.has(id));
-  if(missing.length){errors.push({service:m.service,error:missing.map(id=>id+": "+(failed.get(id)??"not verified")).join("; ")});return false;}
+  if(missing.length){const error=missing.map(id=>id+": "+(failed.get(id)??"not verified")).join("; ");errors.push({service:m.service,error});if(m===weekly)retainWeekly(error);return false;}
   return true;
  });
 
@@ -185,14 +189,14 @@ async function main(){
    const common={restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:s.url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified"};
    if(s.slug.startsWith("luzette")){
     const result=luzette(response.body,r.menus,response.fetchedAt);
-    restaurants.push(...result.services.filter(m=>m.items.length>0).map(m=>({...common,...m})));held.push(...result.held.map(x=>({restaurantSlug:s.slug,...x})));errors.push(...result.errors.map(x=>({restaurantSlug:s.slug,...x})));
+    restaurants.push(...result.services.filter(m=>m.items.length>0).map(m=>({...common,...m})));held.push(...result.held.map(x=>({...common,...x})));errors.push(...result.errors.map(x=>({restaurantSlug:s.slug,...x})));
    }else{
     const m=unique(r.menus,m=>m.service==="dinner","dinner");
     restaurants.push({...common,service:m.service,items:kryp(response.body,m).items});
    }
   }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,held,errors},null,2));
- if(errors.length)process.exitCode=1;
+ console.log(JSON.stringify({status:errors.length||held.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,held,errors},null,2));
+ if(errors.length||held.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
