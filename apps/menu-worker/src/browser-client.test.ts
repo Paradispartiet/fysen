@@ -222,3 +222,20 @@ describe("Bastard Cloud Run blocked request diagnostics",()=>{
   expect(bastardCloudRunRequestFamily(sourceOrigin,"invalid","GET")).toBe("");
  });
 });
+
+describe("Bastard exact Cloud Run event isolation",()=>{
+ const host="https://cvw425zxroht.cloud.run";
+ const base={sourceOrigin:"https://www.bastard.is",requestUrl:host+"/events",requestMethod:"POST",resourceType:"fetch"};
+ it("blocks the exact event POST non-fatally, never forwarding it",()=>{
+  for(const resourceType of ["fetch","xhr"])expect(browserRequestDecision({...base,resourceType})).toEqual({action:"block",reason:"blocked external Bastard Cloud Run event POST",fatal:false});
+ });
+ it("keeps all other cross-origin data requests fatal",()=>{
+  for(const patch of [{sourceOrigin:"https://example.org"},{requestMethod:"GET"},{requestMethod:"PUT"},{requestMethod:undefined},{requestUrl:host+"/events/extra"},{requestUrl:host+"/menu"},{requestUrl:host+"/eventstream"},{requestUrl:"https://other.cloud.run/events"},{resourceType:"document"}]){
+   expect(browserRequestDecision({...base,...patch} as Parameters<typeof browserRequestDecision>[0])).toMatchObject({action:"block",fatal:true});
+  }
+ });
+ it("does not count blocked event traffic as allowed network requests",()=>{
+  const result=accountBrowserRequest({routeEvents:10,networkRequests:5},browserRequestDecision(base));
+  expect(result).toEqual({budget:{routeEvents:11,networkRequests:5},violation:null});
+ });
+});
