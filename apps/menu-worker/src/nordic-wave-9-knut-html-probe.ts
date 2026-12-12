@@ -63,7 +63,7 @@ export function captureKnutLunchEvidence(text:string){
  });
  return {identityMatches,headingCount:headings.length,blocks,truncated:headings.length>4};
 }
-function reconcile(text:string,menus:Menu[],observedAt:string){
+export function reconcile(text:string,menus:Menu[],observedAt:string){
  const lines=text.split(/\r?\n/u).map(norm).filter(Boolean);
  if(!lines.some(l=>heading(l)==="regeringsgatan 77"))throw new Error("Restaurant identity changed");
  const expected=[["a-la-carte",20],["lunch",6],["brunch",1]] as const;
@@ -96,7 +96,11 @@ function reconcile(text:string,menus:Menu[],observedAt:string){
   try{
    reports.push({service:"lunch",items:reconcileBlock(scope(lines.slice(lunchIndex),"Lunch v. 50.","Brunch."),lunch.items).map(r=>({...r,sourceDeclaredWeek:50,validFrom:lunch.validFrom,validUntil:lunch.validUntil,activationBlocked:"weekly-lunch-service-days-unverified"})),validFrom:lunch.validFrom,validUntil:lunch.validUntil});
   }catch(e:unknown){failed("lunch",e);}
- }else held.push({service:"lunch",reason:"Week 50 expired or replaced"});
+ }else {
+  const reason="Week 50 expired or replaced";
+  held.push({service:"lunch",reason});
+  failed("lunch",new Error(reason));
+ }
  try{
   const brunchLines=scope(lines.slice(lunchIndex),"Brunch.","Regeringsgatan 77");
   const priceLines=brunchLines.filter(l=>/\d+\s*:-/u.test(l));
