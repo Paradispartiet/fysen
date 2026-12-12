@@ -1,5 +1,6 @@
 import {describe,it,expect} from "vitest";
-import {captureKnutLunchEvidence} from "./nordic-wave-9-knut-html-probe.js";
+import {readFileSync} from "node:fs";
+import {captureKnutLunchEvidence,reconcile} from "./nordic-wave-9-knut-html-probe.js";
 const source=["Förrätter.","Unrelated","195","Lunch v. 51.","New dish","169","Brunch.","365","Regeringsgatan 77"].join("\n");
 describe("Knut weekly lunch held evidence",()=>{
  it("retains exact observed week and only bounded lunch lines",()=>{
@@ -29,5 +30,23 @@ describe("Knut weekly lunch held evidence",()=>{
  });
  it("retains no synthetic headings when missing",()=>{
   expect(captureKnutLunchEvidence(source.replace("Lunch v. 51.","Lunch")).blocks).toEqual([]);
+ });
+});
+
+describe("Knut expired weekly service retains independent proof",()=>{
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-knut-review-2026-12-07.json",import.meta.url),"utf8")) as {restaurants:{menus:Parameters<typeof reconcile>[1]}[]};
+ const menus=review.restaurants[0]!.menus;
+ it("emits a scoped lunch error when week 50 is replaced",()=>{
+  const lines:string[]=[];let section="";
+  for(const row of menus.find(m=>m.service==="a-la-carte")!.items){
+   if(section!==row.section){section=row.section;lines.push(section+".");}
+   lines.push(row.name==="Karl Johan-svampsoppa"?"Skummad Karl Johan-svampsoppa":row.name);
+   if(row.name==="Tunnbrödstacos – Vedträet")lines.push("tre sorters taco");
+   lines.push(String(row.priceMinor/100));
+  }
+  const result=reconcile([...lines,"Lunch v. 51.","New dish","169","Brunch.","365:-/person ink bryggkaffe/te","Regeringsgatan 77"].join("\n"),menus,"2026-12-12T08:00:00Z");
+  expect(result.errors).toEqual([{restaurantSlug:"knut-regeringsgatan-stockholm",service:"lunch",error:"Week 50 expired or replaced"}]);
+  expect(result.held).toEqual([{service:"lunch",reason:"Week 50 expired or replaced"}]);
+  expect(result.reports.map(r=>[r.service,r.items.length])).toEqual([["a-la-carte",20],["brunch",1]]);
  });
 });
