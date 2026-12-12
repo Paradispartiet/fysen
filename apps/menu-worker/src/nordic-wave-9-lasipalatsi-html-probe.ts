@@ -39,9 +39,16 @@ export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
  const seasonal=spec.service==="christmas-lunch";
  if(seasonal){
   const joined=scope.join(" ");
-  for(const condition of ["kolmen ruokalajin joululounas","arkipäivisin (ma-pe)","30.11.-23.12.2026","klo 11.00-15.00","ei muuta lounaslistaa joululounaan aikana","kokonaismenun hinta määräytyy pääruoan hinnan mukaan."]){
+  for(const condition of ["kolmen ruokalajin joululounas","arkipäivisin (ma-pe)","30.11.-23.12.2026","klo 11.00-15.00","ei muuta lounaslistaa joululounaan aikana"]){
    if(!joined.includes(condition)) throw new Error("Christmas service condition changed: "+condition);
   }
+  // The official Finnish menu also describes the same three-course price
+  // using this full sentence. Do not infer a package from a main price alone.
+  const packageConditions=[
+   "kokonaismenun hinta määräytyy pääruoan hinnan mukaan.",
+   "menukokonaisuus rakentuu alku- ja jälkiruoasta sekä valitsemastasi pääruoasta, joka määrittää kokonaisuuden hinnan."
+  ];
+  if(!packageConditions.some(condition=>joined.includes(condition)))throw new Error("Christmas package price scope changed");
  }
  const sections=new Set(seasonal?["alkuun","pääruoat","jälkiruoat"]:["alkuruoat","pääruoat","jälkiruoat","menut"]);
  const result:(Row & {sourceTitle:string;priceScope:"set-menu"|"individual"})[]=[];
