@@ -39,3 +39,22 @@ describe("Lasipalatsi exact observed non-food wine pairing",()=>{
  ])("rejects %s",(_name,source)=>{expect(()=>reconcile(source,menu,spec,date)).toThrow();});
  it("rejects an expired menu even when the pairing matches",()=>{expect(()=>reconcile(fixture(),menu,spec,"2027-04-17T12:00:00Z")).toThrow();});
 });
+
+describe("Lasipalatsi second source-observed wine pairing",()=>{
+ const second=["Viinipaketti menu Lasipalatsille","Wolfberger Riesling Signature, Ranska","Masi Campofiorin, Italia","Château Violet Lamathe Sauternes, Ranska","Hinta: 41,00 €"].join("\n");
+ const both=fixture().replace("Menu Amos",second+"\nMenu Amos");
+ it("retains exactly 17 historical food rows with both wine pairings",()=>{
+  expect(reconcile(both,menu,spec,date).map(({section,name,priceMinor,publishEligible})=>({section,name,priceMinor,publishEligible}))).toEqual(menu.items.map(({section,name,priceMinor,publishEligible})=>({section,name,priceMinor,publishEligible})));
+ });
+ it("allows the second pairing alone",()=>expect(reconcile(fixture(false).replace("Menu Amos",second+"\nMenu Amos"),menu,spec,date)).toHaveLength(17));
+ it.each([
+  ["changed amount",both.replace("41,00 €","42,00 €")],
+  ["changed component",both.replace("Masi Campofiorin, Italia","Other wine")],
+  ["duplicate",both.replace(second,second+"\n"+second)],
+  ["missing preceding food price",both.replace("Hinta: 67,00 €\n","")],
+  ["wrong preceding food price",both.replace("Hinta: 67,00 €","Hinta: 68,00 €")],
+  ["wrong following food identity",both.replace("Menu Amos","Different menu")],
+  ["unexpected extra public price",both.replace(second,second+"\nHinta: 22,00 €")],
+  ["misplaced",fixture(false).replace("Menu Lasipalatsi",second+"\nMenu Lasipalatsi")]
+ ])("rejects %s",(_name,source)=>expect(()=>reconcile(source,menu,spec,date)).toThrow());
+});
