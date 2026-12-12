@@ -88,3 +88,16 @@ export function verifySturehofRevision(report:SturehofRevision,baseline:readonly
  if(crayfish.length!==1||!report.items.some(r=>r.name==="5 x havskräftor"&&r.portion==="5 pcs"&&r.priceMinor===33500))throw Error("Crayfish serving changed");
  return {status:"dated-candidate-matches-source-not-published",sourceMatchesCandidate:true,sourceDeclaredMenuDate:day,validFrom:day,validUntil:day,ordinaryCandidates:52,matchingHistoricalOffers:46,newOffers:6,absentOffers:5,heldEveningOffers:1,publication:"none",activationAllowed:false,readerVerifiedAdded:0} as const;
 }
+
+// A fresh same-day heading may establish a source observation date, but
+// neither a date nor bounded lines establishes an approved price revision.
+export function sturehofHeldObservation(headingText:string,observedAt:string,food:readonly string[]){
+ const sourceHeading=norm(headingText);
+ let observedMenuDate:string|null=null;
+ try{
+  const parts=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(observedAt));
+  const date=["year","month","day"].map(k=>parts.find(p=>p.type===k)?.value).join("-");
+  observedMenuDate=sturehofObservationDay(sourceHeading,observedAt,date);
+ }catch{ /* Stale or invalid observations remain undated. */ }
+ return {sourceHeading:sourceHeading.slice(0,120),observedMenuDate,lineCount:food.length,foodLineCount:food.length,truncated:food.length>100||food.some(s=>s.length>300),foodLines:food.slice(0,100).map(s=>s.slice(0,300)),diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const};
+}
