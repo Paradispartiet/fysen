@@ -272,6 +272,18 @@ async function installNetworkPolicy(
           // Report only the path classification for the specific unresolved
           // Google request. Do not disclose query strings or relax policy.
           let reason=decision.reason+bastardCloudRunRequestFamily(sourceOrigin,request.url(),request.method());
+          // Run 48963726936 reached a blocked Facebook document. Report
+          // whether it was an embedded social widget or main navigation.
+          // No exception is granted and arbitrary URLs are not logged.
+          try{
+            const blocked=new URL(request.url());
+            if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://www.facebook.com"&&request.resourceType()==="document"){
+              const family=["/plugins/","/dialog/","/login/","/share","/sharer/","/tr/"].find(p=>blocked.pathname===p||p.endsWith("/")&&blocked.pathname.startsWith(p));
+              let frame="unknown";
+              try{frame=request.frame().parentFrame()?"subframe":"main";}catch{/* Navigation frame may not exist yet. */}
+              reason+="; request family="+(family??"unclassified")+"; frame="+frame;
+            }
+          }catch{/* Keep original fatal decision. */}
           try{
             const blocked=new URL(request.url());
             if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://www.google.com"){
