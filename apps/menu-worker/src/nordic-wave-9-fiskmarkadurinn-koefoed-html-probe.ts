@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 import {fishmarketIndividualStarterBlock} from "./nordic-visible-price-layout.js";
-import {fishPriceDiagnostic,fishPriceDriftReport,fishRevisionEvidence,type FishRevision,type FishPriceDrift} from "./nordic-fishmarket-price-drift.js";
+import {fishPriceDiagnostic,fishPriceDriftReport,fishRevisionEvidence,fishUnmatchedRevisionEvidence,type FishRevision,type FishPriceDrift} from "./nordic-fishmarket-price-drift.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;items:Row[]};
@@ -217,7 +217,7 @@ async function main(){
      const baseline=readFileSync(new URL("../../../docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",import.meta.url));
      const digest=createHash("sha1").update("blob "+baseline.length+"\0").update(baseline).digest("hex");
      candidateEvidence=fishRevisionEvidence(report,menu.items,drifts,digest);
-    }catch(e:unknown){candidateEvidence={status:"candidate-held-mismatch",reason:e instanceof Error?e.message:String(e),activationAllowed:false};}
+    }catch(e:unknown){candidateEvidence=fishUnmatchedRevisionEvidence(menu.items,drifts,e);}
     held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...diagnostic,candidateEvidence});
     throw new Error("Fishmarket price drift; complete service remains held pending review");
    }
