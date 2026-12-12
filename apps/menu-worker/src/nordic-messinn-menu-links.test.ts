@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {messinnReviewedMenuLink,messinnMenuLinkStatus,messinnHeldLinkEvidence} from "./nordic-messinn-menu-links.js";
+import {messinnReviewedMenuLink,messinnMenuLinkStatus,messinnHeldLinkEvidence,messinnKnownConflictSources} from "./nordic-messinn-menu-links.js";
 const en="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf";
 const is="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf";
 describe("Messinn exact reviewed English PDF",()=>{
@@ -35,5 +35,16 @@ describe("Messinn structured held menu links",()=>{
   const r=messinnHeldLinkEvidence(new Set([en,...Array.from({length:12},(_,i)=>"https://example.com/"+i)]),en,true);
   expect(r).toMatchObject({menuLinkCount:13,truncated:true});
   expect(r.menuLinks).toHaveLength(10);
+ });
+});
+
+describe("Messinn exact diagnostic PDF collection scope",()=>{
+ it("returns only the two documented localized sources in deterministic order",()=>{
+  expect(messinnKnownConflictSources(new Set([is,en]),en,true)).toEqual([en,is]);
+ });
+ it("does not fetch unknown or additional sources, wrong venue or altered reviewed URL",()=>{
+  for(const [links,source,address] of [[[en],en,true],[[is],en,true],[[en,is],en,false],[[en,is],is,true],[[en,is,"https://example.org/menu.pdf"],en,true],[[en,is+"?v=2"],en,true]] as const){
+   expect(messinnKnownConflictSources(new Set(links),source,address)).toEqual([]);
+  }
  });
 });
