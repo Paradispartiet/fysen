@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 import { matchesRaflaamoDishTitle } from "./nordic-wave-3-food-finnish.js";
@@ -8,7 +9,7 @@ type Menu = { service:string; source:string; items:Row[] };
 type Review = { status:string; restaurants:{restaurantSlugCandidate:string;city:string;currency:string;menus:Menu[]}[] };
 const slug = "lasipalatsi-mannerheimintie-helsinki";
 const base = "https://www.raflaamo.fi/fi/ravintola/helsinki/ravintola-lasipalatsi/menu/";
-const specs = [
+export const specs = [
  { service:"a-la-carte", source:base+"15171/lasipalatsin-a-la-carte-12102026-1642027", count:17, from:"2026-10-12", until:"2027-04-16", heading:"Lasipalatsin À la carte 12.10.2026–16.4.2027" },
  { service:"christmas-lunch", source:base+"13883/lasipalatsin-joululounas-3011-23122026", count:4, from:"2026-11-30", until:"2026-12-23", heading:"Lasipalatsin joululounas 30.11.–23.12.2026" }
 ] as const;
@@ -25,7 +26,7 @@ function localDate(iso:string){
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Helsinki",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date(iso));
  return ["year","month","day"].map(type=>parts.find(p=>p.type===type)?.value).join("-");
 }
-function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
+export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
  if(menu.source!==spec.source || menu.service!==spec.service || menu.items.length!==spec.count || menu.items.some(r=>r.publishEligible!==false || !Number.isSafeInteger(r.priceMinor) || r.priceMinor<=0)) throw new Error("Invalid review scope");
  const date=localDate(observedAt);
  if(date<spec.from || date>spec.until) throw new Error("Menu validity expired or not started");
@@ -102,4 +103,4 @@ async function main(){
  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
  if(errors.length) process.exitCode=1;
 }
-void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
