@@ -24,3 +24,9 @@ export function messinnHeldLinkEvidence(links:ReadonlySet<string>,reviewed:strin
  };
  return {status,diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,addressMatches,exactReviewedLinkPresent:links.has(reviewed),menuLinkCount:links.size,lineCount:links.size,menuLinks:[...links].slice(0,10).map(safeLink),expected:safeLink(reviewed),truncated:links.size>10,error:"Official menu link or identity held: "+status};
 }
+
+// The competing PDF pair is the only explicitly reviewed localized scope.
+// Fetching it for diagnostic comparison does not establish equivalence.
+export function messinnKnownConflictSources(links:ReadonlySet<string>,reviewed:string,addressMatches:boolean){
+ return messinnMenuLinkStatus(links,reviewed,addressMatches)==="competing-localized-menu-held"?[english,icelandic]:[];
+}
