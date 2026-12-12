@@ -28,3 +28,15 @@ export function reconcileBorgmastarnMigration(sections:readonly SourceSection[],
  }
  return {observedCurrentRows:22,ordinaryMatches:20,unresolvedUnitRows:2,absentSecondAmounts:2,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
 }
+
+// Only an unambiguous food panel may enter the migration comparison.
+export function borgmastarnFoodPanel(blocks:readonly SourceSection[]){
+ const starts=blocks.flatMap((b,i)=>norm(b.section)==="före maten"?[i]:[]);
+ const ends=blocks.flatMap((b,i)=>norm(b.section)==="cocktails före maten"?[i]:[]);
+ if(starts.length!==1||ends.length!==1||ends[0]!<=starts[0]!)throw Error("New source food boundary changed");
+ return blocks.slice(starts[0],ends[0]);
+}
+// Preserve structure and identity of failed comparisons, not inferred prices.
+export function borgmastarnHeldMigration(blocks:readonly SourceSection[],addressMatches:boolean,error:unknown){
+ return {status:"source-migration-held",diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,addressMatches,lineCount:blocks.length,headings:blocks.slice(0,30).map(b=>b.section.slice(0,120)),truncated:blocks.length>30||blocks.some(b=>b.section.length>120),error:(error instanceof Error?error.message:String(error)).slice(0,400)};
+}
