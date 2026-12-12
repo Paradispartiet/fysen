@@ -6,7 +6,7 @@ export function fishPriceDiagnostic(row:ReviewedRow,observedMinor:number):FishPr
  return {section:row.section,name:row.name,portion:row.portion??null,reviewedPriceMinor:row.priceMinor,observedPriceMinor:observedMinor,activationAllowed:false};
 }
 export function fishPriceDriftReport(rows:readonly ReviewedRow[],drifts:readonly FishPriceDrift[]){
- if(rows.length!==52||new Set(rows.map(r=>JSON.stringify([r.section,r.name,r.portion??null]))).size!==52)throw new Error("Invalid fishmarket reviewed inventory");
+ if(rows.length!==52||rows.some(r=>r.publishEligible!==false||!Number.isSafeInteger(r.priceMinor)||r.priceMinor<=0)||new Set(rows.map(r=>JSON.stringify([r.section,r.name,r.portion??null]))).size!==52)throw new Error("Invalid fishmarket reviewed inventory");
  const keys=new Set();
  for(const d of drifts){
   const key=JSON.stringify([d.section,d.name,d.portion??null]);
@@ -14,7 +14,7 @@ export function fishPriceDriftReport(rows:readonly ReviewedRow[],drifts:readonly
   if(keys.has(key)||match.length!==1||d.activationAllowed!==false||d.reviewedPriceMinor!==match[0]!.priceMinor||!Number.isSafeInteger(d.observedPriceMinor)||d.observedPriceMinor<=0||d.observedPriceMinor===d.reviewedPriceMinor)throw new Error("Invalid fishmarket drift scope");
   keys.add(key);
  }
- return {reviewed:rows.length,matchingAmounts:rows.length-drifts.length,changedAmounts:drifts.length,drifts,diagnosticOnly:true,activationAllowed:false};
+ return {reviewed:rows.length,matchingAmounts:rows.length-drifts.length,changedAmounts:drifts.length,drifts,diagnosticOnly:true,publication:"none" as const,readerVerifiedAdded:0 as const,activationAllowed:false as const};
 }
 
 type RevisionRow={section:string;name:string;portion:string|null;note:string|null;reviewedPriceMinor:number;observedPriceMinor:number;status:string;publishEligible:false};
@@ -39,3 +39,10 @@ export function fishRevisionEvidence(report:FishRevision,rows:readonly (Reviewed
  }
  return {status:"candidate-matches-machine-diagnostic-not-published",sourceMatchesCandidate:true,reviewed:52,matchingAmounts:diagnostic.matchingAmounts,changedAmounts:diagnostic.changedAmounts,readerVerifiedAdded:0,activationAllowed:false,publication:"none"} as const;
 }
+
+ // Failed comparison with a previously reviewed candidate must not discard
+ // the fresh, identity-bound drift counts, or confer publication authority.
+ export function fishUnmatchedRevisionEvidence(rows:readonly ReviewedRow[],drifts:readonly FishPriceDrift[],error:unknown){
+  const d=fishPriceDriftReport(rows,drifts);
+  return {status:"candidate-held-mismatch",sourceMatchesCandidate:false,matchingAmounts:d.matchingAmounts,changedAmounts:d.changedAmounts,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,error:(error instanceof Error?error.message:String(error)).slice(0,400)};
+ }
