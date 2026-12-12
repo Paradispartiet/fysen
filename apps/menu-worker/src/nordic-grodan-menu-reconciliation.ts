@@ -99,3 +99,16 @@ export function grodanLunch(bs:Block[],menu:Menu,iso:string){
  });
  return items;
 }
+
+// Capture only explicitly labelled weekly lunch sections. A level 2 or 3
+// heading ends the section; a different week cannot inherit its rows.
+export function captureGrodanWeeklyEvidence(bs:readonly Block[],error:string){
+ const headings=bs.flatMap((b,i)=>b.level===3&&/^lunch v\.\s*\d{1,2}$/u.test(b.title)?[{title:b.title,index:i}]:[]);
+ const observations:{section:string;title:string;lines:string[]}[]=[];
+ for(const h of headings){
+  const end=bs.findIndex((b,i)=>i>h.index&&b.level<=3);
+  if(end<0)continue;
+  for(const b of bs.slice(h.index+1,end))if(b.level===4)observations.push({section:h.title,title:b.title,lines:b.lines});
+ }
+ return {diagnosticOnly:true as const,status:"weekly-lunch-revision-held",publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,error:error.slice(0,400),headingCount:headings.length,headings:headings.slice(0,10).map(h=>h.title),lineCount:observations.length,truncated:headings.length>10||observations.length>40||observations.some(o=>o.title.length>160||o.lines.length>8||o.lines.some(l=>l.length>300)),observations:observations.slice(0,40).map(o=>({section:o.section,title:o.title.slice(0,160),lines:o.lines.slice(0,8).map(l=>l.slice(0,300))}))};
+}
