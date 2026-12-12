@@ -4,7 +4,7 @@ import { islenskiRevisionRows,type IslenskiRevision } from "./nordic-islenski-re
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
-import {grodanOrdinary,grodanLunch} from "./nordic-grodan-menu-reconciliation.js";
+import {grodanOrdinary,grodanLunch,captureGrodanWeeklyEvidence} from "./nordic-grodan-menu-reconciliation.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -134,13 +134,17 @@ async function main(){
      }else errors.push({restaurantSlug:spec.slug,service,error:message});
      if(spec.currency==="SEK"){
       const bs=blocks(response.body),menu=r.menus.find(m=>m.service===service);
+      if(service==="lunch"){
+       held.push({restaurantSlug:spec.slug,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...captureGrodanWeeklyEvidence(bs,message)});
+       continue;
+      }
       const sections=new Set(menu?.items.map(row=>norm(row.section))??[]);
       let section="";
       const observations:object[]=[];
       for(const b of bs){
        if(b.level===3){section=b.title;continue;}
        if(b.level!==4)continue;
-       if(service==="lunch"?!/^lunch v\.\s*\d{1,2}$/u.test(section):!sections.has(section))continue;
+       if(!sections.has(section))continue;
        observations.push({section,title:b.title.slice(0,160),firstLines:b.lines.slice(0,2).map(l=>l.slice(0,200))});
       }
       held.push({restaurantSlug:spec.slug,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,observationCount:observations.length,observations:observations.slice(0,100)});
