@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   accountBrowserRequest,
   browserRequestDecision,
+  bastardCloudRunRequestFamily,
   normalizedBrowserReadinessTexts,
   type BrowserRequestBudget,
   type BrowserRequestDecision,
@@ -198,5 +199,26 @@ describe("Bastard read-only event request isolation",()=>{
   for(const patch of [{sourceOrigin:"https://example.org"},{requestMethod:"GET"},{requestMethod:"PUT"},{requestMethod:undefined},{requestUrl:host+"/events/extra"},{requestUrl:host+"/menu"},{requestUrl:host+"/eventstream"},{requestUrl:"https://other.example/events"},{resourceType:"document"}]){
    expect(browserRequestDecision({...base,...patch} as Parameters<typeof browserRequestDecision>[0])).toMatchObject({action:"block",fatal:true});
   }
+ });
+});
+
+describe("Bastard Cloud Run blocked request diagnostics",()=>{
+ const sourceOrigin="https://www.bastard.is",host="https://cvw425zxroht.cloud.run";
+ it("classifies known path families without exposing query or path parameters",()=>{
+  expect(bastardCloudRunRequestFamily(sourceOrigin,host+"/api/private-id?token=secret","GET")).toBe("; request family=/api; method=GET");
+ });
+ it("retains a fatal block for every undeclared Cloud Run data request",()=>{
+  for(const resourceType of ["document","xhr","fetch"])for(const requestMethod of ["GET","POST"]){
+   expect(browserRequestDecision({sourceOrigin,requestUrl:host+"/menu",resourceType,requestMethod})).toMatchObject({action:"block",fatal:true});
+  }
+ });
+ it("does not classify unrelated origins or venues",()=>{
+  expect(bastardCloudRunRequestFamily("https://example.com",host+"/api","GET")).toBe("");
+  expect(bastardCloudRunRequestFamily(sourceOrigin,"https://other.cloud.run/api","GET")).toBe("");
+ });
+ it("handles unknown paths and methods without exposing arbitrary strings",()=>{
+  expect(bastardCloudRunRequestFamily(sourceOrigin,host+"/private-id","INVALID")).toBe("; request family=unclassified; method=OTHER");
+  expect(bastardCloudRunRequestFamily(sourceOrigin,host+"/","POST")).toBe("; request family=/; method=POST");
+  expect(bastardCloudRunRequestFamily(sourceOrigin,"invalid","GET")).toBe("");
  });
 });
