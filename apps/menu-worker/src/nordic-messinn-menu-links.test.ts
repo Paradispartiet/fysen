@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {messinnReviewedMenuLink,messinnMenuLinkStatus} from "./nordic-messinn-menu-links.js";
+import {messinnReviewedMenuLink,messinnMenuLinkStatus,messinnHeldLinkEvidence} from "./nordic-messinn-menu-links.js";
 const en="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf";
 const is="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf";
 describe("Messinn exact reviewed English PDF",()=>{
@@ -17,5 +17,23 @@ describe("Messinn exact reviewed English PDF",()=>{
    [[en,is,"https://example.com/menu.pdf"],en,true],[[en,is],en,false],
    [[en+"?other=1"],en,true],[[],en,true]
   ] as const)expect(messinnReviewedMenuLink(new Set(links),source,address)).toBe(false);
+ });
+});
+
+describe("Messinn structured held menu links",()=>{
+ it("retains competing localization without granting reader proof",()=>{
+  expect(messinnHeldLinkEvidence(new Set([en,is]),en,true)).toMatchObject({status:"competing-localized-menu-held",diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,addressMatches:true,exactReviewedLinkPresent:true,menuLinkCount:2,lineCount:2,menuLinks:[en,is],expected:en,truncated:false});
+ });
+ it("strips query and fragment and suppresses non-web URLs",()=>{
+  const r=messinnHeldLinkEvidence(new Set([en,"https://example.com/menu.pdf?private=x#page=1","javascript:alert(1)"]),en,true);
+  expect(r.menuLinks).toEqual([en,"https://example.com/menu.pdf",null]);
+  expect(r.status).toBe("unknown-alternate-menu-held");
+ });
+ it("cannot present a single verified source as a conflict",()=>expect(()=>messinnHeldLinkEvidence(new Set([en]),en,true)).toThrow());
+ it("marks wrong venue identity as held",()=>expect(messinnHeldLinkEvidence(new Set([en,is]),en,false)).toMatchObject({status:"identity-unverified",addressMatches:false,readerVerifiedAdded:0}));
+ it("bounds links and preserves full count",()=>{
+  const r=messinnHeldLinkEvidence(new Set([en,...Array.from({length:12},(_,i)=>"https://example.com/"+i)]),en,true);
+  expect(r).toMatchObject({menuLinkCount:13,truncated:true});
+  expect(r.menuLinks).toHaveLength(10);
  });
 });
