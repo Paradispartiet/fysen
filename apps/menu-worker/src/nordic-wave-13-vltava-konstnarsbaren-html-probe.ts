@@ -1,6 +1,6 @@
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
-import {verifyKbHistoricalObservation,type KbHistoricalReport} from "./nordic-kb-dated-observation.js";
+import {verifyKbHistoricalObservation,captureKbDatedEvidence,type KbHistoricalReport} from "./nordic-kb-dated-observation.js";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
@@ -173,6 +173,7 @@ async function main(){
         }catch(error:unknown){
           errors.push({restaurantSlug:s.slug,service:service.name,error:error instanceof Error?error.message:String(error)});
           if(s.slug==="konstnarsbaren-smalandsgatan-stockholm"&&service.name==="dated-lunch"){
+            const captured=captureKbDatedEvidence(lines(response.body));
             let revisionEvidence:unknown;
             try{
               const raw=readFileSync(new URL("../../../docs/nordic-wave-13-kb-review-2026-12-08.json",import.meta.url));
@@ -181,8 +182,8 @@ async function main(){
               const baseline=r.menus.find(m=>m.service==="dated-lunch");
               if(!baseline||baseline.source!==s.source||baseline.validFrom!==report.baselineObservation.date||baseline.validUntil!==report.baselineObservation.date||baseline.items.length!==1||baseline.items[0]?.name!==report.baselineObservation.name||baseline.items[0]?.priceMinor!==report.baselineObservation.priceMinor||baseline.items[0]?.publishEligible!==false)throw Error("Historical baseline differs");
               revisionEvidence=verifyKbHistoricalObservation(report,sha,response.fetchedAt,lines(response.body));
-            }catch(e:unknown){revisionEvidence={status:"historical-observation-held",error:e instanceof Error?e.message:String(e),publication:"none",activationAllowed:false};}
-            held.push({restaurantSlug:s.slug,service:service.name,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,revisionEvidence});
+            }catch(e:unknown){revisionEvidence={...captured,error:(e instanceof Error?e.message:String(e)).slice(0,400)};}
+            held.push({restaurantSlug:s.slug,service:service.name,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...captured,revisionEvidence});
           }
         }
       }
