@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {load} from "cheerio";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
-import {reconcileBorgmastarnMigration,type MigrationRow} from "./nordic-borgmastarn-migration.js";
+import {reconcileBorgmastarnMigration,borgmastarnFoodPanel,borgmastarnHeldMigration,type MigrationRow} from "./nordic-borgmastarn-migration.js";
 
 import {HttpMenuClient} from "./http-client.js";
 import {unresolvedPricePairs} from "./nordic-held-source-diagnostics.js";
@@ -20,17 +20,21 @@ async function borgmastarnMigrationDiagnostic(client:HttpMenuClient){
  const $=load(stripExplicitlyHiddenHtmlContent(response.body));
  $("script,style,template,noscript,svg,[hidden],[aria-hidden='true']").remove();
  const visible=extractHtmlVisibleText($.html()).normalize("NFKC").replace(/\s+/gu," ").toLowerCase();
- if(!borgmastarnPostalIdentity(visible))throw Error("Migration postal identity missing");
- $("h2").each((_,e)=>{$(e).replaceWith($("<div>").text("FYSEN_MIGRATION_HEADING "+$(e).text()));});
+ const addressMatches=borgmastarnPostalIdentity(visible);
+ const metadata={restaurantSlug:report.restaurantSlug,service:report.service,sourceUrl:report.candidateSource,historicalSource:report.historicalSource,observedAt:response.fetchedAt,rawSha256:response.rawSha256};
  const blocks:{section:string;text:string}[]=[];
- for(const line of extractHtmlVisibleText($.html()).split("\n")){
-  if(line.startsWith("FYSEN_MIGRATION_HEADING "))blocks.push({section:line.slice("FYSEN_MIGRATION_HEADING ".length).trim(),text:""});
-  else if(blocks.length)blocks[blocks.length-1]!.text+=" "+line;
+ try{
+  if(!addressMatches)throw Error("Migration postal identity missing");
+  $("h2").each((_,e)=>{$(e).replaceWith($("<div>").text("FYSEN_MIGRATION_HEADING "+$(e).text()));});
+  for(const line of extractHtmlVisibleText($.html()).split("\n")){
+   if(line.startsWith("FYSEN_MIGRATION_HEADING "))blocks.push({section:line.slice("FYSEN_MIGRATION_HEADING ".length).trim(),text:""});
+   else if(blocks.length)blocks[blocks.length-1]!.text+=" "+line;
+  }
+  const summary=reconcileBorgmastarnMigration(borgmastarnFoodPanel(blocks),report.rows);
+  return {...metadata,diagnosticOnly:true,summary};
+ }catch(e:unknown){
+  return {...metadata,...borgmastarnHeldMigration(blocks,addressMatches,e)};
  }
- const start=blocks.findIndex(b=>b.section==="Före maten"),end=blocks.findIndex((b,i)=>i>start&&b.section==="Cocktails före maten");
- if(start<0||end<=start||blocks.filter(b=>b.section==="Före maten").length!==1)throw Error("New source food boundary changed");
- const summary=reconcileBorgmastarnMigration(blocks.slice(start,end),report.rows);
- return {restaurantSlug:report.restaurantSlug,service:report.service,sourceUrl:report.candidateSource,historicalSource:report.historicalSource,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,summary};
 }
 async function main(){
  const d=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-5-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
