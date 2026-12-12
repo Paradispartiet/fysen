@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractPdfMenu } from "./pdf-extractor.js";
-import { messinnReviewedMenuLink, messinnHeldLinkEvidence } from "./nordic-messinn-menu-links.js";
+import { messinnReviewedMenuLink, messinnHeldLinkEvidence, messinnKnownConflictSources } from "./nordic-messinn-menu-links.js";
 
 type Row = { section: string; name: string; priceMinor: number; page: number; publishEligible: false };
 type Review = { status: string; restaurants: { restaurantSlugCandidate: string; city: string; currency: string; address: string; menus: { service: string; source: string; sourcePage: string; items: Row[] }[] }[] };
@@ -112,9 +112,28 @@ async function main() {
   const addressMatches = norm($("body").text()).includes(norm("Lækjargata 6b"));
   if (!messinnReviewedMenuLink(menuLinks,menu.source,addressMatches)) {
     const evidence=messinnHeldLinkEvidence(menuLinks,menu.source,addressMatches);
+    // Collect only the known competing public PDFs, with the existing
+    // HTTP client, byte limits and robots policy. Keep each hash separate.
+    const localizedObservations:object[]=[];
+    for(const url of messinnKnownConflictSources(menuLinks,menu.source,addressMatches)){
+      try{
+        const pdf=await fetchSource(url,10*1024*1024);
+        if(pdf.kind!=="content")throw Error("PDF unavailable");
+        const extracted=await extractPdfMenu(pdf.bodyBytes);
+        const lines=extracted.visibleText.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
+        const standaloneAmounts=lines.filter(v=>pricePattern.test(v));
+        let matchesHistoricalEnglish=false;
+        if(url===menu.source&&extracted.pageCount===1){
+          try{matchesHistoricalEnglish=reconcileMessinnText(extracted.visibleText,menu.items).length===22;}catch{/* Changed or ambiguous English menu. */}
+        }
+        localizedObservations.push({sourceUrl:url,observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256,pageCount:extracted.pageCount,lineCount:lines.length,standaloneAmountCount:standaloneAmounts.length,matchesHistoricalEnglish,truncated:lines.length>180||lines.some(v=>v.length>300),lines:lines.slice(0,180).map(v=>v.slice(0,300)),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+      }catch(error:unknown){
+        localizedObservations.push({sourceUrl:url,error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+      }
+    }
     console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],
       errors:[{restaurantSlug:slug,service:menu.service,error:evidence.error}],
-      held:[{restaurantSlug:slug,service:menu.service,sourceUrl:landing,observedAt:page.fetchedAt,rawSha256:page.rawSha256,...evidence}]}));
+      held:[{restaurantSlug:slug,service:menu.service,sourceUrl:landing,observedAt:page.fetchedAt,rawSha256:page.rawSha256,...evidence,localizedObservations}]}));
     process.exitCode=1;
     return;
   }
