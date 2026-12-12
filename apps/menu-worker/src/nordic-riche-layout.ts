@@ -17,3 +17,10 @@ export function splitRicheDailyLunch(ordinary:readonly string[]){
  if(lastSnack.length!==1||salad.length!==1||salad[0]!<=lastSnack[0]!)return null;
  return {ordinary:[...ordinary.slice(0,lastSnack[0]!+1),...ordinary.slice(salad[0]!)],dailyLunch:ordinary.slice(lastSnack[0]!+1,salad[0]!)};
 }
+
+// These rows are observations of a bounded daily panel, not proof that
+// the food is offered today or that historical prices are still valid.
+export function captureRicheDailyEvidence(split:ReturnType<typeof splitRicheDailyLunch>){
+ const rows=split?.dailyLunch??[];
+ return {status:"daily-lunch-revision-held",diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,sectionBounded:split!==null,lineCount:rows.length,truncated:rows.length>30||rows.some(r=>r.length>500),lines:rows.slice(0,30).map(r=>r.slice(0,500))};
+}
