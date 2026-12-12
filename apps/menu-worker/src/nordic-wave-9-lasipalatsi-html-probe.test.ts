@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {readFileSync} from "node:fs";
-import {reconcile,specs} from "./nordic-wave-9-lasipalatsi-html-probe.js";
+import {reconcile,specs,captureLasipalatsiChristmasEvidence} from "./nordic-wave-9-lasipalatsi-html-probe.js";
 type Menu=Parameters<typeof reconcile>[1];
 const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-food-review-2026-12-01.json",import.meta.url),"utf8")) as {restaurants:{restaurantSlugCandidate:string;menus:Menu[]}[]};
 const menu=review.restaurants.find(r=>r.restaurantSlugCandidate==="lasipalatsi-mannerheimintie-helsinki")!.menus.find(m=>m.service==="a-la-carte")!;
@@ -97,4 +97,20 @@ describe("Lasipalatsi Christmas lunch package price semantics",()=>{
   ["wrong restaurant",source(equivalent).replace("22–24","99")]
  ])("rejects %s",(_label,html)=>expect(()=>reconcile(html,christmas,holidaySpec,date)).toThrow());
  it("rejects expired Christmas lunch even with matching wording",()=>expect(()=>reconcile(source(equivalent),christmas,holidaySpec,"2026-12-24T12:00:00Z")).toThrow());
+});
+
+describe("Lasipalatsi held holiday source wording",()=>{
+ const source=(rows:string[])=>["Mannerheimintie 22–24",specs[1].heading,...rows,"VL = vähälaktoosinen","outside price 99 €"].join("\n");
+ it("retains unknown holiday wording for review without reader credit",()=>{
+  expect(captureLasipalatsiChristmasEvidence(source(["Changed package text","Hinta: 59,00 €"]))).toMatchObject({status:"christmas-package-revision-held",sectionBounded:true,lineCount:2,lines:["changed package text","hinta: 59,00 €"],publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+ });
+ it("requires venue and menu boundaries",()=>{
+  for(const html of [source(["price"]).replace("22–24","99"),source(["price"]).replace(specs[1].heading,"wrong menu"),source(["price"]).replace("VL = vähälaktoosinen","other")])expect(captureLasipalatsiChristmasEvidence(html)).toMatchObject({sectionBounded:false,lineCount:0,lines:[]});
+ });
+ it("bounds observations without losing their count",()=>{
+  const r=captureLasipalatsiChristmasEvidence(source(Array(81).fill("x".repeat(501))));
+  expect(r).toMatchObject({lineCount:81,truncated:true});
+  expect(r.lines).toHaveLength(80);
+  expect(r.lines[0]).toHaveLength(500);
+ });
 });
