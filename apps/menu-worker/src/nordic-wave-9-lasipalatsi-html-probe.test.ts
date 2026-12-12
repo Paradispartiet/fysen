@@ -58,3 +58,20 @@ describe("Lasipalatsi second source-observed wine pairing",()=>{
   ["misplaced",fixture(false).replace("Menu Lasipalatsi",second+"\nMenu Lasipalatsi")]
  ])("rejects %s",(_name,source)=>expect(()=>reconcile(source,menu,spec,date)).toThrow());
 });
+
+describe("Lasipalatsi final wine pairing at bounded menu end",()=>{
+ const third=["Viinipaketti menu amokselle","Wolfberger Crémant d'Alsace Brut, Ranska","Wolfberger Pinot Noir, Ranska","Fontanafredda Brachetto d'Acqui, Italia","Hinta: 32,00 €"].join("\n");
+ const second=["Viinipaketti menu lasipalatsille","Wolfberger Riesling Signature, Ranska","Masi Campofiorin, Italia","Château Violet Lamathe Sauternes, Ranska","Hinta: 41,00 €"].join("\n");
+ const all=fixture().replace("Menu Amos",second+"\nMenu Amos").replace("VL = vähälaktoosinen",third+"\nVL = vähälaktoosinen");
+ it("retains all 17 food rows with three explicitly observed pairings",()=>{
+  expect(reconcile(all,menu,spec,date).map(({section,name,priceMinor})=>({section,name,priceMinor}))).toEqual(menu.items.map(({section,name,priceMinor})=>({section,name,priceMinor})));
+ });
+ it.each([
+  ["changed amount",all.replace("32,00 €","33,00 €")],
+  ["duplicate",all.replace(third,third+"\n"+third)],
+  ["changed component",all.replace("Fontanafredda Brachetto d'Acqui, Italia","Other wine")],
+  ["extra price after final pairing",all.replace(third,third+"\nHinta: 99,00 €")],
+  ["missing food amount",all.replace("Hinta: 53,00 €\n","")],
+  ["misplaced final pairing",fixture().replace("Menu Amos",third+"\nMenu Amos")]
+ ])("rejects %s",(_name,source)=>expect(()=>reconcile(source,menu,spec,date)).toThrow());
+});
