@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import {compareMontergadeDinner} from "./nordic-montergade-dinner-diagnostic.js";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
@@ -145,8 +146,9 @@ async function main(){
      visible("script,style,noscript,template,svg,[hidden],[aria-hidden='true']").remove();
      const text=norm(extractHtmlVisibleText(response.body));
      const tableRows=visible("table").toArray().map(t=>visible(t).find("tr").toArray().map(tr=>visible(tr).find("td").toArray().map(td=>norm(visible(td).text())))).filter(t=>t.some(row=>row.some(cell=>cell.includes("kr."))));
+     const revisionEvidence=compareMontergadeDinner(tableRows,menu.items,text.includes("møntergade 19, 1116 københavn k"),text.includes("11.30 til 15.00")&&text.includes("18.00 til 21.00"));
      const truncated=tableRows.length>8||tableRows.some(t=>t.length>50||t.some(row=>row.length>4||row.some(cell=>cell.length>500)));
-     held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,rawSha256:response.rawSha256,observedAt:response.fetchedAt,diagnosticOnly:true,status:"dinner-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:error instanceof Error?error.message:String(error),identityMatches:text.includes("møntergade 19, 1116 københavn k"),serviceMatches:text.includes("11.30 til 15.00")&&text.includes("18.00 til 21.00"),tableCount:tableRows.length,truncated,observedTables:tableRows.slice(0,8).map(t=>t.slice(0,50).map(row=>row.slice(0,4).map(cell=>cell.slice(0,500))))});
+     held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,rawSha256:response.rawSha256,observedAt:response.fetchedAt,diagnosticOnly:true,status:"dinner-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:error instanceof Error?error.message:String(error),identityMatches:text.includes("møntergade 19, 1116 københavn k"),serviceMatches:text.includes("11.30 til 15.00")&&text.includes("18.00 til 21.00"),tableCount:tableRows.length,truncated,revisionEvidence:{...revisionEvidence,error:(error instanceof Error?error.message:String(error)).slice(0,400)},observedTables:tableRows.slice(0,8).map(t=>t.slice(0,50).map(row=>row.slice(0,4).map(cell=>cell.slice(0,500))))});
     }
     throw error;
    }
