@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
-const base=process.env.FYSEN_PROOF_WEB_ORIGIN;
-if(!base||!/^http:\/\/127\.0\.0\.1:\d+$/u.test(base))throw Error("Use an isolated local web server, never production");
+// Production verification is an explicit read-only mode, never a configurable remote host.
+const publicReadOnly=process.argv.length===3&&process.argv[2]==="--public-readonly";
+const base=publicReadOnly?"https://fysen.vercel.app":process.env.FYSEN_PROOF_WEB_ORIGIN;
+if(!publicReadOnly&&(process.argv.length!==2||!base||!/^http:\/\/127\.0\.0\.1:\d+$/u.test(base)))throw Error("Use an isolated local web server, or explicitly request --public-readonly");
 async function request(path,status=200){
   const r=await fetch(base+path,{signal:AbortSignal.timeout(15000),redirect:"error",headers:{Accept:"application/json"}});
   assert.equal(r.status,status,path);
