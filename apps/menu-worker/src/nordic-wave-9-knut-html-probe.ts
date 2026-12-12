@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
@@ -49,6 +50,19 @@ function reconcileBlock(lines:string[],rows:Row[]){
  if(title||out.length!==rows.length)throw new Error("Incomplete reviewed section");
  return out;
 }
+// Keep observed weekly material separate from successful historical source proof.
+export function captureKnutLunchEvidence(text:string){
+ const raw=text.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
+ const headings=raw.flatMap((v,i)=>/^lunch v\.\s*\d{1,2}$/u.test(heading(v))?[{text:v,index:i}]:[]);
+ const identityMatches=raw.some(v=>heading(v)==="regeringsgatan 77");
+ const blocks=headings.slice(0,4).map(h=>{
+  const end=raw.findIndex((v,i)=>i>h.index&&(heading(v)==="brunch"||/^lunch v\.\s*\d{1,2}$/u.test(heading(v))||heading(v)==="regeringsgatan 77"));
+  const sectionBounded=end>h.index&&heading(raw[end]!)==="brunch";
+  const lines=sectionBounded&&identityMatches?raw.slice(h.index+1,end):[];
+  return {heading:h.text,sectionBounded,lineCount:lines.length,truncated:lines.length>80||lines.some(v=>v.length>250),lines:lines.slice(0,80).map(v=>v.slice(0,250))};
+ });
+ return {identityMatches,headingCount:headings.length,blocks,truncated:headings.length>4};
+}
 function reconcile(text:string,menus:Menu[],observedAt:string){
  const lines=text.split(/\r?\n/u).map(norm).filter(Boolean);
  if(!lines.some(l=>heading(l)==="regeringsgatan 77"))throw new Error("Restaurant identity changed");
@@ -98,8 +112,11 @@ async function main(){
  if(!restaurant||restaurant.currency!=="SEK"||review.status!=="manual-source-review-only-not-production")throw new Error("Invalid review identity");
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:5*1024*1024});
  if(response.kind!=="content")throw new Error("Source unavailable");
- const result=reconcile(extractHtmlVisibleText(response.body),restaurant.menus,response.fetchedAt);
- console.log(JSON.stringify({status:result.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:result.reports.map(r=>({restaurantSlug:slug,city:restaurant.city,currency:"SEK",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...r})),held:result.held,errors:result.errors},null,2));
- if(result.errors.length)process.exitCode=1;
+ const visible=extractHtmlVisibleText(response.body);
+ const result=reconcile(visible,restaurant.menus,response.fetchedAt);
+ const lunchFailure=result.errors.find(e=>e.service==="lunch")?.error??result.held.find(h=>h.service==="lunch")?.reason;
+ const held=lunchFailure?[{restaurantSlug:slug,service:"lunch",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,status:"weekly-lunch-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:lunchFailure,...captureKnutLunchEvidence(visible)}]:result.held;
+ console.log(JSON.stringify({status:result.errors.length||held.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:result.reports.map(r=>({restaurantSlug:slug,city:restaurant.city,currency:"SEK",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...r})),held,errors:result.errors},null,2));
+ if(result.errors.length||held.length)process.exitCode=1;
 }
-void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
