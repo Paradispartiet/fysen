@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {describe,it,expect} from "vitest";
-import {fishPriceDiagnostic,fishPriceDriftReport,fishRevisionEvidence,type FishRevision} from "./nordic-fishmarket-price-drift.js";
+import {fishPriceDiagnostic,fishPriceDriftReport,fishRevisionEvidence,fishUnmatchedRevisionEvidence,type FishRevision} from "./nordic-fishmarket-price-drift.js";
 type Row={section:string;name:string;portion?:string;priceMinor:number;publishEligible:false};
 const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",import.meta.url),"utf8")) as {restaurants:{restaurantSlugCandidate:string;menus:{items:Row[]}[]}[]};
 const rows=review.restaurants.find(r=>r.restaurantSlugCandidate==="fiskmarkadurinn-adalstraeti-reykjavik")!.menus[0]!.items;
@@ -44,4 +44,17 @@ describe("Fishmarket complete held revision",()=>{
    (r:FishRevision)=>{r.rows.pop();}
   ]){const copy=structuredClone(report);mutate(copy);expect(()=>fishRevisionEvidence(copy,rows,[drift],sha)).toThrow();}
  });
+});
+
+describe("Fishmarket held candidate mismatch",()=>{
+ it("keeps fresh drift counts without falsely matching an older candidate",()=>{
+  expect(fishUnmatchedRevisionEvidence(rows,[drift],new Error("Changed candidate"))).toEqual({status:"candidate-held-mismatch",sourceMatchesCandidate:false,matchingAmounts:51,changedAmounts:1,publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:"Changed candidate"});
+ });
+ it("bounds error text",()=>expect(fishUnmatchedRevisionEvidence(rows,[drift],"x".repeat(500)).error).toHaveLength(400));
+ it("rejects unauthorized unchanged rows",()=>{
+  const invalid=rows.map(r=>r===row?r:{...r,publishEligible:true}) as unknown as Row[];
+  expect(()=>fishUnmatchedRevisionEvidence(invalid,[drift],"mismatch")).toThrow();
+ });
+ it("rejects invalid unchanged baseline amount",()=>expect(()=>fishPriceDriftReport(rows.map(r=>r===row?r:{...r,priceMinor:NaN}),[drift])).toThrow());
+ it("does not authorize ordinary diagnostics",()=>expect(fishPriceDriftReport(rows,[drift])).toMatchObject({publication:"none",readerVerifiedAdded:0,activationAllowed:false}));
 });
