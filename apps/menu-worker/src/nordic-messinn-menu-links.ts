@@ -12,3 +12,15 @@ export function messinnMenuLinkStatus(links:ReadonlySet<string>,reviewed:string,
 export function messinnReviewedMenuLink(links:ReadonlySet<string>,reviewed:string,addressMatches:boolean):boolean{
  return messinnMenuLinkStatus(links,reviewed,addressMatches)==="single-reviewed-source";
 }
+
+// Persist link-conflict observations without treating either PDF as current
+// reader proof. Strip query strings and fragments from diagnostic URLs.
+export function messinnHeldLinkEvidence(links:ReadonlySet<string>,reviewed:string,addressMatches:boolean){
+ const status=messinnMenuLinkStatus(links,reviewed,addressMatches);
+ if(status==="single-reviewed-source")throw Error("No held link conflict");
+ const safeLink=(value:string)=>{
+  try{const url=new URL(value);return url.protocol==="https:"||url.protocol==="http:"?url.origin+url.pathname.slice(0,240):null;}
+  catch{return null;}
+ };
+ return {status,diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,addressMatches,exactReviewedLinkPresent:links.has(reviewed),menuLinkCount:links.size,lineCount:links.size,menuLinks:[...links].slice(0,10).map(safeLink),expected:safeLink(reviewed),truncated:links.size>10,error:"Official menu link or identity held: "+status};
+}
